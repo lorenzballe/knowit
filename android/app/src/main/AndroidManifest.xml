@@ -87,10 +87,10 @@
             android:value="false" />
 
         <!-- The home-screen widgets: today's card, the streak, today's five
-             and today's shelf, every card on them opening itself in the
+             and cards from Explore, every card on them opening itself in the
              app. Redrawn by the app whenever it has something new, and by
              the system every half hour, which is how they turn over at
-             midnight, and the shelf every third hour, on their own. -->
+             midnight, and Explore's every few hours, on their own. -->
         <receiver
             android:name=".AstutWidget"
             android:label="@string/widget_card_label"

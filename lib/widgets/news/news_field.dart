@@ -329,7 +329,7 @@ class _NewsFieldState extends State<NewsField> {
     final ImageProvider? shot = _loaded ? _shot : null;
     if (shot == null) {
       return ClipRRect(
-        borderRadius: BorderRadius.circular(radius),
+        borderRadius: rounded(radius),
         child: CustomPaint(
           painter: NewsFieldPainter(
             color: desk,
@@ -352,7 +352,7 @@ class _NewsFieldState extends State<NewsField> {
     );
     final double foot = NewsField.kScrim.value / 100;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(radius),
+      borderRadius: rounded(radius),
       child: Stack(
         fit: StackFit.passthrough,
         children: [
@@ -421,13 +421,13 @@ class _NewsStoryPictureState extends State<NewsStoryPicture> {
     final NewsPicture? pic = s is NewsScene ? s.picture : null;
     final ImageProvider? shot = NewsField.photoOf(widget.pill);
     if (pic == null || shot == null || _failed) return const SizedBox.shrink();
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(bottom: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           ClipRRect(
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: rounded(22),
             child: SizedBox(
               height: NewsStoryPicture.kHeight.value.toDouble(),
               child: Image(
@@ -450,7 +450,7 @@ class _NewsStoryPictureState extends State<NewsStoryPicture> {
               ),
             ),
           ),
-          const SizedBox(height: 7),
+          const Gap(7),
           Text(
             pic.line,
             key: ValueKey('news-credit-${widget.pill.id}'),
@@ -483,7 +483,7 @@ class NewsDeskTag extends StatelessWidget {
           shape: BoxShape.circle,
         ),
       ),
-      const SizedBox(width: 6),
+      const Gap.across(6),
       Flexible(
         child: Text(
           desk.name.toUpperCase(),
@@ -531,14 +531,14 @@ class NewsGlassPill extends StatelessWidget {
           shadow: false,
           child: SizedBox(
             height: height,
-            child: Padding(
+            child: Pad(
               padding: EdgeInsets.symmetric(horizontal: height * 0.42),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (icon != null) ...[
                     Icon(icon, size: 17, color: p.ink),
-                    const SizedBox(width: 5),
+                    const Gap.across(5),
                   ],
                   Flexible(
                     child: Text(
@@ -554,7 +554,7 @@ class NewsGlassPill extends StatelessWidget {
                     ),
                   ),
                   if (chevron) ...[
-                    const SizedBox(width: 2),
+                    const Gap.across(2),
                     Icon(
                       Icons.chevron_right_rounded,
                       size: 16,
@@ -648,7 +648,7 @@ class NewsRowCard extends StatelessWidget {
           child: Builder(
             builder: (context) {
               final Palette p = context.p;
-              return Padding(
+              return Pad(
                 padding: const EdgeInsets.fromLTRB(18, 16, 14, 14),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -657,13 +657,16 @@ class NewsRowCard extends StatelessWidget {
                       children: [
                         if (lead) ...[
                           Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 7,
-                              vertical: 3,
+                            padding: margins(
+                              context,
+                              const EdgeInsets.symmetric(
+                                horizontal: 7,
+                                vertical: 3,
+                              ),
                             ),
                             decoration: BoxDecoration(
                               color: p.ink.withValues(alpha: 0.12),
-                              borderRadius: BorderRadius.circular(6),
+                              borderRadius: rounded(6),
                             ),
                             child: Text(
                               context.l10n.newsLead.toUpperCase(),
@@ -674,7 +677,7 @@ class NewsRowCard extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const SizedBox(width: 8),
+                          const Gap.across(8),
                         ],
                         Flexible(child: NewsDeskTag(desk: desk)),
                       ],
@@ -690,7 +693,7 @@ class NewsRowCard extends StatelessWidget {
                         color: p.inkMuted,
                       ),
                     ),
-                    const SizedBox(height: 7),
+                    const Gap(7),
                     Text(
                       s.headline,
                       maxLines: 3,
@@ -706,7 +709,7 @@ class NewsRowCard extends StatelessWidget {
                         color: p.ink,
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    const Gap(8),
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
@@ -724,7 +727,7 @@ class NewsRowCard extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(width: 10),
+                        const Gap.across(10),
                         NewsPlay(pill: pill),
                       ],
                     ),
@@ -831,7 +834,7 @@ class _NewsCarouselState extends State<NewsCarousel> {
       // One story: the card full width between the gutters, as the other
       // blocks' cards stand, nothing to swipe to and no dots.
       final Pill only = widget.stories.first;
-      return Padding(
+      return Pad(
         padding: const EdgeInsets.symmetric(horizontal: _gutter),
         child: SizedBox(
           height: height,
@@ -851,7 +854,10 @@ class _NewsCarouselState extends State<NewsCarousel> {
           children: [
             Container(
               height: height,
-              padding: const EdgeInsets.only(left: _gutter - _gap),
+              padding: margins(
+                context,
+                const EdgeInsets.only(left: _gutter - _gap),
+              ),
               child: NewsSideFade(
                 start: 6,
                 end: 24,
@@ -861,7 +867,7 @@ class _NewsCarouselState extends State<NewsCarousel> {
                   padEnds: false,
                   itemCount: count,
                   onPageChanged: _say,
-                  itemBuilder: (context, i) => Padding(
+                  itemBuilder: (context, i) => Pad(
                     padding: const EdgeInsets.only(left: _gap),
                     child: NewsRowCard(
                       pill: widget.stories[i],
@@ -873,7 +879,7 @@ class _NewsCarouselState extends State<NewsCarousel> {
               ),
             ),
             if (widget.dots && count > 1) ...[
-              const SizedBox(height: 14),
+              const Gap(14),
               NewsPageDots(
                 key: ValueKey('${widget.name}-dots'),
                 controller: pages,
@@ -933,7 +939,7 @@ class NewsPageDots extends StatelessWidget {
                         height: _dot,
                         decoration: BoxDecoration(
                           color: ink.withValues(alpha: 0.16 + 0.54 * near),
-                          borderRadius: BorderRadius.circular(_dot / 2),
+                          borderRadius: rounded(_dot / 2),
                         ),
                       );
                     },
@@ -1016,7 +1022,7 @@ class _NewsDeskChipsState extends State<NewsDeskChips> {
       final Color ink = desk == null
           ? (on ? p.onInverse : p.ink)
           : (on ? inkOn(lit) : p.ink);
-      return Padding(
+      return Pad(
         key: _keyOf(key),
         padding: const EdgeInsets.only(right: 7),
         child: Semantics(
@@ -1030,10 +1036,13 @@ class _NewsDeskChipsState extends State<NewsDeskChips> {
               duration: const Duration(milliseconds: 250),
               curve: Curves.easeOutCubic,
               constraints: const BoxConstraints(minHeight: 36, minWidth: 44),
-              padding: const EdgeInsets.symmetric(horizontal: 13),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 13),
+              ),
               decoration: BoxDecoration(
                 color: on ? lit : p.ink.withValues(alpha: 0.06),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: rounded(12),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -1049,7 +1058,7 @@ class _NewsDeskChipsState extends State<NewsDeskChips> {
                         shape: BoxShape.circle,
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const Gap.across(8),
                   ],
                   Text(
                     desk?.name ?? context.l10n.all,
@@ -1077,7 +1086,7 @@ class _NewsDeskChipsState extends State<NewsDeskChips> {
         child: SingleChildScrollView(
           key: const ValueKey('news-chips'),
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.fromLTRB(20, 0, 28, 0),
+          padding: margins(context, const EdgeInsets.fromLTRB(20, 0, 28, 0)),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

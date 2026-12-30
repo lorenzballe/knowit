@@ -96,7 +96,7 @@ class CourseWide extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: rounded(24),
           child: LayoutBuilder(
             builder: (context, box) {
               final double pad = box.maxWidth * 0.058;
@@ -142,7 +142,7 @@ class CourseWide extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Padding(
+                  Pad(
                     padding: EdgeInsets.fromLTRB(pad, pad - 3, pad, pad - 2),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -154,7 +154,7 @@ class CourseWide extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: small,
                           ),
-                          const SizedBox(height: 5),
+                          const Gap(5),
                         ],
                         Expanded(
                           child: SizedBox(
@@ -182,7 +182,7 @@ class CourseWide extends StatelessWidget {
                           style: small,
                         ),
                         if (done > 0 && done < all.length) ...[
-                          const SizedBox(height: 9),
+                          const Gap(9),
                           SizedBox(
                             width: box.maxWidth * 0.5,
                             child: PathBars(

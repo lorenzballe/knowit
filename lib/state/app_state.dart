@@ -44,12 +44,14 @@ import '../models/place.dart';
 import '../models/reminder.dart';
 import '../models/trial.dart';
 import '../remote/knobs.dart';
+import '../remote/remote_pages.dart';
 import '../remote/remote_messages.dart';
 import '../remote/remote_screens.dart';
 import '../remote/remote.dart';
 import '../remote/remote_books.dart';
 import '../remote/remote_cards.dart';
 import '../remote/today_plan.dart';
+import '../remote/widget_knobs.dart';
 import '../data/video_cards.dart' show videoPills;
 import '../sync/crowd.dart';
 import '../sync/place_finder.dart';
@@ -60,12 +62,14 @@ import '../sync/trace.dart';
 import '../utils/home_widget.dart';
 import '../utils/reminders.dart';
 import '../retention/weekly_goal.dart';
+import 'daily_played.dart';
 import 'journey_record.dart';
 import 'debug_looks.dart';
 import 'ai_words.dart';
 import 'music_sound.dart';
 import 'personal_answers.dart';
 import 'progress.dart';
+import 'quick_prefs.dart';
 import 'card_notes.dart';
 import 'reading_log.dart';
 import 'reminder_times.dart';
@@ -80,6 +84,14 @@ enum Plan { month, year }
 typedef PermissionProbe = Future<bool> Function();
 typedef ReminderArmer = Future<void> Function(List<Reminder> plan);
 typedef HomeWidgetPusher = Future<void> Function(Map<String, Object?> data);
+
+/// The step that is next on the path the reader follows, in their words.
+typedef NextStep = ({String step, String chapter, String path});
+
+/// Who says it: the app sets it as it starts (lib/paths/path_steps.dart,
+/// nextStepIn), which knows the paths; a reminder that names the step is
+/// not sent while nobody does.
+NextStep? Function(AppState app, AppLocalizations l)? nextStepOf;
 
 class AppState extends ChangeNotifier {
   AppState({
@@ -148,6 +160,8 @@ class AppState extends ChangeNotifier {
   static const _kGiftDaysKept = 'knowit.giftDays';
   static const _kGiftGiven = 'knowit.giftGiven';
   static const _kGiftEndShownOn = 'knowit.giftEndShownOn';
+  static const _kTrialEndShownFor = 'knowit.trialEndShownFor';
+  static const _kHeldPlus = 'knowit.heldPlus';
 
   /// The card after the fifth (lib/state/sixth_line.dart): the day it was
   /// last dealt after the five, and what it said on the day it last spoke.
@@ -234,6 +248,7 @@ class AppState extends ChangeNotifier {
   static const _kPushDeferredAfter = 'knowit.pushDeferredAfter';
   static const _kReviewAsked = 'knowit.reviewAsked';
   static const _kReviewAsks = 'knowit.reviewAsks';
+  static const _kAskedOn = 'knowit.askedOn';
   static const _kReviewAskedOn = 'knowit.reviewAskedOn';
   static const _kAccountOffered = 'knowit.accountOffered';
   static const _kWidgetAsked = 'knowit.widgetAsked';
@@ -530,7 +545,7 @@ class AppState extends ChangeNotifier {
   Set<String> strandsOff = {};
 
   /// The subjects the reader loves, in the order they picked them, at most
-  /// three (kMostLoved): the first run's one question asked in the positive
+  /// three (kLovesMost): the first run's one question asked in the positive
   /// (lib/screens/loves_screen.dart). Their first days open on them
   /// (lib/data/first_days.dart) and their own cards lean to them after
   /// ([leanedWeights]).
@@ -647,6 +662,41 @@ class AppState extends ChangeNotifier {
     final int left = daysBetween(today, ends);
     return left <= kGiftNoticeDays ? left : null;
   }
+
+  /// The store's free days as it last told them (Subscription.freeDays),
+  /// running or over; null before it has answered, and for a reader with
+  /// none.
+  FreeDays? storeDays;
+
+  /// Hears of them: whoever draws by them is told when they change.
+  void applyFreeDays(FreeDays? next) {
+    if (next == storeDays) return;
+    storeDays = next;
+    notifyListeners();
+  }
+
+  /// The last day of what the reader has for free: the gift's, or the
+  /// store's free days'. Null with neither, and once they are over.
+  DateTime? get freeUntil {
+    if (!_paid) return onGift ? giftLastDay : null;
+    final DateTime? ends = storeDays?.ends;
+    return ends == null || !ends.isAfter(_clock())
+        ? null
+        : DateTime(ends.year, ends.month, ends.day);
+  }
+
+  /// The days left to it, today included.
+  int? get freeLeft {
+    final DateTime? until = freeUntil;
+    return until == null ? null : math.max(1, daysBetween(today, until) + 1);
+  }
+
+  /// Whether the store ever said, on this phone, that Astute+ was theirs.
+  bool _heldPlus = false;
+
+  /// The end of the store's free days last said on a page of its own
+  /// (GiftEndScreen, `trial`), as a date key; null until one has been.
+  String? trialEndShownFor;
 
   /// Whether [day]'s nudge carries the note that the gift ends in two
   /// days: the thirteenth, while it is still a gift.
@@ -864,7 +914,9 @@ class AppState extends ChangeNotifier {
   Future<void> init() async {
     // Who is reading, for the switches of the crowd on the cards.
     CardCrowd.instance.reader = () => _here;
-    _prefs = await SharedPreferences.getInstance();
+    // Its writes are never waited for: what the reader does is on every
+    // screen the moment they do it.
+    _prefs = QuickPrefs(await SharedPreferences.getInstance());
     // What the start shows while the rest is read and the day dealt: Today
     // in grey to a reader who has a Today, and nothing to a first open,
     // which goes to the welcome.
@@ -891,6 +943,8 @@ class AppState extends ChangeNotifier {
     // (lib/remote/remote_screens.dart, lib/remote/remote_messages.dart).
     Remote.who = () => _here;
     MessageLog.restore(_prefs);
+    RemotePages.restore(_prefs);
+    RemotePages.watch();
     summaries.restore(_prefs);
     ResumeKept.restore(_prefs);
     sharpen.restore(_prefs);
@@ -990,6 +1044,13 @@ class AppState extends ChangeNotifier {
     daysSinceInstall: daysSinceInstall,
     now: _clock(),
     trial: onGift || (trial != null && !trial!.endsAt.isBefore(_clock())),
+    gift: onGift && !_paid,
+    freeLeft: freeLeft,
+    lapsed: !isPlus && (giftFrom != null || _heldPlus),
+    doneToday: dayClosed,
+    doneDays: completedDates.length,
+    streak: liveStreak,
+    read: seenIds.length,
   );
 
   /// The day turned while the app stayed in memory: it is dealt as a launch
@@ -1059,7 +1120,7 @@ class AppState extends ChangeNotifier {
     bestStreak = _prefs.getInt(_kBestStreak) ?? 0;
     sixtyBest = _prefs.getInt(_kSixtyBest) ?? 0;
     lastCompletionDate = _prefs.getString(_kLastCompletion);
-    freezes = _prefs.getInt(_kFreezes) ?? 1;
+    freezes = _prefs.getInt(_kFreezes) ?? _firstFreeze;
     frozeOn = _prefs.getString(_kFrozeOn);
     frozeDays = _prefs.getInt(_kFrozeDays) ?? 1;
     jollies = _prefs.getInt(_kJollies) ?? 0;
@@ -1088,6 +1149,7 @@ class AppState extends ChangeNotifier {
     _giftDaysKept = giftFrom == null ? null : _prefs.getInt(_kGiftDaysKept);
     giftGiven = (_prefs.getBool(_kGiftGiven) ?? false) || giftFrom != null;
     giftEndShownOn = _prefs.getString(_kGiftEndShownOn);
+    trialEndShownFor = _prefs.getString(_kTrialEndShownFor);
     sixthDealtOn = _prefs.getString(_kSixthDealtOn);
     sixthSaid = _prefs.getString(_kSixthSaid);
     _sixthEveningKept = _prefs.getString(_kSixthEvening);
@@ -1137,6 +1199,7 @@ class AppState extends ChangeNotifier {
     notifyTime = _prefs.getString(_kNotifyHour) ?? kReminderDefault;
     name = _prefs.getString(_kName) ?? 'You';
     _paid = _prefs.getBool(_kPlus) ?? false;
+    _heldPlus = _paid || (_prefs.getBool(_kHeldPlus) ?? false);
     Trace.instance.plus = isPlus;
     themeMode = _decodeTheme(_prefs.getString(_kTheme));
     MusicSound.load(_prefs);
@@ -1154,6 +1217,7 @@ class AppState extends ChangeNotifier {
         _prefs.getInt(_kReviewAsks) ??
         ((_prefs.getBool(_kReviewAsked) ?? false) ? 1 : 0);
     reviewAskedOn = _prefs.getString(_kReviewAskedOn);
+    _askedOn = _prefs.getString(_kAskedOn);
     accountOffered = _prefs.getBool(_kAccountOffered) ?? false;
     widgetAsked = _prefs.getBool(_kWidgetAsked) ?? false;
     pushTokens = _prefs.getStringList(_kPushTokens) ?? [];
@@ -1201,6 +1265,7 @@ class AppState extends ChangeNotifier {
       _prefs.setString(_kSureSeed, sureSeed);
     }
     SureAsk.seed = sureSeed;
+    SureAsk.most = () => kSurePct.value;
     // On the opening's days every card with a right answer asks how sure,
     // never by chance (`opening.asks`): a new reader's first answers are
     // what the calibration record starts from.
@@ -1284,7 +1349,30 @@ class AppState extends ChangeNotifier {
   /// One on the free plan is enough to cover the evening somebody falls
   /// asleep early. Three is the difference between a streak that survives a
   /// weekend away and one that does not, and that is worth paying for.
-  int get freezeCapacity => isPlus ? 3 : 1;
+  ///
+  /// Both as the server may set them (`freeze.free`, `freeze.plus`). A
+  /// number brought down takes nothing from a reader who holds more: they
+  /// earn no other until they hold fewer.
+  int get freezeCapacity => isPlus ? kFreezePlus.value : kFreezeFree.value;
+
+  /// The freezes the free plan holds at most.
+  static const RemoteNumber kFreezeFree = RemoteNumber(
+    'freeze.free',
+    fallback: 1,
+    min: 0,
+    max: 5,
+  );
+
+  /// The freezes Astute+ holds at most.
+  static const RemoteNumber kFreezePlus = RemoteNumber(
+    'freeze.plus',
+    fallback: 3,
+    min: 1,
+    max: 7,
+  );
+
+  /// The freeze every reader starts with, where the free plan has any.
+  static int get _firstFreeze => math.min(1, kFreezeFree.value);
 
   /// Covers a gap, if the whole gap can be covered.
   ///
@@ -1339,14 +1427,41 @@ class AppState extends ChangeNotifier {
   /// own moment is the end of the first five, and the second and third
   /// evenings have their own asks (the reminder, the place, Which parts),
   /// which a moment of the streak would take the evening from.
-  static const Set<int> kStreakMoments = {7};
+  ///
+  /// The server says which (`streak.moments`), by their days; an empty list
+  /// is none. The words under any but the seventh are the goal the reader
+  /// set, the freezes in hand, or what tomorrow makes.
+  static const RemoteNames kStreakMoments = RemoteNames(
+    'streak.moments',
+    fallback: ['7'],
+    of: [
+      '2',
+      '3',
+      '5',
+      '7',
+      '10',
+      '14',
+      '21',
+      '30',
+      '50',
+      '75',
+      '100',
+      '150',
+      '200',
+      '250',
+      '300',
+      '365',
+      '500',
+      '1000',
+    ],
+  );
 
   /// Whether the streak just reached one of [kStreakMoments] with today's
   /// five, and its moment has not risen on this phone (`streak.told`).
   bool get streakMomentDue =>
       streakToldOn &&
       dayClosed &&
-      kStreakMoments.contains(liveStreak) &&
+      kStreakMoments.value.contains('$liveStreak') &&
       !streakTold.contains(liveStreak);
 
   /// The streak's moment has risen: never again for this streak.
@@ -1978,6 +2093,16 @@ class AppState extends ChangeNotifier {
     return gap > 1 ? gap - 1 : 0;
   }
 
+  /// The last day [liveStreak] still stands on with nothing more read, or
+  /// null with no streak: the day after the last finished one, and a day
+  /// more for each freeze and jolly the app would spend on the gap
+  /// ([_spendFreezeIfMissed]).
+  DateTime? get streakStandsUntil {
+    final DateTime? last = _dateOf(lastCompletionDate);
+    if (last == null || liveStreak < 1) return null;
+    return dayShift(last, 1 + freezes + (weekGoalOn ? jollies : 0));
+  }
+
   /// True when a streak lapsed and the come-back screen has not been shown
   /// yet today.
   bool get shouldShowComeback {
@@ -2066,6 +2191,29 @@ class AppState extends ChangeNotifier {
   /// When the card in front of the reader came up, for how long they
   /// stayed on it.
   DateTime? _cardUpAt;
+
+  /// Puts [id], one of today's cards still to read, in front: the card a
+  /// tap on a widget asked for. The others keep their order behind it.
+  /// Nothing for the one in front already, one read, or one that is not
+  /// today's.
+  Future<void> bringForward(String id) async {
+    final int at = todaysDeck.indexWhere((p) => p.id == id);
+    if (at <= todayIndex) return;
+    todaysDeck = [
+      ...todaysDeck.take(todayIndex),
+      todaysDeck[at],
+      for (final (int i, Pill p) in todaysDeck.indexed)
+        if (i >= todayIndex && i != at) p,
+    ];
+    _sayCardUp();
+    notifyListeners();
+    await _prefs.setStringList(_kDeckIds, todaysDeck.map((p) => p.id).toList());
+    await _prefs.setString(
+      _kDeckCards,
+      jsonEncode([for (final p in todaysDeck) cardToJson(p)]),
+    );
+    await _noteDealt(today, todaysDeck);
+  }
 
   /// The card now in front of the reader, said as seen. [resumed] when the
   /// app opened on a day already under way.
@@ -2522,6 +2670,10 @@ class AppState extends ChangeNotifier {
     }
     await _earnFreeze();
     await _earnJolly();
+    // What was still to come today is taken back, and the days ahead are
+    // written again with this one finished in them. In the first week
+    // nothing else does it: tomorrow is dealt on the phone ([_askTomorrow]).
+    unawaited(refreshDailyReminder());
   }
 
   /// Whether the week's goal and its jollies are on (`weekGoal`).
@@ -4299,6 +4451,7 @@ class AppState extends ChangeNotifier {
       skills.isEmpty &&
       dayClosed &&
       completedDates.length >= kSkillsAskDayKnob.value &&
+      !askedLately &&
       !eveningAsked;
 
   /// Notes the question as it goes up.
@@ -4332,7 +4485,7 @@ class AppState extends ChangeNotifier {
       today,
       genresOff: genresOff,
       strandsOff: strandsOff,
-      exclude: {...seenIds, ...answers.keys, ?_firstRunCardId},
+      exclude: {...seenIds, ...answers.keys, ..._firstRunCardIds},
     )) {
       if (!subjects.add(p.topic)) continue;
       out.add(p);
@@ -4366,8 +4519,30 @@ class AppState extends ChangeNotifier {
   /// by a sign-in — counted once on our server (lib/measure/
   /// first_steps.dart): with the first open and the first run done, it
   /// says whether a reader lost was lost on the welcome or on the question.
-  Future<void> passedIntro() =>
-      FirstSteps.instance.note(FirstStep.introDone, today);
+  Future<void> passedIntro() async {
+    await FirstSteps.instance.note(FirstStep.introDone, today);
+    await _settleFirstTheme();
+  }
+
+  /// The light a new reader's app starts in (`theme.first`): 0, the dark, as
+  /// built; 1, the phone's own; 2, the light. Settled as they leave the
+  /// welcome, which is black in any light, and kept from then on: a change
+  /// reaches the readers who come after it and turns nobody's app over, and
+  /// Profile has the choice.
+  static const RemoteNumber kFirstTheme = RemoteNumber(
+    'theme.first',
+    fallback: 0,
+    min: 0,
+    max: 2,
+  );
+
+  Future<void> _settleFirstTheme() async {
+    final int first = kFirstTheme.value;
+    if (first == 0 || onboarded || _prefs.getString(_kTheme) != null) return;
+    themeMode = first == 1 ? ThemeMode.system : ThemeMode.light;
+    notifyListeners();
+    await _prefs.setString(_kTheme, themeMode.name);
+  }
 
   /// A page of the first run's questions on screen, by the name the server's
   /// order gives it (OnboardingRemote): counted once on our server, the page
@@ -4451,6 +4626,17 @@ class AppState extends ChangeNotifier {
   /// Whether the opening's days ask three and always how sure.
   bool get openingAsksOn => kOpeningAsksFlag.on(_here);
 
+  /// How often a card with a right answer asks how sure, out of a hundred
+  /// (`cards.surePct`): every time, as built. Lowered, each card draws for
+  /// each reader and day ([SureAsk]); a new reader's opening days go on
+  /// asking every time while `opening.asks` is on.
+  static const RemoteNumber kSurePct = RemoteNumber(
+    'cards.surePct',
+    fallback: 100,
+    min: 0,
+    max: 100,
+  );
+
   /// The rest of the first week, still mostly drawn (`firstWeek.drawn`):
   /// days four to seven are dealt on the phone, four, four, three and three
   /// of their five from the strongest drawings (dealFirstWeek). On as
@@ -4523,7 +4709,24 @@ class AppState extends ChangeNotifier {
   /// subjects first, a subject they turned off never, and nothing read.
   /// Null when the opening has nothing left for them; then there is no
   /// card, and no offer either.
-  Pill? get firstRunCard => openingFor(
+  Pill? get firstRunCard => _firstRunOpening.firstOrNull;
+
+  /// The cards the first run plays, where it plays any ([kFirstRunCards]).
+  List<Pill> get firstRunCards =>
+      _firstRunOpening.take(kFirstRunCards.value).toList();
+
+  /// How many real cards the first run puts in a new reader's hands where it
+  /// plays them: after the welcome, with `firstRun.contact` on, and before
+  /// the offer of the free trial or the gift (`firstRun.cards`). One, as
+  /// built; 0 goes straight on.
+  static const RemoteNumber kFirstRunCards = RemoteNumber(
+    'firstRun.cards',
+    fallback: 1,
+    min: 0,
+    max: 3,
+  );
+
+  List<Pill> get _firstRunOpening => openingFor(
     today,
     topics: pickedTopics,
     claimed: profile.claimed,
@@ -4532,15 +4735,15 @@ class AppState extends ChangeNotifier {
     genresOff: genresOff,
     strandsOff: strandsOff,
     exclude: {...seenIds, ...answers.keys},
-  ).firstOrNull;
+  );
 
-  /// The card the first run played, once it has been thrown on.
-  String? _firstRunCardId;
+  /// The cards the first run played, once they have been thrown on.
+  final Set<String> _firstRunCardIds = {};
 
-  /// The first run's card, read: it counts as read like a card opened in
-  /// Explore, so the day dealt after it never deals it again.
+  /// A card of the first run's, read: it counts as read like a card opened
+  /// in Explore, so the day dealt after it never deals it again.
   Future<void> readFirstRunCard(String pillId) async {
-    _firstRunCardId = pillId;
+    _firstRunCardIds.add(pillId);
     await markReadElsewhere(pillId);
   }
 
@@ -4772,7 +4975,7 @@ class AppState extends ChangeNotifier {
     if (!opensOn(today) || todayIndex > 0) return;
     if (todaysDeck.any(
       (p) =>
-          p.id != _firstRunCardId &&
+          !_firstRunCardIds.contains(p.id) &&
           (seenIds.contains(p.id) || answers.containsKey(p.id)),
     )) {
       return;
@@ -5051,6 +5254,8 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> _armNow() async {
+    // Which answers are to come to this reader, and on which day.
+    await DailyPlayed.load();
     final List<Reminder> plan = reminderPlan();
     await _arm(plan);
     remindersLive = notificationsOn;
@@ -5075,8 +5280,45 @@ class AppState extends ChangeNotifier {
     await _prefs.setString(_kTrialWarnedAt, at.toUtc().toIso8601String());
   }
 
-  /// How many days ahead the notifications are planned.
+  /// How many days ahead the notifications are planned, and the widgets'
+  /// days with them.
   static const int kPlannedDays = 14;
+
+  /// The notifications' days, as the server may set them (`push.daysAhead`):
+  /// a reader who stays away hears from the app for so many days and then no
+  /// more. Under 14 the last of the lapse's messages is never reached, and
+  /// under 7 the one before it.
+  static const RemoteNumber kPushDaysAhead = RemoteNumber(
+    'push.daysAhead',
+    fallback: kPlannedDays,
+    min: 3,
+    max: 30,
+  );
+
+  /// A second word in the evening of a day whose five are still unread
+  /// (`push.evening`), taken back the moment they are read. Off as built.
+  static const RemoteFlag kEveningFlag = RemoteFlag(
+    'push.evening',
+    fallback: false,
+  );
+
+  /// Its hour (`push.eveningHour`): 20 is 20:30.
+  static const RemoteNumber kEveningHour = RemoteNumber(
+    'push.eveningHour',
+    fallback: 20,
+    min: 17,
+    max: 22,
+  );
+
+  /// How many evenings in a row it comes to a reader who stays away
+  /// (`push.eveningDays`): the first unread day's alone, as built, the
+  /// evening the streak would end on.
+  static const RemoteNumber kEveningDays = RemoteNumber(
+    'push.eveningDays',
+    fallback: 1,
+    min: 1,
+    max: 7,
+  );
 
   /// The fortnight of notifications, each carrying the question of the
   /// day it lands on.
@@ -5101,8 +5343,10 @@ class AppState extends ChangeNotifier {
         : _dateOf(lastCompletionDate);
 
     final plan = <Reminder>[];
+    // Asked for by the first day whose words name it, and once.
+    late final NextStep? step = nextStepOf?.call(this, l);
     if (notificationsOn) {
-      for (var i = 0; i <= kPlannedDays; i++) {
+      for (var i = 0; i <= kPushDaysAhead.value; i++) {
         final day = DateTime(today.year, today.month, today.day + i);
         final at = DateTime(day.year, day.month, day.day, hour, minute);
         if (!at.isAfter(clock)) continue;
@@ -5137,6 +5381,12 @@ class AppState extends ChangeNotifier {
           // who has the nudge on.
           title = l.giftEndsSoon(kGiftNoticeDays);
           gift = true;
+        } else if (DailyPlayed.owedOn(dateKey(day)) case final String asked
+            when NudgeRemote.on('answer')) {
+          // The day the answer to a question they locked one in on comes
+          // out (daily_card_poll.dart).
+          title = l.nudgeAnswerTitle;
+          body = asked;
         } else if (day.weekday == DateTime.monday &&
             gap < 2 &&
             NudgeRemote.on('book')) {
@@ -5161,6 +5411,17 @@ class AppState extends ChangeNotifier {
             dateKey(day),
             l.localeName,
             question: lead.question,
+            special: title != l.nudgeTitle,
+            value: (name) => switch (name) {
+              'step' => step?.step,
+              'chapter' => step?.chapter,
+              'path' => step?.path,
+              'streak' when liveStreak > 0 => '$liveStreak',
+              'read' when seenIds.isNotEmpty => '${seenIds.length}',
+              'days' when completedDates.isNotEmpty =>
+                '${completedDates.length}',
+              _ => null,
+            },
           );
           if (said != null) {
             title = said.title;
@@ -5171,11 +5432,66 @@ class AppState extends ChangeNotifier {
       }
     }
     final Reminder? week = weekGoalNudge(now: clock);
+    plan.addAll(_evenings(lastDone, clock: clock, week: week));
     if (week != null) plan.add(week);
     final Reminder? warning = trialWarning(now: clock);
     if (warning != null) plan.add(warning);
     return plan;
   }
+
+  /// The evenings a day's five are said to be still open on
+  /// ([kEveningFlag]): from the day after the last one finished, for
+  /// [kEveningDays], each with the question the day would open on. Never
+  /// within two hours of the reader's own hour, nor on the evening the week
+  /// has its word ([week]); and none before a first day is finished.
+  ///
+  /// With the days ahead at their most and the evenings too, a plan is
+  /// forty: iOS keeps the sixty-four soonest and drops the rest unsaid.
+  List<Reminder> _evenings(
+    DateTime? lastDone, {
+    required DateTime clock,
+    required Reminder? week,
+  }) {
+    if (lastDone == null || !notificationsOn || !kEveningFlag.on(_here)) {
+      return const [];
+    }
+    final (int hour, int minute) = _notifyClock;
+    final int evening = kEveningHour.value * 60 + 30;
+    if ((evening - hour * 60 - minute).abs() < 120) return const [];
+    final List<Reminder> out = [];
+    for (int gap = 1; gap <= kEveningDays.value; gap++) {
+      final DateTime day = dayShift(lastDone, gap);
+      final int ahead = daysBetween(today, day);
+      if (ahead < 0) continue;
+      final DateTime at = DateTime(
+        day.year,
+        day.month,
+        day.day,
+        kEveningHour.value,
+        30,
+      );
+      if (!at.isAfter(clock)) continue;
+      if (week != null && dateKey(week.when) == dateKey(day)) continue;
+      // Today's own, with some of it read, by the next card to read.
+      final Pill lead = ahead == 0
+          ? todaysDeck.skip(todayIndex).where((p) => !p.isAboutAPlace)
+                    .firstOrNull ??
+                leadOn(day)
+          : leadOn(day);
+      out.add(
+        Reminder(
+          id: kEveningId + ahead,
+          when: at,
+          title: _strings.nudgeEveningTitle,
+          body: lead.question,
+        ),
+      );
+    }
+    return out;
+  }
+
+  /// The first slot of the evenings' words, one for each day ahead.
+  static const int kEveningId = 200;
 
   /// The reader's hour, as numbers.
   (int, int) get _notifyClock => _clockOf(notifyTime);
@@ -5389,24 +5705,27 @@ class AppState extends ChangeNotifier {
   /// changed: at launch, on coming back, after every card, and on leaving.
   ///
   /// Every widget is cards, and every card on one opens that card: one of
-  /// today's five, or one of today's shelf at the top of Explore, the same
-  /// for everybody. So each card goes over with its id, and the widget
-  /// draws it the way the app does — the subject's colour for a ground, the
-  /// subject as an eyebrow, the question set large — with every line
-  /// already in the reader's language, since the widget has no translations
-  /// of its own.
+  /// today's five, or one of the day's cards from Explore, the same for
+  /// everybody. So each card goes over with its id, and the widget draws it
+  /// the way the app does — the subject's colour for a ground, its mark and
+  /// its name over the question, a hard card dark and ringed — with every
+  /// line already in the reader's language, since the widget has no
+  /// translations of its own.
   ///
   /// Today's card is the next of the five to read, which is the card Today
-  /// opens on; once they are read, the widget turns to today's shelf. Each
-  /// of the next fourteen mornings goes over too — the card it opens on and
-  /// its shelf — so the widgets turn over at midnight on their own, and go
-  /// quiet after a fortnight rather than lying. Nothing about the reader
-  /// beyond the streak: the widget is on the home screen, where anyone can
-  /// read it. So no card about where the reader lives is ever handed over:
-  /// it would say where their home is to anyone who picked up the phone.
-  /// The five widget shows the day's others, and the card it would have
-  /// opened on gives way to the next.
-  Map<String, Object?> homeWidgetData() {
+  /// opens on; once they are read, the widget turns to Explore's. Each of
+  /// the next fourteen mornings goes over too — its five, the one it opens
+  /// on, and its cards from Explore — so the widgets turn over at midnight
+  /// on their own, and go quiet after a fortnight rather than lying. Nothing
+  /// about the reader beyond the streak: the widget is on the home screen,
+  /// where anyone can read it. So no card about where the reader lives is
+  /// ever handed over: it would say where their home is to anyone who picked
+  /// up the phone. The five widget shows the day's others, and the card it
+  /// would have opened on gives way to the next.
+  ///
+  /// In the phone's own words, or in [words], for whoever draws a widget as
+  /// it is in another language.
+  Map<String, Object?> homeWidgetData({AppLocalizations? words}) {
     // The card the widget shows today: the next to read, or, the five read,
     // the one the morning opened on, for a widget with no shelf to turn to.
     final bool fiveRead = todayIndex >= todaysDeck.length;
@@ -5418,41 +5737,69 @@ class AppState extends ChangeNotifier {
                   .firstOrNull ??
               leadOn(today);
     final List<Pill> tomorrows = tomorrowsDeck;
+    final AppLocalizations l = words ?? _strings;
+
+    // A card as the widgets draw one: its subject's name as the reader
+    // reads it, and as the bank files it, which finds its mark.
+    Map<String, Object> drawn(Pill p) => {
+      'id': p.id,
+      'topic': l.subjectOf(p.topic),
+      'subject': p.topic,
+      'color': hexOf(p.color),
+      'ink': hexOf(p.ink),
+      'question': p.question,
+      if (hardOnWidget(p)) 'hard': true,
+    };
+
+    // A day's five in the order they are read, less a card about home.
+    List<Map<String, Object>> five(List<Pill> deck, int read) => [
+      for (final (int i, Pill p) in deck.indexed)
+        if (!p.isAboutAPlace) {...drawn(p), 'read': i < read},
+    ];
 
     final ahead = <String, String>{};
     final aheadId = <String, String>{};
     final aheadTopic = <String, String>{};
+    final aheadSubject = <String, String>{};
     final aheadColor = <String, String>{};
     final aheadInk = <String, String>{};
+    final aheadHard = <String, String>{};
+    final fiveAhead = <String, String>{};
     final shelf = <String, String>{};
+    List<Pill> before = const [];
     for (var i = 0; i <= kPlannedDays; i++) {
       final day = DateTime(today.year, today.month, today.day + i);
+      final List<Pill> deck = i == 0
+          ? todaysDeck
+          : i == 1
+          ? tomorrows
+          : _deckAhead(day);
       // Each later morning by the card it opens on — the first of its five,
       // which is what the deck will show — so a tap on it lands on it.
       final Pill opens = i == 0
           ? card
-          : (i == 1 ? tomorrows : _deckAhead(day))
-                    .where((p) => !p.isAboutAPlace)
-                    .firstOrNull ??
-                leadOn(day);
+          : deck.where((p) => !p.isAboutAPlace).firstOrNull ?? leadOn(day);
       final String key = dateKey(day);
       ahead[key] = opens.question;
       aheadId[key] = opens.id;
-      aheadTopic[key] = opens.topic;
+      aheadTopic[key] = l.subjectOf(opens.topic);
+      aheadSubject[key] = opens.topic;
       aheadColor[key] = hexOf(opens.color);
       aheadInk[key] = hexOf(opens.ink);
+      if (hardOnWidget(opens)) aheadHard[key] = '1';
+      // And by its whole five, so the five widget has each new day's cards
+      // at midnight without the app.
+      if (i > 0) fiveAhead[key] = jsonEncode(five(deck, 0));
+      // Explore's widget stands on the same home screen as the five's: never
+      // one of that day's five, nor of the evening before's.
+      final Set<String> beside = {
+        for (final Pill p in [...deck, ...before]) p.id,
+      };
       shelf[key] = jsonEncode([
-        for (final Pill p in widgetShelfOn(day))
-          {
-            'id': p.id,
-            'topic': p.topic,
-            'color': hexOf(p.color),
-            'ink': hexOf(p.ink),
-            'question': p.question,
-          },
+        for (final Pill p in widgetShelfOn(day, beside: beside)) drawn(p),
       ]);
+      before = deck;
     }
-    final AppLocalizations l = _strings;
 
     // The streak widget's week: the last seven days, oldest first, as a
     // row of 1s and 0s for read through or not, and each day's initial in
@@ -5471,21 +5818,6 @@ class AppState extends ChangeNotifier {
       weekLabels.add(initials[day.weekday % 7]);
     }
 
-    // Today's five in the order they are read, and tomorrow's, so the five
-    // widget has the new day's cards at midnight without the app — each
-    // with its id, so a tap opens it, and its question, for the large one.
-    List<Map<String, Object>> five(List<Pill> deck, int read) => [
-      for (final (int i, Pill p) in deck.indexed)
-        if (!p.isAboutAPlace)
-          {
-            'id': p.id,
-            'topic': p.topic,
-            'color': hexOf(p.color),
-            'ink': hexOf(p.ink),
-            'read': i < read,
-            'question': p.question,
-          },
-    ];
     final int readToday = todayIndex.clamp(0, todaysDeck.length);
     // The widget says all five are read once every card it shows is. On a
     // day whose card about home is left off, that is not yet the day's
@@ -5495,15 +5827,20 @@ class AppState extends ChangeNotifier {
         readToday < todaysDeck.length &&
         !dayClosed;
 
+    final DateTime? until = streakStandsUntil;
     return {
-      'edition': editionOf(today),
       'date': dateKey(today),
       'cardId': card.id,
       'question': card.question,
-      'topic': card.topic,
+      'topic': l.subjectOf(card.topic),
+      'subject': card.topic,
       'color': hexOf(card.color),
       'ink': hexOf(card.ink),
+      'hard': hardOnWidget(card),
       'streak': liveStreak,
+      // The last day it still stands on by itself, the freezes counted, so
+      // the widget goes on showing it for as long as the app would.
+      'streakUntil': until == null ? '' : dateKey(until),
       'done': dayClosed,
       'footPlain': l.widgetFootPlain,
       'footStreak': l.widgetFootStreak(liveStreak),
@@ -5511,15 +5848,17 @@ class AppState extends ChangeNotifier {
       'ahead': ahead,
       'aheadId': aheadId,
       'aheadTopic': aheadTopic,
+      'aheadSubject': aheadSubject,
       'aheadColor': aheadColor,
       'aheadInk': aheadInk,
-      'streakCaption': l.dayStreakCaps,
+      'aheadHard': aheadHard,
+      'streakTitle': l.widgetStreakTitle,
       'streakText': l.streakDays(liveStreak),
       'streakStart': l.widgetStreakStart,
       'weekDone': week.toString(),
       'weekLabels': jsonEncode(weekLabels),
       'fiveJson': jsonEncode(five(todaysDeck, readToday)),
-      'fiveTomorrowJson': jsonEncode(five(tomorrows, 0)),
+      'fiveAhead': fiveAhead,
       'fiveRead': readToday,
       'fiveTitle': l.widgetFiveTitle,
       'fiveReadText': l.widgetFiveRead(readToday),
@@ -5528,49 +5867,40 @@ class AppState extends ChangeNotifier {
       'shelf': shelf,
       'shelfTitle': l.widgetShelfTitle,
       'shelfFrom': l.widgetShelfFrom,
-      'shelfLine': l.sameForEveryone,
+      // The widgets' own sizes and switches, as the server has them.
+      'knobs': WidgetKnobs.json(_here),
     };
   }
 
-  /// How many of today's shelf the widgets are handed: as many as the shelf
-  /// at the top of Explore holds.
+  /// Whether a widget draws [p] as a hard card, dark and ringed in its
+  /// colour, as the app does (HardRing), while the server has it so.
+  bool hardOnWidget(Pill p) =>
+      p.difficulty == Difficulty.hard &&
+      WidgetKnobs.kHard.on(_here) &&
+      DebugLooks.hardCardsPicked == HardCardLook.ringed;
+
+  /// How many of a day's cards from Explore the widgets are handed: enough
+  /// for a day of turns.
   static const int kWidgetShelf = 8;
 
-  /// Today's shelf on [day] as the widgets show it: the cards at the top of
-  /// Explore, the same for everybody — the server's for today when it has
-  /// answered, and otherwise the phone's own pick, which is the server's
-  /// too, from the same bank — less what this reader has read, so the
-  /// widget always has something new to offer.
-  List<Pill> widgetShelfOn(DateTime day) {
-    final ServedExplore? served = Served.instance.lastExplore;
-    final List<Pill> picked =
-        dateKey(day) == dateKey(today) &&
-            served != null &&
-            served.today.isNotEmpty
-        ? served.today
-        : _pickedOn(day);
-    return [
-      for (final Pill p in picked)
-        if (!seenIds.contains(p.id) && !p.isAboutAPlace) p,
-    ].take(kWidgetShelf).toList();
-  }
-
-  /// The phone's pick of a day's shelf, kept for as long as the bank it was
-  /// picked from: picking sorts the whole bank, and the widgets are handed
-  /// a fortnight of shelves after every card.
-  final Map<String, List<Pill>> _picked = {};
-  BankBundle? _pickedFrom;
-
-  List<Pill> _pickedOn(DateTime day) {
-    if (!identical(_pickedFrom, PillBank.current) || _picked.length > 40) {
-      _picked.clear();
-      _pickedFrom = PillBank.current;
-    }
-    return _picked.putIfAbsent(
-      daySeed(day),
-      () => pickedPills(seed: daySeed(day), count: 60),
-    );
-  }
+  /// Explore's cards of [day] as the widgets show them, the same for
+  /// everybody and other ones every day of a fortnight ([wheelOn]), less what
+  /// this reader has read, so the widget always has something new to offer.
+  /// None that says where the reader lives, and none for grown-ups only: a
+  /// home screen is seen by whoever is near it. None of those [beside] it,
+  /// on the other widgets.
+  List<Pill> widgetShelfOn(DateTime day, {Set<String> beside = const {}}) =>
+      wheelOn(
+        day,
+        many: kWidgetShelf,
+        loved: WidgetKnobs.kLoved.value,
+        named: WidgetKnobs.kCards.value,
+        left: (p) =>
+            seenIds.contains(p.id) ||
+            beside.contains(p.id) ||
+            p.isAboutAPlace ||
+            p.mature,
+      );
 
   /// The five a later morning will deal, as far as tonight can tell
   /// ([_dayToCome]).
@@ -5862,7 +6192,7 @@ class AppState extends ChangeNotifier {
     String by = 'start reading',
   }) async {
     final List<String> before = lovedTopics;
-    lovedTopics = _keptLoves(keys);
+    lovedTopics = _keptLoves(keys, most: kLovesMost.value);
     // Skipped a moment ago, and now loved: back in the mix.
     if (lovedTopics.any(_skipped.containsKey)) {
       await setSkips(_skipped.keys.toList(), by: 'loved');
@@ -5879,13 +6209,17 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// [keys] as loves: subjects the app has, each once, at most three.
-  static List<String> _keptLoves(Iterable<String> keys) => List.unmodifiable(
-    <String>{
-      for (final String k in keys)
-        if (kTopics.containsKey(k) && k != 'thinking') k,
-    }.take(kMostLoved),
-  );
+  /// [keys] as loves: subjects the app has, each once, and at most [most]:
+  /// the server's number where the reader is picking, and the greatest it
+  /// can be where they are read back, so that bringing it down forgets
+  /// nothing a reader said.
+  static List<String> _keptLoves(Iterable<String> keys, {int? most}) =>
+      List.unmodifiable(
+        <String>{
+          for (final String k in keys)
+            if (kTopics.containsKey(k) && k != 'thinking') k,
+        }.take(most ?? kLovesMost.max),
+      );
 
   /// The figures of Your journey just seen, written over what was seen of
   /// them before, and today as the day they were.
@@ -5922,7 +6256,7 @@ class AppState extends ChangeNotifier {
   /// Unlocks the Astute+ screens locally. No billing is wired up, so this
   /// only flips a stored flag — the paywall says as much when it calls it.
   Future<void> startPlusTrial() async {
-    _paid = true;
+    _paid = _heldPlus = true;
     Trace.instance.plus = true;
     await _prefs.setBool(_kPlus, true);
     // Said to the server now, not with the next things read: it is what
@@ -5940,6 +6274,10 @@ class AppState extends ChangeNotifier {
   Future<void> applyEntitlement(bool active) async {
     if (_paid == active) return;
     _paid = active;
+    if (!_heldPlus) {
+      _heldPlus = true;
+      unawaited(_prefs.setBool(_kHeldPlus, true));
+    }
     // Astute+ as the reader has it, which a gift still running keeps on.
     Trace.instance.plus = isPlus;
     await _prefs.setBool(_kPlus, active);
@@ -6002,6 +6340,13 @@ class AppState extends ChangeNotifier {
     await _prefs.setString(_kGiftEndShownOn, giftEndShownOn!);
   }
 
+  /// Notes that the end of the store's free days was said, for the ones that
+  /// ended on [ends].
+  Future<void> notedTrialEnd(DateTime ends) async {
+    trialEndShownFor = dateKey(ends);
+    await _prefs.setString(_kTrialEndShownFor, trialEndShownFor!);
+  }
+
   /// Wipes local state — used by "Sign out" on the profile.
   Future<void> signOut() async {
     // Said before the wipe, while there is still a streak to report losing.
@@ -6027,6 +6372,10 @@ class AppState extends ChangeNotifier {
     // And that this phone gave its gift: the gift was the reader's and goes
     // with them, but signing out and starting again is not a second one.
     if (giftGiven) await _prefs.setBool(_kGiftGiven, true);
+    // The store's free days are the phone's store account's, whoever reads.
+    final String? trialEnd = trialEndShownFor;
+    if (trialEnd != null) await _prefs.setString(_kTrialEndShownFor, trialEnd);
+    if (_heldPlus) await _prefs.setBool(_kHeldPlus, true);
     // So do the looks the developer tools are trying on this phone.
     await DebugLooks.keep(_prefs);
     // And the first run's steps this phone has counted: a reader who signs
@@ -6062,7 +6411,7 @@ class AppState extends ChangeNotifier {
     pickedTopics = kTopicOrder.toSet();
     notificationsOn = true;
     notifyTime = kReminderDefault;
-    freezes = 1;
+    freezes = _firstFreeze;
     frozeOn = null;
     frozeDays = 1;
     jollies = 0;
@@ -6099,6 +6448,7 @@ class AppState extends ChangeNotifier {
     _trialWarnedAt = null;
     reviewAsks = 0;
     reviewAskedOn = null;
+    _askedOn = null;
     accountOffered = false;
     widgetAsked = false;
     firstDayCelebratedOn = null;
@@ -6258,6 +6608,7 @@ class AppState extends ChangeNotifier {
   /// holds back is not waited for.
   bool get shouldAskForReview =>
       _reviewMomentDue &&
+      !askedLately &&
       (pushAsked ||
           pushDeferrals > 0 ||
           !notificationsOn ||
@@ -6271,12 +6622,17 @@ class AppState extends ChangeNotifier {
   /// in all, each at least [kReviewGapDays] after the ask before it.
   bool get _reviewMomentDue {
     if (reviewAsks == 0) return liveStreak >= kReviewStreakKnob.value;
-    if (reviewAsks > kReviewLaterDays.length) return false;
+    final List<int> later = [kReviewLaterKnob.value, kReviewLaterDays.last];
+    if (reviewAsks > later.length) return false;
     final DateTime? last = DateTime.tryParse(reviewAskedOn ?? '');
     if (last != null && daysBetween(last, today) < kReviewGapDays) {
       return false;
     }
-    return completedDates.length >= kReviewLaterDays[reviewAsks - 1];
+    // The finished days a phone keeps stop at the last thirty: past those,
+    // the days with a card read in them are counted too.
+    final int due = later[reviewAsks - 1];
+    if (completedDates.length < math.min(due, 30)) return false;
+    return due <= 30 || {...completedDates, ...readDays.keys}.length >= due;
   }
 
   /// True when the home-screen widget is worth showing of the app's own
@@ -6289,8 +6645,9 @@ class AppState extends ChangeNotifier {
   bool get shouldAskForWidget =>
       kWidgetAskFlag.on(_here) &&
       !widgetAsked &&
+      !askedLately &&
       dayClosed &&
-      completedDates.length >= kWidgetAskDays &&
+      completedDates.length >= kWidgetAskDay.value &&
       !firstOfferRoseToday;
 
   /// The widget's sheet (`widget.ask`), which the server can hold back:
@@ -6304,6 +6661,15 @@ class AppState extends ChangeNotifier {
   /// first day's own questions — the reminder, the account — have had theirs.
   static const int kWidgetAskDays = 2;
 
+  /// The same, as the server may move it (`widgetAsk.day`): no later than
+  /// the thirtieth, the last of the finished days a phone keeps.
+  static const RemoteNumber kWidgetAskDay = RemoteNumber(
+    'widgetAsk.day',
+    fallback: kWidgetAskDays,
+    min: 2,
+    max: 30,
+  );
+
   /// Noted before the sheet is shown, so it is put once whatever happens.
   Future<void> notedWidgetAsked() async {
     widgetAsked = true;
@@ -6312,6 +6678,14 @@ class AppState extends ChangeNotifier {
 
   /// The days read in all at the second and the third ask.
   static const List<int> kReviewLaterDays = [30, 100];
+
+  /// The second's, as the server may move it (`review.laterDay`).
+  static const RemoteNumber kReviewLaterKnob = RemoteNumber(
+    'review.laterDay',
+    fallback: 30,
+    min: 14,
+    max: 99,
+  );
 
   /// The least time between two asks.
   static const int kReviewGapDays = 30;
@@ -6357,9 +6731,23 @@ class AppState extends ChangeNotifier {
   /// ([firstOfferRoseToday]).
   bool get shouldOfferAccount =>
       !accountOffered &&
+      !askedLately &&
       cameBack &&
+      (kAccountOfferDay.value <= 2 ||
+          completedDates.length >= kAccountOfferDay.value) &&
       !firstOfferRoseToday &&
       kAccountOfferFlag.on(_here);
+
+  /// The finished day the account is offered at the end of
+  /// (`account.offerDay`): 2, as built, is the first the reader came back
+  /// for, whether or not they had finished the one before it. No later than
+  /// the thirtieth, the last of the finished days a phone keeps.
+  static const RemoteNumber kAccountOfferDay = RemoteNumber(
+    'account.offerDay',
+    fallback: 2,
+    min: 2,
+    max: 30,
+  );
 
   /// The account's sheet, held back from the server (`account.offer`) —
   /// for a day the sign-in itself is down, say. On as built.
@@ -6402,6 +6790,61 @@ class AppState extends ChangeNotifier {
     pushTokens = [...pushTokens, token];
     await _prefs.setStringList(_kPushTokens, pushTokens);
     notifyListeners();
+  }
+
+  // ── The days between two questions ────────────────────────────────────
+
+  /// The least days from one sheet the app raises by itself to the next
+  /// (`asks.gapDays`): 0, as built, where one a sitting is all it keeps to.
+  /// It holds back the account, the place, the widget, the store's rating
+  /// and What you want to learn. The reminder's sheet has days of its own
+  /// (`push.askGapDays`) and counts as one of them once it is put; Sunday's
+  /// week and a new version's window ask nothing and wait for nobody.
+  static const RemoteNumber kAsksGap = RemoteNumber(
+    'asks.gapDays',
+    fallback: 0,
+    min: 0,
+    max: 14,
+  );
+
+  /// The beat between a sheet's moment arriving and the sheet rising
+  /// (`asks.waitMs`), so what the reader just did lands first.
+  static const RemoteNumber kAsksWait = RemoteNumber(
+    'asks.waitMs',
+    fallback: 1500,
+    min: 500,
+    max: 10000,
+  );
+
+  /// The beat between the finished day's shelf landing and what rises over
+  /// it once: a level, the first week's page, the streak's moment
+  /// (`done.momentMs`).
+  static const RemoteNumber kDoneMoment = RemoteNumber(
+    'done.momentMs',
+    fallback: 650,
+    min: 0,
+    max: 5000,
+  );
+
+  /// How long a sheet waits, in milliseconds: never less than half a second
+  /// after a moment would have risen, which it would otherwise shut out.
+  static int get asksWaitMs =>
+      math.max(kAsksWait.value, kDoneMoment.value + 500);
+
+  /// The day a sheet of the app's own was last put, as a date key.
+  String? _askedOn;
+
+  /// Whether one was put too few days ago for another ([kAsksGap]).
+  bool get askedLately {
+    final int gap = kAsksGap.value;
+    final DateTime? last = gap > 0 ? _dateOf(_askedOn) : null;
+    return last != null && daysBetween(last, today) < gap;
+  }
+
+  /// Notes that one is being put, by any of the sheets (main.dart).
+  Future<void> notedAsk() async {
+    _askedOn = dateKey(today);
+    await _prefs.setString(_kAskedOn, _askedOn!);
   }
 
   // ── Where the reader lives ────────────────────────────────────────────
@@ -6472,7 +6915,7 @@ class AppState extends ChangeNotifier {
   bool get shouldAskForPlace {
     if (place != null || locationPermission != kLocationNotAsked) return false;
     if (!kPlaceAskFlag.on(_here)) return false;
-    if (firstOfferRoseToday) return false;
+    if (firstOfferRoseToday || askedLately) return false;
     final int days = completedDates.length;
     if (placeAsks == 0) return days >= kPlaceFirstAskKnob.value;
     if (placeAsks >= kPlaceAsksAllowed) return false;

@@ -89,7 +89,7 @@ class SeenLevels {
     if (s == null || !context.mounted) return;
     await mark(s);
     if (!context.mounted) return;
-    await Navigator.of(context).push(PageRouteBuilder<void>(
+    await Navigator.of(context).push(AstuteRouteBuilder<void>(
       opaque: true,
       transitionDuration: const Duration(milliseconds: 420),
       pageBuilder: (_, _, _) => LevelUpScreen(
@@ -164,12 +164,15 @@ List<Pill> lastReadOf(AppState app, String subject, int most) {
 /// A tap takes it straight to the strike. Redrawn on 22 December 2026: the
 /// papers were a painting that never moved, and the screen rose for every
 /// small level.
-class LevelUpScreen extends StatefulWidget {
+class LevelUpScreen extends StatefulWidget implements NamedScreen {
   const LevelUpScreen({super.key, required this.level, this.cards = const []});
   final SubjectLevel level;
 
   /// The reader's cards of it, the latest first.
   final List<Pill> cards;
+
+  @override
+  String get screenName => 'level up';
 
   @override
   State<LevelUpScreen> createState() => _LevelUpScreenState();
@@ -382,13 +385,13 @@ class _LevelUpScreenState extends State<LevelUpScreen>
                             ),
                           ),
                         ),
-                        const SizedBox(height: 2),
+                        const Gap(2),
                         _lit(
                           _strikes + 0.1,
                           hue,
                           FittedBox(
                             fit: BoxFit.scaleDown,
-                            child: Padding(
+                            child: Pad(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 6,
                               ),
@@ -404,7 +407,7 @@ class _LevelUpScreenState extends State<LevelUpScreen>
                             ),
                           ),
                         ),
-                        const SizedBox(height: 6),
+                        const Gap(6),
                         _rising(
                           _strikes + 0.45,
                           Text(
@@ -448,7 +451,7 @@ class _LevelUpScreenState extends State<LevelUpScreen>
     final Widget face = RepaintBoundary(
       child: DecoratedBox(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: rounded(18),
           boxShadow: const [
             BoxShadow(
               color: Color(0x80000000),
@@ -505,12 +508,12 @@ class _LevelUpScreenState extends State<LevelUpScreen>
     return Row(
       children: [
         for (int i = 0; i < 5; i++) ...[
-          if (i > 0) const SizedBox(width: 6),
+          if (i > 0) const Gap.across(6),
           Expanded(
             child: Column(
               children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(3),
+                  borderRadius: rounded(3),
                   child: SizedBox(
                     height: 6,
                     child: LinearProgressIndicator(
@@ -520,7 +523,7 @@ class _LevelUpScreenState extends State<LevelUpScreen>
                     ),
                   ),
                 ),
-                const SizedBox(height: 8),
+                const Gap(8),
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(
@@ -547,11 +550,14 @@ class _LevelUpScreenState extends State<LevelUpScreen>
 
 /// A subject's levels as a road: the passed ones ticked, the current one
 /// with its ring, the next three ahead. Over a survey-map ground.
-class SubjectPathScreen extends StatelessWidget {
+class SubjectPathScreen extends StatelessWidget implements NamedScreen {
   const SubjectPathScreen({super.key, required this.app, required this.subject, this.onRead});
   final AppState app;
   final String subject;
   final VoidCallback? onRead;
+
+  @override
+  String get screenName => 'subject levels';
 
   @override
   Widget build(BuildContext context) {
@@ -584,22 +590,22 @@ class SubjectPathScreen extends StatelessWidget {
           Positioned.fill(child: CustomPaint(painter: _Road([for (int i = 0; i < stops.length; i++) at(i)], hue, off, doneUntil, dark))),
           for (int i = 0; i < stops.length; i++) _node(context, at(i), stops[i], s, t, off, W),
           SafeArea(
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsets.fromLTRB(24, 10, 24, 12),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 GestureDetector(
                   onTap: () => Navigator.of(context).maybePop(),
-                  child: Padding(padding: const EdgeInsets.all(4), child: Icon(Icons.arrow_back_ios_new_rounded, size: 20, color: p.ink)),
+                  child: Pad(padding: const EdgeInsets.all(4), child: Icon(Icons.arrow_back_ios_new_rounded, size: 20, color: p.ink)),
                 ),
-                const SizedBox(height: 18),
+                const Gap(18),
                 Row(children: [
                   SubjectIcon(subject: t.name, size: 18, ink: legibleOn(hue, top)),
-                  const SizedBox(width: 8),
+                  const Gap.across(8),
                   Text(name, style: AppText.body(size: 15, weight: FontWeight.w700, color: legibleOn(hue, top))),
                 ]),
-                const SizedBox(height: 2),
+                const Gap(2),
                 Text(tierName(context, cur), style: AppText.display(size: 44, height: 1.05, spacing: -1.2, color: p.ink)),
-                const SizedBox(height: 4),
+                const Gap(4),
                 Text(l.nPillsRead(s.read), style: AppText.body(size: 15, color: p.inkMuted)),
                 const Spacer(),
                 if (onRead != null)
@@ -646,7 +652,7 @@ class SubjectPathScreen extends StatelessWidget {
       top: at.dy - nd / 2,
       child: Row(mainAxisSize: MainAxisSize.min, textDirection: right ? TextDirection.ltr : TextDirection.rtl, children: [
         node,
-        const SizedBox(width: 12),
+        const Gap.across(12),
         Column(crossAxisAlignment: right ? CrossAxisAlignment.start : CrossAxisAlignment.end, mainAxisSize: MainAxisSize.min, children: [
           Text(tierName(context, lv), style: AppText.display(size: state == 2 ? 22 : 17, color: state == 0 ? p.inkMuted : p.ink)),
           if (state == 1) Text(l.subjLevelDone, style: AppText.body(size: 13, color: p.inkMuted)),

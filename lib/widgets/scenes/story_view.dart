@@ -426,7 +426,7 @@ class _StorySceneViewState extends State<StorySceneView>
                 children: [
                   Text(hint, textScaler: _scaler, style: _Plan.hintStyle(ink)),
                   if (_at < s.askAt) ...[
-                    const SizedBox(width: 8),
+                    const Gap.across(8),
                     CustomPaint(
                       size: const Size(22, 12),
                       painter: _ArrowPainter(ink),
@@ -682,14 +682,14 @@ class _StorySceneViewState extends State<StorySceneView>
           child: AnimatedContainer(
             duration: calm ? Duration.zero : const Duration(milliseconds: 200),
             curve: Curves.easeOutCubic,
-            padding: const EdgeInsets.symmetric(horizontal: 18),
+            padding: margins(context, const EdgeInsets.symmetric(horizontal: 18)),
             decoration: BoxDecoration(
               color: mine
                   ? ink
                   : ink.withValues(
                       alpha: pressed ? 0.26 : (_pick == null ? 0.13 : 0.07),
                     ),
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: rounded(18),
             ),
             child: Row(
               children: [
@@ -740,15 +740,15 @@ class _StorySceneViewState extends State<StorySceneView>
       children: [
         Container(
           height: _scaler.scale(22),
-          padding: const EdgeInsets.symmetric(horizontal: 9),
+          padding: margins(context, const EdgeInsets.symmetric(horizontal: 9)),
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: ink,
-            borderRadius: BorderRadius.circular(_scaler.scale(11)),
+            borderRadius: rounded(_scaler.scale(11)),
           ),
           child: Text(you, textScaler: _scaler, style: _Plan.youStyle(ground)),
         ),
-        const SizedBox(width: 10),
+        const Gap.across(10),
         Flexible(
           child: Text(
             _s.options[_pick!],
@@ -763,7 +763,7 @@ class _StorySceneViewState extends State<StorySceneView>
                 ),
           ),
         ),
-        const SizedBox(width: 8),
+        const Gap.across(8),
         CustomPaint(
           size: const Size(16, 16),
           painter: _MarkPainter(ink, right: right),

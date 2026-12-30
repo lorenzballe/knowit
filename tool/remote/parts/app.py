@@ -33,6 +33,7 @@ import datetime
 import json
 import re
 from pathlib import Path
+from urllib.parse import urlparse
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent.parent
@@ -41,7 +42,9 @@ SERVER_KNOBS = HERE / "server_knobs.json"
 LANGUAGES = sorted(p.stem[len("app_"):] for p in (ROOT / "lib" / "l10n").glob("app_*.arb"))
 
 PARTS = ("gate", "flags", "tunables", "experiments")
-GATE_KEYS = ("minBuild", "blocked", "suggestBuild", "pause", "message")
+GATE_KEYS = (
+    "minBuild", "blocked", "suggestBuild", "again", "times", "pause", "title", "message", "news", "picture",
+)
 PAUSE_KEYS = ("on", "audience")
 FLAG_KEYS = ("on", "audience")
 EXPERIMENT_KEYS = ("variants", "weights", "audience")
@@ -56,10 +59,24 @@ PLATFORMS = ("ios", "android", "web")
 # screen should be a different screen.
 MESSAGE_MAX = 300
 
+# The window's title, and what the new version brings: three lines, each a
+# few strong words and a quieter line on them (lib/remote/gate.dart).
+TITLE_MAX = 60
+NEWS_MAX = 3
+NEWS_TITLE_MAX = 60
+NEWS_LINE_MAX = 120
+# And the picture at its head, in bytes.
+PICTURE_MOST = 400_000
+
 AUDIENCE_KEYS = (
     "platforms", "minBuild", "maxBuild", "languages", "plus", "trial", "minDays", "maxDays",
     "from", "until", "weekdays", "hours", "rollout", "salt", "all", "any", "not",
+    "gift", "lapsed", "doneToday", "freeLeft", "doneDays", "streak", "read",
+    "joinedFrom", "joinedBefore",
 )
+# What the app counts of its reader, and the most each can be: at least so
+# many, `3`, or from so many to so many, `[3, 7]`.
+COUNTED = {"freeLeft": 90, "doneDays": 30, "streak": 3650, "read": 10000}
 
 _TIME = re.compile(r"^(\d{2}):(\d{2})$")
 
@@ -116,6 +133,24 @@ def _day(value) -> datetime.date | None:
         return None
 
 
+def our_picture(value, where: str) -> list[str]:
+    """The problems with a picture a window shows at its head: one of our own
+    site's, that is there, and small enough to come before the window does
+    (four seconds at the most, PictureScene.ready). The deploy puts web/ and
+    site/ at the site's root (.github/workflows/deploy.yml)."""
+    u = urlparse(value) if isinstance(value, str) else None
+    if u is None or u.scheme != "https" or u.netloc not in ("astutetheapp.com", "www.astutetheapp.com"):
+        return [f"{where}: is a picture of our own site, https://astutetheapp.com/…"]
+    path = u.path.lstrip("/")
+    found = [f for f in (ROOT / "web" / path, ROOT / "site" / path) if path and ".." not in path and f.is_file()]
+    if not found:
+        return [f"{where}: /{path} is not on the site; put it in web/remote/pictures/, "
+                "and name it https://astutetheapp.com/remote/pictures/…"]
+    if found[0].stat().st_size > PICTURE_MOST:
+        return [f"{where}: /{path} weighs {found[0].stat().st_size // 1000} KB, {PICTURE_MOST // 1000} at the most"]
+    return []
+
+
 def check_audience(rule, where: str) -> list[str]:
     """The problems with an audience: keys the app knows (Audience.allows in
     lib/remote/remote.dart), each holding what it asks for."""
@@ -143,7 +178,14 @@ def check_audience(rule, where: str) -> list[str]:
         elif key == "trial":
             if not isinstance(value, bool):
                 problems.append(f"{at}: is true (Astute+ on a trial or a gift) or false (everybody else)")
-        elif key in ("from", "until"):
+        elif key in ("gift", "lapsed", "doneToday"):
+            if not isinstance(value, bool):
+                problems.append(f"{at}: is true or false")
+        elif key in COUNTED:
+            ends = value if isinstance(value, list) else [value]
+            if not 1 <= len(ends) <= 2 or any(not _whole(n) or not 0 <= n <= COUNTED[key] for n in ends) or ends != sorted(ends):
+                problems.append(f"{at}: is the least there are, or [the least, the most], 0 to {COUNTED[key]}")
+        elif key in ("from", "until", "joinedFrom", "joinedBefore"):
             if _day(value) is None:
                 problems.append(f"{at}: is a date, like \"2026-10-20\"")
         elif key == "weekdays":
@@ -177,6 +219,9 @@ def check_audience(rule, where: str) -> list[str]:
     start, end = _day(rule.get("from")), _day(rule.get("until"))
     if start and end and start > end:
         problems.append(f"{where}: from {rule['from']} is after until {rule['until']}, so nobody is in it")
+    first, before = _day(rule.get("joinedFrom")), _day(rule.get("joinedBefore"))
+    if first and before and first >= before:
+        problems.append(f"{where}: joinedFrom {rule['joinedFrom']} is not before joinedBefore {rule['joinedBefore']}, so nobody is in it")
     return problems
 
 
@@ -242,30 +287,60 @@ def check_gate(gate) -> list[str]:
             if not isinstance(pause.get("on"), bool):
                 problems.append("gate.pause.on: is true or false")
             problems += check_audience(pause.get("audience"), "gate.pause.audience")
-    if "message" in gate:
-        message = gate["message"]
-        if not isinstance(message, dict):
-            problems.append("gate.message: is the words per screen and language, like {\"pause\": {\"en\": \"…\"}}")
+    for key, most in (("title", TITLE_MAX), ("message", MESSAGE_MAX)):
+        if key not in gate:
+            continue
+        said = gate[key]
+        if not isinstance(said, dict):
+            problems.append(f"gate.{key}: is the words per screen and language, like {{\"pause\": {{\"en\": \"…\"}}}}")
+            continue
+        for screen, words in said.items():
+            where = f"gate.{key}.{screen}"
+            if screen not in SCREENS:
+                problems.append(f"{where}: is not one of the gate's screens ({_listed(SCREENS)})")
+                continue
+            _by_language(words, where, most, problems)
+    for key, least, most in (("again", 1, 90), ("times", 1, 20)):
+        if key in gate and (not _whole(gate[key]) or not least <= gate[key] <= most):
+            problems.append(f"gate.{key}: is a whole number from {least} to {most}")
+    if "news" in gate:
+        news = gate["news"]
+        if not isinstance(news, list) or not news:
+            problems.append("gate.news: is a list of lines, like [{\"title\": {\"en\": \"…\"}, \"line\": {\"en\": \"…\"}}]")
         else:
-            for screen, words in message.items():
-                where = f"gate.message.{screen}"
-                if screen not in SCREENS:
-                    problems.append(f"{where}: is not one of the gate's screens ({_listed(SCREENS)})")
+            if len(news) > NEWS_MAX:
+                problems.append(f"gate.news: has {len(news)} lines; the window holds {NEWS_MAX}")
+            for i, point in enumerate(news):
+                where = f"gate.news[{i}]"
+                if not isinstance(point, dict) or "title" not in point:
+                    problems.append(f"{where}: is {{\"title\": {{\"en\": \"…\"}}}}, with a \"line\" where there is one")
                     continue
-                if not isinstance(words, dict):
-                    problems.append(f"{where}: is the words by language, like {{\"en\": \"…\"}}")
-                    continue
-                for language, text in words.items():
-                    at = f"{where}.{language}"
-                    if language not in LANGUAGES:
-                        problems.append(f"{at}: is not one of the app's languages ({_listed(LANGUAGES)})")
-                    elif not isinstance(text, str) or not text.strip():
-                        problems.append(f"{at}: is empty")
-                    elif len(text) > MESSAGE_MAX:
-                        problems.append(f"{at}: is {len(text)} characters; a screen's line takes {MESSAGE_MAX} at most")
-                    elif "{" in text or "}" in text:
-                        problems.append(f"{at}: is said as it is written, so a brace would show")
+                problems += [f"{where}: {k!r} is not part of a line (title, line)" for k in point if k not in ("title", "line")]
+                _by_language(point["title"], f"{where}.title", NEWS_TITLE_MAX, problems, english=True)
+                if "line" in point:
+                    _by_language(point["line"], f"{where}.line", NEWS_LINE_MAX, problems, english=True)
+    if "picture" in gate:
+        problems += our_picture(gate["picture"], "gate.picture")
     return problems
+
+
+def _by_language(words, where: str, most: int, problems: list[str], english: bool = False) -> None:
+    """Words the gate says as they are written, one text for each language."""
+    if not isinstance(words, dict):
+        problems.append(f"{where}: is the words by language, like {{\"en\": \"…\"}}")
+        return
+    if english and "en" not in words:
+        problems.append(f"{where}: needs English, which every language left out falls back to")
+    for language, text in words.items():
+        at = f"{where}.{language}"
+        if language not in LANGUAGES:
+            problems.append(f"{at}: is not one of the app's languages ({_listed(LANGUAGES)})")
+        elif not isinstance(text, str) or not text.strip():
+            problems.append(f"{at}: is empty")
+        elif len(text) > most:
+            problems.append(f"{at}: is {len(text)} characters; it takes {most} at most")
+        elif "{" in text or "}" in text:
+            problems.append(f"{at}: is said as it is written, so a brace would show")
 
 
 def check_flags(flags, known: dict) -> list[str]:
@@ -321,6 +396,25 @@ def _names_problem(value, spec: dict) -> str | None:
     return None
 
 
+def _parts_problem(value, spec: dict) -> str | None:
+    """The parts of a screen, in the order they stand (RemoteParts): the ones
+    there are, none of them twice unless they repeat, never an empty list,
+    which the app would take for no list at all, and none of the parts the
+    screen cannot do without left out."""
+    of = spec.get("of", spec["default"])
+    if not isinstance(value, list) or not value or any(not isinstance(v, str) for v in value):
+        return f"is a list of the parts to show, in order ({', '.join(of)}); leave the key out for the build's own"
+    strangers = [v for v in value if v not in of]
+    if strangers:
+        return f"{_listed(strangers)}: not one of {', '.join(of)}"
+    if not spec.get("repeats") and len(set(value)) != len(value):
+        return "names one twice"
+    missing = [v for v in spec.get("always", []) if v not in value]
+    if missing:
+        return f"leaves out {', '.join(missing)}, which the screen cannot do without"
+    return None
+
+
 CARD_ID = re.compile(r"^[a-z_]+-[a-z0-9-]+$")
 
 
@@ -359,6 +453,10 @@ def check_tunables(tunables, known: dict) -> list[str]:
                 problems.append(f"{where}: {said}")
         elif kind == "names":
             said = _names_problem(value, spec)
+            if said:
+                problems.append(f"{where}: {said}")
+        elif kind == "parts":
+            said = _parts_problem(value, spec)
             if said:
                 problems.append(f"{where}: {said}")
         elif kind == "cards":

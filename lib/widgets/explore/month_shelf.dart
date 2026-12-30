@@ -5,6 +5,7 @@ import '../subject_icon.dart';
 import 'parts.dart';
 import 'section_look.dart';
 import '../card_edge.dart';
+import '../dress.dart' show Gap, margins, Pad;
 
 /// A month of one subject — artboard 131f's bento, with 132b's signature.
 ///
@@ -68,7 +69,7 @@ class MonthShelf extends StatelessWidget {
           child: Column(
             children: [
               for (int k = 0; k < slot.length; k++) ...[
-                if (k > 0) const SizedBox(height: 10),
+                if (k > 0) const Gap(10),
                 Expanded(
                   child: _Small(
                     pill: slot[k],
@@ -78,7 +79,7 @@ class MonthShelf extends StatelessWidget {
                 ),
               ],
               if (slot.length == 1) ...[
-                const SizedBox(height: 10),
+                const Gap(10),
                 const Expanded(child: SizedBox()),
               ],
             ],
@@ -121,7 +122,7 @@ class _Lead extends StatelessWidget {
                 ),
               ),
             ),
-            Padding(
+            Pad(
               padding: const EdgeInsets.all(17),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -131,7 +132,7 @@ class _Lead extends StatelessWidget {
                     trailing: read ? ReadMark(pill: pill) : null,
                   ),
                   Expanded(
-                    child: Padding(
+                    child: Pad(
                       padding: const EdgeInsets.only(top: 12),
                       child: CardQuestion(
                         text: pill.question,
@@ -168,7 +169,7 @@ class _Small extends StatelessWidget {
       onTap: onTap,
       child: Container(
         width: 168 * ShelfScale.of(context),
-        padding: const EdgeInsets.all(13),
+        padding: margins(context, const EdgeInsets.all(13)),
         decoration: cardFace(context, pill.color, radius: 19),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -181,7 +182,7 @@ class _Small extends StatelessWidget {
               ],
             ),
             Expanded(
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.only(top: 8),
                 child: CardQuestion(
                   text: pill.question,

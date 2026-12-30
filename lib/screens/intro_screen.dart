@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
 import '../legal.dart';
+import '../remote/knobs.dart';
 import '../state/debug_looks.dart';
 import '../theme.dart';
 import '../widgets/ambient.dart';
@@ -86,6 +87,17 @@ const int kIntroScenes = 5;
 /// The scene that names the source, under which the way to how the cards
 /// are written stands.
 const int kIntroSourceScene = 3;
+
+/// The scenes after the first, by name and in order (`intro.scenes`): the
+/// twenty subjects, how sure, the source, tomorrow. The first is always the
+/// name over the look's picture, so it is not in the list; and the source's
+/// is always one of them, as the one place in the opening that says the cards
+/// are written with AI.
+const RemoteParts kIntroParts = RemoteParts(
+  'intro.scenes',
+  fallback: ['subjects', 'sure', 'source', 'tomorrow'],
+  always: ['source'],
+);
 
 /// Under the dots: the swipe hint on the first scene and the way to How we
 /// write the cards on the last, with the room a line of either takes in any
@@ -222,13 +234,21 @@ class IntroScreen extends StatefulWidget {
 }
 
 class _IntroScreenState extends State<IntroScreen> {
-  static const int _sceneCount = kIntroScenes;
+  /// The scenes this welcome turns through, each by its number as built: as
+  /// it opened, like the look.
+  late final List<int> _scenes = [
+    0,
+    for (final String name in kIntroParts.value)
+      1 + kIntroParts.fallback.indexOf(name),
+  ];
 
   /// The look, as the welcome opened: one that arrives from the server
   /// while it is up waits for the next welcome rather than redraw this one.
   late final IntroLook _look = widget.look ?? DebugLooks.introShips;
 
-  int _scene = 0;
+  /// Where in [_scenes] the welcome stands, and the scene there.
+  int _at = 0;
+  int get _scene => _scenes[_at];
   double _dragX = 0;
   double _moved = 0;
 
@@ -238,12 +258,13 @@ class _IntroScreenState extends State<IntroScreen> {
   final Stopwatch _sceneClock = Stopwatch()..start();
 
   void _go(int i, {required String by}) {
-    final int to = i % _sceneCount;
+    final int to = i % _scenes.length;
     // The intro, scene by scene: which one was left for which, how, and
-    // after how long, in which look.
+    // after how long, in which look. Each by its number as built, so it is
+    // the same scene in any order.
     Analytics.capture('intro scene changed', {
       'from': _scene + 1,
-      'to': to + 1,
+      'to': _scenes[to] + 1,
       'by': by,
       'ms_on_scene': _sceneClock.elapsedMilliseconds,
       'look': _look.name,
@@ -251,13 +272,13 @@ class _IntroScreenState extends State<IntroScreen> {
     _sceneClock
       ..reset()
       ..start();
-    setState(() => _scene = to);
+    setState(() => _at = to);
   }
 
-  void _next({String by = 'tap'}) => _go(_scene + 1, by: by);
+  void _next({String by = 'tap'}) => _go(_at + 1, by: by);
 
   void _prev() =>
-      _go(_scene == 0 ? _sceneCount - 1 : _scene - 1, by: 'swipe back');
+      _go(_at == 0 ? _scenes.length - 1 : _at - 1, by: 'swipe back');
 
   /// The way on, "Start reading": said with the scene it left from.
   void _start() {
@@ -278,7 +299,7 @@ class _IntroScreenState extends State<IntroScreen> {
       'look': _look.name,
     });
     Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => const HowScreen()));
+        .push(AstuteRoute<void>(builder: (_) => const HowScreen()));
   }
 
   // Nothing of a small player over its foot: a button to go on stands
@@ -335,7 +356,7 @@ class _IntroScreenState extends State<IntroScreen> {
             const Positioned.fill(child: _Scrim()),
 
             SafeArea(
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.fromLTRB(0, kIntroTop, 0, 26),
                 child: LayoutBuilder(
                   builder: (context, page) => Column(
@@ -382,7 +403,7 @@ class _IntroScreenState extends State<IntroScreen> {
                                 ? 0
                                 : fits;
                             final List<Widget> words = [
-                              Padding(
+                              Pad(
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: kIntroSide,
                                 ),
@@ -401,8 +422,8 @@ class _IntroScreenState extends State<IntroScreen> {
                               const SizedBox(height: kIntroDotsGap),
                               _Dots(
                                 key: const ValueKey('intro-dots'),
-                                count: _sceneCount,
-                                active: _scene,
+                                count: _scenes.length,
+                                active: _at,
                                 onTap: (i) => _go(i, by: 'dot'),
                               ),
                               // Under the dots, one line: on the first scene
@@ -421,7 +442,7 @@ class _IntroScreenState extends State<IntroScreen> {
                                         duration: const Duration(
                                           milliseconds: 350,
                                         ),
-                                        child: Padding(
+                                        child: Pad(
                                           padding: const EdgeInsets.only(
                                             top: 6,
                                           ),
@@ -504,7 +525,7 @@ class _IntroScreenState extends State<IntroScreen> {
                           maxHeight: page.maxHeight * 0.75,
                         ),
                         child: SingleChildScrollView(
-                          child: Padding(
+                          child: Pad(
                             padding: const EdgeInsets.symmetric(
                               horizontal: kIntroSide,
                             ),
@@ -658,7 +679,7 @@ class _Dots extends StatelessWidget {
         for (int i = 0; i < count; i++)
           GestureDetector(
             onTap: () => onTap(i),
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 350),
@@ -780,7 +801,7 @@ class _StartBlock extends StatelessWidget {
           label: l.startReading,
           onTap: onStart,
         ),
-        const SizedBox(height: 4),
+        const Gap(4),
         // Quiet, and the whole line is the target: a reader with an
         // account looks for it, and nobody else trips on it.
         Semantics(
@@ -793,7 +814,7 @@ class _StartBlock extends StatelessWidget {
             onTap: onSignIn,
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 44),
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.fromLTRB(0, 10, 0, 8),
                 child: Text.rich(
                   TextSpan(
@@ -854,7 +875,7 @@ class _HowLink extends StatelessWidget {
         key: const ValueKey('intro-how'),
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.only(top: 6),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -876,7 +897,7 @@ class _HowLink extends StatelessWidget {
                       ),
                 ),
               ),
-              const SizedBox(width: 2),
+              const Gap.across(2),
               Icon(Icons.chevron_right_rounded, size: 16, color: ink),
             ],
           ),
@@ -1014,11 +1035,14 @@ class _WhiteButtonState extends State<_WhiteButton> {
             duration: const Duration(milliseconds: 120),
             child: Container(
               constraints: const BoxConstraints(minHeight: 57),
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+              ),
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(15),
+                borderRadius: rounded(15),
               ),
               child: Text(
                 widget.label,

@@ -99,7 +99,7 @@ def app_facts(root: Path = ROOT) -> dict[str, object]:
     def const(rel: str, name: str) -> int:
         return int(re.search(rf"const int {name} = (\d+);", read(rel)).group(1))
 
-    order = re.search(r"const List<String> kTopicOrder = \[(.*?)\];", read("lib/data/topics.dart"), re.S).group(1)
+    order = re.search(r"const List<String> _order = \[(.*?)\];", read("lib/data/topics.dart"), re.S).group(1)
     # Thinking is the app's own voice, not a subject (lib/data/topics.dart):
     # the app counts twenty, beside it.
     subjects = [k for k in re.findall(r"'([a-z_]+)'", order) if k != "thinking"]

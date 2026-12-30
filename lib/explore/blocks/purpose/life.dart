@@ -247,7 +247,7 @@ class LifeShelf extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
+        Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -273,7 +273,7 @@ class LifeShelf extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      const Gap.across(10),
                     ],
                     Expanded(
                       child: Container(
@@ -284,7 +284,7 @@ class LifeShelf extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 9),
+              const Gap(9),
               Semantics(
                 header: true,
                 child: BalancedText(
@@ -301,7 +301,7 @@ class LifeShelf extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         child,
       ],
     );
@@ -386,7 +386,7 @@ class LifeTopicsBlock extends ExploreBlock {
                 },
               ),
               if (cards.isNotEmpty) ...[
-                const SizedBox(height: 12),
+                const Gap(12),
                 SideRow(
                   height: size.height + 4,
                   count: cards.length,
@@ -434,10 +434,10 @@ class TopicPicker extends StatelessWidget {
     final Palette pal = context.p;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
-      padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
+      padding: margins(context, const EdgeInsets.fromLTRB(18, 18, 18, 18)),
       decoration: BoxDecoration(
         color: pal.ink.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: rounded(22),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -452,7 +452,7 @@ class TopicPicker extends StatelessWidget {
               color: pal.ink,
             ),
           ),
-          const SizedBox(height: 10),
+          const Gap(10),
           // Drawn 36 high, as the canvas draws them, in targets 44 high.
           Wrap(
             spacing: 7,
@@ -467,14 +467,17 @@ class TopicPicker extends StatelessWidget {
                     key: ValueKey('life-$name-${on ? 'on' : 'off'}'),
                     behavior: HitTestBehavior.opaque,
                     onTap: () => onPick(name),
-                    child: Padding(
+                    child: Pad(
                       padding: const EdgeInsets.symmetric(vertical: 4),
                       child: Container(
                         height: 36,
-                        padding: const EdgeInsets.symmetric(horizontal: 13),
+                        padding: margins(
+                          context,
+                          const EdgeInsets.symmetric(horizontal: 13),
+                        ),
                         decoration: BoxDecoration(
                           color: on ? pal.ink : pal.ink.withValues(alpha: 0.06),
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: rounded(12),
                         ),
                         // As wide as its word: a chip, not a row.
                         child: Center(
@@ -498,7 +501,7 @@ class TopicPicker extends StatelessWidget {
                 ),
             ],
           ),
-          const SizedBox(height: 10),
+          const Gap(10),
           Text(
             footer,
             style: AppText.body(

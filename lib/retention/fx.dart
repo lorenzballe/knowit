@@ -295,7 +295,7 @@ class Medal extends StatelessWidget {
                 BoxShadow(color: Colors.black.withValues(alpha: 0.35), blurRadius: 18, offset: const Offset(0, 10)),
               ],
             ),
-            padding: EdgeInsets.all(s * 0.075),
+            padding: margins(context, EdgeInsets.all(s * 0.075)),
             child: Container(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
@@ -315,7 +315,7 @@ class Medal extends StatelessWidget {
                       width: s * 0.55,
                       height: s * 0.22,
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(s),
+                        borderRadius: rounded(s),
                         gradient: LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
@@ -372,7 +372,7 @@ class GlassPill extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         color: tint ?? (p.isDark ? Colors.white.withValues(alpha: 0.10) : Colors.white.withValues(alpha: 0.75)),
-        borderRadius: BorderRadius.circular(40),
+        borderRadius: rounded(40),
         boxShadow: [
           BoxShadow(color: Colors.black.withValues(alpha: p.isDark ? 0.3 : 0.08), blurRadius: 18, offset: const Offset(0, 6)),
         ],

@@ -271,7 +271,8 @@ class _RankSceneViewState extends State<RankSceneView>
                 onTap: _locked ? null : () {},
                 child: AnimatedBuilder(
                   animation: Listenable.merge([_reveal, _nudge]),
-                  builder: (context, _) => _list(rowH, pitch, inset),
+                  builder: (context, _) =>
+                      _list(rowH, pitch, inset, box.maxWidth),
                 ),
               ),
             ),
@@ -314,12 +315,54 @@ class _RankSceneViewState extends State<RankSceneView>
     ((_reveal.value - from) / (1 - from)).clamp(0, 1),
   );
 
-  Widget _list(double rowH, double pitch, double inset) {
+  ((double, double, TextScaler), double)? _sized;
+
+  /// How big the rows' words are, in rows [rowW] wide and [rowH] tall: as big
+  /// as the row takes, and smaller for all of them where the longest would
+  /// not be whole beside its figure. Under [_leastWords] they stay as they
+  /// are, and the long one takes a second line.
+  double _wordsSize(double rowW, double rowH) {
+    final TextScaler scaler = MediaQuery.textScalerOf(context);
+    final key = (rowW, rowH, scaler);
+    if (_sized case ((final of, final size)) when of == key) return size;
+    double wide(String text, TextStyle style) {
+      final TextPainter painter = TextPainter(
+        text: TextSpan(text: text, style: style),
+        maxLines: 1,
+        textDirection: Directionality.of(context),
+        textScaler: scaler,
+      )..layout();
+      final double width = painter.width;
+      painter.dispose();
+      return width;
+    }
+
+    // Capped so a short list's tall rows are not a poster's.
+    double size = (rowH * 0.36).clamp(14.0, 22.0);
+    bool whole(double size) => widget.scene.items.every((it) {
+      final String value = _withUnit(_number(it.value, _decimals(it.value)));
+      final double figure = math.min(
+        wide(value, _RankTile.figureStyle(size)),
+        rowW * _RankTile.figureMost,
+      );
+      return wide(it.label, _RankTile.wordsStyle(size)) +
+              _RankTile.besideWords(size, rowH) +
+              figure <=
+          rowW;
+    });
+    while (size > _leastWords && !whole(size)) {
+      size = math.max(size - 0.5, _leastWords);
+    }
+    _sized = (key, size);
+    return size;
+  }
+
+  static const double _leastWords = 14;
+
+  Widget _list(double rowH, double pitch, double inset, double width) {
     final ink = widget.ink;
     final numW = (rowH * 0.5).clamp(22.0, 40.0);
-    // Capped so a short list's tall rows don't set labels too big to fit
-    // beside their values.
-    final font = (rowH * 0.36).clamp(14.0, 22.0);
+    final font = _wordsSize(width - numW - 8, rowH);
     final reduce = MediaQuery.disableAnimationsOf(context);
     final t = _reveal.value;
     final move = Curves.easeInOutCubic.transform((t / .35).clamp(0, 1));
@@ -519,14 +562,14 @@ class _Header extends StatelessWidget {
           style: AppText.label(size: 10.5, color: ink.withValues(alpha: 0.6)),
         ),
       ),
-      const SizedBox(width: 10),
+      const Gap.across(10),
       Opacity(
         opacity: trailingOpacity,
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             _Mark(moved: sign, color: ink, size: 10.5, number: false),
-            const SizedBox(width: 5),
+            const Gap.across(5),
             Text(
               trailing.toUpperCase(),
               style: AppText.label(
@@ -575,9 +618,37 @@ class _RankTile extends StatelessWidget {
     required this.ground,
   });
 
+  /// The most of the row its figure takes; wider than that, it is set smaller.
+  static const double figureMost = 0.5;
+
+  static double _padOf(double rowH) => (rowH * 0.24).clamp(12.0, 20.0);
+
+  static double _markOf(double font) => (font * 0.55).clamp(10.5, 13.0);
+
+  /// What stands beside a row's words apart from its figure: the row's own
+  /// margins, the mark of how it moved with its number, and the air between.
+  static double besideWords(double font, double rowH) =>
+      2 * _padOf(rowH) + font * 0.8 + _markOf(font) * 1.8;
+
+  static TextStyle wordsStyle(double font, [Color? color]) => AppText.display(
+    size: font,
+    weight: FontWeight.w700,
+    height: 1.05,
+    spacing: -0.2 - font * 0.01,
+    color: color,
+  );
+
+  static TextStyle figureStyle(double font, [Color? color]) => AppText.display(
+    size: font * 0.98,
+    weight: FontWeight.w800,
+    height: 1,
+    spacing: -0.4,
+    color: color,
+  ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
+
   Widget _content(Color color, double width) {
-    final pad = (rowH * 0.24).clamp(12.0, 20.0);
-    return Padding(
+    final pad = _padOf(rowH);
+    return Pad(
       padding: EdgeInsets.symmetric(horizontal: pad),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -588,15 +659,9 @@ class _RankTile extends StatelessWidget {
                 Flexible(
                   child: Text(
                     label,
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: AppText.display(
-                      size: font,
-                      weight: FontWeight.w700,
-                      height: 1.05,
-                      spacing: -0.2 - font * 0.01,
-                      color: color,
-                    ),
+                    style: wordsStyle(font, color),
                   ),
                 ),
                 if (moved != null) ...[
@@ -604,7 +669,7 @@ class _RankTile extends StatelessWidget {
                   _Mark(
                     moved: moved!,
                     color: color.withValues(alpha: 0.7),
-                    size: (font * 0.55).clamp(10.5, 13.0),
+                    size: _markOf(font),
                   ),
                 ],
               ],
@@ -617,23 +682,14 @@ class _RankTile extends StatelessWidget {
             Opacity(
               opacity: valueOpacity,
               child: ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: width * 0.5),
+                constraints: BoxConstraints(maxWidth: width * figureMost),
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerRight,
                   child: Text(
                     value!,
                     maxLines: 1,
-                    style:
-                        AppText.display(
-                          size: font * 0.98,
-                          weight: FontWeight.w800,
-                          height: 1,
-                          spacing: -0.4,
-                          color: color,
-                        ).copyWith(
-                          fontFeatures: const [FontFeature.tabularFigures()],
-                        ),
+                    style: figureStyle(font, color),
                   ),
                 ),
               ),
@@ -650,7 +706,7 @@ class _RankTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular((rowH * 0.3).clamp(10.0, 20.0));
+    final radius = rounded((rowH * 0.3).clamp(10.0, 20.0));
     // The surprise turns over: the slab goes solid ink, its bar becomes a
     // lighter band of the ground colour and its words take the ground.
     // Lifted under the finger, a row turns over the same way.

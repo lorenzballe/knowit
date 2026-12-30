@@ -21,10 +21,11 @@ import '../widgets/hand_glass.dart' show LiquidGlass;
 import '../widgets/premium.dart' show requirePlus;
 import '../widgets/press_scale.dart';
 import '../widgets/quick_return.dart' show BackHeaderPage;
-import '../widgets/ui.dart' show BackCircle, ScreenView;
+import '../widgets/ui.dart' show BackCircle, QuietButton, ScreenView;
 import 'course_progress.dart';
 import 'courses.dart';
-import 'cover_print.dart' show kSceneShape;
+import 'courses_screen.dart' show openCourse;
+import 'cover_print.dart' show CoverPrint, kFrontShape, kHeadShape, kSceneShape;
 import 'lesson_stops.dart';
 import 'voice.dart';
 
@@ -45,6 +46,10 @@ const RemoteNumber kCoursesTaste = RemoteNumber(
   min: 0,
   max: 20,
 );
+
+/// Whether a lesson can be heard: the headphones at the head of its page
+/// (`lessonAudio`).
+const RemoteFlag kLessonAudio = RemoteFlag('lessonAudio', fallback: true);
 
 /// How tall a lesson's scene stands at the top of its page
 /// (`courses.scene`), the status bar's room included.
@@ -155,7 +160,7 @@ void openLesson(
   void go() {
     if (!context.mounted) return;
     Analytics.capture('lesson opened', {'course': course.id, 'lesson': at + 1});
-    final MaterialPageRoute<void> page = MaterialPageRoute<void>(
+    final AstuteRoute<void> page = AstuteRoute<void>(
       builder: (_) => ReadingPage(course: course, at: at),
     );
     instead
@@ -235,19 +240,19 @@ class LessonRow extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.only(bottom: 16),
           child: Row(
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: rounded(20),
                 child: SizedBox(
                   width: kLessonRow.value.toDouble(),
                   height: kLessonRow.value.toDouble(),
                   child: LessonArt(course: course, lesson: lesson),
                 ),
               ),
-              const SizedBox(width: 16),
+              const Gap.across(16),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -262,7 +267,7 @@ class LessonRow extends StatelessWidget {
                         color: p.ink,
                       ),
                     ),
-                    const SizedBox(height: 5),
+                    const Gap(5),
                     Text(
                       line ?? context.l10n.minutesLabel(lesson.minutes),
                       style: AppText.body(
@@ -275,7 +280,7 @@ class LessonRow extends StatelessWidget {
                 ),
               ),
               if (line == null && (done || !open)) ...[
-                const SizedBox(width: 12),
+                const Gap.across(12),
                 done
                     ? Container(
                         width: 28,
@@ -301,11 +306,14 @@ class LessonRow extends StatelessWidget {
 }
 
 /// A lesson, on one long page.
-class ReadingPage extends StatefulWidget {
+class ReadingPage extends StatefulWidget implements NamedScreen {
   const ReadingPage({super.key, required this.course, required this.at});
 
   final Course course;
   final int at;
+
+  @override
+  String get screenName => 'lesson';
 
   @override
   State<ReadingPage> createState() => _ReadingPageState();
@@ -356,7 +364,7 @@ class _ReadingPageState extends State<ReadingPage> {
       openLesson(context, course, widget.at + 1, instead: true);
     } else {
       Navigator.of(context).pushReplacement(
-        MaterialPageRoute<void>(builder: (_) => CourseEndPage(course: course)),
+        AstuteRoute<void>(builder: (_) => CourseEndPage(course: course)),
       );
     }
   }
@@ -366,7 +374,7 @@ class _ReadingPageState extends State<ReadingPage> {
   List<Widget> _stops(int n) => [
     for (final (int at, LessonStop s) in lesson.stops.indexed)
       if (s.after == n || (n == lesson.paragraphs.length && s.after > n)) ...[
-        const SizedBox(height: 14),
+        const Gap(14),
         StopView(
           key: ValueKey('${lesson.id}-stop-$at'),
           course: course,
@@ -374,7 +382,7 @@ class _ReadingPageState extends State<ReadingPage> {
           stop: s,
           at: at,
         ),
-        const SizedBox(height: 32),
+        const Gap(32),
       ],
   ];
 
@@ -397,6 +405,10 @@ class _ReadingPageState extends State<ReadingPage> {
     final Color under = _past
         ? p.surface
         : artGround(lesson.art) ?? course.color;
+    final AppState? reader = courseReader;
+    final bool heard = reader == null
+        ? kLessonAudio.fallback
+        : kLessonAudio.on(reader.remoteHere);
     return ScreenView(
       name: 'lesson',
       child: AnnotatedRegion<SystemUiOverlayStyle>(
@@ -414,7 +426,8 @@ class _ReadingPageState extends State<ReadingPage> {
                   onPressed: () => Navigator.of(context).maybePop(),
                 ),
                 const Spacer(),
-                if (!lesson.check) _Listen(course: course, lesson: lesson),
+                if (!lesson.check && heard)
+                  _Listen(course: course, lesson: lesson),
               ],
             ),
             builder: (context, _) => SingleChildScrollView(
@@ -430,7 +443,7 @@ class _ReadingPageState extends State<ReadingPage> {
                     course: course,
                     lesson: lesson,
                   ),
-                  Padding(
+                  Pad(
                     padding: const EdgeInsets.fromLTRB(24, 26, 24, 0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -443,7 +456,7 @@ class _ReadingPageState extends State<ReadingPage> {
                             color: p.inkMuted,
                           ),
                         ),
-                        const SizedBox(height: 8),
+                        const Gap(8),
                         Semantics(
                           header: true,
                           child: Text(
@@ -457,12 +470,12 @@ class _ReadingPageState extends State<ReadingPage> {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 22),
+                        const Gap(22),
                         ..._stops(0),
                         for (final (int i, String said)
                             in lesson.paragraphs.indexed) ...[
                           if (lesson.heads[i] case final String head) ...[
-                            const SizedBox(height: 22),
+                            const Gap(22),
                             Semantics(
                               header: true,
                               child: Text(
@@ -476,7 +489,7 @@ class _ReadingPageState extends State<ReadingPage> {
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 12),
+                            const Gap(12),
                           ],
                           Text(
                             said,
@@ -491,23 +504,23 @@ class _ReadingPageState extends State<ReadingPage> {
                                   )
                                 : prose,
                           ),
-                          const SizedBox(height: 18),
+                          const Gap(18),
                           ..._stops(i + 1),
                         ],
                       ],
                     ),
                   ),
                   if (lesson.rule case final String rule) ...[
-                    const SizedBox(height: 26),
+                    const Gap(26),
                     _Rule(course: course, rule: rule),
                   ],
-                  const SizedBox(height: 30),
-                  Padding(
+                  const Gap(30),
+                  Pad(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: _next(context),
                   ),
                   if (lesson.sources.isNotEmpty)
-                    Padding(
+                    Pad(
                       padding: const EdgeInsets.fromLTRB(24, 30, 24, 0),
                       child: Column(
                         key: const ValueKey('lesson-sources'),
@@ -521,7 +534,7 @@ class _ReadingPageState extends State<ReadingPage> {
                               color: p.inkMuted,
                             ),
                           ),
-                          const SizedBox(height: 2),
+                          const Gap(2),
                           for (final LessonSource s in lesson.sources)
                             _SourceLine(source: s),
                         ],
@@ -565,14 +578,14 @@ class _ReadingPageState extends State<ReadingPage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(30),
+                borderRadius: rounded(30),
                 child: SizedBox(
                   height: kLessonNext.value.toDouble(),
                   child: LessonArt(course: course, lesson: next),
                 ),
               ),
-              const SizedBox(height: 18),
-              Padding(
+              const Gap(18),
+              Pad(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
                 child: Row(
                   children: [
@@ -588,7 +601,7 @@ class _ReadingPageState extends State<ReadingPage> {
                               color: p.inkMuted,
                             ),
                           ),
-                          const SizedBox(height: 5),
+                          const Gap(5),
                           Text(
                             next.title,
                             style: AppText.display(
@@ -600,7 +613,7 @@ class _ReadingPageState extends State<ReadingPage> {
                             ),
                           ),
                           if (next.hook case final String hook) ...[
-                            const SizedBox(height: 8),
+                            const Gap(8),
                             Text(
                               hook,
                               key: const ValueKey('lesson-hook'),
@@ -614,7 +627,7 @@ class _ReadingPageState extends State<ReadingPage> {
                         ],
                       ),
                     ),
-                    const SizedBox(width: 16),
+                    const Gap.across(16),
                     Container(
                       width: 52,
                       height: 52,
@@ -656,7 +669,7 @@ class _SourceLine extends StatelessWidget {
       height: 1.4,
       color: p.inkMuted,
     );
-    final Widget line = Padding(
+    final Widget line = Pad(
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: url == null
           ? Text(source.title, style: style)
@@ -664,8 +677,8 @@ class _SourceLine extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(child: Text(source.title, style: style)),
-                const SizedBox(width: 12),
-                Padding(
+                const Gap.across(12),
+                Pad(
                   padding: const EdgeInsets.only(top: 1),
                   child: Icon(
                     Icons.north_east_rounded,
@@ -831,7 +844,7 @@ class _Rule extends StatelessWidget {
   final String rule;
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) => Pad(
     padding: const EdgeInsets.symmetric(horizontal: 24),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -841,10 +854,10 @@ class _Rule extends StatelessWidget {
           height: 5,
           decoration: BoxDecoration(
             color: course.color,
-            borderRadius: BorderRadius.circular(3),
+            borderRadius: rounded(3),
           ),
         ),
-        const SizedBox(height: 18),
+        const Gap(18),
         Text(
           rule,
           key: const ValueKey('lesson-rule'),
@@ -862,16 +875,26 @@ class _Rule extends StatelessWidget {
 }
 
 /// The end of a course: what the reader can do now, and the rules it left.
-class CourseEndPage extends StatelessWidget {
+class CourseEndPage extends StatelessWidget implements NamedScreen {
   const CourseEndPage({super.key, required this.course});
 
   final Course course;
+
+  @override
+  String get screenName => 'course end';
 
   @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
     final l = context.l10n;
     final MediaQueryData media = MediaQuery.of(context);
+    final Course? next = courseAfter(course);
+    // Back past the course's own page, to where the others are.
+    void others() {
+      int left = 2;
+      Navigator.of(context).popUntil((r) => r.isFirst || left-- == 0);
+    }
+
     return ScreenView(
       name: 'course end',
       child: Scaffold(
@@ -881,11 +904,9 @@ class CourseEndPage extends StatelessWidget {
             Expanded(
               child: ListView(
                 key: const ValueKey('course-end'),
-                padding: EdgeInsets.fromLTRB(
-                  20,
-                  media.padding.top + 40,
-                  20,
-                  12,
+                padding: margins(
+                  context,
+                  EdgeInsets.fromLTRB(20, media.padding.top + 40, 20, 12),
                 ),
                 children: [
                   Text(
@@ -898,7 +919,7 @@ class CourseEndPage extends StatelessWidget {
                       color: p.ink,
                     ),
                   ),
-                  const SizedBox(height: 34),
+                  const Gap(34),
                   for (int i = 0; i < course.lessons.length; i++)
                     if (course.lessons[i].rule case final String rule)
                       _EndRow(
@@ -909,31 +930,144 @@ class CourseEndPage extends StatelessWidget {
                 ],
               ),
             ),
-            Padding(
+            Pad(
               padding: EdgeInsets.fromLTRB(
                 20,
                 8,
                 20,
                 media.padding.bottom + 12,
               ),
-              child: SizedBox(
-                width: double.infinity,
-                child: ChunkyButton(
-                  key: const ValueKey('course-end-go'),
-                  label: l.goalNext,
-                  fill: p.inverse,
-                  ink: p.onInverse,
-                  height: 56,
-                  // Back past the course's own page, to where the others are.
-                  onPressed: () {
-                    int left = 2;
-                    Navigator.of(context)
-                        .popUntil((r) => r.isFirst || left-- == 0);
-                  },
-                ),
-              ),
+              child: next != null
+                  ? Column(
+                      children: [
+                        _NextCourse(course: next),
+                        const Gap(2),
+                        QuietButton(
+                          key: const ValueKey('course-end-go'),
+                          label: l.courseAnother,
+                          onPressed: others,
+                        ),
+                      ],
+                    )
+                  : SizedBox(
+                      width: double.infinity,
+                      child: ChunkyButton(
+                        key: const ValueKey('course-end-go'),
+                        label: l.goalNext,
+                        fill: p.inverse,
+                        ink: p.onInverse,
+                        height: 56,
+                        onPressed: others,
+                      ),
+                    ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The next course of the subject, where there is one: the end's own button,
+/// with its cover, its name and whose it is. It opens in the place of the one
+/// just finished.
+class _NextCourse extends StatelessWidget {
+  const _NextCourse({required this.course});
+
+  final Course course;
+
+  void _open(BuildContext context) {
+    Analytics.capture('course opened', {
+      'course': course.id,
+      'from': 'course end',
+    });
+    final NavigatorState nav = Navigator.of(context);
+    int left = 2;
+    nav.popUntil((r) => r.isFirst || left-- == 0);
+    openCourse(nav.context, course);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    final String of = context.l10n.courseNextIn(
+      context.l10n.subjectName(course.subject.key),
+    );
+    final String? front = course.front ?? course.head;
+    return Semantics(
+      button: true,
+      label: '$of. ${course.title}',
+      excludeSemantics: true,
+      child: PressScale(
+        live: true,
+        child: GestureDetector(
+          key: ValueKey('course-next-${course.id}'),
+          behavior: HitTestBehavior.opaque,
+          onTap: () => _open(context),
+          child: Container(
+            padding: margins(context, const EdgeInsets.fromLTRB(9, 9, 20, 9)),
+            decoration: BoxDecoration(
+              color: p.inverse,
+              borderRadius: rounded(28),
+            ),
+            child: Row(
+              children: [
+                ClipRRect(
+                  borderRadius: rounded(20),
+                  child: SizedBox.square(
+                    dimension: 64,
+                    child: ColoredBox(
+                      color: course.color,
+                      child: front == null
+                          ? Pad(
+                              padding: const EdgeInsets.all(12),
+                              child: CourseObject(course: course),
+                            )
+                          : CoverPrint(
+                              front,
+                              shape: course.front == null
+                                  ? kHeadShape
+                                  : kFrontShape,
+                            ),
+                    ),
+                  ),
+                ),
+                const Gap.across(14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        of,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppText.body(
+                          size: 13,
+                          weight: FontWeight.w600,
+                          color: p.onInverse.withValues(alpha: 0.62),
+                        ),
+                      ),
+                      const Gap(3),
+                      Text(
+                        course.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppText.display(
+                          size: 20,
+                          weight: FontWeight.w600,
+                          height: 1.12,
+                          spacing: -0.4,
+                          color: p.onInverse,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Gap.across(12),
+                Icon(Icons.arrow_forward_rounded, size: 22, color: p.onInverse),
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -952,18 +1086,18 @@ class _EndRow extends StatelessWidget {
   final String rule;
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) => Pad(
     padding: const EdgeInsets.only(bottom: 14),
     child: Row(
       children: [
         ClipRRect(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: rounded(20),
           child: SizedBox.square(
             dimension: 92,
             child: LessonArt(course: course, lesson: lesson),
           ),
         ),
-        const SizedBox(width: 16),
+        const Gap.across(16),
         Expanded(
           child: Text(
             rule,

@@ -694,7 +694,7 @@ class _Clipping extends StatelessWidget {
                       style: label,
                     ),
                   ),
-                  const SizedBox(width: 10),
+                  const Gap.across(10),
                   Text(date.toUpperCase(), style: label),
                 ],
               ),
@@ -840,7 +840,7 @@ class _ContentsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final face = first ? ground : ink.withValues(alpha: 0.62);
-    final row = Padding(
+    final row = Pad(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: [
@@ -941,7 +941,7 @@ class _Strip extends StatelessWidget {
     return Row(
       children: [
         for (var i = 0; i < steps; i++) ...[
-          if (i > 0) const SizedBox(width: 6),
+          if (i > 0) const Gap.across(6),
           Expanded(
             child: Semantics(
               button: i < open,
@@ -1049,7 +1049,7 @@ class _StepHead extends StatelessWidget {
             ),
           ),
           if (next != null) ...[
-            const SizedBox(width: 10),
+            const Gap.across(10),
             _NextButton(
               label: next!,
               font: layout.chipFont,
@@ -1100,7 +1100,7 @@ class _PanelBody extends StatelessWidget {
               style: _NewsLayout.figStyle(layout.figFont, ink),
             ),
           ),
-          SizedBox(height: layout.tight ? 4 : 8),
+          Gap(layout.tight ? 4 : 8),
         ],
         Text(panel.text, style: _NewsLayout.textStyle(layout.panelFont, ink)),
       ],
@@ -1170,9 +1170,9 @@ class _ThenBody extends StatelessWidget {
                         '${then.year}',
                         style: _NewsLayout.figStyle(l.yearFont, ground),
                       ),
-                      const SizedBox(width: 12),
+                      const Gap.across(12),
                       Expanded(
-                        child: Padding(
+                        child: Pad(
                           padding: const EdgeInsets.only(top: 1),
                           child: Text(
                             then.headline,
@@ -1190,7 +1190,7 @@ class _ThenBody extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(height: l.tight ? 6 : 12),
+        Gap(l.tight ? 6 : 12),
         Opacity(
           opacity: line,
           child: Text(
@@ -1235,13 +1235,13 @@ class _NextButton extends StatelessWidget {
           highlightColor: ground.withValues(alpha: 0.1),
           child: SizedBox(
             height: _NewsLayout.chipH,
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsets.fromLTRB(14, 0, 12, 0),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(label, style: _NewsLayout.chipStyle(font, ground)),
-                  const SizedBox(width: 8),
+                  const Gap.across(8),
                   SizedBox(
                     width: 14,
                     height: 10,

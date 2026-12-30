@@ -18,7 +18,7 @@ import 'goals_screens.dart' show GoalPicture;
 const Color _night = Color(0xFF10100C);
 
 /// Shows [pages] in turn; pops true once the last is done, null if left.
-class GoalRun extends StatefulWidget {
+class GoalRun extends StatefulWidget implements NamedScreen {
   const GoalRun({super.key, required this.pages});
 
   /// Each given the way on to the next.
@@ -29,12 +29,15 @@ class GoalRun extends StatefulWidget {
     List<Widget Function(BuildContext context, VoidCallback next)> pages,
   ) async =>
       await Navigator.of(context).push<bool>(
-        MaterialPageRoute<bool>(
+        AstuteRoute<bool>(
           fullscreenDialog: true,
           builder: (_) => GoalRun(pages: pages),
         ),
       ) ??
       false;
+
+  @override
+  String get screenName => 'goal run';
 
   @override
   State<GoalRun> createState() => _GoalRunState();
@@ -101,13 +104,13 @@ class _Top extends StatelessWidget {
           ),
         ),
         for (int i = 0; i < of; i++) ...[
-          if (i > 0) const SizedBox(width: 6),
+          if (i > 0) const Gap.across(6),
           Expanded(
             child: Container(
               height: 6,
               decoration: BoxDecoration(
                 color: i <= at ? ink : ink.withValues(alpha: 0.22),
-                borderRadius: BorderRadius.circular(3),
+                borderRadius: rounded(3),
               ),
             ),
           ),
@@ -190,10 +193,13 @@ class _GoalAskPageState extends State<GoalAskPage> {
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 200),
               constraints: const BoxConstraints(minHeight: 66),
-              padding: const EdgeInsets.fromLTRB(20, 14, 16, 14),
+              padding: margins(
+                context,
+                const EdgeInsets.fromLTRB(20, 14, 16, 14),
+              ),
               decoration: BoxDecoration(
                 color: light ? Colors.white : _night,
-                borderRadius: BorderRadius.circular(22),
+                borderRadius: rounded(22),
               ),
               child: Row(
                 children: [
@@ -209,7 +215,7 @@ class _GoalAskPageState extends State<GoalAskPage> {
                     ),
                   ),
                   if (_judged && (good || said)) ...[
-                    const SizedBox(width: 10),
+                    const Gap.across(10),
                     Icon(
                       good ? Icons.check_circle_rounded : Icons.cancel_rounded,
                       size: 26,
@@ -227,7 +233,7 @@ class _GoalAskPageState extends State<GoalAskPage> {
     return Scaffold(
       backgroundColor: widget.goal.color,
       body: SafeArea(
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -242,7 +248,7 @@ class _GoalAskPageState extends State<GoalAskPage> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Padding(
+                          Pad(
                             padding: const EdgeInsets.only(top: 14, bottom: 24),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -256,7 +262,7 @@ class _GoalAskPageState extends State<GoalAskPage> {
                                       color: ink,
                                     ),
                                   ),
-                                  const SizedBox(height: 8),
+                                  const Gap(8),
                                 ],
                                 Semantics(
                                   header: true,
@@ -281,12 +287,9 @@ class _GoalAskPageState extends State<GoalAskPage> {
                                 int i = 0;
                                 i < widget.ask.options.length;
                                 i++
-                              ) ...[
-                                if (i > 0) const SizedBox(height: 8),
-                                option(i),
-                              ],
+                              ) ...[if (i > 0) const Gap(8), option(i)],
                               if (_judged) ...[
-                                const SizedBox(height: 18),
+                                const Gap(18),
                                 Text(
                                   remoteText(widget.ask.why, lang) ?? '',
                                   key: const ValueKey('ask-why'),
@@ -307,7 +310,7 @@ class _GoalAskPageState extends State<GoalAskPage> {
                 ),
               ),
               if (_judged) ...[
-                const SizedBox(height: 18),
+                const Gap(18),
                 ChunkyButton(
                   key: const ValueKey('goal-next'),
                   label: l.goalGoOn,
@@ -347,13 +350,13 @@ class GoalRulePage extends StatelessWidget {
     return Scaffold(
       backgroundColor: goal.color,
       body: SafeArea(
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _Top(ink: ink),
-              const SizedBox(height: 14),
+              const Gap(14),
               Semantics(
                 header: true,
                 child: FitText(
@@ -371,7 +374,7 @@ class GoalRulePage extends StatelessWidget {
                 ),
               ),
               Expanded(
-                child: Padding(
+                child: Pad(
                   padding: const EdgeInsets.symmetric(vertical: 24),
                   child: (s.art ?? goal.art) == null
                       ? const SizedBox()
@@ -387,7 +390,7 @@ class GoalRulePage extends StatelessWidget {
                   color: ink,
                 ),
               ),
-              const SizedBox(height: 20),
+              const Gap(20),
               ChunkyButton(
                 key: const ValueKey('goal-next'),
                 label: l.goalTry,

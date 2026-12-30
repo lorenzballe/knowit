@@ -75,7 +75,7 @@ class ComebackScreen extends StatelessWidget {
               // A welcome, not a verdict: the counter is reset either way,
               // and the reader who came back is the one worth talking to.
               Eyebrow(context.l10n.welcomeBack),
-              const SizedBox(height: 11),
+              const Gap(11),
               Text(
                 context.l10n.comebackTitle,
                 style: AppText.display(
@@ -86,7 +86,7 @@ class ComebackScreen extends StatelessWidget {
                   color: context.p.ink,
                 ),
               ),
-              const SizedBox(height: 11),
+              const Gap(11),
               if (app.bestStreak > 0)
                 Text(
                   context.l10n.bestStreakStillRecord(app.bestStreak),
@@ -96,7 +96,7 @@ class ComebackScreen extends StatelessWidget {
                     color: context.p.inkMuted,
                   ),
                 ),
-              const SizedBox(height: 22),
+              const Gap(22),
               // A new morning, and the days nobody takes away standing in
               // it. The empty week drawn here before was the lapse again.
               SizedBox(
@@ -109,7 +109,7 @@ class ComebackScreen extends StatelessWidget {
                 child: MorningScene(
                   child: app.bestStreak == 0
                       ? null
-                      : Padding(
+                      : Pad(
                           padding: const EdgeInsets.fromLTRB(20, 0, 20, 22),
                           child: Align(
                             alignment: Alignment.bottomCenter,
@@ -129,7 +129,7 @@ class ComebackScreen extends StatelessWidget {
                                       color: Colors.white,
                                     ),
                                   ),
-                                  const SizedBox(height: 4),
+                                  const Gap(4),
                                   Text(
                                     context.l10n.profileInARowLabel(
                                       app.bestStreak,
@@ -153,7 +153,7 @@ class ComebackScreen extends StatelessWidget {
               // got right, come back to see whether it stuck, is a better
               // reason to open the app than a broken counter is.
               if (kept) ...[
-                const SizedBox(height: 22),
+                const Gap(22),
                 Eyebrow(context.l10n.comebackStillYours),
                 if (app.keptWeeks > 0)
                   _KeptLine(
@@ -178,14 +178,14 @@ class ComebackScreen extends StatelessWidget {
                     text: context.l10n.cardsDueBackToday(due),
                   ),
               ],
-              const SizedBox(height: 22),
+              const Gap(22),
               const Spacer(),
               PrimaryButton(
                 label: context.l10n.startAgainWithTodaysFive,
                 onPressed: onContinue,
               ),
               if (reminder) ...[
-                const SizedBox(height: 4),
+                const Gap(4),
                 QuietButton(
                   label: context.l10n.moveMyReminderTo(
                     clockTime(context, other),
@@ -225,7 +225,7 @@ class _KeptLine extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) => Pad(
     padding: const EdgeInsets.only(top: 12),
     child: Row(
       children: [
@@ -239,7 +239,7 @@ class _KeptLine extends StatelessWidget {
             color: color.computeLuminance() > .4 ? Colors.black : Colors.white,
           ),
         ),
-        const SizedBox(width: 12),
+        const Gap.across(12),
         Expanded(
           child: Text(
             text,

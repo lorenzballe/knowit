@@ -57,7 +57,7 @@ Future<bool> openFullCard(
   void Function(String id, Reaction reaction)? onReact,
 }) async {
   final bool? read = await Navigator.of(context).push<bool>(
-    PageRouteBuilder<bool>(
+    AstuteRouteBuilder<bool>(
       opaque: false,
       transitionDuration: const Duration(milliseconds: 420),
       reverseTransitionDuration: const Duration(milliseconds: 300),
@@ -95,7 +95,7 @@ Future<bool> openFullCard(
 }
 
 /// The card, on the whole screen.
-class FullCardScreen extends StatefulWidget {
+class FullCardScreen extends StatefulWidget implements NamedScreen {
   const FullCardScreen({
     super.key,
     required this.pill,
@@ -132,6 +132,9 @@ class FullCardScreen extends StatefulWidget {
 
   /// What the reader said the card did for them, on its page (Kit.react).
   final void Function(String id, Reaction reaction)? onReact;
+
+  @override
+  String get screenName => 'full card';
 
   @override
   State<FullCardScreen> createState() => _FullCardScreenState();
@@ -261,13 +264,16 @@ class _FullCardScreenState extends State<FullCardScreen> {
   }
 
   /// A tap on the card turns it, as on the deck: a card that asks turns
-  /// once it is answered, never on a stray tap; a page, never.
+  /// once it is answered, never on a stray tap; a page, never. A card whose
+  /// page did not come is read, as on the deck.
   void _tap() {
-    if (_page) return;
+    final bool lost = _webPage?.failed ?? false;
+    if (_page && !lost) return;
     final bool mustAnswer =
         widget.answerFor(pill.id) == null || widget.isReview;
-    if (pill.asksSomething && mustAnswer && !_answeredHere) return;
+    if (pill.asksSomething && !lost && mustAnswer && !_answeredHere) return;
     HapticFeedback.selectionClick();
+    _webPage?.settle();
     setState(() {
       _flipped = !_flipped;
       if (_flipped) _read = true;
@@ -314,7 +320,7 @@ class _FullCardScreenState extends State<FullCardScreen> {
           child: SafeArea(
             child: Column(
               children: [
-                Padding(
+                Pad(
                   padding: const EdgeInsets.fromLTRB(20, 4, 12, 0),
                   child: SizedBox(
                     height: 44,
@@ -359,7 +365,7 @@ class _FullCardScreenState extends State<FullCardScreen> {
                   ),
                 ),
                 Expanded(
-                  child: Padding(
+                  child: Pad(
                     padding: const EdgeInsets.fromLTRB(10, 6, 10, 0),
                     child: GestureDetector(
                       key: const ValueKey('full-card-face'),
@@ -418,7 +424,7 @@ class _FullCardScreenState extends State<FullCardScreen> {
                 AnimatedSwitcher(
                   duration: const Duration(milliseconds: 240),
                   child: _read
-                      ? Padding(
+                      ? Pad(
                           key: const ValueKey('full-card-on'),
                           padding: const EdgeInsets.fromLTRB(20, 14, 20, 10),
                           child: SizedBox(
@@ -440,7 +446,7 @@ class _FullCardScreenState extends State<FullCardScreen> {
                             ),
                           ),
                         )
-                      : const SizedBox(height: 14),
+                      : const Gap(14),
                 ),
               ],
             ),

@@ -23,7 +23,10 @@ Future<TimeOfDay?> showAstuteTimePicker({
   HapticFeedback.selectionClick();
   return showAstuteSheet<TimeOfDay>(
     context,
-    builder: (_) => TimeSheet(initialTime: initialTime, title: title),
+    builder: dressed(
+      'sheet time',
+      (_) => TimeSheet(initialTime: initialTime, title: title),
+    ),
   );
 }
 
@@ -55,7 +58,7 @@ class _TimeSheetState extends State<TimeSheet> {
     final bool h24 = MediaQuery.alwaysUse24HourFormatOf(context);
     return AstuteSheet(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(24, 18, 24, 16),
+        padding: margins(context, const EdgeInsets.fromLTRB(24, 18, 24, 16)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -65,7 +68,7 @@ class _TimeSheetState extends State<TimeSheet> {
               textAlign: TextAlign.center,
               style: AppText.display(size: 24, height: 1.15, color: p.ink),
             ),
-            const SizedBox(height: 8),
+            const Gap(8),
             SizedBox(
               height: 200,
               child: CupertinoTheme(
@@ -96,7 +99,7 @@ class _TimeSheetState extends State<TimeSheet> {
                 ),
               ),
             ),
-            const SizedBox(height: 14),
+            const Gap(14),
             SheetPrimary(
               key: const ValueKey('time-sheet-set'),
               label: l.skillsDone,
@@ -105,7 +108,7 @@ class _TimeSheetState extends State<TimeSheet> {
                 Navigator.of(context).pop(_at);
               },
             ),
-            const SizedBox(height: 4),
+            const Gap(4),
             SheetSecondary(
               key: const ValueKey('time-sheet-cancel'),
               label: l.cancel,

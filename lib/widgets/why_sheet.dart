@@ -120,7 +120,7 @@ Future<void> showWhySheet(
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     barrierColor: const Color(0x8C141416),
-    builder: (_) => WhySheet(app: app, why: why),
+    builder: dressed('sheet why', (_) => WhySheet(app: app, why: why)),
   );
 }
 
@@ -162,11 +162,14 @@ class WhySheet extends StatelessWidget {
         color: p.surface,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
       ),
-      padding: EdgeInsets.fromLTRB(
-        22,
-        14,
-        22,
-        MediaQuery.paddingOf(context).bottom + 16,
+      padding: margins(
+        context,
+        EdgeInsets.fromLTRB(
+          22,
+          14,
+          22,
+          MediaQuery.paddingOf(context).bottom + 16,
+        ),
       ),
       child: SingleChildScrollView(
         child: ListenableBuilder(
@@ -181,20 +184,20 @@ class WhySheet extends StatelessWidget {
                   height: 4,
                   decoration: BoxDecoration(
                     color: p.lineStrong,
-                    borderRadius: BorderRadius.circular(9),
+                    borderRadius: rounded(9),
                   ),
                 ),
               ),
-              const SizedBox(height: 22),
+              const Gap(22),
               _Head(pill: pill, line: line, kind: why.kind),
-              const SizedBox(height: 24),
+              const Gap(24),
               if (mastery != null) ...[
                 _MovePanel(
                   move: pill.principle,
                   mastery: mastery,
                   colour: colour,
                 ),
-                const SizedBox(height: 10),
+                const Gap(10),
               ],
               _LevelPanel(
                 subject: subject,
@@ -202,14 +205,14 @@ class WhySheet extends StatelessWidget {
                 colour: colour,
                 facts: facts,
               ),
-              const SizedBox(height: 10),
+              const Gap(10),
               if (why.random && !app.isPlus) ...[
                 _PlusPanel(app: app),
-                const SizedBox(height: 10),
+                const Gap(10),
               ],
-              const SizedBox(height: 6),
+              const Gap(6),
               _Answers(app: app, pill: pill),
-              const SizedBox(height: 14),
+              const Gap(14),
               Center(
                 child: Semantics(
                   button: true,
@@ -220,19 +223,19 @@ class WhySheet extends StatelessWidget {
                       final NavigatorState nav = Navigator.of(context);
                       nav.pop();
                       nav.push(
-                        MaterialPageRoute<void>(
+                        AstuteRoute<void>(
                           builder: (_) =>
                               TuneScreen(app: app, picked: app.pickedTopics),
                         ),
                       );
                     },
-                    child: Padding(
+                    child: Pad(
                       padding: const EdgeInsets.symmetric(vertical: 6),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(Icons.tune_rounded, size: 15, color: p.inkMuted),
-                          const SizedBox(width: 6),
+                          const Gap.across(6),
                           Flexible(
                             child: Text(
                               l.whyTune,
@@ -267,10 +270,10 @@ class _Panel extends StatelessWidget {
   Widget build(BuildContext context) {
     final Palette p = context.p;
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: margins(context, const EdgeInsets.all(20)),
       decoration: BoxDecoration(
         color: p.panel(0.08),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: rounded(24),
       ),
       child: child,
     );
@@ -299,14 +302,14 @@ class _Head extends StatelessWidget {
             height: 104,
             decoration: BoxDecoration(
               color: pill.color,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: rounded(18),
             ),
             child: Center(
               child: SubjectIcon(subject: pill.topic, size: 34, ink: ink),
             ),
           ),
         ),
-        const SizedBox(width: 18),
+        const Gap.across(18),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -319,7 +322,7 @@ class _Head extends StatelessWidget {
                   color: p.inkMuted,
                 ),
               ),
-              const SizedBox(height: 6),
+              const Gap(6),
               Semantics(
                 header: true,
                 child: Text(
@@ -376,7 +379,7 @@ class _MovePanel extends StatelessWidget {
               color: p.isDark ? colour : p.inkMuted,
             ),
           ),
-          const SizedBox(height: 6),
+          const Gap(6),
           Text(
             moveLine(l, move),
             style: AppText.display(
@@ -387,7 +390,7 @@ class _MovePanel extends StatelessWidget {
               color: p.ink,
             ),
           ),
-          const SizedBox(height: 10),
+          const Gap(10),
           Text(
             record,
             key: const ValueKey('why-record'),
@@ -427,12 +430,12 @@ class _LevelPanel extends StatelessWidget {
             label: l.whyLevelRow(subject),
             value: l.whyLevelWord(level.name),
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           ExcludeSemantics(
             child: Row(
               children: [
                 for (int i = 0; i < WhyLevel.values.length; i++) ...[
-                  if (i > 0) const SizedBox(width: 6),
+                  if (i > 0) const Gap.across(6),
                   Expanded(
                     child: Container(
                       height: 6,
@@ -440,7 +443,7 @@ class _LevelPanel extends StatelessWidget {
                         color: i <= level.index
                             ? colour
                             : p.ink.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(3),
+                        borderRadius: rounded(3),
                       ),
                     ),
                   ),
@@ -449,7 +452,7 @@ class _LevelPanel extends StatelessWidget {
             ),
           ),
           for (final (String, String, String) f in facts) ...[
-            const SizedBox(height: 16),
+            const Gap(16),
             _Fact(key: ValueKey(f.$1), label: f.$2, value: f.$3),
           ],
         ],
@@ -481,12 +484,12 @@ class _PlusPanel extends StatelessWidget {
               own: [...app.lovedTopics, ...app.pickedTopics],
             ),
           ),
-          const SizedBox(height: 16),
+          const Gap(16),
           Text(
             l.whyPlusLine,
             style: AppText.body(size: 15, height: 1.4, color: p.ink),
           ),
-          const SizedBox(height: 16),
+          const Gap(16),
           ChunkyButton(
             key: const ValueKey('why-make-mine'),
             label: l.whyMakeMine,
@@ -524,7 +527,7 @@ class _Fact extends StatelessWidget {
               style: AppText.body(size: 15, height: 1.3, color: p.ink),
             ),
           ),
-          const SizedBox(width: 12),
+          const Gap.across(12),
           ConstrainedBox(
             constraints: BoxConstraints(maxWidth: box.maxWidth * 0.5),
             child: Text(
@@ -572,7 +575,7 @@ class _Answers extends StatelessWidget {
             },
           ),
         ),
-        const SizedBox(width: 10),
+        const Gap.across(10),
         Expanded(
           child: _ThumbButton(
             key: const ValueKey('why-less'),
@@ -747,7 +750,7 @@ class _ThumbButtonState extends State<_ThumbButton>
         behavior: HitTestBehavior.opaque,
         onTap: _press,
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(26),
+          borderRadius: rounded(26),
           child: AnimatedBuilder(
             animation: _c,
             builder: (context, _) {
@@ -760,7 +763,10 @@ class _ThumbButtonState extends State<_ThumbButton>
                 child: Container(
                   height: 52,
                   alignment: Alignment.center,
-                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  padding: margins(
+                    context,
+                    const EdgeInsets.symmetric(horizontal: 14),
+                  ),
                   // One line always: a long word, or large text, shrinks.
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
@@ -788,7 +794,7 @@ class _ThumbButtonState extends State<_ThumbButton>
                             ),
                           ),
                         ),
-                        const SizedBox(width: 10),
+                        const Gap.across(10),
                         Text(
                           widget.label,
                           style: AppText.body(

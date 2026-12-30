@@ -82,11 +82,11 @@ class EventBanner extends StatelessWidget {
     // at its own colour. White words read on both.
     final Color top = night ? Color.lerp(accent, Colors.black, 0.18)! : accent;
     final Color bottom = Color.lerp(accent, Colors.black, night ? 0.45 : 0.3)!;
-    return Padding(
+    return Pad(
       // A breath under it before the first shelf, whatever its gap.
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: rounded(26),
         child: DecoratedBox(
           decoration: BoxDecoration(
             gradient: LinearGradient(
@@ -97,7 +97,7 @@ class EventBanner extends StatelessWidget {
           ),
           child: CustomPaint(
             painter: EventArtPainter(art),
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsets.fromLTRB(22, 22, 22, 24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -105,9 +105,9 @@ class EventBanner extends StatelessWidget {
                 children: [
                   if (kicker case final String k) ...[
                     Kicker(k, color: Colors.white.withValues(alpha: 0.72)),
-                    const SizedBox(height: 10),
+                    const Gap(10),
                   ],
-                  Padding(
+                  Pad(
                     // The art keeps to the right; the words leave it room.
                     padding: const EdgeInsets.only(right: 48),
                     child: Text(
@@ -122,8 +122,8 @@ class EventBanner extends StatelessWidget {
                     ),
                   ),
                   if (line case final String l) ...[
-                    const SizedBox(height: 8),
-                    Padding(
+                    const Gap(8),
+                    Pad(
                       padding: const EdgeInsets.only(right: 40),
                       child: Text(
                         l,

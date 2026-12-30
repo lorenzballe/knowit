@@ -86,7 +86,7 @@ class TodayLine extends StatelessWidget {
           child: child,
         ),
       ),
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.symmetric(horizontal: 6),
         child: Text.rich(
           TextSpan(

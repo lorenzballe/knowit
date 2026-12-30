@@ -1,5 +1,6 @@
-/// A path's steps, taken: the cards of one, the course it is, the questions
-/// a chapter ends on, and what stands after each: the way to the next.
+/// A path's steps, taken: the cards of one, the course it is, what there is
+/// to read or to do (act_screen.dart), the questions a chapter ends on, and
+/// what stands after each: the way to the next.
 library;
 
 import 'dart:math' as math;
@@ -25,6 +26,8 @@ import '../widgets/fit_text.dart';
 import '../widgets/premium.dart';
 import '../widgets/scaled_text.dart';
 import '../widgets/subject_icon.dart';
+import 'act_screen.dart';
+import 'acts.dart' show PageAct, actWord;
 import 'path_rows.dart' show openPathPage;
 import 'paths.dart';
 
@@ -93,9 +96,30 @@ class PathMark extends StatelessWidget {
 }
 
 /// What a path is called: its subject, or its skill.
-String pathName(BuildContext context, LearnPath path) => path.skill == null
-    ? context.l10n.subjectOf(kTopics[path.name]!.name)
-    : context.l10n.skillName(path.name);
+String pathName(BuildContext context, LearnPath path) =>
+    pathNameIn(context.l10n, path);
+
+String pathNameIn(AppLocalizations l, LearnPath path) => path.skill == null
+    ? l.subjectOf(kTopics[path.name]!.name)
+    : l.skillName(path.name);
+
+/// The step that is next on the path [app]'s reader took up last, in words,
+/// for the reminder that names it (`{step}`, NudgeRemote); null where they
+/// follow none, or none their plan would open.
+NextStep? nextStepIn(AppState app, AppLocalizations l) {
+  final PathReader reader = PathReader(app);
+  for (final LearnPath path in yourPaths(app, const [], limit: 6)) {
+    if (reader.followedAt(path) <= 0) continue;
+    final PathStep? step = reader.next(path);
+    if (step == null || reader.isLocked(path, step)) continue;
+    return (
+      step: stepTitleIn(l, step),
+      chapter: chapterTitleIn(l, reader.chapterOf(path, step)),
+      path: pathNameIn(l, path),
+    );
+  }
+  return null;
+}
 
 /// What the reader can do at its end.
 String pathPromise(BuildContext context, LearnPath path) => path.skill == null
@@ -103,16 +127,47 @@ String pathPromise(BuildContext context, LearnPath path) => path.skill == null
     : context.l10n.skillLine(path.name);
 
 String chapterTitle(BuildContext context, PathChapter chapter) =>
-    chapter.isDeeper
-    ? context.l10n.deeperTitle
-    : pathWords(chapter.title, languageOf(context.l10n)) ?? '';
+    chapterTitleIn(context.l10n, chapter);
 
-String stepTitle(BuildContext context, PathStep step) => switch (step) {
+String chapterTitleIn(AppLocalizations l, PathChapter chapter) =>
+    chapter.isDeeper
+    ? l.deeperTitle
+    : pathWords(chapter.title, languageOf(l)) ?? '';
+
+String stepTitle(BuildContext context, PathStep step) =>
+    stepTitleIn(context.l10n, step);
+
+String stepTitleIn(AppLocalizations l, PathStep step) => switch (step) {
   CardsStep(:final Object title) =>
-    pathWords(title, languageOf(context.l10n)) ?? step.path.genre.label,
-  CardsStep() => context.l10n.themeOf(step.path.genre),
+    pathWords(title, languageOf(l)) ?? step.path.genre.label,
+  CardsStep() => l.themeOf(step.path.genre),
   LessonsStep() => step.course.title,
-  CheckStep() => context.l10n.pathCheck,
+  ActStep() => step.inLanguage(languageOf(l)).title,
+  CheckStep() => l.pathCheck,
+};
+
+/// What a step has the reader do, in a word or two: "Match", "Read"; empty
+/// where its name says it.
+String stepKind(BuildContext context, PathStep step) => switch (step) {
+  ActStep() when step.inLanguage(languageOf(context.l10n)) is PageAct =>
+    (step.inLanguage(languageOf(context.l10n)) as PageAct).says ??
+        actWord('page.kind', languageOf(context.l10n), 'Try it'),
+  ActStep(:final act) => actWord(
+    '${act.kind}.kind',
+    languageOf(context.l10n),
+    switch (act.kind) {
+      'read' => 'Read',
+      'match' => 'Match',
+      'order' => 'Put in order',
+      'sort' => 'Sort',
+      'guess' => 'Guess',
+      'side' => 'Take a side',
+      'spot' => 'Spot it',
+      _ => 'Conversation',
+    },
+  ),
+  LessonsStep() => context.l10n.coverCourseLabel,
+  _ => '',
 };
 
 /// What a step is and how long it takes; once begun, how far the reader is.
@@ -137,6 +192,13 @@ String stepLine(
       l.coverCourseLabel,
       begun ? l.sjLessons(read, of) : l.lessonsCount(of),
       if (!done && !begun) time,
+    ],
+    ActStep() => [
+      stepKind(context, step),
+      if (reader.score(step) case final PathScore s when done)
+        l.gameShareScore(s.right, s.of),
+      if (!done) time,
+      if (!done && !reader.app.isPlus && path.isFree(step)) l.pathFreeTag,
     ],
     CheckStep() => [
       if (reader.score(step) case final PathScore s)
@@ -188,6 +250,21 @@ Future<void> openStep(
       } else {
         await _ask(context, app, path, step, home: atHome);
       }
+    case ActStep():
+      Future<void> play() async {
+        reader.follow(path);
+        await Navigator.of(context).push(
+          AstuteRoute<void>(
+            builder: (_) =>
+                ActScreen(app: app, path: path, step: step, home: atHome),
+          ),
+        );
+      }
+      if (locked) {
+        await requirePlus(context, app, play, source: 'path');
+      } else {
+        await play();
+      }
     case CardsStep():
       reader.follow(path);
       final int free = kPathFree;
@@ -203,7 +280,7 @@ Future<void> openStep(
         step.path.part,
       );
       await Navigator.of(context).push(
-        MaterialPageRoute<void>(
+        AstuteRoute<void>(
           builder: (context) => DeckViewerScreen(
             app: app,
             deck: deck,
@@ -256,7 +333,7 @@ Future<void> _ask(
   );
   final Map<String, bool> said = {};
   return Navigator.of(context).push(
-    MaterialPageRoute<void>(
+    AstuteRoute<void>(
       builder: (context) => DeckViewerScreen(
         app: app,
         deck: asked,
@@ -280,7 +357,7 @@ Future<void> _ask(
             'is_plus': app.isPlus,
           });
           Navigator.of(context).pushReplacement(
-            MaterialPageRoute<void>(
+            AstuteRoute<void>(
               builder: (_) => PathCheckEnd(
                 app: app,
                 path: path,
@@ -316,39 +393,49 @@ class PathBars extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final BorderRadius round = BorderRadius.circular(height / 2);
+    final BorderRadius round = rounded(height / 2);
     Widget fill() => Container(
       height: height,
       decoration: BoxDecoration(color: colour, borderRadius: round),
     );
     return ExcludeSemantics(
-      child: Row(
-        children: [
-          for (final (int i, double share) in shares.indexed) ...[
-            if (i > 0) const SizedBox(width: 5),
-            Expanded(
-              child: ClipRRect(
-                borderRadius: round,
-                child: ColoredBox(
-                  color: track,
-                  child: Stack(
-                    children: [
-                      Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        widthFactor: 1,
-                        child: FractionallySizedBox(
-                          widthFactor: share.clamp(0, 1).toDouble(),
-                          child: fill(),
-                        ),
+      child: LayoutBuilder(
+        builder: (context, room) {
+          // A long chapter's bars stand closer: at most a third of the row is
+          // the gaps between them.
+          final int gaps = shares.length - 1;
+          final double gap = gaps < 1
+              ? 0
+              : math.min(5, room.maxWidth / 3 / gaps);
+          return Row(
+            children: [
+              for (final (int i, double share) in shares.indexed) ...[
+                if (i > 0) SizedBox(width: gap),
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: round,
+                    child: ColoredBox(
+                      color: track,
+                      child: Stack(
+                        children: [
+                          Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            widthFactor: 1,
+                            child: FractionallySizedBox(
+                              widthFactor: share.clamp(0, 1).toDouble(),
+                              child: fill(),
+                            ),
+                          ),
+                          if (share > 0) SizedBox(width: height, child: fill()),
+                        ],
                       ),
-                      if (share > 0) SizedBox(width: height, child: fill()),
-                    ],
+                    ),
                   ),
                 ),
-              ),
-            ),
-          ],
-        ],
+              ],
+            ],
+          );
+        },
       ),
     );
   }
@@ -391,6 +478,8 @@ class _PathStepEndState extends State<PathStepEnd> {
       final PathLook look = lookOf(context, path, chapter);
       final PathStep? next = _reader.next(path);
       final bool whole = _reader.isWhole(chapter) && !chapter.isDeeper;
+      final PathStep step = widget.step;
+      final PathScore? went = step is ActStep ? _reader.score(step) : null;
       // A step done is said, a chapter done is said large; after a step the
       // large thing is the question the next one opens on.
       final bool goesOn = next != null && !whole;
@@ -398,9 +487,9 @@ class _PathStepEndState extends State<PathStepEnd> {
         key: const ValueKey('path-step-end'),
         decoration: BoxDecoration(
           color: look.colour,
-          borderRadius: BorderRadius.circular(34),
+          borderRadius: rounded(34),
         ),
-        padding: const EdgeInsets.fromLTRB(28, 28, 28, 16),
+        padding: margins(context, const EdgeInsets.fromLTRB(28, 28, 28, 16)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -408,9 +497,13 @@ class _PathStepEndState extends State<PathStepEnd> {
               alignment: AlignmentDirectional.centerStart,
               child: PathMark(path: path, size: 26, ink: look.ink),
             ),
-            const SizedBox(height: 16),
+            const Gap(16),
             FitText(
-              whole ? context.l10n.pathChapterDone : context.l10n.pathStepDone,
+              whole
+                  ? context.l10n.pathChapterDone
+                  : went != null
+                  ? context.l10n.gameShareScore(went.right, went.of)
+                  : context.l10n.pathStepDone,
               maxLines: 2,
               minSize: 24,
               style: AppText.display(
@@ -422,13 +515,13 @@ class _PathStepEndState extends State<PathStepEnd> {
               ),
             ),
             if (!chapter.isDeeper) ...[
-              const SizedBox(height: 16),
+              const Gap(16),
               PathBars(
                 shares: [for (final s in chapter.steps) _reader.share(s)],
                 colour: look.ink,
                 track: look.ink.withValues(alpha: 0.22),
               ),
-              const SizedBox(height: 10),
+              const Gap(10),
               Text(
                 chapterTitle(context, chapter),
                 maxLines: 1,
@@ -441,7 +534,7 @@ class _PathStepEndState extends State<PathStepEnd> {
                 ),
               ),
             ],
-            const SizedBox(height: 22),
+            const Gap(22),
             Expanded(
               child: next == null
                   ? const SizedBox.shrink()
@@ -460,7 +553,7 @@ class _PathStepEndState extends State<PathStepEnd> {
                       ),
                     ),
             ),
-            const SizedBox(height: 18),
+            const Gap(18),
             if (next != null)
               PathGo(
                 app: widget.app,
@@ -483,7 +576,8 @@ class _PathStepEndState extends State<PathStepEnd> {
 }
 
 /// What a step opens on, put its own way: the question of the first card not
-/// read, a course's own line, the chapter's first question.
+/// read, a course's own line, the line a thing to do opens on, the chapter's
+/// first question.
 String stepAsks(AppState app, PathStep step) => switch (step) {
   CardsStep(:final List<Pill> cards) =>
     cards
@@ -493,6 +587,7 @@ String stepAsks(AppState app, PathStep step) => switch (step) {
         )
         .question,
   LessonsStep(:final Course course) => course.line,
+  ActStep() => step.inLanguage(app.remoteHere.language).ask,
   CheckStep() => PathReader(app).questions(step).first.question,
 };
 
@@ -532,7 +627,7 @@ class PathGo extends StatelessWidget {
             color: look.ink,
           ),
         ),
-        const SizedBox(height: 2),
+        const Gap(2),
         Text(
           stepLine(context, PathReader(app), path, step),
           style: AppText.body(
@@ -541,7 +636,7 @@ class PathGo extends StatelessWidget {
             color: quieter(look.ink),
           ),
         ),
-        const SizedBox(height: 16),
+        const Gap(16),
         ChunkyButton(
           key: const ValueKey('path-next'),
           label: context.l10n.nextStep,
@@ -592,17 +687,38 @@ class _Back extends StatelessWidget {
   }
 
   @override
+  Widget build(BuildContext context) => _Quiet(
+    key: const ValueKey('path-back'),
+    label: context.l10n.pathBack,
+    ink: ink,
+    onTap: () => _go(context),
+  );
+}
+
+/// A way on in words alone, under the button of a page.
+class _Quiet extends StatelessWidget {
+  const _Quiet({
+    super.key,
+    required this.label,
+    required this.ink,
+    required this.onTap,
+  });
+
+  final String label;
+  final Color ink;
+  final VoidCallback onTap;
+
+  @override
   Widget build(BuildContext context) => Semantics(
     button: true,
     child: GestureDetector(
-      key: const ValueKey('path-back'),
       behavior: HitTestBehavior.opaque,
-      onTap: () => _go(context),
+      onTap: onTap,
       child: Container(
         constraints: const BoxConstraints(minHeight: 48),
         alignment: Alignment.center,
         child: Text(
-          context.l10n.pathBack,
+          label,
           textAlign: TextAlign.center,
           style: AppText.body(size: 15, weight: FontWeight.w600, color: ink),
         ),
@@ -613,7 +729,7 @@ class _Back extends StatelessWidget {
 
 /// A chapter's questions, answered: how many were right, which, and the way
 /// on.
-class PathCheckEnd extends StatelessWidget {
+class PathCheckEnd extends StatelessWidget implements NamedScreen {
   const PathCheckEnd({
     super.key,
     required this.app,
@@ -636,6 +752,9 @@ class PathCheckEnd extends StatelessWidget {
   final List<bool> right;
 
   @override
+  String get screenName => 'path check done';
+
+  @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final PathReader reader = PathReader(app);
@@ -643,7 +762,13 @@ class PathCheckEnd extends StatelessWidget {
     final PathLook look = lookOf(context, path, chapter);
     final PathStep? next = reader.next(path);
     final int good = right.where((r) => r).length;
-    final bool most = good * 5 >= right.length * 3;
+    final bool passed = good * 100 >= right.length * kPathPass.value;
+    void again() {
+      final NavigatorState nav = Navigator.of(context);
+      nav.pop();
+      openStep(nav.context, app, path, check, home: home);
+    }
+
     return ScreenView(
       name: 'path check done',
       child: Scaffold(
@@ -651,13 +776,13 @@ class PathCheckEnd extends StatelessWidget {
         body: DockFootless(
           child: Builder(
             builder: (context) => SafeArea(
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.fromLTRB(24, 20, 24, 4),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     _head(context, reader, chapter, look, good),
-                    const SizedBox(height: 14),
+                    const Gap(14),
                     Expanded(
                       child: _Answers(
                         app: app,
@@ -666,27 +791,33 @@ class PathCheckEnd extends StatelessWidget {
                         look: look,
                       ),
                     ),
-                    const SizedBox(height: 14),
-                    if (most && next != null)
+                    const Gap(14),
+                    if (passed && next != null) ...[
                       PathGo(
                         app: app,
                         path: path,
                         step: next,
                         look: look,
                         home: home,
-                      )
-                    else
+                      ),
+                      // The way on with few of them right, as the server may
+                      // have it ([kPathPass]): the words over it ask for
+                      // others to try, so they are here too.
+                      if (!_mostRight(good))
+                        _Quiet(
+                          key: const ValueKey('path-again'),
+                          label: l.pathCheckAgain,
+                          ink: look.ink,
+                          onTap: again,
+                        ),
+                    ] else
                       ChunkyButton(
                         key: const ValueKey('path-again'),
                         label: l.pathCheckAgain,
                         fill: look.ink,
                         ink: look.colour,
                         height: 54,
-                        onPressed: () {
-                          final NavigatorState nav = Navigator.of(context);
-                          nav.pop();
-                          openStep(nav.context, app, path, check, home: home);
-                        },
+                        onPressed: again,
                       ),
                     _Back(app: app, path: path, home: home, ink: look.ink),
                   ],
@@ -699,6 +830,9 @@ class PathCheckEnd extends StatelessWidget {
     );
   }
 
+  /// Whether [good] of them right is most of them, as the words say it.
+  bool _mostRight(int good) => good * 5 >= right.length * 3;
+
   Widget _head(
     BuildContext context,
     PathReader reader,
@@ -707,12 +841,12 @@ class PathCheckEnd extends StatelessWidget {
     int good,
   ) {
     final l = context.l10n;
-    final bool most = good * 5 >= right.length * 3;
+    final bool most = _mostRight(good);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         PathMark(path: path, size: 26, ink: look.ink),
-        const SizedBox(height: 14),
+        const Gap(14),
         Semantics(
           header: true,
           child: FitText(
@@ -732,7 +866,7 @@ class PathCheckEnd extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 12),
+        const Gap(12),
         Text(
           [
             // Said once: where the title is not the score already.
@@ -899,7 +1033,7 @@ class _Answered extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
+          AstuteRoute<void>(
             builder: (context) => DeckViewerScreen(
               app: app,
               deck: [pill],
@@ -909,7 +1043,7 @@ class _Answered extends StatelessWidget {
           ),
         ),
         child: Container(
-          padding: EdgeInsets.symmetric(vertical: room),
+          padding: margins(context, EdgeInsets.symmetric(vertical: room)),
           decoration: BoxDecoration(
             border: last
                 ? null

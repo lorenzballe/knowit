@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tool/widget_marks.py. Art: M12 3a9 9 0 1 0 0 18 2 2 0 0 0 1.6-3.2 2 2 0 0 1 1.6-3.2H18a3 3 0 0 0 3-3c0-4.9-4-8.6-9-8.6z M6.83 13.88h.01 M7.02 9.68h.01 M10.12 6.83h.01 M14.32 7.02h.01 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M12 3C7.03 3 3 7.03 3 12C3 16.97 7.03 21 12 21C12.76 21 13.45 20.57 13.79 19.89C14.13 19.22 14.05 18.41 13.6 17.8C13.15 17.19 13.07 16.38 13.41 15.71C13.75 15.03 14.44 14.6 15.2 14.6L18 14.6C19.66 14.6 21 13.26 21 11.6C21 6.7 17 3 12 3ZM6.83 13.88L6.84 13.88M7.02 9.68L7.03 9.68M10.12 6.83L10.13 6.83M14.32 7.02L14.33 7.02"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

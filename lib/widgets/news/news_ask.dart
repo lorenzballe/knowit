@@ -63,7 +63,10 @@ abstract final class NewsAsk {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       barrierColor: const Color(0x8C141416),
-      builder: (_) => NewsAskSheet(app: app, pill: pill, first: first),
+      builder: dressed(
+        'sheet news ask',
+        (_) => NewsAskSheet(app: app, pill: pill, first: first),
+      ),
     );
   }
 }
@@ -107,13 +110,13 @@ class NewsAskPanel extends StatelessWidget {
               color: p.ink,
             ),
           ),
-          const SizedBox(height: 6),
+          const Gap(6),
           for (final NewsQuestion q in NewsQuestion.values)
             _Offer(
               question: q,
               onTap: () => NewsAsk.open(context, pill, first: q),
             ),
-          const SizedBox(height: 8),
+          const Gap(8),
           Semantics(
             button: true,
             child: GestureDetector(
@@ -122,11 +125,14 @@ class NewsAskPanel extends StatelessWidget {
               onTap: () => NewsAsk.open(context, pill),
               child: Container(
                 height: 48,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: margins(
+                  context,
+                  const EdgeInsets.symmetric(horizontal: 16),
+                ),
                 alignment: AlignmentDirectional.centerStart,
                 decoration: BoxDecoration(
                   color: _field(p),
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: rounded(24),
                 ),
                 child: Text(
                   l.deeperAskHint,
@@ -166,7 +172,7 @@ class _Offer extends StatelessWidget {
           decoration: BoxDecoration(
             border: Border(bottom: BorderSide(color: p.line)),
           ),
-          padding: const EdgeInsets.symmetric(vertical: 12),
+          padding: margins(context, const EdgeInsets.symmetric(vertical: 12)),
           child: Row(
             children: [
               Expanded(
@@ -180,7 +186,7 @@ class _Offer extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Icon(Icons.arrow_forward_rounded, size: 18, color: p.inkFaint),
             ],
           ),
@@ -315,7 +321,7 @@ class _NewsAskSheetState extends State<NewsAskSheet> {
     final double tall = MediaQuery.sizeOf(context).height;
     final Set<NewsQuestion> asked = {for (final _Turn t in _turns) ?t.preset};
     final bool trouble = _turns.isNotEmpty && _turns.last.result is AskNone;
-    return Padding(
+    return Pad(
       padding: EdgeInsets.only(bottom: keys.bottom),
       child: Container(
         key: const ValueKey('news-ask-sheet'),
@@ -330,21 +336,24 @@ class _NewsAskSheetState extends State<NewsAskSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(height: 10),
+            const Gap(10),
             Center(
               child: Container(
                 width: 36,
                 height: 4,
                 decoration: BoxDecoration(
                   color: p.lineStrong,
-                  borderRadius: BorderRadius.circular(2),
+                  borderRadius: rounded(2),
                 ),
               ),
             ),
             Flexible(
               child: SingleChildScrollView(
                 controller: _scroll,
-                padding: const EdgeInsets.fromLTRB(22, 22, 22, 20),
+                padding: margins(
+                  context,
+                  const EdgeInsets.fromLTRB(22, 22, 22, 20),
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -361,14 +370,14 @@ class _NewsAskSheetState extends State<NewsAskSheet> {
                       ),
                     for (final (int i, _Turn t) in _turns.indexed) ...[
                       if (i > 0)
-                        Padding(
+                        Pad(
                           padding: const EdgeInsets.symmetric(vertical: 24),
                           child: Container(height: 1, color: p.line),
                         ),
                       _TurnView(turn: t, onRetry: () => _again(t)),
                     ],
                     if (!_busy && !trouble) ...[
-                      SizedBox(height: _turns.isEmpty ? 10 : 22),
+                      Gap(_turns.isEmpty ? 10 : 22),
                       for (final NewsQuestion q in NewsQuestion.values)
                         if (!asked.contains(q))
                           _Offer(
@@ -380,7 +389,7 @@ class _NewsAskSheetState extends State<NewsAskSheet> {
                 ),
               ),
             ),
-            Padding(
+            Pad(
               padding: EdgeInsets.fromLTRB(
                 16,
                 4,
@@ -399,7 +408,7 @@ class _NewsAskSheetState extends State<NewsAskSheet> {
                     onSend: () => _send(_box.text),
                   ),
                   if (keys.bottom == 0) ...[
-                    const SizedBox(height: 10),
+                    const Gap(10),
                     Text(
                       l.newsAskNote,
                       textAlign: TextAlign.center,
@@ -444,7 +453,7 @@ class _TurnView extends StatelessWidget {
             color: p.ink,
           ),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         AnimatedSize(
           duration: const Duration(milliseconds: 260),
           curve: Curves.easeOutCubic,
@@ -489,7 +498,7 @@ class _TurnView extends StatelessWidget {
                       key: const ValueKey('news-ask-again'),
                       behavior: HitTestBehavior.opaque,
                       onTap: onRetry,
-                      child: Padding(
+                      child: Pad(
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         child: Text(
                           l.deeperRetry,
@@ -559,10 +568,10 @@ class _Box extends StatelessWidget {
     final l = context.l10n;
     final Palette p = context.p;
     return Container(
-      padding: const EdgeInsets.fromLTRB(18, 5, 5, 5),
+      padding: margins(context, const EdgeInsets.fromLTRB(18, 5, 5, 5)),
       decoration: BoxDecoration(
         color: p.isDark ? _field(p) : p.surfaceRaised,
-        borderRadius: BorderRadius.circular(27),
+        borderRadius: rounded(27),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
@@ -598,7 +607,7 @@ class _Box extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 8),
+          const Gap.across(8),
           ValueListenableBuilder<TextEditingValue>(
             valueListenable: controller,
             builder: (context, value, _) {

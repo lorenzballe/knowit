@@ -78,7 +78,7 @@ class WebCardPoster extends StatelessWidget {
             child: SizedBox(
               width: math.max(0, box.maxWidth - 56),
               child: BalancedText(
-                pill.question,
+                countsHeld(pill.question),
                 style: AppText.display(
                   size: size,
                   weight: FontWeight.w800,
@@ -89,7 +89,7 @@ class WebCardPoster extends StatelessWidget {
               ),
             ),
           );
-          return Padding(
+          return Pad(
             padding: const EdgeInsets.fromLTRB(28, 26, 28, 26),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -97,7 +97,7 @@ class WebCardPoster extends StatelessWidget {
                 Row(
                   children: [
                     CardMark(pill: pill, size: 16, ink: ink),
-                    const SizedBox(width: 9),
+                    const Gap.across(9),
                     Flexible(
                       child: Text(
                         [
@@ -118,15 +118,18 @@ class WebCardPoster extends StatelessWidget {
                       ),
                     ),
                     if (chip case final String chip) ...[
-                      const SizedBox(width: 8),
+                      const Gap.across(8),
                       Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
+                        padding: margins(
+                          context,
+                          const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
                         ),
                         decoration: BoxDecoration(
                           color: ink.withValues(alpha: 0.09),
-                          borderRadius: BorderRadius.circular(99),
+                          borderRadius: rounded(99),
                         ),
                         child: Text(
                           chip,
@@ -169,7 +172,7 @@ class WebCardPoster extends StatelessWidget {
                   ),
                   Expanded(
                     flex: 4,
-                    child: Padding(
+                    child: Pad(
                       padding: const EdgeInsets.symmetric(vertical: 20),
                       child: wait == PosterWait.loading
                           ? _Coming(ink: ink)
@@ -232,7 +235,7 @@ class _ComingState extends State<_Coming> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     final BoxDecoration shape = BoxDecoration(
       color: widget.ink.withValues(alpha: 0.12),
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: rounded(18),
     );
     return Semantics(
       key: const ValueKey('card-coming'),
@@ -246,9 +249,9 @@ class _ComingState extends State<_Coming> with SingleTickerProviderStateMixin {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(flex: 6, child: DecoratedBox(decoration: shape)),
-            const SizedBox(height: 10),
+            const Gap(10),
             Expanded(child: DecoratedBox(decoration: shape)),
-            const SizedBox(height: 10),
+            const Gap(10),
             Expanded(child: DecoratedBox(decoration: shape)),
           ],
         ),
@@ -297,7 +300,7 @@ class _NoSignal extends StatelessWidget {
                       color: inkOn(ink),
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const Gap(16),
                   Text(
                     l.cardNoSignal,
                     textAlign: TextAlign.center,
@@ -307,7 +310,7 @@ class _NoSignal extends StatelessWidget {
                       color: ink,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const Gap(4),
                   BalancedText(
                     l.cardNoSignalLine,
                     textAlign: TextAlign.center,

@@ -1,9 +1,11 @@
 # The app, from the server
 
 Almost everything a reader sees can change without a release: the words, the
-shelves of Explore and their sizes, which switches are on and for whom, and
-the cards themselves — whose insides can be anything at all. This page is
-how that works, and the rules every part keeps.
+shelves of Explore and their sizes, which switches are on and for whom, how
+every screen is dressed, whole screens and games that no build has ever seen,
+and the cards themselves — whose insides can be anything at all. This page is
+how that works, and the rules every part keeps. What still needs a build is
+said at the end.
 
 ## The road
 
@@ -21,6 +23,9 @@ remote/                     the sources, reviewed like code
   notifications.json        the daily nudge's words by date, lapse messages on/off
   people.json               What founders read: people, photos, books, order (null: as built)
   paths.json                a path for every subject and every skill: promises, chapters, steps, books, search words
+  steps.json                the steps of the paths that are not cards: things to read and things to do
+  style.json                how the app is dressed: colours, letters, gaps, corners, pace, screen by screen
+  pages/<id>/               whole screens and games of ours: page.html, page.json, assets/
   examples/                 a ready example of each, to copy
   today.json                days of Today played by hand (null: every day the reader's own)
   cards/<id>/               cards published from the server: card.json, page.html, assets/
@@ -32,6 +37,7 @@ tool/remote/bundle.py       one document, written twice from the same bytes:
   web/remote/version.json           a note naming it by hash
   web/cards/remote/<id>.html        each server card's page, named in the document by its hash
   web/cards/remote/books/           each book's cover, summary and recordings, named by hash
+  web/cards/remote/screens/         each whole screen of ours, named by hash
   assets/books/                     the same covers and summaries, carried in the build
 ```
 
@@ -83,12 +89,22 @@ know makes the rule false.
 | `languages` | the app's language is listed: `it`, `en`, … |
 | `plus` | `true`: Astute+ only; `false`: free plan only |
 | `trial` | `true`: in a free trial or the gift now; `false`: not (builds with the screens kit) |
+| `gift` | `true`: in the gift now; `false`: not |
+| `lapsed` | `true`: had Astute+, a trial or the gift, and has it no more |
+| `freeLeft` | so many days are left of the trial or the gift, today among them: at least `3`, or `[1, 3]`; never holds outside one |
+| `doneToday` | `true`: the day's five are finished; `false`: not yet |
+| `doneDays`, `streak`, `read` | days finished in the last thirty, the streak, the cards read: at least `7`, or `[7, 14]` |
 | `minDays`, `maxDays` | days since the install are in range, inclusive |
+| `joinedFrom`, `joinedBefore` | the app was first opened on this phone on that day or after; before that day: `2027-01-10`. What is new is said to who had the app before it (`joinedBefore`: the day after the build came out), never to who has only just found it |
 | `from`, `until` | today, on the phone's calendar, is in range: `2026-10-20` |
 | `weekdays` | today is listed; Monday is 1, Sunday 7 |
 | `hours` | the hour is in `[from, to)`; `[22, 3]` runs across midnight |
 | `rollout` | the phone is in the first n% (0–100), split by `salt` or the thing's own name |
 | `all`, `any`, `not` | lists of rules, and one rule negated |
+
+The seven from `gift` on, and `joinedFrom` and `joinedBefore`, are read by builds
+from January 2027; an older one does not know them, and so leaves out what
+carries them.
 
 Experiments: `Audience.variantOf(name, variants, weights)` gives each phone
 one variant, the same every time.
@@ -131,12 +147,25 @@ which no `minBuild` lets in and no gate sends to the store.
   with one button to its store page (`lib/store_links.dart`, the site's own
   addresses, held to `tool/site/chrome.py` by `tool/remote/test_app.py`).
   Nothing of the app is built under it.
-- **Suggest** — `suggestBuild` per store: a sheet, "A new version of Astute
-  is ready", Update or Later, once for each build suggested (the phone keeps
-  the highest it was shown, `knowit.updateSuggested`), at a moment that costs
-  the reader nothing: never on the day of the install, the tabs on top, nothing else asked in the sitting,
-  before the first card is thrown or once the day is done. Nothing else is
-  asked in the sitting it rises in.
+- **Suggest** — `suggestBuild` per store: a window, "A new version of Astute
+  is ready", Update or Later. The same build is said again `again` days later
+  (7), `times` times in all (3); a newer one starts the count again. It rises
+  at a moment that costs the reader nothing: never on the day of the install,
+  the tabs on top, nothing else asked in the sitting, before the first card is
+  thrown or once the day is done. Nothing else is asked in the sitting it
+  rises in.
+- **What the new version brings** — `news`, three lines at most, each a few
+  strong words (`title`, 60 characters) and where there is one a quieter line
+  (`line`, 120), by language, English for a language left out; they stand
+  under the title of the window and of the update's full screen. `title` says
+  the server's own title for a screen (`hard`, `soft`, `pause`; 60), and
+  `picture` puts a picture from our own site across the top in place of the
+  fan of cards (3 wide to 2 tall, about 1200 points; the window opens without
+  it when it does not come in four seconds). Such a picture goes in
+  `web/remote/pictures/`, 400 KB at the most, and is named
+  `https://astutetheapp.com/remote/pictures/<name>.webp`; the checker looks
+  that it is there. A changed picture takes another name, or phones keep the
+  old one.
 - **Pause** — `{"on": true, "audience": {…}}`: a full screen, "Astute is
   taking a short break", for an emergency the app cannot ride out (a backend
   that is down, a release that does damage), with Try again, which asks the
@@ -145,7 +174,8 @@ which no `minBuild` lets in and no gate sends to the store.
 - **Message** — the server's own line for a screen (`hard`, `soft`,
   `pause`), by language, in place of the build's line under the title; plain
   text, 300 characters at most. A language it leaves out keeps the build's
-  line. Titles and buttons are words like any other (`strings`).
+  line. Buttons, and a title the server does not set, are words like any
+  other (`strings`).
 
 An update goes before a pause: it is the one thing the reader can do about
 either. The gate is decided before the first frame — `main()` restores the
@@ -161,6 +191,19 @@ can reach it.
 **Careful:** a `minBuild` above the newest build in the store locks every
 reader out until the document is put right, and no checker can know which
 build the store has. Check it against App Store Connect and the Play Console.
+
+**On the day a new version is in the store** (and not before: until then the
+store has nothing newer to give), write its build number and what it brings:
+
+```json
+{"gate": {
+  "suggestBuild": {"ios": 60, "android": 18},
+  "news": [
+    {"title": {"en": "See where everyone stands", "it": "Guarda da che parte stanno gli altri"},
+     "line": {"en": "Lock your answer in, and theirs come up at once.", "it": "Conferma la tua risposta: arrivano subito le loro."}}
+  ]
+}}
+```
 
 Changing it from the server:
 
@@ -204,6 +247,7 @@ The knobs this build reads:
 | `review.ask` | switch | on | — | the store's rating prompt | `AppState.shouldAskForReview` |
 | `trial.firstRun` | switch | off | — | the first run's free trial: after the onboarding, one real card, then the offer of the year's free days, then the day's five (never to a reader with Astute+, never twice a day, never without the store's own year on sale) | `trialOfferDue` (lib/screens/trial_offer.dart) |
 | `trial.firstDay` | switch | off | — | Astute+ on the first day (the owner's model, 28 December 2026): after the onboarding one real card, then the offer whole with its way out ("Continue for free"), then, for the reader who said no or whom the store had nothing to offer, the gift of `trial.giftDays` days, every one of them; the morning after the gift the offer comes back with their own numbers. Needs `trial.firstRun`; it stands over `trial.late` and `trial.reverse`, which a build from before it still follows. On in `remote/app.json`: turned off, the model before it is back | `AppState.firstDayOn` (lib/main.dart, lib/state/gift.dart) |
+| `trial.endPage` | switch | on | — | the page of the morning after a store's free trial that was not kept: what the free days came to in the reader's own numbers, what stays free, and the offer once more, whole; once for each trial. The gift has its own (`trial.firstDay`) | `trialEndDue` (lib/state/gift.dart) |
 | `trial.reverse` | switch | off | — | the new reader's gift: where the first run would offer the trial, after its one card, Astute+ given for fourteen days, held on the phone, with no purchase, no card and nothing to cancel; one quiet line on the finished day's shelf in its last two days, the thirteenth's nudge saying it to a reader with the nudge on, and the morning after it, before the five, what the days came to and what goes back to free, then the paywall. Never to a reader with Astute+, one the store ever held it for, or a phone or an account that had a gift; a gift given is never taken back by the switch | `giftDue` (lib/state/gift.dart) |
 | `offer.firstWeek` | switch | off | — | the first week's page: after the five on the seventh day the five are finished (up to the tenth), a reader on the free plan who never had a trial sees what the week came to in their own numbers, and the year's free days under them; once, never on Astute+, never without the store's year with free days for this reader, never on a day with another full-screen moment (a level wins), never on the evening of the reminder sheet or the rating prompt | `firstOfferDue` (lib/state/first_offers.dart) |
 | `offer.firstMonth` | switch | off | — | its twin: after the five on a day 30 to 44 days after the install, with seven days of reading at least and two weeks at least after the week's page, "Your first month", with the month's numbers; the same rules | `firstOfferDue` (lib/state/first_offers.dart) |
@@ -247,6 +291,9 @@ The knobs this build reads:
 | `path.contents` | switch | on | — | on a subject’s page in Explore its path is a page of contents: what it promises, the next step, and its chapters a line each, opened with a tap; off, the chapter the reader is in stands open under it, a screen and a half in all | `kPathContents` (lib/paths/path_view.dart) |
 | `path.road` | switch | on | — | a path is its picture: a road made of the subject's own thing, its chapters the stops on it, the next step at the foot; off, the same page in words (the page of contents of `path.contents`) | `kPathRoad` (lib/paths/path_road.dart) |
 | `path.inOrder` | switch | on | — | on the free plan a path opens in its order, each step once the one before it is done; Astute+ and the week given open any of them. Off, any step opens for everyone, and only what is Astute+'s asks for it | `kPathInOrder` (lib/paths/paths.dart) |
+| `path.signs` | switch | on | — | a step of a chapter has what it is drawn on its mark (cards, a page to read, a match, an order…), and its padlock at the row's end; off, its number | `kPathSigns` (lib/paths/path_chapter.dart) |
+| `act.readColour` | switch | on | — | every other page of a short read on a path takes the chapter's colour whole; off, all of them stand on the page's own ground | `kActReadColour` (lib/paths/play/read_play.dart) |
+| `sheet.whole` | switch | on | — | a sheet that holds a page, as a chapter of a path does, stands on the foot of the screen, edge to edge. Off, it floats a little above it as the small ones do | `kSheetWhole` (lib/widgets/astute_sheet.dart) |
 | `deal.goodFirst` | switch | on | — | in the day the phone deals, a good card (`"pick"` in the bank) always comes before one nobody has judged, on the reader's mix; off, how good a card is only weighs on the draw (`deal.best`, `deal.good`), as it did | `kGoodFirst` (lib/data/day_rules.dart); set `deal.serverGoodFirst` with it |
 | `explore.forYou` | switch | on | — | Explore's endless feed, and the deck that goes on past a card opened there, are chosen for the reader one card at a time (docs/explore/core.md, the feed); off, both go by the day's order, the same for everybody | `kFlowForYou` (lib/data/next_cards.dart) |
 | `courses.wide` | switch | on | — | a course is a wide card, its picture on the right and its words on the left: one after the other in Explore's row, one under the other on the page of all of them; off, the covers, two to a row there | `kCoursesWide` (lib/courses/course_wide.dart) |
@@ -255,6 +302,13 @@ The knobs this build reads:
 | `challenge.line` | switch | off | — | under the head of Today's challenge, before it is played, the grey line that the five are the same for everyone | `kChallengeLine` (lib/explore/blocks/bets/challenge_play.dart) |
 | `daily.weekday` | switch | on | — | the card of the day on Explore says the day of the week by its name | `kDailyWeekday` (lib/explore/blocks/core/daily_card_block.dart) |
 | `daily.tomorrow` | switch | on | — | under the card of the day, what tomorrow brings ("Tomorrow: Take a guess") | `kDailyTomorrow` (same file) |
+| `daily.others` | switch | on | — | once the reader has locked in a claim, a guess or an answer, the card says what everybody else said; off, only the reader's own | `kDailyOthers` (lib/sync/daily_says.dart) |
+| `daily.confirm` | switch | on | — | a claim and a guess wait for "Lock it in"; off, they are said as the finger lifts | `kDailyConfirm` (lib/explore/blocks/core/daily_card_line.dart) |
+| `daily.resume` | switch | on | — | a row of claims or guesses opens on the first not answered yet | `kDailyResume` (same file) |
+| `daily.pollFold` | switch | on | — | the week's question, answered, is one short line from the day after, which a tap opens, until its answer is out | `kDailyPollFold` (lib/explore/blocks/core/daily_card_poll.dart) |
+| `daily.ask` | switch | on | — | "Ask a friend" under the week's question once answered: it sends the question and its answers, never which one was picked | `kDailyAsk` (same file) |
+| `three.others` | switch | on | — | each question of Today's challenge says how many got it wrong, or how many the guess was closer than, as soon as it is answered | `kThreeOthers` (lib/explore/blocks/bets/day_others.dart) |
+| `three.confirm` | switch | on | — | an answer picked in the challenge waits for "Lock it in"; off, the tap is the answer | `kThreeConfirm` (same file) |
 | `books.oneList` | switch | on | — | a book with a summary lists the summary's parts alone, its cards a door under them; off, both lists | `kOneList` (lib/explore/blocks/core/books_block.dart) |
 | `books.wholeRows` | switch | on | — | All the books' groups hold whole rows of covers, the last group taking the rest | `kWholeRows` (lib/explore/blocks/core/books_block.dart) |
 | `search.skills` | switch | on | — | the search, before anything is typed, lists the skills; off, the areas by need | `SearchStart.kSkills` (lib/widgets/explore/search_start.dart) |
@@ -264,9 +318,11 @@ The knobs this build reads:
 | `opening.asks` | switch | on | — | the opening's own shape: three of each of a new reader's first three days' five ask (two to read), and every card with a right answer on those days asks how sure every time rather than by its odds (`SureAsk.always`); off, those days ask two, as every day does | `AppState.openingAsksOn` (lib/data/first_days.dart, lib/models/pill.dart) |
 | `firstWeek.drawn` | switch | on | — | the rest of a new reader's first week, days four to seven, dealt on the phone and mostly drawn: four, four, three and three of the five from the strongest drawings (lib/data/drawn_ranks.dart), the rest from the reader's own dealer; off, those days are dealt as any day, by the server first | `AppState.firstWeekDrawnFlagOn` (`dealFirstWeek`, lib/data/first_days.dart) |
 | `opening.dayLine` | switch | on | — | the line at the top of Today on a new reader's second and third days: which day it is, how the day before went in its own numbers ("Day 2. Yesterday 2 of 2, and you were 80% sure."), and the subject met for the first time today, when there is one | `AppState.dayLineOn` (lib/widgets/today_line.dart) |
-| `streak.told` | switch | on | — | the streak told: on the morning after a freeze kept the streak, Today says so first ("You skipped yesterday: your streak is safe."); the finished day says that one missed day is covered and how many freezes the reader has; and a streak reaching two, three or seven days rises once, small, after the five (never with a level, never with the first week's page) | `AppState.streakToldOn` (lib/widgets/today_line.dart, lib/widgets/streak_moment.dart) |
+| `streak.told` | switch | on | — | the streak told: on the morning after a freeze kept the streak, Today says so first ("You skipped yesterday: your streak is safe."); the finished day says that one missed day is covered and how many freezes the reader has; and a streak reaching seven days, or another of `streak.moments`, rises once, small, after the five (never with a level, never with the first week's page) | `AppState.streakToldOn` (lib/widgets/today_line.dart, lib/widgets/streak_moment.dart) |
 | `points.moment` | switch | on | — | the day's points told as the finished day's shelf lands, on every day after the first (the first has its celebration): a dark capsule over the shelf's head with the streak and what the day's answers added to the Astute score, and confetti in the colours of the day's five bursting inside it, never over a word, gone in about two seconds. Never a screen of its own and never in the way of a touch; nothing waits for it, and whatever rises that evening (a level, the first week's or month's page, the week's streak, the reminder, account, place, widget or rating asks) covers it and it lets go; once a day, only when the day is finished in that sitting; off, the shelf lands as it did | `AppState.pointsMomentOn` (lib/widgets/points_moment.dart) |
 | `widget.ask` | switch | on | — | the sheet that offers the home-screen widget after the second finished day; off, it is never put (the widget stays in the phone's own gallery) | `AppState.shouldAskForWidget` |
+| `widget.explore` | switch | on | — | once the day's five are read, the card widget turns to cards from Explore; off, it keeps the day's card and says the day is done | `WidgetKnobs.kExplore` (lib/remote/widget_knobs.dart) |
+| `widget.hard` | switch | on | — | a hard card stands dark and ringed in its colour on the widgets, as in the app; off, on its colour like any other | `WidgetKnobs.kHard` (lib/remote/widget_knobs.dart) |
 | `comeback` | switch | on | — | the come-back screen on the morning after a streak lapsed; off, the app opens straight on Today | `AppState.shouldShowComeback` |
 | `explore.doors` | list of names | none | `books`, `courses` | the ways straight to every course and every book in the row at the top of Explore, between All and the subjects, in this order, each opening a page over Explore; none since Books & courses is a page of Explore itself (`explore.pages`); builds before it have both | `kExploreDoors` (lib/screens/explore_screen.dart) |
 | `explore.topTenBest` | number | 3 | 0 to 10 | how many of a subject’s best cards its own top ten opens with every week at the least, where it has so many | `kTopTenBest` (lib/data/pills_repository.dart) |
@@ -344,6 +400,8 @@ The knobs this build reads:
 | `courses.fog` | number | 0 | 0 to 100 | how much of a fade into the page lies over the foot of that scene, in hundredths; 0 shows the drawing whole | `kLessonFog` (lib/courses/lesson_page.dart) |
 | `courses.next` | number | 340 | 160 to 440 | how tall the next lesson's scene stands at the foot of a lesson, in points | `kLessonNext` (lib/courses/lesson_page.dart) |
 | `courses.filters` | number | 2 | 2 to 200 | from how many courses the page of all of them has its subjects to narrow it by | `kCoursesFilters` (lib/explore/blocks/core/learn_block.dart) |
+| `courses.bySubject` | number | 12 | 2 to 400 | from how many courses the page of all of them has them by subject, a row each, the reader's own subjects first; under it, one after the other. 400, never by subject | `kCoursesBySubject` (lib/explore/blocks/core/learn_block.dart) |
+| `courses.turnDays` | number | 7 | 0 to 60 | how many days Explore's shelf of courses keeps its order: then another subject leads it, and a subject with many leads with another of them. 0, it never turns | `kCoursesTurn` (lib/explore/blocks/core/learn_block.dart) |
 | `story.picture` | number | 68 | 45 to 100 | how much of the screen a story's painting takes, in hundredths of its height | `kStoryPicture` (lib/widgets/explore/story_picture.dart) |
 | `story.pan` | number | 5200 | 0 to 12000 | how long the look takes to move over a story's painting at a new stop, in milliseconds | `kStoryPan` (lib/widgets/explore/story_picture.dart) |
 | `skills.ring` | number | 0 | 0 to 30 | how much the empty place for a skill's check shows, in hundredths of ink | `SkillRow.kRing` (lib/widgets/skills_sheet.dart) |
@@ -369,6 +427,7 @@ The knobs this build reads:
 | `card.waits` | number | 1 | 0 to 1 | 1: a card whose drawing is on its way shows its shapes, and with no signal says "No connection" and asks again; 0: the question alone | `WebCardPage.waits` (lib/widgets/web/web_card_page.dart) |
 | `continue.courses` | number | 1 | 0 to 3 | courses under way shown in Continue; 0 leaves them on the Courses shelf | `kContinueCourses` (lib/explore/blocks/core/continue_block.dart) |
 | `card.retryEvery` | number | 4 | 2 to 60 | how often a card whose drawing could not be fetched looks for the signal again, in seconds | `WebCardPage.retryEvery` (lib/widgets/web/web_card_page.dart) |
+| `card.patience` | number | 6 | 3 to 30 | how long a card waits for its drawing before the app sets the question itself, to read and to turn, in seconds; a drawing that comes later still takes its place, until the card is turned | `WebCardPage.patienceSeconds` (lib/widgets/web/web_card_page.dart) |
 | `pages.daysAhead` | number | 3 | 0 to 7 | how many days after today have their cards' drawings put on the phone before they come | `AppState.pagesDaysAhead` (lib/state/app_state.dart) |
 | `skills.shelfWhole` | number | 0 | 0 to 1 | 0: a skill's shelf in Explore is its cards alone; 1: its books and courses under them too | `kSkillShelfWhole` (lib/explore/blocks/core/learn_for_block.dart) |
 | `done.sideBand` | number | 4 | 0 to 30 | on a risen card of the finished day, the widest band of empty ground (points) the tall picture may leave either side of itself; past it the card shows the picture that fills it from side to side, with the spare room at its foot. 0: always the full-width picture; 30: the tall picture as before | `lib/screens/today_done_view.dart` |
@@ -430,7 +489,7 @@ The knobs this build reads:
 | `courses.wideTall` | number | 57 | 44 to 90 | how tall a wide course stands, in hundredths of its width | `kCourseWideTall` (lib/courses/course_wide.dart) |
 | `courses.wideRow` | number | 304 | 220 to 360 | how wide a course stands in a row, in points | `kCourseWideRow` (lib/courses/course_wide.dart) |
 | `courses.wideFrom` | number | 74 | 0 to 100 | which part of its picture a wide course shows, from the top (0) to the foot (100) | `kCourseWideFrom` (lib/courses/course_wide.dart) |
-| `challenge.invite` | number | 404 | 340 to 560 | how tall Today's challenge stands before it is played, in points: lower than the card it opens into (490), so the first screen shows what comes under it | `kChallengeInvite` (lib/explore/blocks/bets/challenge_play.dart) |
+| `challenge.invite` | number | 404 | 340 to 560 | how tall Today's challenge stands before it is played, in points: lower than the card it opens into (`challenge.play`), so the first screen shows what comes under it | `kChallengeInvite` (lib/explore/blocks/bets/challenge_play.dart) |
 | `founders.face` | number | 116 | 88 to 180 | how wide a face stands in What founders read at the most, in points: a little less where the row would end on a whole one | `kFounderFaceWide` (lib/explore/blocks/core/founders_block.dart) |
 | `books.wallTall` | number | 320 | 240 to 440 | how tall the window of books stands, in points: two covers and the room between them | `kBookWallTall` (lib/explore/blocks/core/book_wall.dart) |
 | `books.wide` | number | 304 | 230 to 360 | how wide a book stands on a subject's page, in points | `kBookWide` (lib/explore/blocks/core/book_wall.dart) |
@@ -455,6 +514,21 @@ The knobs this build reads:
 | `cards.titleGap` | number | 14 | 0 to 40 | the air between the subject's name and the question on a card's front, in points | `PillCard.kTitleGap` (lib/widgets/pill_card.dart) |
 | `cards.smallPrint` | number | 95 | 60 to 100 | how strongly the small prints of a card with white ink are set (its source, the doors at its foot, the notes under an answer), out of a hundred; a dark ink fades as built | `kCardSmallPrint` (lib/widgets/small_print.dart), and the card's page (docs/cards/kit/astute-card.css) |
 | `widgetAsk.phone` | number | 328 | 160 to 420 | how tall the phone is drawn at most on the sheet that offers the widget, in points; where there is no room it gives way so the sheet never scrolls | `WidgetAsk.kPhone` (lib/widgets/widget_ask.dart) |
+| `widget.small` | number | 21 | 14 to 30 | how large a question may be set on the small card widget, in points: every question is set as large as its words leave room for, up to this. Every `widget.` number and switch reaches a widget the next time the app is opened | `WidgetKnobs.kSmall` (lib/remote/widget_knobs.dart) |
+| `widget.medium` | number | 26 | 16 to 40 | the same on the medium card widget | `WidgetKnobs.kMedium` (lib/remote/widget_knobs.dart) |
+| `widget.large` | number | 38 | 20 to 56 | the same on the large card widget | `WidgetKnobs.kLarge` (lib/remote/widget_knobs.dart) |
+| `widget.tile` | number | 18 | 12 to 26 | the same on a card among others: Explore's on its widget, and the five one above the other on the large one | `WidgetKnobs.kTile` (lib/remote/widget_knobs.dart) |
+| `widget.lock` | number | 16 | 12 to 20 | the same on the Lock Screen (iPhone) | `WidgetKnobs.kLock` (lib/remote/widget_knobs.dart) |
+| `widget.least` | number | 12 | 11 to 18 | how small a question may be set on a widget before it is cut, in points; one that cannot stand whole even so ends on a whole word | `WidgetKnobs.kLeast` (lib/remote/widget_knobs.dart) |
+| `widget.air` | number | 108 | 100 to 130 | the height of a line of a question on a widget, in hundredths of its size | `WidgetKnobs.kAir` (lib/remote/widget_knobs.dart) |
+| `widget.edge` | number | 12 | 8 to 20 | how near the widget's edge a long question may come before it is made smaller, in points | `WidgetKnobs.kEdge` (lib/remote/widget_knobs.dart) |
+| `widget.head` | number | 13 | 0 to 18 | the size of the subject's name over the question on a widget, in points, its mark with it; 0 takes the row away | `WidgetKnobs.kHead` (lib/remote/widget_knobs.dart) |
+| `widget.foot` | number | 12 | 0 to 16 | the size of the line at the foot of a card widget (the streak, the day done, where the card is from), in points; 0 takes it away | `WidgetKnobs.kFoot` (lib/remote/widget_knobs.dart) |
+| `widget.footEnd` | number | 1 | 0 to 2 | what that line ends on, on the medium and the large card: 0 nothing, 1 the day's five as dots, 2 the app's name | `WidgetKnobs.kFootEnd` (lib/remote/widget_knobs.dart) |
+| `widget.waiting` | number | 20 | 0 to 60 | how much of its colour a card of the five still to read is filled with on the five widget, in hundredths | `WidgetKnobs.kWaiting` (lib/remote/widget_knobs.dart) |
+| `widget.hours` | number | 3 | 1 to 24 | how many hours a card from Explore stays on a widget before the next takes its place | `WidgetKnobs.kHours` (lib/remote/widget_knobs.dart) |
+| `widget.loved` | number | 3 | 0 to 8 | how many of a day's eight cards from Explore on the widgets are of the best judged (`pick` 2); the others are good ones, and none comes back for a fortnight | `WidgetKnobs.kLoved` (lib/remote/widget_knobs.dart) |
+| `widget.cards` | list of cards | none | cards by id | the cards the widgets turn through instead, eight a day in this order; with none, the app's own | `WidgetKnobs.kCards` (lib/remote/widget_knobs.dart) |
 | `journey.sun` | number | 286 | 180 to 350 | how wide the sun of the level stands at the head of Your journey, in points | `ScoreSun.kSize` (lib/widgets/training.dart) |
 | `journey.skills` | number | 3 | 1 to 12 | how many skills stand under it at least: the reader's own, then the ones they score highest in; the rest behind See all | `TrainingChapter.kSkills` (lib/widgets/training.dart) |
 | `skills.blindAnswers` | number | 4 | 2 to 20 | the answers a move needs before it can be called the blind spot | `SkillScreen.kBlindAnswers` (lib/screens/skills_hub_screen.dart) |
@@ -469,6 +543,7 @@ The knobs this build reads:
 | `three.question` | number | 30 | 22 to 40 | the largest its question is set, in points | `BetButton.kQuestion` (lib/explore/blocks/bets/parts.dart) |
 | `three.button` | number | 17 | 13 to 20 | the words of its button (Lock it in, Next), in points | `BetButton.kWords` (lib/explore/blocks/bets/parts.dart) |
 | `three.explain` | number | 0 | 0 to 1 | 1: the why is written under each answer of the day's challenge; 0: only the verdict and the points, the why told at the end (See the why) | `BetButton.kExplain` (lib/explore/blocks/bets/parts.dart) |
+| `three.goOn` | number | 0 | 0 to 30 | after how many seconds the next question of the challenge comes by itself once one is answered; 0 waits for the button | `kThreeGoOn` (lib/explore/blocks/bets/day_others.dart) |
 | `game.endColour` | number | 1 | 0 to 1 | 1: the report at the end of a game stands on a card of the challenge's own colour; 0: the quiet grey panel | `ChallengeScreen.kEndColour` (lib/widgets/explore/challenge_screen.dart) |
 | `game.confettiFrom` | number | 60 | 0 to 101 | The share of a round got right, in hundredths, from which the end of a game throws confetti; 101: never | `ChallengeScreen.kConfettiFrom` (lib/widgets/explore/challenge_screen.dart) |
 | `inside.count` | number | 10 | 3 to 24 | how many themes the "Inside your subjects" shelf shows on all of Explore | `InsideBlock.kCount` (lib/explore/blocks/core/inside_block.dart) |
@@ -486,14 +561,27 @@ The knobs this build reads:
 | `daily.motion` | number | 1 | 0 or 1 | Whether its pictures move: 0 stands them still | `kDailyMotion` (same file) |
 | `daily.poster` | number | 356 | 280 to 460 | How tall a poster of True stories stands, in points | `kDailyPoster` (lib/explore/blocks/core/daily_card_rows.dart) |
 | `daily.hard` | number | 264 | 210 to 380 | How tall a card of For the sharpest stands, in points | `kDailyHard` (same file) |
+| `daily.hardMore` | number | 4 | 0 to 12 | how many more hard cards, the reader's own, follow the ones the document names in For the sharpest | `kDailyHardMore` (same file) |
 | `daily.drawn` | number | 408 | 300 to 520 | How tall the drawn cards of Saturday and Sunday stand (Hands on, True stories), in points | `kDailyDrawn` (lib/explore/blocks/core/daily_card_block.dart) |
 | `daily.dots` | number | 288 | 200 to 360 | How tall the dots of One number stand, in points | `kDailyDots` (same file) |
 | `daily.row` | number | 4 | 2 to 10 | How many of its own cards a row of the day shows at a time | `kDailyRow` (same file) |
 | `daily.guesses` | number | 4 | 1 to 8 | how many estimates Take a guess has on its day | `kDailyGuesses` (lib/explore/blocks/core/daily_card_play.dart) |
-| `daily.guess` | number | 332 | 310 to 440 | how tall a card of Take a guess is, in points | `kDailyGuess` (lib/explore/blocks/core/daily_card_play.dart) |
+| `daily.guess` | number | 366 | 330 to 460 | how tall a card of Take a guess is, in points | `kDailyGuess` (lib/explore/blocks/core/daily_card_play.dart) |
 | `daily.claims` | number | 4 | 1 to 8 | How many claims Where do you stand? has in a day | `kDailyClaims` (daily_card_stance.dart) |
-| `daily.claim` | number | 302 | 264 to 400 | How tall a claim's card stands, in points | `kDailyClaim` (same file) |
+| `daily.claim` | number | 350 | 300 to 460 | How tall a claim's card stands, in points | `kDailyClaim` (same file) |
+| `daily.claimWords` | number | 28 | 20 to 36 | How large the claim itself is written, at the most, in points | `kDailyClaimWords` (same file) |
+| `daily.scale` | number | 80 | 64 to 120 | How tall the scale on a claim's card stands, and the others' dots on it, in points | `kDailyScale` (same file) |
 | `daily.claimType` | number | 0 | 0 to 5 | how large the page behind a claim is set where it fits: 0 the largest of six sizes, 5 the smallest | `kDailyClaimType` (same file) |
+| `daily.goOn` | number | 0 | 0 to 30 | after how many seconds the next claim, guess or question comes by itself once one is answered; 0 waits for the button | `kDailyGoOn` (lib/explore/blocks/core/daily_card_line.dart) |
+| `daily.shareType` | number | 40 | 22 to 56 | how large the part of the others is written over a claim's scale, in points | `kDailyShareType` (same file) |
+| `daily.othersMin` | number | 5 | 1 to 1000 | how many others must have answered before their part is told; under it the card says the reader is among the first | `kDailyOthersMin` (lib/sync/daily_says.dart) |
+| `daily.live` | number | 20 | 0 to 600 | every how many seconds a card that has told the others asks for them again while it is looked at; 0 never | `kDailyLive` (same file) |
+| `daily.poll` | number | 440 | 390 to 540 | how tall the week's question stands with three answers, in points; a fourth adds its own row | `kDailyPoll` (lib/explore/blocks/core/daily_card_poll.dart) |
+| `daily.pollArt` | number | 124 | 0 to 200 | how tall the drawing over the week's question stands, in points; 0 leaves it out | `kDailyPollArt` (same file) |
+| `daily.polls` | number | 1 | 1 to 4 | how many questions come at each turn | `kDailyPolls` (same file) |
+| `daily.owedDays` | number | 14 | 0 to 60 | for how many days an answer that has come out waits, first in the row, for a reader who has not been back since | `kDailyOwed` (same file) |
+| `window.picture` | number | 236 | 120 to 360 | how tall the picture at the head of the app's own window stands, in points | `kWindowPicture` (lib/widgets/astute_window.dart) |
+| `window.title` | number | 30 | 22 to 38 | how large that window's title is written, in points | `kWindowTitle` (same file) |
 | `trial.offerDay` | number | 2 | 2 to 30 | the finished day the first days' page (the full offer of Astute+) comes on, or one of the three after it when that evening is something else's. It says "Your first days"; of 7 to 10 days, "Your first week". A build before 28 December 2026 says the week whatever the day: with one of those still about, leave it out of the document, and each build uses its own | `firstOfferWindow` (lib/state/first_offers.dart) |
 | `trial.giftDay` | number | 7 | 2 to 30 | with `trial.late` on, the finished day the new reader's gift (`trial.reverse`) is given on, right after the five, instead of in the first run | `lateGiftDue` (lib/state/gift.dart) |
 | `trial.giftDays` | number | 14 | 0 to 30 | how many days the new reader's gift lasts (0: no gift). Read as the gift is given and kept with it, in the account's backup too, so a change never moves the end of a gift already given. A build from before 28 December 2026 always gives fourteen | `AppState.kGiftDaysKnob`, `AppState.giftDays` |
@@ -501,7 +589,9 @@ The knobs this build reads:
 | `onboarding.handoverMs` | number | 1400 | 0 to 4000 | how long the end of the first run takes to turn from its dark steps into the app's own ground | `AppState.kHandoverKnob` (lib/main.dart) |
 | `onboarding.magicMs` | number | 3400 | 0 to 9000 | the light that rises from the foot and closes round the edge of the screen between the first run's last question and the first card, with one line in the middle: how long all of it takes (0: left out) | `CraftingScreen.kMs` (lib/screens/crafting_screen.dart) |
 | `onboarding.magicThick` | number | 100 | 40 to 300 | that light's thickness, in hundredths of the owner's picture | `CraftingScreen.kThick` |
-| `onboarding.magicLook` | number | 0 | 0 to 1 | that light's colours: 0 blue, as in the picture; 1 the app's whole spectrum | `CraftingScreen.kLook` |
+| `onboarding.magicLook` | number | 2 | 0 to 2 | that light's colours: 0 blue, as in the picture; 1 the app's whole spectrum, running round the edge; 2 one colour at a time, the whole edge turning through the rainbow together | `CraftingScreen.kLook` |
+| `onboarding.magicTurns` | number | 100 | 0 to 400 | with look 2, how many times it goes round the rainbow while it is up, in hundredths | `CraftingScreen.kTurns` |
+| `onboarding.magicSubjects` | number | 12 | 0 to 21 | how many of the subjects the reader has just picked stand under the line, each lighting as its colour goes by; 0 for none | `CraftingScreen.kSubjects` |
 | `review.streakDays` | number | 7 | 3 to 60 | the days in a row that end in the rating prompt | `AppState.shouldAskForReview` |
 | `explore.freeCards` | number | 0 | 0 to 500 | the cards a reader on the free plan reads in a day beyond the day's five before Explore's endless flow ends on a calm card that names Astute+ (0: no end). A soft end: what is on the page stays open, and the shelves above it are as they were | `AppState.exploreCapped` (lib/explore/blocks/core/feed_cap.dart) |
 | `crowd.cards` | switch | on | — | how the other readers answered, on the back of a card once the reader has answered it and never before: a line under the answer ("How readers answered", "What others say" on a debate) opens it in the answer's place — the share who got it right, which option each took as filled bars with the reader's own and the right one picked out, where the numbers fell around the answer with the middle guess, the share who took the reader's side. Off: no line, no panel, and no "64% of readers got it right" beside the verdict. Counts from the scorecard (functions/src/scorecard.ts, crowdDetailOf: explore/crowd-{subject}, two days behind) | `CardCrowd.shows` (lib/sync/crowd.dart, lib/widgets/crowd_panel.dart) |
@@ -516,11 +606,74 @@ The knobs this build reads:
 | `hard.answers` | number | 100 | 30 to 100000 | the first answers, every reader's, a card needs to be on it | `kHardAnswers` (lib/explore/blocks/core/hard_block.dart) |
 | `hard.share` | number | 35 | 5 to 49 | the most readers, out of a hundred, who may have had it right | `kHardShare` (lib/explore/blocks/core/hard_block.dart) |
 | `crowd.dailyMin` | number | 5 | 3 to 100000 | the players today the day's challenge needs before it sets the score among them and shows each card's breakdown | `threeCrowdFloor` (lib/explore/blocks/bets/three.dart) |
+| `level.moment` | switch | on | — | a level of the Astute score told on a screen of its own as it is reached, at the end of the day or as Your journey opens; off, the levels still count and stand in Your journey, and the one reached meanwhile is told once the switch is on again | `kLevelMoment` (lib/widgets/level_up.dart) |
+| `firstRun.cards` | number | 1 | 0 to 3 | how many real cards the first run plays, where it plays any: after the welcome with `firstRun.contact`, and before the trial's offer or the gift; from the second on the title counts them ("2 of 3"); 0 goes straight on | `AppState.kFirstRunCards` (lib/main.dart, lib/screens/first_card_screen.dart) |
+| `firstRun.lovesMost` | number | 3 | 1 to 6 | the most subjects the reader can say they love, in the first run and from Profile; brought down, nothing already said is forgotten. The sentences say three: change `lovesTitle`, `lovesCount`, `lovesFull`, `lovesProfileNone` and `lovesEditLine` (the `strings` part) with it | `kLovesMost` (lib/data/reader_profile.dart) |
+| `theme.first` | number | 0 | 0 to 2 | the light a new reader's app starts in, settled as they leave the welcome: 0 dark, 1 the phone's own, 2 light. Readers already in keep theirs, and Profile has the choice | `AppState.kFirstTheme` |
+| `asks.gapDays` | number | 0 | 0 to 14 | the least days from one sheet the app puts by itself to the next: the account, the place, the widget, the store's rating and What you want to learn wait for it. The reminder's sheet keeps its own days (`push.askGapDays`) and counts as one; Sunday's week and a new version's window wait for nobody; 0 is one a sitting, as built | `AppState.askedLately` (lib/main.dart) |
+| `asks.waitMs` | number | 1500 | 500 to 10000, after `done.momentMs` | how long a sheet waits once its moment has come, in milliseconds; the reminder's on a later day waits three seconds more, for the shelf's own line | `AppState.asksWaitMs` (lib/main.dart) |
+| `done.momentMs` | number | 650 | 0 to 5000 | how long after the finished day's shelf lands the evening's moment rises: a level, the first week's page, the streak's | `AppState.kDoneMoment` (lib/screens/today_screen.dart) |
+| `account.offerDay` | number | 2 | 2 to 30 | the finished day the account is offered at the end of; 2 is the first day the reader came back for (a phone keeps thirty) | `AppState.shouldOfferAccount` |
+| `widgetAsk.day` | number | 2 | 2 to 30 | the finished day the home-screen widget is offered from (a phone keeps thirty) | `AppState.shouldAskForWidget` |
+| `review.laterDay` | number | 30 | 14 to 99 | the days read in all at the store's second ask; the third stays at a hundred, and thirty days pass between two | `AppState.shouldAskForReview` |
+| `streak.moments` | names | `7` | any of 2, 3, 5, 7, 10, 14, 21, 30, 50, 75, 100, 150, 200, 250, 300, 365, 500, 1000; an empty list is none | the streaks that rise once, small, after the five, the number written as a word (`["7", "30"]`). The second and third evenings are where the sheets ask, and a sheet has the evening first | `AppState.kStreakMoments` (lib/widgets/streak_moment.dart) |
+| `freeze.free` | number | 1 | 0 to 5 | the freezes the free plan holds at most, one earned every seventh day in a row; brought down, a reader keeps those they hold. No sentence of the app says the number | `AppState.freezeCapacity` |
+| `freeze.plus` | number | 3 | 1 to 7 | the same on Astute+ | `AppState.freezeCapacity` |
+| `push.daysAhead` | number | 14 | 3 to 30 | how many days the daily reminder goes on reaching a reader who stays away; under 14 the word of the two weeks is never said, under 7 nor is the card they were sure about | `AppState.reminderPlan` |
+| `push.evening` | switch | off | — | a second reminder on the evening of a day whose five are still unread, with the next card's question under it, taken back as soon as they are read. Only after a first finished day, never within two hours of the reader's own time nor on the evening the week has its word; its title is `nudgeEveningTitle` (the `strings` part) | `AppState.kEveningFlag` |
+| `push.eveningHour` | number | 20 | 17 to 22 | its hour, at half past | `AppState.kEveningHour` |
+| `push.eveningDays` | number | 1 | 1 to 7 | how many evenings in a row it comes to a reader who stays away: 1 is the first unread evening alone. With `push.daysAhead` at its most a phone holds 40 reminders of ours, and iOS keeps 64 | `AppState.kEveningDays` |
+| `cards.surePct` | number | 100 | 0 to 100 | how often a card with a right answer asks how sure, out of a hundred; each card draws for each reader and day. A new reader's opening days go on asking every time while `opening.asks` is on; Your journey's sureness is measured on what is asked | `AppState.kSurePct` (lib/models/pill.dart, SureAsk) |
+| `challenge.hand` | switch | on | — | whether the five cards stand fanned out on Today's challenge before it is played; off, the card is as tall as its words, whatever `challenge.invite` says, so no empty band is left where they were | `kChallengeHand` (lib/explore/blocks/bets/challenge_play.dart) |
+| `challenge.title` | number | 34 | 26 to 44 | how large its title may be set there, in points; a long one is set smaller, to keep to three lines | `kChallengeTitle` (lib/explore/blocks/bets/challenge_play.dart) |
+| `challenge.facts` | number | 3 | 0 to 3 | how many facts stand over its button: the minutes, the points, the players, the days in a row, the first of those there are; 0, no such line | `kChallengeFacts` (lib/explore/blocks/bets/challenge_play.dart) |
+| `challenge.play` | number | 490 | 440 to 620 | how tall the card stands while the five are played and on its result, in points | `kChallengePlay` (lib/explore/blocks/bets/challenge_play.dart) |
+| `cards.why` | number | 1 | 0 to 1 | 1: a card with no right answer (a side to take) asks why, in a line of the reader's own, before it turns; 0: it turns as the side is taken | `kCardsWhy` (lib/widgets/pill_card.dart) |
+| `deck.throw` | number | 78 | 50 to 140 | how far a card is carried, in points, before letting go of it sends it on; nearer, it comes home. A quick flick sends it from anywhere | `kDeckThrow` (lib/widgets/pill_card_stack.dart) |
+| `free.archiveDays` | number | 7 | 1 to 60 | how many days back the archive goes on the free plan (a phone keeps the last thirty days finished). Three sentences say a week and are changed with it, in `remote/strings/`: `paywallReadLine` ("Free, the last seven days. With Astute+, all of them."), `lastSevenDays` ("Last 7 days", on Profile) and `archiveBeforeThisWeek` ("Before this week", on the locked row) | `kFreeArchiveDays` (lib/screens/archive_screen.dart) |
+| `books.freeParts` | number | 1 | 1 to 8 | how many parts of any book's summary the free plan reads; the week's books are whole. The sentence `summaryFreeNote` ("The first part is free; the rest comes with Astute+.") is changed with it, in `remote/strings/`. As many are heard: the server follows this number too (`Knobs.freeParts`, functions/src/knobs.ts) | `kBookFreeParts` (lib/data/books.dart) |
+| `books.text` | number | 175 | 160 to 220 | how large a book's summary is set, in tenths of a point | `kBookText` (lib/books/summary_reader.dart) |
+| `books.check` | switch | on | — | whether a book asks: a question after each part of its summary, and the two that come back days after it is finished. The questions themselves are `sharpen.json` in the book's folder (`books`, below) | `kBookCheck` (lib/books/sharpen_view.dart) |
+| `books.exercise` | switch | on | — | whether a book read to its end offers one thing to do this week | `kBookExercise` (lib/books/sharpen_view.dart) |
+| `books.takeaway` | switch | on | — | whether it offers a line to take away; the lines already kept stay on Profile | `kBookTakeaway` (lib/books/sharpen_view.dart) |
+| `lessonAudio` | switch | on | — | whether a lesson can be heard: the headphones at the head of its page | `kLessonAudio` (lib/courses/lesson_page.dart) |
+| `path.passPct` | number | 60 | 0 to 100 | how many of a chapter's questions, in a hundred, must be right for the way on to be the button at their end; fewer, and the button is others to try. At 0 the way on is always there. With fewer than 60 right the words over it say so and the others to try are offered in any case | `kPathPass` (lib/paths/paths.dart) |
+| `path.sheetHead` | number | 216 | 132 to 340 | how tall the picture at the head of a chapter’s sheet stands at the most, in points; a chapter with many steps takes from it, so that they stay in view whole | `kPathSheetHead` (lib/paths/path_chapter.dart) |
+| `path.roomy` | number | 5 | 0 to 12 | how many steps a chapter may have and still set them with room around; over it its rows stand closer, so that all of them are in sight | `kPathRoomy` (lib/paths/path_chapter.dart) |
+| `path.freeActs` | number | 1 | 0 to 40 | how many of a path's things to read and to do ("Steps", below), from its first, are open to everyone; the others are Astute+'s | `kPathFreeActs` (lib/paths/paths.dart) |
+| `act.title` | number | 31 | 22 to 42 | how large the question at the head of a thing to do on a path is set, in points | `kActTitle` (lib/paths/play/stage.dart) |
+| `act.why` | number | 17 | 13 to 22 | how large the words at its foot are at the most | `kActWhy` (same file) |
+| `act.tile` | number | 19 | 14 to 26 | how large the words of its tiles are at the most | `kActTile` (same file) |
+| `act.foot` | number | 96 | 64 to 160 | how tall its foot stands, in points | `kActFoot` (same file) |
+| `act.read` | number | 24 | 16 to 30 | how large the lines of a short read are at the most | `kActRead` (lib/paths/play/read_play.dart) |
+| `act.readTitle` | number | 70 | 32 to 96 | how large the headline of a page of it is at the most | `kActReadTitle` (same file) |
+| `act.talk` | number | 42 | 24 to 60 | how large what the other person says in a talk can be set | `kActTalk` (lib/paths/play/talk_play.dart) |
 | `push.firstAsk` | experiment | `cameBack` | `cameBack`, `firstDay` | whether the reminder sheet comes at the end of the very first finished day, or waits for a reader who came back | `AppState.shouldAskForPush` |
-| `intro.look` | experiment | `deck` | `orbits`, `deck`, `twenty` | which of its three ways the welcome opens on, the first screen a new reader sees: the name over the mark in two orbits that carry the twenty subjects (`orbits`), over five real cards fanned (`deck`), or over the twenty subjects fanned from the mark like a book of colour swatches, five standing out (`twenty`); the scenes after the first are the same in all three. Read once as the welcome opens; the developer tools' pick overrides it | `AppState.introLook` (lib/screens/intro_screen.dart) |
+| `intro.look` | experiment | `mix` | `orbits`, `deck`, `twenty`, `mix` | which of its four ways the welcome opens on, the first screen a new reader sees: the name over the mark in two orbits that carry the twenty subjects (`orbits`), over five real cards fanned (`deck`), over the twenty subjects fanned from the mark like a book of colour swatches, five standing out (`twenty`), or over the orbits gathering into the five cards (`mix`); the scenes after the first are the same in all four. Read once as the welcome opens; the developer tools' pick overrides it | `AppState.introLook` (lib/screens/intro_screen.dart) |
+
+**What a screen holds, and in what order.** These are lists in `tunables`
+too: write the parts wanted, in the order wanted, and the parts left out are
+gone. A name a build does not know is passed over, and an empty list is the
+screen as built, so nothing can be emptied by mistake; the checker refuses a
+name that is no part, one said twice, and a list without a part the screen
+cannot do without. What stands under the paywall's first screen is a list as
+well, `below` in `remote/paywall.json`.
+
+| Name | The parts, in the build's order | What it is | Read in |
+|---|---|---|---|
+| `done.parts` | `shelf`, `tomorrow`, `actions`, `suggestion`, `ask`, `message` | the finished day on Today: the day's cards with their dots (`shelf`, always there), the line about tomorrow, the way to Your journey with the share, the subject the week suggests more of, what is asked there (usage data, Which parts: without it neither is asked), and the server's message. A part written before `shelf` stands over the cards | `TodayDoneView.kParts` (lib/screens/today_done_view.dart) |
+| `trial.perks` | `five`, `ask`, `books` | the things named on the free days' offer and on the gift's page, four at most; also `listen`, `coach`, `gap` and `read`, as in the paywall's `points`. What is switched off for the reader is never named | `kTrialPerks` (lib/screens/trial_offer.dart) |
+| `cards.back` | `trap`, `simply`, `other`, `crowd`, `useful`, `keep`, `ask` | the back of a card in words, under its answer: the trap, the lines that open something in the answer's place (the idea put simply, what the other side says, how the readers answered), then at the foot where in a life it is useful, the box "What to keep" and the box "Ask yourself". The room a back has to spare goes over the first of the last three. The answer, the working, Go deeper and the source are always there; a card drawn by its own page has its own back. The page a saved card opens on follows the same list | `kBackParts` (lib/widgets/reveal_body.dart) |
+| `deeper.parts` | `simply`, `why`, `sides`, `example`, `quiz`, `take`, `ask` | Go deeper, between the card's head and its source: the idea said simply, why it matters, the two views, an everyday example, a question on a new case, the reader's own reasoning looked at, a question of theirs. The last four are Claude's answers and stand only where the switch `cardAi` is on | `kDeeperParts` (lib/widgets/deeper_sheet.dart) |
+| `intro.scenes` | `subjects`, `sure`, `source`, `tomorrow` | the scenes of the opening after its first: the twenty subjects and the mix, how sure against how often right, the source under every card with the way to how the cards are written (`source`, always there: it is where the opening says they are written with AI), and tomorrow's five. The first scene is always the name over the picture `intro.look` gives. Read once as the opening comes up | `kIntroParts` (lib/screens/intro_screen.dart) |
+| `journey.chapters` | `learn`, `practice`, `week`, `subjects`, `coach`, `reason` | the chapters of Your journey: what the reader trains with the Astute score, what to practise first, the week with its goal, the subjects' levels, the coach (where `cardAi` is on), how you reason. Also `weekGoal` (the week's goal as a chapter of its own), `know` (what the reader knows, in tiles), `habits`, `story` and `review` (the week gone over again), which only the whole journey (`journey.whole`) has as built. A chapter with nothing to say yet leaves no gap; on the free plan the preview's figure and its door stand over them | `JourneyScreen.kChapters` (lib/screens/journey_screen.dart) |
+| `sixth.says` | `tomorrow`, `sure`, `misses`, `today`, `level` | what the card after the fifth says when it offers Astute+, in turn, one a day, each only on an evening it is true: how many of tomorrow's five come at random, a card missed today at 80% sure or more, the cards got wrong that wait in Explore, how many of today's five came at random, a subject the answers measure a level above. One left out is said only on an evening nothing on the list is true | `kSixthSays` (lib/state/sixth_line.dart) |
+| `sixth.invites` | `course`, `book`, `course`, `explore` | what that card opens on the evenings it sells nothing, in turn: a course, the week's book, Explore. The one list where a name may stand more than once | `kSixthInviteTurn` (lib/state/sixth_line.dart) |
 
 Changing them from the server:
 
+- the way to Your journey over the finished day's cards, and nothing asked there:
+  `"tunables": {"done.parts": ["actions", "shelf", "tomorrow", "message"]}`;
 - no rating prompt on Android builds up to 9: `"flags": {"review.ask": {"on": false, "audience": {"platforms": ["android"], "maxBuild": 9}}}`;
 - ask about reminders again two days after a "Not now", at 07:45 rather than 08:00:
   `"tunables": {"push.askGapDays": 2, "push.times": ["07:45", "12:30", "20:30"]}`;
@@ -708,6 +861,7 @@ Beside `sections`, the part may say:
 | `themes` | per themed row (`origins`, `stories`, `debates`…): its `title`, `subtitle`, cards (`source`: `ids` and/or a `query`), `size`, `style`, `off`, and `dates` for some days only; given to the row wherever it stands, placed or added by the rota |
 | `rota` | the rota's `order` and how many a day (`perDay`), and the id of the section they come after (`after`; without it, spread down the page) |
 | `events` | special themes by date (Christmas…): a banner, a tint, their own sections and themes |
+| `lines` | the line of the day (the block `line-of-day`): lines the server adds to the build's sixty (lib/data/day_lines.dart), each with its `text`, `author`, `work`, `year`, `theme` (`thinking`, `science`, `life`, `decisions`, `people`, `money`), the `url` where anyone can read it as it was written, and `translator` for one first written in another language. With `"on": "2026-12-25"` it is the line of that day alone; `{"text": "…", "off": true}` takes one of the build's away, written word for word |
 | `pages` | pages of Explore of its own, each a chip after All that stays lit while the page changes under it (Books & courses): `id`, `title` (its chip), `find` (lists of words by language, what else the search finds it by: "books", "courses"; typed alone, the search lists under it the books or the courses it holds), `icon` (`book` or `course`), `audience`, `sections` read as Explore's own. Without the key the app has its own Books & courses; `[]` takes it away |
 
 docs/explore/core.md ("Themed rows from the server", "Size and style",
@@ -1061,6 +1215,35 @@ Started and Finished included (remove `hidden` and it is back, with the
 reader's place in it kept). Its cards, summary and voice stay the bank's;
 to change those, change the bank.
 
+#### What a book asks of its reader
+
+Five books ask something of whoever reads them: a question after each part
+of the summary with the reason of every answer, two questions that come
+back three days and two weeks after the book is finished, one thing to do
+this week, and a few lines to take away. `sharpen.json` in the book's
+folder changes them, or gives them to a book that has none, a new one
+included. What it leaves out stays as the build has it:
+
+```json
+{
+ "checks": [
+  {"prompt": "You get a raise. Which choice follows this chapter?",
+   "options": [
+    {"text": "Spend it, since you earned it.", "why": "That is how enough keeps moving."},
+    {"text": "Decide what enough is, and save the rest.", "why": "Yes. It guards what you have.", "right": true}]}
+ ],
+ "exercise": {"title": "Name three assets", "steps": ["Write them down.", "Say what each one pays."]},
+ "takeaways": ["Buy what pays you.", "Know what you own."]
+}
+```
+
+`checks` are as many as the parts of the summary, in their order (one is
+shown here); the two that come back are `reviews`, written the same way,
+the one after three days first; an answer's `why` is a sentence, never just
+"right". A reader who has answered a question keeps their pick when its
+words change: keep the answers in their order. To stop asking in every
+book, the switches `books.check`, `books.exercise` and `books.takeaway`.
+
 #### Adding a new book, step by step
 
 1. **Copy the example.** Copy
@@ -1176,20 +1359,25 @@ of every part is in `remote/examples/`: copy one over the part's file
 5. Commit, pull request, merge. Phones take it at their next launch.
 6. To undo: put `null` back, bundle, merge.
 
-#### `messages` — banners, cards and sheets
+#### `messages` — banners, cards, sheets, windows
 
 Up to 40 messages, each shown in one place: `today` (under the finished
 day), `explore` (under the head of Explore), `profile` (under the record),
-`library` (top of the library). One message per place at a time: the
-highest `priority`, the first in the list on a tie.
+`library` (top of the library), or `open`: over the app as it is opened and is
+at rest, never in the middle of the five, one a sitting. One message per place
+at a time: the highest `priority`, the first in the list on a tie.
 
 | Key | |
 |---|---|
 | `id` | lower-case letters, digits, hyphens; never reuse one (the phone remembers it) |
-| `place` | `today`, `explore`, `profile`, `library` |
-| `style` | `banner` (a slim line), `card` (a full card in the subject's colour), `sheet` (rises from below, once a day) |
-| `title` | up to 90 characters; a banner, 70 |
-| `kicker`, `body`, `button` | optional; 28, 240 (banner 120), 24 characters |
+| `place` | `today`, `explore`, `profile`, `library`, `open` |
+| `style` | `banner` (a slim line: with a `subject`, on a wash of its colour; with none, no box, a rule in the rainbow's colours beside the words), `card` (a full card in the subject's colour), `sheet` (rises from below, once a day); at `open` only: `sheet`, `window` (a picture, a title, up to three things to say, a button) and `page` (a whole page of ours) |
+| `title` | up to 90 characters; a banner, 70; a window, 60 |
+| `kicker`, `body`, `button` | optional; 28, 240 (banner 120, window 170), 24 characters |
+| `points` | a window's: one to three of `{"title": …, "line": …}`, 60 and 120 characters |
+| `picture` | a window's: an https address on astutetheapp.com; without one, the `subject`'s colour, or the fan of all of them |
+| `later` | a window's quiet way out, 24 characters; without one, "Not now" |
+| `page` | a `page`'s: its id in `remote/pages/` |
 | `subject` | the colour and mark: a subject id (`space`, `history`, …) |
 | `action` | what a tap opens, below; no action, no tap |
 | `audience` | who and when (dates with `from`/`until`; `trial`, `plus`, `minDays`, …) |
@@ -1199,11 +1387,37 @@ highest `priority`, the first in the list on a tie.
 | `priority` | higher wins the place |
 | `dismissible` | `false` hides the ×; the reader's × puts it away for good |
 
-Actions, `{"open": …}`: `card` (`id` of a card), `book` (`id`), `course`
-(`id`), `courses`, `subject` (`id`), `library`, `journey`, `paywall`, `url`
-(`url`, https on astutetheapp.com only). The checker refuses an id the bank
-or the server does not have; a phone that does not have it skips the
-message. Taps, showings and ×s go to PostHog as `message shown`,
+What rises over the app is put away for good when it is closed, unless `times`
+says it may come back; one whose button was tapped never does.
+
+The words can name what the app knows of the reader: `{until}` (the last day of
+what they have for free), `{left}` (how many days of it, today among them),
+`{streak}`, `{read}` (cards), `{days}` (finished in the last thirty), `{month}`
+and `{year}` (what Astute+ costs them, from the store). A message that names
+one the reader has not got is not shown. A build from before 2027 would write
+the braces out: the checker asks for an audience such a build cannot read.
+
+```json
+{"messages": [
+  {"id": "gift-line", "place": "today", "style": "banner",
+   "title": {"en": "Everything is open until {until}", "it": "Tutto aperto fino al {until}"},
+   "action": {"open": "paywall"},
+   "audience": {"gift": true}}]}
+```
+
+Actions, `{"open": …}`: `card` (`id` of a card), `cards` (`id`: a deck, the
+cards' ids with a comma between; `at`, the one it opens on, from 0; `title`,
+what stands over it), `book` (`id`), `course` (`id`), `courses`, `lesson`
+(`id`), `subject` (`id`), `path` (`id`: a subject's, or `skill.money`; a
+chapter of it after a slash, `economics/prices`), `paths`, `step` (`id`: a step
+after its path, `human_body/bo-brain-eyes`, by its name in `steps`), `person` (`id` of a founder),
+`skills`, `saved`, `liked`, `archive`, `notes`, `library`, `journey`,
+`invite`, `paywall`, `page` (`id`: a page of ours), `tab` (`id`: `today`,
+`explore`, `profile`), `url` (`url`, https on astutetheapp.com only). A build
+from before January 2027 does not know `cards`, `lesson`, `step`, `person`,
+`saved`, `liked`, `archive` and `notes`, nor a chapter after its path, and skips
+the message. The checker refuses an id the bank or the server does not have; a
+phone that does not have it skips the message. Taps, showings and ×s go to PostHog as `message shown`,
 `message tapped`, `message dismissed` with the id.
 
 #### `profile` — Profile's sections
@@ -1232,10 +1446,23 @@ in order: `ask`, `books`, `five`, `listen`, `coach`, `gap`, `read`; the
 first `paywall.showPoints` of them), `cards`, `courses` and `books` (the ids
 the hand over the headline is dealt from, one of each a day, in place of the
 build's own lists; a card there asks 60 characters at most, for it is read
-whole), and `headlines` by door: the `source` the paywall was opened from (`journey`, `explore end`, `book summary`,
+whole), `below` (what stands under the first screen of the looks `a` and `c`,
+in order: `timeline`,
+`features`, `science`, `compare`, `reviews`, `faq`; what is left out is gone;
+the plans, the price and its terms, Restore and the way out are not in it,
+because they are always there), `reviews` (below), and `headlines` by door: the
+`source` the paywall was opened from (`journey`, `explore end`, `book summary`,
 `sixth card`, `first run`, `see the plans`, `message`, …) or `*` for every
 door. A headline has `title` (80), `mark` (the painted word, which must be
 in the title) and `line` (220).
+
+`reviews` are for real ones only, copied from the store as they were left,
+and there are none until there are: an invented or touched-up review is
+against Apple's and Google's rules and the law. Each is `stars` (1 to 5),
+`quote` (240), `name` (as it was signed), `store` (`apple` or `google`) and,
+once the quote is given in more than one language, `original`, the one it was
+written in; the page then says it is translated. A reader sees the reviews
+left on their own phone's store, with the store's name under each.
 
 Never here: prices, free days, discounts and renewal terms. They come from
 the store through RevenueCat, and the renewal text Apple asks for
@@ -1281,9 +1508,17 @@ true-or-false cards picked by hand for that day).
 
 `days`: `[{"dates": ["2026-12-24"], "title": words, "body": words}]` —
 the nudge on those dates (`date` for one; title up to 60, body 180, an
-optional `audience`), `{question}` standing for the day's question.
+optional `audience`), or every week with `"weekdays": [4]` (Monday is 1): one
+that stands every week gives way on a day that has something of its own to
+say (the freeze, the week's free book, an answer that is in), one written for
+its date does not. The words can name `{question}` (the day's), `{step}` (the
+next one on the path the reader follows), its `{chapter}` and `{path}`,
+`{streak}`, `{read}` (cards) and `{days}` (finished); a day whose words name
+what the reader has not got is not theirs. Today it says the next step every
+Thursday.
 `off`: the lapse's own messages not sent (`freeze`, `sure`, `twoWeeks`,
-`book`). The warning before a trial charges is never changed. The times
+`book`, and `answer`: the day the answer to a question of the week comes
+out, to who has answered it). The warning before a trial charges is never changed. The times
 the reader chose stay theirs.
 
 #### `looks` — which finished look is worn
@@ -1293,6 +1528,19 @@ Each key a look's name, or `{"look": …, "audience": …}`: `shareDay`
 `firstDayEnd` (`celebration`, `asBefore`), `learn` (`today`, `score`, `aim`,
 `profile`, `aimProfile`, `weekly`, `mix`). The paywall's look is in
 `paywall`. On a phone with the developer tools on, the look picked there wins.
+
+- `cardFoot`: the foot of a card's back, where Go deeper, Why this card and
+  the source stand. `d` as built (two links, the source under them); `a` one
+  line that wraps, `b` one link large and Why this card on the card's front,
+  `c` two pills. The pictures of drawn cards on the shelf were taken with `d`.
+- `deeper`: how Go deeper's page is set. `app` as built; `playful` a colour
+  and a drawing to each part, `column` one plain column, `panels` lit panels,
+  `magazine` a magazine page.
+- `profileTop`: what Profile opens on. `auto` as built (the score on the free
+  plan, the board on Astute+); `a` the score, `b` the week, `c` the board.
+- `doneHead`: what stands over the finished day's cards. `none` as built;
+  `title` "Day 12" and the share, `masthead` the day and its date in the
+  middle.
 
 #### Switches added with the kit
 
@@ -1501,8 +1749,9 @@ there has every one.
 
 A step is ten cards of a theme (`pricing_tricks`; `/2` and `/3` are the ten
 after them; in a skill the theme comes with its subject), a course
-(`course:<id>`), or cards named one by one with a title of their own
-(`{"id", "title", "cards"}`).
+(`course:<id>`), something to read or to do (`step:<name>`: Steps, below), or
+cards named one by one with a title of their own (`{"id", "title", "cards"}`).
+A chapter has nine steps at the most, so that all of them are seen at once.
 
 The first step of every path is of that last sort: the best of its subject,
 named by hand, since it is the one everybody reads whole (`path.freeSteps`).
@@ -1588,6 +1837,210 @@ any other word, and so is a phrase of `find` made of small words only
 ("imparare in fretta"). Where a script sets no space between the words, they
 are taken out of what was typed (睡眠を改善する方法 is about 睡眠). A search that
 answers beside the point because of a word of no weight is one to add here.
+
+## Steps: things to read and to do on a path (`remote/steps.json`)
+
+A path is not only cards. Between one ten and the next its reader has
+something short to read and things to do with the hands, written here and
+called by name from a chapter of `remote/paths.json`, `step:` before it.
+
+```json
+{"words": {"match.how": {"en": "Tap one on each side", "it": "Tocca una cosa per lato"}},
+ "steps": {
+   "prices-tricks": {
+     "kind": "match",
+     "title": {"en": "Tricks of the shop", "it": "I trucchi del negozio"},
+     "ask": "Which trick is which?",
+     "cards": ["economics-decoy-options-5"],
+     "pairs": [["Decoy", "An option nobody is meant to buy", "Next to it, the dear one looks like a bargain."]]}}}
+```
+
+| `kind` | what the reader does | what it holds |
+|---|---|---|
+| `read` | turns three to seven pages: a line that says it, a figure, a quote, a drawing | `pages` |
+| `match` | joins each thing to what goes with it | `pairs` |
+| `order` | puts four to six things in their order | `items`, `from`, `to`, `why` |
+| `sort` | throws each card to its side | `sides`, `items` |
+| `guess` | says a number on a line, sees how far off, and what the others said | `items` |
+| `side` | says how much they agree, sees the best case for each side and where the others stand | `items` |
+| `spot` | taps what gives away an advert, an email, a post, a headline, a letter | `look`, `from`, `head`, `lines`, `marks` |
+| `talk` | picks what to say, and reads what comes of it | `who`, `turns` |
+| `page` | whatever a page of ours has them do: any game that is none of the eight above | `page`, `count`, `minutes`, `says`, `sign`, `scored` |
+
+A step of each kind, whole, is in `remote/examples/steps-one-of-each.json`;
+how to write a good one, and how long each part may be, in
+`docs/paths/STEPS.md`; `tool/remote/parts/steps.py` checks them all. To see
+one before it goes out, and to put it in its chapters:
+
+```
+python3 tool/remote/check_steps.py my-steps.json
+OUT=/tmp/seen FILE=my-steps.json flutter test tool/act_shots.dart --update-goldens
+python3 tool/paths/put_steps.py my-steps.json
+python3 tool/remote/check.py && python3 tool/remote/bundle.py
+```
+
+To change one, change it here; to move it, move its name in `paths.json`; to
+take it away, take its name out. What a reader has done is kept by the step's
+own name, so it moves with it. A build that does not know a kind leaves that
+step out of the chapter, and goes on.
+
+`words` are what the steps say whatever is in them (`match.how`, `guess.lock`),
+by language. What is said to a `guess` or on a `side` is kept, and counted
+among everybody's, by the item's `id`: it is never given to another question.
+
+How many are open to everyone, whether a chapter's rows wear their signs, and
+the sizes of everything on these screens are switches and numbers of `app`:
+`path.freeActs`, `path.signs`, `path.roomy` and all of `act.*`, above.
+
+## The look: any screen's colours, letters and gaps (`remote/style.json`)
+
+Every screen of the app takes its colours, the size of its letters, the room
+between things, its corners and the pace of its movements from one place, and
+that place asks the server first. With nothing said here, everything is as the
+build has it.
+
+```json
+{"colours": {"light": {"surface": "#F7F5F0"}, "dark": {"raised": "#141418"}},
+ "subjects": {"art": {"colour": "#FF1FA9"}},
+ "letters": {"display": {"34": 32}, "body": {"*": 1.03}},
+ "gaps": {"24": 20},
+ "corners": {"22": 18},
+ "pace": 110,
+ "screens": {
+   "saved": {"letters": {"26": 30}, "gaps": {"14": 20}, "dark": {"surface": "#08080A"}}}}
+```
+
+| Key | |
+|---|---|
+| `colours` | the app's own, for the `light` theme and the `dark`: `surface`, `raised`, `ink`, `muted`, `faint`, `line`, `lineStrong`, `inverse`, `onInverse`, `link`, `alert` |
+| `subjects` | a subject's `colour`, the `ink` on it (left out, black or white, whichever reads), and its `mark`, a path on a grid of 24. Its cards, its covers and its shades follow |
+| `order` | the subjects' order wherever they are listed; the ones left out come after |
+| `letters` | by voice: `display` (Fraunces, the titles), `body` and `label` (Figtree). Each size as built, and what it becomes: `{"34": 32}`; `"*"` is a share of every one not named, 0.7 to 1.4 |
+| `gaps` | the room between two things, the same way |
+| `margins` | the room round a thing, the same way, without `"*"`: some of it is the phone's own bars |
+| `corners` | how round: a card's 22, a tile's 14 |
+| `pace` | 60 to 160: 100 as built, 120 a fifth faster |
+| `screens` | the same for one screen alone, by its name: `letters` (whatever the voice), `gaps`, `margins`, `light`, `dark`; and `page`, below. Its sizes are what the rest of this file makes of them, so say the size that is seen |
+
+A screen is called by the name it is measured by. To see them all, and to see
+what one is set in:
+
+```
+python3 tool/remote/look.py
+python3 tool/remote/look.py saved
+```
+
+The checker refuses a size nothing is set in, a letter under 12, a size changed
+by more than twice, and colours that cannot be read on one another. What a
+native view of the phone draws by itself (the home screen's widgets, the
+system's own sheets) has its own numbers, `widget.*`, or none.
+
+**A whole screen redone.** `"page": "<id>"` puts a page of ours in the place of
+the build's own screen, for as long as the document says so: a page that opens
+over the others, never a tab, never a sheet, and never what is bought or the
+reader's own settings (`kNeverStoodIn`, lib/screens/remote_page_screen.dart).
+
+## Whole screens and games of ours (`remote/pages/`)
+
+A folder is a screen the app has never seen: `page.html`, made with the card
+kit, `page.json`, and `assets/` for its pictures and sounds. Phones fetch every
+page as the document arrives, so nothing that opens one is shown until it is
+there; it works with no network after that.
+
+```json
+{"title": {"en": "Trust your eyes", "it": "Fidati dei tuoi occhi"},
+ "bar": true,
+ "ground": {"light": "#F5F3EE", "dark": "#000000"},
+ "asks": {"square": 3}}
+```
+
+| Key | |
+|---|---|
+| `title` | what a screen reader calls it, by language |
+| `bar` | whether the app lays its own way out over it (left out: yes). A page that draws one calls `Astute.close()` |
+| `ground` | what stands there before its first frame, behind the app's own bar too; left out, the app's. `Astute.ground(colour)` changes it from the page |
+| `asks` | what it asks in front of everybody, each question with how many answers it has |
+
+**Where one can stand:** a step of a path (the kind `page`, above), a section of
+Explore (the block `web`, `page` for `html`), what a message opens (the style
+`page`, or the action), and a screen of the build's (`style.screens`).
+
+**What it can do** (docs/cards/kit/astute-bridge.js; a page to start from,
+docs/cards/kit/template-screen.html):
+
+| It says | |
+|---|---|
+| `Astute.ready()` | its first frame is drawn |
+| `Astute.at(n)` | so many of its things are behind the reader: the bar over a step |
+| `Astute.done(right)` | it is over, with how many were right where any can be. In a step the app's own way on comes up at the foot; `Astute.done(right, {foot: false})` for a page that draws its own, whose button calls `Astute.close()` |
+| `Astute.ground('#FFB000', 140)` | the whole screen takes the colour, in so many thousandths of a second, behind the app's own bar and to the phone's edges, and what the app writes on it takes the ink that reads there; no colour, and it is the app's again |
+| `Astute.keep(value)` | up to 4,000 letters of JSON kept on the phone, in `Astute.env.kept` the next time |
+| `Astute.go('card', id)` | another place of the app, named as a message's button names one: `go('book', id)`, `go('cards', [ids], {at: 2, title: 'Saved'})` a whole deck from its third card on, `go('path', 'economics/prices')` a path at a chapter, `go('step', 'economics/' + step.id)`, `go('tab', 'today')` |
+| `Astute.close()` | the way out |
+| `Astute.haptic(kind)` | a tap of the phone under the finger |
+| `await Astute.say('square', 2)` | the reader's answer, counted once, and what everybody else said: `{n, at: [how many at each answer], enough}`, or null |
+
+**What it can ask for** (`await Astute.get(what, {…})`, answered by
+lib/remote/page_answers.dart; null for whatever the build on the phone does not
+have, so a page always has something to show without it):
+
+| It asks | and is given |
+|---|---|
+| `'cards', {of, subject, count, from}` | `of` is `saved`, `liked`, `read` (the newest first), `today`, `back` (due again) or `new` (not read, the best first): `{id, subject, colour, onColour, question, answer, read, saved, liked, right}`, the answer only of one they have read |
+| `'subjects'` | in the app's order: `{id, name, colour, onColour, mark, mine, read}`, the mark as a path on a grid of 24 |
+| `'books', {of, subject, count, from}` | `of` is `week` (the free ones), `mine`, `begun`, `done`, or all: `{id, title, author, year, subject, colour, onColour, ideas, read, minutes, parts, part, done, mine, free}` |
+| `'courses', {of, subject}` | `begun`, `done`, or all: `{id, title, line, subject, colour, onColour, minutes, lessons: [{id, title, minutes, done}], done}` |
+| `'paths', {of, id}` | `subjects`, `skills`, `begun`, or all, or the one `id`: `{id, name, line, colour, onColour, steps, done, next, chapters: [{id, title, colour, steps: [{id, title, kind, done, waits, locked}], done}]}` |
+| `'people'` | the founders: `{id, name, role, books}` |
+| `'record'` | the reader's own numbers: `{score, week, days, streak, best, finished, read, saved, liked, answered, right, held, skills: [{id, name, colour, score, week, mine}]}` |
+| `'picture', {book: id}` | its picture as an address an `<img>` can have, or null; so `{course: id, head: true}`, `{path: id}`, `{person: id}`, `{card: id, side: 'back'}` |
+| `'others', {id: 'square'}` | what everybody else said to one of its own questions, without answering |
+
+It is told, in `Astute.env`: the theme, the language, whether less motion was
+asked for, whether sound is on, the room the phone's bars take (`safe`), where
+it stands (`place`), how far the reader is (`reader`: `plus`, `trial`, `days`,
+`streak`, `read`, `subjects`), and the app's colours, which are in its
+stylesheet too: `var(--app-surface)`, `--app-raised`, `--app-ink`,
+`--app-muted`, `--app-faint`, `--app-line`, `--app-line-strong`,
+`--app-inverse`, `--app-on-inverse`, `--app-link`, `--app-alert`;
+`--app-colour` and `--app-on-colour`, a step's chapter's; `--app-text`, how
+large the reader has the phone's letters. Set in those, a page changes with the
+rest of the app.
+
+It has no road to the network, is never told who the reader is, asks for no
+permission, and sells nothing: the checker refuses one that tries.
+
+```
+node tool/remote/page_shots.cjs my-page /tmp/seen --press "Left;Next"
+node tool/remote/page_shots.cjs my-page /tmp/seen --step --subject psychology
+python3 tool/remote/check.py && python3 tool/remote/bundle.py
+```
+
+A changed `asks` needs the server's own copy of the document, which every
+deploy of the functions takes with it: until then a new question counts nobody.
+
+**What the stores ask.** These are pages of the app's own, made by us, in what
+the app is already for: things to read and to play on the same subjects. Apple's
+rules take in content and small games in HTML that are not in the build
+([4.7](https://developer.apple.com/app-store/review/guidelines/#third-party-software)),
+so long as nothing is sold there, and refuse an app that changes what it is
+after it was approved (2.5.2, 2.3.1). So: never a page that makes the app into
+something else, never one a reviewer was not told such pages exist for, and
+the note for review says so (store/GUIDA.md).
+
+## What always needs a build
+
+- a gesture or a movement of the app's own that no page can do as well: the
+  deck's throw, the way a page opens;
+- what the phone itself draws or asks: permissions and their words, the icon,
+  the launch screen, the home screen's widgets beyond `widget.*`, the
+  notifications' kinds;
+- what is bought: the paywall's plans are the stores' and RevenueCat's, its look
+  and words are `paywall`;
+- the bridge and the kit's libraries: a page can use what the build on the
+  phone has;
+- a switch, a number or a kind of step nobody has made yet. When something new
+  is built, whatever may want tuning later goes here with it (CLAUDE.md).
 
 ## What founders read (`remote/people.json`)
 

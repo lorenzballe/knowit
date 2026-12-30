@@ -593,7 +593,7 @@ class _CluesSceneViewState extends State<CluesSceneView>
                   // What the pile is for, in words, and which clue is next.
                   child: Transform.translate(
                     offset: Offset(0, -breath),
-                    child: Padding(
+                    child: Pad(
                       padding: const EdgeInsets.fromLTRB(14, 0, 18, 0),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -635,7 +635,7 @@ class _CluesSceneViewState extends State<CluesSceneView>
             ),
           ),
         ),
-        const SizedBox(width: 10),
+        const Gap.across(10),
         Expanded(
           flex: 5,
           child: _pick == null
@@ -648,7 +648,7 @@ class _CluesSceneViewState extends State<CluesSceneView>
                       height: 18,
                       child: CustomPaint(painter: _CluesUpPainter(ink)),
                     ),
-                    const SizedBox(width: 8),
+                    const Gap.across(8),
                     Expanded(
                       child: Text(
                         l10n.sceneTapToPick,
@@ -801,7 +801,7 @@ class _CluesCard extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: paper,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: rounded(16),
         boxShadow: [
           BoxShadow(
             color: Color.alphaBlend(ink.withValues(alpha: 0.34), ground),
@@ -810,7 +810,7 @@ class _CluesCard extends StatelessWidget {
         ],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: rounded(16),
         child: LayoutBuilder(
           builder: (context, box) => Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -819,7 +819,7 @@ class _CluesCard extends StatelessWidget {
                 height: math.min(rowH, box.maxHeight),
                 child: !named
                     ? null
-                    : Padding(
+                    : Pad(
                         padding: const EdgeInsets.symmetric(horizontal: pad),
                         child: Row(
                           children: [
@@ -847,7 +847,7 @@ class _CluesCard extends StatelessWidget {
                               ),
                             ),
                             for (var i = 0; i < outs; i++)
-                              Padding(
+                              Pad(
                                 padding: const EdgeInsets.only(left: 4),
                                 child: SizedBox.square(
                                   dimension: rowH * 0.36,
@@ -862,7 +862,7 @@ class _CluesCard extends StatelessWidget {
               ),
               if (box.maxHeight > rowH + 20)
                 Expanded(
-                  child: Padding(
+                  child: Pad(
                     padding: const EdgeInsets.fromLTRB(pad, 0, pad, 12),
                     child: _CluesFit(
                       text: text,
@@ -1008,7 +1008,7 @@ class _CluesChip extends StatelessWidget {
     )!;
     final face = Color.lerp(ink, ground, solid)!;
     final fade = 1 - strike * 0.6;
-    final r = BorderRadius.circular(height * 0.32);
+    final r = rounded(height * 0.32);
 
     return Stack(
       clipBehavior: Clip.none,
@@ -1018,7 +1018,10 @@ class _CluesChip extends StatelessWidget {
             opacity: fade,
             child: Container(
               decoration: BoxDecoration(color: fill, borderRadius: r),
-              padding: EdgeInsets.symmetric(horizontal: height * 0.32),
+              padding: margins(
+                context,
+                EdgeInsets.symmetric(horizontal: height * 0.32),
+              ),
               child: Row(
                 children: [
                   Flexible(
@@ -1041,7 +1044,7 @@ class _CluesChip extends StatelessWidget {
                     ),
                   ),
                   if (truth > 0) ...[
-                    const SizedBox(width: 8),
+                    const Gap.across(8),
                     Opacity(
                       opacity: truth,
                       child: SizedBox.square(
@@ -1078,10 +1081,13 @@ class _CluesChip extends StatelessWidget {
             left: height * 0.3,
             top: -8,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+              ),
               decoration: BoxDecoration(
                 color: truth > 0.5 ? ground : ink,
-                borderRadius: BorderRadius.circular(6),
+                borderRadius: rounded(6),
               ),
               child: Text(
                 you!,
@@ -1115,11 +1121,8 @@ class _CluesStamp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     height: size,
-    padding: EdgeInsets.symmetric(horizontal: size * 0.26),
-    decoration: BoxDecoration(
-      color: ink,
-      borderRadius: BorderRadius.circular(size / 2),
-    ),
+    padding: margins(context, EdgeInsets.symmetric(horizontal: size * 0.26)),
+    decoration: BoxDecoration(color: ink, borderRadius: rounded(size / 2)),
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [

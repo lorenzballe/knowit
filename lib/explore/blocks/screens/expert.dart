@@ -345,7 +345,7 @@ class _ExpertShelf extends StatelessWidget {
                   ),
               ],
             ),
-            const SizedBox(height: 10),
+            const Gap(10),
           ],
           AnimatedSwitcher(
             duration: paced(context, 240),
@@ -373,7 +373,7 @@ class _ExpertShelf extends StatelessWidget {
                               ink: p.onInverse,
                             ),
                           ),
-                          const SizedBox(width: 10),
+                          const Gap.across(10),
                           Expanded(
                             child: Text(
                               upper(context, expert.kicker),
@@ -388,7 +388,7 @@ class _ExpertShelf extends StatelessWidget {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 14),
+                      const Gap(14),
                       BalancedText(
                         l.screensQuoted(expert.question),
                         style: AppText.display(
@@ -402,9 +402,9 @@ class _ExpertShelf extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(height: 14),
+                const Gap(14),
                 if (first != null) ...[
-                  Padding(
+                  Pad(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: ColourTile(
                       pill: first,
@@ -417,7 +417,7 @@ class _ExpertShelf extends StatelessWidget {
                       onTap: () => open(first),
                     ),
                   ),
-                  if (row.isNotEmpty) const SizedBox(height: 10),
+                  if (row.isNotEmpty) const Gap(10),
                 ],
                 if (row.isNotEmpty)
                   _Row(
@@ -460,9 +460,12 @@ class _Row extends StatelessWidget {
       height: height + 4,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+        padding: margins(
+          context,
+          const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+        ),
         itemCount: pills.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 10),
+        separatorBuilder: (_, _) => const Gap.across(10),
         itemBuilder: (context, i) {
           final Pill pill = pills[i];
           onShown(pill);

@@ -157,7 +157,7 @@ class PosterCard extends StatelessWidget {
               height: head,
               child: ColoredBox(
                 color: ground,
-                child: Padding(
+                child: Pad(
                   padding: EdgeInsetsDirectional.fromSTEB(
                     _margin * s,
                     25 * s,
@@ -181,7 +181,7 @@ class PosterCard extends StatelessWidget {
     children: [
       CardMark(pill: pill, size: 14, ink: ink),
       if (named) ...[
-        const SizedBox(width: 6),
+        const Gap.across(6),
         Flexible(
           child: FittedBox(
             fit: BoxFit.scaleDown,
@@ -201,7 +201,7 @@ class PosterCard extends StatelessWidget {
       ],
       if (read) ...[
         if (!named) const Spacer(),
-        const SizedBox(width: 6),
+        const Gap.across(6),
         Icon(
           Icons.check_circle_rounded,
           key: readKey,
@@ -215,7 +215,7 @@ class PosterCard extends StatelessWidget {
   /// The card in words, where its picture will not come.
   Widget _words(double s, Color ground, Color ink) => ColoredBox(
     color: ground,
-    child: Padding(
+    child: Pad(
       padding: EdgeInsets.fromLTRB(
         _margin * s,
         _from * s + 4,

@@ -227,6 +227,56 @@ class RemoteBooksTest(unittest.TestCase):
         (audio / "voice.wav").write_bytes(b"x")
         self.assertProblem("audio/voice.wav")
 
+    def sharpen(self, folder: Path, doc) -> None:
+        (folder / "sharpen.json").write_text(json.dumps(doc))
+
+    def question(self, **keys) -> dict:
+        return {"prompt": "A friend keeps every saving in cash. What do you ask first?", "options": [
+            {"text": "What made cash feel safe.", "why": "Yes. The habit makes sense from inside a life.", "right": True},
+            {"text": "Why they ignore the numbers.", "why": "Numbers rarely move a habit built on years."},
+        ], **keys}
+
+    def test_what_a_book_asks_may_change(self):
+        parts = books.bank_summary_parts()[OLD]
+        self.assertGreater(parts, 1)
+        # Each part on its own, over the build's.
+        self.sharpen(self.old, {"_": "a note", "exercise": {"title": "Name three assets", "steps": ["Write them down.", "Say what each one pays."]}})
+        self.assertEqual(self.problems(), [])
+        self.assertEqual(set(books.published(books.load(self.root))["books"][1]["sharpen"]), {"exercise"})
+        self.sharpen(self.old, {"checks": [self.question()] * parts, "reviews": [self.question()] * 2,
+                                "takeaways": ["Buy what pays you.", "Know what you own."]})
+        self.assertEqual(self.problems(), [])
+        # A new book asks after each part of its own summary.
+        own = len(json.loads((self.new / "summary.json").read_text())["parts"])
+        self.sharpen(self.new, {"checks": [self.question()] * own})
+        self.assertEqual(self.problems(), [])
+
+    def test_what_is_wrong_with_what_it_asks_is_said(self):
+        parts = books.bank_summary_parts()[OLD]
+        for doc, words in [
+            ({}, "one or more of"),
+            ({"quiz": []}, "'quiz' is not one of"),
+            ({"checks": [self.question()] * (parts - 1)}, f"{parts} here, not {parts - 1}"),
+            ({"reviews": [self.question()]}, "2 here, not 1"),
+            ({"reviews": [self.question(prompt=""), self.question()]}, ".prompt: is the question"),
+            ({"reviews": [self.question(options=[]), self.question()]}, "2 to 4 answers"),
+            ({"reviews": [self.question(options=[{"text": "A", "why": "A reason said in full."}] * 2), self.question()]}, "one of them is right"),
+            ({"reviews": [self.question(options=[{"text": "A", "why": "Right.", "right": True}, {"text": "B", "why": "A reason said in full."}]), self.question()]}, "never just"),
+            ({"exercise": {"title": "One thing"}}, ".exercise: is"),
+            ({"exercise": {"title": "One thing", "steps": []}}, "1 to 6 steps"),
+            ({"takeaways": ["Only one"]}, "2 to 5 lines"),
+        ]:
+            with self.subTest(words):
+                self.sharpen(self.old, doc)
+                self.assertProblem(words)
+        (self.old / "sharpen.json").write_text("[]")
+        self.assertProblem("sharpen.json is one object")
+
+    def test_a_question_needs_a_part_to_stand_after(self):
+        (self.new / "summary.json").unlink()
+        self.sharpen(self.new, {"checks": [self.question()]})
+        self.assertProblem("the book has none")
+
     def test_a_folder_holds_nothing_else(self):
         (self.new / "notes.txt").write_text("x")
         self.assertProblem("notes.txt: a book's folder holds")

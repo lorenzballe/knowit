@@ -228,7 +228,7 @@ class _FallingCardState extends State<_FallingCard>
         height: widget.height,
         decoration: BoxDecoration(
           color: widget.color,
-          borderRadius: BorderRadius.circular(widget.radius),
+          borderRadius: rounded(widget.radius),
           boxShadow: widget.shadow
               ? const [
                   BoxShadow(
@@ -387,7 +387,7 @@ class IntroChips extends StatelessWidget {
       // Four rows sit in the middle of the band, which puts the first row
       // level with Skip in the corner; this much lower and the row clears
       // it, with the last row still short of the band's foot.
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.only(top: 18),
         // The rows are set, not wrapped: where the names run long, as in
         // French, a wrap pushed one chip onto a fifth row of its own. A row
@@ -400,13 +400,13 @@ class IntroChips extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 for (int row = 0; row < _names.length; row += 3)
-                  Padding(
+                  Pad(
                     padding: EdgeInsets.only(top: row == 0 ? 0 : 12),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         for (int i = row; i < row + 3; i++) ...[
-                          if (i > row) const SizedBox(width: 10),
+                          if (i > row) const Gap.across(10),
                           _Pop(
                             duration: const Duration(milliseconds: 620),
                             delay: Duration(milliseconds: (120 + i * 60)),
@@ -433,7 +433,7 @@ class IntroChips extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
       decoration: BoxDecoration(
         color: base,
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: rounded(999),
         boxShadow: [
           BoxShadow(
             color: base.withValues(alpha: 0.45),
@@ -579,7 +579,7 @@ class IntroTomorrow extends StatelessWidget {
                       Row(
                         children: [
                           for (int col = 0; col < 7; col++) ...[
-                            if (col > 0) const SizedBox(width: 4.3),
+                            if (col > 0) const Gap.across(4.3),
                             Expanded(
                               child: _Rise(
                                 delay: Duration(
@@ -607,7 +607,7 @@ class IntroTomorrow extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   _foot(l.introDayOneTomorrow),
-                  const SizedBox(width: 12),
+                  const Gap.across(12),
                   Flexible(
                     child: _foot(l.introDaySevenStreak, align: TextAlign.right),
                   ),
@@ -632,13 +632,13 @@ class IntroTomorrow extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(12, pad, 12, pad),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(17),
+        borderRadius: rounded(17),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ClipRRect(
-            borderRadius: BorderRadius.circular(7.7),
+            borderRadius: rounded(7.7),
             child: Image.asset(
               'assets/brand/mark-light.png',
               width: 29,
@@ -647,12 +647,12 @@ class IntroTomorrow extends StatelessWidget {
               filterQuality: FilterQuality.medium,
             ),
           ),
-          const SizedBox(width: 9.4),
+          const Gap.across(9.4),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SizedBox(height: 2),
+                const Gap(2),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.baseline,
                   textBaseline: TextBaseline.alphabetic,
@@ -666,7 +666,7 @@ class IntroTomorrow extends StatelessWidget {
                         color: Colors.white,
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const Gap.across(8),
                     Expanded(
                       child: Text(
                         when,
@@ -682,7 +682,7 @@ class IntroTomorrow extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 3.4),
+                const Gap(3.4),
                 FitText(
                   line,
                   maxLines: 1,
@@ -722,7 +722,7 @@ class IntroTomorrow extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(15.4, pad, 15.4, pad),
       decoration: BoxDecoration(
         color: _subject.color,
-        borderRadius: BorderRadius.circular(19),
+        borderRadius: rounded(19),
         boxShadow: const [
           BoxShadow(
             color: Color(0x80000000),
@@ -745,7 +745,7 @@ class IntroTomorrow extends StatelessWidget {
                   style: meta,
                 ),
               ),
-              const SizedBox(width: 8),
+              const Gap.across(8),
               Text(day, style: meta),
             ],
           ),
@@ -813,7 +813,7 @@ class _DayTile extends StatelessWidget {
         : Colors.white.withValues(alpha: marked ? 0.55 : 0.28);
     final Widget tile = Container(
       height: height,
-      padding: const EdgeInsets.fromLTRB(4.3, 3.4, 4.3, 3.4),
+      padding: margins(context, const EdgeInsets.fromLTRB(4.3, 3.4, 4.3, 3.4)),
       decoration: BoxDecoration(
         // The lit day is solid: a glow is drawn under the whole box, and
         // through a see-through one it greyed the day it was meant to ring.
@@ -823,7 +823,7 @@ class _DayTile extends StatelessWidget {
                 const Color(0xFF09090C),
               )
             : Colors.white.withValues(alpha: 0.035),
-        borderRadius: BorderRadius.circular(7.7),
+        borderRadius: rounded(7.7),
         border: lit ? Border.all(color: Colors.white, width: 1.3) : null,
         boxShadow: lit
             ? [
@@ -851,13 +851,13 @@ class _DayTile extends StatelessWidget {
           Row(
             children: [
               for (int k = 0; k < five.length; k++) ...[
-                if (k > 0) const SizedBox(width: 1.7),
+                if (k > 0) const Gap.across(1.7),
                 Container(
                   width: 3.85,
                   height: 3.85,
                   decoration: BoxDecoration(
                     color: lit ? five[k] : Colors.white.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(1.3),
+                    borderRadius: rounded(1.3),
                   ),
                 ),
               ],
@@ -1033,7 +1033,7 @@ class _IntroRibbonState extends State<IntroRibbon>
           height: 64,
           decoration: BoxDecoration(
             color: subject.color,
-            borderRadius: BorderRadius.circular(9),
+            borderRadius: rounded(9),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.35),
@@ -1180,10 +1180,10 @@ class IntroTwentyChips extends StatelessWidget {
     final Color ink = pale ? const Color(0xFF2B2400) : Colors.white;
     return Container(
       height: 31,
-      padding: const EdgeInsets.fromLTRB(10, 0, 12, 0),
+      padding: margins(context, const EdgeInsets.fromLTRB(10, 0, 12, 0)),
       decoration: BoxDecoration(
         color: s.color,
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: rounded(999),
         boxShadow: [
           BoxShadow(
             color: s.color.withValues(alpha: 0.35),
@@ -1196,7 +1196,7 @@ class IntroTwentyChips extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           SubjectIcon(subject: s.name, size: 14, ink: ink),
-          const SizedBox(width: 5),
+          const Gap.across(5),
           Text(
             context.l10n.subjectName(s.key),
             style: AppText.body(
@@ -1440,7 +1440,7 @@ class _CardRainState extends State<_CardRain>
             height: size * 1.4,
             decoration: BoxDecoration(
               color: c,
-              borderRadius: BorderRadius.circular(size * 0.18),
+              borderRadius: rounded(size * 0.18),
             ),
           ),
         ),

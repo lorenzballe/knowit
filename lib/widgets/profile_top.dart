@@ -61,8 +61,8 @@ ProfileTop profileTopFor({required bool plus}) =>
     plus ? ProfileTop.board : ProfileTop.score;
 
 /// The top the profile opens on for [app]'s reader: the camera's, when it
-/// photographs them; the one picked in the developer tools; else their
-/// plan's own.
+/// photographs them; the one picked in the developer tools; the server's
+/// (`looks`, `profileTop`); else their plan's own.
 ProfileTop profileTopOf(AppState app) =>
     profileTopForShots ??
     switch (DebugLooks.profileTopPicked) {
@@ -90,13 +90,22 @@ void _openJourney(BuildContext context, AppState app) =>
 
 /// The top, as [profileTopOf] has it for the reader.
 class ProfileTopView extends StatelessWidget {
-  const ProfileTopView({super.key, required this.app, this.onToday});
+  const ProfileTopView({
+    super.key,
+    required this.app,
+    this.onToday,
+    this.corner = 0,
+  });
 
   final AppState app;
 
   /// Takes the reader to Today, told where the tile tapped for it is on
   /// the screen, so Today can open out of it.
   final ValueChanged<Rect?>? onToday;
+
+  /// The room somebody else takes at the end of the first row: Profile's
+  /// gear, where its settings are a page of their own.
+  final double corner;
 
   @override
   Widget build(BuildContext context) {
@@ -106,19 +115,33 @@ class ProfileTopView extends StatelessWidget {
       valueListenable: DebugLooks.profileTop,
       builder: (context, _, _) {
         final SkillScore score = scoreBookOf(app).overall;
-        return switch (profileTopOf(app)) {
+        final ProfileTop top = profileTopOf(app);
+        final Widget view = switch (top) {
           ProfileTop.score => _ScoreTop(
             app: app,
             score: score,
             onToday: onToday,
           ),
-          ProfileTop.week => _WeekTop(app: app, score: score, onToday: onToday),
+          ProfileTop.week => _WeekTop(
+            app: app,
+            score: score,
+            onToday: onToday,
+            corner: corner,
+          ),
           ProfileTop.board => _BoardTop(
             app: app,
             score: score,
             onToday: onToday,
           ),
         };
+        // The first row level with what stands in its corner: a line of small
+        // capitals comes down to it, the streak's chip is as tall already.
+        return Pad(
+          padding: EdgeInsets.only(
+            top: corner > 0 && top != ProfileTop.week ? 4 : 0,
+          ),
+          child: view,
+        );
       },
     );
   }
@@ -145,7 +168,7 @@ class _ScoreTop extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Eyebrow(l.scoreTitle),
-        const SizedBox(height: 8),
+        const Gap(8),
         Semantics(
           container: true,
           label: '${l.scoreTitle}, ${scoreNumber(context, score.now)}',
@@ -156,7 +179,7 @@ class _ScoreTop extends StatelessWidget {
             note: ScoreWeek(score: score, size: 14),
           ),
         ),
-        const SizedBox(height: 12),
+        const Gap(12),
         // The month, as the journey draws it; before a first answer, what
         // moves the number, where a level line would say nothing.
         if (score.answers > 0)
@@ -168,9 +191,9 @@ class _ScoreTop extends StatelessWidget {
             l.trainingLine,
             style: AppText.body(size: 14, height: 1.4, color: p.inkMuted),
           ),
-        const SizedBox(height: 18),
+        const Gap(18),
         _JourneyRow(app: app),
-        const SizedBox(height: 12),
+        const Gap(12),
         _WeekTile(app: app, onToday: onToday),
       ],
     );
@@ -197,10 +220,10 @@ class _WeekTile extends StatelessWidget {
       onToday: onToday,
       radius: 20,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
+        padding: margins(context, const EdgeInsets.fromLTRB(16, 14, 12, 14)),
         decoration: BoxDecoration(
           color: p.surfaceRaised,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: rounded(20),
           // Filled, never outlined: a soft lift on paper, none at night.
           boxShadow: cardLift(p),
         ),
@@ -208,7 +231,7 @@ class _WeekTile extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _TodayHead(app: app),
-            const SizedBox(height: 14),
+            const Gap(14),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -216,7 +239,7 @@ class _WeekTile extends StatelessWidget {
                   child: _Week(app: app, read: read),
                 ),
                 if (streak > 0) ...[
-                  const SizedBox(width: 8),
+                  const Gap.across(8),
                   StreakChip(
                     key: const ValueKey('profile-streak'),
                     streak: streak,
@@ -239,11 +262,20 @@ class _WeekTile extends StatelessWidget {
 /// The bars are those seven days, so the habit is drawn there and needs no
 /// number of its own.
 class _WeekTop extends StatelessWidget {
-  const _WeekTop({required this.app, required this.score, this.onToday});
+  const _WeekTop({
+    required this.app,
+    required this.score,
+    this.onToday,
+    this.corner = 0,
+  });
 
   final AppState app;
   final SkillScore score;
   final ValueChanged<Rect?>? onToday;
+
+  /// The room at the end of the first row that is not this top's, which the
+  /// streak stands clear of.
+  final double corner;
 
   @override
   Widget build(BuildContext context) {
@@ -264,9 +296,10 @@ class _WeekTop extends StatelessWidget {
                 streak: streak,
                 height: 26,
               ),
+            if (corner > 0) SizedBox(width: corner),
           ],
         ),
-        const SizedBox(height: 8),
+        const Gap(8),
         Semantics(
           container: true,
           label: l.scoreWeek(signedNumber(context, week)),
@@ -285,7 +318,7 @@ class _WeekTop extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 4),
+        const Gap(4),
         Text.rich(
           key: const ValueKey('profile-score'),
           TextSpan(
@@ -300,20 +333,23 @@ class _WeekTop extends StatelessWidget {
           ),
           style: AppText.body(size: 14, height: 1.35, color: p.inkMuted),
         ),
-        const SizedBox(height: 18),
+        const Gap(18),
         _DayBars(app: app, score: score),
-        const SizedBox(height: 18),
+        const Gap(18),
         _JourneyRow(app: app),
-        const SizedBox(height: 12),
+        const Gap(12),
         _TodayTap(
           app: app,
           onToday: onToday,
           radius: 18,
           child: Container(
-            padding: const EdgeInsets.fromLTRB(16, 15, 12, 15),
+            padding: margins(
+              context,
+              const EdgeInsets.fromLTRB(16, 15, 12, 15),
+            ),
             decoration: BoxDecoration(
               color: p.surfaceRaised,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: rounded(18),
               // Filled, never outlined: a soft lift on paper, none at night.
               boxShadow: cardLift(p),
             ),
@@ -371,7 +407,7 @@ class _DayBars extends StatelessWidget {
       child: Row(
         children: [
           for (final (int i, b) in bars.indexed) ...[
-            if (i > 0) const SizedBox(width: 8),
+            if (i > 0) const Gap.across(8),
             Expanded(
               child: Column(
                 children: [
@@ -388,7 +424,7 @@ class _DayBars extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 7),
+                  const Gap(7),
                   Text(
                     letter.format(b.day),
                     maxLines: 1,
@@ -515,18 +551,18 @@ class _BoardTop extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Eyebrow(l.yourRecord),
-        const SizedBox(height: 12),
+        const Gap(12),
         Container(
           decoration: BoxDecoration(
             color: p.surfaceRaised,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: rounded(22),
             // Filled, never outlined: a soft lift on paper, none at night.
             boxShadow: cardLift(p),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Padding(
+              Pad(
                 padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
                 child: IntrinsicHeight(
                   child: Row(
@@ -568,7 +604,7 @@ class _BoardTop extends StatelessWidget {
                 app: app,
                 onToday: onToday,
                 radius: 22,
-                child: Padding(
+                child: Pad(
                   padding: const EdgeInsets.fromLTRB(16, 14, 12, 15),
                   child: _TodayHead(app: app, bars: true),
                 ),
@@ -576,7 +612,7 @@ class _BoardTop extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 12),
+        const Gap(12),
         _JourneyRow(app: app, boxed: true),
       ],
     );
@@ -627,7 +663,7 @@ class _Stat extends StatelessWidget {
                 ? _Lit(number: number, style: style)
                 : Text(number, maxLines: 1, style: style),
           ),
-          const SizedBox(height: 6),
+          const Gap(6),
           Text(
             label,
             style: AppText.body(
@@ -637,7 +673,7 @@ class _Stat extends StatelessWidget {
               color: p.inkMuted,
             ),
           ),
-          if (foot != null) ...[const SizedBox(height: 4), foot!],
+          if (foot != null) ...[const Gap(4), foot!],
         ],
       ),
     );
@@ -671,7 +707,7 @@ class _Lit extends StatelessWidget {
       children: [
         // On the digits' middle rather than the line's, which sits higher
         // for the room an accent over a capital would take.
-        Padding(
+        Pad(
           padding: const EdgeInsets.only(top: 1.5),
           child: Icon(
             Icons.local_fire_department_rounded,
@@ -681,7 +717,7 @@ class _Lit extends StatelessWidget {
             shadows: warmth,
           ),
         ),
-        const SizedBox(width: 2),
+        const Gap.across(2),
         Text(
           number,
           maxLines: 1,
@@ -753,7 +789,7 @@ class _Hero extends StatelessWidget {
               alignment: AlignmentDirectional.centerStart,
               child: Text(number, key: numberKey, maxLines: 1, style: style),
             ),
-            const SizedBox(height: 2),
+            const Gap(2),
             note,
           ],
         );
@@ -799,12 +835,12 @@ class _JourneyRow extends StatelessWidget {
                     ),
                   ),
                   if (locked) ...[
-                    const SizedBox(width: 8),
+                    const Gap.across(8),
                     const _PlusTag(key: ValueKey('profile-journey-plus')),
                   ],
                 ],
               ),
-              const SizedBox(height: 3),
+              const Gap(3),
               Text(
                 l.profileJourneyScores,
                 style: AppText.body(size: 13, height: 1.3, color: p.inkMuted),
@@ -812,7 +848,7 @@ class _JourneyRow extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(width: 10),
+        const Gap.across(10),
         Icon(Icons.chevron_right_rounded, size: 22, color: p.inkFaint),
       ],
     );
@@ -835,7 +871,7 @@ class _JourneyRow extends StatelessWidget {
           decoration: boxed
               ? BoxDecoration(
                   color: p.surfaceRaised,
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: rounded(18),
                   // Filled, never outlined: a soft lift on paper, none at night.
                   boxShadow: cardLift(p),
                 )
@@ -860,10 +896,13 @@ class _PlusTag extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.p;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      padding: margins(
+        context,
+        const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      ),
       decoration: BoxDecoration(
         color: p.link.withValues(alpha: 0.13),
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: rounded(999),
       ),
       child: Text(
         context.l10n.plusName,
@@ -965,11 +1004,11 @@ class _TodayHead extends StatelessWidget {
           ),
         ),
         if (bars && dealt) ...[
-          const SizedBox(width: 10),
+          const Gap.across(10),
           _Five(read: read),
-          const SizedBox(width: 12),
+          const Gap.across(12),
         ] else
-          const SizedBox(width: 10),
+          const Gap.across(10),
         if (dealt && !done)
           Text(
             read == 0
@@ -998,13 +1037,13 @@ class _Five extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         for (int i = 0; i < kPillsPerDay; i++) ...[
-          if (i > 0) const SizedBox(width: 3),
+          if (i > 0) const Gap.across(3),
           Container(
             width: 11,
             height: 4,
             decoration: BoxDecoration(
               color: i < read ? ink : ink.withValues(alpha: 0.16),
-              borderRadius: BorderRadius.circular(4),
+              borderRadius: rounded(4),
             ),
           ),
         ],
@@ -1078,7 +1117,7 @@ class _Week extends StatelessWidget {
                                 ),
                               ),
                       ),
-                      const SizedBox(height: 5),
+                      const Gap(5),
                       Text(
                         letter.format(day),
                         maxLines: 1,

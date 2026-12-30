@@ -318,6 +318,13 @@ class CoreBlocksTest(unittest.TestCase):
         self.assertEqual(problems({"id": "b", "block": "books", "only": "week"}), [])
         self.assertTrue(one(problems({"id": "b", "block": "books", "only": "best"}), "`only` is week"))
 
+    def test_the_courses_the_document_puts_first_are_courses(self):
+        learn = {"id": "l", "block": "learn", "limit": 12}
+        self.assertEqual(problems({**learn, "first": ["space-how-we-know", "body-sleep"]}), [])
+        self.assertTrue(one(problems({**learn, "first": ["space-travel"]}), "there is no course 'space-travel'"))
+        self.assertTrue(one(problems({**learn, "first": ["body-sleep", "body-sleep"]}), "names a course twice"))
+        self.assertTrue(one(problems({**learn, "first": "body-sleep"}), "`first` is the courses to put before"))
+
     def test_the_library_goes_on_and_stands_last(self):
         self.assertEqual(problems(
             {"id": "t", "block": "top"},
@@ -409,7 +416,7 @@ class DrawnDayTest(unittest.TestCase):
         page = json.loads((ROOT / "remote" / "explore.json").read_text(encoding="utf-8"))
         met = {}
         for section in page["sections"]:
-            if section["block"] not in ("daily-card", "daily-drawn"):
+            if section["block"] not in ("daily-card", "daily-drawn") or section["id"] == "daily-week":
                 continue
             away = section.get("givesWay", {}).get("weekdays", [])
             for day in section.get("audience", {}).get("weekdays", range(1, 8)):
@@ -418,6 +425,57 @@ class DrawnDayTest(unittest.TestCase):
         self.assertEqual(sorted(met), list(range(1, 8)))
         self.assertTrue(all(len(v) == 1 for v in met.values()), met)
         self.assertEqual(len({v[0] for v in met.values()}), 7, met)
+
+
+class PollTest(unittest.TestCase):
+    """A question with a few answers, told at once, never, or on a day to come."""
+
+    WEEK = {"id": "daily-week", "block": "daily-card", "kind": "poll", "title": {"en": "This week’s puzzle"},
+            "per": "week", "start": "2026-12-28", "reveal": 7,
+            "items": [{"id": "doors", "question": {"en": "Do you switch?"}, "options": ["Yes", "No"], "correct": 0,
+                       "line": "Two times in three.", "art": '<svg viewBox="0 0 320 128"><path d="M0 0h9"/></svg>'}]}
+
+    def said(self, item=None, **section):
+        items = [{**self.WEEK["items"][0], **(item or {})}]
+        return problems({**self.WEEK, "items": items, **section})
+
+    def test_a_puzzle_of_the_week_is_what_it_takes(self):
+        self.assertEqual(self.said(), [])
+
+    def test_an_opinion_needs_no_right_answer_and_a_puzzle_may_wait_for_it(self):
+        item = {k: v for k, v in self.WEEK["items"][0].items() if k not in ("correct", "line")}
+        self.assertEqual(problems({**self.WEEK, "items": [item]}), [])
+        dated = {**item, "reveal": "2027-01-10"}
+        self.assertEqual(problems({**{k: v for k, v in self.WEEK.items() if k not in ("per", "reveal")}, "items": [dated]}), [])
+
+    def test_what_is_wrong_with_one_is_said(self):
+        for item, word in (({"options": ["Yes"]}, "two to five answers"), ({"options": ["a", "b", "c", "d", "e", "f"]}, "two to five"),
+                           ({"correct": 2}, "0 for the first"), ({"correct": True}, "0 for the first"), ({"id": "side~x"}, "small letters"),
+                           ({"reveal": "Sunday"}, "as 2027-01-03"), ({"art": "doors.svg"}, "drawing written out"),
+                           ({"art": '<svg viewBox="0 0 1 1"><text>A</text></svg>'}, "no text"),
+                           ({"art": '<svg viewBox="0 0 1 1"><image href="https://x.com/a.png"/></svg>'}, "no picture fetched")):
+            with self.subTest(item=item):
+                self.assertTrue(any(word in p for p in self.said(item)), self.said(item))
+        why = {k: v for k, v in self.WEEK["items"][0].items() if k != "line"}
+        self.assertTrue(any("needs `line`" in p for p in problems({**self.WEEK, "items": [why]})))
+        self.assertTrue(any("is there twice" in p for p in problems({**self.WEEK, "items": self.WEEK["items"] * 2})))
+
+    def test_the_day_of_the_answer_is_a_weekday_of_the_week(self):
+        for wrong in (0, 8, True, "Sunday"):
+            self.assertTrue(any("`reveal` is the weekday" in p for p in self.said(reveal=wrong)), wrong)
+        self.assertTrue(any("`reveal` is the weekday" in p for p in self.said(per="turn")))
+
+    def test_a_word_says_where_its_number_goes(self):
+        self.assertTrue(any("{day}" in p for p in self.said(later={"en": "The answer comes soon"})))
+        self.assertTrue(any("{n}" in p for p in self.said(wrong={"en": "Most got it wrong"})))
+        self.assertEqual(self.said(later={"en": "The answer comes on {day}"}, wrong={"en": "{n} got it wrong"}), [])
+
+    def test_the_week_asks_a_puzzle_on_every_day_of_it(self):
+        page = json.loads((ROOT / "remote" / "explore.json").read_text(encoding="utf-8"))
+        week = next(s for s in page["sections"] if s["id"] == "daily-week")
+        self.assertNotIn("weekdays", week.get("audience", {}))
+        self.assertEqual((week["per"], week["reveal"]), ("week", 7))
+        self.assertTrue(all("correct" in i and "art" in i for i in week["items"]))
 
 
 class ExamplesTest(unittest.TestCase):
@@ -568,6 +626,42 @@ class EventsTest(unittest.TestCase):
 
     def test_christmas_passes(self):
         self.assertEqual(doc(events=[self.CHRISTMAS]), [])
+
+    LINE = {
+        "text": "The unexamined life is not worth living.",
+        "author": "Plato", "work": "Apology", "year": "c. 399 BC", "translator": "Benjamin Jowett",
+        "theme": "thinking", "url": "https://www.gutenberg.org/ebooks/1656",
+    }
+
+    def test_a_line_of_the_day_is_added_set_for_a_day_or_taken_away(self):
+        built = sorted(explore.built_lines())
+        # Every line of the build's is read off its code, whatever its marks.
+        self.assertEqual(len(built), (ROOT / "lib/data/day_lines.dart").read_text().count("DayLine(\n    text:"))
+        self.assertGreaterEqual(len(built), 60)
+        self.assertEqual(doc(lines=[self.LINE, {**self.LINE, "text": "Know thyself.", "on": "2026-12-25"},
+                                    {"text": built[0], "off": True, "_": "why it went"}]), [])
+
+    def test_what_is_wrong_with_a_line_of_the_day_is_said(self):
+        for line, words in [
+            ({**self.LINE, "text": ""}, "is the words"),
+            ({**self.LINE, "text": "The unexamined life"}, "ends as a sentence does"),
+            ({**self.LINE, "text": "It's not worth living."}, "straight quote mark"),
+            ({**self.LINE, "author": " "}, "says who wrote it"),
+            ({k: v for k, v in self.LINE.items() if k != "work"}, "says where it was first written"),
+            ({**self.LINE, "year": 399}, "says when"),
+            ({**self.LINE, "theme": "love"}, "theme: is one of"),
+            ({**self.LINE, "url": "http://example.com"}, "a line nobody can check is not published"),
+            ({**self.LINE, "on": "25 December"}, "`on` is a day written YYYY-MM-DD"),
+            ({**self.LINE, "source": "a friend"}, "'source' is not a key of a line"),
+            ({"text": "Nobody ever said this.", "off": True}, "no line of the build says"),
+            ({"text": sorted(explore.built_lines())[0], "off": False}, "off: is true"),
+        ]:
+            with self.subTest(words):
+                self.assertTrue(one(doc(lines=[line]), words), doc(lines=[line]))
+        self.assertTrue(one(doc(lines=[self.LINE, self.LINE]), "stand twice"))
+        twice = [{**self.LINE, "on": "2026-12-25"}, {**self.LINE, "text": "Know thyself.", "on": "2026-12-25"}]
+        self.assertTrue(one(doc(lines=twice), "has a line already"))
+        self.assertTrue(one(doc(lines=[]), "`lines` is a list"))
 
     def test_what_is_wrong_with_an_event_is_said(self):
         bad = {**self.CHRISTMAS, "audience": {}, "accent": "red", "after": "nowhere",

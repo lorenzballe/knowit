@@ -498,6 +498,8 @@ leave both out and stay as they are.
   them (*Changed your mind 3 · New to you 12*), and they are the only word
   on how such a card went, so every reasoning card asks. A native card
   does not draw them yet: `reacts` goes on a card with a page.
+  The cards of the nightly twenty (`tool/cards/venti`) leave it out: their
+  end is one drawing that fills the card, with no room for a row under it.
 
 `tool/cards/check.py` refuses `sure` on a read or a debate, `Kit.react` on
 a page without `reacts: true` and kit 2, and `reacts: true` on a card whose

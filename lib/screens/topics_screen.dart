@@ -12,7 +12,7 @@ import '../widgets/ui.dart';
 
 /// The topic picker. Doubles as onboarding step two and as the "Edit" sheet
 /// reached from the profile — [isOnboarding] only changes the chrome.
-class TopicsScreen extends StatefulWidget {
+class TopicsScreen extends StatefulWidget implements NamedScreen {
   final Set<String> initial;
   final ValueChanged<Set<String>> onDone;
   final VoidCallback? onBack;
@@ -33,6 +33,9 @@ class TopicsScreen extends StatefulWidget {
     this.isOnboarding = true,
     this.onFineTune,
   });
+
+  @override
+  String get screenName => 'topics';
 
   @override
   State<TopicsScreen> createState() => _TopicsScreenState();
@@ -98,7 +101,10 @@ class _TopicsScreenState extends State<TopicsScreen> {
                       context,
                       (top) => SingleChildScrollView(
                         key: const ValueKey('topics-page'),
-                        padding: EdgeInsets.fromLTRB(22, top + 12, 22, 18),
+                        padding: margins(
+                          context,
+                          EdgeInsets.fromLTRB(22, top + 12, 22, 18),
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -115,13 +121,13 @@ class _TopicsScreenState extends State<TopicsScreen> {
                                         color: i < 2
                                             ? context.p.ink
                                             : context.p.line,
-                                        borderRadius: BorderRadius.circular(9),
+                                        borderRadius: rounded(9),
                                       ),
                                     ),
                                   );
                                 }),
                               ),
-                            SizedBox(height: _backBar ? 10 : 22),
+                            Gap(_backBar ? 10 : 22),
                             Text(
                               context.l10n.whatShouldWeTalkAbout,
                               style: AppText.display(
@@ -132,7 +138,7 @@ class _TopicsScreenState extends State<TopicsScreen> {
                                 color: context.p.ink,
                               ),
                             ),
-                            const SizedBox(height: 22),
+                            const Gap(22),
                             Wrap(
                               spacing: 8,
                               runSpacing: 8,
@@ -161,11 +167,11 @@ class _TopicsScreenState extends State<TopicsScreen> {
                               }).toList(),
                             ),
                             if (widget.onFineTune != null) ...[
-                              const SizedBox(height: 18),
+                              const Gap(18),
                               _FineTuneRow(onTap: _fineTune),
                             ],
                             // The count is said once, on the button.
-                            const SizedBox(height: 14),
+                            const Gap(14),
                           ],
                         ),
                       ),
@@ -195,7 +201,7 @@ class _TopicsScreenState extends State<TopicsScreen> {
                   ],
                 ),
               ),
-              Padding(
+              Pad(
                 padding: const EdgeInsets.fromLTRB(22, 6, 22, 20),
                 child: PrimaryButton(
                   label: _enough
@@ -243,10 +249,10 @@ class _TopicChip extends StatelessWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsets.fromLTRB(10, 8, 12, 8),
+        padding: margins(context, const EdgeInsets.fromLTRB(10, 8, 12, 8)),
         decoration: BoxDecoration(
           color: on ? color : context.p.surfaceRaised,
-          borderRadius: BorderRadius.circular(999),
+          borderRadius: rounded(999),
           border: Border.all(color: on ? Colors.transparent : context.p.line),
         ),
         child: Row(
@@ -255,7 +261,7 @@ class _TopicChip extends StatelessWidget {
             // The subject's own mark, on or off, where a tick used to come
             // and go. Every chip carried the same tick, which said a chip
             // was on and nothing about what it was; on or off is the fill.
-            Padding(
+            Pad(
               padding: const EdgeInsets.only(right: 6),
               child: SubjectIcon(
                 subject: subject,
@@ -298,10 +304,10 @@ class _FineTuneRow extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+          padding: margins(context, const EdgeInsets.fromLTRB(14, 12, 12, 12)),
           decoration: BoxDecoration(
             color: p.surfaceRaised,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: rounded(18),
           ),
           child: Row(
             children: [
@@ -318,14 +324,14 @@ class _FineTuneRow extends StatelessWidget {
                       (1, 0.62),
                       (2, 0.82),
                     ]) ...[
-                      if (i > 0) const SizedBox(height: 4),
+                      if (i > 0) const Gap(4),
                       FractionallySizedBox(
                         widthFactor: w,
                         child: Container(
                           height: 6,
                           decoration: BoxDecoration(
                             color: kMixSubjects[i * 7].color,
-                            borderRadius: BorderRadius.circular(3),
+                            borderRadius: rounded(3),
                           ),
                         ),
                       ),
@@ -333,7 +339,7 @@ class _FineTuneRow extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 13),
+              const Gap.across(13),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -346,7 +352,7 @@ class _FineTuneRow extends StatelessWidget {
                         color: p.ink,
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    const Gap(2),
                     Text(
                       context.l10n.tuneEntryLine,
                       style: AppText.body(
@@ -358,7 +364,7 @@ class _FineTuneRow extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
+              const Gap.across(8),
               Icon(Icons.chevron_right_rounded, size: 22, color: p.inkFaint),
             ],
           ),

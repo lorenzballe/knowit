@@ -107,11 +107,11 @@ class _Cover extends StatelessWidget {
         ? storyCoverArt(p)
         : null;
     final Widget chip = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-        color: ink,
-        borderRadius: BorderRadius.circular(99),
+      padding: margins(
+        context,
+        const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       ),
+      decoration: BoxDecoration(color: ink, borderRadius: rounded(99)),
       child: Text(
         upper(context, kind),
         maxLines: 1,
@@ -132,7 +132,7 @@ class _Cover extends StatelessWidget {
       hint: l.todayCoverHint,
       excludeSemantics: true,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(34),
+        borderRadius: rounded(34),
         child: ColoredBox(
           color: ground,
           child: LayoutBuilder(
@@ -154,12 +154,12 @@ class _Cover extends StatelessWidget {
               final Widget face = Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Padding(
+                  Pad(
                     padding: const EdgeInsets.fromLTRB(22, 20, 22, 0),
                     child: Row(
                       children: [
                         CardMark(pill: p, size: 16, ink: ink),
-                        const SizedBox(width: 8),
+                        const Gap.across(8),
                         Expanded(
                           child: Text(
                             upper(context, l.subjectOf(p.topic)),
@@ -217,7 +217,7 @@ class _Cover extends StatelessWidget {
                   ),
                   Expanded(
                     flex: 4,
-                    child: Padding(
+                    child: Pad(
                       padding: const EdgeInsets.fromLTRB(22, 14, 22, 22),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -225,7 +225,7 @@ class _Cover extends StatelessWidget {
                         children: [
                           // The kind, as a filled chip, right over the line.
                           chip,
-                          const SizedBox(height: 12),
+                          const Gap(12),
                           Flexible(
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
@@ -339,7 +339,7 @@ class _PosterCover extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Expanded(
-                child: Padding(
+                child: Pad(
                   padding: const EdgeInsets.only(bottom: 6),
                   child: Align(alignment: Alignment.bottomLeft, child: chip),
                 ),
@@ -394,11 +394,11 @@ class _Start extends StatelessWidget {
     return side
         ? Row(
             mainAxisSize: MainAxisSize.min,
-            children: [label, const SizedBox(width: 12), disc],
+            children: [label, const Gap.across(12), disc],
           )
         : Column(
             mainAxisSize: MainAxisSize.min,
-            children: [disc, const SizedBox(height: 12), label],
+            children: [disc, const Gap(12), label],
           );
   }
 }
@@ -430,7 +430,7 @@ class _Round extends StatelessWidget {
       ],
     ),
     alignment: Alignment.center,
-    child: Padding(
+    child: Pad(
       // The triangle's weight sits left of its box: a nudge right sets it
       // in the middle to the eye.
       padding: EdgeInsets.only(left: size * 0.06),

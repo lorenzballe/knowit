@@ -4,8 +4,8 @@
 ///
 /// Every one of them is declared where it is read, as a constant that says
 /// its name and the build's own value — a [RemoteFlag], a [RemoteNumber],
-/// [RemoteTimes] or a [RemoteExperiment] — so that the build's app is the
-/// floor: a document that says nothing of it, or says something this build
+/// [RemoteTimes], [RemoteParts] or a [RemoteExperiment] — so that the build's
+/// app is the floor: a document that says nothing of it, or says something this build
 /// cannot take (the wrong type, a number out of its range, a variant it has
 /// never heard of), leaves it as built. tool/remote/parts/app_knobs.json
 /// lists them all for the checker, and test/remote_knobs_test.dart holds the
@@ -120,6 +120,84 @@ class RemoteNames {
     for (final String n in Tunables.list(name, fallback, minLength: 0))
       if (of.contains(n)) n,
   ];
+}
+
+/// The parts of a screen, in the order they stand, which the server can set
+/// in another order, or with some of them left out:
+/// `{"done.parts": ["tomorrow", "actions"]}`.
+///
+/// Unlike [RemoteNames], no list says "none": an empty one, one that names
+/// nothing this build knows, or anything that is no list at all, leaves the
+/// screen as built. A name this build does not know is passed over, and so
+/// is one said twice, unless the parts [repeats]. A part in [always], without
+/// which the screen would be broken, goes back where it was built when the
+/// list leaves it out.
+@immutable
+class RemoteParts {
+  const RemoteParts(
+    this.name, {
+    required this.fallback,
+    this.of,
+    this.always = const [],
+    this.repeats = false,
+  });
+
+  /// Its key in `app.tunables`.
+  final String name;
+
+  /// The build's own parts, in the build's own order.
+  final List<String> fallback;
+
+  /// Every part there is to choose from, when the build's own list leaves
+  /// some of them out; null when [fallback] is all of them.
+  final List<String>? of;
+
+  /// The parts no list can leave out.
+  final List<String> always;
+
+  /// Whether a part may be named more than once.
+  final bool repeats;
+
+  /// The parts in force.
+  List<String> get value => arrange(
+    Tunables.list(name, fallback),
+    fallback: fallback,
+    of: of,
+    always: always,
+    repeats: repeats,
+  );
+
+  /// The parts [raw] names, by the rules above: for a list that is a key of
+  /// a screen's own part of the document (the paywall's `below`).
+  static List<String> arrange(
+    Object? raw, {
+    required List<String> fallback,
+    List<String>? of,
+    List<String> always = const [],
+    bool repeats = false,
+  }) {
+    if (raw is! List || raw.any((part) => part is! String)) return fallback;
+    final List<String> known = of ?? fallback;
+    final List<String> out = <String>[];
+    for (final String part in raw.cast<String>()) {
+      if (!known.contains(part) || (!repeats && out.contains(part))) continue;
+      out.add(part);
+    }
+    if (out.isEmpty) return fallback;
+    for (final String part in always) {
+      if (out.contains(part)) continue;
+      // After the nearest of the parts built before it, else first.
+      int at = 0;
+      for (int i = known.indexOf(part) - 1; i >= 0; i--) {
+        final int found = out.lastIndexOf(known[i]);
+        if (found < 0) continue;
+        at = found + 1;
+        break;
+      }
+      out.insert(at, part);
+    }
+    return out;
+  }
 }
 
 /// A list of cards by id, the build's own as [fallback], which the server can

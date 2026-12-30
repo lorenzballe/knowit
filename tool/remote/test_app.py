@@ -66,6 +66,24 @@ class GateTest(unittest.TestCase):
         self.assertTrue(problems({"gate": {"message": {"pause": {"en": "x" * 301}}}}))
         self.assertTrue(problems({"gate": {"message": {"pause": {"en": "Back at {time}"}}}}))
 
+    def test_what_the_window_says_of_a_new_version(self):
+        line = {"title": {"en": "New widgets"}, "line": {"en": "Your day on the Home Screen.", "it": "La tua giornata."}}
+        good = {
+            "suggestBuild": {"ios": 9}, "again": 5, "times": 2,
+            "title": {"soft": {"en": "Astute 1.1 is here"}},
+            "news": [line, {"title": {"en": "Questions that settle later"}}],
+            "picture": "https://astutetheapp.com/remote/pictures/paths-do.webp",
+        }
+        self.assertEqual(problems({"gate": good}), [])
+        self.assertTrue(problems({"gate": {**good, "news": [line] * 4}}), "a fourth line has no room")
+        self.assertTrue(problems({"gate": {**good, "news": [{"line": {"en": "x"}}]}}), "a line needs its strong words")
+        self.assertTrue(problems({"gate": {**good, "news": [{"title": {"it": "Solo in italiano"}}]}}), "and English")
+        self.assertTrue(problems({"gate": {**good, "news": [{"title": {"en": "x" * 61}}]}}))
+        self.assertTrue(problems({"gate": {**good, "title": {"soft": {"en": "x" * 61}}}}))
+        self.assertTrue(problems({"gate": {**good, "again": 0}}))
+        self.assertTrue(problems({"gate": {**good, "times": "2"}}))
+        self.assertTrue(problems({"gate": {**good, "picture": "https://example.com/one.jpg"}}), "our own site only")
+
     def test_unknown_keys_are_named(self):
         said = problems({"gate": {"minimum": {"ios": 3}}, "switches": {}})
         self.assertTrue(any("'minimum'" in p for p in said), said)
@@ -155,9 +173,32 @@ class AudienceTest(unittest.TestCase):
             with self.subTest(key=key, bad=bad):
                 self.assertTrue(app.check_audience({key: bad}, "a"))
 
+    def test_how_far_the_reader_is(self):
+        good = {"gift": True, "lapsed": False, "doneToday": True, "freeLeft": [1, 3], "doneDays": 7, "streak": [3, 30], "read": 100}
+        self.assertEqual(app.check_audience(good, "a"), [])
+        for key, bad in (("gift", 1), ("lapsed", "yes"), ("doneToday", None), ("freeLeft", [3, 1]), ("freeLeft", 200),
+                         ("doneDays", 31), ("streak", -1), ("read", "100"), ("read", [1, 2, 3])):
+            with self.subTest(key=key, bad=bad):
+                self.assertTrue(app.check_audience({key: bad}, "a"))
+
     def test_a_rule_nobody_is_in(self):
         self.assertTrue(app.check_audience({"minBuild": 9, "maxBuild": 3}, "a"))
         self.assertTrue(app.check_audience({"from": "2026-11-02", "until": "2026-11-01"}, "a"))
+        self.assertTrue(app.check_audience({"joinedFrom": "2027-01-10", "joinedBefore": "2027-01-10"}, "a"))
+
+    def test_when_the_reader_joined(self):
+        self.assertEqual(app.check_audience({"joinedFrom": "2026-12-01", "joinedBefore": "2027-01-10"}, "a"), [])
+        self.assertTrue(app.check_audience({"joinedBefore": 20270110}, "a"))
+
+    def test_a_window_s_picture_is_on_the_site(self):
+        ours = "https://astutetheapp.com/remote/pictures/"
+        self.assertEqual(app.our_picture(ours + "paths-do.webp", "p"), [])
+        for bad in (ours + "not-there.webp", ours + "../config.json", "https://example.com/a.webp",
+                    "http://astutetheapp.com/remote/pictures/paths-do.webp", 3,
+                    # The document itself is there, but no window waits for it.
+                    "https://astutetheapp.com/remote/config.json"):
+            with self.subTest(bad=bad):
+                self.assertTrue(app.our_picture(bad, "p"))
 
     def test_nested_rules_are_read_too(self):
         said = app.check_audience({"any": [{"plus": True}, {"stars": 5}]}, "x")
@@ -171,7 +212,7 @@ class KnobsTest(unittest.TestCase):
         self.assertEqual(set(spec), {"flags", "tunables", "experiments"})
         # A sanity bound on how many knobs the app reads, not a budget: it
         # grows as features land behind their own switches.
-        self.assertTrue(8 <= sum(len(v) for v in spec.values()) <= 400)
+        self.assertTrue(8 <= sum(len(v) for v in spec.values()) <= 800)
         for name, flag in spec["flags"].items():
             self.assertIsInstance(flag["default"], bool, name)
         for name, t in spec["tunables"].items():
@@ -179,6 +220,12 @@ class KnobsTest(unittest.TestCase):
                 self.assertTrue(t["min"] <= t["default"] <= t["max"], name)
             elif t["type"] == "names":
                 self.assertIsNone(app._names_problem(t["default"], t), name)
+            elif t["type"] == "parts":
+                self.assertIsNone(app._parts_problem(t["default"], t), name)
+                # What is written is what says something: a list of every
+                # part only when the build's own leaves some out.
+                self.assertNotEqual(t.get("of"), t["default"], name)
+                self.assertTrue(set(t.get("always", [])) <= set(t.get("of", t["default"])), name)
             elif t["type"] == "cards":
                 self.assertIsNone(app._cards_problem(t["default"]), name)
             else:
@@ -202,6 +249,30 @@ class KnobsTest(unittest.TestCase):
         for bad in ("poll", ["poll", 3], ["pool"], ["poll", "poll"]):
             with self.subTest(bad=bad):
                 self.assertTrue(problems({"tunables": {"firstDays.formats": bad}}))
+
+    def test_parts_are_a_screen_s_own_in_any_order(self):
+        """A list of a screen's parts (RemoteParts): any order, some left
+        out, never a stranger, a double, an empty list or a list without the
+        part the screen cannot do without."""
+        spec = {"type": "parts", "default": ["head", "list", "foot"], "always": ["foot"]}
+        for good in (["head", "list", "foot"], ["foot", "head"], ["foot"]):
+            with self.subTest(good=good):
+                self.assertIsNone(app._parts_problem(good, spec))
+        for bad, why in (
+            ([], "leave the key out"),
+            ("foot", "leave the key out"),
+            (["foot", 3], "leave the key out"),
+            (["foot", "fot"], "not one of"),
+            (["foot", "head", "foot"], "twice"),
+            (["head", "list"], "cannot do without"),
+        ):
+            with self.subTest(bad=bad):
+                said = app._parts_problem(bad, spec)
+                self.assertIsNotNone(said)
+                self.assertIn(why, said)
+        # More parts than the build shows, and parts that may come back.
+        self.assertIsNone(app._parts_problem(["b"], {"default": ["a"], "of": ["a", "b"]}))
+        self.assertIsNone(app._parts_problem(["a", "b", "a"], {"default": ["a", "b"], "repeats": True}))
 
     def test_cards_are_a_list_of_ids(self):
         for good in ([], ["philosophy-zeno-4"]):

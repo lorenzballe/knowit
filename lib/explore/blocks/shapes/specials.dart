@@ -134,18 +134,18 @@ class StampBlock extends ShapeBlock {
         padding: const EdgeInsets.all(4),
         child: DecoratedBox(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(franked ? 2 : 3),
+            borderRadius: rounded(franked ? 2 : 3),
             border: Border.all(color: hairOn(p)),
           ),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(franked ? 2 : 3),
+            borderRadius: rounded(franked ? 2 : 3),
             child: CustomPaint(
               painter: franked
                   ? _ArtPainter(
                       PostmarkArt(colour: tone(p, Tones.over), scale: k),
                     )
                   : null,
-              child: Padding(
+              child: Pad(
                 padding: EdgeInsets.all(size.inset),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -158,7 +158,7 @@ class StampBlock extends ShapeBlock {
                           ? null
                           : _code(code, p.ink, franked ? 30 * k : 13 * k),
                     ),
-                    SizedBox(height: franked ? 8 : 10),
+                    Gap(franked ? 8 : 10),
                     Expanded(
                       child: CardQuestion(
                         text: p.question,
@@ -195,9 +195,9 @@ class StampBlock extends ShapeBlock {
       height: size.height + 24,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.fromLTRB(24, 10, 24, 14),
+        padding: margins(context, const EdgeInsets.fromLTRB(24, 10, 24, 14)),
         itemCount: cards.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 14),
+        separatorBuilder: (_, _) => const Gap.across(14),
         itemBuilder: (context, i) {
           final Pill p = cards[i];
           host.seen(section, p);
@@ -301,7 +301,7 @@ class PostcardBlock extends ShapeBlock {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Padding(
+                  Pad(
                     // Clear of the stamp and its postmark.
                     padding: EdgeInsets.only(right: 80 * k),
                     child: ShapeHead(
@@ -454,7 +454,7 @@ class TicketBlock extends ShapeBlock {
           children: [
             SizedBox(
               height: at,
-              child: Padding(
+              child: Pad(
                 padding: EdgeInsets.fromLTRB(16 * k, 14 * k, 16 * k, 12 * k),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -474,7 +474,7 @@ class TicketBlock extends ShapeBlock {
               ),
             ),
             Expanded(
-              child: Padding(
+              child: Pad(
                 padding: EdgeInsets.symmetric(horizontal: 16 * k),
                 // The subject at one end of the stub and the time at the
                 // other, or one over the other when a line will not hold
@@ -641,13 +641,13 @@ class TryBlock extends ShapeBlock {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(
-                child: Padding(
+                child: Pad(
                   padding: const EdgeInsets.fromLTRB(14, 14, 14, 10),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       ShapeHead(pill: p),
-                      const SizedBox(height: 10),
+                      const Gap(10),
                       Expanded(
                         child: CardQuestion(
                           text: p.question,
@@ -666,9 +666,9 @@ class TryBlock extends ShapeBlock {
               Container(
                 constraints: BoxConstraints(minHeight: band),
                 color: tone(p, Tones.half),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 7,
+                padding: margins(
+                  context,
+                  const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                 ),
                 child: Row(
                   children: [
@@ -680,7 +680,7 @@ class TryBlock extends ShapeBlock {
                         height: 15,
                         decoration: BoxDecoration(
                           color: read ? p.ink : null,
-                          borderRadius: BorderRadius.circular(5),
+                          borderRadius: rounded(5),
                           border: Border.all(
                             color: read
                                 ? p.ink
@@ -697,14 +697,14 @@ class TryBlock extends ShapeBlock {
                             : null,
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const Gap.across(8),
                     Expanded(
                       child: FitLabel(
                         upper(context, l.tryToday),
                         style: tileLabel(p.ink),
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const Gap.across(8),
                     Text(
                       upper(context, l.minutesShort(minutesFor(p))),
                       maxLines: 1,
@@ -766,7 +766,7 @@ class TwinsBlock extends ShapeBlock {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: tone(p, Tones.behind),
-                  borderRadius: BorderRadius.circular(19),
+                  borderRadius: rounded(19),
                 ),
               ),
             ),
@@ -897,13 +897,13 @@ class _SidesCardState extends State<_SidesCard> {
                 opacity: taken != null && !mine ? 0.42 : 1,
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 220),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 6,
+                  padding: margins(
+                    context,
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   ),
                   decoration: BoxDecoration(
                     color: mine ? p.ink : p.ink.withValues(alpha: 0),
-                    borderRadius: BorderRadius.circular(99),
+                    borderRadius: rounded(99),
                   ),
                   child: Text(
                     label,
@@ -932,13 +932,13 @@ class _SidesCardState extends State<_SidesCard> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Expanded(
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsets.fromLTRB(17, 17, 17, 0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   ShapeHead(pill: p, named: true, read: widget.read),
-                  const SizedBox(height: 10),
+                  const Gap(10),
                   Expanded(
                     child: CardQuestion(
                       text: p.question,

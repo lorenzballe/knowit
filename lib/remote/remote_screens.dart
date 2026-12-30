@@ -25,6 +25,8 @@
 /// one. Who the reader is comes from [Remote.who].
 library;
 
+import '../data/paywall_reviews.dart' show PaywallReview;
+import 'knobs.dart' show RemoteParts;
 import 'remote.dart';
 
 /// Words from the document: one string for every language, or one per
@@ -210,6 +212,7 @@ abstract final class ProfileLayout {
 /// ```json
 /// {"look": "c", "plan": "year", "offering": "winter",
 ///  "points": ["ask", "books"], "cards": ["nature-2"],
+///  "below": ["compare", "features", "faq"],
 ///  "headlines": {"*": {"title": {"en": "…"}, "mark": {"en": "…"}, "line": {"en": "…"}},
 ///                "journey": {…}}}
 /// ```
@@ -265,6 +268,61 @@ abstract final class PaywallRemote {
   static List<String> cards({RemoteContext? at}) => _names('cards', at);
   static List<String> courses({RemoteContext? at}) => _names('courses', at);
   static List<String> books({RemoteContext? at}) => _names('books', at);
+
+  /// What stands under the first screen, in the build's own order: how the
+  /// free days go (where the store gives any), what Astute+ gives, the
+  /// evidence for it, the free plan beside it, readers' words (where there
+  /// are any) and the questions. Never here what must always be there: the
+  /// plans, the price and its terms, the way back to a purchase, the way
+  /// out.
+  static const List<String> under = [
+    'timeline',
+    'features',
+    'science',
+    'compare',
+    'reviews',
+    'faq',
+  ];
+
+  /// The parts under the first screen in the server's order (`below`), the
+  /// ones it leaves out gone; the build's own while it names none.
+  static List<String> below({RemoteContext? at}) => RemoteParts.arrange(
+    remoteLayout('paywall', at: at)?['below'],
+    fallback: under,
+  );
+
+  /// The stores a review can have been left on.
+  static const List<String> reviewStores = ['apple', 'google'];
+
+  /// Readers' reviews, as they were left on a store (`reviews`), in
+  /// [language] where the server has it so: only ever real ones, quoted as
+  /// written, or translated with the language they were written in named
+  /// (`original`). One without its stars, its words, its name or its store is
+  /// passed over.
+  static List<PaywallReview> reviews(String language, {RemoteContext? at}) {
+    final Object? raw = remoteLayout('paywall', at: at)?['reviews'];
+    if (raw is! List) return const [];
+    final List<PaywallReview> out = [];
+    for (final Object? r in raw) {
+      if (r is! Map) continue;
+      final Object? stars = r['stars'], name = r['name'], store = r['store'];
+      final String? quote = remoteText(r['quote'], language, max: 240);
+      if (stars is! int || stars < 1 || stars > 5) continue;
+      if (name is! String || name.trim().isEmpty || name.length > 40) continue;
+      if (quote == null || !reviewStores.contains(store)) continue;
+      final Object? original = r['original'];
+      out.add(
+        PaywallReview(
+          stars: stars,
+          quote: quote,
+          name: name,
+          store: store! as String,
+          original: original is String ? original : null,
+        ),
+      );
+    }
+    return out;
+  }
 
   static List<String> _names(String key, RemoteContext? at) {
     final Object? raw = remoteLayout('paywall', at: at)?[key];
@@ -462,34 +520,67 @@ abstract final class GamesRemote {
 /// before a trial's charge is never the server's to change.
 ///
 /// ```json
-/// {"days": [{"date": "2026-12-24", "title": {"en": "…"}, "body": {"en": "… {question}"}}],
+/// {"days": [{"date": "2026-12-24", "title": {"en": "…"}, "body": {"en": "… {question}"}},
+///           {"weekdays": [4], "title": {"en": "Your next step"}, "body": {"en": "{chapter}: {step}"}}],
 ///  "off": ["book"]}
 /// ```
+///
+/// What its words can name is [kNudgeValues]: a day whose words name what
+/// this reader has not got (a step, with no path begun) is not theirs.
 abstract final class NudgeRemote {
   /// The lapse's messages the server can switch off.
-  static const List<String> kinds = ['freeze', 'sure', 'twoWeeks', 'book'];
+  static const List<String> kinds = [
+    'freeze',
+    'sure',
+    'twoWeeks',
+    'book',
+    'answer',
+  ];
 
   /// Whether the nudge's message [kind] is sent.
   static bool on(String kind, {RemoteContext? at}) =>
       !_strings(remoteLayout('notifications', at: at)?['off']).contains(kind);
 
+  /// What the words can name, besides the day's question: the reader's next
+  /// step on the path they follow, its chapter and its path, and how many
+  /// days in a row, cards read and days finished they have.
+  static const List<String> kNudgeValues = [
+    'question',
+    'step',
+    'chapter',
+    'path',
+    'streak',
+    'read',
+    'days',
+  ];
+
+  static final RegExp _named = RegExp(r'\{(\w+)\}');
+
   /// The nudge for [day] (a date key) in [language], with `{question}` in
-  /// its body as the day's question; null for the build's own. A title
-  /// with no body keeps the day's question as the body.
+  /// its words as the day's question and the others of [kNudgeValues] as
+  /// [value] says them; null for the build's own. A title with no body keeps
+  /// the day's question as the body. One that stands every week (`weekdays`)
+  /// gives way where the day has something of its own to say ([special]); one
+  /// written for its date does not.
   static ({String title, String body})? forDay(
     String day,
     String language, {
     required String question,
+    String? Function(String name)? value,
+    bool special = false,
     RemoteContext? at,
   }) {
     final Object? days = remoteLayout('notifications', at: at)?['days'];
     if (days is! List) return null;
     final RemoteContext? who = at ?? _here();
+    final int? weekday = DateTime.tryParse(day)?.weekday;
     for (final Object? d in days) {
       if (d is! Map) continue;
-      final Object? dates = d['dates'];
+      final Object? dates = d['dates'], weekly = d['weekdays'];
       final bool named =
-          d['date'] == day || (dates is List && dates.contains(day));
+          d['date'] == day ||
+          (dates is List && dates.contains(day)) ||
+          (!special && weekly is List && weekly.contains(weekday));
       if (!named) continue;
       final Object? audience = d['audience'];
       if (audience != null &&
@@ -497,13 +588,19 @@ abstract final class NudgeRemote {
               !Audience.allows(audience, who, salt: 'nudge:$day'))) {
         continue;
       }
-      final String? title = remoteText(d['title'], language, max: 60);
-      if (title == null) continue;
-      final String? body = remoteText(d['body'], language, max: 180);
-      return (
-        title: title,
-        body: body == null ? question : body.replaceAll('{question}', question),
-      );
+      bool whole = true;
+      String? say(Object? words, int max) =>
+          remoteText(words, language, max: max)?.replaceAllMapped(_named, (m) {
+            final String? said = m[1] == 'question'
+                ? question
+                : value?.call(m[1]!);
+            if (said == null) whole = false;
+            return said ?? '';
+          });
+      final String? title = say(d['title'], 60);
+      final String body = say(d['body'], 180) ?? question;
+      if (title == null || !whole) continue;
+      return (title: title, body: body);
     }
     return null;
   }
@@ -513,7 +610,8 @@ abstract final class NudgeRemote {
 
 /// Which of the app's finished looks is worn, from the server (`looks`):
 /// `{"shareDay": "b", "sharePicture": "c", "hardCards": "ringed",
-///   "firstDayEnd": "celebration", "learn": "mix"}`,
+///   "firstDayEnd": "celebration", "learn": "mix", "cardFoot": "d",
+///   "deeper": "app", "profileTop": "auto", "doneHead": "none"}`,
 /// each a look's name or `{"look": "…", "audience": {…}}`. Every look is
 /// one the build carries (lib/state/debug_looks.dart); the developer tools'
 /// pick still wins on a phone that has them on. The paywall's look is the
@@ -534,6 +632,17 @@ abstract final class LooksRemote {
       'weekly',
       'mix',
     ],
+    // How a card's foot is set (SourceFoot, lib/widgets/source_foot.dart).
+    'cardFoot': ['a', 'b', 'c', 'd'],
+    // How Go deeper's parts are set (DeeperStyle, lib/widgets/deeper/
+    // editorial.dart).
+    'deeper': ['app', 'playful', 'column', 'panels', 'magazine'],
+    // What Profile opens on (ProfileTop, lib/widgets/profile_top.dart):
+    // auto is the plan's own.
+    'profileTop': ['auto', 'a', 'b', 'c'],
+    // What stands over the finished day's cards (DoneHead,
+    // lib/screens/today_done_view.dart).
+    'doneHead': ['none', 'title', 'masthead'],
   };
 
   /// The look named for [kind], or null for the build's.

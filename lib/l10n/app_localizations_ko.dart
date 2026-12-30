@@ -1290,10 +1290,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get widgetFiveWaiting => '새로운 다섯 장이 기다려요';
 
   @override
-  String get widgetShelfTitle => '오늘의 선반';
+  String get widgetShelfTitle => '탐색';
 
   @override
-  String get widgetShelfFrom => '오늘의 선반에서';
+  String get widgetShelfFrom => '탐색에서';
 
   @override
   String get dayStreakCaps => '일 연속';
@@ -2672,6 +2672,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get nudgeTitle => '오늘의 다섯 장이 준비됐어요';
+
+  @override
+  String get nudgeEveningTitle => '오늘의 다섯 장, 아직 늦지 않았어요';
 
   @override
   String get nudgeBookTitle => '이번 주 무료';
@@ -10013,4 +10016,57 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get booksNewMonday => '매주 월요일 새로 공개';
+
+  @override
+  String threeGotWrong(int wrong, String said, String of) {
+    String _temp0 = intl.Intl.pluralLogic(
+      wrong,
+      locale: localeName,
+      other: '$of명 중 $said명이 틀렸어요',
+      zero: '다른 사람들도 모두 맞혔어요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String threeGotWrongToo(int wrong, String said, String of) {
+    String _temp0 = intl.Intl.pluralLogic(
+      wrong,
+      locale: localeName,
+      other: '$of명 중 $said명도 틀렸어요',
+      zero: '다른 사람들은 모두 맞혔어요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String threeCloserThan(int beaten, String said, String of) {
+    String _temp0 = intl.Intl.pluralLogic(
+      beaten,
+      locale: localeName,
+      other: '$of명 중 $said명보다 가까웠어요',
+      zero: '다른 사람들이 더 가까웠어요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get threeAmongFirst => '오늘 가장 먼저 답한 사람 중 하나예요';
+
+  @override
+  String get widgetStreakTitle => '연속 일수';
+
+  @override
+  String get nudgeAnswerTitle => '정답이 나왔어요';
+
+  @override
+  String get trialEndEyebrow => '무료 이용 기간이 끝났어요';
+
+  @override
+  String courseNextIn(String subject) {
+    return '$subject, 다음 코스';
+  }
+
+  @override
+  String get courseAnother => '다른 코스 고르기';
 }

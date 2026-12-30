@@ -1581,7 +1581,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Przeczytaj dzisiejszą piątkę, by zacząć serię.';
 
   @override
-  String get widgetFiveTitle => 'DZISIEJSZA PIĄTKA';
+  String get widgetFiveTitle => 'Dzisiejsza piątka';
 
   @override
   String widgetFiveRead(int n) {
@@ -1595,10 +1595,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get widgetFiveWaiting => 'Czeka nowa piątka';
 
   @override
-  String get widgetShelfTitle => 'DZISIEJSZA PÓŁKA';
+  String get widgetShelfTitle => 'Odkrywaj';
 
   @override
-  String get widgetShelfFrom => 'Z dzisiejszej półki';
+  String get widgetShelfFrom => 'Z sekcji Odkrywaj';
 
   @override
   String get dayStreakCaps => 'DNI SERII';
@@ -3095,6 +3095,9 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get nudgeTitle => 'Twoja piątka jest gotowa';
+
+  @override
+  String get nudgeEveningTitle => 'Wciąż jest czas na twoją piątkę';
 
   @override
   String get nudgeBookTitle => 'Za darmo w tym tygodniu';
@@ -11243,4 +11246,57 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get booksNewMonday => 'Nowe w każdy poniedziałek';
+
+  @override
+  String threeGotWrong(int wrong, String said, String of) {
+    String _temp0 = intl.Intl.pluralLogic(
+      wrong,
+      locale: localeName,
+      other: '$said z $of się pomyliło',
+      zero: 'Wszyscy inni też trafili',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String threeGotWrongToo(int wrong, String said, String of) {
+    String _temp0 = intl.Intl.pluralLogic(
+      wrong,
+      locale: localeName,
+      other: '$said z $of też się pomyliło',
+      zero: 'Wszyscy inni trafili',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String threeCloserThan(int beaten, String said, String of) {
+    String _temp0 = intl.Intl.pluralLogic(
+      beaten,
+      locale: localeName,
+      other: 'Bliżej niż $said z $of',
+      zero: 'Wszyscy inni byli bliżej',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get threeAmongFirst => 'Odpowiadasz dziś jako jedna z pierwszych osób';
+
+  @override
+  String get widgetStreakTitle => 'Dni serii';
+
+  @override
+  String get nudgeAnswerTitle => 'Jest już odpowiedź';
+
+  @override
+  String get trialEndEyebrow => 'Twoje darmowe dni się skończyły';
+
+  @override
+  String courseNextIn(String subject) {
+    return 'Następny kurs: $subject';
+  }
+
+  @override
+  String get courseAnother => 'Wybierz inny';
 }

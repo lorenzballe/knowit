@@ -253,7 +253,7 @@ class _TimelineSceneViewState extends State<TimelineSceneView>
                 ),
               ),
             ),
-            const SizedBox(height: 6),
+            const Gap(6),
             SizedBox(height: footH, child: _foot(l10n)),
           ],
         );
@@ -365,7 +365,10 @@ class _TimelineSceneViewState extends State<TimelineSceneView>
           child: ExcludeSemantics(
             child: Container(
               alignment: Alignment.topLeft,
-              padding: EdgeInsets.only(top: g.top(i) - i * g.laneH),
+              padding: margins(
+                context,
+                EdgeInsets.only(top: g.top(i) - i * g.laneH),
+              ),
               child: SizedBox(
                 height: g.textH,
                 child: AnimatedOpacity(
@@ -388,7 +391,7 @@ class _TimelineSceneViewState extends State<TimelineSceneView>
                           ),
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      const Gap.across(10),
                       AnimatedSwitcher(
                         duration: Duration(milliseconds: still ? 0 : 260),
                         transitionBuilder: (child, a) => FadeTransition(
@@ -450,7 +453,7 @@ class _TimelineSceneViewState extends State<TimelineSceneView>
           ),
         ),
         if (_s.unit.isNotEmpty && text != '?') ...[
-          const SizedBox(width: 4),
+          const Gap.across(4),
           Text(
             _s.unit,
             style: AppText.body(
@@ -504,14 +507,17 @@ class _TimelineSceneViewState extends State<TimelineSceneView>
                     builder: (context, on, _) => Container(
                       constraints: const BoxConstraints(minHeight: 44),
                       alignment: Alignment.center,
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      padding: margins(
+                        context,
+                        const EdgeInsets.symmetric(horizontal: 20),
+                      ),
                       decoration: BoxDecoration(
                         color: ink.withValues(alpha: on),
                         border: Border.all(
                           color: ink.withValues(alpha: 0.3 + 0.7 * on),
                           width: 1.5,
                         ),
-                        borderRadius: BorderRadius.circular(999),
+                        borderRadius: rounded(999),
                       ),
                       child: Text(
                         l10n.sceneLockIn,
@@ -573,7 +579,7 @@ class _TimelineSceneViewState extends State<TimelineSceneView>
               ),
             ),
           ),
-          const SizedBox(width: 10),
+          const Gap.across(10),
           Semantics(
             button: true,
             label: l10n.sceneTryAgain,

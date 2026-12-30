@@ -61,17 +61,23 @@ class TomorrowBlock extends ExploreBlock {
         line: section.subtitle(lang) ?? l.purposeTomorrowLine,
         child: Container(
           margin: const EdgeInsets.symmetric(horizontal: 20),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+          padding: margins(
+            context,
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+          ),
           decoration: BoxDecoration(
             color: pal.ink.withValues(alpha: 0.06),
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: rounded(20),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (int i = 0; i < shelves.length; i++)
                 Container(
-                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  padding: margins(
+                    context,
+                    const EdgeInsets.symmetric(vertical: 14),
+                  ),
                   decoration: BoxDecoration(
                     border: i == 0
                         ? null
@@ -95,7 +101,7 @@ class TomorrowBlock extends ExploreBlock {
                         ),
                       ),
                       if (shelves[i].$2.isNotEmpty) ...[
-                        const SizedBox(height: 5),
+                        const Gap(5),
                         Text(
                           shelves[i].$2,
                           style: AppText.body(
@@ -134,7 +140,7 @@ class EndBlock extends ExploreBlock {
     final Palette pal = context.p;
     return host.watch(
       section,
-      Padding(
+      Pad(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -153,7 +159,7 @@ class EndBlock extends ExploreBlock {
                 ),
               ),
             ),
-            const SizedBox(height: 6),
+            const Gap(6),
             Text(
               wordsOf(section, 'subline', lang, l.purposeEndLine),
               textAlign: TextAlign.center,

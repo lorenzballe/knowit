@@ -20,11 +20,16 @@ import '../widgets/skill_score.dart' show todayMoveOf;
 /// It is read outside the day, as a card opened in Explore is
 /// ([AppState.readFirstRunCard]): the five are dealt after the offer, and
 /// never deal it again.
+///
+/// The server may have it play two or three (`firstRun.cards`): the others
+/// stand under it in the same deck, and the title counts them from the
+/// second on.
 class FirstCardScreen extends StatefulWidget {
   const FirstCardScreen({
     super.key,
     required this.app,
     required this.card,
+    this.more = const [],
     required this.onDone,
   });
 
@@ -33,7 +38,10 @@ class FirstCardScreen extends StatefulWidget {
   /// The card to play.
   final Pill card;
 
-  /// Called once the card has been thrown on and counted as read.
+  /// The cards after it, where the first run plays more than one.
+  final List<Pill> more;
+
+  /// Called once the last card has been thrown on and counted as read.
   final VoidCallback onDone;
 
   @override
@@ -41,18 +49,26 @@ class FirstCardScreen extends StatefulWidget {
 }
 
 class _FirstCardScreenState extends State<FirstCardScreen> {
-  /// 0 while the card is on the table, 1 once it has been thrown: the
-  /// table stays empty while the next step comes in.
+  late final List<Pill> _deck = [widget.card, ...widget.more];
+
+  /// How many cards have been thrown: once all have, the table stays empty
+  /// while the next step comes in.
   int _index = 0;
 
   /// True once the deck has shown how a card is sent on.
   bool _hinting = false;
 
   Future<void> _advance() async {
-    if (_index > 0) return;
-    setState(() => _index = 1);
-    await widget.app.readFirstRunCard(widget.card.id);
-    if (mounted) widget.onDone();
+    final int at = _index;
+    if (at >= _deck.length) return;
+    final bool last = at == _deck.length - 1;
+    setState(() {
+      _index = at + 1;
+      // Said once: a reader who has thrown one knows how.
+      if (!last) _hinting = false;
+    });
+    await widget.app.readFirstRunCard(_deck[at].id);
+    if (last && mounted) widget.onDone();
   }
 
   @override
@@ -62,7 +78,7 @@ class _FirstCardScreenState extends State<FirstCardScreen> {
     return Scaffold(
       backgroundColor: p.surface,
       body: SafeArea(
-        child: Padding(
+        child: Pad(
           // Today's own margins, so the card stands where the day's will.
           padding: const EdgeInsets.fromLTRB(
             kDeckMargin,
@@ -73,7 +89,7 @@ class _FirstCardScreenState extends State<FirstCardScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
+              Pad(
                 padding: const EdgeInsets.symmetric(horizontal: 6),
                 child: Row(
                   children: [
@@ -83,7 +99,14 @@ class _FirstCardScreenState extends State<FirstCardScreen> {
                         fit: BoxFit.scaleDown,
                         alignment: AlignmentDirectional.centerStart,
                         child: Text(
-                          context.l10n.firstCardTitle,
+                          _index == 0 || _deck.length == 1
+                              ? context.l10n.firstCardTitle
+                              : context.l10n.threeStep(
+                                  _index < _deck.length
+                                      ? _index + 1
+                                      : _deck.length,
+                                  _deck.length,
+                                ),
                           key: const ValueKey('first-card-title'),
                           maxLines: 1,
                           style: AppText.display(
@@ -95,7 +118,7 @@ class _FirstCardScreenState extends State<FirstCardScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    const Gap.across(12),
                     // How the card is sent on, said once, quietly, at the
                     // far end of the row, as Today says it on a first card.
                     Expanded(
@@ -128,11 +151,11 @@ class _FirstCardScreenState extends State<FirstCardScreen> {
                   ],
                 ),
               ),
-              const SizedBox(height: 8),
+              const Gap(8),
               Expanded(
                 child: PillCardStack(
                   key: const ValueKey('first-card-deck'),
-                  deck: [widget.card],
+                  deck: _deck,
                   index: _index,
                   onAdvance: _advance,
                   // Every read is said as it ends, as a card read in the
@@ -169,7 +192,7 @@ class _FirstCardScreenState extends State<FirstCardScreen> {
                   ),
                   // Nothing on the screen says how the card is sent on, so
                   // the card shows it, as Today's first card does.
-                  swipeHint: true,
+                  swipeHint: _index == 0 || _deck.length == 1,
                   onSwipeHint: () {
                     if (mounted) setState(() => _hinting = true);
                   },

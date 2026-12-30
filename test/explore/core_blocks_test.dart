@@ -566,10 +566,18 @@ void main() {
 
       final List<(String, double)> drawn = [];
       final drawnBefore = WebBlock.webSection;
-      WebBlock.webSection = (context, {required html, required height}) {
-        drawn.add((html, height));
-        return const ColoredBox(color: Colors.blue);
-      };
+      WebBlock.webSection =
+          (
+            context, {
+            required html,
+            required height,
+            onMessage,
+            reader,
+            kept,
+          }) {
+            drawn.add((html, height));
+            return const ColoredBox(color: Colors.blue);
+          };
       WebSurfaces.debugUse(FakeWebSurface.new);
       addTearDown(() {
         WebBlock.webSection = drawnBefore;

@@ -243,7 +243,7 @@ class ScreenShelf extends StatelessWidget {
       children: [
         name,
         if (line.isNotEmpty) ...[
-          const SizedBox(height: 3),
+          const Gap(3),
           BalancedText(
             line,
             style: AppText.body(
@@ -258,7 +258,7 @@ class ScreenShelf extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
+        Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: trailing == null
               ? words
@@ -266,7 +266,7 @@ class ScreenShelf extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Expanded(child: words),
-                    const SizedBox(width: 12),
+                    const Gap.across(12),
                     trailing!,
                   ],
                 ),
@@ -327,15 +327,12 @@ class PickChip extends StatelessWidget {
               padding: padding,
               decoration: BoxDecoration(
                 color: selected ? p.inverse : p.ink.withValues(alpha: 0.06),
-                borderRadius: BorderRadius.circular(radius),
+                borderRadius: rounded(radius),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (leading != null) ...[
-                    leading!(ink),
-                    const SizedBox(width: 8),
-                  ],
+                  if (leading != null) ...[leading!(ink), const Gap.across(8)],
                   Text(
                     label,
                     maxLines: 1,
@@ -372,9 +369,9 @@ class ChipRow extends StatelessWidget {
       height: scaled < height ? height : scaled,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: margins(context, const EdgeInsets.symmetric(horizontal: 20)),
         itemCount: chips.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 7),
+        separatorBuilder: (_, _) => const Gap.across(7),
         itemBuilder: (context, i) => chips[i],
       ),
     );
@@ -404,7 +401,7 @@ class ScreenPanel extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         color: context.p.ink.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(radius),
+        borderRadius: rounded(radius),
       ),
       child: child,
     );
@@ -507,17 +504,17 @@ class PillButton extends StatelessWidget {
               padding: padding,
               decoration: BoxDecoration(
                 color: background,
-                borderRadius: BorderRadius.circular(99),
+                borderRadius: rounded(99),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (icon != null) ...[
                     Icon(icon, size: size + 3, color: foreground),
-                    const SizedBox(width: 7),
+                    const Gap.across(7),
                   ],
                   Flexible(
-                    child: Padding(
+                    child: Pad(
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       child: Text(
                         label,
@@ -640,7 +637,7 @@ class ColourTile extends StatelessWidget {
       child: Container(
         width: width,
         height: height,
-        padding: EdgeInsets.all(padding),
+        padding: margins(context, EdgeInsets.all(padding)),
         decoration: cardFace(context, face, radius: radius),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -657,7 +654,7 @@ class ColourTile extends StatelessWidget {
                 children: [
                   ScreenMark(mark: pill.topic, size: 15, ink: ink),
                   if (head) ...[
-                    const SizedBox(width: 7),
+                    const Gap.across(7),
                     Expanded(
                       child: Text(
                         upper(context, context.l10n.subjectOf(pill.topic)),
@@ -673,12 +670,12 @@ class ColourTile extends StatelessWidget {
                     ),
                   ] else
                     const Spacer(),
-                  if (badge != null) ...[const SizedBox(width: 6), badge!],
-                  if (read) ...[const SizedBox(width: 6), tick],
+                  if (badge != null) ...[const Gap.across(6), badge!],
+                  if (read) ...[const Gap.across(6), tick],
                 ],
               ),
             Expanded(
-              child: Padding(
+              child: Pad(
                 padding: EdgeInsets.only(
                   top: max > 19 ? 12 : 10,
                   bottom: foot == null ? 0 : 8,

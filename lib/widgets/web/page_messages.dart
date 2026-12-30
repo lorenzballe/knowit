@@ -8,9 +8,12 @@
 library;
 
 import 'dart:convert';
-import 'dart:ui' show Color, Offset, Rect, Size;
+
+import 'package:flutter/painting.dart'
+    show Color, EdgeInsets, Offset, Rect, Size;
 
 import '../../models/pill.dart';
+import '../../remote/style.dart' show colourOf;
 import '../small_print.dart';
 
 /// Something the page said. A message this build does not know, or cannot
@@ -54,7 +57,29 @@ sealed class PageMessage {
       case 'tap':
         return const PageTap();
       case 'done':
-        return const PageDone();
+        return PageDone(
+          right: number(raw['right'])?.round(),
+          foot: raw['foot'] != false,
+        );
+      case 'close':
+        return const PageClose();
+      case 'go':
+        return PageGo(raw);
+      case 'ground':
+        return PageGround(
+          colourOf(raw['colour']),
+          Duration(
+            milliseconds: (number(raw['ms']) ?? 0).round().clamp(0, 1200),
+          ),
+        );
+      case 'at':
+        final double? at = number(raw['at']);
+        return at == null ? null : PageAt(at);
+      case 'keep':
+        return PageKeep(raw['value']);
+      case 'get':
+        final Object? n = raw['n'], what = raw['what'];
+        return n is int && what is String ? PageAsks(n, what, raw) : null;
       case 'haptic':
         final Object? kind = raw['kind'];
         return PageHaptic(kind is String ? kind : 'light');
@@ -173,9 +198,73 @@ class PageTap extends PageMessage {
   const PageTap();
 }
 
-/// The page is finished with the card: it goes on, as a throw sends it.
+/// The page is finished with the card: it goes on, as a throw sends it. A
+/// page that is a whole screen is over, and where it is a step of a path says
+/// how many of its things were right.
 class PageDone extends PageMessage {
-  const PageDone();
+  const PageDone({this.right, this.foot = true});
+
+  final int? right;
+
+  /// Whether the way on is the app's to give; a page that draws its own asks
+  /// to be left ([PageClose]) when that is pressed.
+  final bool foot;
+}
+
+/// The colour the whole screen takes from the page, behind the app's own bar
+/// and to its edges, and how long the turn to it is. Null, and it is the
+/// app's own again.
+class PageGround extends PageMessage {
+  const PageGround(this.colour, this.turn);
+
+  final Color? colour;
+  final Duration turn;
+}
+
+/// A page that is a whole screen asks to be left.
+class PageClose extends PageMessage {
+  const PageClose();
+}
+
+/// It asks for another place of the app: what a message's button can open,
+/// written the same way (MessageAction in lib/remote/remote_messages.dart).
+class PageGo extends PageMessage {
+  const PageGo(this.action);
+
+  final Object? action;
+}
+
+/// How many of its things are behind the reader.
+class PageAt extends PageMessage {
+  const PageAt(this.at);
+
+  final double at;
+}
+
+/// What it wants kept on the phone, handed back to it the next time.
+class PageKeep extends PageMessage {
+  const PageKeep(this.value);
+
+  final Object? value;
+}
+
+/// It asks for something of the app's: the reader's cards, the subjects, what
+/// others said on it (lib/remote/page_answers.dart). Whoever has it answers
+/// through [reply], once; a page that is given none goes on without it.
+class PageAsks extends PageMessage {
+  const PageAsks(this.number, this.what, this.of, {this.reply});
+
+  /// Which of the page's questions this is, handed back with its answer.
+  final int number;
+  final String what;
+
+  /// Everything it said with it.
+  final Map<Object?, Object?> of;
+
+  final void Function(Object? value)? reply;
+
+  PageAsks answeredBy(void Function(Object? value) reply) =>
+      PageAsks(number, what, of, reply: reply);
 }
 
 /// A tap of the phone under the finger: `light`, `medium`, `heavy`,
@@ -276,6 +365,40 @@ class PageHard {
   };
 }
 
+/// How far the reader is, for a page that is a whole screen: what it might
+/// want to speak to them by, and nothing that says who they are.
+class PageReader {
+  const PageReader({
+    this.plus = false,
+    this.trial = false,
+    this.days = 0,
+    this.streak = 0,
+    this.read = 0,
+    this.subjects = const {},
+  });
+
+  /// Whether they are on Astute+, and whether it is a trial or a gift.
+  final bool plus;
+  final bool trial;
+
+  /// Days since the app was first opened on this phone.
+  final int days;
+  final int streak;
+
+  /// How many cards they have read, in all and by subject.
+  final int read;
+  final Map<String, int> subjects;
+
+  Map<String, Object?> toJson() => {
+    'plus': plus,
+    'trial': trial,
+    'days': days,
+    'streak': streak,
+    'read': read,
+    'subjects': subjects,
+  };
+}
+
 /// Where the page is shown, as the app tells it: everything a card might
 /// want to know about the reader and the phone, and nothing about who they
 /// are.
@@ -345,6 +468,25 @@ class PageEnv {
   /// card, and a page given none draws itself as it always has.
   final PageHard? hard;
 
+  /// What the phone's own bars and corners cover, for a page as large as the
+  /// screen; the app's own way out counts as one of them.
+  final EdgeInsets safe;
+
+  /// For a page that is a whole screen: how far its reader is, and what it
+  /// asked to have kept ([PageKeep]).
+  final PageReader? reader;
+  final Object? kept;
+
+  /// For a page that is not a card: where it stands, `screen`, `step` or
+  /// `section`; the app's colours as they are now, by the names the server
+  /// gives them (lib/remote/style.dart); the colour and ink of the place, a
+  /// step's chapter's; and how large the reader has the phone's letters.
+  final String? place;
+  final Map<String, Color>? look;
+  final Color? colour;
+  final Color? onColour;
+  final double text;
+
   const PageEnv({
     this.dark = true,
     this.language = 'en',
@@ -364,6 +506,14 @@ class PageEnv {
     this.deeper,
     this.why,
     this.hard,
+    this.safe = EdgeInsets.zero,
+    this.reader,
+    this.kept,
+    this.place,
+    this.look,
+    this.colour,
+    this.onColour,
+    this.text = 1,
   });
 
   PageEnv copyWith({bool? shown, Size? size}) => PageEnv(
@@ -385,6 +535,14 @@ class PageEnv {
     deeper: deeper,
     why: why,
     hard: hard,
+    safe: safe,
+    reader: reader,
+    kept: kept,
+    place: place,
+    look: look,
+    colour: colour,
+    onColour: onColour,
+    text: text,
   );
 
   Map<String, Object?> toJson() => {
@@ -397,7 +555,12 @@ class PageEnv {
     'platform': platform,
     'shown': shown,
     'size': {'w': size.width.round(), 'h': size.height.round()},
-    'safe': const {'top': 0, 'right': 0, 'bottom': 0, 'left': 0},
+    'safe': {
+      'top': safe.top.round(),
+      'right': safe.right.round(),
+      'bottom': safe.bottom.round(),
+      'left': safe.left.round(),
+    },
     'corner': corner == null
         ? null
         : {'w': corner!.width.round(), 'h': corner!.height.round()},
@@ -413,6 +576,15 @@ class PageEnv {
     if (deeper != null) 'deeper': deeper,
     if (why != null) 'why': why,
     if (hard != null) 'hard': hard!.toJson(),
+    if (reader != null) 'reader': reader!.toJson(),
+    if (kept != null) 'kept': kept,
+    if (place != null) 'place': place,
+    if (look != null) ...{
+      'look': {for (final e in look!.entries) e.key: _hex(e.value)},
+      'text': (text * 100).round() / 100,
+    },
+    if (colour != null) 'colour': _hex(colour!),
+    if (onColour != null) 'onColour': _hex(onColour!),
   };
 
   /// What changed from [old] that the page should be told, or null when

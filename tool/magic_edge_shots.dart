@@ -53,7 +53,13 @@ void main() {
           home: Scaffold(
             backgroundColor: Colors.black,
             body: SizedBox.expand(
-              child: CraftingLight(at: at, seconds: seconds),
+              child: CraftingLight(
+                at: at,
+                seconds: seconds,
+                subjects: (env['SUBJECTS'] ?? 'history,space,psychology').split(
+                  ',',
+                ),
+              ),
             ),
           ),
         ),

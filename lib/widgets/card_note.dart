@@ -10,6 +10,7 @@ import '../state/app_state.dart';
 import '../state/card_notes.dart';
 import '../theme.dart';
 import 'chunky.dart';
+import 'balanced_text.dart' show countsHeld;
 
 /// Where a card's own page keeps the reader's note on it.
 class CardNoteSection extends StatelessWidget {
@@ -53,12 +54,12 @@ class CardNoteSection extends StatelessWidget {
           excludeSemantics: true,
           child: Material(
             color: p.surfaceRaised,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: rounded(16),
             child: InkWell(
               key: const ValueKey('note-open'),
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: rounded(16),
               onTap: () => showCardNoteSheet(context, app, pill),
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -70,7 +71,7 @@ class CardNoteSection extends StatelessWidget {
                           size: 18,
                           color: p.inkMuted,
                         ),
-                        const SizedBox(width: 6),
+                        const Gap.across(6),
                         Expanded(
                           child: Text(
                             l.noteYours.toUpperCase(),
@@ -84,7 +85,7 @@ class CardNoteSection extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        const Gap.across(8),
                         Text(
                           l.noteEdit,
                           style: AppText.body(
@@ -95,7 +96,7 @@ class CardNoteSection extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 8),
+                    const Gap(8),
                     Text(
                       note,
                       key: const ValueKey('note-text'),
@@ -124,7 +125,7 @@ Future<void> showCardNoteSheet(BuildContext context, AppState app, Pill pill) {
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
-    builder: (_) => _NoteSheet(app: app, pill: pill),
+    builder: dressed('sheet note', (_) => _NoteSheet(app: app, pill: pill)),
   );
 }
 
@@ -160,10 +161,10 @@ class _NoteSheetState extends State<_NoteSheet> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final Palette p = context.p;
-    return Padding(
+    return Pad(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+        padding: margins(context, const EdgeInsets.fromLTRB(20, 0, 20, 20)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -177,14 +178,14 @@ class _NoteSheetState extends State<_NoteSheet> {
                 color: p.ink,
               ),
             ),
-            const SizedBox(height: 6),
+            const Gap(6),
             Text(
-              widget.pill.question,
+              countsHeld(widget.pill.question),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: AppText.body(size: 13, height: 1.35, color: p.inkMuted),
             ),
-            const SizedBox(height: 14),
+            const Gap(14),
             TextField(
               key: const ValueKey('note-field'),
               controller: _text,
@@ -201,12 +202,12 @@ class _NoteSheetState extends State<_NoteSheet> {
                 fillColor: p.surfaceRaised,
                 contentPadding: const EdgeInsets.all(14),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: rounded(14),
                   borderSide: BorderSide.none,
                 ),
               ),
             ),
-            const SizedBox(height: 10),
+            const Gap(10),
             Row(
               children: [
                 if (_was != null) ...[
@@ -216,7 +217,7 @@ class _NoteSheetState extends State<_NoteSheet> {
                     onPressed: () => _keep(''),
                     icon: Icon(Icons.delete_outline_rounded, color: p.inkMuted),
                   ),
-                  const SizedBox(width: 8),
+                  const Gap.across(8),
                 ],
                 Expanded(
                   child: ChunkyButton(

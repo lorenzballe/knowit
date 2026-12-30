@@ -129,7 +129,7 @@ class ShareSheetFrame extends StatelessWidget {
               height: 5,
               decoration: BoxDecoration(
                 color: context.p.lineStrong,
-                borderRadius: BorderRadius.circular(3),
+                borderRadius: rounded(3),
               ),
             ),
           ),
@@ -361,7 +361,7 @@ class _ShareTargetsState extends State<ShareTargets>
             clipBehavior: Clip.none,
             children: [
               for (final Widget t in targets)
-                Padding(padding: const EdgeInsets.only(right: 4), child: t),
+                Pad(padding: const EdgeInsets.only(right: 4), child: t),
             ],
           ),
         );
@@ -521,7 +521,7 @@ class _TargetState extends State<_Target> {
                   child: circle,
                 ),
               ),
-              const SizedBox(height: 9),
+              const Gap(9),
               Text(
                 widget.label,
                 textAlign: TextAlign.center,

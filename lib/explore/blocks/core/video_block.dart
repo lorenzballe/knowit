@@ -5,6 +5,7 @@ import '../../../data/video_cards.dart';
 import '../../../widgets/video_card.dart';
 import '../../explore_block.dart';
 import 'layout.dart';
+import '../../../widgets/dress.dart' show Gap, margins, Pad;
 
 /// Video cards (lib/data/video_cards.dart): each a card that is a short
 /// film. A tap on one opens it to the whole screen, a second tap plays it
@@ -40,7 +41,7 @@ class VideoCardsBlock extends ExploreBlock with SectionLayout {
     final Widget shown;
     if (cards.length == 1) {
       final VideoCard card = cards.single;
-      shown = Padding(
+      shown = Pad(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: LayoutBuilder(
           builder: (context, box) => SizedBox(
@@ -62,9 +63,9 @@ class VideoCardsBlock extends ExploreBlock with SectionLayout {
         height: width * 16 / 9,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: margins(context, const EdgeInsets.symmetric(horizontal: 20)),
           itemCount: cards.length,
-          separatorBuilder: (_, _) => const SizedBox(width: 12),
+          separatorBuilder: (_, _) => const Gap.across(12),
           itemBuilder: (context, i) => SizedBox(
             width: width,
             child: VideoCardTile(

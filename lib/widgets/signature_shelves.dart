@@ -17,6 +17,7 @@ import 'scaled_text.dart';
 import 'subject_icon.dart';
 import 'card_edge.dart';
 import 'crowd_panel.dart';
+import 'balanced_text.dart' show countsHeld;
 
 /// The cards of Explore's always-on shelves, one drawing per kind of shelf
 /// (design 132, "one signature per kind"): the figure itself for a number
@@ -69,9 +70,12 @@ class SignatureRow extends StatelessWidget {
       height: h,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+        padding: margins(
+          context,
+          const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+        ),
         itemCount: shelf.pills.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 10),
+        separatorBuilder: (_, _) => const Gap.across(10),
         itemBuilder: (context, i) {
           final pill = shelf.pills[i];
           onShown?.call(pill);
@@ -133,7 +137,7 @@ class _NumberCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final figure = shelfFigure(pill) ?? '?';
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+      padding: margins(context, const EdgeInsets.fromLTRB(16, 12, 16, 16)),
       decoration: cardFace(context, pill.color, radius: 22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -161,8 +165,8 @@ class _NumberCard extends StatelessWidget {
                   ),
                 ),
                 if (read) ...[
-                  const SizedBox(width: 6),
-                  Padding(
+                  const Gap.across(6),
+                  Pad(
                     padding: const EdgeInsets.only(top: 6),
                     child: _Tick(ink: pill.ink),
                   ),
@@ -170,10 +174,10 @@ class _NumberCard extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 10),
+          const Gap(10),
           Expanded(
             child: ScaledText(
-              text: pill.question,
+              text: countsHeld(pill.question),
               min: 10.5,
               max: 15,
               alignment: Alignment.bottomLeft,
@@ -405,7 +409,7 @@ class _SideCardState extends State<_SideCard> with TickerProviderStateMixin {
     };
     final deep = _deeper(pill.color);
     return ClipRRect(
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: rounded(22),
       child: Container(
         color: pill.color,
         child: Stack(
@@ -418,7 +422,7 @@ class _SideCardState extends State<_SideCard> with TickerProviderStateMixin {
               width: 150,
               child: ColoredBox(color: deep),
             ),
-            Padding(
+            Pad(
               padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -426,7 +430,7 @@ class _SideCardState extends State<_SideCard> with TickerProviderStateMixin {
                   Row(
                     children: [
                       CardMark(pill: pill, size: 15, ink: pill.ink),
-                      const SizedBox(width: 7),
+                      const Gap.across(7),
                       Text(
                         context.l10n.subjectOf(pill.topic).toUpperCase(),
                         style: AppText.label(
@@ -439,10 +443,10 @@ class _SideCardState extends State<_SideCard> with TickerProviderStateMixin {
                       if (read) _Tick(ink: pill.ink),
                     ],
                   ),
-                  const SizedBox(height: 10),
+                  const Gap(10),
                   Expanded(
                     child: ScaledText(
-                      text: pill.question,
+                      text: countsHeld(pill.question),
                       min: 13,
                       max: 20,
                       alignment: Alignment.topLeft,
@@ -465,7 +469,7 @@ class _SideCardState extends State<_SideCard> with TickerProviderStateMixin {
                       builder: (context, _) => Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          const SizedBox(height: 8),
+                          const Gap(8),
                           SizedBox(
                             height: 32,
                             child: Align(
@@ -473,7 +477,7 @@ class _SideCardState extends State<_SideCard> with TickerProviderStateMixin {
                               child: _line(context, positions),
                             ),
                           ),
-                          const SizedBox(height: 8),
+                          const Gap(8),
                           _foot(context, positions),
                         ],
                       ),
@@ -667,7 +671,7 @@ class _SideCardState extends State<_SideCard> with TickerProviderStateMixin {
                     child: DecoratedBox(
                       decoration: BoxDecoration(
                         color: pill.ink,
-                        borderRadius: BorderRadius.circular(15),
+                        borderRadius: rounded(15),
                         // Only once it is off the middle, where it sits
                         // across the card's two tones and a ring of one of
                         // them would show on the other.
@@ -748,10 +752,13 @@ class _SideCardState extends State<_SideCard> with TickerProviderStateMixin {
         children: [
           Container(
             alignment: Alignment.center,
-            padding: const EdgeInsets.symmetric(horizontal: 8),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 8),
+            ),
             decoration: BoxDecoration(
               color: pill.ink.withValues(alpha: 0.13),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: rounded(12),
             ),
             child: Opacity(
               opacity: named,
@@ -773,7 +780,7 @@ class _SideCardState extends State<_SideCard> with TickerProviderStateMixin {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: pill.ink,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: rounded(12),
                 ),
               ),
             ),
@@ -795,10 +802,10 @@ class _SideCardState extends State<_SideCard> with TickerProviderStateMixin {
         opacity: mine ? 1 : 0.42,
         child: Container(
           height: 40,
-          padding: const EdgeInsets.symmetric(horizontal: 10),
+          padding: margins(context, const EdgeInsets.symmetric(horizontal: 10)),
           decoration: BoxDecoration(
             color: mine ? pill.ink : pill.ink.withValues(alpha: 0.13),
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: rounded(12),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -816,7 +823,7 @@ class _SideCardState extends State<_SideCard> with TickerProviderStateMixin {
                 ),
               ),
               if (mine && step != null) ...[
-                const SizedBox(width: 8),
+                const Gap.across(8),
                 for (int k = 1; k <= 4; k++)
                   Container(
                     width: 5,
@@ -902,7 +909,7 @@ class _TryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final soft = pill.ink.withValues(alpha: 0.82);
     return ClipRRect(
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: rounded(22),
       child: Container(
         color: pill.color,
         child: Stack(
@@ -916,7 +923,7 @@ class _TryCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
-                  child: Padding(
+                  child: Pad(
                     padding: const EdgeInsets.fromLTRB(18, 16, 18, 10),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -924,7 +931,7 @@ class _TryCard extends StatelessWidget {
                         Row(
                           children: [
                             CardMark(pill: pill, size: 15, ink: pill.ink),
-                            const SizedBox(width: 7),
+                            const Gap.across(7),
                             Flexible(
                               child: Text(
                                 context.l10n
@@ -943,10 +950,10 @@ class _TryCard extends StatelessWidget {
                             if (read) _Tick(ink: pill.ink),
                           ],
                         ),
-                        const SizedBox(height: 8),
+                        const Gap(8),
                         Expanded(
                           child: ScaledText(
-                            text: pill.question,
+                            text: countsHeld(pill.question),
                             min: 11.5,
                             max: 17,
                             alignment: Alignment.topLeft,
@@ -964,7 +971,7 @@ class _TryCard extends StatelessWidget {
                   ),
                 ),
                 Container(height: 1, color: pill.ink.withValues(alpha: 0.18)),
-                Padding(
+                Pad(
                   padding: const EdgeInsets.fromLTRB(18, 11, 18, 12),
                   child: Row(
                     children: [

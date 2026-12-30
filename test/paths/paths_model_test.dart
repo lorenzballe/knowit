@@ -3,20 +3,24 @@
 library;
 
 import 'dart:convert';
-import 'dart:ui' show Color;
+import 'dart:ui' show Color, Locale;
 
 import 'package:astuto/courses/course_progress.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/data/skills.dart';
 import 'package:astuto/data/topics.dart';
 import 'package:astuto/explore/blocks/core/paths_block.dart';
+import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/models/pill.dart';
+import 'package:astuto/paths/path_steps.dart';
 import 'package:astuto/paths/paths.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/sync/reader_snapshot.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'plain.dart';
 
 Future<AppState> _reader([Map<String, Object> kept = const {}]) async {
   SharedPreferences.setMockInitialValues(kept);
@@ -29,10 +33,30 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUp(() {
-    Remote.adopt(Remote.embedded);
+    Remote.adopt(plain);
     CourseProgress.instance.resetForTests();
   });
   tearDown(Remote.reset);
+
+  test('the reminder can name the next step of the path taken up last, and '
+      'nothing before one is', () async {
+    final AppLocalizations l = lookupAppLocalizations(const Locale('en'));
+    expect(nextStepIn(await _reader(), l), isNull);
+
+    final AppState app = await _reader();
+    final LearnPath older = subjectPath('economics')!;
+    final LearnPath path = subjectPath('psychology')!;
+    await app.markPaths({
+      'follow:${older.id}': '100',
+      'follow:${path.id}': '200',
+    });
+    final NextStep said = nextStepIn(app, l)!;
+    final PathStep step = PathReader(app).next(path)!;
+    expect(said.path, 'Psychology');
+    expect(said.step, stepTitleIn(l, step));
+    expect(said.chapter, chapterTitleIn(l, path.chapters.first));
+    expect(said.step, isNotEmpty);
+  });
 
   test('every subject and every skill has a path that can be walked', () {
     // Chapters with nothing to be asked on: only Thinking's, whose cards
@@ -200,6 +224,8 @@ void main() {
           );
           await app.markPaths({'check:${s.id}': '4/5'});
           expect(reader.score(s), (right: 4, of: 5));
+        case ActStep():
+          fail('${s.id}: these paths have none');
       }
     }
     expect(reader.isFinished(path), isTrue);
@@ -219,6 +245,7 @@ void main() {
         jsonEncode({
           'schema': 1,
           'hash': 'x',
+          'paths': plain['paths'],
           'app': {
             // Every step of cards of its first chapter.
             'tunables': {'path.freeSteps': 4},
@@ -226,7 +253,6 @@ void main() {
         }),
       ),
     );
-    // The document says nothing of the paths: they are the build's own.
     final LearnPath again = subjectPath('economics')!;
     expect(again.chapters, hasLength(path.chapters.length));
     expect(reader.isLocked(again, again.steps.elementAt(2)), isFalse);
@@ -243,6 +269,7 @@ void main() {
       jsonEncode({
         'schema': 1,
         'hash': hash,
+        'paths': plain['paths'],
         'app': {'flags': flags, 'tunables': tunables},
       }),
     ),

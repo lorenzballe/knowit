@@ -19,8 +19,9 @@ import '../widgets/subject_icon.dart';
 import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart' show BackCircle, ScreenView;
 import 'pill_detail_screen.dart';
+import '../widgets/balanced_text.dart' show countsHeld;
 
-class NotesScreen extends StatelessWidget {
+class NotesScreen extends StatelessWidget implements NamedScreen {
   const NotesScreen({super.key, required this.app});
 
   final AppState app;
@@ -28,8 +29,11 @@ class NotesScreen extends StatelessWidget {
   static Future<void> open(BuildContext context, AppState app) {
     Analytics.capture('notes opened', {'notes': app.notedIds.length});
     return Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => NotesScreen(app: app)));
+        .push(AstuteRoute<void>(builder: (_) => NotesScreen(app: app)));
   }
+
+  @override
+  String get screenName => 'notes';
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +64,7 @@ class NotesScreen extends StatelessWidget {
                           BackCircle(
                             onPressed: () => Navigator.of(context).maybePop(),
                           ),
-                          const SizedBox(width: 12),
+                          const Gap.across(12),
                           Expanded(
                             child: FitText(
                               l.notesTitle,
@@ -82,7 +86,7 @@ class NotesScreen extends StatelessWidget {
                           // own: a filled mark in the middle of the room,
                           // what goes here under it, not a grey line at the
                           // top of an empty screen.
-                          ? Padding(
+                          ? Pad(
                               padding: EdgeInsets.fromLTRB(32, top, 32, 0),
                               child: Center(
                                 child: SingleChildScrollView(
@@ -96,7 +100,7 @@ class NotesScreen extends StatelessWidget {
                                         front: const Color(0xFFFFE600),
                                         ink: const Color(0xFF17130A),
                                       ),
-                                      const SizedBox(height: 22),
+                                      const Gap(22),
                                       Text(
                                         l.notesEmpty,
                                         key: const ValueKey('notes-empty'),
@@ -109,28 +113,28 @@ class NotesScreen extends StatelessWidget {
                                       ),
                                       // A touch above the middle, where the
                                       // eye lands.
-                                      const SizedBox(height: 64),
+                                      const Gap(64),
                                     ],
                                   ),
                                 ),
                               ),
                             )
                           : ListView.separated(
-                              padding: EdgeInsets.fromLTRB(
+                              padding: margins(context, EdgeInsets.fromLTRB(
                                 20,
                                 top + 18,
                                 20,
                                 40,
-                              ),
+                              )),
                               itemCount: cards.length,
                               separatorBuilder: (_, _) =>
-                                  const SizedBox(height: 10),
+                                  const Gap(10),
                               itemBuilder: (context, i) => _NoteRow(
                                 key: ValueKey('note-row-${cards[i].id}'),
                                 pill: cards[i],
                                 note: app.noteOn(cards[i].id) ?? '',
                                 onTap: () => Navigator.of(context).push(
-                                  MaterialPageRoute<void>(
+                                  AstuteRoute<void>(
                                     builder: (_) => PillDetailScreen(
                                       pill: cards[i],
                                       app: app,
@@ -178,11 +182,11 @@ class _NoteRow extends StatelessWidget {
         : legibleOn(style.color, p.surfaceRaised);
     return Material(
       color: p.surfaceRaised,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: rounded(16),
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: rounded(16),
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -195,7 +199,7 @@ class _NoteRow extends StatelessWidget {
                       size: 14,
                       ink: accent!,
                     ),
-                    const SizedBox(width: 6),
+                    const Gap.across(6),
                   ],
                   Expanded(
                     child: Text(
@@ -212,9 +216,9 @@ class _NoteRow extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 6),
+              const Gap(6),
               Text(
-                pill.question,
+                countsHeld(pill.question),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: AppText.body(
@@ -224,9 +228,9 @@ class _NoteRow extends StatelessWidget {
                   color: p.ink,
                 ),
               ),
-              const SizedBox(height: 10),
+              const Gap(10),
               Container(
-                padding: const EdgeInsets.only(left: 12),
+                padding: margins(context, const EdgeInsets.only(left: 12)),
                 decoration: BoxDecoration(
                   border: Border(
                     left: BorderSide(

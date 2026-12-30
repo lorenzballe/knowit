@@ -750,7 +750,7 @@ class AppSection extends StatelessWidget {
   }
 
   Widget _body(Palette p) {
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.fromLTRB(22, 20, 22, 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -768,7 +768,7 @@ class AppSection extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 9),
+              const Gap.across(9),
               Flexible(
                 child: Semantics(
                   header: true,
@@ -784,17 +784,17 @@ class AppSection extends StatelessWidget {
                   ),
                 ),
               ),
-              if (badge case final Widget b) ...[const SizedBox(width: 10), b],
+              if (badge case final Widget b) ...[const Gap.across(10), b],
             ],
           ),
           if (lead case final String said) ...[
-            const SizedBox(height: 8),
+            const Gap(8),
             Text(
               said,
               style: AppText.body(size: 14, height: 1.45, color: p.inkMuted),
             ),
           ],
-          const SizedBox(height: 16),
+          const Gap(16),
           child,
         ],
       ),
@@ -831,7 +831,7 @@ class AppVersus extends StatelessWidget {
           view: a,
         ),
         if (other != null) ...[
-          const SizedBox(height: 8),
+          const Gap(8),
           _AppView(
             ink: ink,
             chip: l.deeperSideB,
@@ -861,11 +861,8 @@ class _AppView extends StatelessWidget {
   Widget build(BuildContext context) {
     final Palette p = context.p;
     return DecoratedBox(
-      decoration: BoxDecoration(
-        color: ink.inset,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Padding(
+      decoration: BoxDecoration(color: ink.inset, borderRadius: rounded(16)),
+      child: Pad(
         padding: const EdgeInsets.fromLTRB(16, 15, 16, 17),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -881,7 +878,7 @@ class _AppView extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 8),
+              const Gap(8),
             ],
             Semantics(
               header: true,
@@ -895,7 +892,7 @@ class _AppView extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 6),
+            const Gap(6),
             Text(
               view.$2,
               style: AppText.body(
@@ -926,17 +923,20 @@ class AppChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+    padding: margins(
+      context,
+      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+    ),
     decoration: BoxDecoration(
       color: colour.withValues(alpha: context.p.isDark ? 0.16 : 0.12),
-      borderRadius: BorderRadius.circular(999),
+      borderRadius: rounded(999),
     ),
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         if (icon case final IconData i) ...[
           Icon(i, size: 12, color: colour),
-          const SizedBox(width: 5),
+          const Gap.across(5),
         ],
         Flexible(
           child: Text(
@@ -1054,7 +1054,10 @@ class _AppAskButtonState extends State<AppAskButton> {
           child: AnimatedContainer(
             duration: calm,
             curve: Curves.easeOutCubic,
-            padding: const EdgeInsets.fromLTRB(18, 13, 22, 13),
+            padding: margins(
+              context,
+              const EdgeInsets.fromLTRB(18, 13, 22, 13),
+            ),
             decoration: BoxDecoration(
               color: fill,
               gradient: on
@@ -1067,7 +1070,7 @@ class _AppAskButtonState extends State<AppAskButton> {
                       ],
                     )
                   : null,
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: rounded(999),
               border: Border.all(
                 color: on
                     ? (dark ? const Color(0x66FFFFFF) : const Color(0x33FFFFFF))
@@ -1093,7 +1096,7 @@ class _AppAskButtonState extends State<AppAskButton> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 AnimatedSwitcher(duration: calm, child: mark),
-                const SizedBox(width: 10),
+                const Gap.across(10),
                 Flexible(
                   child: AnimatedSwitcher(
                     duration: calm,
@@ -1145,7 +1148,7 @@ class AppReaderBubble extends StatelessWidget {
                 bottomEnd: Radius.circular(6),
               ).resolve(Directionality.of(context)),
             ),
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsets.fromLTRB(15, 11, 15, 12),
               child: Text(
                 text,
@@ -1195,7 +1198,7 @@ class AppSource extends StatelessWidget {
       l.deeperSource,
       if (kind case final String k) k,
     ].join('  ·  ').toUpperCase();
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1204,7 +1207,7 @@ class AppSource extends StatelessWidget {
             eyebrow,
             style: AppText.label(size: 11, spacing: 1.3, color: p.inkFaint),
           ),
-          const SizedBox(height: 10),
+          const Gap(10),
           Text(
             source,
             style: AppText.display(
@@ -1216,7 +1219,7 @@ class AppSource extends StatelessWidget {
             ),
           ),
           if (open case final VoidCallback go) ...[
-            const SizedBox(height: 16),
+            const Gap(16),
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: Semantics(
@@ -1230,10 +1233,13 @@ class AppSource extends StatelessWidget {
                     go();
                   },
                   child: Container(
-                    padding: const EdgeInsets.fromLTRB(18, 11, 16, 11),
+                    padding: margins(
+                      context,
+                      const EdgeInsets.fromLTRB(18, 11, 16, 11),
+                    ),
                     decoration: BoxDecoration(
                       color: p.surfaceRaised,
-                      borderRadius: BorderRadius.circular(999),
+                      borderRadius: rounded(999),
                       border: Border.all(color: p.line),
                     ),
                     child: Row(
@@ -1249,7 +1255,7 @@ class AppSource extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(width: 6),
+                        const Gap.across(6),
                         Icon(
                           Icons.arrow_outward_rounded,
                           size: 17,
@@ -1304,13 +1310,13 @@ class DeeperWatch extends StatelessWidget {
             HapticFeedback.selectionClick();
             onTap();
           },
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(Icons.play_circle_outline_rounded, size: 19, color: muted),
-                const SizedBox(width: 8),
+                const Gap.across(8),
                 Flexible(
                   child: Text.rich(
                     TextSpan(
@@ -1332,7 +1338,7 @@ class DeeperWatch extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 6),
+                const Gap.across(6),
                 Icon(Icons.arrow_outward_rounded, size: 15, color: muted),
               ],
             ),

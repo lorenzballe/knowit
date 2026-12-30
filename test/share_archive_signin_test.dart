@@ -318,6 +318,29 @@ void main() {
         findsOneWidget,
       );
       expect(find.text(named(9)), findsNothing);
+
+      // As many days back as the server says (free.archiveDays): the day of
+      // nine days ago is open, and nothing is left to lock.
+      Remote.adopt(
+        RemoteConfig.parse(
+          '{"schema": 1, "hash": "archive-days", '
+          '"app": {"tunables": {"free.archiveDays": 14}}}',
+        ),
+      );
+      addTearDown(Remote.reset);
+      await tester.pumpWidget(
+        _host(ArchiveScreen(key: UniqueKey(), app: app, onBack: () {})),
+      );
+      await _settle(tester);
+      await tester.scrollUntilVisible(
+        find.text(named(9)),
+        200,
+        scrollable: find
+            .ancestor(of: find.text('Today'), matching: find.byType(Scrollable))
+            .first,
+      );
+      expect(find.text(named(9)), findsOneWidget);
+      expect(locked, findsNothing);
     });
   });
 

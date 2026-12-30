@@ -84,11 +84,8 @@ class BetSlip extends StatelessWidget {
     return Container(
       key: const ValueKey('bets-slip'),
       margin: const EdgeInsets.symmetric(horizontal: 20),
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-      decoration: BoxDecoration(
-        color: ink.ground,
-        borderRadius: BorderRadius.circular(22),
-      ),
+      padding: margins(context, const EdgeInsets.fromLTRB(18, 16, 18, 16)),
+      decoration: BoxDecoration(color: ink.ground, borderRadius: rounded(22)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -108,7 +105,7 @@ class BetSlip extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 10),
+              const Gap.across(10),
               Text(
                 l.betsSlipToday(total == 0 ? '+0' : signed(total)),
                 key: const ValueKey('bets-slip-total'),
@@ -121,7 +118,7 @@ class BetSlip extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          const Gap(10),
           if (all.isEmpty)
             Text(
               l.betsSlipEmpty,
@@ -134,11 +131,11 @@ class BetSlip extends StatelessWidget {
             )
           else
             for (int i = 0; i < shown.length; i++) ...[
-              if (i > 0) const SizedBox(height: 10),
+              if (i > 0) const Gap(10),
               _Row(bet: shown[i], ink: ink),
             ],
           if (foot != null) ...[
-            const SizedBox(height: 10),
+            const Gap(10),
             Text(
               foot,
               key: const ValueKey('bets-slip-foot'),
@@ -264,7 +261,7 @@ class _Row extends StatelessWidget {
         betFitsLines(context, said, saidStyle, inner * 0.4);
     return CustomPaint(
       painter: _Dashes(ink.hair),
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.only(top: 11),
         child: oneLine
             ? Row(
@@ -279,7 +276,7 @@ class _Row extends StatelessWidget {
                       style: nameStyle,
                     ),
                   ),
-                  const SizedBox(width: 10),
+                  const Gap.across(10),
                   // What was said keeps to its own width, up to two fifths
                   // of the row, and ends where every row's does: the column
                   // of what each bet came to is the same width all the way
@@ -294,7 +291,7 @@ class _Row extends StatelessWidget {
                       style: saidStyle,
                     ),
                   ),
-                  const SizedBox(width: 10),
+                  const Gap.across(10),
                   outcome,
                 ],
               )
@@ -308,7 +305,7 @@ class _Row extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: nameStyle,
                   ),
-                  const SizedBox(height: 4),
+                  const Gap(4),
                   Row(
                     children: [
                       Expanded(
@@ -319,7 +316,7 @@ class _Row extends StatelessWidget {
                           style: saidStyle,
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      const Gap.across(10),
                       outcome,
                     ],
                   ),

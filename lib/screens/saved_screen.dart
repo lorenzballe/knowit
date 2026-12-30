@@ -17,16 +17,46 @@ import '../widgets/web/card_thumb.dart';
 import '../widgets/share_sheet.dart';
 import '../widgets/fit_text.dart';
 import '../widgets/quick_return.dart' show BackHeaderPage;
+import '../widgets/remote_action.dart' show TabDoor;
 import '../widgets/ui.dart';
 import 'archive_screen.dart';
 import 'pill_detail_screen.dart';
 import '../analytics.dart';
+import '../widgets/balanced_text.dart' show countsHeld;
 
 /// Which of the reader's two shelves this is: the cards they bookmarked
 /// to find again, or the cards they held down because they liked them.
 enum Shelf { saved, liked }
 
-class SavedScreen extends StatefulWidget {
+/// Opens [shelf] over what is there. The empty shelf's way on leads to
+/// Today: by [onToday], or by the app's own door to its tabs.
+Future<void> openShelf(
+  BuildContext context,
+  AppState app,
+  Shelf shelf, {
+  void Function(BuildContext context)? onToday,
+}) => Navigator.of(context).push(
+  AstuteRoute<void>(
+    screen: shelf == Shelf.liked ? 'liked' : 'saved',
+    builder: (page) => Scaffold(
+      backgroundColor: page.p.surface,
+      body: SafeArea(
+        child: SavedScreen(
+          app: app,
+          shelf: shelf,
+          onBack: () => Navigator.of(page).pop(),
+          onBackToToday: () {
+            if (onToday != null) return onToday(page);
+            Navigator.of(page).popUntil((route) => route.isFirst);
+            TabDoor.open?.call('today');
+          },
+        ),
+      ),
+    ),
+  ),
+);
+
+class SavedScreen extends StatefulWidget implements NamedScreen {
   final AppState app;
 
   /// The empty shelf's way on: the Today tab, where cards are kept from.
@@ -44,6 +74,9 @@ class SavedScreen extends StatefulWidget {
     this.onBack,
     this.shelf = Shelf.saved,
   });
+
+  @override
+  String get screenName => shelf == Shelf.liked ? 'liked' : 'saved';
 
   @override
   State<SavedScreen> createState() => _SavedScreenState();
@@ -129,7 +162,7 @@ class _SavedScreenState extends State<SavedScreen> {
                 onPressed:
                     widget.onBack ?? () => Navigator.of(context).maybePop(),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
                 // One line, at whatever size one line takes: "Saved"
                 // is five letters and "Сохранённые" is eleven.
@@ -150,17 +183,10 @@ class _SavedScreenState extends State<SavedScreen> {
                 behavior: HitTestBehavior.opaque,
                 // The archive, on either plan: the free plan's week, and
                 // inside it the lock on the days before.
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (routeContext) => ArchiveScreen(
-                      app: app,
-                      onBack: () => Navigator.of(routeContext).pop(),
-                    ),
-                  ),
-                ),
+                onTap: () => openArchive(context, app),
                 child: Container(
                   constraints: const BoxConstraints(minHeight: 44),
-                  padding: const EdgeInsets.only(left: 10),
+                  padding: margins(context, const EdgeInsets.only(left: 10)),
                   child: Row(
                     children: [
                       Icon(
@@ -168,7 +194,7 @@ class _SavedScreenState extends State<SavedScreen> {
                         size: 16,
                         color: context.p.link,
                       ),
-                      const SizedBox(width: 5),
+                      const Gap.across(5),
                       Text(
                         context.l10n.archive,
                         style: AppText.body(
@@ -187,7 +213,7 @@ class _SavedScreenState extends State<SavedScreen> {
             final Widget head = Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 5),
+                const Gap(5),
                 Text(
                   all.isEmpty
                       ? (_liked
@@ -203,7 +229,7 @@ class _SavedScreenState extends State<SavedScreen> {
                   ),
                 ),
                 if (present.length > 1) ...[
-                  const SizedBox(height: 14),
+                  const Gap(14),
                   TopicFilterRow(
                     topics: present,
                     picked: _topic,
@@ -216,10 +242,10 @@ class _SavedScreenState extends State<SavedScreen> {
                     keyPrefix: 'saved-filter',
                   ),
                 ],
-                const SizedBox(height: 6),
+                const Gap(6),
               ],
             );
-            return Padding(
+            return Pad(
               padding: const EdgeInsets.symmetric(horizontal: 22),
               child: all.isEmpty
                   ? Column(
@@ -247,7 +273,7 @@ class _SavedScreenState extends State<SavedScreen> {
   /// a swipe either side of it.
   void _open(BuildContext context, Pill pill, List<Pill> shown) =>
       Navigator.of(context).push(
-        MaterialPageRoute(
+        AstuteRoute(
           builder: (_) => PillDetailScreen(pill: pill, app: app, among: shown),
         ),
       );
@@ -263,49 +289,52 @@ class _SavedScreenState extends State<SavedScreen> {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
-      builder: (sheet) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(10, 16, 10, 8),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
-                child: Text(
-                  pill.question,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppText.body(
-                    size: 13.5,
-                    weight: FontWeight.w600,
-                    height: 1.3,
-                    color: sheet.p.inkMuted,
+      builder: dressed(
+        'sheet saved filter',
+        (sheet) => SafeArea(
+          child: Pad(
+            padding: const EdgeInsets.fromLTRB(10, 16, 10, 8),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Pad(
+                  padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
+                  child: Text(
+                    countsHeld(pill.question),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.body(
+                      size: 13.5,
+                      weight: FontWeight.w600,
+                      height: 1.3,
+                      color: sheet.p.inkMuted,
+                    ),
                   ),
                 ),
-              ),
-              ListTile(
-                key: const ValueKey('kept-remove'),
-                leading: Icon(
-                  _liked ? Icons.favorite_rounded : Icons.bookmark_rounded,
-                  color: sheet.p.ink,
+                ListTile(
+                  key: const ValueKey('kept-remove'),
+                  leading: Icon(
+                    _liked ? Icons.favorite_rounded : Icons.bookmark_rounded,
+                    color: sheet.p.ink,
+                  ),
+                  title: Text(
+                    _liked ? l.removeFromLiked : l.removeFromSaved,
+                    style: AppText.body(size: 15, color: sheet.p.ink),
+                  ),
+                  onTap: () => Navigator.of(sheet).pop('remove'),
                 ),
-                title: Text(
-                  _liked ? l.removeFromLiked : l.removeFromSaved,
-                  style: AppText.body(size: 15, color: sheet.p.ink),
+                ListTile(
+                  key: const ValueKey('kept-share'),
+                  leading: Icon(Icons.ios_share_rounded, color: sheet.p.ink),
+                  title: Text(
+                    l.shareThisPill,
+                    style: AppText.body(size: 15, color: sheet.p.ink),
+                  ),
+                  onTap: () => Navigator.of(sheet).pop('share'),
                 ),
-                onTap: () => Navigator.of(sheet).pop('remove'),
-              ),
-              ListTile(
-                key: const ValueKey('kept-share'),
-                leading: Icon(Icons.ios_share_rounded, color: sheet.p.ink),
-                title: Text(
-                  l.shareThisPill,
-                  style: AppText.body(size: 15, color: sheet.p.ink),
-                ),
-                onTap: () => Navigator.of(sheet).pop('share'),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -332,19 +361,19 @@ class _SavedScreenState extends State<SavedScreen> {
     return CustomScrollView(
       slivers: [
         SliverToBoxAdapter(
-          child: Padding(
+          child: Pad(
             padding: EdgeInsets.only(top: top),
             child: head,
           ),
         ),
         if (topic == null)
-          const SliverToBoxAdapter(child: SizedBox(height: 10))
+          const SliverToBoxAdapter(child: Gap(10))
         else
           SliverToBoxAdapter(
             child: _BlockHead(topicKey: topic, count: shown.length),
           ),
         SliverPadding(
-          padding: const EdgeInsets.only(bottom: 28),
+          padding: margins(context, const EdgeInsets.only(bottom: 28)),
           sliver: _grid(context, shown),
         ),
       ],
@@ -385,7 +414,7 @@ class _BlockHead extends StatelessWidget {
     final style = kTopics[topicKey]!;
     return Semantics(
       header: true,
-      child: Padding(
+      child: Pad(
         key: ValueKey('kept-block-$topicKey'),
         padding: const EdgeInsets.fromLTRB(0, 12, 0, 12),
         child: Row(
@@ -396,7 +425,7 @@ class _BlockHead extends StatelessWidget {
               ink: style.ink,
               size: 26,
             ),
-            const SizedBox(width: 10),
+            const Gap.across(10),
             Expanded(
               child: Text(
                 context.l10n.subjectOf(style.name),
@@ -435,7 +464,7 @@ class _EmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: SingleChildScrollView(
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -453,7 +482,7 @@ class _EmptyState extends StatelessWidget {
                       right: const Color(0xFF00C48F),
                       front: const Color(0xFF2456F5),
                     ),
-              const SizedBox(height: 24),
+              const Gap(24),
               Text(
                 liked
                     ? context.l10n.whatYouLikedLandsHere
@@ -467,7 +496,7 @@ class _EmptyState extends StatelessWidget {
                   color: context.p.ink,
                 ),
               ),
-              const SizedBox(height: 9),
+              const Gap(9),
               Text(
                 liked
                     ? context.l10n.holdToLikeLandsHere
@@ -479,7 +508,7 @@ class _EmptyState extends StatelessWidget {
                   color: context.p.inkMuted,
                 ),
               ),
-              const SizedBox(height: 24),
+              const Gap(24),
               PrimaryButton(
                 label: context.l10n.backToTodaysFive,
                 height: 52,
@@ -533,7 +562,7 @@ class _KeptTile extends StatelessWidget {
             ringWidth: 1.2,
           ),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: rounded(10),
             child: pictured
                 ? CardThumb(pill: pill, side: CardSide.back, fallback: face)
                 : face,
@@ -559,16 +588,16 @@ class _MiniFace extends StatelessWidget {
     final Pill shown = ring == null ? pill : HardRing.dressed(pill, p);
     return ColoredBox(
       color: shown.color,
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.fromLTRB(9, 10, 9, 9),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             CardMark(pill: pill, size: 13, ink: ring ?? pill.ink),
-            const SizedBox(height: 8),
+            const Gap(8),
             Expanded(
               child: Text(
-                pill.question,
+                countsHeld(pill.question),
                 overflow: TextOverflow.fade,
                 style: AppText.display(
                   size: 11.5,

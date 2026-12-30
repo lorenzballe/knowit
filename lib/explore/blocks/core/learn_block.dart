@@ -34,6 +34,7 @@ import '../../../goals/goals.dart';
 import '../../../goals/goals_screens.dart';
 import '../../../models/pill.dart';
 import '../../../data/genre_names.dart';
+import '../../../data/goals.dart' show dayOrdinal;
 import '../../../data/pill_bank.dart';
 import '../../../models/book_summary.dart' show SummaryRef;
 import '../../../data/topics.dart';
@@ -44,6 +45,7 @@ import '../../../state/app_state.dart';
 import '../../../theme.dart';
 import '../../../analytics.dart';
 import '../../../widgets/quick_return.dart' show BackHeaderPage;
+import '../../../widgets/subject_icon.dart' show SubjectIcon;
 import '../../../widgets/ui.dart' show BackCircle;
 import '../../../widgets/scaled_text.dart';
 import '../../explore_block.dart';
@@ -73,10 +75,12 @@ class LearnBlock extends ExploreBlock with SectionLayout {
     CourseProgress.instance.load();
 
     GoalProgress.instance.load();
+    final Object? first = section.json['first'];
     final List<Object> shelf = courseShelf(
       app,
       subject: host.subject,
       limit: section.limit ?? 12,
+      first: first is List ? [...first.whereType<String>()] : const [],
     );
 
     final List<CardBook> allBooks = booksOf(
@@ -104,7 +108,7 @@ class LearnBlock extends ExploreBlock with SectionLayout {
 
     final List<Widget> rows = [];
     void gap() {
-      if (rows.isNotEmpty) rows.add(const SizedBox(height: 26));
+      if (rows.isNotEmpty) rows.add(const Gap(26));
     }
 
     final bool wide =
@@ -304,7 +308,7 @@ class _CourseAlone extends StatelessWidget {
   static const double _least = 100;
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) => Pad(
     padding: const EdgeInsets.symmetric(horizontal: 20),
     child: LayoutBuilder(
       builder: (context, room) =>
@@ -353,7 +357,7 @@ class _CourseAlone extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    const Gap(10),
                     Text(
                       context.l10n.learnCourseDuration(
                         course.lessons.length,
@@ -439,7 +443,7 @@ class LearnRow extends StatelessWidget {
     if (height == null) {
       return SingleChildScrollView(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: margins(context, const EdgeInsets.symmetric(horizontal: 20)),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -455,7 +459,7 @@ class LearnRow extends StatelessWidget {
       height: height,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: margins(context, const EdgeInsets.symmetric(horizontal: 20)),
         itemCount: count,
         separatorBuilder: (_, _) => SizedBox(width: gap),
         itemBuilder: builder,
@@ -487,7 +491,7 @@ class _FormatHead extends StatelessWidget {
     // Set as every shelf's head (ShelfFrame): the name, the way to all of
     // them level with it, the line under both. How long a book takes is
     // in its line and on each cover, so the head carries no chip of its own.
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -510,12 +514,12 @@ class _FormatHead extends StatelessWidget {
                 ),
               ),
               if (onAll != null) ...[
-                const SizedBox(width: 12),
+                const Gap.across(12),
                 ShelfLink(label: context.l10n.learnSeeAll, onTap: onAll!),
               ],
             ],
           ),
-          const SizedBox(height: 4),
+          const Gap(4),
           Text(
             line,
             style: AppText.body(
@@ -550,13 +554,16 @@ class GlassChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(99),
+      borderRadius: rounded(99),
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
+          padding: margins(
+            context,
+            const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
+          ),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(99),
+            borderRadius: rounded(99),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
@@ -577,7 +584,7 @@ class GlassChip extends StatelessWidget {
             children: [
               if (icon != null) ...[
                 Icon(icon, size: 11, color: ink.withValues(alpha: 0.85)),
-                const SizedBox(width: 4),
+                const Gap.across(4),
               ],
               Flexible(
                 child: Text(
@@ -682,16 +689,38 @@ const RemoteNumber kCoursesFilters = RemoteNumber(
   max: 200,
 );
 
+/// From how many courses the page of all of them has them by subject, a row
+/// each, the reader's own subjects first (`courses.bySubject`); under it, one
+/// after the other. Narrowed to a subject they always stand one after the
+/// other.
+const RemoteNumber kCoursesBySubject = RemoteNumber(
+  'courses.bySubject',
+  fallback: 12,
+  min: 2,
+  max: 400,
+);
+
+/// How many days Explore's shelf of courses keeps its order before another
+/// subject leads it (`courses.turnDays`); 0, it never turns.
+const RemoteNumber kCoursesTurn = RemoteNumber(
+  'courses.turnDays',
+  fallback: 7,
+  min: 0,
+  max: 60,
+);
+
 /// Every course there is for this reader, in the order they are offered: the
 /// one under way, then those with a goal, then lessons, then the best themes
 /// (kBestThemes), those that train what the reader wants to learn first,
 /// turning weekly; what is finished last. [every] for the page of all of
-/// them, and for a subject's: the other themes too, after the best.
+/// them, and for a subject's: the other themes too, after the best. [first]
+/// names the courses the document puts before the others.
 List<Object> courseShelf(
   AppState app, {
   String? subject,
   bool every = false,
   int? limit,
+  List<String> first = const [],
 }) {
   final String? key = subject == null
       ? null
@@ -737,12 +766,30 @@ List<Object> courseShelf(
   // On Explore the course under way stands in Continue, at the top of the
   // page: here its place goes to something new, and it waits after the best.
   final bool shelf = key == null && !every;
+  // The reader's own subjects first. The shelf turns, so each subject leads
+  // it in time, and with another of its courses; the page of all of them
+  // keeps its order, and leaves none out.
+  final int days = kCoursesTurn.value;
+  final Set<Course> courses = {
+    for (final String id in first)
+      if (courseById(id) case final Course c
+          when key == null || c.subject.key == key)
+        c,
+    ...key != null
+        ? coursesOf(key)
+        : every
+        ? shelfCourses(most: null, mine: app.pickedTopics)
+        : shelfCourses(
+            mine: app.pickedTopics,
+            turn: days == 0 ? 0 : dayOrdinal(app.today) ~/ days,
+          ),
+  };
   final List<Course> lessons = [
     for (final int s
         in shelf && kContinueCourses.value > 0
             ? const [1, 0, 2]
             : const [0, 1, 2])
-      for (final Course c in key == null ? shelfCourses() : coursesOf(key))
+      for (final Course c in courses)
         if (stage(c) == s) c,
   ];
   bool reached(GoalPath g) => GoalProgress.instance.of(g.id).reached;
@@ -848,7 +895,7 @@ class LearnBookCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               BookCover(book: book, width: width, listenMark: heard),
-              const SizedBox(height: 8),
+              const Gap(8),
               ExcludeSemantics(
                 child: Text(
                   book.book.title,
@@ -862,7 +909,7 @@ class LearnBookCard extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 2),
+              const Gap(2),
               ExcludeSemantics(
                 child: Text(
                   book.book.author,
@@ -873,7 +920,7 @@ class LearnBookCard extends StatelessWidget {
               ),
               // Under it, never over the cover's own words.
               if (summary) ...[
-                const SizedBox(height: 3),
+                const Gap(3),
                 ExcludeSemantics(
                   child: Row(
                     children: [
@@ -897,7 +944,7 @@ class LearnBookCard extends StatelessWidget {
 /// all" opens where there is no course to go to.
 void openMiniCourses(BuildContext context, AppState app, {String? subject}) {
   Navigator.of(context).push(
-    MaterialPageRoute<void>(
+    AstuteRoute<void>(
       builder: (_) => MiniCoursesScreen(app: app, subject: subject),
     ),
   );
@@ -907,11 +954,14 @@ void openMiniCourses(BuildContext context, AppState app, {String? subject}) {
 /// the courses under them, wide, one to a row (two on a tablet). Where the
 /// wide ones are off, or themes stand with the courses ([kCourseDecks]),
 /// their covers two across, as they were.
-class MiniCoursesScreen extends StatefulWidget {
+class MiniCoursesScreen extends StatefulWidget implements NamedScreen {
   const MiniCoursesScreen({super.key, required this.app, this.subject});
 
   final AppState app;
   final String? subject;
+
+  @override
+  String get screenName => 'mini courses';
 
   @override
   State<MiniCoursesScreen> createState() => _MiniCoursesScreenState();
@@ -920,8 +970,50 @@ class MiniCoursesScreen extends StatefulWidget {
 class _MiniCoursesScreenState extends State<MiniCoursesScreen> {
   /// The subject the page is narrowed to by its chips, by name.
   String? _picked;
+  final ScrollController _scroll = ScrollController();
 
   AppState get app => widget.app;
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  /// Narrows the page to the subject [name], or widens it to them all, and
+  /// starts it from its first course wherever it was.
+  void _pick(String? name) {
+    setState(() => _picked = name);
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+  }
+
+  /// The courses of the subject [name] in one row, under its name: the way
+  /// to them alone beside it, where there are more than one. They open on a
+  /// page of their own, so the way back leads here, to the same row.
+  Widget _row(BuildContext context, String name, List<Course> own) {
+    final l = context.l10n;
+    return Pad(
+      padding: const EdgeInsets.only(bottom: 30),
+      child: SectionFrame(
+        key: ValueKey('courses-of-$name'),
+        title: l.subjectOf(name),
+        trailing: own.length == 1
+            ? null
+            : ShelfLink(
+                key: ValueKey('courses-all-of-$name'),
+                label: l.learnSeeAll,
+                onTap: () => openMiniCourses(context, app, subject: name),
+              ),
+        child: _WideCourses(
+          courses: own,
+          subject: false,
+          note: Analytics.capture,
+        ),
+      ),
+    );
+  }
+
+  static String? _nameOf(Object item) => kTopics[_topicOf(item)]?.name;
 
   static String _topicOf(Object item) => switch (item) {
     final GoalPath g => g.topicKey,
@@ -951,14 +1043,11 @@ class _MiniCoursesScreenState extends State<MiniCoursesScreen> {
           if (every.isEmpty && widget.subject != null) {
             every.addAll(courseShelf(app, every: true));
           }
-          // The subjects there is something of, in the app's own order.
-          final Set<String> met = {for (final Object i in every) _topicOf(i)};
+          // The subjects there is something of, in the order they stand
+          // under them: the reader's own first.
           final List<String> subjects = widget.subject != null
               ? const []
-              : [
-                  for (final MapEntry<String, TopicStyle> t in kTopics.entries)
-                    if (met.contains(t.key)) t.value.name,
-                ];
+              : [for (final Object i in every) ?_nameOf(i)].toSet().toList();
           final String? only = subjects.contains(_picked) ? _picked : null;
           final List<Object> items = [
             for (final Object i in every)
@@ -967,6 +1056,23 @@ class _MiniCoursesScreenState extends State<MiniCoursesScreen> {
           final bool wide =
               kCoursesWide.on(app.remoteHere) &&
               items.every((x) => x is Course);
+          // Many of them stand by subject, a row each, in the order they are
+          // offered: the subject of the one under way leads.
+          final Map<String, List<Course>> bySubject = {};
+          if (wide &&
+              only == null &&
+              subjects.length > 1 &&
+              items.length >= kCoursesBySubject.value) {
+            for (final Course c in items.cast<Course>()) {
+              (bySubject[c.subject.name] ??= []).add(c);
+            }
+          }
+          final String? named = kTopics[widget.subject]?.name ?? widget.subject;
+          // Whose they are where the page is one subject's: said once over
+          // them, by its name or by its chip, and not again on each.
+          final String? of = every.every((i) => _nameOf(i) == named)
+              ? named
+              : null;
           return LayoutBuilder(
             builder: (context, box) {
               const double side = 20;
@@ -977,8 +1083,35 @@ class _MiniCoursesScreenState extends State<MiniCoursesScreen> {
                   (box.maxWidth >= 600 ? 4 : 2) ~/ (wide ? 2 : 1);
               final double width =
                   (box.maxWidth - side * 2 - gap * (across - 1)) / across;
-              final int rows = (items.length + across - 1) ~/ across;
+              final int rows = bySubject.isNotEmpty
+                  ? bySubject.length
+                  : (items.length + across - 1) ~/ across;
               final List<Widget> head = [
+                // A subject's own page of them says whose they are.
+                if (of != null) ...[
+                  Row(
+                    children: [
+                      SubjectIcon(
+                        subject: of,
+                        size: 17,
+                        ink: legibleOn(
+                          kTopics[topicKeyForName(of)]?.color ?? p.ink,
+                          p.surface,
+                        ),
+                      ),
+                      const Gap.across(8),
+                      Text(
+                        l.subjectOf(of),
+                        style: AppText.body(
+                          size: 14,
+                          weight: FontWeight.w600,
+                          color: p.inkMuted,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const Gap(8),
+                ],
                 Text(
                   l.goalsTitle,
                   style: AppText.display(
@@ -989,15 +1122,12 @@ class _MiniCoursesScreenState extends State<MiniCoursesScreen> {
                     color: p.ink,
                   ),
                 ),
-                const SizedBox(height: 14),
+                const Gap(14),
                 if (subjects.length > 1 &&
                     every.length >= kCoursesFilters.value)
-                  SubjectChips(
-                    subjects: subjects,
-                    picked: only,
-                    onPick: (s) => setState(() => _picked = s),
-                  ),
+                  SubjectChips(subjects: subjects, picked: only, onPick: _pick),
               ];
+              final List<String> names = [...bySubject.keys];
               return BackHeaderPage(
                 header: Row(
                   children: [
@@ -1006,17 +1136,34 @@ class _MiniCoursesScreenState extends State<MiniCoursesScreen> {
                 ),
                 builder: (context, top) => ListView.builder(
                   key: const ValueKey('mini-courses-all'),
-                  padding: EdgeInsets.fromLTRB(
-                    side,
-                    top + 14,
-                    side,
-                    MediaQuery.paddingOf(context).bottom + 24,
+                  controller: _scroll,
+                  padding: margins(
+                    context,
+                    EdgeInsets.fromLTRB(
+                      names.isEmpty ? side : 0,
+                      top + 14,
+                      names.isEmpty ? side : 0,
+                      MediaQuery.paddingOf(context).bottom + 24,
+                    ),
                   ),
                   itemCount: rows + head.length,
                   itemBuilder: (context, at) {
-                    if (at < head.length) return head[at];
+                    if (at < head.length) {
+                      return names.isEmpty
+                          ? head[at]
+                          : Pad(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: side,
+                              ),
+                              child: head[at],
+                            );
+                    }
+                    if (names.isNotEmpty) {
+                      final String name = names[at - head.length];
+                      return _row(context, name, bySubject[name]!);
+                    }
                     final int first = (at - head.length) * across;
-                    return Padding(
+                    return Pad(
                       padding: EdgeInsets.only(bottom: wide ? gap : gap + 6),
                       child: SizedBox(
                         height: wide
@@ -1036,6 +1183,7 @@ class _MiniCoursesScreenState extends State<MiniCoursesScreen> {
                                         context,
                                         items[first + c] as Course,
                                         width,
+                                        subject: of == null && only == null,
                                         note: Analytics.capture,
                                       )
                                     : courseTile(

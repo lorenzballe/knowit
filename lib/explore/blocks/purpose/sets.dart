@@ -186,13 +186,13 @@ class SetBar extends StatelessWidget {
       child: Row(
         children: [
           for (int i = 0; i < of; i++) ...[
-            if (i > 0) const SizedBox(width: 3),
+            if (i > 0) const Gap.across(3),
             Expanded(
               child: Container(
                 height: 4,
                 decoration: BoxDecoration(
                   color: i < read ? ink : ink.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(9),
+                  borderRadius: rounded(9),
                 ),
               ),
             ),
@@ -231,14 +231,14 @@ class SetTile extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: Stack(
           children: [
-            Padding(
+            Pad(
               padding: EdgeInsets.fromLTRB(14, 14, 14, read ? 40 : 14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   PurposeHead(pill: p),
                   Expanded(
-                    child: Padding(
+                    child: Pad(
                       padding: const EdgeInsets.only(top: 10),
                       child: CardQuestion(
                         text: p.question,
@@ -276,16 +276,13 @@ class ReadBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 24,
-      padding: const EdgeInsets.fromLTRB(7, 0, 9, 0),
-      decoration: BoxDecoration(
-        color: _ground,
-        borderRadius: BorderRadius.circular(99),
-      ),
+      padding: margins(context, const EdgeInsets.fromLTRB(7, 0, 9, 0)),
+      decoration: BoxDecoration(color: _ground, borderRadius: rounded(99)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           const PurposeGlyph(Glyphs.check, size: 11, color: _ink, stroke: 3),
-          const SizedBox(width: 5),
+          const Gap.across(5),
           Text(
             upper(context, context.l10n.readMark),
             maxLines: 1,
@@ -333,10 +330,10 @@ class FinishedSet extends StatelessWidget {
         onTap: onOpen,
         child: Container(
           margin: const EdgeInsets.symmetric(horizontal: 20),
-          padding: const EdgeInsets.all(16),
+          padding: margins(context, const EdgeInsets.all(16)),
           decoration: BoxDecoration(
             color: pal.ink.withValues(alpha: 0.06),
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: rounded(22),
           ),
           child: Row(
             children: [
@@ -356,11 +353,14 @@ class FinishedSet extends StatelessWidget {
                             child: Container(
                               width: 50,
                               height: 66,
-                              padding: const EdgeInsets.all(8),
+                              padding: margins(
+                                context,
+                                const EdgeInsets.all(8),
+                              ),
                               alignment: Alignment.topLeft,
                               decoration: BoxDecoration(
                                 color: fan[i].color,
-                                borderRadius: BorderRadius.circular(10),
+                                borderRadius: rounded(10),
                                 border: cardHairline(fan[i].color, pal.surface),
                                 boxShadow: const [
                                   BoxShadow(
@@ -382,7 +382,7 @@ class FinishedSet extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 16),
+              const Gap.across(16),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -401,7 +401,7 @@ class FinishedSet extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(width: 7),
+                        const Gap.across(7),
                         Semantics(
                           label: context.l10n.purposeComplete,
                           child: Container(
@@ -422,7 +422,7 @@ class FinishedSet extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 6),
+                    const Gap(6),
                     Text(
                       line,
                       style: AppText.body(
@@ -496,7 +496,7 @@ class StampsBlock extends ExploreBlock {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
+            Pad(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: LayoutBuilder(
                 builder: (context, box) {
@@ -525,8 +525,8 @@ class StampsBlock extends ExploreBlock {
                 },
               ),
             ),
-            const SizedBox(height: 12),
-            Padding(
+            const Gap(12),
+            Pad(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Text(
                 wordsOf(
@@ -630,7 +630,7 @@ class Stamp extends StatelessWidget {
           child: SizedBox(
             width: width,
             height: height,
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsets.all(4),
               child: CustomPaint(
                 painter: ShapedFace(
@@ -723,19 +723,19 @@ class SetsBlock extends ExploreBlock {
         title: section.title(lang) ?? l.purposeSets,
         line: section.subtitle(lang) ?? l.purposeSetsLine,
         gap: 12,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               for (int i = 0; i < shown.length; i += 2) ...[
-                if (i > 0) const SizedBox(height: 8),
+                if (i > 0) const Gap(8),
                 IntrinsicHeight(
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Expanded(child: tile(shown[i])),
-                      const SizedBox(width: 8),
+                      const Gap.across(8),
                       Expanded(
                         child: i + 1 < shown.length
                             ? tile(shown[i + 1])
@@ -780,10 +780,10 @@ class SetRing extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onOpen,
         child: Container(
-          padding: const EdgeInsets.all(12),
+          padding: margins(context, const EdgeInsets.all(12)),
           decoration: BoxDecoration(
             color: pal.ink.withValues(alpha: 0.06),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: rounded(16),
           ),
           child: Row(
             children: [
@@ -797,7 +797,7 @@ class SetRing extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 11),
+              const Gap.across(11),
               Expanded(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -812,7 +812,7 @@ class SetRing extends StatelessWidget {
                         color: pal.ink,
                       ),
                     ),
-                    const SizedBox(height: 4),
+                    const Gap(4),
                     Text(
                       done ? l.purposeComplete : l.purposeOf(read, of),
                       style: AppText.body(

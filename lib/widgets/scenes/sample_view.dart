@@ -205,7 +205,7 @@ class _SampleSceneViewState extends State<SampleSceneView>
                   ink: ink,
                   size: big,
                 ),
-                SizedBox(height: compact ? 8 : 12),
+                Gap(compact ? 8 : 12),
                 // The dots and the gauge are one surface for the hand: a tap
                 // grows the sample, a sideways drag scrubs it. Claiming the
                 // horizontal drag here is what keeps the deck still.
@@ -238,11 +238,11 @@ class _SampleSceneViewState extends State<SampleSceneView>
                                 ground: widget.ground,
                                 size: compact ? 20 : 26,
                               ),
-                              const SizedBox(height: 6),
+                              const Gap(6),
                             ],
                             field,
                             if (gauge) ...[
-                              const SizedBox(height: 14),
+                              const Gap(14),
                               SizedBox(
                                 height: 34,
                                 child: _Gauge(
@@ -260,7 +260,7 @@ class _SampleSceneViewState extends State<SampleSceneView>
                     ),
                   ),
                 ),
-                SizedBox(height: compact ? 8 : 12),
+                Gap(compact ? 8 : 12),
                 SizedBox(
                   height: 40,
                   child: AnimatedSwitcher(
@@ -295,7 +295,7 @@ class _SampleSceneViewState extends State<SampleSceneView>
                     ),
                   ),
                 ),
-                SizedBox(height: compact ? 6 : 10),
+                Gap(compact ? 6 : 10),
                 Row(
                   children: [
                     Expanded(
@@ -307,7 +307,7 @@ class _SampleSceneViewState extends State<SampleSceneView>
                         onTap: _advance,
                       ),
                     ),
-                    const SizedBox(width: 14),
+                    const Gap.across(14),
                     Text(
                       context.l10n.sceneNOfM(
                         math.max(step, 0) + 1,
@@ -405,7 +405,7 @@ class _Header extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(_fmtInt(n), maxLines: 1, style: figure),
-        const SizedBox(height: 5),
+        const Gap(5),
         Text(
           scene.dots.toUpperCase(),
           maxLines: 2,
@@ -420,8 +420,8 @@ class _Header extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           Expanded(child: count),
-          const SizedBox(width: 12),
-          Padding(padding: const EdgeInsets.only(bottom: 1), child: key),
+          const Gap.across(12),
+          Pad(padding: const EdgeInsets.only(bottom: 1), child: key),
         ],
       );
     }
@@ -432,10 +432,10 @@ class _Header extends StatelessWidget {
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [count, const SizedBox(height: 4), key],
+            children: [count, const Gap(4), key],
           ),
         ),
-        const SizedBox(width: 12),
+        const Gap.across(12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.end,
@@ -445,7 +445,7 @@ class _Header extends StatelessWidget {
                 maxLines: 1,
                 style: figure,
               ),
-              const SizedBox(height: 5),
+              const Gap(5),
               Text(
                 scene.hit.toUpperCase(),
                 maxLines: 2,
@@ -453,7 +453,7 @@ class _Header extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: label,
               ),
-              const SizedBox(height: 4),
+              const Gap(4),
               _TruthTag(text: scene.percent(scene.groups.first.rate), ink: ink),
             ],
           ),
@@ -476,7 +476,7 @@ class _TruthTag extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         CustomPaint(size: const Size(17, 10), painter: _DashPainter(ink)),
-        const SizedBox(width: 6),
+        const Gap.across(6),
         Flexible(
           child: Text(
             '${context.l10n.sceneTruth} $text',
@@ -530,7 +530,7 @@ class _UnitKey extends StatelessWidget {
           height: 8,
           decoration: BoxDecoration(color: ink, shape: BoxShape.circle),
         ),
-        const SizedBox(width: 5),
+        const Gap.across(5),
         Text(
           '= ${_fmtInt(unit)}',
           style: AppText.label(
@@ -577,7 +577,7 @@ class _GroupHeads extends StatelessWidget {
                   border: Border.all(color: ink, width: 2),
                 ),
               ),
-              const SizedBox(width: 6),
+              const Gap.across(6),
               Flexible(
                 child: Text(
                   scene.groups[g].label.toUpperCase(),
@@ -592,7 +592,7 @@ class _GroupHeads extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 4),
+          const Gap(4),
           Text(
             shares[g] == null ? '–' : scene.percent(shares[g]!),
             maxLines: 1,
@@ -604,7 +604,7 @@ class _GroupHeads extends StatelessWidget {
               color: ink,
             ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
           ),
-          const SizedBox(height: 5),
+          const Gap(5),
           _TruthTag(text: scene.percent(scene.groups[g].rate), ink: ink),
         ],
       ),
@@ -858,7 +858,7 @@ class _Gauge extends StatelessWidget {
     return Row(
       children: [
         Text('0%', style: label),
-        const SizedBox(width: 8),
+        const Gap.across(8),
         Expanded(
           child: RepaintBoundary(
             child: CustomPaint(
@@ -878,7 +878,7 @@ class _Gauge extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(width: 8),
+        const Gap.across(8),
         Text('${(scene.top * 100).round()}%', style: label),
       ],
     );
@@ -1020,10 +1020,13 @@ class _GrowButtonState extends State<_GrowButton> {
             duration: const Duration(milliseconds: 200),
             height: 46,
             alignment: Alignment.center,
-            padding: const EdgeInsets.symmetric(horizontal: 18),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 18),
+            ),
             decoration: BoxDecoration(
               color: widget.filled ? ink : Colors.transparent,
-              borderRadius: BorderRadius.circular(23),
+              borderRadius: rounded(23),
               border: Border.all(color: ink, width: 2),
             ),
             child: Text(

@@ -60,7 +60,10 @@ Future<void> showListenSheet(
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       barrierColor: const Color(0x8C141416),
-      builder: (_) => ListenSheet(app: app, session: session),
+      builder: dressed(
+        'sheet listen',
+        (_) => ListenSheet(app: app, session: session),
+      ),
     );
   } finally {
     await session.close();
@@ -124,7 +127,7 @@ class ListenEntry extends StatelessWidget {
                   : const EdgeInsets.fromLTRB(9, 0, 12, 0),
               decoration: BoxDecoration(
                 color: ink.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(999),
+                borderRadius: rounded(999),
               ),
               child: label == null
                   ? mark
@@ -132,7 +135,7 @@ class ListenEntry extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         mark,
-                        const SizedBox(width: 5),
+                        const Gap.across(5),
                         Flexible(
                           child: Text(
                             label,
@@ -191,11 +194,14 @@ class ListenSheet extends StatelessWidget {
         color: p.surface,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
       ),
-      padding: EdgeInsets.fromLTRB(
-        22,
-        14,
-        22,
-        MediaQuery.paddingOf(context).bottom + 16,
+      padding: margins(
+        context,
+        EdgeInsets.fromLTRB(
+          22,
+          14,
+          22,
+          MediaQuery.paddingOf(context).bottom + 16,
+        ),
       ),
       child: ListenableBuilder(
         listenable: session,
@@ -210,11 +216,11 @@ class ListenSheet extends StatelessWidget {
                   height: 4,
                   decoration: BoxDecoration(
                     color: p.lineStrong,
-                    borderRadius: BorderRadius.circular(9),
+                    borderRadius: rounded(9),
                   ),
                 ),
               ),
-              const SizedBox(height: 18),
+              const Gap(18),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -231,7 +237,7 @@ class ListenSheet extends StatelessWidget {
                             color: p.ink.withValues(alpha: 0.55),
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        const Gap(4),
                         Semantics(
                           header: true,
                           child: Text(
@@ -264,12 +270,12 @@ class ListenSheet extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
+              const Gap(16),
               _Line(session: session),
-              const SizedBox(height: 14),
+              const Gap(14),
               for (int k = 0; k < session.cards.length; k++)
                 _Row(app: app, session: session, k: k),
-              const SizedBox(height: 14),
+              const Gap(14),
               _Foot(app: app, session: session),
             ],
           ),
@@ -300,7 +306,7 @@ class _Line extends StatelessWidget {
               margin: EdgeInsets.only(right: k == n - 1 ? 0 : 5),
               decoration: BoxDecoration(
                 color: p.line,
-                borderRadius: BorderRadius.circular(9),
+                borderRadius: rounded(9),
               ),
               alignment: Alignment.centerLeft,
               child: FractionallySizedBox(
@@ -308,7 +314,7 @@ class _Line extends StatelessWidget {
                 child: Container(
                   decoration: BoxDecoration(
                     color: p.ink,
-                    borderRadius: BorderRadius.circular(9),
+                    borderRadius: rounded(9),
                   ),
                 ),
               ),
@@ -359,7 +365,7 @@ class _Row extends StatelessWidget {
     final Widget head = Row(
       children: [
         CardMark(pill: pill, size: 15, ink: mark),
-        const SizedBox(width: 7),
+        const Gap.across(7),
         Flexible(
           child: Text(
             [l.subjectOf(pill.topic), ?where].join(' · '),
@@ -373,14 +379,14 @@ class _Row extends StatelessWidget {
           ),
         ),
         if (state == ListenCardState.locked) ...[
-          const SizedBox(width: 8),
+          const Gap.across(8),
           Icon(
             Icons.lock_rounded,
             size: 13,
             color: p.ink.withValues(alpha: 0.4),
           ),
         ] else if (state == ListenCardState.heard && !lit) ...[
-          const SizedBox(width: 8),
+          const Gap.across(8),
           Icon(
             Icons.check_rounded,
             size: 14,
@@ -393,17 +399,17 @@ class _Row extends StatelessWidget {
       return Container(
         key: ValueKey('listen-row-$k-lit'),
         margin: const EdgeInsets.only(bottom: 6),
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+        padding: margins(context, const EdgeInsets.fromLTRB(14, 12, 14, 14)),
         decoration: BoxDecoration(
           color: p.surfaceRaised,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: rounded(18),
           border: Border.all(color: p.line),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             head,
-            const SizedBox(height: 8),
+            const Gap(8),
             Text(
               pill.question,
               maxLines: 5,
@@ -425,14 +431,14 @@ class _Row extends StatelessWidget {
         state == ListenCardState.unavailable ||
         state == ListenCardState.tomorrow ||
         state == ListenCardState.locked;
-    final Widget row = Padding(
+    final Widget row = Pad(
       key: ValueKey('listen-row-$k'),
       padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           head,
-          const SizedBox(height: 4),
+          const Gap(4),
           Text(
             pill.question,
             maxLines: 2,
@@ -516,14 +522,14 @@ class _Foot extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: 22),
-        const SizedBox(height: 6),
+        const Gap(22),
+        const Gap(6),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             // As wide as the button on the other side, so play is centred.
-            const SizedBox(width: 48),
-            const SizedBox(width: 22),
+            const Gap.across(48),
+            const Gap.across(22),
             _Round(
               key: const ValueKey('listen-play'),
               icon: session.playing
@@ -539,7 +545,7 @@ class _Foot extends StatelessWidget {
               filled: true,
               onTap: waiting ? null : session.toggle,
             ),
-            const SizedBox(width: 22),
+            const Gap.across(22),
             _Round(
               key: const ValueKey('listen-next'),
               icon: Icons.skip_next_rounded,
@@ -559,7 +565,7 @@ class _Foot extends StatelessWidget {
           ],
         ),
         if (!session.plus) ...[
-          const SizedBox(height: 14),
+          const Gap(14),
           Text(
             l.listenFreeNote,
             key: const ValueKey('listen-free-note'),
@@ -598,10 +604,10 @@ class _Offer extends StatelessWidget {
     final l = context.l10n;
     return Container(
       key: const ValueKey('listen-offer'),
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+      padding: margins(context, const EdgeInsets.fromLTRB(18, 16, 18, 16)),
       decoration: BoxDecoration(
         color: p.surfaceRaised,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: rounded(22),
         border: Border.all(color: p.line),
       ),
       child: Column(
@@ -616,7 +622,7 @@ class _Offer extends StatelessWidget {
               color: p.link,
             ),
           ),
-          const SizedBox(height: 8),
+          const Gap(8),
           Text(
             l.listenOfferTitle,
             style: AppText.display(
@@ -627,7 +633,7 @@ class _Offer extends StatelessWidget {
               color: p.ink,
             ),
           ),
-          const SizedBox(height: 6),
+          const Gap(6),
           Text(
             l.listenOfferLine,
             style: AppText.body(
@@ -636,7 +642,7 @@ class _Offer extends StatelessWidget {
               color: p.ink.withValues(alpha: 0.7),
             ),
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           ChunkyButton(
             key: const ValueKey('listen-plus'),
             label: plusActionOf(context),
@@ -680,7 +686,7 @@ class _Said extends StatelessWidget {
           ),
         ),
         if (action != null && onAction != null) ...[
-          const SizedBox(height: 12),
+          const Gap(12),
           Center(
             child: _Pill(label: action, onTap: onAction),
           ),
@@ -707,11 +713,11 @@ class _Pill extends StatelessWidget {
         onTap: () => onTap(),
         child: Container(
           height: 36,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: margins(context, const EdgeInsets.symmetric(horizontal: 16)),
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: ink.withValues(alpha: 0.08),
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: rounded(999),
           ),
           child: Text(
             label,

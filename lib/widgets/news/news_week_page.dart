@@ -91,7 +91,7 @@ class NewsWeekSection extends StatelessWidget {
     final Palette p = context.p;
     final int minutes = w.minutes(newsWeekWords(context));
     void open() => NewsWeekPage.open(context, isRead: isRead, onRead: onRead);
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.fromLTRB(16, 18, 16, 0),
       child: Semantics(
         button: true,
@@ -101,10 +101,10 @@ class NewsWeekSection extends StatelessWidget {
           behavior: HitTestBehavior.opaque,
           onTap: open,
           child: Container(
-            padding: const EdgeInsets.fromLTRB(20, 18, 14, 10),
+            padding: margins(context, const EdgeInsets.fromLTRB(20, 18, 14, 10)),
             decoration: BoxDecoration(
               color: p.surfaceRaised,
-              borderRadius: BorderRadius.circular(22),
+              borderRadius: rounded(22),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -126,7 +126,7 @@ class NewsWeekSection extends StatelessWidget {
                               color: p.ink,
                             ),
                           ),
-                          const SizedBox(height: 3),
+                          const Gap(3),
                           Text(
                             '${l.newsWeekCount(w.stories.length, w.themes.length)}  ·  ${l.newsMinutes(minutes)}',
                             maxLines: 1,
@@ -143,7 +143,7 @@ class NewsWeekSection extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 10),
+                const Gap(10),
                 for (int i = 0; i < w.top.length; i++)
                   _Numbered(index: i, pill: w.top[i], dense: true),
               ],
@@ -177,7 +177,7 @@ class _Numbered extends StatelessWidget {
     final Palette p = context.p;
     final NewsScene s = pill.scene! as NewsScene;
     final NewsDesk desk = newsDeskOf(context, NewsPaper.deskOf(pill));
-    final Widget row = Padding(
+    final Widget row = Pad(
       padding: EdgeInsets.symmetric(vertical: dense ? 8 : 12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -211,7 +211,7 @@ class _Numbered extends StatelessWidget {
                   ),
                 ),
                 if (!dense) ...[
-                  const SizedBox(height: 6),
+                  const Gap(6),
                   NewsDeskTag(desk: desk, size: 12),
                 ],
               ],
@@ -234,7 +234,7 @@ class _Numbered extends StatelessWidget {
 }
 
 /// The recap of the week.
-class NewsWeekPage extends StatelessWidget {
+class NewsWeekPage extends StatelessWidget implements NamedScreen {
   const NewsWeekPage({super.key, required this.isRead, this.onRead, this.week});
 
   final bool Function(Pill) isRead;
@@ -248,7 +248,7 @@ class NewsWeekPage extends StatelessWidget {
     required bool Function(Pill) isRead,
     void Function(String id)? onRead,
   }) => Navigator.of(context).push(
-    MaterialPageRoute<void>(
+    AstuteRoute<void>(
       builder: (_) => NewsWeekPage(isRead: isRead, onRead: onRead),
     ),
   );
@@ -257,6 +257,9 @@ class NewsWeekPage extends StatelessWidget {
     onRead?.call(pill.id);
     NewsStoryPage.open(context, pill);
   }
+
+  @override
+  String get screenName => 'news week';
 
   @override
   Widget build(BuildContext context) {
@@ -283,25 +286,25 @@ class NewsWeekPage extends StatelessWidget {
             depth: barTop + 44 + 8,
             child: ListView(
               key: const ValueKey('news-week'),
-              padding: EdgeInsets.fromLTRB(
+              padding: margins(context, EdgeInsets.fromLTRB(
                 0,
                 barTop + 44 + 18,
                 0,
                 safe.bottom + voiceDockRoom(context) + 48,
-              ),
+              )),
               children: w.isEmpty
                   ? [_Empty(title: l.newsWeekTitle)]
                   : [
                       _head(context, w, minutes, range),
-                      const SizedBox(height: 22),
+                      const Gap(22),
                       _ListenPanel(
                         id: newsWeekId(w),
                         minutes: minutes,
                         onTap: () => _listen(context, w),
                       ),
-                      const SizedBox(height: 28),
+                      const Gap(28),
                       _eyebrow(context, l.newsWeekTop),
-                      Padding(
+                      Pad(
                         padding: const EdgeInsets.symmetric(
                           horizontal: _gutter,
                         ),
@@ -355,7 +358,7 @@ class NewsWeekPage extends StatelessWidget {
   Widget _head(BuildContext context, NewsWeek w, int minutes, String range) {
     final l = context.l10n;
     final Palette p = context.p;
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: _gutter),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -367,7 +370,7 @@ class NewsWeekPage extends StatelessWidget {
             ].join('  ·  ').toUpperCase(),
             style: AppText.label(size: 12, spacing: 1.1, color: p.inkMuted),
           ),
-          const SizedBox(height: 10),
+          const Gap(10),
           Text(
             l.newsWeekInMinutes(minutes),
             key: const ValueKey('news-week-title'),
@@ -379,7 +382,7 @@ class NewsWeekPage extends StatelessWidget {
               color: p.ink,
             ),
           ),
-          const SizedBox(height: 8),
+          const Gap(8),
           Text(
             w.isPartial
                 ? '${l.newsWeekCount(w.stories.length, w.themes.length)}  ·  ${l.newsWeekSoFar(w.days.length)}'
@@ -392,7 +395,7 @@ class NewsWeekPage extends StatelessWidget {
   }
 }
 
-Widget _eyebrow(BuildContext context, String text) => Padding(
+Widget _eyebrow(BuildContext context, String text) => Pad(
   padding: const EdgeInsets.fromLTRB(_gutter, 0, _gutter, 4),
   child: Text(
     text.toUpperCase(),
@@ -418,7 +421,7 @@ class _ListenPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final Palette p = context.p;
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Semantics(
         button: true,
@@ -429,10 +432,10 @@ class _ListenPanel extends StatelessWidget {
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
           child: Container(
-            padding: const EdgeInsets.fromLTRB(10, 10, 20, 10),
+            padding: margins(context, const EdgeInsets.fromLTRB(10, 10, 20, 10)),
             decoration: BoxDecoration(
               color: p.surfaceRaised,
-              borderRadius: BorderRadius.circular(40),
+              borderRadius: rounded(40),
             ),
             child: Row(
               children: [
@@ -450,7 +453,7 @@ class _ListenPanel extends StatelessWidget {
                     color: p.surface,
                   ),
                 ),
-                const SizedBox(width: 14),
+                const Gap.across(14),
                 Expanded(
                   child: Text(
                     l.newsWeekListen,
@@ -515,7 +518,7 @@ class _ThemeState extends State<_Theme> {
       spacing: -0.5,
       color: p.ink,
     );
-    return Padding(
+    return Pad(
       key: ValueKey('news-week-theme-${theme.desk}'),
       padding: const EdgeInsets.fromLTRB(_gutter, 44, _gutter, 0),
       child: Column(
@@ -529,7 +532,7 @@ class _ThemeState extends State<_Theme> {
                 (widget.index + 1).toString().padLeft(2, '0'),
                 style: head.copyWith(fontWeight: FontWeight.w400, color: mark),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(child: Text(desk.name, style: head)),
               Text(
                 l.newsStories(theme.total),
@@ -537,7 +540,7 @@ class _ThemeState extends State<_Theme> {
               ),
             ],
           ),
-          const SizedBox(height: 8),
+          const Gap(8),
           for (final Pill s in stories)
             _ThemeStory(
               pill: s,
@@ -553,7 +556,7 @@ class _ThemeState extends State<_Theme> {
                 key: ValueKey('news-week-more-${theme.desk}'),
                 behavior: HitTestBehavior.opaque,
                 onTap: () => setState(() => _all = true),
-                child: Padding(
+                child: Pad(
                   padding: const EdgeInsets.fromLTRB(15, 10, 0, 4),
                   child: Row(
                     children: [
@@ -603,12 +606,12 @@ class _ThemeStory extends StatelessWidget {
         key: ValueKey('news-week-story-${pill.id}'),
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(vertical: 11),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
+              Pad(
                 padding: const EdgeInsets.only(top: 8),
                 child: Container(
                   width: 5,
@@ -619,7 +622,7 @@ class _ThemeStory extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 10),
+              const Gap.across(10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -637,7 +640,7 @@ class _ThemeStory extends StatelessWidget {
                       ),
                     ),
                     if (line.isNotEmpty) ...[
-                      const SizedBox(height: 4),
+                      const Gap(4),
                       Text(
                         line,
                         maxLines: 2,
@@ -649,7 +652,7 @@ class _ThemeStory extends StatelessWidget {
                         ),
                       ),
                     ],
-                    const SizedBox(height: 4),
+                    const Gap(4),
                     Text(
                       day,
                       style: AppText.body(size: 12.5, color: p.inkMuted),
@@ -675,7 +678,7 @@ class _Empty extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final Palette p = context.p;
-    return Padding(
+    return Pad(
       key: const ValueKey('news-week-empty'),
       padding: const EdgeInsets.fromLTRB(28, 120, 28, 0),
       child: Column(
@@ -689,7 +692,7 @@ class _Empty extends StatelessWidget {
             ),
             child: Icon(Icons.auto_stories_outlined, size: 28, color: p.ink),
           ),
-          const SizedBox(height: 22),
+          const Gap(22),
           Text(
             l.newsWeekEmptyTitle,
             textAlign: TextAlign.center,
@@ -701,7 +704,7 @@ class _Empty extends StatelessWidget {
               color: p.ink,
             ),
           ),
-          const SizedBox(height: 10),
+          const Gap(10),
           Text(
             l.newsWeekEmptyBody,
             textAlign: TextAlign.center,

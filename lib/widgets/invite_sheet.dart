@@ -49,7 +49,7 @@ Future<T?> _sheet<T>(BuildContext context, WidgetBuilder builder) =>
       useRootNavigator: true,
       backgroundColor: Colors.transparent,
       barrierColor: const Color(0x8C141416),
-      builder: builder,
+      builder: dressed('sheet invite', builder),
     );
 
 /// The sheet's own ground: the page's colour, rounded at the top, with the
@@ -61,7 +61,7 @@ class _SheetFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    return Pad(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: ShareSheetFrame(
         foot: 14,
@@ -69,7 +69,7 @@ class _SheetFrame extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [const SizedBox(height: 20), ...children],
+            children: [const Gap(20), ...children],
           ),
         ),
       ),
@@ -185,9 +185,9 @@ class _InviteSheetState extends State<InviteSheet> {
           key: const ValueKey('invite-sheet'),
           children: [
             BalancedText(l.inviteRowLine, style: _title(context)),
-            const SizedBox(height: 8),
+            const Gap(8),
             Text(l.inviteSheetLine, style: _line(context)),
-            const SizedBox(height: 18),
+            const Gap(18),
             _CodeCard(
               label: l.inviteYourCode,
               code: code,
@@ -204,7 +204,7 @@ class _InviteSheetState extends State<InviteSheet> {
                     ),
             ),
             if (state != null && state.weeks > 0) ...[
-              const SizedBox(height: 12),
+              const Gap(12),
               Text(
                 l.inviteWeeksSoFar(state.weeks, state.cap),
                 key: const ValueKey('invite-weeks'),
@@ -217,13 +217,13 @@ class _InviteSheetState extends State<InviteSheet> {
               ),
             ],
             if (state != null && state.capped) ...[
-              const SizedBox(height: 4),
+              const Gap(4),
               Text(
                 l.inviteCapped(state.cap),
                 style: AppText.body(size: 13, height: 1.4, color: p.inkMuted),
               ),
             ],
-            const SizedBox(height: 22),
+            const Gap(22),
             if (code != null) ...[
               ShareTargets(
                 message: inviteMessage(l, code, capped: state!.capped),
@@ -240,7 +240,7 @@ class _InviteSheetState extends State<InviteSheet> {
                 },
                 copyKey: const ValueKey('invite-copy-link'),
               ),
-              const SizedBox(height: 18),
+              const Gap(18),
             ],
             PrimaryButton(
               key: const ValueKey('invite-send'),
@@ -248,7 +248,7 @@ class _InviteSheetState extends State<InviteSheet> {
               height: 52,
               onPressed: code == null ? null : () => _send(state!),
             ),
-            const SizedBox(height: 12),
+            const Gap(12),
             Text(
               l.inviteRules(state?.cap ?? 8),
               style: AppText.body(size: 12, height: 1.45, color: p.inkFaint),
@@ -343,10 +343,10 @@ class _CodeCard extends StatelessWidget {
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [Eyebrow(label), const SizedBox(height: 8), body],
+              children: [Eyebrow(label), const Gap(8), body],
             ),
           ),
-          if (trailing != null) ...[const SizedBox(width: 12), trailing!],
+          if (trailing != null) ...[const Gap.across(12), trailing!],
         ],
       ),
     );
@@ -377,14 +377,14 @@ class _TextAction extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.fromLTRB(10, 12, 2, 6),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               if (done) ...[
                 Icon(Icons.check_rounded, size: 17, color: ink),
-                const SizedBox(width: 4),
+                const Gap.across(4),
               ],
               Text(
                 label,
@@ -513,11 +513,11 @@ class _InviteCodeSheetState extends State<InviteCodeSheet> {
             alignment: Alignment.center,
             child: Icon(Icons.check_rounded, color: p.onInverse, size: 26),
           ),
-          const SizedBox(height: 16),
+          const Gap(16),
           BalancedText(l.inviteCodeAccepted, style: _title(context)),
-          const SizedBox(height: 8),
+          const Gap(8),
           Text(l.inviteCodeWaitingLine, style: _line(context)),
-          const SizedBox(height: 22),
+          const Gap(22),
           PrimaryButton(
             key: const ValueKey('invite-code-done'),
             label: l.widgetAskGotIt,
@@ -532,9 +532,9 @@ class _InviteCodeSheetState extends State<InviteCodeSheet> {
       key: const ValueKey('invite-code-sheet'),
       children: [
         BalancedText(l.inviteCodeTitle, style: _title(context)),
-        const SizedBox(height: 8),
+        const Gap(8),
         Text(l.inviteCodeLine, style: _line(context)),
-        const SizedBox(height: 18),
+        const Gap(18),
         TextField(
           key: const ValueKey('invite-code-field'),
           controller: _field,
@@ -568,17 +568,17 @@ class _InviteCodeSheetState extends State<InviteCodeSheet> {
             fillColor: p.surfaceRaised,
             contentPadding: const EdgeInsets.symmetric(vertical: 16),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: rounded(18),
               borderSide: BorderSide(color: p.line),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: rounded(18),
               borderSide: BorderSide(color: p.ink, width: 1.4),
             ),
           ),
         ),
         if (_said case final String said) ...[
-          const SizedBox(height: 10),
+          const Gap(10),
           Text(
             said,
             key: const ValueKey('invite-code-said'),
@@ -590,7 +590,7 @@ class _InviteCodeSheetState extends State<InviteCodeSheet> {
             ),
           ),
         ],
-        const SizedBox(height: 18),
+        const Gap(18),
         PrimaryButton(
           key: const ValueKey('invite-code-use'),
           label: _asking ? l.oneMoment : l.inviteCodeUse,
@@ -676,7 +676,7 @@ Future<void> showInviteSuccess(
   };
   unawaited(PurchaseSuccessScreen.precache());
   await Navigator.of(context, rootNavigator: true).push(
-    PageRouteBuilder<void>(
+    AstuteRouteBuilder<void>(
       transitionDuration: const Duration(milliseconds: 150),
       reverseTransitionDuration: const Duration(milliseconds: 150),
       pageBuilder: (context, _, _) => PurchaseSuccessScreen(

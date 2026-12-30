@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Just enough of an app for the widgets to be drawn in (Previews.kt). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.astuto.app">
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="36" />
+    <application android:label="Astute">
+        <activity android:name=".MainActivity" />
+        <receiver android:name=".AstutWidget" android:exported="true">
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/astut_widget_info" />
+        </receiver>
+        <receiver android:name=".AstutStreakWidget" android:exported="true">
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/astut_streak_widget_info" />
+        </receiver>
+        <receiver android:name=".AstutFiveWidget" android:exported="true">
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/astut_five_widget_info" />
+        </receiver>
+        <receiver android:name=".AstutShelfWidget" android:exported="true">
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/astut_shelf_widget_info" />
+        </receiver>
+    </application>
+</manifest>

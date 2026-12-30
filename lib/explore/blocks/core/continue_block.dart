@@ -343,7 +343,7 @@ class ContinueBlock extends ExploreBlock with SectionLayout {
     // Room under the row of its own: the cover after it sits close to what
     // is above it (its gap is 6, for the day's three), and a row of tiles
     // that close reads as the cover's own top.
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(bottom: 14),
       child: SectionFrame(
         title: section.title(host.language) ?? context.l10n.pathContinue,
@@ -360,9 +360,12 @@ class ContinueBlock extends ExploreBlock with SectionLayout {
               height: height,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 20),
+                padding: margins(
+                  context,
+                  const EdgeInsets.symmetric(horizontal: 20),
+                ),
                 itemCount: started.length,
-                separatorBuilder: (_, _) => const SizedBox(width: 10),
+                separatorBuilder: (_, _) => const Gap.across(10),
                 itemBuilder: (context, i) => SizedBox(
                   width: width,
                   child: StartedTile(
@@ -464,11 +467,11 @@ class StartedTile extends StatelessWidget {
       excludeSemantics: true,
       child: Material(
         color: p.surfaceRaised,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: rounded(18),
         child: InkWell(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: rounded(18),
           onTap: onTap,
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.fromLTRB(12, 12, 14, 12),
             child: Row(
               children: [
@@ -500,7 +503,7 @@ class StartedTile extends StatelessWidget {
                       ink: Colors.white,
                     ),
                   ),
-                const SizedBox(width: 12),
+                const Gap.across(12),
                 Expanded(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -520,9 +523,9 @@ class StartedTile extends StatelessWidget {
                           color: p.ink,
                         ),
                       ),
-                      const SizedBox(height: 7),
+                      const Gap(7),
                       ClipRRect(
-                        borderRadius: BorderRadius.circular(2),
+                        borderRadius: rounded(2),
                         child: LinearProgressIndicator(
                           value: started.share,
                           minHeight: 4,
@@ -530,7 +533,7 @@ class StartedTile extends StatelessWidget {
                           backgroundColor: p.line,
                         ),
                       ),
-                      const SizedBox(height: 6),
+                      const Gap(6),
                       Text(
                         meta,
                         maxLines: 1,
@@ -544,7 +547,7 @@ class StartedTile extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(width: 12),
+                const Gap.across(12),
                 Container(
                   width: 34,
                   height: 34,

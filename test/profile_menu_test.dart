@@ -399,7 +399,7 @@ void main() {
     testWidgets('the archive says the free plan\'s week, and on Astute+ the '
         'days it keeps; the plan is named', (tester) async {
       // The words say seven because the free archive shows seven.
-      expect(kFreeArchiveDays, 7);
+      expect(kFreeArchiveDays.value, 7);
       final List<String> days = [_ago(1), _ago(2), _ago(9)];
 
       final AppState free = await _app(tester, days: days);

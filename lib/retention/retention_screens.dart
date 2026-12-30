@@ -50,7 +50,7 @@ class Pane extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         color: color ?? p.surfaceRaised,
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: rounded(28),
         boxShadow: p.isDark
             ? null
             : [
@@ -81,7 +81,7 @@ class Frame extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: background ?? context.p.surface,
     body: SafeArea(
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -106,7 +106,7 @@ class LevelBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(height),
+    borderRadius: rounded(height),
     child: SizedBox(
       height: height,
       child: Stack(
@@ -142,7 +142,7 @@ class Chunky extends StatelessWidget {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: bg,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: rounded(18),
         boxShadow: [BoxShadow(color: lip, offset: const Offset(0, 5))],
       ),
       child: Text(
@@ -329,13 +329,13 @@ class NodePath extends StatelessWidget {
               left: at(i).dx + 44,
               top: at(i).dy - 16,
               child: Container(
-                padding: const EdgeInsets.symmetric(
+                padding: margins(context, const EdgeInsets.symmetric(
                   horizontal: 12,
                   vertical: 7,
-                ),
+                )),
                 decoration: BoxDecoration(
                   color: p.surfaceRaised,
-                  borderRadius: BorderRadius.circular(30),
+                  borderRadius: rounded(30),
                 ),
                 child: Text(
                   markerText!,
@@ -370,7 +370,7 @@ Widget backRow(BuildContext context, String title) {
         const Spacer(),
         eyebrow(context, title),
         const Spacer(),
-        const SizedBox(width: 40),
+        const Gap.across(40),
       ],
     ),
   );
@@ -390,9 +390,9 @@ class SubjectPath extends StatelessWidget {
     return Frame(
       children: [
         backRow(context, 'Il tuo viaggio'),
-        const SizedBox(height: 22),
+        const Gap(22),
         Text('Storia', style: AppText.display(size: 40, height: 1, color: p.ink)),
-        const SizedBox(height: 8),
+        const Gap(8),
         Text(
           'Livello ${s.level} · ${s.tier} · ${s.left} carte al ${s.level + 1}',
           style: AppText.body(size: 15, weight: FontWeight.w600, color: c),
@@ -409,7 +409,7 @@ class SubjectPath extends StatelessWidget {
           ),
         ),
         Chunky('Continua Storia', color: s.color),
-        const SizedBox(height: 6),
+        const Gap(6),
       ],
     );
   }
@@ -424,10 +424,10 @@ class LevelChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color ink = inkOn(s.color);
     return Container(
-      padding: const EdgeInsets.fromLTRB(12, 7, 12, 8),
+      padding: margins(context, const EdgeInsets.fromLTRB(12, 7, 12, 8)),
       decoration: BoxDecoration(
         color: ink.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(40),
+        borderRadius: rounded(40),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -436,11 +436,11 @@ class LevelChip extends StatelessWidget {
             'liv. ${s.level}',
             style: AppText.label(size: 12, spacing: 0.6, color: ink),
           ),
-          const SizedBox(width: 8),
+          const Gap.across(8),
           SizedBox(
             width: 28,
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(3),
+              borderRadius: rounded(3),
               child: LinearProgressIndicator(
                 value: s.progress,
                 minHeight: 3,
@@ -466,13 +466,13 @@ class CardWithLevel extends StatelessWidget {
     return Frame(
       children: [
         eyebrow(context, 'Oggi · 2 di 5'),
-        const SizedBox(height: 14),
+        const Gap(14),
         Expanded(
           child: Container(
-            padding: const EdgeInsets.all(26),
+            padding: margins(context, const EdgeInsets.all(26)),
             decoration: BoxDecoration(
               color: s.color,
-              borderRadius: BorderRadius.circular(34),
+              borderRadius: rounded(34),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -489,7 +489,7 @@ class CardWithLevel extends StatelessWidget {
                   'Perché il ghiaccio galleggia, quando quasi ogni solido affonda nel suo liquido?',
                   style: AppText.display(size: 34, height: 1.08, color: ink),
                 ),
-                const SizedBox(height: 18),
+                const Gap(18),
                 Text(
                   "L'acqua, gelando, si allarga: le molecole si legano in un reticolo pieno di vuoti.",
                   style: AppText.body(
@@ -502,7 +502,7 @@ class CardWithLevel extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 16),
+        const Gap(16),
         Center(
           child: Text(
             'Il livello sale con ogni carta letta fino in fondo.',
@@ -528,31 +528,31 @@ class DayEndLevels extends StatelessWidget {
     ];
     return Frame(
       children: [
-        const SizedBox(height: 28),
+        const Gap(28),
         eyebrow(context, 'Giornata finita'),
-        const SizedBox(height: 10),
+        const Gap(10),
         Text(
           'Cinque su cinque.\nE tre materie più avanti.',
           style: AppText.display(size: 34, height: 1.08, color: p.ink),
         ),
-        const SizedBox(height: 30),
+        const Gap(30),
         Pane(
           child: Column(
             children: [
               for (final s in levels) ...[
                 LevelRow(s),
-                if (s != levels.last) const SizedBox(height: 22),
+                if (s != levels.last) const Gap(22),
               ],
             ],
           ),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         Pane(
           padding: const EdgeInsets.fromLTRB(22, 18, 22, 18),
           child: Row(
             children: [
               Icon(Icons.north_east_rounded, color: p.inkMuted, size: 20),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
                 child: Text(
                   'Storia è a 1 carta dal livello 6. Domani ne trovi una.',
@@ -564,7 +564,7 @@ class DayEndLevels extends StatelessWidget {
         ),
         const Spacer(),
         const Chunky('Fatto'),
-        const SizedBox(height: 6),
+        const Gap(6),
       ],
     );
   }
@@ -598,7 +598,7 @@ class LevelRow extends StatelessWidget {
             style: AppText.display(size: 20, color: inkOn(s.color)),
           ),
         ),
-        const SizedBox(width: 14),
+        const Gap.across(14),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -620,12 +620,12 @@ class LevelRow extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 2),
+              const Gap(2),
               Text(
                 s.tier,
                 style: AppText.body(size: 13, color: c, weight: FontWeight.w600),
               ),
-              const SizedBox(height: 8),
+              const Gap(8),
               LevelBar(value: s.progress, color: s.color),
             ],
           ),
@@ -677,15 +677,15 @@ class SubjectLevelUp extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 20),
+        const Gap(20),
         Center(child: eyebrow(context, 'Storia · livello $level', c)),
-        const SizedBox(height: 10),
+        const Gap(10),
         Text(
           newTier ? 'Ora sei $tier.' : 'Un livello più su.',
           textAlign: TextAlign.center,
           style: AppText.display(size: 36, color: Colors.white),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         Text(
           "Da qui le carte di Storia vanno un po' più a fondo: più cause, meno aneddoti.",
           textAlign: TextAlign.center,
@@ -704,9 +704,9 @@ class SubjectLevelUp extends StatelessWidget {
             color: Colors.white.withValues(alpha: 0.55),
           ),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         Chunky('Continua', color: c),
-        const SizedBox(height: 6),
+        const Gap(6),
       ],
     );
   }
@@ -763,30 +763,30 @@ class ImprovingScreen extends StatelessWidget {
     ];
     return Frame(
       children: [
-        const SizedBox(height: 28),
+        const Gap(28),
         eyebrow(context, 'La tua prima settimana'),
-        const SizedBox(height: 10),
+        const Gap(10),
         Text(
           'Stai migliorando.',
           style: AppText.display(size: 40, height: 1.05, color: p.ink),
         ),
-        const SizedBox(height: 10),
+        const Gap(10),
         Text(
           'Risposte giuste su dieci, il primo giorno e oggi.',
           style: AppText.body(size: 16, height: 1.4, color: p.inkMuted),
         ),
-        const SizedBox(height: 28),
+        const Gap(28),
         Pane(
           child: Column(
             children: [
               for (final r in rows) ...[
                 _BeforeNow(r.$1, r.$2, r.$3, r.$4),
-                if (r != rows.last) const SizedBox(height: 26),
+                if (r != rows.last) const Gap(26),
               ],
             ],
           ),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         Pane(
           padding: const EdgeInsets.fromLTRB(22, 18, 22, 18),
           child: Text(
@@ -796,7 +796,7 @@ class ImprovingScreen extends StatelessWidget {
         ),
         const Spacer(),
         const Chunky('Condividi i progressi'),
-        const SizedBox(height: 6),
+        const Gap(6),
       ],
     );
   }
@@ -823,7 +823,7 @@ class _BeforeNow extends StatelessWidget {
             Text(name, style: AppText.display(size: 21, color: p.ink)),
             const Spacer(),
             Text('$before', style: AppText.display(size: 20, color: p.inkFaint)),
-            Padding(
+            Pad(
               padding: const EdgeInsets.symmetric(horizontal: 8),
               child: Icon(
                 Icons.arrow_forward_rounded,
@@ -835,7 +835,7 @@ class _BeforeNow extends StatelessWidget {
             Text('/10', style: AppText.body(size: 13, color: p.inkMuted)),
           ],
         ),
-        const SizedBox(height: 10),
+        const Gap(10),
         SizedBox(
           height: 10,
           child: LayoutBuilder(
@@ -844,21 +844,21 @@ class _BeforeNow extends StatelessWidget {
                 Container(
                   decoration: BoxDecoration(
                     color: p.line,
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: rounded(8),
                   ),
                 ),
                 Container(
                   width: box.maxWidth * now / 10,
                   decoration: BoxDecoration(
                     color: c.withValues(alpha: 0.35),
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: rounded(8),
                   ),
                 ),
                 Container(
                   width: box.maxWidth * before / 10,
                   decoration: BoxDecoration(
                     color: c,
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: rounded(8),
                   ),
                 ),
               ],
@@ -883,9 +883,9 @@ class WeeklyGoalScreen extends StatelessWidget {
     const List<String> days = ['L', 'M', 'M', 'G', 'V', 'S', 'D'];
     return Frame(
       children: [
-        const SizedBox(height: 20),
+        const Gap(20),
         eyebrow(context, 'Questa settimana'),
-        const SizedBox(height: 22),
+        const Gap(22),
         Center(
           child: SizedBox(
             width: 200,
@@ -900,7 +900,7 @@ class WeeklyGoalScreen extends StatelessWidget {
                       '5/7',
                       style: AppText.display(size: 56, height: 1, color: p.ink),
                     ),
-                    const SizedBox(height: 4),
+                    const Gap(4),
                     Text(
                       'giorni',
                       style: AppText.body(size: 14, color: p.inkMuted),
@@ -911,7 +911,7 @@ class WeeklyGoalScreen extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 24),
+        const Gap(24),
         Pane(
           padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
           child: Row(
@@ -921,7 +921,7 @@ class WeeklyGoalScreen extends StatelessWidget {
                 Column(
                   children: [
                     _Day(week[i]),
-                    const SizedBox(height: 8),
+                    const Gap(8),
                     Text(
                       days[i],
                       style: AppText.body(
@@ -937,15 +937,15 @@ class WeeklyGoalScreen extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 12),
+        const Gap(12),
         Pane(
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
           child: Row(
             children: [
               const _Jolly(),
-              const SizedBox(width: 6),
+              const Gap.across(6),
               const _Jolly(),
-              const SizedBox(width: 14),
+              const Gap.across(14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -958,7 +958,7 @@ class WeeklyGoalScreen extends StatelessWidget {
                         color: p.ink,
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    const Gap(2),
                     Text(
                       'Ne guadagni uno a ogni settimana piena. Salvano la serie in un giorno saltato.',
                       style: AppText.body(
@@ -975,12 +975,12 @@ class WeeklyGoalScreen extends StatelessWidget {
         ),
         const Spacer(),
         eyebrow(context, 'La sera prima, alle 20:30'),
-        const SizedBox(height: 10),
+        const Gap(10),
         const _Notification(
           title: 'Ti manca un giorno per la settimana piena',
           body: 'Cinque carte, tre minuti. Domenica ti regala un jolly.',
         ),
-        const SizedBox(height: 8),
+        const Gap(8),
       ],
     );
   }
@@ -1060,10 +1060,10 @@ class _Notification extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.p;
     return Container(
-      padding: const EdgeInsets.fromLTRB(14, 14, 16, 14),
+      padding: margins(context, const EdgeInsets.fromLTRB(14, 14, 16, 14)),
       decoration: BoxDecoration(
         color: p.isDark ? const Color(0xFF1C1C21) : const Color(0xFFEAE7E0),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: rounded(24),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1074,14 +1074,14 @@ class _Notification extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: p.inverse,
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: rounded(10),
             ),
             child: Text(
               'A',
               style: AppText.display(size: 20, color: p.onInverse),
             ),
           ),
-          const SizedBox(width: 12),
+          const Gap.across(12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1104,7 +1104,7 @@ class _Notification extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 2),
+                const Gap(2),
                 Text(
                   body,
                   style: AppText.body(size: 14, height: 1.3, color: p.ink),
@@ -1133,10 +1133,10 @@ class _MiniCard extends StatelessWidget {
     child: Transform.rotate(
       angle: offset / 2400,
       child: Container(
-        padding: const EdgeInsets.all(26),
+        padding: margins(context, const EdgeInsets.all(26)),
         decoration: BoxDecoration(
           color: color,
-          borderRadius: BorderRadius.circular(34),
+          borderRadius: rounded(34),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1172,7 +1172,7 @@ class LessHint extends StatelessWidget {
     return Frame(
       children: [
         eyebrow(context, 'Oggi · 3 di 5'),
-        const SizedBox(height: 14),
+        const Gap(14),
         Expanded(
           child: _MiniCard(
             kSport,
@@ -1181,7 +1181,7 @@ class LessHint extends StatelessWidget {
             offset: 40,
           ),
         ),
-        const SizedBox(height: 46),
+        const Gap(46),
         Pane(
           padding: const EdgeInsets.fromLTRB(22, 18, 22, 20),
           child: Column(
@@ -1191,13 +1191,13 @@ class LessHint extends StatelessWidget {
                 color: p.ink,
                 size: 26,
               ),
-              const SizedBox(height: 6),
+              const Gap(6),
               Text(
                 'Una materia non fa per te?',
                 textAlign: TextAlign.center,
                 style: AppText.display(size: 22, color: p.ink),
               ),
-              const SizedBox(height: 6),
+              const Gap(6),
               Text(
                 'Trascina la carta in basso: domani ne vedrai meno così.',
                 textAlign: TextAlign.center,
@@ -1221,7 +1221,7 @@ class LessToast extends StatelessWidget {
     return Frame(
       children: [
         eyebrow(context, 'Oggi · 4 di 5'),
-        const SizedBox(height: 14),
+        const Gap(14),
         Expanded(
           child: _MiniCard(
             kHistory,
@@ -1229,12 +1229,12 @@ class LessToast extends StatelessWidget {
             'La città che ha cambiato nome sette volte in un secolo.',
           ),
         ),
-        const SizedBox(height: 16),
+        const Gap(16),
         Container(
-          padding: const EdgeInsets.fromLTRB(20, 12, 10, 12),
+          padding: margins(context, const EdgeInsets.fromLTRB(20, 12, 10, 12)),
           decoration: BoxDecoration(
             color: p.inverse,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: rounded(22),
           ),
           child: Row(
             children: [
@@ -1246,7 +1246,7 @@ class LessToast extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
                 child: Text(
                   'Meno carte di Sport',
@@ -1258,13 +1258,13 @@ class LessToast extends StatelessWidget {
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(
+                padding: margins(context, const EdgeInsets.symmetric(
                   horizontal: 14,
                   vertical: 8,
-                ),
+                )),
                 decoration: BoxDecoration(
                   color: p.onInverse.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: rounded(20),
                 ),
                 child: Text(
                   'Annulla',
@@ -1306,7 +1306,7 @@ class LessUnderstood extends StatelessWidget {
             ),
           ),
           Expanded(child: LevelBar(value: to, color: c, height: 10)),
-          const SizedBox(width: 12),
+          const Gap.across(12),
           SizedBox(
             width: 44,
             child: Text(
@@ -1321,29 +1321,29 @@ class LessUnderstood extends StatelessWidget {
 
     return Frame(
       children: [
-        const SizedBox(height: 28),
+        const Gap(28),
         eyebrow(context, 'Il tuo mix'),
-        const SizedBox(height: 10),
+        const Gap(10),
         Text(
           'Abbiamo capito:\nmeno Sport, più Storia.',
           style: AppText.display(size: 34, height: 1.08, color: p.ink),
         ),
-        const SizedBox(height: 10),
+        const Gap(10),
         Text(
           'Hai trascinato giù tre carte di Sport, e letto ogni Storia fino in fondo.',
           style: AppText.body(size: 15, height: 1.4, color: p.inkMuted),
         ),
-        const SizedBox(height: 26),
+        const Gap(26),
         Pane(
           child: Column(
             children: [
               mixRow('Storia', kHistory, true, 0.78),
-              const SizedBox(height: 18),
+              const Gap(18),
               mixRow('Sport', kSport, false, 0.18),
             ],
           ),
         ),
-        const SizedBox(height: 12),
+        const Gap(12),
         Center(
           child: Text(
             'Sport non sparisce: torna ogni tanto, per non chiuderti fuori.',
@@ -1353,7 +1353,7 @@ class LessUnderstood extends StatelessWidget {
         ),
         const Spacer(),
         const Chunky('Va bene così'),
-        const SizedBox(height: 18),
+        const Gap(18),
         Center(
           child: Text(
             'Cambia il mix',
@@ -1364,7 +1364,7 @@ class LessUnderstood extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 8),
+        const Gap(8),
       ],
     );
   }
@@ -1383,10 +1383,10 @@ class WeeklySuggestion extends StatelessWidget {
     return Frame(
       children: [
         eyebrow(context, 'Fine giornata · una cosa su di te'),
-        const SizedBox(height: 14),
+        const Gap(14),
         Expanded(
           child: Container(
-            padding: const EdgeInsets.all(26),
+            padding: margins(context, const EdgeInsets.all(26)),
             decoration: BoxDecoration(
               color: p.isDark
                   ? tintOf(c)
@@ -1394,7 +1394,7 @@ class WeeklySuggestion extends StatelessWidget {
                       c.withValues(alpha: 0.12),
                       p.surfaceRaised,
                     ),
-              borderRadius: BorderRadius.circular(34),
+              borderRadius: rounded(34),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1405,14 +1405,14 @@ class WeeklySuggestion extends StatelessWidget {
                   'Leggi sempre fino in fondo la storia antica.',
                   style: AppText.display(size: 36, height: 1.08, color: p.ink),
                 ),
-                const SizedBox(height: 14),
+                const Gap(14),
                 Text(
                   'Sei carte su sei, Roma ed Egitto, senza saltarne una. Ne vuoi di più?',
                   style: AppText.body(size: 17, height: 1.4, color: p.inkMuted),
                 ),
-                const SizedBox(height: 26),
+                const Gap(26),
                 Chunky('Sì, più storia antica', color: c),
-                const SizedBox(height: 18),
+                const Gap(18),
                 Center(
                   child: Text(
                     'Va bene così',
@@ -1427,7 +1427,7 @@ class WeeklySuggestion extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         Center(
           child: Text(
             'Un suggerimento a settimana, mai di più.',

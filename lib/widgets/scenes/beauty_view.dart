@@ -271,7 +271,7 @@ class _BeautySceneViewState extends State<BeautySceneView>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(child: art),
-            SizedBox(height: compact ? 6 : 12),
+            Gap(compact ? 6 : 12),
             if (dial != null) ...[
               // The figure on the left; on the right what it is, over the
               // scale it is dragged along. One band, so the drawing keeps
@@ -319,7 +319,7 @@ class _BeautySceneViewState extends State<BeautySceneView>
                   ),
                 ),
               ),
-              SizedBox(height: compact ? 4 : 8),
+              Gap(compact ? 4 : 8),
             ],
             Text(
               s.caption,
@@ -332,7 +332,7 @@ class _BeautySceneViewState extends State<BeautySceneView>
                 color: ink.withValues(alpha: 0.95),
               ),
             ),
-            SizedBox(height: compact ? 2 : 5),
+            Gap(compact ? 2 : 5),
             AnimatedSwitcher(
               duration: Duration(milliseconds: _calm ? 0 : 300),
               transitionBuilder: (child, a) => FadeTransition(
@@ -513,7 +513,7 @@ class _Readout extends StatelessWidget {
             color: ink,
           ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
         ),
-        const SizedBox(width: 14),
+        const Gap.across(14),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -71,16 +71,19 @@ class ProfileAim extends StatelessWidget {
     useSafeArea: true,
     backgroundColor: Colors.transparent,
     barrierColor: const Color(0x8C141416),
-    builder: (sheet) => AimSheet(
-      app: app,
-      onPick: (g) async {
-        await _pick(g);
-        if (sheet.mounted) Navigator.of(sheet).pop();
-      },
-      onOpenPage: (g) {
-        Navigator.of(sheet).pop();
-        openAimPage(context, app, g);
-      },
+    builder: dressed(
+      'sheet aim picker',
+      (sheet) => AimSheet(
+        app: app,
+        onPick: (g) async {
+          await _pick(g);
+          if (sheet.mounted) Navigator.of(sheet).pop();
+        },
+        onOpenPage: (g) {
+          Navigator.of(sheet).pop();
+          openAimPage(context, app, g);
+        },
+      ),
     ),
   );
 
@@ -94,7 +97,7 @@ class ProfileAim extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Semantics(header: true, child: Eyebrow(l.aimTitle)),
-          const SizedBox(height: 10),
+          const Gap(10),
           AimSummary(goal: Goal.of(app.goal), onTap: () => _open(context)),
         ],
       );
@@ -128,9 +131,12 @@ class AimSummary extends StatelessWidget {
         child: InkWell(
           key: const ValueKey('profile-aim-open'),
           onTap: onTap,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: rounded(20),
           child: Ink(
-            padding: const EdgeInsets.fromLTRB(13, 13, 10, 13),
+            padding: margins(
+              context,
+              const EdgeInsets.fromLTRB(13, 13, 10, 13),
+            ),
             decoration: BoxDecoration(
               // Filled, never outlined: once there is an aim, a faint wash
               // of its colour says so.
@@ -140,7 +146,7 @@ class AimSummary extends StatelessWidget {
                       tone.withValues(alpha: p.isDark ? 0.13 : 0.08),
                       p.surfaceRaised,
                     ),
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: rounded(20),
             ),
             child: Row(
               children: [
@@ -156,7 +162,7 @@ class AimSummary extends StatelessWidget {
                         child: Icon(Icons.add_rounded, size: 19, color: p.ink),
                       )
                     : AimDisc(goal: g, size: 38),
-                const SizedBox(width: 12),
+                const Gap.across(12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -171,7 +177,7 @@ class AimSummary extends StatelessWidget {
                         minSize: 9,
                         wholeWords: true,
                       ),
-                      const SizedBox(height: 2),
+                      const Gap(2),
                       FitText(
                         line,
                         style: AimRow.lineStyle(AimRow.largestLine)
@@ -183,7 +189,7 @@ class AimSummary extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(width: 6),
+                const Gap.across(6),
                 Icon(Icons.expand_more_rounded, size: 22, color: p.inkMuted),
               ],
             ),
@@ -243,11 +249,14 @@ class AimSheet extends StatelessWidget {
         color: p.surface,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
       ),
-      padding: EdgeInsets.fromLTRB(
-        18,
-        12,
-        18,
-        MediaQuery.paddingOf(context).bottom + 18,
+      padding: margins(
+        context,
+        EdgeInsets.fromLTRB(
+          18,
+          12,
+          18,
+          MediaQuery.paddingOf(context).bottom + 18,
+        ),
       ),
       child: SafeArea(
         top: false,
@@ -267,11 +276,11 @@ class AimSheet extends StatelessWidget {
                       height: 4,
                       decoration: BoxDecoration(
                         color: p.inkMuted.withValues(alpha: 0.35),
-                        borderRadius: BorderRadius.circular(9),
+                        borderRadius: rounded(9),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 18),
+                  const Gap(18),
                   if (g != null) ...[
                     AimHero(
                       app: app,
@@ -279,7 +288,7 @@ class AimSheet extends StatelessWidget {
                       onOpen: onOpenPage == null ? null : () => onOpenPage!(g),
                     ),
                     if (!app.isPlus) ...[
-                      const SizedBox(height: 12),
+                      const Gap(12),
                       AimPlusLine(
                         app: app,
                         onOpen: onOpenPage == null
@@ -287,7 +296,7 @@ class AimSheet extends StatelessWidget {
                             : () => onOpenPage!(g),
                       ),
                     ],
-                    const SizedBox(height: 28),
+                    const Gap(28),
                   ],
                   Semantics(
                     header: true,
@@ -301,7 +310,7 @@ class AimSheet extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 6),
+                  const Gap(6),
                   Text(
                     l.aimLine,
                     style: AppText.body(
@@ -310,7 +319,7 @@ class AimSheet extends StatelessWidget {
                       color: p.inkMuted,
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const Gap(16),
                   AimTiles(
                     picked: g,
                     keyPrefix: 'profile-aim-',
@@ -352,7 +361,7 @@ class AimHero extends StatelessWidget {
     return Container(
       key: const ValueKey('profile-aim-hero'),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: rounded(26),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -372,14 +381,14 @@ class AimHero extends StatelessWidget {
           ),
         ],
       ),
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+      padding: margins(context, const EdgeInsets.fromLTRB(20, 18, 20, 18)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
               Icon(goalIcon(goal), size: 19, color: on),
-              const SizedBox(width: 8),
+              const Gap.across(8),
               Expanded(
                 child: Text(
                   l.whyGoalRow.toUpperCase(),
@@ -393,7 +402,7 @@ class AimHero extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           FitText(
             goalName(l, goal),
             style: AppText.display(
@@ -406,7 +415,7 @@ class AimHero extends StatelessWidget {
             minSize: 12,
             wholeWords: true,
           ),
-          const SizedBox(height: 6),
+          const Gap(6),
           Text(
             goalLine(l, goal),
             style: AppText.body(
@@ -415,9 +424,9 @@ class AimHero extends StatelessWidget {
               color: on.withValues(alpha: 0.78),
             ),
           ),
-          const SizedBox(height: 16),
+          const Gap(16),
           Container(height: 1, color: on.withValues(alpha: 0.16)),
-          const SizedBox(height: 12),
+          const Gap(12),
           Text(
             l.aimWeek(tally.cards),
             key: const ValueKey('profile-aim-week'),
@@ -429,7 +438,7 @@ class AimHero extends StatelessWidget {
             ),
           ),
           if (tally.answers > 0) ...[
-            const SizedBox(height: 2),
+            const Gap(2),
             Text(
               l.answersRightOf(tally.right, tally.answers),
               style: AppText.body(
@@ -440,15 +449,15 @@ class AimHero extends StatelessWidget {
             ),
           ],
           if (onOpen != null) ...[
-            const SizedBox(height: 16),
+            const Gap(16),
             Material(
               color: on,
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: rounded(999),
               child: InkWell(
                 key: const ValueKey('profile-aim-page'),
                 onTap: onOpen,
-                borderRadius: BorderRadius.circular(999),
-                child: Padding(
+                borderRadius: rounded(999),
+                child: Pad(
                   padding: const EdgeInsets.fromLTRB(18, 12, 14, 12),
                   child: Row(
                     children: [
@@ -462,7 +471,7 @@ class AimHero extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      const Gap.across(8),
                       Icon(Icons.arrow_forward_rounded, size: 18, color: hue),
                     ],
                   ),
@@ -495,21 +504,21 @@ class AimPlusLine extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: () =>
             requirePlus(context, app, () => onOpen?.call(), source: 'paths'),
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
+              Pad(
                 padding: const EdgeInsets.only(top: 1),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 7,
-                    vertical: 3,
+                  padding: margins(
+                    context,
+                    const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
                   ),
                   decoration: BoxDecoration(
                     color: p.link.withValues(alpha: 0.13),
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: rounded(999),
                   ),
                   child: Text(
                     l.plusName,
@@ -522,7 +531,7 @@ class AimPlusLine extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 9),
+              const Gap.across(9),
               Expanded(
                 child: Text(
                   l.aimPlus,
@@ -765,7 +774,7 @@ class AimRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(name, style: nameStyle(nameSize).copyWith(color: p.ink)),
-        const SizedBox(height: 3),
+        const Gap(3),
         Text(
           line,
           style: lineStyle(lineSize)
@@ -799,7 +808,7 @@ class AimRow extends StatelessWidget {
         onTap: onTap,
         child: AnimatedContainer(
           duration: _turn,
-          padding: const EdgeInsets.all(_inset),
+          padding: margins(context, const EdgeInsets.all(_inset)),
           decoration: BoxDecoration(
             // Picked, the row takes a wash of its colour, faint enough for
             // the words on it to stay the page's own.
@@ -809,23 +818,23 @@ class AimRow extends StatelessWidget {
                     p.surfaceRaised,
                   )
                 : p.surfaceRaised,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: rounded(18),
           ),
           child: stacked
               ? Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Row(children: [mark, const Spacer(), ring]),
-                    const SizedBox(height: 10),
+                    const Gap(10),
                     words,
                   ],
                 )
               : Row(
                   children: [
                     mark,
-                    const SizedBox(width: 12),
+                    const Gap.across(12),
                     Expanded(child: words),
-                    const SizedBox(width: 10),
+                    const Gap.across(10),
                     ring,
                   ],
                 ),
@@ -1045,10 +1054,10 @@ class AimTile extends StatelessWidget {
         onTap: onTap,
         child: AnimatedContainer(
           duration: _turn,
-          padding: EdgeInsets.all(inset - edge),
+          padding: margins(context, EdgeInsets.all(inset - edge)),
           decoration: BoxDecoration(
             color: p.surfaceRaised,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: rounded(20),
             border: Border.all(
               color: on ? tone : tone.withValues(alpha: p.isDark ? 0.34 : 0.4),
               width: edge,
@@ -1078,9 +1087,9 @@ class AimTile extends StatelessWidget {
                   ring,
                 ],
               ),
-              const SizedBox(height: 12),
+              const Gap(12),
               Text(name, style: nameStyle(nameSize).copyWith(color: p.ink)),
-              const SizedBox(height: 4),
+              const Gap(4),
               Text(
                 line,
                 style: lineStyle(lineSize)

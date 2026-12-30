@@ -12,7 +12,9 @@ library;
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
+import '../remote/knobs.dart';
 import '../theme.dart';
 import 'brand_mark.dart';
 
@@ -35,6 +37,11 @@ const List<Color> _kRing = [
   Color(0xFFFF3B30),
   Color(0xFFFF7A1A),
 ];
+
+/// Whether a sheet with a whole page's worth in it stands on the foot of the
+/// screen, edge to edge (`sheet.whole`); off, it floats a little above it as
+/// the small ones do.
+const RemoteFlag kSheetWhole = RemoteFlag('sheet.whole', fallback: true);
 
 /// The dim laid over the page under a sheet: the page stays there, darker.
 Color sheetScrim(Palette p) =>
@@ -66,6 +73,7 @@ class AstuteSheet extends StatelessWidget {
     required this.child,
     this.glow = kSheetGlow,
     this.bleed = false,
+    this.whole = false,
   });
 
   final Widget child;
@@ -77,14 +85,16 @@ class AstuteSheet extends StatelessWidget {
   /// a picture across its head does.
   final bool bleed;
 
+  /// Whether it stands on the foot of the screen, edge to edge, its top
+  /// corners alone round: a sheet that holds a page. Its [child] then keeps
+  /// clear of the home bar itself ([SheetPage] does).
+  final bool whole;
+
   static Widget _grabber(Color colour) => Center(
     child: Container(
       width: 36,
       height: 5,
-      decoration: BoxDecoration(
-        color: colour,
-        borderRadius: BorderRadius.circular(3),
-      ),
+      decoration: BoxDecoration(color: colour, borderRadius: rounded(3)),
     ),
   );
 
@@ -92,16 +102,19 @@ class AstuteSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final Palette p = context.p;
     final double foot = math.max(MediaQuery.paddingOf(context).bottom, 12);
-    return Padding(
-      padding: EdgeInsets.fromLTRB(10, 0, 10, foot - 4),
+    return Pad(
+      padding: whole
+          ? EdgeInsets.zero
+          : EdgeInsets.fromLTRB(10, 0, 10, foot - 4),
       child: Center(
         heightFactor: 1,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 440),
+          constraints: BoxConstraints(maxWidth: whole ? 560 : 440),
           child: AstuteSurface(
             radius: 38,
             glow: glow,
             lift: true,
+            grounded: whole,
             child: bleed
                 ? Stack(
                     children: [
@@ -120,7 +133,7 @@ class AstuteSheet extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const SizedBox(height: 8),
+                      const Gap(8),
                       _grabber(p.inkFaint.withValues(alpha: 0.45)),
                       Flexible(child: child),
                     ],
@@ -144,6 +157,7 @@ class AstuteSurface extends StatelessWidget {
     this.lift = false,
     this.glowHeight = 300,
     this.rim = true,
+    this.grounded = false,
   });
 
   final Widget child;
@@ -156,11 +170,17 @@ class AstuteSurface extends StatelessWidget {
   /// a surface set in a page stands on its fill alone.
   final bool rim;
 
+  /// Whether it stands on the screen's foot: round at the top alone, and its
+  /// rim the line over it.
+  final bool grounded;
+
   @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
     final (Color top, Color bottom) = _ground(p);
-    final BorderRadius r = BorderRadius.circular(radius);
+    final BorderRadius r = grounded
+        ? BorderRadius.vertical(top: Radius.circular(radius))
+        : rounded(radius);
     final double a = p.isDark ? 0.2 : 0.11;
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -230,7 +250,11 @@ class AstuteSurface extends StatelessWidget {
               Positioned.fill(
                 child: IgnorePointer(
                   child: CustomPaint(
-                    painter: _Rim(radius: radius, dark: p.isDark),
+                    painter: _Rim(
+                      radius: radius,
+                      dark: p.isDark,
+                      grounded: grounded,
+                    ),
                   ),
                 ),
               ),
@@ -242,10 +266,13 @@ class AstuteSurface extends StatelessWidget {
 }
 
 class _Rim extends CustomPainter {
-  _Rim({required this.radius, required this.dark});
+  _Rim({required this.radius, required this.dark, this.grounded = false});
 
   final double radius;
   final bool dark;
+
+  /// Only the line over the top: its sides and its foot are the screen's.
+  final bool grounded;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -263,6 +290,17 @@ class _Rim extends CustomPainter {
               ]
             : [Colors.white, Colors.black.withValues(alpha: 0.07)],
       ).createShader(rect);
+    if (grounded) {
+      canvas.drawRRect(
+        RRect.fromRectAndCorners(
+          Rect.fromLTRB(-1, 0.5, size.width + 1, size.height + 2),
+          topLeft: Radius.circular(radius),
+          topRight: Radius.circular(radius),
+        ),
+        paint,
+      );
+      return;
+    }
     canvas.drawRRect(
       RRect.fromRectAndRadius(rect.deflate(0.5), Radius.circular(radius)),
       paint,
@@ -270,7 +308,112 @@ class _Rim extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_Rim old) => old.radius != radius || old.dark != dark;
+  bool shouldRepaint(_Rim old) =>
+      old.radius != radius || old.dark != dark || old.grounded != grounded;
+}
+
+/// A page on a sheet: [head] across its top, as tall as what is left lets it
+/// be, between [least] and [most]; [body] whole where it fits, and under the
+/// finger where it does not; [foot] always in view, clear of the home bar.
+class SheetPage extends MultiChildRenderObjectWidget {
+  SheetPage({
+    super.key,
+    required Widget head,
+    required Widget body,
+    required Widget foot,
+    this.least = 150,
+    this.most = 216,
+  }) : super(
+         children: [
+           head,
+           SingleChildScrollView(child: body),
+           foot,
+         ],
+       );
+
+  final double least;
+  final double most;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderSheetPage(least: least, most: most);
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    covariant RenderObject renderObject,
+  ) => (renderObject as _RenderSheetPage)
+    ..least = least
+    ..most = most;
+}
+
+class _SheetPart extends ContainerBoxParentData<RenderBox> {}
+
+class _RenderSheetPage extends RenderBox
+    with
+        ContainerRenderObjectMixin<RenderBox, _SheetPart>,
+        RenderBoxContainerDefaultsMixin<RenderBox, _SheetPart> {
+  _RenderSheetPage({required double least, required double most})
+    : _least = least,
+      _most = most;
+
+  double _least;
+  set least(double value) {
+    if (value == _least) return;
+    _least = value;
+    markNeedsLayout();
+  }
+
+  double _most;
+  set most(double value) {
+    if (value == _most) return;
+    _most = value;
+    markNeedsLayout();
+  }
+
+  @override
+  void setupParentData(RenderBox child) {
+    if (child.parentData is! _SheetPart) child.parentData = _SheetPart();
+  }
+
+  @override
+  void performLayout() {
+    final RenderBox head = firstChild!;
+    final RenderBox body = childAfter(head)!;
+    final RenderBox foot = childAfter(body)!;
+    final double width = constraints.maxWidth;
+    final BoxConstraints free = BoxConstraints.tightFor(width: width);
+    foot.layout(free, parentUsesSize: true);
+    // What the head's own words take, and all of the body.
+    head.layout(free, parentUsesSize: true);
+    body.layout(free, parentUsesSize: true);
+    final double room = constraints.maxHeight - foot.size.height;
+    final double least = math.max(head.size.height, _least);
+    final double top = math.max(
+      least,
+      math.min(_most, room - body.size.height),
+    );
+    head.layout(BoxConstraints.tightFor(width: width, height: top));
+    final double under = math.max(0, room - top);
+    if (body.size.height > under) {
+      body.layout(
+        BoxConstraints(minWidth: width, maxWidth: width, maxHeight: under),
+        parentUsesSize: true,
+      );
+    }
+    (body.parentData! as _SheetPart).offset = Offset(0, top);
+    final double at = top + body.size.height;
+    (foot.parentData! as _SheetPart).offset = Offset(0, at);
+    size = constraints.constrain(Size(width, at + foot.size.height));
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) =>
+      defaultPaint(context, offset);
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) =>
+      defaultHitTestChildren(result, position: position);
 }
 
 /// Where the sheet's mark is.
@@ -407,7 +550,7 @@ class _AstuteEmblemState extends State<AstuteEmblem>
                     scale: 1 + 0.05 * breath,
                     child: Container(
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(mark * 0.24),
+                        borderRadius: rounded(mark * 0.24),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(
@@ -419,7 +562,7 @@ class _AstuteEmblemState extends State<AstuteEmblem>
                         ],
                       ),
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(mark * 0.24),
+                        borderRadius: rounded(mark * 0.24),
                         child: BrandMark(size: mark),
                       ),
                     ),
@@ -512,7 +655,7 @@ class PlaceGlyph extends StatelessWidget {
         width: size,
         height: size,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(size * 0.28),
+          borderRadius: rounded(size * 0.28),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: p.isDark ? 0.4 : 0.1),
@@ -522,7 +665,7 @@ class PlaceGlyph extends StatelessWidget {
           ],
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(size * 0.28),
+          borderRadius: rounded(size * 0.28),
           child: CustomPaint(
             size: Size.square(size),
             painter: _Map(dark: p.isDark),

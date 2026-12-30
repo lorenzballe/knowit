@@ -160,7 +160,7 @@ List<BoxShadow> cardShadow(Palette p) => p.isDark
 /// what it trains — each move a tile with a question of its own — a book and
 /// a course to go deeper, and all its cards last. Where each part stands,
 /// and how much it shows, is the server's to change.
-class SkillScreen extends StatefulWidget {
+class SkillScreen extends StatefulWidget implements NamedScreen {
   const SkillScreen({
     super.key,
     required this.app,
@@ -238,7 +238,7 @@ class SkillScreen extends StatefulWidget {
     HapticFeedback.selectionClick();
     Analytics.capture('skill page opened', {'skill': skill.name, 'from': from});
     return Navigator.of(context).push(
-      MaterialPageRoute<void>(
+      AstuteRoute<void>(
         builder: (_) => SkillScreen(
           app: app,
           skill: skill,
@@ -354,6 +354,9 @@ class SkillScreen extends StatefulWidget {
     min: 0,
     max: 9,
   );
+
+  @override
+  String get screenName => 'skill';
 
   @override
   State<SkillScreen> createState() => _SkillScreenState();
@@ -474,7 +477,7 @@ class _SkillScreenState extends State<SkillScreen> {
   }
 
   void _push(Widget page) =>
-      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+      Navigator.of(context).push(AstuteRoute<void>(builder: (_) => page));
 
   void _train(List<Pill> deck, int at) {
     Analytics.capture('skill trained', {'skill': skill.name});
@@ -551,7 +554,7 @@ class _SkillScreenState extends State<SkillScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 BookCover(book: books[0], width: 36),
-                const SizedBox(width: 6),
+                const Gap.across(6),
                 BookCover(book: books[1], width: 36),
               ],
             ),
@@ -670,7 +673,7 @@ class _SkillScreenState extends State<SkillScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _shelfHead(context, l.journeyTopics),
-          const SizedBox(height: 8),
+          const Gap(8),
           for (final (int i, (Genre g, List<Pill> cards, int right, int all))
               in topics.indexed) ...[
             if (i > 0)
@@ -692,7 +695,7 @@ class _SkillScreenState extends State<SkillScreen> {
                     source: 'skill cards',
                   ),
                 ),
-                child: Padding(
+                child: Pad(
                   padding: const EdgeInsets.symmetric(vertical: 13),
                   child: Row(
                     children: [
@@ -707,13 +710,13 @@ class _SkillScreenState extends State<SkillScreen> {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 12),
+                      const Gap.across(12),
                       if (all > 0)
                         Text(
                           l.answersRightOf(right, all),
                           style: AppText.body(size: 14, color: p.inkMuted),
                         ),
-                      const SizedBox(width: 4),
+                      const Gap.across(4),
                       Icon(
                         Icons.chevron_right_rounded,
                         size: 20,
@@ -739,7 +742,7 @@ class _SkillScreenState extends State<SkillScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _shelfHead(context, l.skillMoves),
-          const SizedBox(height: 8),
+          const Gap(8),
           _MovesPanel(
             moves: moves,
             skill: skill,
@@ -844,10 +847,10 @@ class _SkillScreenState extends State<SkillScreen> {
             onTap: () => openLibrary(context, app, skill: skill),
           ),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         _Bleed(_shelf(shelf)),
       ],
-      if (shelf.isNotEmpty && courses.isNotEmpty) const SizedBox(height: 32),
+      if (shelf.isNotEmpty && courses.isNotEmpty) const Gap(32),
       if (courses.isNotEmpty) ...[
         _shelfHead(
           context,
@@ -858,7 +861,7 @@ class _SkillScreenState extends State<SkillScreen> {
             onTap: () => openMiniCourses(context, app),
           ),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         _Bleed(_shelf(courses)),
       ],
     ];
@@ -881,12 +884,12 @@ class _SkillScreenState extends State<SkillScreen> {
 
   Widget _shelf(List<Widget> all) => SingleChildScrollView(
     scrollDirection: Axis.horizontal,
-    padding: const EdgeInsets.symmetric(horizontal: 20),
+    padding: margins(context, const EdgeInsets.symmetric(horizontal: 20)),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         for (final (int i, Widget one) in all.indexed) ...[
-          if (i > 0) const SizedBox(width: 14),
+          if (i > 0) const Gap.across(14),
           SizedBox(width: _Deeper.width, child: one),
         ],
       ],
@@ -919,7 +922,7 @@ class _SkillScreenState extends State<SkillScreen> {
           ),
         ),
       ),
-      const SizedBox(height: 14),
+      const Gap(14),
       _Bleed(
         TileRow(
           key: const ValueKey('skill-cards'),
@@ -1023,7 +1026,10 @@ class _SkillScreenState extends State<SkillScreen> {
                     ),
                   ),
                   ListView(
-                    padding: EdgeInsets.fromLTRB(0, 0, 0, safe.bottom + 40),
+                    padding: margins(
+                      context,
+                      EdgeInsets.fromLTRB(0, 0, 0, safe.bottom + 40),
+                    ),
                     children: _inset([
                       if (head)
                         _Bleed(
@@ -1035,7 +1041,7 @@ class _SkillScreenState extends State<SkillScreen> {
                         // 24 December 2026).
                         SizedBox(
                           height: top + 8,
-                          child: Padding(
+                          child: Pad(
                             padding: EdgeInsets.only(
                               top: top - BackHeaderPage.height,
                               bottom: 8,
@@ -1048,9 +1054,9 @@ class _SkillScreenState extends State<SkillScreen> {
                         ),
                         _SkillName(skill: skill),
                       ],
-                      SizedBox(height: head ? 28 : 24),
+                      Gap(head ? 28 : 24),
                       if (record) ...[
-                        if (library) const SizedBox(height: 24),
+                        if (library) const Gap(24),
                         _Bleed(_ScorePanel(standing: s, score: s.score)),
                       ],
                       for (final (_, part) in parts)
@@ -1066,11 +1072,11 @@ class _SkillScreenState extends State<SkillScreen> {
                           ...shown,
                         ],
                       if (library && two) ...[
-                        const SizedBox(height: 32),
+                        const Gap(32),
                         _toRecord(context, s),
                       ],
                       if (record && two) ...[
-                        const SizedBox(height: 28),
+                        const Gap(28),
                         _toLibrary(context),
                       ],
                     ]),
@@ -1101,7 +1107,7 @@ Widget _pinned(
         floating: true,
         onPressed: () => Navigator.of(context).maybePop(),
       ),
-      if (title != null) ...[const SizedBox(width: 14), Expanded(child: title)],
+      if (title != null) ...[const Gap.across(14), Expanded(child: title)],
     ],
   ),
   builder: page,
@@ -1183,7 +1189,10 @@ class _SkillHead extends StatelessWidget {
         Container(
           key: const ValueKey('skill-head'),
           width: double.infinity,
-          padding: EdgeInsets.fromLTRB(20, top + 14, 20, flat ? 24 : 0),
+          padding: margins(
+            context,
+            EdgeInsets.fromLTRB(20, top + 14, 20, flat ? 24 : 0),
+          ),
           decoration: BoxDecoration(
             color: ground,
             borderRadius: const BorderRadius.vertical(
@@ -1214,7 +1223,7 @@ class _SkillHead extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 16),
+                  const Gap.across(16),
                   ExcludeSemantics(
                     child: CustomPaint(
                       size: const Size.square(76),
@@ -1223,7 +1232,7 @@ class _SkillHead extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 10),
+              const Gap(10),
               BalancedText(
                 l.skillLine(skill.name),
                 style: AppText.body(
@@ -1234,7 +1243,7 @@ class _SkillHead extends StatelessWidget {
                 ),
               ),
               if (stands && flat) ...[
-                const SizedBox(height: 24),
+                const Gap(24),
                 Row(
                   children: [
                     Expanded(
@@ -1262,7 +1271,7 @@ class _SkillHead extends StatelessWidget {
                       ),
                   ],
                 ),
-                const SizedBox(height: 10),
+                const Gap(10),
                 SkillClimb(
                   standing: standing,
                   tone: ink,
@@ -1333,10 +1342,13 @@ class _PageDoor extends StatelessWidget {
         onTap: onTap,
         child: Container(
           constraints: const BoxConstraints(minHeight: 92),
-          padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 16, 16),
+          padding: margins(
+            context,
+            const EdgeInsetsDirectional.fromSTEB(20, 16, 16, 16),
+          ),
           decoration: BoxDecoration(
             color: p.ink.withValues(alpha: 0.08),
-            borderRadius: BorderRadius.circular(26),
+            borderRadius: rounded(26),
           ),
           child: Row(
             children: [
@@ -1355,7 +1367,7 @@ class _PageDoor extends StatelessWidget {
                         color: p.ink,
                       ),
                     ),
-                    const SizedBox(height: 4),
+                    const Gap(4),
                     Text(
                       line,
                       maxLines: 2,
@@ -1370,10 +1382,10 @@ class _PageDoor extends StatelessWidget {
                 ),
               ),
               if (art case final Widget art) ...[
-                const SizedBox(width: 14),
+                const Gap.across(14),
                 ExcludeSemantics(child: IgnorePointer(child: art)),
               ],
-              const SizedBox(width: 14),
+              const Gap.across(14),
               Container(
                 width: 40,
                 height: 40,
@@ -1438,7 +1450,7 @@ class _ScorePanelState extends State<_ScorePanel> {
       key: const ValueKey('skill-steps'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
+        Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: FittedBox(
             fit: BoxFit.scaleDown,
@@ -1454,8 +1466,8 @@ class _ScorePanelState extends State<_ScorePanel> {
             ),
           ),
         ),
-        const SizedBox(height: 6),
-        Padding(
+        const Gap(6),
+        Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Text(
             !begun
@@ -1472,7 +1484,7 @@ class _ScorePanelState extends State<_ScorePanel> {
           ),
         ),
         if (begun && tall > 0) ...[
-          const SizedBox(height: 20),
+          const Gap(20),
           LayoutBuilder(
             builder: (context, box) => GestureDetector(
               key: const ValueKey('skill-month'),
@@ -1505,8 +1517,8 @@ class _ScorePanelState extends State<_ScorePanel> {
             ),
           ),
         ],
-        const SizedBox(height: 24),
-        Padding(
+        const Gap(24),
+        Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1525,7 +1537,7 @@ class _ScorePanelState extends State<_ScorePanel> {
                       color: p.ink,
                     ),
                   ),
-                  const SizedBox(width: 14),
+                  const Gap.across(14),
                   Expanded(
                     child: Text(
                       standing.toNext(context),
@@ -1539,7 +1551,7 @@ class _ScorePanelState extends State<_ScorePanel> {
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const Gap(12),
               _LevelLine(standing: standing, tone: tone),
             ],
           ),
@@ -1563,10 +1575,10 @@ class _LevelLine extends StatelessWidget {
       child: Row(
         children: [
           for (int i = 0; i < kScoreLevels.length; i++) ...[
-            if (i > 0) const SizedBox(width: 4),
+            if (i > 0) const Gap.across(4),
             Expanded(
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(3),
+                borderRadius: rounded(3),
                 child: SizedBox(
                   height: 6,
                   child: ColoredBox(
@@ -1785,7 +1797,7 @@ class SkillClimb extends StatelessWidget {
               if (i > 0) SizedBox(width: gap),
               Expanded(
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(math.min(7, tall * 0.18)),
+                  borderRadius: rounded(math.min(7, tall * 0.18)),
                   child: SizedBox(
                     height: tall * (0.2 + 0.8 * i / math.max(1, steps - 1)),
                     child: ColoredBox(color: i <= at ? tone : rest),
@@ -1850,7 +1862,7 @@ class _MovesPanel extends StatelessWidget {
         key: ValueKey('skill-move-${m.move.name}'),
         behavior: HitTestBehavior.opaque,
         onTap: () => onTap(m),
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(vertical: 11),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1872,7 +1884,7 @@ class _MovesPanel extends StatelessWidget {
                     ),
                   ),
                   if (n > 0) ...[
-                    const SizedBox(width: 12),
+                    const Gap.across(12),
                     Text(
                       l.answersRightOf(right, n),
                       style: AppText.body(
@@ -1885,7 +1897,7 @@ class _MovesPanel extends StatelessWidget {
                 ],
               ),
               if (m.move == blind) ...[
-                const SizedBox(height: 3),
+                const Gap(3),
                 Text(
                   l.readBlind,
                   style: AppText.body(
@@ -1895,10 +1907,10 @@ class _MovesPanel extends StatelessWidget {
                   ),
                 ),
               ],
-              const SizedBox(height: 11),
+              const Gap(11),
               // How much of it is answered right, at a glance.
               ClipRRect(
-                borderRadius: BorderRadius.circular(3),
+                borderRadius: rounded(3),
                 child: SizedBox(
                   height: 5,
                   child: ColoredBox(
@@ -1950,7 +1962,7 @@ class _Deeper extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ExcludeSemantics(child: IgnorePointer(child: cover)),
-            const SizedBox(height: 10),
+            const Gap(10),
             if (title case final String title)
               Text(
                 title,
@@ -1963,7 +1975,7 @@ class _Deeper extends StatelessWidget {
                   color: p.ink,
                 ),
               ),
-            const SizedBox(height: 3),
+            const Gap(3),
             Text(
               line,
               maxLines: 1,
@@ -1992,10 +2004,7 @@ List<Widget> _inset(List<Widget> all) => [
   for (final Widget w in all)
     w is _Bleed
         ? w
-        : Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: w,
-          ),
+        : Pad(padding: const EdgeInsets.symmetric(horizontal: 20), child: w),
 ];
 
 // ------------------------------------------------------------ every skill
@@ -2009,7 +2018,7 @@ BoxDecoration skillGround(
   final p = context.p;
   final Color tone = skill.mark(p.isDark);
   return BoxDecoration(
-    borderRadius: BorderRadius.circular(radius),
+    borderRadius: rounded(radius),
     gradient: LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
@@ -2065,10 +2074,10 @@ class SkillPlate extends StatelessWidget {
                     colors: [shade(0.34), shade(0.17)],
                   )
                 : null,
-            borderRadius: BorderRadius.circular(26),
+            borderRadius: rounded(26),
           ),
           child: LayoutBuilder(
-            builder: (context, _) => Padding(
+            builder: (context, _) => Pad(
               padding: const EdgeInsets.fromLTRB(18, 20, 14, 17),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -2095,7 +2104,7 @@ class SkillPlate extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 6),
+                  const Gap(6),
                   Text(
                     standing.score.answers > 0
                         ? '${standing.name(context)}  '
@@ -2162,11 +2171,11 @@ class SkillTile extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.all(16),
+          padding: margins(context, const EdgeInsets.all(16)),
           decoration: BoxDecoration(
             color: lined ? null : flat,
             gradient: lined ? skillLight(skill) : null,
-            borderRadius: BorderRadius.circular(26),
+            borderRadius: rounded(26),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -2195,13 +2204,13 @@ class SkillTile extends StatelessWidget {
                 ],
               ),
               if (lined)
-                Padding(
+                Pad(
                   padding: const EdgeInsets.only(top: 34),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       name,
-                      const SizedBox(height: 6),
+                      const Gap(6),
                       Text(
                         l.skillLine(skill.name),
                         style: AppText.body(
@@ -2222,7 +2231,7 @@ class SkillTile extends StatelessWidget {
                   ),
                 ),
               if (standing case final SkillStanding standing) ...[
-                const SizedBox(height: 4),
+                const Gap(4),
                 Text(
                   standing.name(context),
                   maxLines: 1,
@@ -2233,7 +2242,7 @@ class SkillTile extends StatelessWidget {
                     color: ink.withValues(alpha: 0.72),
                   ),
                 ),
-                const SizedBox(height: 12),
+                const Gap(12),
                 SkillClimb(
                   standing: standing,
                   tone: ink,

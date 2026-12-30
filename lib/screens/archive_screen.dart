@@ -7,6 +7,7 @@ import '../data/pill_bank.dart';
 import '../data/pills_repository.dart';
 import '../data/topics.dart';
 import '../models/pill.dart';
+import '../remote/knobs.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/motion.dart';
@@ -20,11 +21,20 @@ import '../widgets/hard_ring.dart';
 import '../widgets/subject_icon.dart';
 import '../widgets/web/card_thumb.dart';
 import '../l10n/dates.dart';
+import '../widgets/balanced_text.dart' show countsHeld;
 
-/// How many days back the free plan's archive goes. A week: long enough
-/// to find the card from Tuesday, short enough that the day before it is
-/// visibly behind a lock. Astute+ keeps every day.
-const int kFreeArchiveDays = 7;
+/// How many days back the free plan's archive goes (`free.archiveDays`). A
+/// week: long enough to find the card from Tuesday, short enough that the
+/// day before it is visibly behind a lock. Astute+ keeps every day.
+///
+/// Three sentences say it is a week (`paywallReadLine`, `lastSevenDays`,
+/// `archiveBeforeThisWeek`): they are changed with it, on the server.
+const RemoteNumber kFreeArchiveDays = RemoteNumber(
+  'free.archiveDays',
+  fallback: 7,
+  min: 1,
+  max: 60,
+);
 
 /// How many days [day] is before [today], counted on the calendar rather
 /// than the clock. Two midnights a week apart across a change of the
@@ -35,6 +45,15 @@ int _daysBefore(DateTime today, DateTime day) => DateTime.utc(
   today.month,
   today.day,
 ).difference(DateTime.utc(day.year, day.month, day.day)).inDays;
+
+/// Opens the reader's archive over what is there.
+Future<void> openArchive(BuildContext context, AppState app) =>
+    Navigator.of(context).push(
+      AstuteRoute<void>(
+        builder: (page) =>
+            ArchiveScreen(app: app, onBack: () => Navigator.of(page).pop()),
+      ),
+    );
 
 /// Everything the reader has seen — artboard 70e, with the search that was
 /// already here kept over it.
@@ -54,11 +73,14 @@ int _daysBefore(DateTime today, DateTime day) => DateTime.utc(
 /// On the free plan the days stop a week back, and the row after them
 /// names what is behind the lock rather than pretending the archive ends
 /// there.
-class ArchiveScreen extends StatefulWidget {
+class ArchiveScreen extends StatefulWidget implements NamedScreen {
   final AppState app;
   final VoidCallback onBack;
 
   const ArchiveScreen({super.key, required this.app, required this.onBack});
+
+  @override
+  String get screenName => 'archive';
 
   @override
   State<ArchiveScreen> createState() => _ArchiveScreenState();
@@ -132,7 +154,8 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
       final parts = key.split('-').map(int.tryParse).toList();
       if (parts.length != 3 || parts.contains(null)) continue;
       final day = DateTime(parts[0]!, parts[1]!, parts[2]!);
-      if (!widget.app.isPlus && _daysBefore(today, day) >= kFreeArchiveDays) {
+      if (!widget.app.isPlus &&
+          _daysBefore(today, day) >= kFreeArchiveDays.value) {
         continue;
       }
       out.add(day);
@@ -150,7 +173,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
       final parts = key.split('-').map(int.tryParse).toList();
       if (parts.length != 3 || parts.contains(null)) continue;
       final day = DateTime(parts[0]!, parts[1]!, parts[2]!);
-      if (_daysBefore(today, day) >= kFreeArchiveDays) hidden++;
+      if (_daysBefore(today, day) >= kFreeArchiveDays.value) hidden++;
     }
     return hidden;
   }
@@ -173,7 +196,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
+              Pad(
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -196,7 +219,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                       },
                       onChanged: (v) => setState(() => _query = v),
                     ),
-                    const SizedBox(height: 5),
+                    const Gap(5),
                     Text(
                       asking
                           ? context.l10n.results(results.length)
@@ -207,7 +230,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                         color: context.p.ink.withValues(alpha: 0.42),
                       ),
                     ),
-                    const SizedBox(height: 14),
+                    const Gap(14),
                     // Only the subjects of cards the reader has seen: a
                     // chip that opens nothing is a chip to be let down by.
                     TopicFilterRow(
@@ -224,7 +247,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                       },
                       keyPrefix: 'archive-filter',
                     ),
-                    const SizedBox(height: 14),
+                    const Gap(14),
                   ],
                 ),
               ),
@@ -236,11 +259,9 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                               child: ListView.builder(
                                 keyboardDismissBehavior:
                                     ScrollViewKeyboardDismissBehavior.onDrag,
-                                padding: const EdgeInsets.fromLTRB(
-                                  22,
-                                  6,
-                                  22,
-                                  24,
+                                padding: margins(
+                                  context,
+                                  const EdgeInsets.fromLTRB(22, 6, 22, 24),
                                 ),
                                 itemCount: results.length,
                                 itemBuilder: (context, i) => RiseIn.staggered(
@@ -250,7 +271,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                                     pill: results[i],
                                     saved: widget.app.isSaved(results[i].id),
                                     onTap: () => Navigator.of(context).push(
-                                      MaterialPageRoute(
+                                      AstuteRoute(
                                         builder: (_) => PillDetailScreen(
                                           pill: results[i],
                                           app: widget.app,
@@ -264,10 +285,13 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                             ))
                     : SoftTop(
                         child: ListView(
-                          padding: const EdgeInsets.fromLTRB(20, 10, 20, 28),
+                          padding: margins(
+                            context,
+                            const EdgeInsets.fromLTRB(20, 10, 20, 28),
+                          ),
                           children: [
                             for (final day in _days)
-                              Padding(
+                              Pad(
                                 padding: const EdgeInsets.only(bottom: 8),
                                 child: _Day(
                                   day: day,
@@ -283,7 +307,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                                         : dateKey(day);
                                   }),
                                   onOpen: (pill) => Navigator.of(context).push(
-                                    MaterialPageRoute(
+                                    AstuteRoute(
                                       builder: (_) => PillDetailScreen(
                                         pill: pill,
                                         app: widget.app,
@@ -346,15 +370,18 @@ class _Head extends StatelessWidget {
     return Row(
       children: [
         BackCircle(onPressed: onBack),
-        const SizedBox(width: 12),
+        const Gap.across(12),
         if (searching) ...[
           Expanded(
             child: Container(
               height: 38,
-              padding: const EdgeInsets.symmetric(horizontal: 13),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 13),
+              ),
               decoration: BoxDecoration(
                 color: context.p.ink.withValues(alpha: 0.07),
-                borderRadius: BorderRadius.circular(13),
+                borderRadius: rounded(13),
               ),
               child: Row(
                 children: [
@@ -363,7 +390,7 @@ class _Head extends StatelessWidget {
                     size: 16,
                     color: context.p.ink.withValues(alpha: 0.6),
                   ),
-                  const SizedBox(width: 9),
+                  const Gap.across(9),
                   Expanded(
                     child: TextField(
                       controller: controller,
@@ -392,7 +419,7 @@ class _Head extends StatelessWidget {
           GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: onCloseSearch,
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsets.only(left: 12),
               child: Text(
                 context.l10n.cancel,
@@ -431,7 +458,7 @@ class _Head extends StatelessWidget {
                 height: 38,
                 decoration: BoxDecoration(
                   color: context.p.ink.withValues(alpha: 0.07),
-                  borderRadius: BorderRadius.circular(13),
+                  borderRadius: rounded(13),
                 ),
                 alignment: Alignment.center,
                 child: Icon(
@@ -486,7 +513,7 @@ class _Day extends StatelessWidget {
         color: open
             ? context.p.ink.withValues(alpha: 0.06)
             : Colors.transparent,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: rounded(18),
       ),
       child: Column(
         children: [
@@ -496,7 +523,7 @@ class _Day extends StatelessWidget {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: onToggle,
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.fromLTRB(15, 14, 15, 14),
                 child: Row(
                   children: [
@@ -518,7 +545,7 @@ class _Day extends StatelessWidget {
                     // glance: five marks on their colours, in the order the
                     // cards came.
                     for (final pill in cards.take(5))
-                      Padding(
+                      Pad(
                         padding: const EdgeInsets.only(left: 3),
                         child: SubjectBadge(
                           subject: pill.topic,
@@ -546,12 +573,12 @@ class _Day extends StatelessWidget {
             ),
           ),
           if (open)
-            Padding(
+            Pad(
               padding: const EdgeInsets.fromLTRB(15, 0, 15, 14),
               child: Column(
                 children: [
                   for (final pill in cards)
-                    Padding(
+                    Pad(
                       padding: EdgeInsets.only(
                         bottom: pill == cards.last ? 0 : 7,
                       ),
@@ -584,17 +611,17 @@ class _DayCard extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(8),
+        padding: margins(context, const EdgeInsets.all(8)),
         decoration: BoxDecoration(
           color: context.p.panel(0.05),
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: rounded(14),
         ),
         child: Row(
           children: [
             // As tall as the question's two lines and its subject: a day
             // opened is no longer than it was when its cards were bars.
             _Small(pill: pill, height: 54),
-            const SizedBox(width: 12),
+            const Gap.across(12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -602,7 +629,7 @@ class _DayCard extends StatelessWidget {
                   // Three lines, so a long question is read whole rather
                   // than cut short with an ellipsis.
                   Text(
-                    pill.question,
+                    countsHeld(pill.question),
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: AppText.body(
@@ -612,7 +639,7 @@ class _DayCard extends StatelessWidget {
                       color: context.p.ink.withValues(alpha: 0.92),
                     ),
                   ),
-                  const SizedBox(height: 5),
+                  const Gap(5),
                   Text(
                     context.l10n.subjectOf(pill.topic),
                     style: AppText.body(
@@ -669,7 +696,7 @@ class _Small extends StatelessWidget {
           ringWidth: 1,
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(7),
+          borderRadius: rounded(7),
           child: pictured
               ? CardThumb(pill: pill, side: CardSide.back, fallback: plain)
               : plain,
@@ -695,7 +722,7 @@ class _ResultRow extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 16),
+        padding: margins(context, const EdgeInsets.symmetric(vertical: 16)),
         decoration: BoxDecoration(
           border: Border(bottom: BorderSide(color: context.p.line)),
         ),
@@ -703,13 +730,13 @@ class _ResultRow extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _Small(pill: pill, height: 58),
-            const SizedBox(width: 13),
+            const Gap.across(13),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    pill.question,
+                    countsHeld(pill.question),
                     style: AppText.body(
                       size: 15,
                       weight: FontWeight.w500,
@@ -717,7 +744,7 @@ class _ResultRow extends StatelessWidget {
                       color: context.p.ink,
                     ),
                   ),
-                  const SizedBox(height: 6),
+                  const Gap(6),
                   Text(
                     // As the card's back says it: a video by its channel,
                     // not a title that runs to a sentence.
@@ -728,7 +755,7 @@ class _ResultRow extends StatelessWidget {
               ),
             ),
             if (saved)
-              Padding(
+              Pad(
                 padding: const EdgeInsets.only(left: 10, top: 3),
                 child: Icon(
                   Icons.favorite_rounded,
@@ -750,7 +777,7 @@ class _NoResults extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.symmetric(horizontal: 40),
         child: Text(
           query.isEmpty
@@ -782,16 +809,16 @@ class _LockedDays extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.fromLTRB(15, 14, 15, 14),
+          padding: margins(context, const EdgeInsets.fromLTRB(15, 14, 15, 14)),
           // Filled like the day above it rather than outlined.
           decoration: BoxDecoration(
             color: context.p.surfaceRaised,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: rounded(18),
           ),
           child: Row(
             children: [
               Icon(Icons.lock_rounded, size: 15, color: context.p.inkFaint),
-              const SizedBox(width: 10),
+              const Gap.across(10),
               Expanded(
                 child: Text(
                   context.l10n.archiveBeforeThisWeek,

@@ -21,6 +21,7 @@
 		A57E0000000000000000B001 /* AstutWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A57E0000000000000000F001 /* AstutWidget.swift */; };
 		A57E0000000000000000B002 /* AstutWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A57E0000000000000000F002 /* AstutWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A57E0000000000000000B003 /* AstutWidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A57E0000000000000000F006 /* AstutWidgetViews.swift */; };
+		A57E0000000000000000B00C /* AstutMarks.swift in Sources */ = {isa = PBXBuildFile; fileRef = A57E0000000000000000F00C /* AstutMarks.swift */; };
 		A57E0000000000000000B004 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A57E0000000000000000F007 /* Localizable.xcstrings */; };
 		A57E0000000000000000B005 /* Fraunces.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A57E0000000000000000F008 /* Fraunces.ttf */; };
 		A57E0000000000000000B006 /* Figtree.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A57E0000000000000000F009 /* Figtree.ttf */; };
@@ -96,6 +97,7 @@
 		A57E0000000000000000F004 /* AstutWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AstutWidget.entitlements; sourceTree = "<group>"; };
 		A57E0000000000000000F005 /* AstutWidget.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = AstutWidget.xcconfig; sourceTree = "<group>"; };
 		A57E0000000000000000F006 /* AstutWidgetViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AstutWidgetViews.swift; sourceTree = "<group>"; };
+		A57E0000000000000000F00C /* AstutMarks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AstutMarks.swift; sourceTree = "<group>"; };
 		A57E0000000000000000F007 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		A57E0000000000000000F008 /* Fraunces.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = Fraunces.ttf; path = ../assets/fonts/Fraunces.ttf; sourceTree = SOURCE_ROOT; };
 		A57E0000000000000000F009 /* Figtree.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = Figtree.ttf; path = ../assets/fonts/Figtree.ttf; sourceTree = SOURCE_ROOT; };
@@ -181,6 +183,7 @@
 			children = (
 				A57E0000000000000000F001 /* AstutWidget.swift */,
 				A57E0000000000000000F006 /* AstutWidgetViews.swift */,
+				A57E0000000000000000F00C /* AstutMarks.swift */,
 				A57E0000000000000000F007 /* Localizable.xcstrings */,
 				A57E0000000000000000F008 /* Fraunces.ttf */,
 				A57E0000000000000000F009 /* Figtree.ttf */,
@@ -427,6 +430,7 @@
 			files = (
 				A57E0000000000000000B001 /* AstutWidget.swift in Sources */,
 				A57E0000000000000000B003 /* AstutWidgetViews.swift in Sources */,
+				A57E0000000000000000B00C /* AstutMarks.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

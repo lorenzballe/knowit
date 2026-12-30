@@ -73,7 +73,7 @@ class BooksCoursesBlock extends ExploreBlock with SectionLayout {
     final String page = section.get<String>('page') ?? 'learn';
     final bool there = explorePages(Remote.config).any((p) => p.id == page);
 
-    Widget under(String kind, String time, {bool free = false}) => Padding(
+    Widget under(String kind, String time, {bool free = false}) => Pad(
       padding: const EdgeInsets.only(top: 10),
       child: Text.rich(
         TextSpan(

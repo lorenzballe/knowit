@@ -717,9 +717,9 @@ class _SortSceneViewState extends State<SortSceneView>
                       child: Container(
                         height: 44,
                         alignment: Alignment.center,
-                        padding: const EdgeInsets.symmetric(horizontal: 18),
+                        padding: margins(context, const EdgeInsets.symmetric(horizontal: 18)),
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(99),
+                          borderRadius: rounded(99),
                           color: ink,
                         ),
                         child: Text(
@@ -752,7 +752,7 @@ class _SortSceneViewState extends State<SortSceneView>
           height: headH,
           child: Opacity(
             opacity: headIn,
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsets.only(bottom: 4),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -889,7 +889,7 @@ class _Paper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final r = BorderRadius.circular(20);
+    final r = rounded(20);
     // No rule round it: the slip is a slab a shade off the card, standing
     // on a darker edge like the card itself.
     final dark = ground == ink;
@@ -910,7 +910,7 @@ class _Paper extends StatelessWidget {
               ]
             : null,
       ),
-      padding: const EdgeInsets.only(bottom: 5),
+      padding: margins(context, const EdgeInsets.only(bottom: 5)),
       child: Container(
         decoration: BoxDecoration(color: face, borderRadius: r),
         child: ClipRRect(borderRadius: r, child: child),
@@ -947,7 +947,7 @@ class _Front extends StatelessWidget {
         final bool hint = !h.isFinite || h >= 150 * scale;
         final bool roomy = head;
         final strong = small.copyWith(fontWeight: FontWeight.w800, color: ink);
-        return Padding(
+        return Pad(
           padding: EdgeInsets.fromLTRB(18, roomy ? 14 : 6, 18, roomy ? 12 : 6),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -970,7 +970,7 @@ class _Front extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const Gap.across(8),
                     Text(
                       context.l10n
                           .sceneNOfM(index + 1, scene.items.length)
@@ -1027,7 +1027,7 @@ class _Front extends StatelessWidget {
                 ),
               ),
               if (hint) ...[
-                const SizedBox(height: 10),
+                const Gap(10),
                 Row(
                   children: [
                     Text('← ', style: strong.copyWith(letterSpacing: 0)),
@@ -1073,7 +1073,7 @@ class _Back extends StatelessWidget {
       weight: FontWeight.w700,
       color: ground.withValues(alpha: 0.75),
     );
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.fromLTRB(18, 12, 14, 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1129,7 +1129,7 @@ class _Back extends StatelessWidget {
                         ),
                       ),
                     ),
-                    SizedBox(height: tall ? 12 : 8),
+                    Gap(tall ? 12 : 8),
                     Text(
                       item.verdict,
                       maxLines: 3,
@@ -1184,10 +1184,10 @@ class _Stamp extends StatelessWidget {
           child: Transform.scale(
             scale: scale,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              padding: margins(context, const EdgeInsets.symmetric(horizontal: 14, vertical: 8)),
               decoration: BoxDecoration(
                 color: ink,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: rounded(12),
               ),
               child: Text(
                 text.toUpperCase(),
@@ -1296,22 +1296,22 @@ class _Tray extends StatelessWidget {
           child: Container(
             decoration: BoxDecoration(
               color: fill,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: rounded(18),
             ),
-            padding: const EdgeInsets.symmetric(horizontal: 14),
+            padding: margins(context, const EdgeInsets.symmetric(horizontal: 14)),
             child: Row(
               children: left
                   ? [
-                      if (arrows) ...[arrow, const SizedBox(width: 8)],
+                      if (arrows) ...[arrow, const Gap.across(8)],
                       label,
-                      const SizedBox(width: 8),
+                      const Gap.across(8),
                       tally,
                     ]
                   : [
                       tally,
-                      const SizedBox(width: 8),
+                      const Gap.across(8),
                       label,
-                      if (arrows) ...[const SizedBox(width: 8), arrow],
+                      if (arrows) ...[const Gap.across(8), arrow],
                     ],
             ),
           ),
@@ -1347,13 +1347,13 @@ class _Mini extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final r = BorderRadius.circular(14);
+    final r = rounded(14);
     return Container(
       decoration: BoxDecoration(
         color: Color.alphaBlend(ink.withValues(alpha: 0.3), ground),
         borderRadius: r,
       ),
-      padding: const EdgeInsets.only(bottom: 3),
+      padding: margins(context, const EdgeInsets.only(bottom: 3)),
       child: Container(
         decoration: BoxDecoration(
           color: Color.alphaBlend(ink.withValues(alpha: 0.1), ground),
@@ -1365,7 +1365,7 @@ class _Mini extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                child: Padding(
+                child: Pad(
                   padding: EdgeInsets.fromLTRB(12, textSize * 0.32, 6, 0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1413,7 +1413,7 @@ class _Mini extends StatelessWidget {
                   width: (textSize * 0.8 + 14) * mark.clamp(0.0, 1.2),
                   color: ink,
                   alignment: centred ? Alignment.center : Alignment.topCenter,
-                  padding: EdgeInsets.only(top: centred ? 0 : textSize * 0.4),
+                  padding: margins(context, EdgeInsets.only(top: centred ? 0 : textSize * 0.4)),
                   child: mark > 0.4
                       ? Transform.scale(
                           scale: mark,

@@ -98,7 +98,7 @@ class ProfileHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    return Pad(
       padding: EdgeInsets.only(top: top, bottom: bottom),
       child: Semantics(header: true, child: Eyebrow(text)),
     );
@@ -127,7 +127,7 @@ class ProfileBox extends StatelessWidget {
         children: [
           for (int i = 0; i < children.length; i++) ...[
             if (i > 0)
-              Padding(
+              Pad(
                 padding: EdgeInsetsDirectional.only(start: indent),
                 child: Container(height: 1, color: p.line),
               ),
@@ -208,7 +208,7 @@ class ProfileRow extends StatelessWidget {
     final bool showChevron = chevron && trailing == null;
     final Widget row = ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 52),
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.symmetric(horizontal: inset, vertical: 9),
         child: LayoutBuilder(
           builder: (context, box) {
@@ -243,13 +243,13 @@ class ProfileRow extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(label, style: labelStyle),
-                            const SizedBox(height: 2),
+                            const Gap(2),
                             Text(value!, style: valueStyle),
                           ],
                         ),
                 ),
                 if (value != null && beside) ...[
-                  const SizedBox(width: 12),
+                  const Gap.across(12),
                   // A value that changes (a place found, a time picked)
                   // fades from the old to the new rather than swapping.
                   SmoothSwitcher(
@@ -264,9 +264,9 @@ class ProfileRow extends StatelessWidget {
                     ),
                   ),
                 ],
-                if (trailing != null) ...[const SizedBox(width: 12), trailing!],
+                if (trailing != null) ...[const Gap.across(12), trailing!],
                 if (showChevron) ...[
-                  const SizedBox(width: 6),
+                  const Gap.across(6),
                   ProfileMark(
                     ProfileMarks.chevron,
                     size: 16,
@@ -309,7 +309,7 @@ class ProfileRowNote extends StatelessWidget {
         ProfileRow.inset +
         ProfileRow.lead * profileMarkScale(context) +
         ProfileRow.gap;
-    return Padding(
+    return Pad(
       padding: EdgeInsetsDirectional.fromSTEB(
         start,
         0,
@@ -397,16 +397,16 @@ class ShelfRow extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Text(title, style: titleStyle),
-        const SizedBox(height: 6),
+        const Gap(6),
         Row(
           // On the first line, where a hint that wraps begins.
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
+            Pad(
               padding: EdgeInsets.only(top: (15.6 * k - 15 * k) / 2),
               child: ProfileMark(mark, size: 15 * k, color: p.inkMuted),
             ),
-            const SizedBox(width: 6),
+            const Gap.across(6),
             Flexible(child: Text(count, style: countStyle)),
           ],
         ),
@@ -436,7 +436,7 @@ class ShelfRow extends StatelessWidget {
           constraints: const BoxConstraints(minHeight: artHeight),
           decoration: BoxDecoration(
             color: p.surfaceRaised,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: rounded(22),
             // Filled, never outlined: a soft lift on paper, none at night.
             boxShadow: cardLift(p),
           ),
@@ -456,7 +456,7 @@ class ShelfRow extends StatelessWidget {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Padding(
+                    Pad(
                       padding: const EdgeInsetsDirectional.fromSTEB(
                         18,
                         16,
@@ -476,16 +476,16 @@ class ShelfRow extends StatelessWidget {
               }
               return Row(
                 children: [
-                  const SizedBox(width: 18),
+                  const Gap.across(18),
                   Expanded(
-                    child: Padding(
+                    child: Pad(
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       child: words,
                     ),
                   ),
                   SizedBox(width: artWidth, height: artHeight, child: art),
                   chevron,
-                  const SizedBox(width: 14),
+                  const Gap.across(14),
                 ],
               );
             },
@@ -609,7 +609,7 @@ BoxDecoration _miniFace(BuildContext context, Color colour, bool marked) {
   final Palette p = context.p;
   return BoxDecoration(
     color: colour,
-    borderRadius: BorderRadius.circular(_miniRadius),
+    borderRadius: rounded(_miniRadius),
     border: p.isDark
         ? Border.all(color: p.surfaceRaised)
         : cardHairline(colour, p.surfaceRaised),
@@ -641,7 +641,7 @@ class _MiniCard extends StatelessWidget {
       key: ValueKey('fan-card-${pill.id}'),
       width: CardFan.cardWidth,
       height: CardFan.cardHeight,
-      padding: const EdgeInsets.all(CardFan.cardWidth * 0.11),
+      padding: margins(context, const EdgeInsets.all(CardFan.cardWidth * 0.11)),
       alignment: AlignmentDirectional.topStart,
       decoration: _miniFace(context, pill.color, marked),
       child: marked

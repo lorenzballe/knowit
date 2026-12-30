@@ -227,7 +227,7 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
           children: [
             if (FirstRunLights.kQuestions.value == 1)
               Positioned.fill(child: FirstRunLights(colors: _blooms)),
-            Padding(
+            Pad(
               padding: EdgeInsets.fromLTRB(
                 side,
                 math.max(safe.top, 12) + 4,
@@ -342,7 +342,7 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
             children: [
               for (final (int i, (int m, String subject))
                   in lengths.indexed) ...[
-                if (i > 0) const SizedBox(width: 10),
+                if (i > 0) const Gap.across(10),
                 Expanded(
                   child: _TimeChoice(
                     key: ValueKey('personal-minutes-$m'),
@@ -370,7 +370,7 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
                   child: dial,
                 ),
               ),
-              const SizedBox(height: 14),
+              const Gap(14),
               FirstRunIn(
                 delay: const Duration(milliseconds: 170),
                 child: picks,
@@ -400,7 +400,7 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
                 (ReadWhen.lunch, _Mark.coffee, l.personalWhenLunch),
                 (ReadWhen.evening, _Mark.moon, l.personalWhenEvening),
               ].indexed) ...[
-                if (i > 0) const SizedBox(width: 10),
+                if (i > 0) const Gap.across(10),
                 Expanded(
                   child: _WhenChoice(
                     key: ValueKey('personal-when-${w.name}'),
@@ -430,7 +430,7 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
                   child: Center(child: scene),
                 ),
               ),
-              const SizedBox(height: 14),
+              const Gap(14),
               FirstRunIn(
                 delay: const Duration(milliseconds: 170),
                 child: choices,
@@ -556,7 +556,7 @@ class _Dots extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         for (int i = 0; i < count; i++)
-          Padding(
+          Pad(
             padding: const EdgeInsets.symmetric(horizontal: 4),
             child: AnimatedContainer(
               duration: _ms(context, 350),
@@ -564,7 +564,7 @@ class _Dots extends StatelessWidget {
               width: i == active ? 18 : 7,
               height: 7,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: rounded(4),
                 color: context.ink(
                   i == active
                       ? 1
@@ -606,7 +606,7 @@ class _GlassBack extends StatelessWidget {
               ),
               alignment: Alignment.center,
               // Optically centred: a chevron's weight sits to its left.
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.only(right: 1.5),
                 child: SizedBox(
                   width: 16,
@@ -734,7 +734,7 @@ class _Question extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       _Title(title),
-      if (line != null) ...[const SizedBox(height: 10), _Subline(line!)],
+      if (line != null) ...[const Gap(10), _Subline(line!)],
     ],
   );
 
@@ -762,7 +762,7 @@ class _Question extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _head(small),
-                SizedBox(height: small ? 18 : 24),
+                Gap(small ? 18 : 24),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -782,7 +782,7 @@ class _Question extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _head(small),
-            SizedBox(height: small ? 18 : 24),
+            Gap(small ? 18 : 24),
             Expanded(
               child: LayoutBuilder(
                 builder: (context, area) {
@@ -792,7 +792,7 @@ class _Question extends StatelessWidget {
                   Widget tight() => SingleChildScrollView(
                     physics: const ClampingScrollPhysics(),
                     clipBehavior: Clip.none,
-                    child: Padding(
+                    child: Pad(
                       padding: EdgeInsets.only(bottom: foot),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -807,7 +807,7 @@ class _Question extends StatelessWidget {
                   );
                   if (body != null) {
                     if (room < bodyMin) return tight();
-                    return Padding(
+                    return Pad(
                       padding: EdgeInsets.only(bottom: foot),
                       child: body,
                     );
@@ -824,7 +824,7 @@ class _Question extends StatelessWidget {
                     child: SingleChildScrollView(
                       physics: const ClampingScrollPhysics(),
                       clipBehavior: Clip.none,
-                      child: Padding(
+                      child: Pad(
                         padding: EdgeInsets.only(bottom: foot),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
@@ -978,10 +978,7 @@ class _ColourCard extends StatelessWidget {
       duration: _ms(context, 360),
       curve: _spring,
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28),
-        color: colour,
-      ),
+      decoration: BoxDecoration(borderRadius: rounded(28), color: colour),
       child: child,
     ),
   );
@@ -1061,7 +1058,7 @@ class _WhyCardState extends State<_WhyCard>
                 curve: Interval(wait, 1, curve: Curves.easeOutCubic),
               ),
             ),
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsets.fromLTRB(24, 20, 20, 22),
               child: Row(
                 children: [
@@ -1082,7 +1079,7 @@ class _WhyCardState extends State<_WhyCard>
                             color: ink,
                           ),
                         ),
-                        const SizedBox(height: 8),
+                        const Gap(8),
                         BalancedText(
                           widget.line,
                           style: AppText.body(
@@ -1127,7 +1124,7 @@ class _Tick extends StatelessWidget {
     child: Container(
       width: 34,
       height: 34,
-      padding: const EdgeInsets.all(9.5),
+      padding: margins(context, const EdgeInsets.all(9.5)),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: ink,
@@ -1450,7 +1447,7 @@ class _TimeDial extends StatelessWidget {
                   ),
                   child: child,
                 ),
-                child: Padding(
+                child: Pad(
                   padding: EdgeInsets.all(d * 0.17),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -1478,7 +1475,7 @@ class _TimeDial extends StatelessWidget {
                                   ),
                                 ),
                                 if (m != null) ...[
-                                  const SizedBox(width: 10),
+                                  const Gap.across(10),
                                   Text(
                                     m.group(2)!,
                                     style: AppText.display(
@@ -1592,9 +1589,9 @@ class _TimeChoice extends StatelessWidget {
       child: AnimatedContainer(
         duration: _ms(context, 300),
         curve: _spring,
-        padding: const EdgeInsets.fromLTRB(8, 18, 8, 17),
+        padding: margins(context, const EdgeInsets.fromLTRB(8, 18, 8, 17)),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: rounded(22),
           color: picked
               ? colour
               : context.dark
@@ -1676,7 +1673,7 @@ class _NudgeScene extends StatelessWidget {
             curve: Curves.easeOutCubic,
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(30),
+              borderRadius: rounded(30),
               color: _skies[moment] ?? _skies[ReminderMoment.evening]!,
             ),
             child: Stack(
@@ -1692,7 +1689,7 @@ class _NudgeScene extends StatelessWidget {
                         CustomPaint(painter: _SkyPainter(at)),
                   ),
                 ),
-                Padding(
+                Pad(
                   padding: const EdgeInsets.fromLTRB(14, 16, 14, 14),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1727,7 +1724,7 @@ class _NudgeScene extends StatelessWidget {
                                         ),
                                   ),
                                   if (suffix.isNotEmpty) ...[
-                                    const SizedBox(width: 6),
+                                    const Gap.across(6),
                                     Text(
                                       suffix,
                                       style: AppText.display(
@@ -1772,7 +1769,7 @@ class MorningScene extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(30),
+    borderRadius: rounded(30),
     child: ColoredBox(
       color: _skies[ReminderMoment.morning]!,
       child: TweenAnimationBuilder<double>(
@@ -1958,7 +1955,7 @@ class _GlassNote extends StatelessWidget {
       color: const Color(0xFFF0F0F0),
     );
     final Widget glass = Container(
-      padding: const EdgeInsets.fromLTRB(14, 12, 17, 12),
+      padding: margins(context, const EdgeInsets.fromLTRB(14, 12, 17, 12)),
       color: const Color(0x802A2A2E),
       child: Row(
         children: [
@@ -1966,7 +1963,7 @@ class _GlassNote extends StatelessWidget {
             child: CustomPaint(
               foregroundPainter: const _GlassRim(9.5),
               child: ClipRSuperellipse(
-                borderRadius: BorderRadius.circular(9.5),
+                borderRadius: rounded(9.5),
                 child: Image.asset(
                   'assets/brand/mark-light.png',
                   width: 38,
@@ -1977,7 +1974,7 @@ class _GlassNote extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 12),
+          const Gap.across(12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1994,7 +1991,7 @@ class _GlassNote extends StatelessWidget {
                         style: system.copyWith(fontWeight: FontWeight.w600),
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const Gap.across(8),
                     Text(
                       l.notifPreNow,
                       style: system.copyWith(
@@ -2020,7 +2017,7 @@ class _GlassNote extends StatelessWidget {
     return CustomPaint(
       foregroundPainter: const _GlassRim(25),
       child: ClipRSuperellipse(
-        borderRadius: BorderRadius.circular(25),
+        borderRadius: rounded(25),
         child: BackdropFilter(
           filter: ui.ImageFilter.blur(sigmaX: 5, sigmaY: 5),
           child: glass,
@@ -2092,9 +2089,9 @@ class _WhenChoice extends StatelessWidget {
       child: AnimatedContainer(
         duration: _ms(context, 300),
         curve: _spring,
-        padding: const EdgeInsets.fromLTRB(8, 16, 8, 14),
+        padding: margins(context, const EdgeInsets.fromLTRB(8, 16, 8, 14)),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: rounded(22),
           color: picked
               ? colour
               : context.dark
@@ -2111,7 +2108,7 @@ class _WhenChoice extends StatelessWidget {
                 painter: _MarkPainter(mark, picked ? ink : colour),
               ),
             ),
-            const SizedBox(height: 10),
+            const Gap(10),
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
@@ -2126,7 +2123,7 @@ class _WhenChoice extends StatelessWidget {
                 ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
               ),
             ),
-            const SizedBox(height: 6),
+            const Gap(6),
             Text(
               title,
               textAlign: TextAlign.center,
@@ -2169,21 +2166,21 @@ class _Goal extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _Title(l.personalGoalTitle),
-        const SizedBox(height: 10),
+        const Gap(10),
         _Subline(l.personalGoalLine(minutes)),
-        SizedBox(height: small ? 14 : 22),
+        Gap(small ? 14 : 22),
         Expanded(
           child: FirstRunIn(
             delay: const Duration(milliseconds: 80),
             child: _GoalStage(goal: goal),
           ),
         ),
-        SizedBox(height: small ? 16 : 22),
+        Gap(small ? 16 : 22),
         FirstRunIn(
           delay: const Duration(milliseconds: 160),
           child: _GoalPicker(goal: goal, onPick: onPick),
         ),
-        SizedBox(height: small ? 12 : 16),
+        Gap(small ? 12 : 16),
         FirstRunIn(
           delay: const Duration(milliseconds: 220),
           child: _WhiteButton(
@@ -2365,7 +2362,7 @@ class _GoalStageState extends State<_GoalStage> with TickerProviderStateMixin {
             ),
           ),
         ),
-        const SizedBox(height: 16),
+        const Gap(16),
         AnimatedSwitcher(
           duration: swap,
           transitionBuilder: swapIn,
@@ -2390,7 +2387,7 @@ class _GoalStageState extends State<_GoalStage> with TickerProviderStateMixin {
                   color: context.ink(),
                 ),
               ),
-              const SizedBox(height: 5),
+              const Gap(5),
               Text(
                 line,
                 textAlign: TextAlign.center,
@@ -2638,7 +2635,7 @@ class _GoalPicker extends StatelessWidget {
                   height: h,
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(22),
+                      borderRadius: rounded(22),
                       color: dark ? _panel : Colors.white,
                       boxShadow: dark
                           ? null
@@ -2663,7 +2660,7 @@ class _GoalPicker extends StatelessWidget {
                   child: AnimatedContainer(
                     duration: _ms(context, 360),
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(17),
+                      borderRadius: rounded(17),
                       color: heat,
                     ),
                   ),
@@ -2714,12 +2711,15 @@ class _GoalPicker extends StatelessWidget {
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 7,
-                            vertical: 2.5,
+                          padding: margins(
+                            context,
+                            const EdgeInsets.symmetric(
+                              horizontal: 7,
+                              vertical: 2.5,
+                            ),
                           ),
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: rounded(10),
                             color: dark
                                 ? Colors.white
                                 : const Color(0xFF131316),
@@ -2789,18 +2789,21 @@ class _WhiteButtonState extends State<_WhiteButton> {
             duration: const Duration(milliseconds: 120),
             child: Container(
               constraints: const BoxConstraints(minHeight: 58),
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+              ),
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: context.p.inverse,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: rounded(18),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (widget.leading != null) ...[
                     widget.leading!,
-                    const SizedBox(width: 9),
+                    const Gap.across(9),
                   ],
                   Flexible(
                     child: Text(

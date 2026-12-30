@@ -6,7 +6,7 @@
   "kind": "read",
   "difficulty": "easy",
   "principle": "none",
-  "question": "One dog year is worth seven human years, people say. Which of these animal sayings are myths, and which are true?",
+  "question": "One dog year is worth seven human years, people say. What does that rule get wrong?",
   "answer": "The dog rule fails because the ratio changes with age. Comparing chemical marks on DNA that shift with ageing in Labradors and people, Wang's team matched a one-year-old dog to a human of about 31, a four-year-old to about 53, and a twelve-year-old to about 71. Dogs race through youth, then slow down.",
   "move": "A single conversion factor hides how a rate changes over time.",
   "ask": "Which rule of thumb am I applying the same way at every stage, when the rate actually changes?",

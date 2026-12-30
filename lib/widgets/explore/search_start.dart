@@ -138,11 +138,11 @@ class SearchStart extends StatelessWidget {
     final bool bySkill = skills.isNotEmpty && onSkill != null;
     return ListView(
       key: const ValueKey('search-start'),
-      padding: const EdgeInsets.fromLTRB(20, 6, 20, 120),
+      padding: margins(context, const EdgeInsets.fromLTRB(20, 6, 20, 120)),
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       children: [
         if (nothing case final String said)
-          Padding(
+          Pad(
             padding: const EdgeInsets.only(top: 6, bottom: 24),
             child: Text(
               said,
@@ -168,7 +168,7 @@ class SearchStart extends StatelessWidget {
                 ),
             ],
           ),
-          const SizedBox(height: 24),
+          const Gap(24),
         ],
         _Label(bySkill ? l.skillsHubTitle : l.searchByNeed),
         LayoutBuilder(
@@ -202,7 +202,7 @@ class SearchStart extends StatelessWidget {
             );
           },
         ),
-        const SizedBox(height: 24),
+        const Gap(24),
         _Label(l.searchByKind),
         Wrap(
           spacing: 8,
@@ -227,7 +227,7 @@ class _Label extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) => Pad(
     padding: const EdgeInsets.only(bottom: 10),
     child: Semantics(
       header: true,
@@ -261,7 +261,7 @@ class _Chip extends StatelessWidget {
       child: InkWell(
         customBorder: const StadiumBorder(),
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
           child: Text(
             label,
@@ -289,13 +289,13 @@ class _SkillDoor extends StatelessWidget {
     final Palette p = context.p;
     return Material(
       color: p.surfaceRaised,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: rounded(16),
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: rounded(16),
         onTap: onTap,
         child: SizedBox(
           height: 64 * MediaQuery.textScalerOf(context).scale(10) / 10,
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.symmetric(horizontal: 14),
             child: Row(
               children: [
@@ -303,7 +303,7 @@ class _SkillDoor extends StatelessWidget {
                   size: const Size.square(22),
                   painter: SkillGlyph(skill, skill.mark(p.isDark)),
                 ),
-                const SizedBox(width: 11),
+                const Gap.across(11),
                 Expanded(
                   child: FitText(
                     context.l10n.skillName(skill.name),
@@ -340,11 +340,11 @@ class _Need extends StatelessWidget {
     final Palette p = context.p;
     return Material(
       color: p.surfaceRaised,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: rounded(16),
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: rounded(16),
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.fromLTRB(14, 13, 12, 13),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -352,11 +352,11 @@ class _Need extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Padding(
+                  Pad(
                     padding: const EdgeInsets.only(top: 1),
                     child: Icon(goalIcon(area), size: 17, color: goalHue(area)),
                   ),
-                  const SizedBox(width: 8),
+                  const Gap.across(8),
                   // Whole words, a point or two smaller where one would not
                   // fit the half of a small phone: a name broken inside a
                   // word ("Alltagsentschei / dungen") reads as a fault.
@@ -376,7 +376,7 @@ class _Need extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 6),
+              const Gap(6),
               // The whole line, never cut short with three dots: in German
               // it takes a fourth line on a small phone.
               Text(

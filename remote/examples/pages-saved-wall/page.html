@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Saved, as a wall</title>
+<!-- A screen of the app redone from the server: copy the folder to remote/pages/saved-wall/ and say
+     "screens": {"saved": {"page": "saved-wall"}} in remote/style.json. It asks the app for the reader's saved cards
+     and the subjects, and a tap opens the card itself, in the app. Its colours are the app's. -->
+<link rel="stylesheet" href="kit/fonts.css">
+<style>
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+  html { background: var(--app-surface, #000); }
+  body { color: var(--app-ink, #F2F1EC); font: 400 calc(15px * var(--app-text, 1))/1.4 Figtree, system-ui, sans-serif; padding: calc(var(--top, 0px) + 10px) 16px calc(var(--bottom, 0px) + 28px); }
+  header { padding: 0 8px 18px; }
+  h1 { font: 600 40px/1.04 Fraunces, serif; letter-spacing: -.022em; }
+  header p { margin-top: 6px; color: var(--app-muted, #9E9EA6); }
+  nav { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px 18px; padding: 0 16px; scrollbar-width: none; }
+  nav::-webkit-scrollbar { display: none; }
+  nav button { flex: none; height: 44px; padding: 0 17px; border-radius: 99px; border: 1px solid var(--app-line-strong, #303038); background: none; color: inherit; font: 600 calc(15px * var(--app-text, 1))/1 Figtree, system-ui, sans-serif; }
+  nav button[aria-pressed="true"] { border-color: transparent; background: var(--own, var(--app-inverse)); color: var(--on, var(--app-on-inverse)); }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+  .column { display: grid; gap: 10px; min-width: 0; }
+  .card { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; width: 100%; min-height: 168px; padding: 18px 16px 16px; border: 0; border-radius: 20px; text-align: left; background: var(--own); color: var(--on); }
+  .card b { font: 600 clamp(17px, 5.1vw, 20px)/1.14 Fraunces, serif; letter-spacing: -.014em; overflow-wrap: anywhere; }
+  .card.first { grid-column: 1 / -1; min-height: 232px; padding: 24px 22px 20px; }
+  .card.first b { font-size: clamp(27px, 8vw, 31px); line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+  .card span { display: flex; align-items: center; gap: 8px; font: 600 13px/1 Figtree, system-ui, sans-serif; }
+  .card svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .none { grid-column: 1 / -1; padding: 22vh 8px 0; text-align: center; color: var(--app-muted, #9E9EA6); }
+  .none b { display: block; margin-bottom: 8px; font: 600 26px/1.15 Fraunces, serif; color: var(--app-ink, #F2F1EC); }
+</style>
+<header><h1 id="title"></h1><p id="count"></p></header>
+<nav id="only" hidden></nav>
+<main id="wall"></main>
+<script>
+(() => {
+  const env = Astute.env, root = document.documentElement, $ = id => document.getElementById(id);
+  const SAID = {
+    en: {title: 'Saved', all: 'All', cards: n => n === 1 ? '1 card' : `${n} cards`, none: 'Nothing here yet', how: 'Keep a card from its page, and it hangs here.'},
+    it: {title: 'Salvate', all: 'Tutte', cards: n => n === 1 ? '1 carta' : `${n} carte`, none: 'Ancora niente', how: 'Salva una carta dalla sua pagina, e la trovi qui.'}
+  };
+  const say = SAID[env.lang] || SAID.en;
+  let cards = [], subjects = new Map(), only = null;
+
+  function dress() {
+    root.dataset.theme = env.theme;
+    root.style.setProperty('--top', env.safe.top + 'px');
+    root.style.setProperty('--bottom', env.safe.bottom + 'px');
+  }
+
+  // A tap opens the card, with the others of the wall behind it.
+  function tile(card, at, shown) {
+    const own = subjects.get(card.subject) || {name: '', mark: ''}, b = document.createElement('button');
+    b.type = 'button';
+    b.className = at ? 'card' : 'card first';
+    b.style.setProperty('--own', card.colour);
+    b.style.setProperty('--on', card.onColour);
+    b.innerHTML = '<b></b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><i></i></span>';
+    b.querySelector('b').textContent = card.question;
+    b.querySelector('path').setAttribute('d', own.mark);
+    b.querySelector('i').textContent = own.name;
+    b.querySelector('i').style.fontStyle = 'normal';
+    b.addEventListener('click', () => { Astute.haptic('light'); Astute.go('cards', shown.map(c => c.id), {at, title: say.title}); });
+    return b;
+  }
+
+  // The newest first and largest, the others in two columns, each to the shorter one.
+  function hang() {
+    const wall = $('wall'), shown = cards.filter(c => !only || c.subject === only);
+    wall.textContent = '';
+    $('count').textContent = shown.length ? say.cards(shown.length) : '';
+    if (!shown.length) {
+      const none = document.createElement('p'), b = document.createElement('b');
+      none.className = 'none';
+      b.textContent = say.none;
+      none.append(b, say.how);
+      wall.append(none);
+      return;
+    }
+    wall.append(tile(shown[0], 0, shown));
+    const columns = [0, 1].map(() => { const c = document.createElement('div'); c.className = 'column'; wall.append(c); return c; });
+    shown.slice(1).forEach((c, i) => columns[columns[0].offsetHeight <= columns[1].offsetHeight ? 0 : 1].append(tile(c, i + 1, shown)));
+  }
+
+  function filters() {
+    const there = [...new Set(cards.map(c => c.subject))], nav = $('only');
+    nav.hidden = there.length < 2;
+    nav.textContent = '';
+    [null, ...there].forEach(id => {
+      const b = document.createElement('button'), own = subjects.get(id);
+      b.type = 'button';
+      b.textContent = id ? (own ? own.name : id) : say.all;
+      b.setAttribute('aria-pressed', String(id === only));
+      if (own) { b.style.setProperty('--own', own.colour); b.style.setProperty('--on', own.onColour); }
+      b.addEventListener('click', () => { only = id; [...nav.children].forEach(x => x.setAttribute('aria-pressed', String(x === b))); hang(); });
+      nav.append(b);
+    });
+  }
+
+  dress();
+  Astute.on(m => { if (m.t === 'env') dress(); });
+  $('title').textContent = say.title;
+  Promise.all([
+    Astute.get('cards', {of: 'saved', count: 60}), Astute.get('subjects'),
+    ...['600 31px Fraunces', '400 15px Figtree', '600 15px Figtree'].map(f => document.fonts.load(f, 'Aa').catch(() => {}))
+  ]).then(([kept, all]) => {
+    cards = kept || [];
+    subjects = new Map((all || []).map(s => [s.id, s]));
+    filters();
+    hang();
+    requestAnimationFrame(() => Astute.ready());
+  });
+})();
+</script>
+</html>

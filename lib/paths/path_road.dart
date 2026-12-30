@@ -343,7 +343,7 @@ class _PathSceneState extends State<PathScene>
         return SizedBox.fromSize(
           size: size,
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: rounded(28),
             child: _scene(context, size),
           ),
         );
@@ -738,7 +738,7 @@ String nextLine(
       l.nextStep
     else
       l.goalStart,
-    if (step is LessonsStep) l.coverCourseLabel,
+    if (step is LessonsStep || step is ActStep) stepKind(context, step),
     if (step is CheckStep)
       l.pathQuestionsCount(reader.of(step))
     else if (begun)
@@ -747,7 +747,10 @@ String nextLine(
           : l.pathReadOf(read, reader.of(step))
     else
       l.minutesLabel(step.minutes),
-    if (!begun && !reader.app.isPlus && step is CardsStep && path.isFree(step))
+    if (!begun &&
+        !reader.app.isPlus &&
+        (step is CardsStep || step is ActStep) &&
+        path.isFree(step))
       l.pathFreeTag,
   ].join(' · ');
 }
@@ -837,7 +840,7 @@ class _Onward extends StatelessWidget {
       padding: _pad,
       decoration: BoxDecoration(
         color: kRoadPaper,
-        borderRadius: BorderRadius.circular(19),
+        borderRadius: rounded(19),
         boxShadow: const [
           BoxShadow(
             color: Color(0x59000000),
@@ -860,7 +863,7 @@ class _Onward extends StatelessWidget {
                   style: _line,
                 ),
                 if (title != null) ...[
-                  const SizedBox(height: 3),
+                  const Gap(3),
                   Text(
                     title!,
                     maxLines: 2,

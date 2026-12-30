@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:astuto/l10n/app_localizations.dart';
+import 'package:astuto/remote/gate.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/profile_screen.dart';
 import 'package:astuto/state/app_state.dart';
@@ -143,5 +144,39 @@ void main() {
       findsNothing,
     );
     expect(_at(tester, 'ACCOUNT'), isNotNull);
+  });
+
+  testWidgets('a newer version waits in a row behind the gear, until this '
+      'phone has it', (tester) async {
+    final int before = Remote.build;
+    addTearDown(() {
+      Remote.build = before;
+      UpdateGate.resetForTest();
+    });
+    Remote.adopt(
+      RemoteConfig.parse(
+        jsonEncode({
+          'schema': 1,
+          'hash': 'a-newer-build',
+          'app': {
+            'flags': {},
+            'tunables': {},
+            'gate': {
+              'suggestBuild': {'android': 8, 'ios': 8},
+            },
+          },
+        }),
+      ),
+    );
+    Remote.build = 7;
+    await _show(tester);
+    await openProfileSettings(tester);
+    expect(find.byKey(const ValueKey('update-row')), findsOneWidget);
+
+    Remote.build = 8;
+    await tester.pumpWidget(const SizedBox.shrink());
+    await _show(tester);
+    await openProfileSettings(tester);
+    expect(find.byKey(const ValueKey('update-row')), findsNothing);
   });
 }

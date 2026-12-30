@@ -1,325 +1,321 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Today's five in their colours, in the order they are read: a card read
-     is solid with a tick, a card still to read is its colour, faint, with
-     a ring. Each tile has an id of its own, so each opens its own card. -->
+<!-- Today's five in their colours: the row that says how far the day has got
+     over five small cards side by side, each with its subject's mark, or,
+     where the widget is tall enough, one above the other, each with its
+     question. The row and the questions are pictures the app draws in its
+     own typefaces (Sheet.kt); a card's ground and ring are images, so the
+     provider can tint them with its colour. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/five_root"
+    android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:importantForAccessibility="no"
         android:scaleType="fitXY"
-        android:src="@drawable/widget_plain_night"
-        android:contentDescription="@null" />
+        android:src="@drawable/widget_plain_night" />
+
+    <ImageView
+        android:id="@+id/five_message"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitStart"
+        android:visibility="gone" />
 
     <LinearLayout
+        android:id="@+id/five_small"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="16dp"
+        android:visibility="gone">
 
-        <LinearLayout
+        <ImageView
+            android:id="@+id/five_head"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <TextView
-                android:id="@+id/five_title"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="ASTUTE"
-                android:textColor="#9EF2F1EC"
-                android:textSize="10sp"
-                android:letterSpacing="0.15"
-                android:textStyle="bold"
-                android:maxLines="1"
-                android:ellipsize="end" />
-
-            <TextView
-                android:id="@+id/five_count"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text=""
-                android:textColor="#F2F1EC"
-                android:textSize="17sp"
-                android:fontFamily="serif"
-                android:textStyle="bold" />
-        </LinearLayout>
+            android:adjustViewBounds="true" />
 
         <LinearLayout
-            android:id="@+id/five_row"
             android:layout_width="match_parent"
             android:layout_height="0dp"
+            android:layout_marginTop="11dp"
             android:layout_weight="1"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="10dp"
             android:orientation="horizontal">
-
             <FrameLayout
                 android:id="@+id/five_tile_0"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_marginStart="0dp"
-                android:layout_marginEnd="3.5dp">
+                android:layout_weight="1">
 
                 <ImageView
                     android:id="@+id/five_fill_0"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
                     android:scaleType="fitXY"
-                    android:src="@drawable/tile_fill"
-                    android:contentDescription="@null" />
+                    android:src="@drawable/tile_fill" />
 
                 <ImageView
                     android:id="@+id/five_ring_0"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
                     android:scaleType="fitXY"
-                    android:src="@drawable/tile_ring"
-                    android:contentDescription="@null" />
+                    android:src="@drawable/tile_ring" />
 
-                <TextView
+                <FrameLayout
+                    android:id="@+id/five_box_0"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <ImageView
+                        android:id="@+id/five_mark_0"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no" />
+                </FrameLayout>
+
+                <ImageView
                     android:id="@+id/five_check_0"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="top|end"
-                    android:padding="7dp"
-                    android:text="✓"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/five_label_0"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="bottom|start"
-                    android:paddingStart="7dp"
-                    android:paddingEnd="4dp"
-                    android:paddingBottom="8dp"
-                    android:text=""
-                    android:textSize="7.5sp"
-                    android:letterSpacing="0.05"
-                    android:textStyle="bold"
-                    android:maxLines="1"
-                    android:ellipsize="end" />
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:layout_marginBottom="11dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/mark_check" />
             </FrameLayout>
 
             <FrameLayout
                 android:id="@+id/five_tile_1"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_marginStart="3.5dp"
-                android:layout_marginEnd="3.5dp">
+                android:layout_marginStart="7dp"
+                android:layout_weight="1">
 
                 <ImageView
                     android:id="@+id/five_fill_1"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
                     android:scaleType="fitXY"
-                    android:src="@drawable/tile_fill"
-                    android:contentDescription="@null" />
+                    android:src="@drawable/tile_fill" />
 
                 <ImageView
                     android:id="@+id/five_ring_1"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
                     android:scaleType="fitXY"
-                    android:src="@drawable/tile_ring"
-                    android:contentDescription="@null" />
+                    android:src="@drawable/tile_ring" />
 
-                <TextView
+                <FrameLayout
+                    android:id="@+id/five_box_1"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <ImageView
+                        android:id="@+id/five_mark_1"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no" />
+                </FrameLayout>
+
+                <ImageView
                     android:id="@+id/five_check_1"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="top|end"
-                    android:padding="7dp"
-                    android:text="✓"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/five_label_1"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="bottom|start"
-                    android:paddingStart="7dp"
-                    android:paddingEnd="4dp"
-                    android:paddingBottom="8dp"
-                    android:text=""
-                    android:textSize="7.5sp"
-                    android:letterSpacing="0.05"
-                    android:textStyle="bold"
-                    android:maxLines="1"
-                    android:ellipsize="end" />
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:layout_marginBottom="11dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/mark_check" />
             </FrameLayout>
 
             <FrameLayout
                 android:id="@+id/five_tile_2"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_marginStart="3.5dp"
-                android:layout_marginEnd="3.5dp">
+                android:layout_marginStart="7dp"
+                android:layout_weight="1">
 
                 <ImageView
                     android:id="@+id/five_fill_2"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
                     android:scaleType="fitXY"
-                    android:src="@drawable/tile_fill"
-                    android:contentDescription="@null" />
+                    android:src="@drawable/tile_fill" />
 
                 <ImageView
                     android:id="@+id/five_ring_2"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
                     android:scaleType="fitXY"
-                    android:src="@drawable/tile_ring"
-                    android:contentDescription="@null" />
+                    android:src="@drawable/tile_ring" />
 
-                <TextView
+                <FrameLayout
+                    android:id="@+id/five_box_2"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <ImageView
+                        android:id="@+id/five_mark_2"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no" />
+                </FrameLayout>
+
+                <ImageView
                     android:id="@+id/five_check_2"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="top|end"
-                    android:padding="7dp"
-                    android:text="✓"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/five_label_2"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="bottom|start"
-                    android:paddingStart="7dp"
-                    android:paddingEnd="4dp"
-                    android:paddingBottom="8dp"
-                    android:text=""
-                    android:textSize="7.5sp"
-                    android:letterSpacing="0.05"
-                    android:textStyle="bold"
-                    android:maxLines="1"
-                    android:ellipsize="end" />
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:layout_marginBottom="11dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/mark_check" />
             </FrameLayout>
 
             <FrameLayout
                 android:id="@+id/five_tile_3"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_marginStart="3.5dp"
-                android:layout_marginEnd="3.5dp">
+                android:layout_marginStart="7dp"
+                android:layout_weight="1">
 
                 <ImageView
                     android:id="@+id/five_fill_3"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
                     android:scaleType="fitXY"
-                    android:src="@drawable/tile_fill"
-                    android:contentDescription="@null" />
+                    android:src="@drawable/tile_fill" />
 
                 <ImageView
                     android:id="@+id/five_ring_3"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
                     android:scaleType="fitXY"
-                    android:src="@drawable/tile_ring"
-                    android:contentDescription="@null" />
+                    android:src="@drawable/tile_ring" />
 
-                <TextView
+                <FrameLayout
+                    android:id="@+id/five_box_3"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <ImageView
+                        android:id="@+id/five_mark_3"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no" />
+                </FrameLayout>
+
+                <ImageView
                     android:id="@+id/five_check_3"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="top|end"
-                    android:padding="7dp"
-                    android:text="✓"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/five_label_3"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="bottom|start"
-                    android:paddingStart="7dp"
-                    android:paddingEnd="4dp"
-                    android:paddingBottom="8dp"
-                    android:text=""
-                    android:textSize="7.5sp"
-                    android:letterSpacing="0.05"
-                    android:textStyle="bold"
-                    android:maxLines="1"
-                    android:ellipsize="end" />
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:layout_marginBottom="11dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/mark_check" />
             </FrameLayout>
 
             <FrameLayout
                 android:id="@+id/five_tile_4"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_marginStart="3.5dp"
-                android:layout_marginEnd="0dp">
+                android:layout_marginStart="7dp"
+                android:layout_weight="1">
 
                 <ImageView
                     android:id="@+id/five_fill_4"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
                     android:scaleType="fitXY"
-                    android:src="@drawable/tile_fill"
-                    android:contentDescription="@null" />
+                    android:src="@drawable/tile_fill" />
 
                 <ImageView
                     android:id="@+id/five_ring_4"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
                     android:scaleType="fitXY"
-                    android:src="@drawable/tile_ring"
-                    android:contentDescription="@null" />
+                    android:src="@drawable/tile_ring" />
 
-                <TextView
+                <FrameLayout
+                    android:id="@+id/five_box_4"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <ImageView
+                        android:id="@+id/five_mark_4"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no" />
+                </FrameLayout>
+
+                <ImageView
                     android:id="@+id/five_check_4"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="top|end"
-                    android:padding="7dp"
-                    android:text="✓"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/five_label_4"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="bottom|start"
-                    android:paddingStart="7dp"
-                    android:paddingEnd="4dp"
-                    android:paddingBottom="8dp"
-                    android:text=""
-                    android:textSize="7.5sp"
-                    android:letterSpacing="0.05"
-                    android:textStyle="bold"
-                    android:maxLines="1"
-                    android:ellipsize="end" />
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:layout_marginBottom="11dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/mark_check" />
             </FrameLayout>
-
         </LinearLayout>
+    </LinearLayout>
 
-        <TextView
-            android:id="@+id/five_line"
+    <LinearLayout
+        android:id="@+id/five_large"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/five_top"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text=""
-            android:textColor="#C7F2F1EC"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            android:maxLines="1"
-            android:ellipsize="end" />
+            android:adjustViewBounds="true" />
+
+        <ImageView
+            android:id="@+id/five_row_0"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true" />
+
+        <ImageView
+            android:id="@+id/five_row_1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true" />
+
+        <ImageView
+            android:id="@+id/five_row_2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true" />
+
+        <ImageView
+            android:id="@+id/five_row_3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true" />
+
+        <ImageView
+            android:id="@+id/five_row_4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true" />
     </LinearLayout>
 </FrameLayout>

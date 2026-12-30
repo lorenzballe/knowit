@@ -62,7 +62,7 @@ class ConsentAnswers extends StatelessWidget {
               onTap: () => onAnswer(false),
             ),
           ),
-          const SizedBox(width: 10),
+          const Gap.across(10),
           Expanded(
             child: _Answer(
               key: const ValueKey('consent-yes'),
@@ -101,11 +101,14 @@ class _Answer extends StatelessWidget {
         onTap: onTap,
         child: Container(
           constraints: const BoxConstraints(minHeight: 44),
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          padding: margins(
+            context,
+            const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          ),
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: ink.withValues(alpha: onDark ? 0.12 : 0.06),
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: rounded(14),
             border: Border.all(color: ink.withValues(alpha: 0.16)),
           ),
           child: Text(

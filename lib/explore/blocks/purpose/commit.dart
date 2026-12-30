@@ -50,13 +50,13 @@ class CommitNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Container(
-        padding: const EdgeInsets.fromLTRB(14, 13, 14, 13),
+        padding: margins(context, const EdgeInsets.fromLTRB(14, 13, 14, 13)),
         decoration: BoxDecoration(
           color: context.p.ink.withValues(alpha: 0.06),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: rounded(16),
         ),
         child: Row(
           children: [
@@ -66,7 +66,7 @@ class CommitNote extends StatelessWidget {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: context.p.inverse,
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: rounded(10),
               ),
               child: PurposeGlyph(
                 Glyphs.lock,
@@ -74,7 +74,7 @@ class CommitNote extends StatelessWidget {
                 color: context.p.onInverse,
               ),
             ),
-            const SizedBox(width: 12),
+            const Gap.across(12),
             Expanded(
               child: Text(
                 text,
@@ -270,7 +270,7 @@ class _CommitTileState extends State<CommitTile> {
       child: Container(
         width: widget.size.width,
         height: widget.size.height,
-        padding: const EdgeInsets.all(16),
+        padding: margins(context, const EdgeInsets.all(16)),
         decoration: cardFace(context, p.color, radius: 22),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -280,7 +280,7 @@ class _CommitTileState extends State<CommitTile> {
               trailing: widget.read ? ReadMark(pill: p) : null,
             ),
             Expanded(
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.only(top: 10, bottom: 10),
                 child: CardQuestion(
                   text: p.question,
@@ -293,7 +293,7 @@ class _CommitTileState extends State<CommitTile> {
               ),
             ),
             if (verdict != null)
-              Padding(
+              Pad(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Text(
                   verdict,
@@ -359,7 +359,7 @@ class _CommitTileState extends State<CommitTile> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (int i = 0; i < sides.length; i++) ...[
-            if (i > 0) const SizedBox(width: 6),
+            if (i > 0) const Gap.across(6),
             Expanded(
               child: _AnswerButton(
                 key: ValueKey('commit-${p.id}-${sides[i].$2}'),
@@ -396,7 +396,7 @@ class _CommitTileState extends State<CommitTile> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (int k = 0; k < c.options.length; k++) ...[
-          if (k > 0) const SizedBox(height: 5),
+          if (k > 0) const Gap(5),
           _AnswerButton(
             key: ValueKey('commit-${p.id}-$k'),
             pill: p,
@@ -504,11 +504,14 @@ class _AnswerButton extends StatelessWidget {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 220),
             constraints: BoxConstraints(minHeight: height),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+            ),
             alignment: centred ? Alignment.center : Alignment.centerLeft,
             decoration: BoxDecoration(
               color: solid ? p.ink : fillOn(p),
-              borderRadius: BorderRadius.circular(radius),
+              borderRadius: rounded(radius),
               border: Border.all(
                 color: p.ink.withValues(alpha: ringed ? 1 : 0),
                 width: 1.5,

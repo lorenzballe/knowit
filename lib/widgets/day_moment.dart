@@ -121,7 +121,7 @@ String _caps(BuildContext context, String text) =>
     : text.toUpperCase();
 
 /// C: the day closed on a screen of its own. See the library's own words.
-class DayMoment extends StatefulWidget {
+class DayMoment extends StatefulWidget implements NamedScreen {
   const DayMoment({super.key, required this.app, this.preview = false});
 
   final AppState app;
@@ -133,7 +133,7 @@ class DayMoment extends StatefulWidget {
   /// The moment as it rises: a fade from the shelf; for a reader who asked
   /// for less motion, there at once.
   static Route<void> route(AppState app, {bool preview = false}) =>
-      PageRouteBuilder<void>(
+      AstuteRouteBuilder<void>(
         fullscreenDialog: true,
         transitionDuration: const Duration(milliseconds: 600),
         reverseTransitionDuration: const Duration(milliseconds: 280),
@@ -150,6 +150,9 @@ class DayMoment extends StatefulWidget {
                 child: child,
               ),
       );
+
+  @override
+  String get screenName => 'day moment';
 
   @override
   State<DayMoment> createState() => _DayMomentState();
@@ -214,7 +217,7 @@ class _DayMomentState extends State<DayMoment> {
       key: const ValueKey('day-moment'),
       backgroundColor: Colors.black,
       body: SafeArea(
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -228,7 +231,7 @@ class _DayMomentState extends State<DayMoment> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const SizedBox(height: 20),
+                    const Gap(20),
                     // Which day, and that it is done: the name the shelf
                     // heads itself with, over a line in the display face.
                     RiseIn(
@@ -247,7 +250,7 @@ class _DayMomentState extends State<DayMoment> {
                               color: p.inkMuted,
                             ),
                           ),
-                          const SizedBox(height: 10),
+                          const Gap(10),
                           Semantics(
                             header: true,
                             child: FitText(
@@ -269,7 +272,7 @@ class _DayMomentState extends State<DayMoment> {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 24),
+                    const Gap(24),
                     // The picture as it will be sent, as large as the room
                     // allows: what a friend gets, before anything is sent.
                     Flexible(
@@ -286,7 +289,7 @@ class _DayMomentState extends State<DayMoment> {
                   ],
                 ),
               ),
-              const SizedBox(height: 24),
+              const Gap(24),
               SheetActions(
                 primaryKey: const ValueKey('day-moment-send'),
                 primary: _busy ? l.rendering : l.shareDayTitle,
@@ -362,11 +365,14 @@ class _DayCardState extends State<DayCard> {
         color: p.surfaceRaised,
         // The deck's corner at the shelf's scale, and a hairline: a card of
         // the page's own near-black would otherwise have no edge at night.
-        borderRadius: BorderRadius.circular(34 * s),
+        borderRadius: rounded(34 * s),
         border: Border.all(color: p.line),
         boxShadow: cardLift(p),
       ),
-      padding: EdgeInsets.fromLTRB(22 * s, 22 * s, 22 * s, 18 * s),
+      padding: margins(
+        context,
+        EdgeInsets.fromLTRB(22 * s, 22 * s, 22 * s, 18 * s),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

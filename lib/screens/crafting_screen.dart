@@ -4,16 +4,25 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../data/topics.dart';
 import '../l10n/l10n.dart';
 import '../remote/knobs.dart';
 import '../theme.dart';
 import '../widgets/balanced_text.dart';
 import '../widgets/magic_edge.dart';
+import '../widgets/subject_icon.dart';
 
 /// Between the last question and the first card: one line in the middle of
 /// an empty screen, and a light that rises from where the reader's thumb just
 /// was, runs up both sides and closes round the edge while the first five are
 /// chosen (the owner's picture, 28 December 2026).
+///
+/// It is here because something is being done here: the five are chosen from
+/// what the reader has just said, so the subjects they picked stand under the
+/// line. The whole edge is one colour at a time and turns through the rainbow
+/// (the owner, 29 December 2026), and each subject lights as its own colour
+/// goes by. Nowhere else in the app, and not on the site: a light round the
+/// edge that waits for nothing is only decoration.
 ///
 /// The first run is black from end to end and the app may be paper: on paper
 /// the light first sweeps the black away, the new ground right behind it, so
@@ -23,10 +32,17 @@ import '../widgets/magic_edge.dart';
 /// ([CraftingLight]), so a camera can ask for any instant. A tap lets go of it
 /// early; with motion off it is a still light and a short wait.
 class CraftingScreen extends StatefulWidget {
-  const CraftingScreen({super.key, required this.onDone});
+  const CraftingScreen({
+    super.key,
+    required this.onDone,
+    this.subjects = const [],
+  });
 
   /// Called once, when the light has let go.
   final VoidCallback onDone;
+
+  /// The subjects the first five are chosen from, by key.
+  final List<String> subjects;
 
   /// How long it all takes, in thousandths of a second; 0 leaves it out.
   static const RemoteNumber kMs = RemoteNumber(
@@ -44,12 +60,30 @@ class CraftingScreen extends StatefulWidget {
     max: 300,
   );
 
-  /// 0: blue, as in the picture; 1: the app's whole spectrum.
+  /// 0: blue, as in the picture; 1: the app's whole spectrum, running round
+  /// the edge; 2: one colour at a time, the whole edge turning through it.
   static const RemoteNumber kLook = RemoteNumber(
     'onboarding.magicLook',
-    fallback: 0,
+    fallback: 2,
     min: 0,
-    max: 1,
+    max: 2,
+  );
+
+  /// How many times that one colour goes round the rainbow while the light is
+  /// up, in hundredths.
+  static const RemoteNumber kTurns = RemoteNumber(
+    'onboarding.magicTurns',
+    fallback: 100,
+    min: 0,
+    max: 400,
+  );
+
+  /// How many of the reader's subjects stand under the line; 0 for none.
+  static const RemoteNumber kSubjects = RemoteNumber(
+    'onboarding.magicSubjects',
+    fallback: 12,
+    min: 0,
+    max: 21,
   );
 
   /// Whether it stands between the questions and the first card at all.
@@ -127,6 +161,7 @@ class _CraftingScreenState extends State<CraftingScreen>
           at: _c,
           seconds: (_c.duration?.inMilliseconds ?? 0) / 1000,
           still: _still,
+          subjects: widget.subjects,
         ),
       ),
     ),
@@ -140,9 +175,13 @@ class CraftingLight extends StatelessWidget {
     required this.at,
     required this.seconds,
     this.still = false,
+    this.subjects = const [],
   });
 
   final Animation<double> at;
+
+  /// The subjects under the line, by key.
+  final List<String> subjects;
 
   /// How long the whole of it lasts.
   final double seconds;
@@ -178,9 +217,11 @@ class CraftingLight extends StatelessWidget {
     required double corner,
   }) {
     final double thick = CraftingScreen.kThick.value / 100;
-    final MagicEdgeLook look = CraftingScreen.kLook.value == 1
-        ? MagicEdgeLook.spectrum
-        : MagicEdgeLook.blue;
+    final MagicEdgeLook look = switch (CraftingScreen.kLook.value) {
+      0 => MagicEdgeLook.blue,
+      1 => MagicEdgeLook.spectrum,
+      _ => MagicEdgeLook.turning,
+    };
     if (still) {
       return MagicEdgeFrame(
         seconds: 2,
@@ -188,6 +229,7 @@ class CraftingLight extends StatelessWidget {
         strength: 1 - _seg(p, letsGo, 1, Curves.easeIn),
         thick: thick,
         corner: corner,
+        hue: _from,
         look: look,
       );
     }
@@ -206,8 +248,55 @@ class CraftingLight extends StatelessWidget {
       open: _seg(p, letsGo, 1, Curves.easeInCubic),
       thick: thick * (1 + 0.5 * breath),
       corner: corner,
+      hue: hueAt(p),
       look: look,
     );
+  }
+
+  /// Where the rainbow starts: Space's blue, the colour the light had.
+  static const double _from = 6 / 18;
+
+  /// Between which moments it goes once round, or as often as the server says.
+  static const double _turnsFrom = 0.08;
+  static const double _turnsTo = 0.84;
+
+  /// Where on the spectrum the light is, [p] of the way through.
+  static double hueAt(double p) =>
+      _from +
+      (p - _turnsFrom) /
+          (_turnsTo - _turnsFrom) *
+          CraftingScreen.kTurns.value /
+          100;
+
+  /// How far round from where the light starts [colour] is, 0 to 1: its own
+  /// place on the spectrum, or for the three colours that are not on it the
+  /// place of the nearest hue.
+  static double wayTo(Color colour) {
+    int at = kSpectrum.indexOf(colour);
+    if (at < 0) {
+      final HSVColor own = HSVColor.fromColor(colour);
+      // Thinking's paper has no hue of its own: the last to light.
+      if (own.saturation < 0.12) return 1;
+      double least = 361;
+      for (final (int i, Color c) in kSpectrum.indexed) {
+        final double d = (HSVColor.fromColor(c).hue - own.hue).abs();
+        final double off = math.min(d, 360 - d);
+        if (off < least) {
+          least = off;
+          at = i;
+        }
+      }
+    }
+    return (at / kSpectrum.length - _from) % 1;
+  }
+
+  /// The subjects in the order the light comes to them, and when it does.
+  static List<(TopicStyle, double)> _due(List<String> keys) {
+    final List<(TopicStyle, double)> all = [
+      for (final String k in keys)
+        if (kTopics[k] case final TopicStyle t) (t, wayTo(t.color)),
+    ]..sort((a, b) => a.$2.compareTo(b.$2));
+    return all.take(CraftingScreen.kSubjects.value).toList();
   }
 
   @override
@@ -237,7 +326,7 @@ class CraftingLight extends StatelessWidget {
             frame: () => frame(at.value, paper: paper, corner: corner),
           ),
           child: Center(
-            child: Padding(
+            child: Pad(
               padding: EdgeInsets.symmetric(
                 horizontal: MediaQuery.sizeOf(context).width < 360 ? 26 : 44,
               ),
@@ -266,6 +355,26 @@ class CraftingLight extends StatelessWidget {
                             color: p.ink,
                           ),
                         ),
+                        if (_due(subjects) case final due when due.isNotEmpty)
+                          Pad(
+                            padding: const EdgeInsets.only(top: 28),
+                            child: Wrap(
+                              alignment: WrapAlignment.center,
+                              spacing: 20,
+                              runSpacing: 18,
+                              children: [
+                                for (final (TopicStyle t, double way) in due)
+                                  _Chosen(
+                                    at: at,
+                                    subject: t,
+                                    lights: still
+                                        ? 0
+                                        : _turnsFrom +
+                                              (_turnsTo - _turnsFrom) * way,
+                                  ),
+                              ],
+                            ),
+                          ),
                       ],
                     ),
                   ),
@@ -275,6 +384,44 @@ class CraftingLight extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// One of the reader's subjects under the line: its mark, faint until the
+/// light round the edge comes to its colour, then in it, with a small beat.
+class _Chosen extends StatelessWidget {
+  const _Chosen({
+    required this.at,
+    required this.subject,
+    required this.lights,
+  });
+
+  final Animation<double> at;
+  final TopicStyle subject;
+
+  /// Where on the way it lights.
+  final double lights;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    final Color own = legibleOn(subject.color, p.surface);
+    final Color rest = p.ink.withValues(alpha: 0.26);
+    return AnimatedBuilder(
+      animation: at,
+      builder: (context, _) {
+        final double x = ((at.value - lights) / 0.07).clamp(0, 1).toDouble();
+        final double lit = Curves.easeOutCubic.transform(x);
+        return Transform.scale(
+          scale: 1 + 0.22 * math.sin(math.pi * x),
+          child: SubjectIcon(
+            subject: subject.name,
+            size: 28,
+            ink: Color.lerp(rest, own, lit)!,
+          ),
+        );
+      },
     );
   }
 }

@@ -18,15 +18,43 @@ import '../data/books.dart';
 import '../data/topics.dart' show legibleOn;
 import '../explore/blocks/core/books_block.dart' show BookCover, openBookPage;
 import '../l10n/l10n.dart';
+import '../remote/knobs.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/astute_sheet.dart';
 import '../widgets/balanced_text.dart';
+import '../widgets/chunky.dart';
 import '../widgets/premium.dart';
+import '../widgets/sheet_actions.dart';
+import 'act_icon.dart';
 import 'path_order.dart';
 import 'path_road.dart' show PathCrop;
 import 'path_steps.dart';
 import 'paths.dart';
+
+/// Whether a step of a chapter has what it is drawn on its mark: cards, a
+/// page to read, a match, an order (`path.signs`). Off, its number.
+const RemoteFlag kPathSigns = RemoteFlag('path.signs', fallback: true);
+
+/// How many steps a chapter may have and still set them with room around
+/// (`path.roomy`): over it the rows stand closer, so that all of them are in
+/// sight at once.
+const RemoteNumber kPathRoomy = RemoteNumber(
+  'path.roomy',
+  fallback: 5,
+  min: 0,
+  max: 12,
+);
+
+/// How tall the picture at the head of a chapter's sheet stands at the most,
+/// in points (`path.sheetHead`); a long chapter takes from it, so that its
+/// steps are in view whole.
+const RemoteNumber kPathSheetHead = RemoteNumber(
+  'path.sheetHead',
+  fallback: 216,
+  min: 132,
+  max: 340,
+);
 
 /// The colour of what is drawn thin on the page: the path's own, or the ink
 /// where that would be lost on the paper, as yellow is.
@@ -49,7 +77,7 @@ String chapterLine(
     if (of == 0) return l.libraryBooks(chapter.books.length);
     return done > 0 ? l.doneOf(done, of) : l.pathMoreSteps(of);
   }
-  if (done == of) {
+  if (reader.isWhole(chapter)) {
     final PathStep last = chapter.steps.last;
     final PathScore? s = last is CheckStep ? reader.score(last) : null;
     return [
@@ -80,14 +108,18 @@ Future<void> openChapter(
   });
   return showAstuteSheet<void>(
     context,
-    builder: (_) => AstuteSheet(
-      glow: const [],
-      bleed: true,
-      child: _ChapterSheet(
-        app: app,
-        path: path,
-        chapter: chapter.id,
-        note: note,
+    builder: dressed(
+      'sheet chapter',
+      (_) => AstuteSheet(
+        glow: const [],
+        bleed: true,
+        whole: kSheetWhole.on(app.remoteHere),
+        child: _ChapterSheet(
+          app: app,
+          path: path,
+          chapter: chapter.id,
+          note: note,
+        ),
       ),
     ),
   );
@@ -122,43 +154,138 @@ class _ChapterSheet extends StatelessWidget {
         path.everyChapter.toList().indexWhere((c) => c.id == chapter),
       );
       final PathChapter c = path.everyChapter.elementAt(at);
-      return SingleChildScrollView(
+      return SheetPage(
         key: const ValueKey('path-chapter-sheet'),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _Head(
-              path: path,
-              line: [
-                if (!c.isDeeper) l.pathChapterOf(at + 1, path.chapters.length),
-                chapterLine(context, reader, c),
-              ].join(' · '),
-              title: chapterTitle(context, c),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(22, 12, 22, 14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  ChapterSteps(
-                    app: app,
-                    path: path,
-                    reader: reader,
-                    chapter: c,
-                    next: reader.next(path),
-                    rest: p.isDark
-                        ? const Color(0xFF2C2C33)
-                        : const Color(0xFFEBE7DE),
-                  ),
-                  if (note && !app.isPlus) PathFreeNote(app: app, slim: true),
-                ],
-              ),
-            ),
-          ],
+        least: 132,
+        most: kPathSheetHead.value.toDouble(),
+        head: _Head(
+          path: path,
+          line: [
+            if (!c.isDeeper) l.pathChapterOf(at + 1, path.chapters.length),
+            chapterLine(context, reader, c),
+          ].join(' · '),
+          title: chapterTitle(context, c),
+        ),
+        body: Pad(
+          padding: const EdgeInsets.fromLTRB(22, 10, 22, 0),
+          child: ChapterSteps(
+            app: app,
+            path: path,
+            reader: reader,
+            chapter: c,
+            next: reader.next(path),
+            rest: p.isDark ? const Color(0xFF2C2C33) : const Color(0xFFEBE7DE),
+          ),
+        ),
+        foot: _Foot(
+          app: app,
+          path: path,
+          reader: reader,
+          chapter: c,
+          note: note,
+          whole: kSheetWhole.on(app.remoteHere),
         ),
       );
     },
   );
+}
+
+/// The one way on from a chapter's sheet: the step to take now, in the
+/// chapter's colour; or, where what is left of it is Astute+'s, the way to
+/// all of it, and what is free over it. Nothing where the chapter is done.
+class _Foot extends StatelessWidget {
+  const _Foot({
+    required this.app,
+    required this.path,
+    required this.reader,
+    required this.chapter,
+    required this.note,
+    required this.whole,
+  });
+
+  final AppState app;
+  final LearnPath path;
+  final PathReader reader;
+  final PathChapter chapter;
+
+  /// Whether the way to Astute+ is said here: not where the page under it
+  /// says it already.
+  final bool note;
+
+  /// Whether the sheet stands on the screen's foot, with the home bar in it.
+  final bool whole;
+
+  /// The step to take from here: the path's next, where it is one of the
+  /// chapter's, or the first left to do.
+  PathStep? get _step {
+    final PathStep? next = reader.next(path);
+    for (final PathStep s in chapter.steps) {
+      if (s.id == next?.id) return s;
+    }
+    for (final PathStep s in chapter.steps) {
+      if (!reader.isDone(s)) return s;
+    }
+    return null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    final l = context.l10n;
+    final PathStep? step = _step;
+    final bool shut =
+        step != null &&
+        (reader.isLocked(path, step) || reader.isWaiting(path, step));
+    final PathLook look = lookOf(context, path, chapter);
+    final double bar = MediaQuery.paddingOf(context).bottom;
+    final Widget? button = step == null || shut && !note
+        ? null
+        : shut
+        ? SheetPrimary(
+            key: const ValueKey('path-open-all'),
+            label: l.pathOpenAll,
+            onTap: () => requirePlus(context, app, () {}, source: 'path'),
+          )
+        : ChunkyButton(
+            key: const ValueKey('path-sheet-go'),
+            label: reader.read(step) > 0 && step is! CheckStep
+                ? l.pathContinue
+                : l.goalStart,
+            fill: look.colour,
+            ink: look.ink,
+            height: SheetPrimary.height,
+            onPressed: () => openStep(context, app, path, step),
+          );
+    return Pad(
+      padding: EdgeInsets.fromLTRB(
+        22,
+        button == null ? 0 : 10,
+        22,
+        whole ? math.max(bar + 6, 16) : 16,
+      ),
+      child: button == null
+          ? const SizedBox(width: double.infinity)
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (shut) ...[
+                  Text(
+                    l.pathFreeNote,
+                    textAlign: TextAlign.center,
+                    style: AppText.body(
+                      size: 14,
+                      height: 1.4,
+                      color: p.inkMuted,
+                    ),
+                  ),
+                  const Gap(10),
+                ],
+                button,
+              ],
+            ),
+    );
+  }
 }
 
 /// The head of a chapter's sheet: the path's own picture where its sun goes
@@ -172,52 +299,58 @@ class _Head extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Stack(
+    alignment: AlignmentDirectional.bottomStart,
     children: [
       Positioned.fill(child: PathCrop(path, top: 0.165)),
-      const Positioned.fill(
+      Pad(
+        // Clear of the sheet's handle, and of what is brightest up there.
+        padding: const EdgeInsets.only(top: 20),
         child: DecoratedBox(
-          decoration: BoxDecoration(
+          // The dark comes up behind the words as high as they stand, and no
+          // higher: on a low phone, or under a long name, too.
+          decoration: const BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              stops: [0.5, 0.74, 1],
-              colors: [Color(0x00000000), Color(0x8C000000), Color(0xC7000000)],
+              stops: [0, 0.4, 1],
+              colors: [Color(0x00000000), Color(0x94000000), Color(0xCC000000)],
             ),
           ),
-        ),
-      ),
-      Container(
-        constraints: const BoxConstraints(minHeight: 216),
-        alignment: AlignmentDirectional.bottomStart,
-        padding: const EdgeInsets.fromLTRB(22, 128, 22, 16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              line,
-              style: AppText.body(
-                size: 14,
-                weight: FontWeight.w600,
-                height: 1.3,
-                color: const Color(0xDBFFFFFF),
+          child: Pad(
+            padding: const EdgeInsets.fromLTRB(22, 38, 22, 16),
+            child: SizedBox(
+              width: double.infinity,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    line,
+                    style: AppText.body(
+                      size: 14,
+                      weight: FontWeight.w600,
+                      height: 1.3,
+                      color: const Color(0xE6FFFFFF),
+                    ),
+                  ),
+                  const Gap(4),
+                  Semantics(
+                    header: true,
+                    child: BalancedText(
+                      title,
+                      style: AppText.display(
+                        size: 27,
+                        weight: FontWeight.w600,
+                        height: 1.1,
+                        spacing: -0.6,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: 4),
-            Semantics(
-              header: true,
-              child: BalancedText(
-                title,
-                style: AppText.display(
-                  size: 27,
-                  weight: FontWeight.w600,
-                  height: 1.1,
-                  spacing: -0.6,
-                  color: Colors.white,
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     ],
@@ -250,7 +383,7 @@ class ChapterSteps extends StatelessWidget {
   Widget build(BuildContext context) {
     final PathLook look = lookOf(context, path, chapter);
     final int count = chapter.steps.length;
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(bottom: 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -261,6 +394,11 @@ class ChapterSteps extends StatelessWidget {
               title: stepTitle(context, s),
               line: stepLine(context, reader, path, s),
               number: i + 1,
+              sign: kPathSigns.on(app.remoteHere)
+                  ? (ink, size) =>
+                        StepIcon(sign: stepSign(s), size: size, ink: ink)
+                  : null,
+              dense: count > kPathRoomy.value,
               color: look.colour,
               ink: look.ink,
               now: s.id == next?.id,
@@ -293,7 +431,11 @@ class ChapterSteps extends StatelessWidget {
         width: 38,
       );
     }
-    return reader.isLocked(path, step) && !reader.isWaiting(path, step)
+    // With what the step is on its mark, the padlock of one that waits for
+    // its turn is here too; a free one that only waits has none, or it would
+    // read as one to pay for.
+    return reader.isLocked(path, step) &&
+            (kPathSigns.on(app.remoteHere) || !reader.isWaiting(path, step))
         ? Icon(Icons.lock_rounded, size: 16, color: context.p.inkFaint)
         : null;
   }
@@ -317,12 +459,12 @@ class _BookRow extends StatelessWidget {
         key: ValueKey('path-book-${book.id}'),
         behavior: HitTestBehavior.opaque,
         onTap: () => openBookPage(context, app, book, from: 'path'),
-        child: Padding(
+        child: Pad(
           padding: EdgeInsets.only(top: first ? 14 : 8, bottom: 8),
           child: Row(
             children: [
               BookCover(book: book, width: 44),
-              const SizedBox(width: 16),
+              const Gap.across(16),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -339,7 +481,7 @@ class _BookRow extends StatelessWidget {
                         color: p.ink,
                       ),
                     ),
-                    const SizedBox(height: 3),
+                    const Gap(3),
                     Text(
                       '${book.book.author} · '
                       '${context.l10n.bookIdeas(book.cards.length)}',
@@ -402,7 +544,7 @@ class PathFreeNote extends StatelessWidget {
         ),
       );
     }
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(top: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -412,26 +554,11 @@ class PathFreeNote extends StatelessWidget {
             textAlign: TextAlign.center,
             style: AppText.body(size: 14.5, height: 1.4, color: p.inkMuted),
           ),
-          Semantics(
-            button: true,
-            child: GestureDetector(
-              key: const ValueKey('path-open-all'),
-              behavior: HitTestBehavior.opaque,
-              onTap: () => requirePlus(context, app, () {}, source: 'path'),
-              child: Container(
-                constraints: const BoxConstraints(minHeight: 44),
-                alignment: Alignment.center,
-                child: Text(
-                  context.l10n.pathOpenAll,
-                  textAlign: TextAlign.center,
-                  style: AppText.body(
-                    size: 15,
-                    weight: FontWeight.w700,
-                    color: p.link,
-                  ),
-                ),
-              ),
-            ),
+          const Gap(12),
+          SheetPrimary(
+            key: const ValueKey('path-open-all'),
+            label: context.l10n.pathOpenAll,
+            onTap: () => requirePlus(context, app, () {}, source: 'path'),
           ),
         ],
       ),

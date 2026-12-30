@@ -37,6 +37,7 @@ import '../../l10n/l10n.dart';
 import '../../models/pill.dart' show Pill;
 import '../../remote/knobs.dart';
 import '../../theme.dart';
+import '../leaving.dart';
 import 'challenge_kit.dart';
 import 'challenge_marks.dart';
 import 'challenges.dart';
@@ -209,7 +210,7 @@ abstract class ChallengeGame extends ChangeNotifier {
 }
 
 /// A challenge, taken on the whole screen.
-class ChallengeScreen extends StatefulWidget {
+class ChallengeScreen extends StatefulWidget implements NamedScreen {
   const ChallengeScreen({
     super.key,
     required this.game,
@@ -251,6 +252,9 @@ class ChallengeScreen extends StatefulWidget {
     min: 0,
     max: 101,
   );
+
+  @override
+  String get screenName => 'challenge';
 
   @override
   State<ChallengeScreen> createState() => _ChallengeScreenState();
@@ -334,7 +338,6 @@ class _ChallengeScreenState extends State<ChallengeScreen>
     _route?.removeStatusListener(_routed);
     _game.removeListener(_changed);
     _game.dispose();
-    BookPlayerRoom.cardsClosed();
     super.dispose();
   }
 
@@ -383,8 +386,17 @@ class _ChallengeScreenState extends State<ChallengeScreen>
       _calm ? Duration.zero : Duration(milliseconds: ms);
 
   @override
-  Widget build(BuildContext context) =>
-      DockFootless(child: Builder(builder: _built));
+  Widget build(BuildContext context) => Leaving(
+    onGone: _left,
+    child: DockFootless(child: Builder(builder: _built)),
+  );
+
+  /// Off the screen, however the reader went: a swipe back keeps the game
+  /// where it was, as the cross does ([_close]).
+  void _left() {
+    if (mounted && _moment == GameMoment.play) _game.leave();
+    BookPlayerRoom.cardsClosed();
+  }
 
   Widget _built(BuildContext context) {
     final MediaQueryData m = MediaQuery.of(context);
@@ -541,7 +553,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
         : look.figure;
     final TextScaler scaler = MediaQuery.textScalerOf(context)
         .clamp(maxScaleFactor: 1.3);
-    return Padding(
+    return Pad(
       padding: EdgeInsets.only(bottom: room.foot),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -550,10 +562,10 @@ class _ChallengeScreenState extends State<ChallengeScreen>
           Expanded(
             child: Center(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
+                padding: margins(context, const EdgeInsets.symmetric(horizontal: 20)),
                 child: Container(
                   key: ValueKey('$_id-intro-card'),
-                  padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
+                  padding: margins(context, const EdgeInsets.fromLTRB(24, 28, 24, 24)),
                   decoration: BoxDecoration(
                     color: p.isDark
                         ? Color.alphaBlend(
@@ -564,7 +576,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                             tone.vivid.withValues(alpha: 0.12),
                             p.surface,
                           ),
-                    borderRadius: BorderRadius.circular(28),
+                    borderRadius: rounded(28),
                   ),
                   child: Column(
                     children: [
@@ -574,7 +586,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                         vivid: tone.vivid,
                         size: 112,
                       ),
-                      const SizedBox(height: 18),
+                      const Gap(18),
                       Text(
                         look.title,
                         key: ValueKey('$_id-title'),
@@ -588,7 +600,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                           color: p.ink,
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      const Gap(8),
                       Text(
                         look.line,
                         textAlign: TextAlign.center,
@@ -600,16 +612,16 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                           color: p.ink.withValues(alpha: 0.66),
                         ),
                       ),
-                      const SizedBox(height: 20),
+                      const Gap(20),
                       Container(
                         key: ValueKey('$_id-best-row'),
-                        padding: const EdgeInsets.symmetric(
+                        padding: margins(context, const EdgeInsets.symmetric(
                           horizontal: 14,
                           vertical: 7,
-                        ),
+                        )),
                         decoration: BoxDecoration(
                           color: p.ink.withValues(alpha: 0.06),
-                          borderRadius: BorderRadius.circular(99),
+                          borderRadius: rounded(99),
                         ),
                         child: Text.rich(
                           TextSpan(
@@ -646,8 +658,8 @@ class _ChallengeScreenState extends State<ChallengeScreen>
               ),
             ),
           ),
-          const SizedBox(height: 14),
-          Padding(
+          const Gap(14),
+          Pad(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: GameButton.primary(
               key: ValueKey('$_id-play'),
@@ -677,7 +689,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
     // One thing to do on the screen, on the game's own colour: its
     // emblem large and alive, the name, its promise, what you will do in
     // three rows, your best, and Begin — big, thick and raised.
-    return Padding(
+    return Pad(
       padding: EdgeInsets.fromLTRB(24, room.top, 24, room.foot),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -741,7 +753,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                               ],
                             ),
                           ),
-                          const SizedBox(height: 14),
+                          const Gap(14),
                           Text(
                             look.title,
                             key: ValueKey('$_id-title'),
@@ -755,7 +767,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                               color: ink,
                             ),
                           ),
-                          const SizedBox(height: 8),
+                          const Gap(8),
                           Text(
                             look.line,
                             textAlign: TextAlign.center,
@@ -769,16 +781,16 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                           ),
                           const Spacer(),
                           Container(
-                            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                            padding: margins(context, const EdgeInsets.fromLTRB(16, 8, 16, 8)),
                             decoration: BoxDecoration(
                               color: ink.withValues(alpha: 0.09),
-                              borderRadius: BorderRadius.circular(22),
+                              borderRadius: rounded(22),
                             ),
                             child: Column(
                               children: [
                                 for (final (IconData icon, String text)
                                     in steps)
-                                  Padding(
+                                  Pad(
                                     padding: const EdgeInsets.symmetric(
                                       vertical: 6,
                                     ),
@@ -797,7 +809,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                                             color: tone.vivid,
                                           ),
                                         ),
-                                        const SizedBox(width: 14),
+                                        const Gap.across(14),
                                         Expanded(
                                           child: Text(
                                             text,
@@ -816,7 +828,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                               ],
                             ),
                           ),
-                          const SizedBox(height: 14),
+                          const Gap(14),
                           Row(
                             key: ValueKey('$_id-best-row'),
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -826,7 +838,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                                 size: 20,
                                 color: ink.withValues(alpha: 0.8),
                               ),
-                              const SizedBox(width: 8),
+                              const Gap.across(8),
                               Flexible(
                                 child: Text.rich(
                                   TextSpan(
@@ -858,7 +870,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                               ),
                             ],
                           ),
-                          const SizedBox(height: 16),
+                          const Gap(16),
                         ],
                       ),
                     ),
@@ -908,7 +920,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
     // reading; the figures and the round at a glance under it, on the page.
     final Widget card = Container(
       key: ValueKey('$_id-scorecard'),
-      padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
+      padding: margins(context, const EdgeInsets.fromLTRB(24, 20, 24, 24)),
       decoration: BoxDecoration(
         color: bright ? null : face,
         // The challenge's own colour, lit from its top corner and deeper
@@ -929,7 +941,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                 ],
               )
             : null,
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: rounded(28),
         boxShadow: bright
             ? [
                 BoxShadow(
@@ -949,7 +961,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                 colour: bright ? ink : tone.on(pal),
                 size: 15,
               ),
-              const SizedBox(width: 7),
+              const Gap.across(7),
               Expanded(
                 child: GameLabel(
                   widget.look.skill,
@@ -960,7 +972,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                 GameStars(id: _id, stars: stars, ink: ink, calm: kit.calm),
             ],
           ),
-          const SizedBox(height: 16),
+          const Gap(16),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
@@ -1007,12 +1019,12 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                   ),
                 ),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               if (best != null)
                 Expanded(
                   child: Align(
                     alignment: AlignmentDirectional.bottomEnd,
-                    child: Padding(
+                    child: Pad(
                       padding: const EdgeInsets.only(bottom: 8),
                       child: _PersonalBest(
                         key: ValueKey('$_id-best'),
@@ -1024,7 +1036,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                 ),
             ],
           ),
-          const SizedBox(height: 16),
+          const Gap(16),
           Text(
             out.line,
             key: ValueKey('$_id-line'),
@@ -1040,14 +1052,14 @@ class _ChallengeScreenState extends State<ChallengeScreen>
           // of a workout sets them: each its name in small capitals, its
           // figure under it; and the round at a glance at their foot.
           if (out.figures.isNotEmpty || out.board != null) ...[
-            const SizedBox(height: 28),
+            const Gap(28),
           ],
           if (out.figures.isNotEmpty)
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 for (int i = 0; i < out.figures.length; i++) ...[
-                  if (i > 0) const SizedBox(width: 24),
+                  if (i > 0) const Gap.across(24),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1064,7 +1076,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                             color: ink.withValues(alpha: 0.56),
                           ),
                         ),
-                        const SizedBox(height: 8),
+                        const Gap(8),
                         Text(
                           out.figures[i].value,
                           maxLines: 1,
@@ -1089,7 +1101,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
               ],
             ),
           if (out.board case final Widget board) ...[
-            SizedBox(height: out.figures.isEmpty ? 0 : 16),
+            Gap(out.figures.isEmpty ? 0 : 16),
             board,
           ],
         ],
@@ -1132,7 +1144,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
             ],
           ),
         ),
-        const SizedBox(height: 16),
+        const Gap(16),
         _Arrive(calm: kit.calm, child: card),
       ],
     );
@@ -1180,16 +1192,16 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                       bare: true,
                     ),
                   if (next != null && widget.onNext != null) ...[
-                    const SizedBox(height: 32),
+                    const Gap(32),
                     GameLabel(l.gameNext),
-                    const SizedBox(height: 8),
+                    const Gap(8),
                     GameNextCard(id: _id, look: next, onTap: widget.onNext!),
                   ],
                 ],
               ),
             ),
             Container(
-              padding: EdgeInsets.fromLTRB(20, 16, 20, room.foot),
+              padding: margins(context, EdgeInsets.fromLTRB(20, 16, 20, room.foot)),
               child: Row(
                 children: [
                   Expanded(
@@ -1201,7 +1213,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                           )
                         : _Tomorrow(key: ValueKey('$_id-tomorrow')),
                   ),
-                  const SizedBox(width: 12),
+                  const Gap.across(12),
                   Expanded(
                     child: GameButton.plain(
                       key: ValueKey('$_id-share'),
@@ -1287,10 +1299,10 @@ class _PersonalBest extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color green = winColor(context);
     final Widget pill = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      padding: margins(context, const EdgeInsets.symmetric(horizontal: 10, vertical: 6)),
       decoration: BoxDecoration(
         color: green.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(99),
+        borderRadius: rounded(99),
       ),
       child: Text(
         text,
@@ -1391,7 +1403,7 @@ class ChallengeRunningHead extends StatelessWidget {
       // page's muted ink — never a coloured chip.
       final ChallengeTone? tone = ChallengeToneScope.maybeOf(context);
       final Color markInk = tone?.on(p) ?? p.inkMuted;
-      return Padding(
+      return Pad(
         padding: EdgeInsets.only(top: room.top, left: 20, right: 70),
         child: SizedBox(
           height: room.head - room.top,
@@ -1399,7 +1411,7 @@ class ChallengeRunningHead extends StatelessWidget {
             children: [
               if (mark != null) ...[
                 ChallengeMarkView(mark: mark, colour: markInk, size: 16),
-                const SizedBox(width: 8),
+                const Gap.across(8),
               ],
               Flexible(
                 child: Text(
@@ -1421,7 +1433,7 @@ class ChallengeRunningHead extends StatelessWidget {
         ),
       );
     }
-    return Padding(
+    return Pad(
       padding: EdgeInsets.only(top: room.top, left: 20, right: 70),
       child: SizedBox(
         height: room.head - room.top,
@@ -1472,11 +1484,11 @@ class ChallengeRunningHead extends StatelessWidget {
             // One quiet cluster at the line's end: the run of right
             // answers, then how far along, in figures — no capsules.
             if (streak >= 2) ...[
-              const SizedBox(width: 10),
+              const Gap.across(10),
               GameStreak(id: id, streak: streak),
             ],
             if (count != null) ...[
-              const SizedBox(width: 10),
+              const Gap.across(10),
               Text(
                 count,
                 key: ValueKey('$id-count'),
@@ -1539,7 +1551,7 @@ class GamePlayFrame extends StatelessWidget {
     final ChallengeRoom room = kit.room;
     final List<bool?>? marks = this.marks;
     const EdgeInsets side = EdgeInsets.symmetric(horizontal: 20);
-    return Padding(
+    return Pad(
       padding: EdgeInsets.only(bottom: room.foot),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1553,26 +1565,26 @@ class GamePlayFrame extends StatelessWidget {
           ),
           // A count already says how far along: no rule of segments too.
           if (marks != null && count == null) ...[
-            const SizedBox(height: 4),
-            Padding(
+            const Gap(4),
+            Pad(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: GameSegments(id: kit.id, marks: marks, at: at),
             ),
           ],
           if (status case final Widget s) ...[
-            const SizedBox(height: 16),
-            Padding(
+            const Gap(16),
+            Pad(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: s,
             ),
           ],
-          const SizedBox(height: 16),
+          const Gap(16),
           Expanded(
-            child: Padding(padding: side, child: body),
+            child: Pad(padding: side, child: body),
           ),
           if (actions case final Widget a) ...[
-            const SizedBox(height: 16),
-            Padding(padding: side, child: a),
+            const Gap(16),
+            Pad(padding: side, child: a),
           ],
         ],
       ),
@@ -1669,16 +1681,16 @@ class GameStreak extends StatelessWidget {
     final Widget chip = Container(
       key: ValueKey('$id-streak'),
       height: 26,
-      padding: const EdgeInsets.fromLTRB(6, 0, 9, 0),
+      padding: margins(context, const EdgeInsets.fromLTRB(6, 0, 9, 0)),
       decoration: BoxDecoration(
         color: flame.withValues(alpha: p.isDark ? 0.10 : 0.07),
-        borderRadius: BorderRadius.circular(99),
+        borderRadius: rounded(99),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(Icons.local_fire_department_rounded, size: 15, color: flame),
-          const SizedBox(width: 3),
+          const Gap.across(3),
           Text(
             '$streak',
             textScaler: MediaQuery.textScalerOf(context)
@@ -1778,7 +1790,7 @@ class GameStars extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         for (int i = 0; i < 3; i++) ...[
-          if (i > 0) const SizedBox(width: 4),
+          if (i > 0) const Gap.across(4),
           calm || i >= stars
               ? _Star(filled: i < stars, ink: ink)
               : TweenAnimationBuilder<double>(

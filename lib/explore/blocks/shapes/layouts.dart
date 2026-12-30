@@ -19,6 +19,7 @@ import 'shelf.dart';
 import 'signatures.dart';
 import 'tile.dart';
 import 'vocabulary.dart';
+import '../../../widgets/dress.dart' show Gap, Pad;
 
 /// A card opened from a shape that shows all its cards at once: each is
 /// seen as it is built, and opens among the others.
@@ -150,19 +151,19 @@ class GridBlock extends ShapeBlock {
     final List<Pill> cards = deal.cards
         .take(deal.cards.length - deal.cards.length % 2)
         .toList();
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         children: [
           for (int r = 0; r < cards.length; r += 2) ...[
-            if (r > 0) const SizedBox(height: 10),
+            if (r > 0) const Gap(10),
             SizedBox(
               height: height,
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   for (int c = 0; c < 2; c++) ...[
-                    if (c > 0) const SizedBox(width: 10),
+                    if (c > 0) const Gap.across(10),
                     Expanded(
                       child: _tile(
                         host,
@@ -297,7 +298,7 @@ class BentoBlock extends ShapeBlock {
       p,
       ShapeTile(pill: p, look: look, read: host.isRead(p)),
     );
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: LayoutBuilder(
         builder: (context, box) {
@@ -330,18 +331,18 @@ class BentoBlock extends ShapeBlock {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(flex: 3, child: card(lead, big)),
-                const SizedBox(width: 10),
+                const Gap.across(10),
                 Expanded(
                   flex: 2,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       for (int i = 0; i < two.length; i++) ...[
-                        if (i > 0) const SizedBox(height: 10),
+                        if (i > 0) const Gap(10),
                         Expanded(child: card(two[i], small)),
                       ],
                       if (two.length < 2) ...[
-                        const SizedBox(height: 10),
+                        const Gap(10),
                         const Expanded(child: SizedBox()),
                       ],
                     ],
@@ -436,7 +437,7 @@ class TwoRowsBlock extends ShapeBlock {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (int r = 0; r < 2; r++) ...[
-              if (r > 0) const SizedBox(height: 10),
+              if (r > 0) const Gap(10),
               SizedBox(
                 height: height,
                 child: c * 2 + r < cards.length
@@ -516,7 +517,7 @@ class MasonryBlock extends ShapeBlock {
       min: min,
       max: max,
     );
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: LayoutBuilder(
         builder: (context, box) {

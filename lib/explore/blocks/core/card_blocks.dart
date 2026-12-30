@@ -244,7 +244,7 @@ class GridBlock extends ExploreBlock with SectionLayout {
         host: host,
         section: section,
         pills: cards,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Wrap(
             spacing: gap,
@@ -395,7 +395,7 @@ class BentoBlock extends ExploreBlock with SectionLayout {
         host: host,
         section: section,
         pills: shown,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: SizedBox(
             height: rowHeight * rows + spacing * (rows - 1),
@@ -465,7 +465,7 @@ class HeroBlock extends ExploreBlock with SectionLayout {
         host: host,
         section: section,
         pills: cards,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: _tap(
             host,
@@ -544,12 +544,12 @@ class BannerBlock extends ExploreBlock with SectionLayout {
         host: host,
         section: section,
         pills: cards,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             children: [
               for (final Pill pill in cards)
-                Padding(
+                Pad(
                   padding: EdgeInsets.only(bottom: pill == cards.last ? 0 : 10),
                   child: _tap(
                     host,
@@ -592,7 +592,7 @@ class _BannerTile extends StatelessWidget {
     final TileLook look = BannerBlock.lookFor(height);
     return Container(
       height: height,
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      padding: margins(context, const EdgeInsets.fromLTRB(16, 14, 16, 14)),
       decoration: cardFace(context, pill.color, radius: look.radius),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -614,13 +614,13 @@ class _BannerTile extends StatelessWidget {
                   child: CardMark(pill: pill, size: 24, ink: pill.ink),
                 ),
                 if (read) ...[
-                  const SizedBox(height: 8),
+                  const Gap(8),
                   ReadTick(pill: pill, color: pill.ink, size: 15),
                 ],
               ],
             ),
           ),
-          const SizedBox(width: 14),
+          const Gap.across(14),
           Expanded(
             child: ScaledText(
               text: pill.question,
@@ -675,12 +675,12 @@ class PairBlock extends ExploreBlock with SectionLayout {
         host: host,
         section: section,
         pills: cards,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Row(
             children: [
               for (final Pill pill in cards) ...[
-                if (pill != cards.first) const SizedBox(width: 10),
+                if (pill != cards.first) const Gap.across(10),
                 _tap(
                   host,
                   section,
@@ -733,12 +733,12 @@ class ListBlock extends ExploreBlock with SectionLayout {
         host: host,
         section: section,
         pills: cards,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             children: [
               for (final Pill pill in cards)
-                Padding(
+                Pad(
                   padding: EdgeInsets.only(bottom: pill == cards.last ? 0 : 8),
                   child: _tap(
                     host,
@@ -778,10 +778,10 @@ class _ListRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(8),
+      padding: margins(context, const EdgeInsets.all(8)),
       decoration: BoxDecoration(
         color: context.p.panel(0.05),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: rounded(16),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -797,9 +797,9 @@ class _ListRow extends StatelessWidget {
               ink: pill.ink,
             ),
           ),
-          const SizedBox(width: 12),
+          const Gap.across(12),
           Expanded(
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsets.fromLTRB(0, 4, 6, 4),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -813,7 +813,7 @@ class _ListRow extends StatelessWidget {
                       color: context.p.ink.withValues(alpha: 0.93),
                     ),
                   ),
-                  const SizedBox(height: 5),
+                  const Gap(5),
                   Row(
                     children: [
                       Flexible(
@@ -829,7 +829,7 @@ class _ListRow extends StatelessWidget {
                         ),
                       ),
                       if (read) ...[
-                        const SizedBox(width: 5),
+                        const Gap.across(5),
                         ReadTick(
                           pill: pill,
                           color: context.p.ink.withValues(alpha: 0.5),
@@ -1253,13 +1253,16 @@ class _ProcessionState extends State<Procession>
         child: ListView.builder(
           controller: _row,
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+          padding: margins(
+            context,
+            const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+          ),
           // Round and round while it moves; still, it is the row it is.
           itemCount: calm ? n : null,
           itemBuilder: (context, i) {
             final Pill pill = widget.cards[i % n];
             widget.onShown(pill);
-            return Padding(
+            return Pad(
               padding: const EdgeInsets.only(right: 10),
               child: GestureDetector(
                 key: ValueKey('explore-${pill.id}-$i'),
@@ -1320,7 +1323,7 @@ class SingleBlock extends ExploreBlock with SectionLayout {
         host: host,
         section: section,
         pills: cards,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(horizontal: kDeckMargin),
           child: GestureDetector(
             key: ValueKey('explore-${pill.id}'),

@@ -119,7 +119,7 @@ class DeeperTile extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (badge case final Widget b) ...[b, const SizedBox(height: 7)],
+        if (badge case final Widget b) ...[b, const Gap(7)],
         Semantics(
           header: true,
           child: Text(
@@ -134,7 +134,7 @@ class DeeperTile extends StatelessWidget {
           ),
         ),
         if (lead case final String said) ...[
-          const SizedBox(height: 5),
+          const Gap(5),
           Text(
             said,
             style: AppText.body(size: 14.5, height: 1.38, color: p.inkMuted),
@@ -144,7 +144,7 @@ class DeeperTile extends StatelessWidget {
     );
     return DecoratedBox(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: rounded(28),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: const Alignment(0.7, 1),
@@ -168,7 +168,7 @@ class DeeperTile extends StatelessWidget {
                 ),
               ],
       ),
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.fromLTRB(20, 20, 20, 22),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -177,16 +177,16 @@ class DeeperTile extends StatelessWidget {
               Row(
                 children: [
                   mark,
-                  const SizedBox(width: 15),
+                  const Gap.across(15),
                   Expanded(child: name),
                 ],
               )
             else ...[
               Align(alignment: AlignmentDirectional.centerStart, child: mark),
-              const SizedBox(height: 12),
+              const Gap(12),
               name,
             ],
-            const SizedBox(height: 16),
+            const Gap(16),
             child,
           ],
         ),
@@ -267,13 +267,13 @@ class _DeeperAskButtonState extends State<DeeperAskButton> {
     final bool pressed = _down && on;
     final Widget face = DecoratedBox(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(99),
+        borderRadius: rounded(99),
         color: lit ? null : p.line,
         gradient: lit
             ? LinearGradient(colors: [widget.vivid.fill, widget.vivid.deep])
             : null,
       ),
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.fromLTRB(16, 12, 20, 12),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -283,7 +283,7 @@ class _DeeperAskButtonState extends State<DeeperAskButton> {
               size: 18,
               color: ink,
             ),
-            const SizedBox(width: 9),
+            const Gap.across(9),
             Flexible(
               child: AnimatedSwitcher(
                 duration: deeperStill(context)
@@ -324,7 +324,7 @@ class _DeeperAskButtonState extends State<DeeperAskButton> {
           duration: const Duration(milliseconds: 70),
           decoration: BoxDecoration(
             color: edge,
-            borderRadius: BorderRadius.circular(99),
+            borderRadius: rounded(99),
             boxShadow: lit && !p.isDark
                 ? [
                     BoxShadow(
@@ -336,9 +336,9 @@ class _DeeperAskButtonState extends State<DeeperAskButton> {
                   ]
                 : null,
           ),
-          padding: EdgeInsets.only(
-            top: pressed ? 4 : 0,
-            bottom: pressed ? 0 : 4,
+          padding: margins(
+            context,
+            EdgeInsets.only(top: pressed ? 4 : 0, bottom: pressed ? 0 : 4),
           ),
           child: DeeperSheen(active: widget.busy, child: face),
         ),
@@ -454,10 +454,7 @@ class DeeperSkeleton extends StatelessWidget {
       child: Container(
         height: 12,
         margin: const EdgeInsets.only(bottom: 11),
-        decoration: BoxDecoration(
-          color: bar,
-          borderRadius: BorderRadius.circular(6),
-        ),
+        decoration: BoxDecoration(color: bar, borderRadius: rounded(6)),
       ),
     );
     return ExcludeSemantics(
@@ -641,7 +638,7 @@ class DeeperReaderBubble extends StatelessWidget {
                     bottomEnd: Radius.circular(6),
                   ).resolve(Directionality.of(context)),
                 ),
-                child: Padding(
+                child: Pad(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 13),
                   child: Text(
                     text,
@@ -667,9 +664,9 @@ class DeeperReaderBubble extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(width: 1.5, color: p.inkFaint),
-          const SizedBox(width: 14),
+          const Gap.across(14),
           Expanded(
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsets.symmetric(vertical: 2),
               child: Text(
                 text,
@@ -710,7 +707,7 @@ class DeeperAnswerBubble extends StatelessWidget {
             : const Duration(milliseconds: 460),
         curve: Curves.easeOutCubic,
         alignment: AlignmentDirectional.topStart,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsetsDirectional.only(top: 4, end: 24),
           child: Align(
             alignment: AlignmentDirectional.centerStart,
@@ -737,7 +734,7 @@ class DeeperAnswerBubble extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(width: 9),
+        const Gap.across(9),
         Flexible(
           child: Align(
             alignment: AlignmentDirectional.centerStart,
@@ -758,7 +755,7 @@ class DeeperAnswerBubble extends StatelessWidget {
                     bottomEnd: Radius.circular(22),
                   ).resolve(Directionality.of(context)),
                 ),
-                child: Padding(
+                child: Pad(
                   padding: const EdgeInsets.fromLTRB(16, 13, 16, 14),
                   child: child,
                 ),
@@ -811,7 +808,7 @@ class DeeperVersus extends StatelessWidget {
         vivid: look.sideB,
         label: a.$1,
         text: a.$2,
-        radius: BorderRadius.circular(22),
+        radius: rounded(22),
         padding: const EdgeInsets.fromLTRB(18, 18, 18, 20),
       );
     }
@@ -980,14 +977,14 @@ class _Half extends StatelessWidget {
                 ),
               ),
             ),
-            Padding(
+            Pad(
               padding: padding,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Semantics(
                     header: true,
-                    child: Padding(
+                    child: Pad(
                       // Clear of the quotation mark in the corner.
                       padding: const EdgeInsetsDirectional.only(end: 46),
                       child: Text(
@@ -1002,7 +999,7 @@ class _Half extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const Gap(8),
                   Text(
                     text,
                     style: AppText.body(
@@ -1057,7 +1054,7 @@ class _Medal extends StatelessWidget {
         ),
         child: FittedBox(
           fit: BoxFit.scaleDown,
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.symmetric(horizontal: 4),
             child: Text(
               context.l10n.deeperVersus,
@@ -1123,7 +1120,7 @@ class DeeperGlass extends StatelessWidget {
         children: [
           ExcludeSemantics(
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(22),
+              borderRadius: rounded(22),
               child: ImageFiltered(
                 imageFilter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
                 child: child,
@@ -1153,9 +1150,9 @@ class DeeperPlusChip extends StatelessWidget {
     return Semantics(
       button: true,
       child: Container(
-        padding: const EdgeInsets.all(2),
+        padding: margins(context, const EdgeInsets.all(2)),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(99),
+          borderRadius: rounded(99),
           gradient: LinearGradient(colors: plusHues(true)),
           boxShadow: const [
             BoxShadow(
@@ -1166,16 +1163,19 @@ class DeeperPlusChip extends StatelessWidget {
           ],
         ),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 9),
+          padding: margins(
+            context,
+            const EdgeInsets.symmetric(horizontal: 15, vertical: 9),
+          ),
           decoration: BoxDecoration(
             color: p.isDark ? const Color(0xFF0B0B0D) : p.inverse,
-            borderRadius: BorderRadius.circular(99),
+            borderRadius: rounded(99),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               const Icon(Icons.lock_rounded, size: 15, color: Colors.white),
-              const SizedBox(width: 7),
+              const Gap.across(7),
               Flexible(
                 child: Text(
                   context.l10n.deeperPlusOnly,
@@ -1203,16 +1203,19 @@ class DeeperPlusBadge extends StatelessWidget {
   Widget build(BuildContext context) => deeperEditorial
       ? const EdPlusBadge()
       : Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+          padding: margins(
+            context,
+            const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+          ),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(99),
+            borderRadius: rounded(99),
             gradient: LinearGradient(colors: plusHues(true)),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               const Icon(Icons.lock_rounded, size: 10, color: kInkDark),
-              const SizedBox(width: 4),
+              const Gap.across(4),
               Text(
                 'ASTUTE+',
                 style: AppText.label(
@@ -1280,7 +1283,7 @@ class DeeperSource extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _Ornament(colour: tone.accent),
-        const SizedBox(height: 22),
+        const Gap(22),
         Row(
           children: [
             DeeperMedallion(
@@ -1291,7 +1294,7 @@ class DeeperSource extends StatelessWidget {
               progress: draw,
               size: 46,
             ),
-            const SizedBox(width: 13),
+            const Gap.across(13),
             Expanded(
               child: Text(
                 eyebrow,
@@ -1305,7 +1308,7 @@ class DeeperSource extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         Text(
           source,
           style: AppText.display(
@@ -1317,7 +1320,7 @@ class DeeperSource extends StatelessWidget {
           ),
         ),
         if (open case final VoidCallback go) ...[
-          const SizedBox(height: 18),
+          const Gap(18),
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: _Original(look: look, onTap: go),
@@ -1418,17 +1421,20 @@ class _OriginalState extends State<_Original> {
         },
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 70),
-          padding: EdgeInsets.only(top: _down ? 4 : 0, bottom: _down ? 0 : 4),
+          padding: margins(
+            context,
+            EdgeInsets.only(top: _down ? 4 : 0, bottom: _down ? 0 : 4),
+          ),
           decoration: BoxDecoration(
             color: chunkyEdge(fill, 0.14),
-            borderRadius: BorderRadius.circular(99),
+            borderRadius: rounded(99),
           ),
           child: Container(
-            padding: const EdgeInsets.fromLTRB(20, 12, 16, 12),
-            decoration: BoxDecoration(
-              color: fill,
-              borderRadius: BorderRadius.circular(99),
+            padding: margins(
+              context,
+              const EdgeInsets.fromLTRB(20, 12, 16, 12),
             ),
+            decoration: BoxDecoration(color: fill, borderRadius: rounded(99)),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -1442,7 +1448,7 @@ class _OriginalState extends State<_Original> {
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
+                const Gap.across(8),
                 Icon(Icons.arrow_outward_rounded, size: 19, color: ink),
               ],
             ),
@@ -1463,11 +1469,11 @@ class DeeperAiNote extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
+        Pad(
           padding: const EdgeInsets.only(top: 1),
           child: Icon(Icons.auto_awesome_rounded, size: 14, color: p.inkFaint),
         ),
-        const SizedBox(width: 7),
+        const Gap.across(7),
         Expanded(
           child: Text(
             context.l10n.deeperAiNote,

@@ -23,6 +23,39 @@ const RemoteNumber kChallengeInvite = RemoteNumber(
 /// for everyone (`challenge.line`).
 const RemoteFlag kChallengeLine = RemoteFlag('challenge.line', fallback: false);
 
+/// Whether the invitation shows the five cards fanned out under its head
+/// (`challenge.hand`). Without them it is as tall as its words, whatever
+/// [kChallengeInvite] says, so no empty band stands where they were.
+const RemoteFlag kChallengeHand = RemoteFlag('challenge.hand', fallback: true);
+
+/// The largest the invitation's head is set at (`challenge.title`): a longer
+/// one is set smaller, down to 22, to keep to three lines.
+const RemoteNumber kChallengeTitle = RemoteNumber(
+  'challenge.title',
+  fallback: 34,
+  min: 26,
+  max: 44,
+);
+
+/// How many facts stand on the line over the button (`challenge.facts`): the
+/// minutes, the points, the players, the days in a row, the first of those
+/// there are. At nought the line goes, and its room with it.
+const RemoteNumber kChallengeFacts = RemoteNumber(
+  'challenge.facts',
+  fallback: 3,
+  min: 0,
+  max: 3,
+);
+
+/// How tall the card is while the five are played and on the result, in
+/// points (`challenge.play`).
+const RemoteNumber kChallengePlay = RemoteNumber(
+  'challenge.play',
+  fallback: 490,
+  min: 440,
+  max: 620,
+);
+
 /// The invitation to Today's challenge, until it is done: what it is, what
 /// it is worth, who has played, and the one button that starts it (or goes
 /// back to it, half played).
@@ -81,7 +114,7 @@ class FiveIntro extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Icon(icon, size: 16, color: ink.sub),
-        const SizedBox(width: 5),
+        const Gap.across(5),
         Text(
           text,
           maxLines: 1,
@@ -107,13 +140,63 @@ class FiveIntro extends StatelessWidget {
       facts.insert(0, fact(Icons.timer_outlined, l.fiveIntroMinutes));
     }
 
+    final List<Widget> said = facts.take(kChallengeFacts.value).toList();
+
     final bool lined = kChallengeLine.on(host.app.remoteHere);
+    final bool fanned = kChallengeHand.on(host.app.remoteHere);
+    // Without the five fanned out the card is as tall as its words, unless
+    // the slot asks for a height of its own.
+    final bool hug =
+        !fanned &&
+        (SlotScope.maybeOf(context)?.height ?? SlotHeight.standard) ==
+            SlotHeight.standard;
+    // The head, and the line under it where the server wants it.
+    final Widget words = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Flexible(
+          flex: 5,
+          child: FitText(
+            head,
+            textKey: const ValueKey('five-intro-head'),
+            max: kChallengeTitle.value.toDouble(),
+            min: 22,
+            lines: 3,
+            style: (size) => AppText.display(
+              size: size,
+              weight: FontWeight.w600,
+              height: 1.08,
+              spacing: -0.027 * size,
+              color: ink.ink,
+            ),
+          ),
+        ),
+        if (lined) const Gap(12),
+        if (lined)
+          Flexible(
+            flex: 3,
+            // Three lines: in Italian or German the line is long; two cut it
+            // with an ellipsis.
+            child: FitText(
+              introLine,
+              max: 15,
+              min: 12,
+              lines: 3,
+              style: (size) =>
+                  AppText.body(size: size, height: 1.35, color: ink.sub),
+            ),
+          ),
+      ],
+    );
     return FiveFrame(
       key: const ValueKey('five-intro'),
       ink: ink,
       wash: cards,
       height: fiveInviteHeight(context),
+      hug: hug,
       child: Column(
+        mainAxisSize: hug ? MainAxisSize.min : MainAxisSize.max,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
@@ -124,7 +207,7 @@ class FiveIntro extends StatelessWidget {
                   color: ink.ink,
                 ),
               ),
-              const SizedBox(width: 10),
+              const Gap.across(10),
               // At the card's own right edge, over the end of the head.
               Expanded(
                 child: Text(
@@ -141,95 +224,64 @@ class FiveIntro extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           // The head and the line as tall as they need, set smaller rather
           // than make the card taller; the five fanned out in what is left.
           // The card is of one height in every state, so the room under a
           // short head in English used to stand empty: the hand of five
           // fills it, whatever the language, and shrinks for a long one.
-          Expanded(
-            child: LayoutBuilder(
-              builder: (context, box) {
-                const double hand = 92;
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    ConstrainedBox(
-                      constraints: BoxConstraints(
-                        maxHeight: math.max(0, box.maxHeight - hand),
+          if (hug)
+            words
+          else if (!fanned)
+            Expanded(
+              child: Align(alignment: Alignment.centerLeft, child: words),
+            )
+          else
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, box) {
+                  const double hand = 92;
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxHeight: math.max(0, box.maxHeight - hand),
+                        ),
+                        child: words,
                       ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Flexible(
-                            flex: 5,
-                            child: FitText(
-                              head,
-                              textKey: const ValueKey('five-intro-head'),
-                              max: 34,
-                              min: 22,
-                              lines: 3,
-                              style: (size) => AppText.display(
-                                size: size,
-                                weight: FontWeight.w600,
-                                height: 1.08,
-                                spacing: -0.027 * size,
-                                color: ink.ink,
-                              ),
-                            ),
-                          ),
-                          if (lined) const SizedBox(height: 12),
-                          if (lined)
-                            Flexible(
-                              flex: 3,
-                              // Three lines: in Italian or German the line is
-                              // long; two cut it with an ellipsis.
-                              child: FitText(
-                                introLine,
-                                max: 15,
-                                min: 12,
-                                lines: 3,
-                                style: (size) => AppText.body(
-                                  size: size,
-                                  height: 1.35,
-                                  color: ink.sub,
-                                ),
-                              ),
-                            ),
-                        ],
+                      // The five, a card a subject, those answered ticked.
+                      Expanded(
+                        child: Semantics(
+                          label: l.threeStep(at, cards.length),
+                          excludeSemantics: true,
+                          child: _Hand(cards: cards, at: at, ink: ink),
+                        ),
                       ),
-                    ),
-                    // The five, a card a subject, those answered ticked.
-                    Expanded(
-                      child: Semantics(
-                        label: l.threeStep(at, cards.length),
-                        excludeSemantics: true,
-                        child: _Hand(cards: cards, at: at, ink: ink),
-                      ),
-                    ),
-                  ],
-                );
-              },
-            ),
-          ),
-          const SizedBox(height: 14),
-          SizedBox(
-            height: 20,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Row(
-                children: [
-                  for (final (int i, Widget f) in facts.indexed) ...[
-                    if (i > 0) const SizedBox(width: 16),
-                    f,
-                  ],
-                ],
+                    ],
+                  );
+                },
               ),
             ),
-          ),
-          const SizedBox(height: 16),
+          if (said.isNotEmpty) ...[
+            const Gap(14),
+            SizedBox(
+              height: 20,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Row(
+                  children: [
+                    for (final (int i, Widget f) in said.indexed) ...[
+                      if (i > 0) const Gap.across(16),
+                      f,
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ],
+          const Gap(16),
           SheetPrimary(
             key: const ValueKey('five-start'),
             label: begun
@@ -252,14 +304,18 @@ class FiveIntro extends StatelessWidget {
 /// little taller at a large text size (clamped at 1.3 inside the card).
 ///
 /// The remote slot sets how much room it takes (SlotHeight): compact a
-/// little less, tall most of the screen, hero all of it.
+/// little less, never under the least the questions fit in, tall most of the
+/// screen, hero all of it.
 double fiveCardHeight(BuildContext context) {
   final double s = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.3);
-  final double standard = 490 + (s - 1) * 340;
+  final double standard = kChallengePlay.value + (s - 1) * 340;
   final SlotHeight height =
       SlotScope.maybeOf(context)?.height ?? SlotHeight.standard;
   return switch (height) {
-    SlotHeight.compact => standard - 50,
+    SlotHeight.compact => math.max(
+      kChallengePlay.min + (s - 1) * 340,
+      standard - 50,
+    ),
     SlotHeight.standard => standard,
     SlotHeight.tall ||
     SlotHeight.hero => math.max(standard, slotLeast(context, height)),
@@ -287,6 +343,7 @@ class FiveFrame extends StatelessWidget {
     required this.child,
     this.wash,
     this.height,
+    this.hug = false,
   });
 
   final BetInk ink;
@@ -296,9 +353,23 @@ class FiveFrame extends StatelessWidget {
   /// Null, the card's own ([fiveCardHeight]).
   final double? height;
 
+  /// As tall as what it holds, whatever [height] says.
+  final bool hug;
+
   @override
   Widget build(BuildContext context) {
-    final double height = this.height ?? fiveCardHeight(context);
+    final double? height = hug ? null : this.height ?? fiveCardHeight(context);
+    // Inside, the page's colours the other way round, so the shared answers
+    // (sheet_actions.dart) read on the reversed ground as they do on a page.
+    final Widget inside = Theme(
+      data: Theme.of(context).copyWith(
+        extensions: [context.p.isDark ? Palette.light : Palette.dark],
+      ),
+      child: Pad(
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 14),
+        child: child,
+      ),
+    );
     return MediaQuery.withClampedTextScaling(
       maxScaleFactor: 1.3,
       child: Container(
@@ -306,7 +377,7 @@ class FiveFrame extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: ink.ground,
-          borderRadius: BorderRadius.circular(28),
+          borderRadius: rounded(28),
         ),
         child: Stack(
           children: [
@@ -318,20 +389,7 @@ class FiveFrame extends StatelessWidget {
                 top: -70,
                 child: ExcludeSemantics(child: _Wash(cards: cards)),
               ),
-            // Inside, the page's colours the other way round, so the
-            // shared answers (sheet_actions.dart) read on the reversed
-            // ground as they do on a page.
-            Positioned.fill(
-              child: Theme(
-                data: Theme.of(context).copyWith(
-                  extensions: [context.p.isDark ? Palette.light : Palette.dark],
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 14),
-                  child: child,
-                ),
-              ),
-            ),
+            if (hug) inside else Positioned.fill(child: inside),
           ],
         ),
       ),
@@ -531,7 +589,7 @@ class _HandCard extends StatelessWidget {
       height: height,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(width * 0.16),
+        borderRadius: rounded(width * 0.16),
         color: pill.color,
         boxShadow: [
           BoxShadow(
@@ -706,7 +764,7 @@ class _FiveInlineState extends State<FiveInline> {
     // The invitation opens into the taller card it is played in, the page
     // under it moving down with it, round at the foot at every height.
     return ClipRRect(
-      borderRadius: BorderRadius.circular(26),
+      borderRadius: rounded(26),
       child: AnimatedSize(
         duration: betMotion(context, 340),
         curve: Curves.easeInOutCubic,
@@ -773,18 +831,18 @@ class FiveShort extends StatelessWidget {
       excludeSemantics: true,
       child: Material(
         color: ink.ground,
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: rounded(26),
         child: InkWell(
           key: const ValueKey('five-short'),
-          borderRadius: BorderRadius.circular(26),
+          borderRadius: rounded(26),
           onTap: onOpen,
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.fromLTRB(20, 16, 14, 14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 BetKicker(l.fiveDone, color: ink.ink),
-                const SizedBox(height: 6),
+                const Gap(6),
                 Row(
                   children: [
                     Expanded(
@@ -805,7 +863,7 @@ class FiveShort extends StatelessWidget {
                                 color: ink.ink,
                               ),
                             ),
-                            const SizedBox(width: 5),
+                            const Gap.across(5),
                             Text(
                               l.dailyOf(of),
                               style: AppText.body(
@@ -819,7 +877,7 @@ class FiveShort extends StatelessWidget {
                       ),
                     ),
                     for (final (int i, Pill p) in cards.indexed)
-                      Padding(
+                      Pad(
                         padding: const EdgeInsets.only(left: 6),
                         child: _Verdict(
                           pill: p,
@@ -828,7 +886,7 @@ class FiveShort extends StatelessWidget {
                           size: 26,
                         ),
                       ),
-                    const SizedBox(width: 6),
+                    const Gap.across(6),
                     Icon(Icons.expand_more_rounded, size: 24, color: ink.ink),
                   ],
                 ),

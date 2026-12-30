@@ -10,6 +10,7 @@ import '../../../remote/knobs.dart';
 import '../../../screens/pill_list_screen.dart';
 import '../../../widgets/explore/first_shelves.dart' show ShelfLink;
 import '../../explore_block.dart';
+import '../../../widgets/dress.dart' show AstuteRoute;
 
 class CardsSeeAll extends StatelessWidget {
   const CardsSeeAll({
@@ -82,7 +83,7 @@ class CardsSeeAll extends StatelessWidget {
       onTap: () {
         host.note(section, 'shelf see all opened', {'shelf': section.block});
         Navigator.of(context).push(
-          MaterialPageRoute<void>(
+          AstuteRoute<void>(
             builder: (_) => PillListScreen(
               app: host.app,
               title: title,

@@ -217,6 +217,37 @@ void main() {
       );
       expect(sixthLineOf(app)!.kind, isNot(SixthKind.tomorrow));
     });
+
+    test('in the server\'s order, and never one it left out while another '
+        'is true (sixth.says)', () async {
+      addTearDown(Remote.reset);
+      void says(List<String> list) => Remote.adopt(
+        RemoteConfig.parse(
+          jsonEncode({
+            'schema': 1,
+            'hash': 'says-${list.join('-')}',
+            'app': {
+              'tunables': {'sixth.says': list},
+            },
+          }),
+        ),
+      );
+      // Only today's and tomorrow's are true of a reader new to the app.
+      final AppState app = await _on(1, prefs: {});
+      says(['today', 'tomorrow']);
+      expect(sixthLineOf(app)!.kind, SixthKind.today);
+      // Tomorrow's left out: today's, evening after evening.
+      says(['sure', 'today']);
+      expect(sixthLineOf(app)!.kind, SixthKind.today);
+      await app.noteSixthSaid(sixthLineOf(app)!.keptAs(app.today));
+      expect(sixthLineOf(await _on(2))!.kind, SixthKind.today);
+      // Nothing on the list is true: something that is.
+      says(['level']);
+      expect(sixthLineOf(app), isNotNull);
+      // A name nobody knows is passed over.
+      says(['weather', 'today']);
+      expect(sixthLineOf(await _on(3, prefs: {}))!.kind, SixthKind.today);
+    });
   });
 
   group('the card', () {

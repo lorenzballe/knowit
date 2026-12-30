@@ -9,20 +9,45 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:astuto/screens/profile_screen.dart' show kProfileTopics;
 import 'package:astuto/books/resume_kept.dart' show kResumeDays;
 import 'package:astuto/courses/mini_dock.dart' show kDockSolid;
+import 'package:astuto/explore/blocks/bets/day_others.dart';
 import 'package:astuto/explore/blocks/core/daily_card_block.dart';
+import 'package:astuto/explore/blocks/core/daily_card_line.dart';
+import 'package:astuto/explore/blocks/core/daily_card_poll.dart';
 import 'package:astuto/explore/blocks/core/daily_card_rows.dart';
 import 'package:astuto/explore/blocks/core/daily_card_stance.dart';
+import 'package:astuto/sync/daily_says.dart';
+import 'package:astuto/widgets/astute_sheet.dart' show kSheetWhole;
+import 'package:astuto/widgets/astute_window.dart';
 import 'package:astuto/explore/blocks/core/continue_block.dart'
     show kContinueCourses;
 import 'package:astuto/explore/blocks/bets/three.dart'
-    show FiveInline, kChallengeInvite, kChallengeLine;
+    show
+        FiveInline,
+        kChallengeFacts,
+        kChallengeHand,
+        kChallengeInvite,
+        kChallengeLine,
+        kChallengePlay,
+        kChallengeTitle;
 import 'package:astuto/explore/blocks/core/shelf_blocks.dart' show TopBlock;
 import 'package:astuto/explore/blocks/core/skills_row_block.dart';
 import 'package:astuto/explore/blocks/core/cards_see_all.dart';
 import 'package:astuto/widgets/less_more.dart';
 import 'package:astuto/widgets/news/news_ask.dart';
 import 'package:astuto/widgets/skills_sheet.dart' show SkillRow;
+import 'package:astuto/remote/widget_knobs.dart';
 import 'package:astuto/widgets/widget_ask.dart';
+import 'package:astuto/widgets/deeper_sheet.dart' show kDeeperParts;
+import 'package:astuto/books/sharpen_view.dart'
+    show kBookCheck, kBookExercise, kBookTakeaway;
+import 'package:astuto/books/summary_reader.dart' show kBookText;
+import 'package:astuto/screens/archive_screen.dart' show kFreeArchiveDays;
+import 'package:astuto/state/sixth_line.dart' show kSixthInviteTurn, kSixthSays;
+import 'package:astuto/widgets/pill_card_stack.dart' show kDeckThrow;
+import 'package:astuto/data/reader_profile.dart' show kLovesMost;
+import 'package:astuto/widgets/level_up.dart' show kLevelMoment;
+import 'package:astuto/screens/intro_screen.dart' show kIntroParts;
+import 'package:astuto/widgets/reveal_body.dart' show kBackParts;
 import 'package:astuto/widgets/explore/card_tiles.dart';
 import 'package:astuto/widgets/magic_card.dart';
 import 'package:astuto/goals/goals.dart';
@@ -50,7 +75,7 @@ import 'package:astuto/widgets/training.dart' show ScoreSun, TrainingChapter;
 import 'package:astuto/screens/deck_viewer_screen.dart';
 import 'package:astuto/explore/blocks/core/books_block.dart'
     show LibraryScreen, kBookShelfRows, kBookShelfWidth, kBookWeekDark;
-import 'package:astuto/data/books.dart' show kBooksFree;
+import 'package:astuto/data/books.dart' show kBookFreeParts, kBooksFree;
 import 'package:astuto/data/next_cards.dart'
     show
         kFlowEcho,
@@ -69,7 +94,7 @@ import 'package:astuto/explore/blocks/core/goal_block.dart';
 import 'package:astuto/courses/course_box.dart';
 import 'package:astuto/widgets/explore/story_picture.dart';
 import 'package:astuto/explore/blocks/core/learn_block.dart'
-    show kCourseDecks, kCoursesFilters;
+    show kCourseDecks, kCoursesBySubject, kCoursesFilters, kCoursesTurn;
 import 'package:astuto/courses/course_wide.dart';
 import 'package:astuto/courses/course_page.dart'
     show kCourseHead, kCoursePageLine, kCoursePageObject;
@@ -77,6 +102,7 @@ import 'package:astuto/courses/lesson_page.dart'
     show
         kCoursesFree,
         kCoursesTaste,
+        kLessonAudio,
         kLessonFog,
         kLessonHeading,
         kLessonNext,
@@ -99,19 +125,28 @@ import 'package:astuto/explore/blocks/core/paths_block.dart'
 import 'package:astuto/main.dart' show kColumnWidth;
 import 'package:astuto/paths/path_cards.dart'
     show kPathCardTop, kPathPosterTall, kPathPosterTop;
+import 'package:astuto/paths/path_chapter.dart'
+    show kPathRoomy, kPathSheetHead, kPathSigns;
 import 'package:astuto/paths/path_road.dart'
     show kPathRoad, kPathRoadRoom, kPathRoadTall, kPathRoadTitle;
 import 'package:astuto/paths/path_view.dart'
     show kPathContents, kPathContentsSize, kPathTitleSize;
+import 'package:astuto/paths/play/read_play.dart'
+    show kActRead, kActReadColour, kActReadTitle;
+import 'package:astuto/paths/play/stage.dart'
+    show kActFoot, kActTile, kActTitle, kActWhy;
+import 'package:astuto/paths/play/talk_play.dart' show kActTalk;
 import 'package:astuto/paths/path_search.dart'
     show kSearchBooks, kSearchHeld, kSearchPaths;
 import 'package:astuto/paths/paths.dart'
     show
         kPathAhead,
+        kPathFreeActs,
         kPathShade,
         kPathCardSeconds,
         kPathFreeSteps,
         kPathInOrder,
+        kPathPass,
         kPathQuestions;
 import 'package:astuto/remote/knobs.dart';
 import 'package:astuto/widgets/web/web_card_page.dart' show WebCardPage;
@@ -122,6 +157,7 @@ import 'package:astuto/screens/reader_library_screen.dart'
 import 'package:astuto/screens/skills_hub_screen.dart' show SkillScreen;
 import 'package:astuto/screens/paywall_screen.dart';
 import 'package:astuto/state/app_state.dart';
+import 'package:astuto/state/gift.dart' show kTrialEndPage;
 import 'package:astuto/state/sixth_line.dart' show kSixthSellNights;
 import 'package:astuto/widgets/sixth_invite.dart'
     show kSixthInviteMost, kSixthPath;
@@ -198,6 +234,59 @@ final List<Object> _declared = [
   TodayDoneView.kWarmBack,
   TodayDoneView.kTallMost,
   TodayDoneView.kSixthAlways,
+  TodayDoneView.kParts,
+  kTrialPerks,
+  kChallengeHand,
+  kChallengeTitle,
+  kChallengeFacts,
+  kChallengePlay,
+  kCardsWhy,
+  kDeckThrow,
+  kFreeArchiveDays,
+  kBookFreeParts,
+  kBookText,
+  kBookCheck,
+  kBookExercise,
+  kBookTakeaway,
+  kLessonAudio,
+  kPathPass,
+  kPathSheetHead,
+  kPathRoomy,
+  kPathSigns,
+  kPathFreeActs,
+  kActTitle,
+  kActWhy,
+  kActTile,
+  kActFoot,
+  kActRead,
+  kActReadTitle,
+  kActReadColour,
+  kActTalk,
+  kSheetWhole,
+  kSixthSays,
+  kSixthInviteTurn,
+  AppState.kAccountOfferDay,
+  AppState.kAsksGap,
+  AppState.kAsksWait,
+  AppState.kDoneMoment,
+  AppState.kEveningDays,
+  AppState.kEveningFlag,
+  AppState.kEveningHour,
+  AppState.kFirstRunCards,
+  AppState.kFirstTheme,
+  AppState.kFreezeFree,
+  AppState.kFreezePlus,
+  AppState.kPushDaysAhead,
+  AppState.kReviewLaterKnob,
+  AppState.kStreakMoments,
+  AppState.kSurePct,
+  AppState.kWidgetAskDay,
+  kLovesMost,
+  kLevelMoment,
+  kIntroParts,
+  JourneyScreen.kChapters,
+  kBackParts,
+  kDeeperParts,
   kVividChallenges,
   CardMark.kSecondMark,
   kShelfMark,
@@ -247,6 +336,23 @@ final List<Object> _declared = [
   JourneyScreen.kSubjects,
   ScoreSun.kSize,
   WidgetAsk.kPhone,
+  WidgetKnobs.kSmall,
+  WidgetKnobs.kMedium,
+  WidgetKnobs.kLarge,
+  WidgetKnobs.kTile,
+  WidgetKnobs.kLock,
+  WidgetKnobs.kLeast,
+  WidgetKnobs.kAir,
+  WidgetKnobs.kEdge,
+  WidgetKnobs.kHead,
+  WidgetKnobs.kFoot,
+  WidgetKnobs.kFootEnd,
+  WidgetKnobs.kWaiting,
+  WidgetKnobs.kHours,
+  WidgetKnobs.kLoved,
+  WidgetKnobs.kCards,
+  WidgetKnobs.kExplore,
+  WidgetKnobs.kHard,
   PillCard.kTitleGap,
   kCardSmallPrint,
   TrainingChapter.kSkills,
@@ -286,7 +392,9 @@ final List<Object> _declared = [
   kLessonRound,
   kLessonFog,
   kLessonNext,
+  kCoursesBySubject,
   kCoursesFilters,
+  kCoursesTurn,
   kStoryPicture,
   kStoryPan,
   SkillRow.kDisc,
@@ -302,6 +410,7 @@ final List<Object> _declared = [
   kResumeDays,
   kCourseDecks,
   WebCardPage.retryEvery,
+  WebCardPage.patienceSeconds,
   WebCardPage.waits,
   kContinueCourses,
   AppState.pagesDaysAhead,
@@ -342,10 +451,31 @@ final List<Object> _declared = [
   kDailyMotion,
   kDailyPoster,
   kDailyHard,
+  kDailyHardMore,
   kDailyDots,
   kDailyRow,
   kDailyClaims,
+  kDailyClaimWords,
+  kDailyScale,
   kDailyGuesses,
+  kDailyConfirm,
+  kDailyResume,
+  kDailyGoOn,
+  kDailyShareType,
+  kDailyOthers,
+  kDailyOthersMin,
+  kDailyLive,
+  kDailyPoll,
+  kDailyPollArt,
+  kDailyPolls,
+  kDailyOwed,
+  kDailyAsk,
+  kDailyPollFold,
+  kThreeOthers,
+  kThreeConfirm,
+  kThreeGoOn,
+  kWindowPicture,
+  kWindowTitle,
   kDailyGuess,
   kDailyClaim,
   kDailyClaimType,
@@ -437,9 +567,12 @@ final List<Object> _declared = [
   AppState.kConsentDayKnob,
   AppState.kGiftDayKnob,
   AppState.kGiftDaysKnob,
+  kTrialEndPage,
   CraftingScreen.kMs,
   CraftingScreen.kThick,
   CraftingScreen.kLook,
+  CraftingScreen.kTurns,
+  CraftingScreen.kSubjects,
   AppState.kHandoverKnob,
   AppState.kPushFirstAskExperiment,
   AppState.kIntroLookExperiment,
@@ -529,6 +662,20 @@ Map<String, Object?> _asListed(List<Object> knobs) {
         :final List<String> of,
       ):
         tunables[name] = {'type': 'names', 'default': fallback, 'of': of};
+      case RemoteParts(
+        :final String name,
+        :final List<String> fallback,
+        :final List<String>? of,
+        :final List<String> always,
+        :final bool repeats,
+      ):
+        tunables[name] = {
+          'type': 'parts',
+          'default': fallback,
+          'of': ?of,
+          if (always.isNotEmpty) 'always': always,
+          if (repeats) 'repeats': true,
+        };
       case RemoteCardList(:final String name, :final List<String> fallback):
         tunables[name] = {'type': 'cards', 'default': fallback};
       case RemoteExperiment(
@@ -648,7 +795,7 @@ void main() {
 
     test('and no knob is declared in lib/ that the list above leaves out', () {
       final RegExp declaration = RegExp(
-        r"\b(?:RemoteFlag|RemoteNumber|RemoteNames|RemoteCardList|RemoteTimes|RemoteExperiment)\(\s*'([^']+)'",
+        r"\b(?:RemoteFlag|RemoteNumber|RemoteNames|RemoteParts|RemoteCardList|RemoteTimes|RemoteExperiment)\(\s*'([^']+)'",
       );
       final Set<String> inCode = {
         for (final FileSystemEntity f in Directory(
@@ -789,6 +936,63 @@ void main() {
         });
         expect(kFirstDaysFormats.value, kFirstDaysFormats.fallback);
       }
+    });
+
+    test('a screen\'s parts come in the server\'s order, and a list that says '
+        'nothing this build knows leaves them as built', () {
+      const RemoteParts page = RemoteParts(
+        'page.parts',
+        fallback: ['head', 'list', 'note', 'foot'],
+        always: ['list', 'foot'],
+      );
+      void set(Object? to) => _take({
+        'tunables': {'page.parts': to},
+      });
+      expect(page.value, ['head', 'list', 'note', 'foot']);
+      set(['foot', 'note', 'list', 'head']);
+      expect(page.value, ['foot', 'note', 'list', 'head']);
+      set(['list', 'foot']);
+      expect(page.value, ['list', 'foot'], reason: 'the others are gone');
+      set(['foot', 'list', 'foot', 'a part of next year']);
+      expect(page.value, ['foot', 'list']);
+      // What the page cannot do without goes back where it was built.
+      set(['head', 'note']);
+      expect(page.value, ['head', 'list', 'note', 'foot']);
+      set(['note']);
+      expect(page.value, ['list', 'note', 'foot']);
+      // And no list at all is the page as built.
+      for (final Object? bad in [
+        <String>[],
+        ['a part of next year'],
+        'foot',
+        ['foot', 3],
+        null,
+      ]) {
+        set(bad);
+        expect(page.value, page.fallback, reason: '$bad');
+      }
+    });
+
+    test('a part the build leaves out can be asked for, and one can come '
+        'back when parts repeat', () {
+      const RemoteParts page = RemoteParts(
+        'page.parts',
+        fallback: ['a', 'b'],
+        of: ['a', 'b', 'c'],
+      );
+      const RemoteParts round = RemoteParts(
+        'round.parts',
+        fallback: ['a', 'b', 'a'],
+        repeats: true,
+      );
+      _take({
+        'tunables': {
+          'page.parts': ['c', 'a', 'c'],
+          'round.parts': ['b', 'b', 'a'],
+        },
+      });
+      expect(page.value, ['c', 'a']);
+      expect(round.value, ['b', 'b', 'a']);
     });
 
     test('the reminder times stay inside their parts of the day', () {

@@ -19,7 +19,7 @@ part of 'journey_screen.dart';
 /// through to the journey if a trial is taken there.
 void openJourney(BuildContext context, AppState app) {
   void open() => Navigator.of(context).push(
-    MaterialPageRoute<void>(
+    AstuteRoute<void>(
       builder: (routeContext) => JourneyScreen(
         app: app,
         onBack: () => Navigator.of(routeContext).pop(),
@@ -323,7 +323,7 @@ class _ClearCard extends StatelessWidget {
               color: ink.withValues(alpha: 0.72),
             ),
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           if (tag != null) ...[
             Text(
               _upper(context, tag),
@@ -335,7 +335,7 @@ class _ClearCard extends StatelessWidget {
                 color: ink,
               ),
             ),
-            const SizedBox(height: 6),
+            const Gap(6),
           ],
           Text(
             title,
@@ -349,9 +349,9 @@ class _ClearCard extends StatelessWidget {
             ),
           ),
           if (share != null && accent != null) ...[
-            const SizedBox(height: 14),
+            const Gap(14),
             ClipRRect(
-              borderRadius: BorderRadius.circular(99),
+              borderRadius: rounded(99),
               child: SizedBox(
                 height: 12,
                 child: Stack(
@@ -369,7 +369,7 @@ class _ClearCard extends StatelessWidget {
             ),
           ],
           if (line != null) ...[
-            const SizedBox(height: 10),
+            const Gap(10),
             Text(
               line,
               key: const ValueKey('journey-clear-line'),
@@ -405,16 +405,16 @@ class _PreviewDoor extends StatelessWidget {
         onTap: () => _toPlans(context, app),
         // Under the card's own words, from where they start, the lock on
         // the first line: a line of the page, not a button.
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.fromLTRB(18, 12, 18, 12),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
+              Pad(
                 padding: const EdgeInsets.only(top: 1.5),
                 child: Icon(Icons.lock_rounded, size: 14, color: link),
               ),
-              const SizedBox(width: 7),
+              const Gap.across(7),
               Expanded(
                 child: Text(
                   context.l10n.journeyPreviewDoor,

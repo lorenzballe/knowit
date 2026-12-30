@@ -62,8 +62,11 @@ import 'topics_screen.dart';
 import 'tune_screen.dart';
 import '../widgets/hand_glass.dart';
 import '../widgets/invite_sheet.dart';
+import '../remote/gate.dart';
 import '../remote/knobs.dart';
+import '../remote/remote.dart' show Remote;
 import '../remote/remote_screens.dart';
+import '../store_links.dart' show openStorePage;
 import '../widgets/notif_preprompt.dart' show offerNotificationSettings;
 import '../widgets/profile_guide.dart';
 import '../widgets/remote_message.dart';
@@ -137,13 +140,13 @@ class ProfileScreen extends StatelessWidget {
 
   Future<void> _editTopics(BuildContext context) async {
     await Navigator.of(context).push(
-      MaterialPageRoute(
+      AstuteRoute(
         builder: (routeContext) => TopicsScreen(
           initial: app.pickedTopics,
           isOnboarding: false,
           onBack: () => Navigator.of(routeContext).pop(),
           onFineTune: (picked) => Navigator.of(routeContext).push<Set<String>>(
-            MaterialPageRoute(
+            AstuteRoute(
               builder: (_) => TuneScreen(app: app, picked: picked),
             ),
           ),
@@ -301,14 +304,17 @@ class ProfileScreen extends StatelessWidget {
               : null,
           // The foot clears a glass tab bar the list runs under, and the
           // small player while a book plays.
-          padding: EdgeInsets.fromLTRB(
-            22,
-            MediaQuery.paddingOf(context).top + 8,
-            22,
-            24 +
-                (barGlass ? MediaQuery.paddingOf(context).bottom : 0) +
-                bookPlayerRoom(context) +
-                resumeDockRoom(context, app),
+          padding: margins(
+            context,
+            EdgeInsets.fromLTRB(
+              22,
+              MediaQuery.paddingOf(context).top + 8,
+              22,
+              24 +
+                  (barGlass ? MediaQuery.paddingOf(context).bottom : 0) +
+                  bookPlayerRoom(context) +
+                  resumeDockRoom(context, app),
+            ),
           ),
           children: [
             // The sections in the order the server gives them, or as built,
@@ -388,7 +394,7 @@ class ProfileScreen extends StatelessWidget {
     (
       'top',
       <Widget>[
-        if (_topMoved) const SizedBox(height: 26),
+        if (_topMoved) const Gap(26),
         // The record, not an identity. This screen used to open with a
         // circle of initials nobody typed, a name nobody set, and four
         // boxes reading zero; then with the streak, said twice, over a
@@ -401,10 +407,7 @@ class ProfileScreen extends StatelessWidget {
         else
           Stack(
             children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: ProfileTopView(app: app, onToday: onToday),
-              ),
+              ProfileTopView(app: app, onToday: onToday, corner: _Gear.room),
               PositionedDirectional(top: 0, end: 0, child: _gear(context)),
             ],
           ),
@@ -431,7 +434,7 @@ class ProfileScreen extends StatelessWidget {
         // rather than as the loudest thing on the screen. It is also the
         // only offer on the page — a second box lower down, selling the
         // same thing in different words, was the app asking twice.
-        if (!app.isPlus) ...[const SizedBox(height: 20), _PlusCard(app: app)],
+        if (!app.isPlus) ...[const Gap(20), _PlusCard(app: app)],
       ],
     ),
     (
@@ -482,22 +485,10 @@ class ProfileScreen extends StatelessWidget {
           hint: context.l10n.emptySavedHint,
           tint: kSpectrum[8],
           ids: app.savedIds,
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (routeContext) => Scaffold(
-                backgroundColor: context.p.surface,
-                body: SafeArea(
-                  child: SavedScreen(
-                    app: app,
-                    onBack: () => Navigator.of(routeContext).pop(),
-                    onBackToToday: () => _backToToday(routeContext),
-                  ),
-                ),
-              ),
-            ),
-          ),
+          onTap: () =>
+              openShelf(context, app, Shelf.saved, onToday: _backToToday),
         ),
-        const SizedBox(height: 10),
+        const Gap(10),
         // And the other shelf: not what you want to find again, but
         // what you liked — which is also what the app deals more of.
         ShelfRow(
@@ -508,28 +499,15 @@ class ProfileScreen extends StatelessWidget {
           // Human body's red, whose heart the like is.
           tint: kSpectrum[14],
           ids: app.likedIds,
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (routeContext) => Scaffold(
-                backgroundColor: context.p.surface,
-                body: SafeArea(
-                  child: SavedScreen(
-                    app: app,
-                    shelf: Shelf.liked,
-                    onBack: () => Navigator.of(routeContext).pop(),
-                    onBackToToday: () => _backToToday(routeContext),
-                  ),
-                ),
-              ),
-            ),
-          ),
+          onTap: () =>
+              openShelf(context, app, Shelf.liked, onToday: _backToToday),
         ),
       ],
     ),
     (
       'notes',
       <Widget>[
-        const SizedBox(height: 10),
+        const Gap(10),
         ProfileBox(
           children: [
             // The archive, on either plan: a week of it on the free plan,
@@ -541,14 +519,7 @@ class ProfileScreen extends StatelessWidget {
               mark: ProfileMarks.clock,
               label: context.l10n.archive,
               value: _archiveHolds(context, app),
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (routeContext) => ArchiveScreen(
-                    app: app,
-                    onBack: () => Navigator.of(routeContext).pop(),
-                  ),
-                ),
-              ),
+              onTap: () => openArchive(context, app),
             ),
             // The reader's notes on cards, each written on a card's own
             // page: all of them in one place.
@@ -566,7 +537,7 @@ class ProfileScreen extends StatelessWidget {
     (
       'topics',
       <Widget>[
-        const SizedBox(height: 22),
+        const Gap(22),
         // The mix is everybody's: it is what the free day's cards are
         // dealt from, the reader's own and the ones at random, so gating
         // it would gate the one thing the free day has to show.
@@ -606,7 +577,7 @@ class ProfileScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 11),
+                  const Gap(11),
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
@@ -623,12 +594,15 @@ class ProfileScreen extends StatelessWidget {
                               ? inkOn(subject.color)
                               : context.p.ink.withValues(alpha: 0.34);
                           return Container(
-                            padding: const EdgeInsets.fromLTRB(10, 9, 13, 9),
+                            padding: margins(
+                              context,
+                              const EdgeInsets.fromLTRB(10, 9, 13, 9),
+                            ),
                             decoration: BoxDecoration(
                               color: live
                                   ? subject.color
                                   : context.p.inverse.withValues(alpha: 0.06),
-                              borderRadius: BorderRadius.circular(999),
+                              borderRadius: rounded(999),
                             ),
                             // The subject's own mark before its name, as on the
                             // mix it was chosen on: the colour says which one at
@@ -642,7 +616,7 @@ class ProfileScreen extends StatelessWidget {
                                   size: 14,
                                   ink: ink,
                                 ),
-                                const SizedBox(width: 6),
+                                const Gap.across(6),
                                 Text(
                                   context.l10n.subjectOf(subject.name),
                                   style: AppText.body(
@@ -660,15 +634,18 @@ class ProfileScreen extends StatelessWidget {
                               case final int more when more > 0)
                             Container(
                               key: const ValueKey('profile-topics-more'),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 13,
-                                vertical: 9,
+                              padding: margins(
+                                context,
+                                const EdgeInsets.symmetric(
+                                  horizontal: 13,
+                                  vertical: 9,
+                                ),
                               ),
                               decoration: BoxDecoration(
                                 color: context.p.inverse.withValues(
                                   alpha: 0.06,
                                 ),
-                                borderRadius: BorderRadius.circular(999),
+                                borderRadius: rounded(999),
                               ),
                               child: Text(
                                 '+$more',
@@ -720,13 +697,13 @@ class ProfileScreen extends StatelessWidget {
         // the four tiles used to be. Under the topics, because it is the
         // topics, read.
         if (app.calibratedAnswers > 0) ...[
-          const SizedBox(height: 22),
+          const Gap(22),
           Eyebrow(
             _title(context, 'calibration', context.l10n.howWellYouKnowYourself),
           ),
-          const SizedBox(height: 11),
+          const Gap(11),
           _Calibration(app: app),
-          const SizedBox(height: 10),
+          const Gap(10),
           _ShareRecord(app: app),
         ],
       ],
@@ -747,7 +724,7 @@ class ProfileScreen extends StatelessWidget {
         // keep missing, the week in questions, whether the gap is closing
         // — is the journey, whose way in now sits under the score at the
         // top: a second button down here said the same thing twice.
-        const SizedBox(height: 22),
+        const Gap(22),
         GuideSpot(
           guide: guide,
           order: 2,
@@ -755,7 +732,7 @@ class ProfileScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Eyebrow(_title(context, 'nudge', context.l10n.dailyNudge)),
-              const SizedBox(height: 11),
+              const Gap(11),
               PaperCard(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 18,
@@ -794,7 +771,7 @@ class ProfileScreen extends StatelessWidget {
                                     ),
                                   ),
                                   if (app.nudgeShownOn) ...[
-                                    const SizedBox(width: 2),
+                                    const Gap.across(2),
                                     Icon(
                                       Icons.expand_more_rounded,
                                       size: 18,
@@ -803,7 +780,7 @@ class ProfileScreen extends StatelessWidget {
                                   ],
                                 ],
                               ),
-                              const SizedBox(height: 4),
+                              const Gap(4),
                               // The first coffee only where the nudge comes
                               // before ten: the sheet now starts on the hour the
                               // reader reads at, and for most that is evening.
@@ -825,7 +802,7 @@ class ProfileScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 14),
+                    const Gap.across(14),
                     NudgeSwitch(
                       value: app.nudgeShownOn,
                       label: context.l10n.dailyNudge,
@@ -864,9 +841,9 @@ class ProfileScreen extends StatelessWidget {
       <Widget>[
         // How the app looks, with the other settings, under what is the
         // reader's own: their books, their cards, their subjects.
-        const SizedBox(height: 24),
+        const Gap(24),
         Eyebrow(_title(context, 'appearance', context.l10n.appearance)),
-        const SizedBox(height: 11),
+        const Gap(11),
         _ThemePicker(app: app),
       ],
     ),
@@ -875,9 +852,12 @@ class ProfileScreen extends StatelessWidget {
       <Widget>[
         // A group of its own: neither where the reader lives nor the sound
         // is how the app looks, and close under that switch they read as it.
-        const SizedBox(height: 22),
+        const Gap(22),
         ProfileBox(
           children: [
+            // A newer Astute is out: what the window said, for who put it
+            // off (lib/remote/gate.dart), until this phone has it.
+            if (UpdateGate.newer(app.remoteHere) != null) const _UpdateRow(),
             // Where the reader lives: the city kept, or off, and the way
             // to change either. Only where a place can be read, or one is
             // kept — the web has neither, and a switch that leads nowhere
@@ -934,7 +914,7 @@ class ProfileScreen extends StatelessWidget {
                   app.paidPlus
                       ? Subscription.instance.presentCustomerCenter()
                       : Navigator.of(context).push(
-                          MaterialPageRoute(
+                          AstuteRoute(
                             builder: (_) => PaywallScreen(
                               app: app,
                               source: app.onGift ? 'gift' : 'manage plan',
@@ -992,8 +972,9 @@ class ProfileScreen extends StatelessWidget {
                 key: const ValueKey('profile-how'),
                 mark: ProfileMarks.quill,
                 label: context.l10n.howPillsAreWritten,
-                onTap: () => Navigator.of(context)
-                    .push(MaterialPageRoute(builder: (_) => const HowScreen())),
+                onTap: () =>
+                    Navigator.of(context)
+                        .push(AstuteRoute(builder: (_) => const HowScreen())),
               ),
               // What the reader agreed to, a tap away and not only on the
               // first screen: the privacy policy, and the terms — Apple's
@@ -1034,7 +1015,7 @@ class ProfileScreen extends StatelessWidget {
       listenable: account,
       builder: (context, _) {
         if (!account.signedIn) return const SizedBox.shrink();
-        return Padding(
+        return Pad(
           padding: const EdgeInsets.only(top: 26),
           child: ProfileBox(
             children: [
@@ -1054,9 +1035,9 @@ class ProfileScreen extends StatelessWidget {
       },
     ),
     if (debugToolsOn) ...[
-      const SizedBox(height: 40),
+      const Gap(40),
       const Eyebrow('Debug'),
-      const SizedBox(height: 6),
+      const Gap(6),
       Text(
         'Temporary, and visible in release builds on purpose — these '
         'are needed on a real phone. Remove before anyone else has it.',
@@ -1066,14 +1047,14 @@ class ProfileScreen extends StatelessWidget {
           color: context.p.inkFaint,
         ),
       ),
-      const SizedBox(height: 10),
+      const Gap(10),
       // The paywall as it ships, on any plan: a phone
       // already on Astute+ has no locked door left to open it by.
       _LinkRow(
         key: const ValueKey('debug-open-paywall'),
         label: 'Open the paywall',
         onTap: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
+          AstuteRoute<void>(
             builder: (_) => PaywallScreen(app: app, source: 'debug'),
           ),
         ),
@@ -1097,7 +1078,7 @@ class ProfileScreen extends StatelessWidget {
           rootNavigator: true,
         ).push(FirstOfferScreen.route(app, FirstOffer.month, preview: true)),
       ),
-      const SizedBox(height: 14),
+      const Gap(14),
       // What the app actually knows about itself. "Nothing happens"
       // is the least useful bug report there is, so it is replaced
       // here by something that can be read off a screen.
@@ -1160,7 +1141,7 @@ class ProfileScreen extends StatelessWidget {
       ),
       _DebugLine('Analytics host', kPostHogHost),
       if (Analytics.failure != null) _DebugLine('Why', Analytics.failure!),
-      const SizedBox(height: 10),
+      const Gap(10),
       _LinkRow(
         label: 'Wipe everything and restart',
         onTap: () => _confirmReset(context),
@@ -1194,6 +1175,9 @@ class ProfileScreen extends StatelessWidget {
 class _Gear extends StatelessWidget {
   const _Gear({required this.onTap, this.guide});
 
+  /// The side of the square a finger has for it.
+  static const double room = 44;
+
   final VoidCallback onTap;
   final GuideCue? guide;
 
@@ -1206,7 +1190,7 @@ class _Gear extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: SizedBox.square(
-        dimension: 44,
+        dimension: room,
         child: Align(
           alignment: AlignmentDirectional.topEnd,
           // Lit round the wheel itself, not round the room for a finger.
@@ -1230,7 +1214,7 @@ class _Gear extends StatelessWidget {
 /// own behind the gear, as every app a reader knows has it. On Profile it
 /// was as long again as the page about the reader (owner, 28 December 2026).
 /// Which sections are here is the server's to say ([ProfileLayout.settings]).
-class ProfileSettingsScreen extends StatelessWidget {
+class ProfileSettingsScreen extends StatelessWidget implements NamedScreen {
   const ProfileSettingsScreen({super.key, required this.profile});
 
   /// The page these sections come from, with all it is handed.
@@ -1238,10 +1222,13 @@ class ProfileSettingsScreen extends StatelessWidget {
 
   static Future<void> open(BuildContext context, ProfileScreen profile) =>
       Navigator.of(context).push(
-        MaterialPageRoute<void>(
+        AstuteRoute<void>(
           builder: (_) => ProfileSettingsScreen(profile: profile),
         ),
       );
+
+  @override
+  String get screenName => 'settings';
 
   @override
   Widget build(BuildContext context) => ScreenView(
@@ -1256,7 +1243,7 @@ class ProfileSettingsScreen extends StatelessWidget {
           header: Row(
             children: [
               BackCircle(onPressed: () => Navigator.of(context).maybePop()),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
                 child: FitText(
                   context.l10n.settingsTitle,
@@ -1279,11 +1266,14 @@ class ProfileSettingsScreen extends StatelessWidget {
               final Set<String> here = ProfileLayout.settings();
               return ListView(
                 key: const ValueKey('settings-list'),
-                padding: EdgeInsets.fromLTRB(
-                  22,
-                  top,
-                  22,
-                  24 + MediaQuery.paddingOf(context).bottom,
+                padding: margins(
+                  context,
+                  EdgeInsets.fromLTRB(
+                    22,
+                    top,
+                    22,
+                    24 + MediaQuery.paddingOf(context).bottom,
+                  ),
                 ),
                 children: [
                   for (final List<Widget> section in profile._sections(
@@ -1492,6 +1482,26 @@ String? _archiveHolds(BuildContext context, AppState app) {
 /// asks, the same one Explore's shelf opens. That only the city is kept,
 /// never the position, is said on both sheets, where the choice is made,
 /// rather than under the row.
+/// The newer version, waiting in the store: a row and no more.
+class _UpdateRow extends StatelessWidget {
+  const _UpdateRow();
+
+  @override
+  Widget build(BuildContext context) => ProfileRow(
+    key: const ValueKey('update-row'),
+    mark: ProfileMarks.update,
+    label: context.l10n.gateUpdateTitle,
+    onTap: () async {
+      final bool opened = await openStorePage(Remote.platform);
+      Analytics.capture('update store opened', {
+        'from': 'profile',
+        'opened': opened,
+        'build': Remote.build,
+      });
+    },
+  );
+}
+
 class _PlaceRow extends StatelessWidget {
   const _PlaceRow({required this.app});
 
@@ -1658,7 +1668,7 @@ class _LinkRow extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 15),
+        padding: margins(context, const EdgeInsets.symmetric(vertical: 15)),
         decoration: BoxDecoration(
           border: Border(top: BorderSide(color: context.p.line)),
         ),
@@ -1736,7 +1746,7 @@ class _Calibration extends StatelessWidget {
                 color: context.p.inkMuted,
               ),
             ),
-            const SizedBox(height: 6),
+            const Gap(6),
           ],
           Text(
             early != null
@@ -1750,7 +1760,7 @@ class _Calibration extends StatelessWidget {
               color: context.p.ink,
             ),
           ),
-          const SizedBox(height: 6),
+          const Gap(6),
           Text(
             gap == null
                 ? context.l10n.journeyOffNotYet(
@@ -1763,7 +1773,7 @@ class _Calibration extends StatelessWidget {
               color: context.p.inkMuted,
             ),
           ),
-          const SizedBox(height: 16),
+          const Gap(16),
           ...buckets.map((b) => _Row(bucket: b)),
         ],
       ),
@@ -1797,7 +1807,7 @@ class _Row extends StatelessWidget {
     // is the good direction, and one answer in a bucket is noise.
     final off = bucket.count >= 3 && bucket.gap > 15;
 
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(bottom: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1812,7 +1822,7 @@ class _Row extends StatelessWidget {
                   color: context.p.ink,
                 ),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
                 child: Text(
                   context.l10n.elided(
@@ -1831,7 +1841,7 @@ class _Row extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 6),
+          const Gap(6),
           // Two bars: what you claimed, and what you managed.
           Stack(
             children: [
@@ -1839,7 +1849,7 @@ class _Row extends StatelessWidget {
                 height: 6,
                 decoration: BoxDecoration(
                   color: context.p.line,
-                  borderRadius: BorderRadius.circular(999),
+                  borderRadius: rounded(999),
                 ),
               ),
               FractionallySizedBox(
@@ -1848,7 +1858,7 @@ class _Row extends StatelessWidget {
                   height: 6,
                   decoration: BoxDecoration(
                     color: context.p.lineStrong,
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: rounded(999),
                   ),
                 ),
               ),
@@ -1858,7 +1868,7 @@ class _Row extends StatelessWidget {
                   height: 6,
                   decoration: BoxDecoration(
                     color: off ? context.p.alert : context.p.ink,
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: rounded(999),
                   ),
                 ),
               ),
@@ -1939,10 +1949,10 @@ class _PlusCard extends StatelessWidget {
     // edge at all — in both themes.
     final Palette other = context.p.isDark ? Palette.light : Palette.dark;
     return Container(
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+      padding: margins(context, const EdgeInsets.fromLTRB(18, 16, 18, 18)),
       decoration: BoxDecoration(
         color: context.p.inverse,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: rounded(22),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1950,10 +1960,13 @@ class _PlusCard extends StatelessWidget {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                padding: margins(
+                  context,
+                  const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                ),
                 decoration: BoxDecoration(
                   color: context.p.onInverse.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(999),
+                  borderRadius: rounded(999),
                 ),
                 child: Text(
                   context.l10n.plusNameCaps,
@@ -1965,7 +1978,7 @@ class _PlusCard extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               // Room for the free days whatever their length: in Russian,
               // at a larger text size on a small phone, they pushed the
               // row past the card's edge.
@@ -1985,7 +1998,7 @@ class _PlusCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const Gap(12),
           Text(
             context.l10n.plusCardHeadline,
             style: AppText.display(
@@ -1996,7 +2009,7 @@ class _PlusCard extends StatelessWidget {
               color: context.p.onInverse,
             ),
           ),
-          const SizedBox(height: 6),
+          const Gap(6),
           Text(
             context.l10n.plusCardLine,
             style: AppText.body(
@@ -2005,7 +2018,7 @@ class _PlusCard extends StatelessWidget {
               color: context.p.onInverse.withValues(alpha: 0.7),
             ),
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           ChunkyButton(
             label: context.l10n.seeThePlans,
             height: 48,
@@ -2015,7 +2028,7 @@ class _PlusCard extends StatelessWidget {
             // one button.
             edge: other.isDark ? const Color(0xFFA8A59D) : null,
             onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
+              AstuteRoute(
                 builder: (_) =>
                     PaywallScreen(app: app, source: 'see the plans'),
               ),
@@ -2050,7 +2063,7 @@ class _DebugLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,

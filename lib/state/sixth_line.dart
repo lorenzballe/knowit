@@ -79,14 +79,27 @@ const List<SixthInvite> kSixthInvites = [
   SixthInvite.explore,
 ];
 
+/// The turn as the server sets it (`sixth.invites`), one an evening, any of
+/// the three as many times as it likes; [kSixthInvites] as built.
+const RemoteParts kSixthInviteTurn = RemoteParts(
+  'sixth.invites',
+  fallback: ['course', 'book', 'course', 'explore'],
+  of: ['course', 'book', 'explore'],
+  repeats: true,
+);
+
 /// What the reader's [evening]th evening invites to, where the card offers
 /// on [nights] in seven, and how many invitations came before it.
 (SixthInvite, int) sixthInviteOn(int evening, int nights) {
+  final List<SixthInvite> turn = [
+    for (final String to in kSixthInviteTurn.value)
+      SixthInvite.values.byName(to),
+  ];
   int before = 0;
   for (int e = 1; e < evening; e++) {
     if (!sixthOffersOn(e, nights)) before++;
   }
-  return (kSixthInvites[before % kSixthInvites.length], before);
+  return (turn[before % turn.length], before);
 }
 
 /// The things the card can say.
@@ -150,6 +163,14 @@ const List<SixthKind> kSixthTurn = [
   SixthKind.today,
   SixthKind.level,
 ];
+
+/// The turn as the server sets it (`sixth.says`): in another order, or with
+/// some of them left out, which are then said only on an evening nothing
+/// else on the list is true; [kSixthTurn] as built.
+const RemoteParts kSixthSays = RemoteParts(
+  'sixth.says',
+  fallback: ['tomorrow', 'sure', 'misses', 'today', 'level'],
+);
 
 /// What is true tonight for [app]'s reader, by kind.
 Map<SixthKind, SixthLine> sixthLinesOf(AppState app) {
@@ -228,8 +249,8 @@ SixthLine? levelAboveOf(AppState app) {
 
 /// What the card says today: what it said earlier today, while that is
 /// still true; otherwise the first true thing after what it said the last
-/// day it spoke, in [kSixthTurn]. Null only on an evening with nothing true
-/// to say, which a day on the free plan never is.
+/// day it spoke, in the turn in force ([kSixthSays]). Null only on an evening
+/// with nothing true to say, which a day on the free plan never is.
 SixthLine? sixthLineOf(AppState app) {
   final Map<SixthKind, SixthLine> lines = sixthLinesOf(app);
   if (lines.isEmpty) return null;
@@ -241,12 +262,17 @@ SixthLine? sixthLineOf(AppState app) {
     final SixthLine? kept = lines[last];
     if (kept != null) return kept;
   }
-  final int from = last == null ? -1 : kSixthTurn.indexOf(last);
-  for (int step = 1; step <= kSixthTurn.length; step++) {
-    final SixthKind kind = kSixthTurn[(from + step) % kSixthTurn.length];
+  final List<SixthKind> turn = [
+    for (final String kind in kSixthSays.value) SixthKind.values.byName(kind),
+  ];
+  final int from = last == null ? -1 : turn.indexOf(last);
+  for (int step = 1; step <= turn.length; step++) {
+    final SixthKind kind = turn[(from + step) % turn.length];
     if (kind == last && said[0] != dateKey(app.today)) continue;
     final SixthLine? line = lines[kind];
     if (line != null) return line;
   }
-  return lines.values.first;
+  // Of the turn only the last day's is true: that again, before one the
+  // server left out.
+  return (turn.contains(last) ? lines[last] : null) ?? lines.values.first;
 }

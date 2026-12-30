@@ -119,7 +119,7 @@ class _SkillRow extends StatelessWidget {
         key: ValueKey('training-row-${skill.name}'),
         children: [
           SkillBadge(skill: skill, size: 30),
-          const SizedBox(width: 12),
+          const Gap.across(12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -135,13 +135,13 @@ class _SkillRow extends StatelessWidget {
                     color: p.ink,
                   ),
                 ),
-                const SizedBox(height: 1),
+                const Gap(1),
                 ScoreWeek(score: score, size: 12),
               ],
             ),
           ),
           if (score.answers > 0) ...[
-            const SizedBox(width: 10),
+            const Gap.across(10),
             ExcludeSemantics(
               child: SizedBox(
                 width: 44,
@@ -153,7 +153,7 @@ class _SkillRow extends StatelessWidget {
               ),
             ),
           ],
-          const SizedBox(width: 12),
+          const Gap.across(12),
           _counted(
             'skill.${skill.name}',
             score,
@@ -176,7 +176,7 @@ class _SkillRow extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: 6),
+          const Gap.across(6),
           // It leads somewhere, and says so.
           Icon(
             Icons.chevron_right_rounded,
@@ -245,7 +245,7 @@ class TrainingChapter extends StatelessWidget {
       key: const ValueKey('training-change'),
       behavior: HitTestBehavior.opaque,
       onTap: () => openSkills(context, app, from: 'journey'),
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.symmetric(vertical: 4),
         child: Text(
           context.l10n.edit,
@@ -284,9 +284,9 @@ class TrainingChapter extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         score,
-        const SizedBox(height: 18),
+        const Gap(18),
         for (final Skill s in shown) ...[
-          const SizedBox(height: 8),
+          const Gap(8),
           GestureDetector(
             key: ValueKey('training-skill-${s.name}'),
             behavior: HitTestBehavior.opaque,
@@ -296,7 +296,10 @@ class TrainingChapter extends StatelessWidget {
               // Lit in its own colour: what the reader is getting better at
               // stands out from the others (owner, 22 December 2026).
               child: Container(
-                padding: const EdgeInsetsDirectional.fromSTEB(16, 13, 10, 13),
+                padding: margins(
+                  context,
+                  const EdgeInsetsDirectional.fromSTEB(16, 13, 10, 13),
+                ),
                 decoration: skillGround(context, s, radius: 22),
                 child: _SkillRow(skill: s, score: book.of(s)),
               ),
@@ -320,7 +323,7 @@ class TrainingChapter extends StatelessWidget {
               key: const ValueKey('training-all'),
               behavior: HitTestBehavior.opaque,
               onTap: () => openSkills(context, app, from: 'journey others'),
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.fromLTRB(16, 18, 16, 0),
                 child: Text(
                   l.learnSeeAll,
@@ -338,7 +341,7 @@ class TrainingChapter extends StatelessWidget {
         // where the reader sees clearly, and their blind spot.
         if (kReading.on(app.remoteHere) &&
             DebugLooks.learnPicked == LearnLook.mix) ...[
-          const SizedBox(height: 8),
+          const Gap(8),
           SkillsReading(
             best: ranked.isEmpty ? null : ranked.first,
             blind: ranked.length > 1 ? ranked.last : null,
@@ -455,7 +458,7 @@ class _ScoreSunState extends State<ScoreSun> {
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
+              const Gap(16),
               FitText(
                 l.scoreLevel(s.level.id),
                 key: const ValueKey('level-line'),
@@ -470,7 +473,7 @@ class _ScoreSunState extends State<ScoreSun> {
                   color: p.ink,
                 ),
               ),
-              const SizedBox(height: 4),
+              const Gap(4),
               Text(
                 next == null
                     ? l.levelTop
@@ -485,12 +488,12 @@ class _ScoreSunState extends State<ScoreSun> {
                   color: p.ink.withValues(alpha: .66),
                 ),
               ),
-              const SizedBox(height: 3),
+              const Gap(3),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Flexible(child: ScoreWeek(score: widget.score, size: 14)),
-                  if (mark != null) ...[const SizedBox(width: 8), mark],
+                  if (mark != null) ...[const Gap.across(8), mark],
                 ],
               ),
             ],
@@ -537,7 +540,7 @@ class ProfileTraining extends StatelessWidget {
                   color: p.ink,
                 ),
               ),
-              const SizedBox(height: 3),
+              const Gap(3),
               Text(
                 l.skillsPickLine,
                 style: AppText.body(
@@ -552,11 +555,11 @@ class ProfileTraining extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (final (int i, Skill s) in picked.take(shown).indexed) ...[
-                if (i > 0) const SizedBox(height: 13),
+                if (i > 0) const Gap(13),
                 _row(context, s, book.of(s)),
               ],
               if (picked.length > shown) ...[
-                const SizedBox(height: 11),
+                const Gap(11),
                 Text(
                   l.trainingMore(picked.length - shown),
                   style: AppText.body(
@@ -605,21 +608,24 @@ class ProfileTraining extends StatelessWidget {
                   ),
               ],
             ),
-            const SizedBox(height: 11),
+            const Gap(11),
             // The profile's own card, as Your journey's under it.
             Container(
               key: const ValueKey('profile-training'),
-              padding: const EdgeInsets.fromLTRB(16, 14, 10, 14),
+              padding: margins(
+                context,
+                const EdgeInsets.fromLTRB(16, 14, 10, 14),
+              ),
               decoration: BoxDecoration(
                 color: p.surfaceRaised,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: rounded(18),
                 // Filled, never outlined: a soft lift on paper, none at night.
                 boxShadow: cardLift(p),
               ),
               child: Row(
                 children: [
                   Expanded(child: inside),
-                  const SizedBox(width: 6),
+                  const Gap.across(6),
                   Icon(
                     Icons.chevron_right_rounded,
                     size: 22,
@@ -641,7 +647,7 @@ class ProfileTraining extends StatelessWidget {
       key: ValueKey('profile-training-${s.name}'),
       children: [
         SkillBadge(skill: s, size: 30),
-        const SizedBox(width: 12),
+        const Gap.across(12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -656,12 +662,12 @@ class ProfileTraining extends StatelessWidget {
                   color: p.ink,
                 ),
               ),
-              const SizedBox(height: 2),
+              const Gap(2),
               ScoreWeek(score: score, size: 12),
             ],
           ),
         ),
-        const SizedBox(width: 8),
+        const Gap.across(8),
         Text(
           scoreNumber(context, score.now),
           style: AppText.display(

@@ -86,7 +86,7 @@ class LiquidGlass extends StatelessWidget {
   Widget build(BuildContext context) {
     final Palette p = context.p;
     final bool dark = p.isDark;
-    final BorderRadius corners = BorderRadius.circular(circle ? 999 : radius);
+    final BorderRadius corners = rounded(circle ? 999 : radius);
     final ShapeBorder shape = circle
         ? const CircleBorder()
         : RoundedRectangleBorder(borderRadius: corners);

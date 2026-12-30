@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import '../data/topics.dart' show DayGround;
+
+import '../data/topics.dart' show DayGround, TopicStyle, changedTopic;
+
 import 'package:intl/intl.dart' show NumberFormat;
 
 import 'diagram.dart';
@@ -399,11 +401,19 @@ abstract final class SureAsk {
   static bool Function(Pill pill) always = _never;
   static bool _never(Pill _) => false;
 
+  /// The most, out of a hundred, a card asks how sure: a hundred, as built
+  /// (`cards.surePct`, handed over by AppState.init). It lowers the odds of
+  /// the cards that give none, and never raises a card's own; not on the
+  /// days [always] asks.
+  static int Function() most = _hundred;
+  static int _hundred() => 100;
+
   static bool of(Pill pill, {DateTime? on}) {
     if (!pill.isGraded) return false;
     if (always(pill)) return true;
-    final double? odds = pill.sureOdds;
-    if (odds == null || odds >= 1) return true;
+    final double own = pill.sureOdds ?? 1, cap = most() / 100;
+    final double odds = own < cap ? own : cap;
+    if (odds >= 1) return true;
     if (odds <= 0) return false;
     final DateTime d = on ?? DateTime.now();
     return unit('$seed|${pill.id}|${d.year}-${d.month}-${d.day}') < odds;
@@ -814,10 +824,19 @@ class Pill {
 
   /// The card's colour and what is written on it, as the ground the app is
   /// on wants them ([DayGround]). A card drawn by its own page keeps the
-  /// colour its page is painted in.
-  Color get color => web != null ? _color : DayGround.colour(_color);
-  Color get ink => web != null ? _ink : DayGround.ink(_color, _ink);
-  final Color tint;
+  /// colour its page is painted in. Where the server says another for its
+  /// subject ([changedTopic]) that is the card's, its page's too, unless it
+  /// wears a colour of its own ([withColours]).
+  Color get color =>
+      _said?.color ?? (web != null ? _color : DayGround.colour(_color));
+  Color get ink =>
+      _said?.ink ?? (web != null ? _ink : DayGround.ink(_color, _ink));
+  Color get tint => _said?.tint ?? _tint;
+  final Color _tint;
+  TopicStyle? get _said => _own ? null : changedTopic(topic);
+
+  /// Whether its colours are its own and not its subject's.
+  final bool _own;
   final String question;
   final String answer;
   final String barMove;
@@ -1003,7 +1022,7 @@ class Pill {
     required this.topic,
     required Color color,
     required Color ink,
-    required this.tint,
+    required Color tint,
     required this.question,
     required this.answer,
     required this.barMove,
@@ -1052,7 +1071,10 @@ class Pill {
     this.expires = '',
     this.signal,
     this.score,
-  }) : _color = color,
+    bool own = false,
+  }) : _own = own,
+       _tint = tint,
+       _color = color,
        _ink = ink;
 
   /// Whether a news card's last day ([expires]) is before [day].
@@ -1072,6 +1094,7 @@ class Pill {
       Pill(
         id: id,
         topic: topic,
+        own: true,
         color: color,
         ink: ink,
         tint: tint ?? this.tint,

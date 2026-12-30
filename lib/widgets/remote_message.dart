@@ -7,68 +7,168 @@
 /// points:
 ///
 /// * `banner` — a slim row on a wash of the subject's colour: its mark in a
-///   disc, the title, a line, and the way on;
+///   disc, the title, a line, and the way on; with no subject, a line of the
+///   app's own, no box: its words beside a rule in the spectrum's colours;
 /// * `card` — the subject's colour whole, as a cover: a kicker, the title in
 ///   Fraunces, a line, a button in the ink of the colour;
 /// * `sheet` — the app's own sheet (lib/widgets/astute_sheet.dart), risen
-///   once on a day it is due, over the place it is for.
+///   once on a day it is due, over the place it is for;
+/// * `window` — the window with a picture (lib/widgets/astute_window.dart),
+///   risen the same way, or as the app opens;
+/// * `page` — a page of ours over the whole screen
+///   (lib/screens/remote_page_screen.dart), the same.
 ///
-/// What its button opens is done here ([runMessageAction]); a message that
-/// names a card, a book, a course or a subject this phone has not got is
-/// never shown.
+/// What its button opens is the app's one list of doors
+/// (lib/widgets/remote_action.dart); a message that names a card, a book, a
+/// course, a subject, a path or a page this phone has not got is never shown.
 library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:intl/intl.dart' show DateFormat;
 
 import '../analytics.dart';
-import '../courses/courses.dart';
-import '../courses/courses_screen.dart';
-import '../data/books.dart';
-import '../data/pill_bank.dart';
 import '../data/topics.dart';
-import '../explore/blocks/core/books_block.dart' show openBookPage;
+import '../l10n/dates.dart';
 import '../l10n/l10n.dart';
-import '../legal.dart';
-import '../models/pill.dart';
 import '../remote/remote.dart';
 import '../remote/remote_messages.dart';
-import '../screens/deck_viewer_screen.dart';
-import '../screens/journey_screen.dart' show openJourney;
-import '../screens/paywall_screen.dart';
-import '../screens/reader_library_screen.dart';
-import '../screens/subject_home_screen.dart';
+import '../remote/remote_pages.dart';
+import '../screens/remote_page_screen.dart' show openRemotePage;
 import '../state/app_state.dart';
+import '../sync/subscription.dart';
 import '../theme.dart';
 import 'astute_sheet.dart';
+import 'astute_window.dart';
 import 'press_scale.dart';
+import 'remote_action.dart';
 import 'subject_icon.dart';
 import 'ui.dart';
 
-/// The message due in [place] for [app]'s reader, or null.
-RemoteMessage? messageDue(AppState app, String place, String language) =>
-    RemoteMessages.due(
-      place,
-      app.remoteContext(language),
-      subjects: app.pickedTopics,
-      subjectKnown: kTopics.containsKey,
-      known: (a) => _has(app, a),
-    );
+/// The message due in [place] for [app]'s reader, or null; with [rises], one
+/// that rises over the app, once a day.
+RemoteMessage? messageDue(
+  AppState app,
+  String place,
+  String language, {
+  bool rises = false,
+}) => RemoteMessages.due(
+  place,
+  app.remoteContext(language),
+  subjects: app.pickedTopics,
+  subjectKnown: kTopics.containsKey,
+  known: (a) => canRun(app, a),
+  pageKnown: (page) => RemotePages.ready(page) != null,
+  value: (name) => messageValue(app, name, language),
+  rises: rises,
+);
 
-/// Whether the phone has what [action] names.
-bool _has(AppState app, MessageAction action) => switch (action.open) {
-  'card' => PillBank.byId(action.id!) != null,
-  'book' => _book(app, action.id!) != null,
-  'course' => kCourses.any((c) => c.id == action.id),
-  'subject' => kTopics.containsKey(action.id),
-  _ => true,
-};
-
-CardBook? _book(AppState app, String id) {
-  for (final CardBook b in booksOf(PillBank.live, today: app.today)) {
-    if (b.id == id) return b;
+/// What a message's words mean by [name] ([kMessageValues]), for [app]'s
+/// reader; null where there is no such thing to say.
+String? messageValue(AppState app, String name, String language) {
+  String? more(int n) => n > 0 ? '$n' : null;
+  switch (name) {
+    case 'until':
+      final DateTime? until = app.freeUntil;
+      if (until == null) return null;
+      try {
+        return formatDay(DateFormat.MMMMd(language), until);
+      } catch (_) {
+        return formatDay(DateFormat.MMMMd('en'), until);
+      }
+    case 'left':
+      return app.freeLeft?.toString();
+    case 'streak':
+      return more(app.liveStreak);
+    case 'read':
+      return more(app.seenIds.length);
+    case 'days':
+      return more(app.completedDates.length);
+    case 'month':
+      return Subscription.instance.monthly?.storeProduct.priceString;
+    case 'year':
+      return Subscription.instance.yearly?.storeProduct.priceString;
+    default:
+      return null;
   }
-  return null;
+}
+
+/// Raises [m], one that rises, over [context]'s screen, and does what its
+/// button says. Put away for good once it is acted on, or closed; one with
+/// `times` comes back that many days until it is.
+Future<void> raiseMessage(
+  BuildContext context,
+  AppState app,
+  RemoteMessage m,
+) async {
+  // With its picture already here, or with the app's own.
+  final bool here =
+      m.style == 'window' &&
+      m.picture != null &&
+      await PictureScene.ready(context, m.picture!);
+  if (!context.mounted) return;
+  RemoteMessages.shown(m, app.remoteHere.now);
+  if (_said.add('shown:${m.id}')) {
+    Analytics.capture('message shown', {
+      'message': m.id,
+      'place': m.place,
+      'style': m.style,
+    });
+  }
+  final bool go;
+  switch (m.style) {
+    case 'page':
+      await openRemotePage(context, app, m.page!, from: 'message ${m.id}');
+      go = false;
+    case 'window':
+      final TopicStyle? topic = _topicOf(m);
+      go =
+          await showAstuteWindow(
+            context,
+            AstuteWindow(
+              key: ValueKey('message-${m.id}'),
+              title: m.title,
+              kicker: m.kicker,
+              body: m.body,
+              points: [
+                for (final p in m.points) WindowPoint(p.title, p.line),
+              ],
+              // With nowhere to go, the one button closes it.
+              button: m.action == null
+                  ? m.later ?? context.l10n.closeLabel
+                  : m.button ?? context.l10n.messageOpen,
+              later: m.action == null
+                  ? null
+                  : m.later ?? context.l10n.messageNotNow,
+              scene: here
+                  ? PictureScene(url: m.picture!)
+                  : topic != null
+                  ? SubjectScene(topic: topic)
+                  : const FanScene(),
+              goKey: const ValueKey('message-go'),
+              laterKey: const ValueKey('message-later'),
+            ),
+          ) ??
+          false;
+    default:
+      go =
+          await showAstuteSheet<bool>(
+            context,
+            builder: dressed('sheet message', (_) => MessageSheet(message: m)),
+          ) ??
+          false;
+  }
+  if (go) {
+    if (m.style == 'window') MessageLog.dismiss(m.id);
+    if (context.mounted) await runMessageAction(context, app, m);
+    return;
+  }
+  if (m.dismissible && m.times == null) MessageLog.dismiss(m.id);
+  Analytics.capture('message dismissed', {
+    'message': m.id,
+    'place': m.place,
+    'style': m.style,
+  });
 }
 
 /// Does what [message]'s button says.
@@ -85,45 +185,13 @@ Future<void> runMessageAction(
     'action': a?.open,
   });
   if (a == null) return;
-  switch (a.open) {
-    case 'card':
-      final Pill? pill = PillBank.byId(a.id!);
-      if (pill == null) return;
-      await openDeckViewer(
-        context,
-        app,
-        [pill],
-        message.title,
-        countsAsRead: true,
-        source: 'message',
-      );
-    case 'book':
-      final CardBook? book = _book(app, a.id!);
-      if (book == null) return;
-      await openBookPage(context, app, book, from: 'message');
-    case 'course':
-      for (final Course c in kCourses) {
-        if (c.id == a.id) return openCourse(context, c);
-      }
-    case 'courses':
-      openCourses(context, subject: a.id);
-    case 'subject':
-      await SubjectHomeScreen.open(context, app, a.id!, from: 'message');
-    case 'library':
-      await openReaderLibrary(context, app, from: 'message');
-    case 'journey':
-      openJourney(context, app);
-    case 'paywall':
-      if (app.paidPlus) return;
-      await Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) =>
-              PaywallScreen(app: app, source: 'message ${message.id}'),
-        ),
-      );
-    case 'url':
-      await openLink(a.url!);
-  }
+  await runAction(
+    context,
+    app,
+    a,
+    from: 'message ${message.id}',
+    title: message.title,
+  );
 }
 
 /// The place a message can stand in: the one due there, drawn as it says,
@@ -166,12 +234,12 @@ class _RemoteMessageSlotState extends State<RemoteMessageSlot> {
       final String language = Localizations.localeOf(context).languageCode;
       final RemoteMessage? m = messageDue(widget.app, widget.place, language);
       if (m == null || _away.contains(m.id)) return const SizedBox.shrink();
-      if (m.style == 'sheet') {
+      if (m.rises) {
         _riseOnce(m);
         return const SizedBox.shrink();
       }
       _seen(m);
-      return Padding(
+      return Pad(
         padding: widget.padding,
         child: m.style == 'banner'
             ? MessageBanner(
@@ -210,7 +278,7 @@ class _RemoteMessageSlotState extends State<RemoteMessageSlot> {
     setState(() => _away.add(m.id));
   }
 
-  /// A sheet rises once on a day it is due, and once in a sitting.
+  /// One that rises does it once on a day it is due, and once in a sitting.
   void _riseOnce(RemoteMessage m) {
     final DateTime now = widget.app.remoteContext('en').now;
     final String today =
@@ -223,22 +291,7 @@ class _RemoteMessageSlotState extends State<RemoteMessageSlot> {
         _said.remove('sheet:${m.id}');
         return;
       }
-      _seen(m);
-      final bool? go = await showAstuteSheet<bool>(
-        context,
-        builder: (_) => MessageSheet(message: m),
-      );
-      if (!mounted) return;
-      if (go ?? false) {
-        await runMessageAction(context, widget.app, m);
-      } else if (m.dismissible) {
-        MessageLog.dismiss(m.id);
-        Analytics.capture('message dismissed', {
-          'message': m.id,
-          'place': m.place,
-          'style': m.style,
-        });
-      }
+      await raiseMessage(context, widget.app, m);
     });
   }
 }
@@ -250,10 +303,13 @@ TopicStyle? _topicOf(RemoteMessage m) =>
 /// The small round way to put a message away: a cross in a soft disc, a
 /// 44-point target around it.
 class _Dismiss extends StatelessWidget {
-  const _Dismiss({required this.onTap, required this.ink});
+  const _Dismiss({required this.onTap, required this.ink, this.bare = false});
 
   final VoidCallback onTap;
   final Color ink;
+
+  /// The cross on its own, on a message with no ground of its own.
+  final bool bare;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -268,15 +324,17 @@ class _Dismiss extends StatelessWidget {
         width: 44,
         height: 44,
         child: Center(
-          child: Container(
-            width: 26,
-            height: 26,
-            decoration: BoxDecoration(
-              color: ink.withValues(alpha: 0.12),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(Icons.close_rounded, size: 15, color: ink),
-          ),
+          child: bare
+              ? Icon(Icons.close_rounded, size: 18, color: ink)
+              : Container(
+                  width: 26,
+                  height: 26,
+                  decoration: BoxDecoration(
+                    color: ink.withValues(alpha: 0.12),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(Icons.close_rounded, size: 15, color: ink),
+                ),
         ),
       ),
     ),
@@ -301,11 +359,54 @@ class MessageBanner extends StatelessWidget {
     final Palette p = context.p;
     final TopicStyle? topic = _topicOf(message);
     final Color hue = topic?.color ?? p.inverse;
-    final Color wash = Color.alphaBlend(
-      hue.withValues(alpha: p.isDark ? 0.22 : 0.13),
-      p.surfaceRaised,
-    );
     final bool acts = message.action != null;
+    final Widget said = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (message.kicker != null) ...[
+          Text(
+            message.kicker!.toUpperCase(),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppText.label(size: 12, color: p.inkMuted),
+          ),
+          const Gap(2),
+        ],
+        Text(
+          message.title,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: AppText.body(
+            size: 15,
+            weight: FontWeight.w600,
+            height: 1.25,
+            color: p.ink,
+          ),
+        ),
+        if (message.body != null) ...[
+          const Gap(3),
+          Text(
+            message.body!,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: AppText.body(size: 13, height: 1.3, color: p.inkMuted),
+          ),
+        ],
+      ],
+    );
+    final List<Widget> after = [
+      if (acts && onDismiss == null) ...[
+        const Gap.across(8),
+        Icon(Icons.chevron_right_rounded, size: 22, color: p.inkMuted),
+      ],
+      if (onDismiss != null)
+        _Dismiss(
+          onTap: onDismiss!,
+          ink: topic == null ? p.inkMuted : p.ink,
+          bare: topic == null,
+        ),
+    ];
     return PressScale(
       live: acts,
       child: Semantics(
@@ -314,78 +415,69 @@ class MessageBanner extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: acts ? onTap : null,
-          child: Container(
-          key: ValueKey('message-${message.id}'),
-          padding: EdgeInsets.fromLTRB(14, 12, onDismiss == null ? 16 : 2, 12),
-          decoration: BoxDecoration(
-            color: wash,
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(color: hue, shape: BoxShape.circle),
-                alignment: Alignment.center,
-                child: topic == null
-                    ? Icon(Icons.auto_awesome_rounded, size: 19, color: p.onInverse)
-                    : SubjectIcon(
-                        subject: topic.name,
-                        size: 20,
-                        ink: inkOn(hue),
-                      ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (message.kicker != null) ...[
-                      Text(
-                        message.kicker!.toUpperCase(),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppText.label(size: 12, color: p.inkMuted),
-                      ),
-                      const SizedBox(height: 2),
-                    ],
-                    Text(
-                      message.title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppText.body(
-                        size: 15,
-                        weight: FontWeight.w600,
-                        height: 1.25,
-                        color: p.ink,
-                      ),
-                    ),
-                    if (message.body != null) ...[
-                      const SizedBox(height: 3),
-                      Text(
-                        message.body!,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppText.body(
-                          size: 13,
-                          height: 1.3,
-                          color: p.inkMuted,
+          child: topic == null
+              // The rule is as tall as what it stands beside.
+              ? IntrinsicHeight(
+                  key: ValueKey('message-${message.id}'),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 3,
+                        decoration: BoxDecoration(
+                          gradient: const LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: kSpectrum,
+                          ),
+                          borderRadius: rounded(2),
                         ),
                       ),
+                      const Gap.across(14),
+                      Expanded(
+                        child: Pad(
+                          padding: const EdgeInsets.symmetric(vertical: 4),
+                          child: said,
+                        ),
+                      ),
+                      ...after,
                     ],
-                  ],
+                  ),
+                )
+              : Container(
+                  key: ValueKey('message-${message.id}'),
+                  padding: margins(
+                    context,
+                    EdgeInsets.fromLTRB(14, 12, onDismiss == null ? 16 : 2, 12),
+                  ),
+                  decoration: BoxDecoration(
+                    color: Color.alphaBlend(
+                      hue.withValues(alpha: p.isDark ? 0.22 : 0.13),
+                      p.surfaceRaised,
+                    ),
+                    borderRadius: rounded(20),
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: hue,
+                          shape: BoxShape.circle,
+                        ),
+                        alignment: Alignment.center,
+                        child: SubjectIcon(
+                          subject: topic.name,
+                          size: 20,
+                          ink: inkOn(hue),
+                        ),
+                      ),
+                      const Gap.across(12),
+                      Expanded(child: said),
+                      ...after,
+                    ],
+                  ),
                 ),
-              ),
-              if (acts && onDismiss == null) ...[
-                const SizedBox(width: 8),
-                Icon(Icons.chevron_right_rounded, size: 22, color: p.inkMuted),
-              ],
-              if (onDismiss != null) _Dismiss(onTap: onDismiss!, ink: p.ink),
-            ],
-          ),
-        ),
         ),
       ),
     );
@@ -422,7 +514,7 @@ class MessageCard extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: ground,
-          borderRadius: BorderRadius.circular(26),
+          borderRadius: rounded(26),
           boxShadow: [
             BoxShadow(
               color: ground.withValues(alpha: p.isDark ? 0.0 : 0.28),
@@ -446,13 +538,13 @@ class MessageCard extends StatelessWidget {
                   stroke: 1.4,
                 ),
               ),
-            Padding(
+            Pad(
               padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Padding(
+                  Pad(
                     padding: EdgeInsets.only(right: onDismiss == null ? 0 : 30),
                     child: Text(
                       (message.kicker ??
@@ -468,7 +560,7 @@ class MessageCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 10),
+                  const Gap(10),
                   Text(
                     message.title,
                     style: AppText.display(
@@ -478,7 +570,7 @@ class MessageCard extends StatelessWidget {
                     ),
                   ),
                   if (message.body != null) ...[
-                    const SizedBox(height: 8),
+                    const Gap(8),
                     Text(
                       message.body!,
                       style: AppText.body(
@@ -489,15 +581,15 @@ class MessageCard extends StatelessWidget {
                     ),
                   ],
                   if (acts) ...[
-                    const SizedBox(height: 16),
+                    const Gap(16),
                     Container(
-                      padding: const EdgeInsets.symmetric(
+                      padding: margins(context, const EdgeInsets.symmetric(
                         horizontal: 18,
                         vertical: 11,
-                      ),
+                      )),
                       decoration: BoxDecoration(
                         color: ink,
-                        borderRadius: BorderRadius.circular(999),
+                        borderRadius: rounded(999),
                       ),
                       child: Text(
                         message.button ?? context.l10n.messageOpen,
@@ -540,7 +632,7 @@ class MessageSheet extends StatelessWidget {
       glow: topic == null
           ? kSheetGlow
           : [topic.color, topic.color.withValues(alpha: 0.6), topic.color],
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.fromLTRB(26, 18, 26, 10),
         child: Column(
           key: ValueKey('message-${message.id}'),
@@ -564,7 +656,7 @@ class MessageSheet extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 14),
+              const Gap(14),
             ],
             if (message.kicker != null) ...[
               Text(
@@ -572,7 +664,7 @@ class MessageSheet extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: AppText.label(size: 12, color: p.inkMuted),
               ),
-              const SizedBox(height: 8),
+              const Gap(8),
             ],
             Text(
               message.title,
@@ -580,14 +672,14 @@ class MessageSheet extends StatelessWidget {
               style: AppText.display(size: 26, height: 1.12, color: p.ink),
             ),
             if (message.body != null) ...[
-              const SizedBox(height: 10),
+              const Gap(10),
               Text(
                 message.body!,
                 textAlign: TextAlign.center,
                 style: AppText.body(size: 15, height: 1.4, color: p.inkMuted),
               ),
             ],
-            const SizedBox(height: 22),
+            const Gap(22),
             if (message.action != null)
               PrimaryButton(
                 key: const ValueKey('message-go'),

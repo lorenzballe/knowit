@@ -17,6 +17,7 @@ import 'package:flutter/material.dart';
 
 import '../screens/mix_screen.dart' show MixSubject, kMixSubjects;
 import 'course_catalog.dart';
+import 'course_progress.dart';
 
 export 'course_catalog.dart' show CourseCatalog, CoursesDoc;
 
@@ -259,15 +260,51 @@ List<Course> coursesOf(String key) => [
     if (c.subject.key == key) c,
 ];
 
-/// The courses a shelf of every subject shows: the first of each subject,
-/// in the subjects' order, then the others, [most] at the most.
-List<Course> shelfCourses({int most = 20}) {
-  final Set<String> seen = {};
-  final List<Course> first = [], later = [];
+/// The courses a shelf of every subject shows: one of each subject, then a
+/// second of each, so two of a subject stand apart while there are others;
+/// the subjects of [mine] first. As [turn] moves on another subject leads,
+/// and a subject with many leads with another of them, so in time each has
+/// its place. [most] at the most; null, every one there is.
+List<Course> shelfCourses({
+  int? most = 20,
+  Set<String> mine = const {},
+  int turn = 0,
+}) {
+  final Map<String, List<Course>> by = {};
   for (final Course c in kCourses) {
-    (seen.add(c.subject.key) ? first : later).add(c);
+    (by[c.subject.key] ??= []).add(c);
   }
-  return [...first, ...later].take(most).toList();
+  List<List<Course>> turned(bool own) {
+    final List<List<Course>> all = [
+      for (final MapEntry<String, List<Course>> s in by.entries)
+        if (mine.contains(s.key) == own) s.value,
+    ];
+    final int at = all.isEmpty ? 0 : turn % all.length;
+    return [...all.skip(at), ...all.take(at)];
+  }
+
+  final List<List<Course>> subjects = [...turned(true), ...turned(false)];
+  final int longest = subjects.fold(0, (n, s) => s.length > n ? s.length : n);
+  final List<Course> out = [
+    for (int i = 0; i < longest; i++)
+      for (final List<Course> own in subjects)
+        if (i < own.length) own[(i + turn) % own.length],
+  ];
+  return most == null ? out : out.take(most).toList();
+}
+
+/// What to go on to in [course]'s subject, once it is finished: the next of
+/// its courses the reader has not finished, those after it first; null when
+/// there is none.
+Course? courseAfter(Course course) {
+  final List<Course> own = coursesOf(course.subject.key);
+  final int at = own.indexWhere((c) => c.id == course.id);
+  for (int i = 1; i < own.length; i++) {
+    final Course c = own[(at + i) % own.length];
+    final int done = CourseProgress.instance.doneIn(c.lessons.map((l) => l.id));
+    if (c.id != course.id && done < c.lessons.length) return c;
+  }
+  return null;
 }
 
 /// Whether there is any course at all: with none, no way in to the courses

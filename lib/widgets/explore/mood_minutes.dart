@@ -55,10 +55,10 @@ class MoodMinutes extends StatelessWidget {
           children: [
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 20),
-              padding: const EdgeInsets.all(18),
+              padding: margins(context, const EdgeInsets.all(18)),
               decoration: BoxDecoration(
                 color: ink.withValues(alpha: 0.06),
-                borderRadius: BorderRadius.circular(24),
+                borderRadius: rounded(24),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -73,9 +73,9 @@ class MoodMinutes extends StatelessWidget {
                       color: ink,
                     ),
                   ),
-                  const SizedBox(height: 14),
+                  const Gap(14),
                   Kicker(l.moodTone),
-                  const SizedBox(height: 8),
+                  const Gap(8),
                   Segments(
                     keyPrefix: 'tone',
                     labels: [
@@ -92,9 +92,9 @@ class MoodMinutes extends StatelessWidget {
                       play.put('mood.tone', i);
                     },
                   ),
-                  const SizedBox(height: 14),
+                  const Gap(14),
                   Kicker(l.moodTime),
-                  const SizedBox(height: 8),
+                  const Gap(8),
                   Segments(
                     keyPrefix: 'time',
                     labels: [
@@ -112,8 +112,8 @@ class MoodMinutes extends StatelessWidget {
               ),
             ),
             if (cards.isNotEmpty) ...[
-              const SizedBox(height: 24),
-              Padding(
+              const Gap(24),
+              Pad(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
@@ -143,8 +143,8 @@ class MoodMinutes extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 11),
-              Padding(
+              const Gap(11),
+              Pad(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: AnimatedSwitcher(
                   duration: const Duration(milliseconds: 250),
@@ -189,14 +189,14 @@ class _Grid extends StatelessWidget {
       children: [
         SizedBox(height: 220, child: _tile(context, cards.first, hero: true)),
         for (final row in rows) ...[
-          const SizedBox(height: 10),
+          const Gap(10),
           SizedBox(
             height: 180,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (int k = 0; k < row.length; k++) ...[
-                  if (k > 0) const SizedBox(width: 10),
+                  if (k > 0) const Gap.across(10),
                   Expanded(
                     child: _tile(context, row[k], wide: row.length == 1),
                   ),
@@ -219,7 +219,7 @@ class _Grid extends StatelessWidget {
       pill: p,
       onTap: () => onOpen(cards, p),
       child: Container(
-        padding: EdgeInsets.all(hero ? 18 : 15),
+        padding: margins(context, EdgeInsets.all(hero ? 18 : 15)),
         decoration: cardFace(context, p.color, radius: hero ? 22 : 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -238,7 +238,7 @@ class _Grid extends StatelessWidget {
                 ],
               ),
             Expanded(
-              child: Padding(
+              child: Pad(
                 padding: EdgeInsets.only(top: hero ? 12 : 10, bottom: 8),
                 child: CardQuestion(
                   text: p.question,

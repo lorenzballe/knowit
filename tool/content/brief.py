@@ -156,7 +156,7 @@ def read_topic_names() -> dict[str, str]:
     two subjects that already hold seven and five.
     """
     src = TOPICS.read_text(encoding="utf-8")
-    body = src[src.index("final Map<String, TopicStyle> kTopics") :]
+    body = src[src.index("final Map<String, TopicStyle> kBuiltTopics") :]
     names = dict(re.findall(r"'([a-z_]+)': _topic\(\s*'([^']+)'", body))
     if len(names) != 18:
         _fail(f"read {len(names)} subjects off the wheel, expected eighteen")

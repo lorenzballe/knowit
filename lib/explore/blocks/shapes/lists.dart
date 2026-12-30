@@ -84,13 +84,13 @@ class RowsBlock extends ShapeBlock {
     final (double size, double radius, EdgeInsets pad) =
         _sizes[sizeOf(deal.section)]!;
     final List<Pill> cards = deal.cards;
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (int i = 0; i < cards.length; i++) ...[
-            if (i > 0) const SizedBox(height: 7),
+            if (i > 0) const Gap(7),
             _row(
               host,
               deal,
@@ -102,7 +102,7 @@ class RowsBlock extends ShapeBlock {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Padding(
+                    Pad(
                       padding: const EdgeInsets.only(top: 1),
                       child: CardMark(
                         pill: cards[i],
@@ -110,11 +110,11 @@ class RowsBlock extends ShapeBlock {
                         ink: cards[i].ink,
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    const Gap.across(12),
                     Expanded(child: _question(cards[i], size)),
                     if (host.isRead(cards[i])) ...[
-                      const SizedBox(width: 10),
-                      Padding(
+                      const Gap.across(10),
+                      Pad(
                         padding: const EdgeInsets.only(top: 2),
                         child: ReadMark(pill: cards[i]),
                       ),
@@ -215,7 +215,7 @@ class _ChecklistState extends State<_Checklist> {
     final (double size, double ring, double radius, EdgeInsets pad) =
         _sizes[widget.size]!;
     final l = context.l10n;
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -228,7 +228,7 @@ class _ChecklistState extends State<_Checklist> {
               p,
               _item(context, p, size, ring, radius, pad),
             ),
-            const SizedBox(height: 7),
+            const Gap(7),
           ],
           if (cards.length > widget.shown)
             Semantics(
@@ -246,14 +246,14 @@ class _ChecklistState extends State<_Checklist> {
                 },
                 child: Container(
                   constraints: const BoxConstraints(minHeight: 44),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 12,
+                  padding: margins(
+                    context,
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   ),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: context.p.ink.withValues(alpha: 0.06),
-                    borderRadius: BorderRadius.circular(15),
+                    borderRadius: rounded(15),
                   ),
                   child: Text(
                     _all ? l.showFewer : l.showAllN(cards.length),
@@ -289,7 +289,7 @@ class _ChecklistState extends State<_Checklist> {
         ? '${subjectLabel(context, p)} · '
               '${upper(context, l.minutesShort(minutesFor(p)))}'
         : subjectLabel(context, p);
-    final Widget body = Padding(
+    final Widget body = Pad(
       padding: pad,
       child: Row(
         children: [
@@ -300,7 +300,7 @@ class _ChecklistState extends State<_Checklist> {
                 Row(
                   children: [
                     CardMark(pill: p, size: 15, ink: p.ink),
-                    const SizedBox(width: 7),
+                    const Gap.across(7),
                     Flexible(
                       child: Text(
                         head,
@@ -311,13 +311,13 @@ class _ChecklistState extends State<_Checklist> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 8),
+                const Gap(8),
                 _question(p, size, height: 1.18),
               ],
             ),
           ),
           if (ringed) ...[
-            const SizedBox(width: 14),
+            const Gap.across(14),
             Semantics(
               label: read ? l.readMark : null,
               child: Container(
@@ -347,7 +347,7 @@ class _ChecklistState extends State<_Checklist> {
     );
     // The sun is cut by the row's corners, and the hairline a pale card is
     // cut out of the page with is drawn over it, so it never covers the edge.
-    final BorderRadius corners = BorderRadius.circular(radius);
+    final BorderRadius corners = rounded(radius);
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(color: p.color, borderRadius: corners),
@@ -440,7 +440,10 @@ class FiguresBlock extends ShapeBlock {
               cards,
               p,
               Container(
-                padding: const EdgeInsets.symmetric(vertical: 14),
+                padding: margins(
+                  context,
+                  const EdgeInsets.symmetric(vertical: 14),
+                ),
                 decoration: BoxDecoration(
                   border: Border(bottom: BorderSide(color: hair)),
                 ),
@@ -465,7 +468,7 @@ class FiguresBlock extends ShapeBlock {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 14),
+                    const Gap.across(14),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -476,11 +479,11 @@ class FiguresBlock extends ShapeBlock {
                             height: 1.22,
                             colour: context.p.ink.withValues(alpha: 0.93),
                           ),
-                          const SizedBox(height: 7),
+                          const Gap(7),
                           Row(
                             children: [
                               CardMark(pill: p, size: 12, ink: figureColour(p)),
-                              const SizedBox(width: 6),
+                              const Gap.across(6),
                               Flexible(
                                 child: Text(
                                   context.l10n.subjectOf(p.topic),
@@ -496,7 +499,7 @@ class FiguresBlock extends ShapeBlock {
                                 ),
                               ),
                               if (host.isRead(p)) ...[
-                                const SizedBox(width: 6),
+                                const Gap.across(6),
                                 ReadMark(
                                   pill: p,
                                   color: context.p.ink,
@@ -584,7 +587,7 @@ class TimelineBlock extends ShapeBlock {
     return LayoutBuilder(
       builder: (context, box) {
         final double column = math.min(widest, (box.maxWidth - 40) * 0.25);
-        return Padding(
+        return Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -596,7 +599,7 @@ class TimelineBlock extends ShapeBlock {
                     children: [
                       SizedBox(
                         width: column,
-                        child: Padding(
+                        child: Pad(
                           padding: EdgeInsets.only(top: drop),
                           child: Align(
                             alignment: Alignment.topRight,
@@ -612,7 +615,7 @@ class TimelineBlock extends ShapeBlock {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      const Gap.across(10),
                       SizedBox(
                         width: 14,
                         child: CustomPaint(
@@ -624,9 +627,9 @@ class TimelineBlock extends ShapeBlock {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      const Gap.across(10),
                       Expanded(
-                        child: Padding(
+                        child: Pad(
                           padding: const EdgeInsets.only(bottom: 10),
                           child: _row(
                             host,
@@ -634,7 +637,10 @@ class TimelineBlock extends ShapeBlock {
                             cards,
                             cards[i],
                             Container(
-                              padding: const EdgeInsets.all(14),
+                              padding: margins(
+                                context,
+                                const EdgeInsets.all(14),
+                              ),
                               decoration: cardFace(
                                 context,
                                 cards[i].color,
@@ -643,7 +649,7 @@ class TimelineBlock extends ShapeBlock {
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Padding(
+                                  Pad(
                                     padding: const EdgeInsets.only(top: 2),
                                     child: CardMark(
                                       pill: cards[i],
@@ -651,7 +657,7 @@ class TimelineBlock extends ShapeBlock {
                                       ink: cards[i].ink,
                                     ),
                                   ),
-                                  const SizedBox(width: 11),
+                                  const Gap.across(11),
                                   Expanded(
                                     child: _question(
                                       cards[i],
@@ -660,8 +666,8 @@ class TimelineBlock extends ShapeBlock {
                                     ),
                                   ),
                                   if (host.isRead(cards[i])) ...[
-                                    const SizedBox(width: 8),
-                                    Padding(
+                                    const Gap.across(8),
+                                    Pad(
                                       padding: const EdgeInsets.only(top: 2),
                                       child: ReadMark(pill: cards[i]),
                                     ),

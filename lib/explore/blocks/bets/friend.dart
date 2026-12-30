@@ -182,11 +182,8 @@ class FriendPanel extends StatelessWidget {
     }
 
     return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: panel.ground,
-        borderRadius: BorderRadius.circular(22),
-      ),
+      padding: margins(context, const EdgeInsets.all(16)),
+      decoration: BoxDecoration(color: panel.ground, borderRadius: rounded(22)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
@@ -194,7 +191,7 @@ class FriendPanel extends StatelessWidget {
             Container(
               key: ValueKey('bets-friend-card-${pill.id}'),
               width: bubble,
-              padding: const EdgeInsets.all(14),
+              padding: margins(context, const EdgeInsets.all(14)),
               decoration: BoxDecoration(
                 color: card.ground,
                 border: card.edge,
@@ -214,7 +211,7 @@ class FriendPanel extends StatelessWidget {
                     ink: card.mark,
                     labelInk: card.sub,
                   ),
-                  const SizedBox(height: 10),
+                  const Gap(10),
                   Text(
                     pill.question,
                     style: AppText.display(
@@ -225,7 +222,7 @@ class FriendPanel extends StatelessWidget {
                       color: card.ink,
                     ),
                   ),
-                  const SizedBox(height: 10),
+                  const Gap(10),
                   BetChips(
                     labels: options.isEmpty
                         ? [answer.unit.isEmpty ? '?' : '? ${answer.unit}']
@@ -246,7 +243,7 @@ class FriendPanel extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 10),
+            const Gap(10),
           ],
           ConstrainedBox(
             constraints: BoxConstraints(maxWidth: wide ? double.infinity : 260),
@@ -262,7 +259,7 @@ class FriendPanel extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           SheetActions(
             primaryKey: const ValueKey('bets-friend-send'),
             primary: l.betsFriendSend,

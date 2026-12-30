@@ -129,7 +129,7 @@ class _Frame extends StatelessWidget {
           letterSpacing: 0,
           decoration: TextDecoration.none,
         ),
-        child: Padding(
+        child: Pad(
           // A story leaves its top to the name and the bars a story app
           // lays over it, and its foot to the reply box.
           padding: tall
@@ -139,9 +139,9 @@ class _Frame extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _Masthead(date: date, edition: summary.edition, tall: tall),
-              SizedBox(height: tall ? 22 : 16),
+              Gap(tall ? 22 : 16),
               Expanded(child: body),
-              SizedBox(height: tall ? 22 : 14),
+              Gap(tall ? 22 : 14),
               _Sign(streak: summary.streak, tall: tall),
             ],
           ),
@@ -194,11 +194,11 @@ class _Masthead extends StatelessWidget {
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [title, const SizedBox(height: 3), when],
+              children: [title, const Gap(3), when],
             ),
           ),
-          const SizedBox(width: 12),
-          const Padding(
+          const Gap.across(12),
+          const Pad(
             padding: EdgeInsets.only(top: 2),
             child: _Brand(size: 13.5),
           ),
@@ -209,9 +209,9 @@ class _Masthead extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Row(children: [_Brand(size: 16)]),
-        const SizedBox(height: 18),
+        const Gap(18),
         title,
-        const SizedBox(height: 4),
+        const Gap(4),
         when,
       ],
     );
@@ -244,7 +244,7 @@ class _Sign extends StatelessWidget {
                   color: DayPicture._ink.withValues(alpha: 0.94),
                 ),
               ),
-              const SizedBox(height: 2),
+              const Gap(2),
               _OneLine(
                 kSiteHost,
                 style: AppText.body(
@@ -259,7 +259,7 @@ class _Sign extends StatelessWidget {
           ),
         ),
         if (streak > 0) ...[
-          const SizedBox(width: 12),
+          const Gap.across(12),
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -268,7 +268,7 @@ class _Sign extends StatelessWidget {
                 size: tall ? 17 : 14,
                 color: DayPicture._flame,
               ),
-              const SizedBox(width: 3),
+              const Gap.across(3),
               Text(
                 l.streakDays(streak),
                 style: AppText.body(
@@ -445,7 +445,7 @@ class _QuestionRows extends StatelessWidget {
                         const SizedBox(height: _RowsPlan.labelGap),
                       ],
                       BalancedText(
-                        pills[i].question,
+                        countsHeld(pills[i].question),
                         style: _questionStyle(size),
                       ),
                     ],
@@ -504,7 +504,7 @@ class _RowsPlan {
                         ) +
                         labelGap
                   : 0) +
-              m.height(pill.question, _questionStyle(size), words) +
+              m.height(countsHeld(pill.question), _questionStyle(size), words) +
               1,
         ),
     ];
@@ -669,7 +669,7 @@ class _LightCover extends StatelessWidget {
           m.height(subject, label, width - disc - 10),
         );
         double heroHeight(double s) =>
-            head + 10 + m.height(hero.question, _questionStyle(s), width) + 1;
+            head + 10 + m.height(countsHeld(hero.question), _questionStyle(s), width) + 1;
 
         // The first question as large as it can be with the four keeping a
         // comfortable size; failing that, a readable one.
@@ -757,12 +757,12 @@ class _LightCover extends StatelessWidget {
                       child: Row(
                         children: [
                           _Disc(pill: hero, size: disc),
-                          const SizedBox(width: 10),
+                          const Gap.across(10),
                           Expanded(child: Text(subject, style: label)),
                         ],
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    const Gap(10),
                     BalancedText(
                       hero.question,
                       style: _questionStyle(heroSize),
@@ -860,7 +860,7 @@ class _WholeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String? ref = CardThumb.refOf(pill, CardSide.front, own: true);
-    final BorderRadius round = BorderRadius.circular(width * 34 / 366);
+    final BorderRadius round = rounded(width * 34 / 366);
     final Widget words = _CardInWords(pill: pill);
     Widget picture(String at) => Positioned.fill(
       child: Image(
@@ -917,14 +917,14 @@ class _CardInWords extends StatelessWidget {
         width: 366,
         height: 606,
         decoration: BoxDecoration(gradient: _graded(pill)),
-        padding: const EdgeInsets.fromLTRB(28, 26, 28, 26),
+        padding: margins(context, const EdgeInsets.fromLTRB(28, 26, 28, 26)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
                 CardMark(pill: pill, size: 16, ink: pill.ink),
-                const SizedBox(width: 8),
+                const Gap.across(8),
                 Flexible(
                   child: Text(
                     _subjectOf(context, pill),
@@ -1254,7 +1254,7 @@ class _CardBeside extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(subject, style: label),
-                          const SizedBox(height: 7),
+                          const Gap(7),
                           BalancedText(hero.question, style: _questionStyle(s)),
                         ],
                       ),

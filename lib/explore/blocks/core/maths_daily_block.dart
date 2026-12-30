@@ -41,7 +41,7 @@ class MathsDailyBlock extends ExploreBlock with SectionLayout {
     return SectionFrame(
       title: section.title(host.language),
       line: section.subtitle(host.language),
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: _Problem(host: host, section: section, pill: pill),
       ),
@@ -181,9 +181,9 @@ class _Problem extends StatelessWidget {
                 host.review(section, [pill], pill);
               },
         child: Container(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+          padding: margins(context, const EdgeInsets.fromLTRB(20, 18, 20, 18)),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: rounded(22),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
@@ -204,7 +204,7 @@ class _Problem extends StatelessWidget {
                     ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const Gap(12),
               Text(
                 pill.question,
                 style: AppText.display(
@@ -215,7 +215,7 @@ class _Problem extends StatelessWidget {
                   color: Colors.white,
                 ),
               ),
-              const SizedBox(height: 16),
+              const Gap(16),
               if (done == null)
                 _Pillish(
                   label: l.mathsDailySolve,
@@ -240,7 +240,7 @@ class _Problem extends StatelessWidget {
                               color: Colors.white,
                             ),
                           ),
-                          const SizedBox(height: 2),
+                          const Gap(2),
                           Text(
                             l.mathsDailyTomorrow,
                             style: AppText.body(
@@ -252,7 +252,7 @@ class _Problem extends StatelessWidget {
                           // same idea (Go deeper's new case), where the
                           // answers by Claude are on.
                           if (cardAiOn(app, host.language)) ...[
-                            const SizedBox(height: 8),
+                            const Gap(8),
                             GestureDetector(
                               key: const ValueKey('maths-daily-another'),
                               behavior: HitTestBehavior.opaque,
@@ -324,16 +324,16 @@ class _Pillish extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-    decoration: BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(99),
+    padding: margins(
+      context,
+      const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
     ),
+    decoration: BoxDecoration(color: Colors.white, borderRadius: rounded(99)),
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         Icon(icon, size: 17, color: ink),
-        const SizedBox(width: 8),
+        const Gap.across(8),
         Text(
           label,
           style: AppText.body(size: 14, weight: FontWeight.w800, color: ink),

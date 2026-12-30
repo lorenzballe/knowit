@@ -166,11 +166,8 @@ class _Panel extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color ink = courseInk(course);
     return Container(
-      padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
-      decoration: BoxDecoration(
-        color: course.color,
-        borderRadius: BorderRadius.circular(30),
-      ),
+      padding: margins(context, const EdgeInsets.fromLTRB(20, 24, 20, 20)),
+      decoration: BoxDecoration(color: course.color, borderRadius: rounded(30)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -184,7 +181,7 @@ class _Panel extends StatelessWidget {
               color: ink,
             ),
           ),
-          const SizedBox(height: 20),
+          const Gap(20),
           child,
           AnimatedSize(
             duration: _time(context),
@@ -192,7 +189,7 @@ class _Panel extends StatelessWidget {
             alignment: Alignment.topCenter,
             child: !told
                 ? const SizedBox(width: double.infinity)
-                : Padding(
+                : Pad(
                     padding: const EdgeInsets.only(top: 18),
                     child: Text(
                       why,
@@ -259,10 +256,13 @@ class _AskStopState extends State<AskStop> {
           child: AnimatedContainer(
             duration: _time(context),
             constraints: const BoxConstraints(minHeight: 58),
-            padding: const EdgeInsets.fromLTRB(18, 13, 14, 13),
+            padding: margins(
+              context,
+              const EdgeInsets.fromLTRB(18, 13, 14, 13),
+            ),
             decoration: BoxDecoration(
               color: rest || wrong ? ink.withValues(alpha: 0.12) : ground,
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: rounded(20),
             ),
             child: Row(
               children: [
@@ -282,7 +282,7 @@ class _AskStopState extends State<AskStop> {
                   ),
                 ),
                 if (right || wrong) ...[
-                  const SizedBox(width: 10),
+                  const Gap.across(10),
                   Icon(
                     right ? Icons.check_rounded : Icons.close_rounded,
                     size: 22,
@@ -306,7 +306,7 @@ class _AskStopState extends State<AskStop> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (int i = 0; i < widget.ask.options.length; i++) ...[
-            if (i > 0) const SizedBox(height: 8),
+            if (i > 0) const Gap(8),
             option(i),
           ],
         ],
@@ -348,7 +348,7 @@ class _GuessStopState extends State<GuessStop> {
 
   /// The line once told: the reader's place on it, faint, and the true one.
   Widget _answered(Color ink, Color ground, Color on) {
-    Widget at(int n, double size, Widget dot) => Padding(
+    Widget at(int n, double size, Widget dot) => Pad(
       padding: EdgeInsets.symmetric(horizontal: _thumb - size / 2),
       child: Align(
         alignment: AlignmentDirectional(
@@ -366,7 +366,7 @@ class _GuessStopState extends State<GuessStop> {
             margin: const EdgeInsets.symmetric(horizontal: _thumb - 3),
             decoration: BoxDecoration(
               color: ink.withValues(alpha: 0.2),
-              borderRadius: BorderRadius.circular(3),
+              borderRadius: rounded(3),
             ),
           ),
         ),
@@ -431,7 +431,7 @@ class _GuessStopState extends State<GuessStop> {
             ),
           ),
           if (_told) ...[
-            const SizedBox(height: 6),
+            const Gap(6),
             Text(
               context.l10n.threeYouSaid(_number(context, _said)),
               style: AppText.body(
@@ -441,7 +441,7 @@ class _GuessStopState extends State<GuessStop> {
               ),
             ),
           ],
-          const SizedBox(height: 14),
+          const Gap(14),
           SizedBox(
             height: 48,
             child: _told
@@ -475,7 +475,7 @@ class _GuessStopState extends State<GuessStop> {
                   ),
           ),
           if (!_told) ...[
-            const SizedBox(height: 12),
+            const Gap(12),
             Semantics(
               button: true,
               child: GestureDetector(
@@ -488,7 +488,7 @@ class _GuessStopState extends State<GuessStop> {
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: ground,
-                      borderRadius: BorderRadius.circular(28),
+                      borderRadius: rounded(28),
                     ),
                     child: Text(
                       context.l10n.sceneLockIn,
@@ -552,7 +552,7 @@ class _Drawing extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       ClipRRect(
-        borderRadius: BorderRadius.circular(30),
+        borderRadius: rounded(30),
         child: AspectRatio(
           aspectRatio: drawing.shape,
           child: Semantics(
@@ -570,7 +570,7 @@ class _Drawing extends StatelessWidget {
         ),
       ),
       if (drawing.line case final String line) ...[
-        const SizedBox(height: 10),
+        const Gap(10),
         ExcludeSemantics(
           child: Text(
             line,
@@ -610,7 +610,7 @@ class _Figure extends StatelessWidget {
           ),
         ),
       ),
-      const SizedBox(height: 8),
+      const Gap(8),
       Text(
         figure.line,
         style: AppText.body(
@@ -645,7 +645,7 @@ class _Quote extends StatelessWidget {
         ),
       ),
       if (quote.by case final String by) ...[
-        const SizedBox(height: 12),
+        const Gap(12),
         Text(
           by,
           style: AppText.body(
@@ -691,10 +691,13 @@ class _Card extends StatelessWidget {
           live: true,
           child: Container(
             constraints: const BoxConstraints(minHeight: 190),
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
+            padding: margins(
+              context,
+              const EdgeInsets.fromLTRB(20, 20, 20, 20),
+            ),
             decoration: BoxDecoration(
               color: pill.color,
-              borderRadius: BorderRadius.circular(30),
+              borderRadius: rounded(30),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -702,7 +705,7 @@ class _Card extends StatelessWidget {
                 Row(
                   children: [
                     SubjectIcon(subject: pill.topic, size: 18, ink: ink),
-                    const SizedBox(width: 8),
+                    const Gap.across(8),
                     Expanded(
                       child: Text(
                         context.l10n.subjectOf(pill.topic),
@@ -715,7 +718,7 @@ class _Card extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 16),
+                const Gap(16),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
@@ -731,7 +734,7 @@ class _Card extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 14),
+                    const Gap.across(14),
                     Container(
                       width: 48,
                       height: 48,

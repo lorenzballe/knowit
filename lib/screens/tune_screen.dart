@@ -42,7 +42,7 @@ import 'mix_screen.dart';
 /// parts of the subjects come to rest on screen, the first of them shows
 /// what holding one does: pressed, it opens what is inside under it, says
 /// so in a line, and folds again.
-class TuneScreen extends StatefulWidget {
+class TuneScreen extends StatefulWidget implements NamedScreen {
   const TuneScreen({super.key, required this.app, required this.picked});
 
   final AppState app;
@@ -51,6 +51,9 @@ class TuneScreen extends StatefulWidget {
   /// chips the reader toggled included: the page starts from what they are
   /// looking at, not from what was last saved.
   final Set<String> picked;
+
+  @override
+  String get screenName => 'tune';
 
   @override
   State<TuneScreen> createState() => _TuneScreenState();
@@ -342,7 +345,7 @@ class _TuneScreenState extends State<TuneScreen>
                   Positioned.fill(
                     child: QuickReturn(
                       clip: false,
-                      header: Padding(
+                      header: Pad(
                         padding: EdgeInsets.only(left: 18, top: safe.top + 8),
                         child: Align(
                           alignment: Alignment.topLeft,
@@ -357,11 +360,9 @@ class _TuneScreenState extends State<TuneScreen>
                           key: const ValueKey('tune-page'),
                           // At the foot, room for the last of it to come
                           // clear of where the page fades into the button.
-                          padding: EdgeInsets.fromLTRB(
-                            18,
-                            safe.top + 8,
-                            18,
-                            28,
+                          padding: margins(
+                            context,
+                            EdgeInsets.fromLTRB(18, safe.top + 8, 18, 28),
                           ),
                           children: [
                             // The title beside the way back, as every screen
@@ -391,7 +392,7 @@ class _TuneScreenState extends State<TuneScreen>
                                 ],
                               ),
                             ),
-                            const SizedBox(height: 8),
+                            const Gap(8),
                             Text(
                               _learned ? l.tuneLearned : l.tuneFresh,
                               style: AppText.body(
@@ -400,16 +401,16 @@ class _TuneScreenState extends State<TuneScreen>
                                 color: p.inkMuted,
                               ),
                             ),
-                            const SizedBox(height: 14),
+                            const Gap(14),
                             _Bars(
                               value: _value,
                               tapped: _tapped,
                               onDragAt: _setAt,
                               onTap: _toggle,
                             ),
-                            const SizedBox(height: 26),
+                            const Gap(26),
                             Eyebrow(l.genresTitle),
-                            const SizedBox(height: 7),
+                            const Gap(7),
                             Text(
                               likedParts ? l.tuneInsideLine : l.genresLine,
                               style: AppText.body(
@@ -418,10 +419,10 @@ class _TuneScreenState extends State<TuneScreen>
                                 color: p.inkMuted,
                               ),
                             ),
-                            const SizedBox(height: 14),
+                            const Gap(14),
                             for (final String key in _order)
                               if (kGenres.containsKey(key))
-                                Padding(
+                                Pad(
                                   padding: const EdgeInsets.only(bottom: 20),
                                   child: _value[key]! > kMixFloor
                                       ? GenreSubject(
@@ -498,7 +499,7 @@ class _TuneScreenState extends State<TuneScreen>
             // The button stays at the foot of the screen: the mix is saved
             // whole when the reader says so, and saying so is never a long
             // scroll away.
-            Padding(
+            Pad(
               padding: EdgeInsets.fromLTRB(
                 18,
                 10,
@@ -547,13 +548,13 @@ class _Bars extends StatelessWidget {
     return Column(
       children: [
         for (int r = 0; r < rows; r++) ...[
-          if (r > 0) const SizedBox(height: 8),
+          if (r > 0) const Gap(8),
           SizedBox(
             height: height,
             child: Row(
               children: [
                 for (int c = 0; c < columns; c++) ...[
-                  if (c > 0) const SizedBox(width: 8),
+                  if (c > 0) const Gap.across(8),
                   Expanded(
                     child: r * columns + c < kMixSubjects.length
                         ? MixTile(

@@ -138,10 +138,10 @@ class _Panel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+    padding: margins(context, const EdgeInsets.fromLTRB(16, 16, 16, 16)),
     decoration: BoxDecoration(
       color: context.p.ink.withValues(alpha: 0.06),
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: rounded(22),
     ),
     child: child,
   );
@@ -161,17 +161,17 @@ class _ProfileCard extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(16, 15, 10, 15),
+        padding: margins(context, const EdgeInsets.fromLTRB(16, 15, 10, 15)),
         decoration: BoxDecoration(
           color: p.surfaceRaised,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: rounded(18),
           border: Border.all(color: p.line),
         ),
         child: Row(
           children: [
             Expanded(child: child),
             if (onTap != null) ...[
-              const SizedBox(width: 6),
+              const Gap.across(6),
               Icon(
                 Icons.chevron_right_rounded,
                 size: 22,
@@ -196,7 +196,7 @@ Widget _link(BuildContext context, String text, VoidCallback onTap, Key key) =>
           HapticFeedback.selectionClick();
           onTap();
         },
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(vertical: 4),
           child: Text(
             text,
@@ -227,21 +227,21 @@ class _PlusLine extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
+              Pad(
                 padding: const EdgeInsets.only(top: 1),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 7,
-                    vertical: 3,
+                  padding: margins(
+                    context,
+                    const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
                   ),
                   decoration: BoxDecoration(
                     color: p.link.withValues(alpha: 0.13),
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: rounded(999),
                   ),
                   child: Text(
                     l.plusName,
@@ -254,7 +254,7 @@ class _PlusLine extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 9),
+              const Gap.across(9),
               Expanded(
                 child: Text(
                   text,
@@ -300,7 +300,7 @@ class LearnProfileBox extends StatelessWidget {
         LearnLook.weekly => FocusBox(app: app),
       };
       if (box == null) return const SizedBox.shrink();
-      return Padding(
+      return Pad(
         padding: const EdgeInsets.only(top: 22),
         child: wrap?.call(box) ?? box,
       );
@@ -323,7 +323,7 @@ Goal? aimOf(AppState app) => Goal.of(app.goal);
 void openAimPage(BuildContext context, AppState app, Goal aim) {
   HapticFeedback.selectionClick();
   Navigator.of(context).push(
-    MaterialPageRoute<void>(
+    AstuteRoute<void>(
       builder: (_) => AreaScreen(app: app, area: aim),
     ),
   );
@@ -334,20 +334,23 @@ void openAimPage(BuildContext context, AppState app, Goal aim) {
 void openAim(BuildContext context, AppState app) {
   HapticFeedback.selectionClick();
   Navigator.of(context)
-      .push(MaterialPageRoute<void>(builder: (_) => AimScreen(app: app)));
+      .push(AstuteRoute<void>(builder: (_) => AimScreen(app: app)));
 }
 
 /// One question: where the reader wants to be sharper. The six areas, each
 /// with its line, one to pick, in the profile's own rows. At the end of the
 /// first run it has Next and Skip; from Your journey, Done, and the way
 /// back.
-class AimScreen extends StatefulWidget {
+class AimScreen extends StatefulWidget implements NamedScreen {
   const AimScreen({super.key, required this.app, this.firstRun = false});
 
   final AppState app;
 
   /// Asked as the first run's last step.
   final bool firstRun;
+
+  @override
+  String get screenName => 'aim';
 
   @override
   State<AimScreen> createState() => _AimScreenState();
@@ -394,11 +397,14 @@ class _AimScreenState extends State<AimScreen> {
               child: _scrollUnder(
                 context,
                 (top) => ListView(
-                  padding: EdgeInsets.fromLTRB(
-                    20,
-                    widget.firstRun ? 28 : top + 18,
-                    20,
-                    12,
+                  padding: margins(
+                    context,
+                    EdgeInsets.fromLTRB(
+                      20,
+                      widget.firstRun ? 28 : top + 18,
+                      20,
+                      12,
+                    ),
                   ),
                   children: [
                     Semantics(
@@ -414,7 +420,7 @@ class _AimScreenState extends State<AimScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    const Gap(10),
                     Text(
                       l.aimLine,
                       style: AppText.body(
@@ -423,7 +429,7 @@ class _AimScreenState extends State<AimScreen> {
                         color: p.ink.withValues(alpha: 0.62),
                       ),
                     ),
-                    const SizedBox(height: 22),
+                    const Gap(22),
                     // The profile's own rows (lib/widgets/aim_picker.dart):
                     // one picker, wherever the question is asked.
                     AimRows(
@@ -435,12 +441,12 @@ class _AimScreenState extends State<AimScreen> {
                         setState(() => _picked = g);
                       },
                     ),
-                    const SizedBox(height: 10),
+                    const Gap(10),
                   ],
                 ),
               ),
             ),
-            Padding(
+            Pad(
               padding: EdgeInsets.fromLTRB(
                 20,
                 8,
@@ -459,7 +465,7 @@ class _AimScreenState extends State<AimScreen> {
               ),
             ),
             if (widget.firstRun)
-              Padding(
+              Pad(
                 padding: EdgeInsets.only(bottom: foot > 0 ? foot - 6 : 10),
                 child: Center(
                   child: TextButton(
@@ -501,13 +507,13 @@ class _AimHead extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
+            Pad(
               padding: EdgeInsets.only(
                 top: MediaQuery.textScalerOf(context).scale(size) * 0.17,
               ),
               child: Icon(goalIcon(aim), size: 18, color: goalTone(aim, p)),
             ),
-            const SizedBox(width: 8),
+            const Gap.across(8),
             Expanded(
               child: Text(
                 goalName(l, aim),
@@ -522,7 +528,7 @@ class _AimHead extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 4),
+        const Gap(4),
         Text(
           goalLine(l, aim),
           style: AppText.body(
@@ -553,9 +559,9 @@ class _AimSummary extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _AimHead(aim: aim, size: size),
-        const SizedBox(height: 12),
+        const Gap(12),
         _rule(context),
-        const SizedBox(height: 10),
+        const Gap(10),
         // The week's cards of it, then how the answers on them went, each
         // on a line of its own: run together, the second broke in the
         // middle of its words on a phone of the ordinary width.
@@ -570,7 +576,7 @@ class _AimSummary extends StatelessWidget {
           ),
         ),
         if (tally.answers > 0) ...[
-          const SizedBox(height: 2),
+          const Gap(2),
           Text(
             l.answersRightOf(tally.right, tally.answers),
             style: AppText.body(
@@ -606,7 +612,7 @@ class _NoAim extends StatelessWidget {
             color: p.ink.withValues(alpha: 0.75),
           ),
         ),
-        const SizedBox(height: 16),
+        const Gap(16),
         ChunkyButton(
           key: const ValueKey('journey-aim-pick'),
           label: l.aimPick,
@@ -650,15 +656,12 @@ class AimPanel extends StatelessWidget {
         key: const ValueKey('journey-aim'),
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (label) ...[
-            _smallCaps(context, l.whyGoalRow),
-            const SizedBox(height: 10),
-          ],
+          if (label) ...[_smallCaps(context, l.whyGoalRow), const Gap(10)],
           if (aim == null)
             _NoAim(app: app)
           else ...[
             _AimSummary(app: app, aim: aim, size: 24),
-            const SizedBox(height: 14),
+            const Gap(14),
             GestureDetector(
               key: const ValueKey('journey-aim-open'),
               behavior: HitTestBehavior.opaque,
@@ -675,7 +678,7 @@ class AimPanel extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 4),
+                  const Gap.across(4),
                   Icon(
                     Icons.arrow_forward_rounded,
                     size: 17,
@@ -714,7 +717,7 @@ class _InkMark extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(size * 0.3),
+        borderRadius: rounded(size * 0.3),
         border: Border.all(color: p.ink.withValues(alpha: 0.18)),
       ),
       alignment: Alignment.center,
@@ -742,11 +745,11 @@ class _StrengthLine extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _smallCaps(context, kicker),
-        const SizedBox(height: 8),
+        const Gap(8),
         Row(
           children: [
             _InkMark(skill: tally.skill),
-            const SizedBox(width: 12),
+            const Gap.across(12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -760,7 +763,7 @@ class _StrengthLine extends StatelessWidget {
                       color: p.ink,
                     ),
                   ),
-                  const SizedBox(height: 2),
+                  const Gap(2),
                   Text(
                     l.answersRightOf(tally.right, tally.answers),
                     style: AppText.body(
@@ -791,7 +794,7 @@ class _LockedLine extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
+        Pad(
           padding: const EdgeInsets.only(top: 1),
           child: Icon(
             Icons.lock_rounded,
@@ -799,7 +802,7 @@ class _LockedLine extends StatelessWidget {
             color: p.ink.withValues(alpha: 0.55),
           ),
         ),
-        const SizedBox(width: 8),
+        const Gap.across(8),
         Expanded(
           child: Text(
             text,
@@ -844,9 +847,9 @@ class StrengthsBox extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _StrengthLine(kicker: l.strengthsBest, tally: ranked.first),
-          const SizedBox(height: 14),
+          const Gap(14),
           _rule(context),
-          const SizedBox(height: 12),
+          const Gap(12),
           if (app.isPlus && ranked.length > 1)
             _StrengthLine(kicker: l.strengthsWeak, tally: ranked.last)
           else
@@ -862,7 +865,7 @@ class StrengthsBox extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Eyebrow(l.strengthsTitle),
-        const SizedBox(height: 11),
+        const Gap(11),
         _ProfileCard(onTap: () => _openJourney(context, app), child: inside),
       ],
     );
@@ -898,10 +901,7 @@ class StrengthsPanel extends StatelessWidget {
         key: const ValueKey('journey-strengths'),
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (label) ...[
-            _smallCaps(context, l.strengthsTitle),
-            const SizedBox(height: 8),
-          ],
+          if (label) ...[_smallCaps(context, l.strengthsTitle), const Gap(8)],
           Text(
             l.strengthsLine,
             style: AppText.body(
@@ -911,7 +911,7 @@ class StrengthsPanel extends StatelessWidget {
             ),
           ),
           if (ranked.isEmpty) ...[
-            const SizedBox(height: 14),
+            const Gap(14),
             Text(
               l.strengthsEmpty,
               style: AppText.body(
@@ -926,11 +926,11 @@ class StrengthsPanel extends StatelessWidget {
             _StrengthRow(tally: t, place: i + 1),
           ],
           if (few.isNotEmpty) ...[
-            const SizedBox(height: 16),
+            const Gap(16),
             _FewLine(key: const ValueKey('journey-strengths-few'), few: few),
           ],
           if (weakest != null) ...[
-            const SizedBox(height: 18),
+            const Gap(18),
             _PracticeButton(app: app, skill: weakest.skill),
           ],
         ],
@@ -988,7 +988,7 @@ class _PracticeButton extends StatelessWidget {
         onTap: () {
           HapticFeedback.selectionClick();
           Navigator.of(context).push(
-            MaterialPageRoute<void>(
+            AstuteRoute<void>(
               builder: (_) => DeckViewerScreen(
                 app: app,
                 deck: cards,
@@ -1002,10 +1002,10 @@ class _PracticeButton extends StatelessWidget {
         },
         child: Container(
           constraints: const BoxConstraints(minHeight: 52),
-          padding: const EdgeInsets.fromLTRB(16, 12, 14, 12),
+          padding: margins(context, const EdgeInsets.fromLTRB(16, 12, 14, 12)),
           decoration: BoxDecoration(
             color: p.inverse,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: rounded(16),
           ),
           child: Row(
             children: [
@@ -1020,7 +1020,7 @@ class _PracticeButton extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
+              const Gap.across(8),
               Icon(Icons.arrow_forward_rounded, size: 19, color: p.onInverse),
             ],
           ),
@@ -1073,9 +1073,9 @@ class _StrengthRow extends StatelessWidget {
                       ),
                 ),
               ),
-              const SizedBox(width: 6),
+              const Gap.across(6),
               _InkMark(skill: tally.skill, size: 26),
-              const SizedBox(width: 10),
+              const Gap.across(10),
               Expanded(
                 child: FitText(
                   name,
@@ -1090,7 +1090,7 @@ class _StrengthRow extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 10),
+              const Gap.across(10),
               Text(
                 right,
                 style: AppText.body(
@@ -1101,11 +1101,11 @@ class _StrengthRow extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 7),
-          Padding(
+          const Gap(7),
+          Pad(
             padding: const EdgeInsets.only(left: 24),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(9),
+              borderRadius: rounded(9),
               child: SizedBox(
                 height: 4,
                 child: Stack(
@@ -1123,8 +1123,8 @@ class _StrengthRow extends StatelessWidget {
             ),
           ),
           if (tag case final String word) ...[
-            const SizedBox(height: 6),
-            Padding(
+            const Gap(6),
+            Pad(
               padding: const EdgeInsets.only(left: 24),
               child: _smallCaps(context, word),
             ),
@@ -1170,9 +1170,9 @@ class AimReadBox extends StatelessWidget {
         children: [
           _StrengthLine(kicker: l.strengthsBest, tally: reading.sharpest!),
           if (blind != null) ...[
-            const SizedBox(height: 14),
+            const Gap(14),
             _rule(context),
-            const SizedBox(height: 12),
+            const Gap(12),
             _StrengthLine(
               key: const ValueKey('profile-read-blind'),
               kicker: l.readBlind,
@@ -1180,9 +1180,9 @@ class AimReadBox extends StatelessWidget {
             ),
           ],
           if (!app.isPlus) ...[
-            const SizedBox(height: 14),
+            const Gap(14),
             _rule(context),
-            const SizedBox(height: 12),
+            const Gap(12),
             _LockedLine(
               key: const ValueKey('profile-read-locked'),
               text: l.readLocked,
@@ -1196,7 +1196,7 @@ class AimReadBox extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Eyebrow(l.readTitle),
-        const SizedBox(height: 11),
+        const Gap(11),
         _ProfileCard(
           key: const ValueKey('profile-read-card'),
           onTap: reading == null ? null : () => _openJourney(context, app),
@@ -1250,9 +1250,9 @@ class AimReadPanel extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _AimHead(aim: aim, size: 24),
-              const SizedBox(height: 12),
+              const Gap(12),
               _rule(context),
-              const SizedBox(height: 12),
+              const Gap(12),
               Text(
                 l.readLine,
                 style: AppText.body(
@@ -1262,7 +1262,7 @@ class AimReadPanel extends StatelessWidget {
                 ),
               ),
               if (reading.ranked.isEmpty) ...[
-                const SizedBox(height: 14),
+                const Gap(14),
                 Text(
                   l.readEmpty,
                   style: AppText.body(
@@ -1281,18 +1281,18 @@ class AimReadPanel extends StatelessWidget {
                 ),
               ],
               if (reading.few.isNotEmpty) ...[
-                const SizedBox(height: 14),
+                const Gap(14),
                 _FewLine(few: reading.few),
               ],
               if (blind != null) ...[
-                const SizedBox(height: 18),
+                const Gap(18),
                 _PracticeButton(app: app, skill: blind.skill),
               ],
             ],
           ),
         ),
         if (others.isNotEmpty) ...[
-          const SizedBox(height: 8),
+          const Gap(8),
           _Panel(
             child: Column(
               key: const ValueKey('journey-read-others'),
@@ -1300,11 +1300,11 @@ class AimReadPanel extends StatelessWidget {
               children: [
                 _smallCaps(context, l.readOthers),
                 for (final SkillTally t in othersRanked) ...[
-                  const SizedBox(height: 10),
+                  const Gap(10),
                   _OtherRow(tally: t),
                 ],
                 if (othersFew.isNotEmpty) ...[
-                  const SizedBox(height: 12),
+                  const Gap(12),
                   _FewLine(few: othersFew),
                 ],
               ],
@@ -1336,7 +1336,7 @@ class _OtherRow extends StatelessWidget {
       child: Row(
         children: [
           _InkMark(skill: tally.skill, size: 22),
-          const SizedBox(width: 10),
+          const Gap.across(10),
           Expanded(
             child: FitText(
               name,
@@ -1351,7 +1351,7 @@ class _OtherRow extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 10),
+          const Gap.across(10),
           Text(
             right,
             style: AppText.body(
@@ -1499,13 +1499,13 @@ class _WeekDays extends StatelessWidget {
                           color: p.ink.withValues(alpha: now ? 0.95 : 0.45),
                         ),
                       ),
-                      const SizedBox(height: 6),
+                      const Gap(6),
                       CustomPaint(
                         size: Size.square(dot),
                         painter: _DayDot(day: d, ink: p.ink),
                       ),
                       if (counts) ...[
-                        const SizedBox(height: 5),
+                        const Gap(5),
                         Text(
                           d == null || d.answers == 0
                               ? '–'
@@ -1549,7 +1549,7 @@ class _FocusHead extends StatelessWidget {
     return Row(
       children: [
         _FocusMark(skill: focus.skill, size: mark),
-        const SizedBox(width: 12),
+        const Gap.across(12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1563,7 +1563,7 @@ class _FocusHead extends StatelessWidget {
                   color: p.ink,
                 ),
               ),
-              const SizedBox(height: 2),
+              const Gap(2),
               Text(
                 focus.chosen ? l.focusFromMisses : l.focusFromGoal,
                 style: AppText.body(
@@ -1611,7 +1611,7 @@ class _FocusTally extends StatelessWidget {
       final WeekFocus next = weekFocusOf(app, on: focus.nextStart);
       lines = [
         _smallCaps(context, l.focusResult, key: const ValueKey('focus-result')),
-        const SizedBox(height: 6),
+        const Gap(6),
         Text(
           week.answers == 0
               ? l.aimWeek(week.cards)
@@ -1623,7 +1623,7 @@ class _FocusTally extends StatelessWidget {
             color: p.ink,
           ),
         ),
-        const SizedBox(height: 10),
+        const Gap(10),
         Text(
           l.focusNext(l.skillName(next.skill.name)),
           key: const ValueKey('focus-next'),
@@ -1636,13 +1636,13 @@ class _FocusTally extends StatelessWidget {
       lines = [
         Text(l.aimWeek(week.cards), style: strong),
         if (week.answers > 0) ...[
-          const SizedBox(height: 2),
+          const Gap(2),
           Text(l.answersRightOf(week.right, week.answers), style: soft),
         ],
         if (lastWeek.answers > 0) ...[
-          const SizedBox(height: 12),
+          const Gap(12),
           _rule(context),
-          const SizedBox(height: 10),
+          const Gap(10),
           Text(
             l.focusLast(l.skillName(last.skill.name)),
             key: const ValueKey('focus-last'),
@@ -1651,7 +1651,7 @@ class _FocusTally extends StatelessWidget {
               color: p.ink.withValues(alpha: 0.78),
             ),
           ),
-          const SizedBox(height: 2),
+          const Gap(2),
           Text(l.answersRightOf(lastWeek.right, lastWeek.answers), style: soft),
         ],
       ];
@@ -1681,7 +1681,7 @@ class FocusBox extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Eyebrow(l.focusTitle),
-        const SizedBox(height: 11),
+        const Gap(11),
         _ProfileCard(
           key: const ValueKey('profile-focus-card'),
           onTap: () => _openJourney(context, app),
@@ -1689,21 +1689,21 @@ class FocusBox extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _FocusHead(focus: focus),
-              const SizedBox(height: 16),
+              const Gap(16),
               _WeekDays(
                 week: focusWeek(app, focus),
                 start: focus.start,
                 today: app.today,
               ),
-              const SizedBox(height: 14),
+              const Gap(14),
               _rule(context),
-              const SizedBox(height: 11),
+              const Gap(11),
               _FocusTally(app: app, focus: focus),
             ],
           ),
         ),
         if (!app.isPlus) ...[
-          const SizedBox(height: 10),
+          const Gap(10),
           _PlusLine(
             key: const ValueKey('profile-focus-plus'),
             text: l.focusPlus,
@@ -1735,7 +1735,7 @@ class FocusPanel extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _FocusHead(focus: focus, size: 24, mark: 44),
-          const SizedBox(height: 12),
+          const Gap(12),
           Text(
             l.focusLine,
             style: AppText.body(
@@ -1744,18 +1744,18 @@ class FocusPanel extends StatelessWidget {
               color: p.ink.withValues(alpha: 0.62),
             ),
           ),
-          const SizedBox(height: 18),
+          const Gap(18),
           _WeekDays(
             week: focusWeek(app, focus),
             start: focus.start,
             today: app.today,
             counts: true,
           ),
-          const SizedBox(height: 16),
+          const Gap(16),
           _rule(context),
-          const SizedBox(height: 12),
+          const Gap(12),
           _FocusTally(app: app, focus: focus),
-          const SizedBox(height: 18),
+          const Gap(18),
           _PracticeButton(app: app, skill: focus.skill),
         ],
       ),
@@ -1774,7 +1774,10 @@ Future<void> showFocusMarkSheet(
   isScrollControlled: true,
   backgroundColor: Colors.transparent,
   barrierColor: const Color(0x8C141416),
-  builder: (_) => FocusMarkSheet(app: app, skill: skill),
+  builder: dressed(
+    'sheet learn',
+    (_) => FocusMarkSheet(app: app, skill: skill),
+  ),
 );
 
 /// The sheet. Public so a test can lay it out in every language.
@@ -1796,11 +1799,14 @@ class FocusMarkSheet extends StatelessWidget {
         color: p.surface,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
       ),
-      padding: EdgeInsets.fromLTRB(
-        22,
-        14,
-        22,
-        MediaQuery.paddingOf(context).bottom + 16,
+      padding: margins(
+        context,
+        EdgeInsets.fromLTRB(
+          22,
+          14,
+          22,
+          MediaQuery.paddingOf(context).bottom + 16,
+        ),
       ),
       child: SingleChildScrollView(
         child: Column(
@@ -1813,15 +1819,15 @@ class FocusMarkSheet extends StatelessWidget {
                 height: 4,
                 decoration: BoxDecoration(
                   color: p.lineStrong,
-                  borderRadius: BorderRadius.circular(9),
+                  borderRadius: rounded(9),
                 ),
               ),
             ),
-            const SizedBox(height: 22),
+            const Gap(22),
             Row(
               children: [
                 _FocusMark(skill: skill, size: 52),
-                const SizedBox(width: 14),
+                const Gap.across(14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1834,7 +1840,7 @@ class FocusMarkSheet extends StatelessWidget {
                           color: p.ink.withValues(alpha: 0.55),
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      const Gap(4),
                       Semantics(
                         header: true,
                         child: Text(
@@ -1853,7 +1859,7 @@ class FocusMarkSheet extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            const Gap(16),
             Text(
               l.focusMarkBody,
               style: AppText.body(
@@ -1862,9 +1868,9 @@ class FocusMarkSheet extends StatelessWidget {
                 color: p.ink.withValues(alpha: 0.72),
               ),
             ),
-            const SizedBox(height: 20),
+            const Gap(20),
             _WeekDays(week: week, start: focus.start, today: app.today),
-            const SizedBox(height: 24),
+            const Gap(24),
             ChunkyButton(
               key: const ValueKey('focus-mark-open'),
               label: l.focusOpen,

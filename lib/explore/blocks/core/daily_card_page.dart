@@ -13,7 +13,7 @@ import '../../../widgets/ui.dart' show BackCircle;
 import 'daily_card_art.dart';
 import 'daily_card_block.dart';
 
-class DailyCardPage extends StatelessWidget {
+class DailyCardPage extends StatelessWidget implements NamedScreen {
   const DailyCardPage({
     super.key,
     required this.item,
@@ -34,7 +34,7 @@ class DailyCardPage extends StatelessWidget {
     required String takeTitle,
     required String sourceWord,
     required String photoWord,
-  }) => PageRouteBuilder<void>(
+  }) => AstuteRouteBuilder<void>(
     transitionDuration: const Duration(milliseconds: 460),
     reverseTransitionDuration: const Duration(milliseconds: 320),
     pageBuilder: (_, _, _) => DailyCardPage(
@@ -55,6 +55,9 @@ class DailyCardPage extends StatelessWidget {
       child: child,
     ),
   );
+
+  @override
+  String get screenName => 'daily card';
 
   @override
   Widget build(BuildContext context) {
@@ -82,7 +85,10 @@ class DailyCardPage extends StatelessWidget {
             children: [
               ListView(
                 key: const ValueKey('daily-page'),
-                padding: EdgeInsets.only(bottom: safe.bottom + 40),
+                padding: margins(
+                  context,
+                  EdgeInsets.only(bottom: safe.bottom + 40),
+                ),
                 children: [
                   _head(context, person, accent, safe.top),
                   _middle(
@@ -90,7 +96,7 @@ class DailyCardPage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         for (final (int i, String p) in story.indexed) ...[
-                          if (i > 0) const SizedBox(height: 18),
+                          if (i > 0) const Gap(18),
                           Text(
                             p,
                             style: i == 0
@@ -108,10 +114,10 @@ class DailyCardPage extends StatelessWidget {
                           ),
                         ],
                         if (take != null) ...[
-                          const SizedBox(height: 36),
+                          const Gap(36),
                           _Take(title: takeTitle, text: take, colour: accent),
                         ],
-                        const SizedBox(height: 28),
+                        const Gap(28),
                         if (source != null)
                           _Small('$sourceWord: $source', url: url),
                         if (item.text('credit') case final String credit)
@@ -134,7 +140,7 @@ class DailyCardPage extends StatelessWidget {
   static Widget _middle(Widget child) => Center(
     child: ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 620),
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.symmetric(horizontal: 24),
         child: child,
       ),
@@ -151,7 +157,7 @@ class DailyCardPage extends StatelessWidget {
             bottom: Radius.circular(34),
           ),
         ),
-        padding: EdgeInsets.fromLTRB(24, top + 56, 24, 28),
+        padding: margins(context, EdgeInsets.fromLTRB(24, top + 56, 24, 28)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -160,7 +166,7 @@ class DailyCardPage extends StatelessWidget {
               width: double.infinity,
               child: ExcludeSemantics(child: NumberArt(item: item)),
             ),
-            const SizedBox(height: 18),
+            const Gap(18),
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
@@ -173,7 +179,7 @@ class DailyCardPage extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 10),
+            const Gap(10),
             NumberLines(item: item),
           ],
         ),
@@ -196,7 +202,7 @@ class DailyCardPage extends StatelessWidget {
             color: Color.lerp(accent, Colors.white, .3),
           ),
         ),
-        const SizedBox(height: 9.5),
+        const Gap(9.5),
         DailyTitle(item.text('line')!, size: 36),
       ],
     );
@@ -232,7 +238,7 @@ class DailyCardPage extends StatelessWidget {
             const Positioned.fill(
               child: DecoratedBox(decoration: BoxDecoration(gradient: fade)),
             ),
-            Padding(
+            Pad(
               padding: const EdgeInsets.fromLTRB(24, 60, 24, 24),
               child: words,
             ),
@@ -274,11 +280,8 @@ class _Take extends StatelessWidget {
         : Colors.white;
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(22, 22, 22, 24),
-      decoration: BoxDecoration(
-        color: colour,
-        borderRadius: BorderRadius.circular(26),
-      ),
+      padding: margins(context, const EdgeInsets.fromLTRB(22, 22, 22, 24)),
+      decoration: BoxDecoration(color: colour, borderRadius: rounded(26)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -290,7 +293,7 @@ class _Take extends StatelessWidget {
               color: ink.withValues(alpha: .74),
             ),
           ),
-          const SizedBox(height: 10),
+          const Gap(10),
           Text(
             text,
             style: AppText.display(
@@ -319,7 +322,7 @@ class _Small extends StatelessWidget {
     child: GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: url == null ? null : () => openLink(url!),
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.symmetric(vertical: 4),
         child: Text(
           url == null ? text : '$text ↗',

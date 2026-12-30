@@ -1,5 +1,22 @@
 import 'package:flutter/material.dart';
+
 import 'books/dock_foot.dart' show DockedPageTransitionsBuilder;
+import 'remote/style.dart';
+import 'widgets/dress.dart' show Dress;
+
+// What every page is opened, spaced and rounded with, handed on to whatever
+// is drawn in this theme.
+export 'widgets/dress.dart'
+    show
+        AstuteRoute,
+        AstuteRouteBuilder,
+        Dressed,
+        Gap,
+        NamedScreen,
+        Pad,
+        dressed,
+        margins,
+        rounded;
 
 /// Every colour the chrome uses, named for its job rather than its value.
 ///
@@ -46,7 +63,50 @@ class Palette extends ThemeExtension<Palette> {
     required this.alert,
   });
 
-  static const light = Palette(
+  /// The day paper and the night black, with whatever the server says of
+  /// them (`style.colours`, lib/remote/style.dart).
+  static Palette get light => _of(_light, AppStyle.now.light);
+  static Palette get dark => _of(_dark, AppStyle.now.dark);
+
+  static final Map<Map<String, Color>, Palette> _dressed = Map.identity();
+
+  static Palette _of(Palette built, Map<String, Color> said) =>
+      said.isEmpty ? built : _dressed[said] ??= built.wearing(said);
+
+  /// This one with the colours [said], by their names in the document.
+  Palette wearing(Map<String, Color> said) => said.isEmpty
+      ? this
+      : copyWith(
+          surface: said['surface'],
+          surfaceRaised: said['raised'],
+          ink: said['ink'],
+          inkMuted: said['muted'],
+          inkFaint: said['faint'],
+          line: said['line'],
+          lineStrong: said['lineStrong'],
+          inverse: said['inverse'],
+          onInverse: said['onInverse'],
+          link: said['link'],
+          alert: said['alert'],
+        );
+
+  /// Its colours by the names [wearing] reads them by: what a page of ours is
+  /// told, to be drawn in the same ones (lib/widgets/web/page_messages.dart).
+  Map<String, Color> get named => {
+    'surface': surface,
+    'raised': surfaceRaised,
+    'ink': ink,
+    'muted': inkMuted,
+    'faint': inkFaint,
+    'line': line,
+    'lineStrong': lineStrong,
+    'inverse': inverse,
+    'onInverse': onInverse,
+    'link': link,
+    'alert': alert,
+  };
+
+  static const _light = Palette(
     surface: Color(0xFFF5F3EE),
     surfaceRaised: Color(0xFFFFFFFF),
     ink: Color(0xFF131316),
@@ -60,7 +120,7 @@ class Palette extends ThemeExtension<Palette> {
     alert: Color(0xFFD8341A),
   );
 
-  static const dark = Palette(
+  static const _dark = Palette(
     surface: Color(0xFF000000),
     surfaceRaised: Color(0xFF121215),
     ink: Color(0xFFF2F1EC),
@@ -128,10 +188,18 @@ class Palette extends ThemeExtension<Palette> {
 }
 
 extension PaletteOf on BuildContext {
-  /// The palette in force. Every colour the chrome paints comes from here.
-  Palette get p => Theme.of(this).extension<Palette>() ?? Palette.light;
+  /// The palette in force. Every colour the chrome paints comes from here:
+  /// the app's, and over it whatever is said of the screen this is in.
+  Palette get p {
+    final Palette own = Theme.of(this).extension<Palette>() ?? Palette.light;
+    final ScreenStyle here = Dress.of(this);
+    if (here.light.isEmpty && here.dark.isEmpty) return own;
+    return own.wearing(own.isDark ? here.dark : here.light);
+  }
 }
 
+/// The app's two faces, in its three voices. Every size asked for here is
+/// one the server can tell anew (`style.letters`, lib/remote/style.dart).
 class AppText {
   /// Questions, titles, numbers — the voice of the app. A warm editorial
   /// serif rather than a geometric sans, which read as machine-set.
@@ -145,22 +213,25 @@ class AppText {
     double? height,
     double? spacing,
     Color? color,
-  }) => TextStyle(
-    fontFamily: 'Fraunces',
-    fontSize: size,
-    fontWeight: weight,
-    height: height,
-    letterSpacing: spacing,
-    color: color,
-    fontVariations: [
-      FontVariation('wght', weight.value.toDouble()),
-      // Optical size follows the type size, so large headings get the
-      // tighter, more dramatic cut and small text stays readable.
-      FontVariation('opsz', size.clamp(9, 144).toDouble()),
-      const FontVariation('SOFT', 30),
-      const FontVariation('WONK', 0),
-    ],
-  );
+  }) {
+    size = AppStyle.now.display(size);
+    return TextStyle(
+      fontFamily: 'Fraunces',
+      fontSize: size,
+      fontWeight: weight,
+      height: height,
+      letterSpacing: spacing,
+      color: color,
+      fontVariations: [
+        FontVariation('wght', weight.value.toDouble()),
+        // Optical size follows the type size, so large headings get the
+        // tighter, more dramatic cut and small text stays readable.
+        FontVariation('opsz', size.clamp(9, 144).toDouble()),
+        const FontVariation('SOFT', 30),
+        const FontVariation('WONK', 0),
+      ],
+    );
+  }
 
   /// Running text.
   static TextStyle body({
@@ -171,7 +242,7 @@ class AppText {
     Color? color,
   }) => TextStyle(
     fontFamily: 'Figtree',
-    fontSize: size,
+    fontSize: AppStyle.now.body(size),
     fontWeight: weight,
     height: height,
     letterSpacing: spacing,
@@ -189,7 +260,7 @@ class AppText {
     Color? color,
   }) => TextStyle(
     fontFamily: 'Figtree',
-    fontSize: size,
+    fontSize: AppStyle.now.label(size),
     fontWeight: weight,
     letterSpacing: spacing ?? 1.2,
     height: height,

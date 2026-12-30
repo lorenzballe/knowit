@@ -35,6 +35,15 @@ const RemoteNumber kDailyHard = RemoteNumber(
   max: 380,
 );
 
+/// How many more hard cards, the reader's own, follow the ones the document
+/// names in For the sharpest.
+const RemoteNumber kDailyHardMore = RemoteNumber(
+  'daily.hardMore',
+  fallback: 4,
+  min: 0,
+  max: 12,
+);
+
 /// How tall the dots of One number stand, in points.
 const RemoteNumber kDailyDots = RemoteNumber(
   'daily.dots',
@@ -86,7 +95,7 @@ class NumberOpen extends StatelessWidget {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onOpen,
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Column(
           children: [
@@ -125,7 +134,7 @@ class NumberOpen extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 14),
+            const Gap(14),
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
@@ -140,7 +149,7 @@ class NumberOpen extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 10),
+            const Gap(10),
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 320),
               child: LayoutBuilder(
@@ -172,7 +181,7 @@ class NumberOpen extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 20),
+            const Gap(20),
             IntrinsicWidth(
               child: DailyButton(
                 button,
@@ -209,7 +218,7 @@ class HardRow extends StatelessWidget {
       for (final Pill p
           in ExploreShelves.of(host).mix.sharpest?.pills ?? const <Pill>[])
         if (!own.contains(p.id) && p.question.length <= 130) p,
-    ].take(4).toList();
+    ].take(kDailyHardMore.value).toList();
     final List<Pill> shelf = [
       for (final DailyItem i in items) i.pill!,
       ...more,
@@ -265,7 +274,7 @@ class HardCard extends StatelessWidget {
   Widget build(BuildContext context) {
     const Color ground = Color(0xFF0B0B0D);
     final Color ink = _lit(pill.color, .5);
-    final BorderRadius round = BorderRadius.circular(24);
+    final BorderRadius round = rounded(24);
     final String? picture = image;
     // Over a photo a colour would be lost: the subject's name is white.
     final Color head = picture == null ? ink : Colors.white;
@@ -300,7 +309,7 @@ class HardCard extends StatelessWidget {
               ),
             ),
           ],
-          Padding(
+          Pad(
             padding: const EdgeInsets.all(18),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -311,7 +320,7 @@ class HardCard extends StatelessWidget {
                   labelInk: head,
                   trailing: read ? ReadMark(pill: pill, color: head) : null,
                 ),
-                const SizedBox(height: 12),
+                const Gap(12),
                 Expanded(
                   child: DailyHeadline(
                     text: question,
@@ -321,15 +330,15 @@ class HardCard extends StatelessWidget {
                     low: picture != null,
                   ),
                 ),
-                const SizedBox(height: 14),
+                const Gap(14),
                 Container(
-                  padding: const EdgeInsets.symmetric(
+                  padding: margins(context, const EdgeInsets.symmetric(
                     horizontal: 8,
                     vertical: 5,
-                  ),
+                  )),
                   decoration: BoxDecoration(
                     color: ink,
-                    borderRadius: BorderRadius.circular(7),
+                    borderRadius: rounded(7),
                   ),
                   child: Text(
                     upper(context, context.l10n.hardBadge),
@@ -391,14 +400,14 @@ class PosterRow extends StatelessWidget {
                 clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(
                   color: foot,
-                  borderRadius: BorderRadius.circular(26),
+                  borderRadius: rounded(26),
                 ),
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
                     if (item.text('image') case final String image)
                       ExcludeSemantics(
-                        child: Padding(
+                        child: Pad(
                           padding: EdgeInsets.only(bottom: tall * .1),
                           child: DailyPhoto(
                             image: image,
@@ -414,7 +423,7 @@ class PosterRow extends StatelessWidget {
                           flex: 60,
                           child: Container(
                             width: double.infinity,
-                            padding: const EdgeInsets.fromLTRB(18, 74, 18, 18),
+                            padding: margins(context, const EdgeInsets.fromLTRB(18, 74, 18, 18)),
                             decoration: BoxDecoration(
                               gradient: LinearGradient(
                                 begin: Alignment.topCenter,

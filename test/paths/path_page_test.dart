@@ -33,6 +33,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../explore/core_harness.dart';
+import 'plain.dart';
 
 final AppLocalizations en = lookupAppLocalizations(const Locale('en'));
 
@@ -103,14 +104,13 @@ int _docs = 0;
 /// The build's own document, but with a path's page in words, as it was
 /// before its picture and still is where there is none.
 void _inWords() {
-  final Map<String, Object?> app =
-      Remote.embedded.parts['app']! as Map<String, Object?>;
+  final Map<String, Object?> app = plain.parts['app']! as Map<String, Object?>;
   Remote.adopt(
     RemoteConfig(
       schema: 1,
       hash: 'path-words-${_docs++}',
       parts: {
-        ...Remote.embedded.parts,
+        ...plain.parts,
         'app': {
           ...app,
           'flags': {
@@ -161,7 +161,7 @@ DeckViewerScreen _deck(WidgetTester tester) =>
 void main() {
   setUpAll(loadFonts);
   setUp(() {
-    Remote.adopt(Remote.embedded);
+    Remote.adopt(plain);
     CourseProgress.instance.resetForTests();
   });
   tearDown(Remote.reset);
@@ -398,6 +398,72 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('a chapter stands on the foot of the screen, all of it in '
+        'view, on the one way on from it', (tester) async {
+      // The bars of a phone with a notch, at its three pixels a point.
+      tester.view.padding = const FakeViewPadding(top: 141, bottom: 102);
+      addTearDown(tester.view.reset);
+      final AppState app = await readyApp();
+      final LearnPath path = _path;
+      final PathChapter first = path.chapters.first;
+      await _page(tester, app, path);
+      await _tap(tester, 'path-open-${first.id}');
+      final Rect sheet = tester.getRect(_key('path-chapter-sheet'));
+      expect((sheet.left, sheet.right, sheet.bottom), (0.0, 390.0, 844.0));
+      // Its first step is the reader's own: it starts there, over the home
+      // bar, and nothing of the chapter is out of sight.
+      final Rect go = tester.getRect(_key('path-sheet-go'));
+      expect(go.bottom, lessThan(844 - 34));
+      expect(_key('path-open-all'), findsNothing);
+      for (final PathStep s in first.steps) {
+        expect(
+          tester.getRect(_key('path-step-${s.id}')).bottom,
+          lessThanOrEqualTo(go.top),
+          reason: s.id,
+        );
+      }
+      await _tap(tester, 'path-sheet-go');
+      expect(_deck(tester).deck, (first.steps.first as CardsStep).cards);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('where what comes next is Astute+, the button opens every '
+        'path', (tester) async {
+      final AppState app = await readyApp();
+      final LearnPath path = _path;
+      app.pathMarks['done:${path.steps.first.id}'] = '1';
+      await _page(tester, app, path);
+      await _tap(tester, 'path-open-${path.chapters.first.id}');
+      final Finder all = find.descendant(
+        of: _key('path-chapter-sheet'),
+        matching: _key('path-open-all'),
+      );
+      expect(all, findsOneWidget);
+      expect(tester.getSize(all).height, greaterThanOrEqualTo(48));
+      expect(_key('path-sheet-go'), findsNothing);
+      await tester.tap(all);
+      await _settle(tester);
+      expect(find.byType(PaywallScreen), findsOneWidget);
+    });
+
+    testWidgets('and floats over it where the document says so', (
+      tester,
+    ) async {
+      serverSays(flags: {'sheet.whole': false});
+      addTearDown(Remote.reset);
+      // The bars of a phone with a notch, at its three pixels a point.
+      tester.view.padding = const FakeViewPadding(top: 141, bottom: 102);
+      addTearDown(tester.view.reset);
+      final AppState app = await readyApp();
+      final LearnPath path = _path;
+      await _page(tester, app, path);
+      await _tap(tester, 'path-open-${path.chapters.first.id}');
+      final Rect sheet = tester.getRect(_key('path-chapter-sheet'));
+      expect(sheet.left, greaterThan(0));
+      expect(sheet.bottom, lessThan(844));
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('opens at once on the chapter that was asked for', (
       tester,
     ) async {
@@ -575,13 +641,13 @@ void main() {
         (0, null),
       ]) {
         final Map<String, Object?> said =
-            Remote.embedded.parts['app']! as Map<String, Object?>;
+            plain.parts['app']! as Map<String, Object?>;
         Remote.adopt(
           RemoteConfig(
             schema: 1,
             hash: 'shade-$much',
             parts: {
-              ...Remote.embedded.parts,
+              ...plain.parts,
               'app': {
                 ...said,
                 'tunables': {
@@ -740,6 +806,68 @@ void main() {
       expect(_key('path-next'), findsNothing);
       await _tap(tester, 'path-again');
       expect(_deck(tester).deck, hasLength(kPathQuestions.value));
+    });
+
+    testWidgets('how many right open the way on is the server\'s '
+        '(path.passPct)', (tester) async {
+      final AppState app = await readyApp({'knowit.plus': true});
+      final LearnPath path = _path;
+      Future<void> end(List<bool> right, int pass) async {
+        final Map<String, Object?> parts = plain.parts;
+        final Map<String, Object?> doc = parts['app']! as Map<String, Object?>;
+        Remote.adopt(
+          RemoteConfig(
+            schema: 1,
+            hash: 'pass-$pass-${_docs++}',
+            parts: {
+              ...parts,
+              'app': {
+                ...doc,
+                'tunables': {
+                  ...?(doc['tunables'] as Map?)?.cast<String, Object?>(),
+                  'path.passPct': pass,
+                },
+              },
+            },
+          ),
+        );
+        await _pump(
+          tester,
+          PathCheckEnd(
+            key: UniqueKey(),
+            app: app,
+            path: path,
+            check: path.chapters.first.steps.last as CheckStep,
+            asked: [
+              for (final PathStep s in path.chapters.first.steps)
+                if (s is CardsStep) ...s.cards,
+            ].take(right.length).toList(),
+            right: right,
+          ),
+        );
+      }
+
+      const List<bool> two = [true, false, true, false, false];
+      await end(two, 60);
+      expect(_key('path-next'), findsNothing);
+      expect(_key('path-again'), findsOneWidget);
+      await end(two, 40);
+      expect(_key('path-next'), findsOneWidget);
+      // The words over it ask for others to try, so they are there too.
+      expect(find.text(en.pathCheckSome), findsOneWidget);
+      expect(_key('path-again'), findsOneWidget);
+      // At nought the way on is there with none right.
+      await end(const [false, false, false], 0);
+      expect(_key('path-next'), findsOneWidget);
+      // All of them asked for, one wrong is others to try.
+      await end(const [true, true, false], 100);
+      expect(_key('path-next'), findsNothing);
+      expect(_key('path-again'), findsOneWidget);
+      // Most of them right and the way on: that alone, as built.
+      await end(const [true, true, true, false, false], 60);
+      expect(_key('path-next'), findsOneWidget);
+      expect(_key('path-again'), findsNothing);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('on the free plan they are Astute+’s until the steps before '

@@ -216,6 +216,21 @@ def _with_page(*fields: str):
     return check
 
 
+def learn(section: dict) -> list[str]:
+    from parts import messages
+
+    problems = _with_page("limit", "books", "first")(section)
+    first = section.get("first", [])
+    if not isinstance(first, list) or any(not isinstance(c, str) for c in first):
+        problems.append("`first` is the courses to put before the others, by id: [\"space-how-we-know\"]")
+    else:
+        for unknown in sorted(set(first) - messages.courses()):
+            problems.append(f"`first`: there is no course {unknown!r}")
+        if len(set(first)) < len(first):
+            problems.append("`first` names a course twice")
+    return problems
+
+
 def books(section: dict) -> list[str]:
     problems = _with_page("library", "givesWay", "lines", "only")(section)
     if section.get("only", "week") != "week":
@@ -247,10 +262,14 @@ def event(section: dict) -> list[str]:
 # The large card of the day (lib/explore/blocks/core/daily_card_block.dart).
 # What a mark of a figure can be (kDailyShapes, daily_card_art.dart).
 DAILY_SHAPES = {"person", "baby", "coin", "rocket", "food", "truck", "cake", "recycle", "bottle"}
-DAILY_KINDS = ("person", "number", "side", "hard", "story", "estimate")
+DAILY_KINDS = ("person", "number", "side", "hard", "story", "estimate", "poll")
 DAILY_WORDS = {"button", "take", "sourceWord", "photoWord", "slide", "place1", "place2", "place3", "place4", "place5",
                "agree", "disagree", "forWord", "againstWord", "askWord", "next", "both", "now", "moved",
-               "lock", "said", "away", "exact"}
+               "lock", "said", "away", "exact", "share", "alone", "first", "closer",
+               "many", "same", "got", "missed", "wrong", "wrongToo", "later", "soon", "back", "ask"}
+# Where a number or a day goes in a word, without which it says nothing.
+DAILY_PLACES = {"said": "{n}", "away": "{n}", "share": "{n}", "closer": "{n}", "many": "{n}", "same": "{n}",
+                "wrong": "{n}", "wrongToo": "{n}", "later": "{day}"}
 DAILY_ITEM = {
     "person": ({"name", "line", "image", "story"}, {"accent", "take", "source", "url", "credit", "card"}),
     "number": ({"card", "figure", "line"}, {"lit", "colour", "accent", "dots", "image", "story", "take", "source", "url"}),
@@ -258,7 +277,12 @@ DAILY_ITEM = {
     "hard": ({"card", "question"}, {"note", "colour", "image", "focus"}),
     "story": ({"card", "question"}, {"image", "colour", "focus"}),
     "estimate": ({"card", "question", "value", "line"}, {"low", "high", "step", "unit", "colour"}),
+    "poll": ({"id", "question", "options"}, {"correct", "line", "colour", "art", "reveal"}),
 }
+_POLL_ID = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
+# What a drawing written out may not hold: what runs, what is fetched, and
+# letters, which a phone without the face would draw in another.
+_ART_NOT = re.compile(r"<(script|image|text|style|foreignObject|use)\b|\b(href|onload)\b|url\(\s*['\"]?http", re.I)
 # Each kind as a card, or in a shape of its own (daily_card_rows.dart).
 DAILY_LOOKS = {"number": {"card", "open"}, "hard": {"card", "row"}, "story": {"card", "row"}}
 
@@ -316,8 +340,45 @@ def daily_drawn(section: dict) -> list[str]:
     return problems
 
 
+def _poll(section: dict, item: dict, at: str) -> list[str]:
+    """A question with a few answers (daily_card_poll.dart)."""
+    problems = []
+    if "id" in item and (not isinstance(item["id"], str) or not _POLL_ID.fullmatch(item["id"])):
+        problems.append(f"{at}: `id` is the name its answers are counted under: small letters, digits and dashes")
+    options = item.get("options")
+    if not isinstance(options, list) or not 2 <= len(options) <= 5:
+        return problems + [f"{at}: `options` is two to five answers"]
+    for o in options:
+        problems += common.check_words(o, at, "options")
+    if "correct" in item:
+        right = item["correct"]
+        if not isinstance(right, int) or isinstance(right, bool) or not 0 <= right < len(options):
+            problems.append(f"{at}: `correct` is which of the answers is right, 0 for the first")
+        if "line" not in item:
+            problems.append(f"{at}: says which answer is right and not why; needs `line`")
+    if "reveal" in item:
+        try:
+            datetime.date.fromisoformat(item["reveal"])
+        except (TypeError, ValueError):
+            problems.append(f"{at}: `reveal` is the day its answer is told, as 2027-01-03")
+    art = item.get("art")
+    if art is not None and (not isinstance(art, str) or not art.startswith("<svg ") or not art.endswith("</svg>") or "viewBox=" not in art):
+        problems.append(f"{at}: `art` is a drawing written out, <svg … viewBox=…>…</svg>")
+    elif art is not None and (len(art) > 12000 or _ART_NOT.search(art)):
+        problems.append(f"{at}: `art` is up to 12,000 letters, with no script, no picture fetched, no text (letters are drawn as paths)")
+    return problems
+
+
 def daily_card(section: dict) -> list[str]:
-    problems = _fields(section, WORDS | DAILY_WORDS | {"kind", "look", "per", "start", "items", "givesWay"})
+    poll = section.get("kind") == "poll"
+    problems = _fields(section, WORDS | DAILY_WORDS | {"kind", "look", "per", "start", "items", "givesWay"} | ({"reveal"} if poll else set()))
+    for field, place in DAILY_PLACES.items():
+        if isinstance(section.get(field), dict):
+            problems += [f"`{field}` in {lang} says {place} somewhere" for lang, text in section[field].items() if place not in str(text)]
+    if poll and "reveal" in section and (
+        section.get("per") != "week" or not isinstance(section["reveal"], int) or isinstance(section["reveal"], bool) or not 1 <= section["reveal"] <= 7
+    ):
+        problems.append("`reveal` is the weekday the answer is told, 1 to 7, on a section with `per` week; elsewhere each item says its day")
     problems += _gives_way(section)
     problems += _words(section, "title", required=True)
     for field in sorted(DAILY_WORDS | {"subtitle"}):
@@ -378,6 +439,10 @@ def daily_card(section: dict) -> list[str]:
                 problems.append(f"{at}: `low`, `high`, `value` and `step` are numbers")
             elif not low <= value <= high or low == high or step <= 0:
                 problems.append(f"{at}: `value` is between `low` and `high`, and `step` is above 0")
+        if kind == "poll":
+            problems += _poll(section, item, at)
+            if [other.get("id") for other in items if isinstance(other, dict)].count(item.get("id")) > 1:
+                problems.append(f"{at}: {item.get('id')!r} is there twice, and its answers would be counted together")
         if kind == "side":
             both = item.get("sides")
             if not isinstance(both, list) or len(both) != 2 or not all(
@@ -596,8 +661,24 @@ def divider(section: dict) -> list[str]:
 
 
 def web(section: dict) -> list[str]:
-    problems = _fields(section, WORDS | {"html", "height"})
-    problems += _words(section, "html", required=True)
+    problems = _fields(section, WORDS | {"html", "page", "height", "action", "label", "wide"})
+    if ("html" in section) == ("page" in section):
+        problems.append("holds a page written out, `html`, or names one of ours, `page` (remote/pages/<id>/)")
+    problems += _words(section, "html")
+    problems += _words(section, "label")
+    if "page" in section:
+        from parts import pages
+
+        if section["page"] not in pages.ids():
+            problems.append(f"`page` {section['page']!r} is not one of remote/pages/ ({kit.listed(pages.ids()) or 'there are none'})")
+    if "wide" in section and not isinstance(section["wide"], bool):
+        problems.append("`wide` is true or false: from side to side, or with the page's margins")
+    if "action" in section:
+        from parts import messages
+
+        problems += messages.action(section["action"], "`action`")
+        if "label" not in section and "title" not in section and "page" not in section:
+            problems.append("the whole section is one button: `label` says to a screen reader what it opens")
     if "height" not in section:
         problems.append("needs `height`, how tall the page is shown, 40 to 1200 points")
     problems += _number(section, "height", 40, 1200, "how tall the page is shown, 40 to 1200 points")
@@ -716,8 +797,9 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     "paths": shelf("limit"),
     # Learn: mini-courses (the paths, renamed), courses and books, a row
     # each, each with how long it takes. `limit` is the mini-courses'.
-    # `books: false` leaves the books to the Books shelf.
-    "learn": _with_page("limit", "books"),
+    # `books: false` leaves the books to the Books shelf; `first` names the
+    # courses that stand before the others.
+    "learn": learn,
     # Books in pills: the week's book set apart, the others in a row. Works
     # out its own from the bank.
     # `givesWay`: weekdays (1, Monday, to 7) on which another row of the page

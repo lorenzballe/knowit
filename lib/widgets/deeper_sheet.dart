@@ -23,9 +23,10 @@
 /// over its part as it comes, and nothing moves for a reader who asked for
 /// less motion (deeper/pieces.dart).
 ///
-/// Being tried: three editorial ways of setting the parts under the same
-/// head, with no drawings and colour only as the head's echo (deeper/
-/// editorial.dart, [deeperStyle]); the column is the one shown for now.
+/// The parts under the head are set in the app's own language; the server can
+/// pick another of the ways drawn for them (deeper/editorial.dart,
+/// [deeperStyle]), and say which parts there are and in what order
+/// ([kDeeperParts]).
 library;
 
 import 'dart:math' as math;
@@ -38,6 +39,7 @@ import '../analytics.dart';
 import '../debug_flags.dart';
 import '../l10n/l10n.dart';
 import '../models/pill.dart';
+import '../remote/knobs.dart';
 import '../state/app_state.dart';
 import '../sync/card_ask.dart';
 import '../theme.dart';
@@ -62,6 +64,16 @@ abstract final class GoDeeper {
   static void Function(BuildContext context, Pill pill)? open;
 }
 
+/// What Go deeper holds between the card's head and its source, in order
+/// (`deeper.parts`): the idea said simply, why it matters, the two views, an
+/// everyday example, a question on a new case, the reader's own reasoning
+/// looked at, a question of theirs. A card shows those it has, or that Claude
+/// can answer where that is on. The source is always at the foot.
+const RemoteParts kDeeperParts = RemoteParts(
+  'deeper.parts',
+  fallback: ['simply', 'why', 'sides', 'example', 'quiz', 'take', 'ask'],
+);
+
 /// Whether the answers by Claude are on: for the developer tools now (the
 /// TestFlight installs), and for everyone the remote switch `cardAi` lets
 /// in, once it is turned on.
@@ -75,7 +87,7 @@ Future<void> showDeeperSheet(BuildContext context, AppState app, Pill pill) {
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     barrierColor: const Color(0x8C141416),
-    builder: (_) => DeeperSheet(app: app, pill: pill),
+    builder: dressed('sheet deeper', (_) => DeeperSheet(app: app, pill: pill)),
   );
 }
 
@@ -343,10 +355,12 @@ class _DeeperSheetState extends State<DeeperSheet>
     final Color? bath = deeperStyle == DeeperStyle.app
         ? appBath(world, p)
         : null;
-    final List<Widget Function(Animation<double> draw)> parts = [
+    // What this card and this reader can have, by name; then the ones the
+    // server asks for, in its order (`deeper.parts`).
+    final Map<String, Widget Function(Animation<double> draw)> made = {
       // The idea said simply: written, or asked for.
       if (pill.simply.isNotEmpty)
-        (draw) => DeeperTile(
+        'simply': (draw) => DeeperTile(
           key: const ValueKey('deeper-simple'),
           tone: look.tone(DeeperPart.simply),
           art: DeeperArt.blocks,
@@ -356,7 +370,7 @@ class _DeeperSheetState extends State<DeeperSheet>
           child: Text(pill.simply, style: deeperSimply(context)),
         )
       else if (ai)
-        (draw) => _AiPart(
+        'simply': (draw) => _AiPart(
           key: const ValueKey('deeper-simple-ai'),
           look: look,
           part: DeeperPart.simply,
@@ -372,7 +386,7 @@ class _DeeperSheetState extends State<DeeperSheet>
           onAsk: () => _askAi(AskMode.simple),
         ),
       if (pill.why.isNotEmpty)
-        (draw) => DeeperTile(
+        'why': (draw) => DeeperTile(
           key: const ValueKey('deeper-why'),
           tone: look.tone(DeeperPart.why),
           art: DeeperArt.target,
@@ -387,7 +401,7 @@ class _DeeperSheetState extends State<DeeperSheet>
         ),
       // The two views: written, a debate's other side, or asked for.
       if (pill.views.length == 2)
-        (draw) => DeeperTile(
+        'sides': (draw) => DeeperTile(
           key: const ValueKey('deeper-views'),
           tone: look.tone(DeeperPart.sides),
           art: DeeperArt.scale,
@@ -406,7 +420,7 @@ class _DeeperSheetState extends State<DeeperSheet>
           ),
         )
       else if (pill.counterpoint.isNotEmpty)
-        (draw) => DeeperTile(
+        'sides': (draw) => DeeperTile(
           key: const ValueKey('deeper-counterpoint'),
           tone: look.tone(DeeperPart.sides),
           art: DeeperArt.scale,
@@ -421,7 +435,7 @@ class _DeeperSheetState extends State<DeeperSheet>
           ),
         )
       else if (ai)
-        (draw) => _AiPart(
+        'sides': (draw) => _AiPart(
           key: const ValueKey('deeper-sides-ai'),
           look: look,
           part: DeeperPart.sides,
@@ -438,7 +452,7 @@ class _DeeperSheetState extends State<DeeperSheet>
         ),
       // The idea where the reader will meet it: asked for.
       if (ai)
-        (draw) => _AiPart(
+        'example': (draw) => _AiPart(
           key: const ValueKey('deeper-example-ai'),
           look: look,
           part: DeeperPart.example,
@@ -456,7 +470,7 @@ class _DeeperSheetState extends State<DeeperSheet>
       // The idea carried to a case the card does not mention: a question
       // to answer there and then, the best way to keep an idea.
       if (ai)
-        (draw) => _QuizPart(
+        'quiz': (draw) => _QuizPart(
           key: const ValueKey('deeper-quiz-ai'),
           look: look,
           draw: draw,
@@ -474,7 +488,7 @@ class _DeeperSheetState extends State<DeeperSheet>
           }),
         ),
       if (ai)
-        (draw) => _WritePart(
+        'take': (draw) => _WritePart(
           key: const ValueKey('deeper-take'),
           look: look,
           part: DeeperPart.take,
@@ -492,7 +506,7 @@ class _DeeperSheetState extends State<DeeperSheet>
           onAsk: (text) => _askAi(AskMode.take, text: text),
         ),
       if (ai)
-        (draw) => _WritePart(
+        'ask': (draw) => _WritePart(
           key: const ValueKey('deeper-ask'),
           look: look,
           part: DeeperPart.ask,
@@ -509,6 +523,9 @@ class _DeeperSheetState extends State<DeeperSheet>
           asked: _words[AskMode.ask],
           onAsk: (text) => _askAi(AskMode.ask, text: text),
         ),
+    };
+    final List<Widget Function(Animation<double> draw)> parts = [
+      for (final String name in kDeeperParts.value) ?made[name],
     ];
     const BorderRadius top = BorderRadius.vertical(top: Radius.circular(30));
     // Under the last of it: the home bar, a keyboard, and a little room.
@@ -571,7 +588,7 @@ class _DeeperSheetState extends State<DeeperSheet>
           onNotification: _onScroll,
           child: SingleChildScrollView(
             controller: scroll,
-            padding: EdgeInsets.only(bottom: foot),
+            padding: margins(context, EdgeInsets.only(bottom: foot)),
             child: ReportHeight(
               height: _bodyHeight,
               child: Stack(
@@ -648,7 +665,7 @@ class _DeeperSheetState extends State<DeeperSheet>
                                         ),
                                       ),
                                     ),
-                                  Padding(
+                                  Pad(
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 16,
                                     ),
@@ -680,7 +697,7 @@ class _DeeperSheetState extends State<DeeperSheet>
                                         ),
                                         DeeperArrive(
                                           animation: _arrive(parts.length),
-                                          child: Padding(
+                                          child: Pad(
                                             padding: const EdgeInsets.symmetric(
                                               horizontal: 6,
                                             ),
@@ -716,8 +733,8 @@ class _DeeperSheetState extends State<DeeperSheet>
                                                         SourceFoot.line ||
                                                     sourceFoot ==
                                                         SourceFoot.links) ...[
-                                                  const SizedBox(height: 10),
-                                                  Padding(
+                                                  const Gap(10),
+                                                  Pad(
                                                     padding:
                                                         const EdgeInsetsDirectional.only(
                                                           start: 4,
@@ -735,8 +752,8 @@ class _DeeperSheetState extends State<DeeperSheet>
                                           ),
                                         ),
                                         if (ai) ...[
-                                          const SizedBox(height: 26),
-                                          const Padding(
+                                          const Gap(26),
+                                          const Pad(
                                             padding: EdgeInsets.symmetric(
                                               horizontal: 6,
                                             ),
@@ -842,7 +859,7 @@ class _Asking extends StatelessWidget {
       ),
       // Set editorially, the button's own line says the answer is coming.
       if (busy && !deeperEditorial) ...[
-        const SizedBox(height: 20),
+        const Gap(20),
         RiseIn(distance: 8, child: DeeperSkeleton(tone: tone)),
       ],
     ],
@@ -894,7 +911,7 @@ class _AiPart extends StatelessWidget {
       draw: draw,
       title: title,
       lead: lead,
-      
+
       child: _Grow(
         phase: _phaseOf(busy, result),
         child: switch ((busy, result)) {
@@ -990,7 +1007,7 @@ class _QuizPartState extends State<_QuizPart> {
       draw: widget.draw,
       title: widget.title,
       lead: widget.lead,
-      
+
       child: _Grow(
         phase: _phaseOf(widget.busy, widget.result),
         child: switch ((widget.busy, widget.result)) {
@@ -1061,11 +1078,11 @@ class _QuizPartState extends State<_QuizPart> {
             },
           ),
         ),
-        const SizedBox(height: 16),
+        const Gap(16),
         for (var i = 0; i < order.length; i++)
           RiseIn(
             delay: Duration(milliseconds: 160 + 90 * i),
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsets.only(bottom: 10),
               child: _QuizOption(
                 key: ValueKey('deeper-quiz-option-$i'),
@@ -1097,7 +1114,7 @@ class _QuizPartState extends State<_QuizPart> {
             ),
           ),
         if (right != null) ...[
-          const SizedBox(height: 8),
+          const Gap(8),
           PopIn(
             child: Row(
               children: [
@@ -1114,7 +1131,7 @@ class _QuizPartState extends State<_QuizPart> {
                     color: Colors.white,
                   ),
                 ),
-                const SizedBox(width: 11),
+                const Gap.across(11),
                 Flexible(
                   child: Text(
                     right ? l.deeperQuizRight : l.deeperQuizWrong,
@@ -1135,7 +1152,7 @@ class _QuizPartState extends State<_QuizPart> {
               ],
             ),
           ),
-          const SizedBox(height: 10),
+          const Gap(10),
           DeeperUnfold(child: Text(quiz.why, style: deeperBody(context))),
         ],
       ],
@@ -1228,14 +1245,15 @@ class _QuizOptionState extends State<_QuizOption>
     final Widget body = ed
         ? AnimatedContainer(
             duration: const Duration(milliseconds: 220),
-            padding: const EdgeInsets.fromLTRB(14, 13, 16, 13),
+            padding: margins(
+              context,
+              const EdgeInsets.fromLTRB(14, 13, 16, 13),
+            ),
             decoration: BoxDecoration(
               color: widget.mark == _Mark.open || widget.mark == _Mark.rest
                   ? (pressed ? tone.field : null)
                   : face,
-              borderRadius: BorderRadius.circular(
-                deeperStyle == DeeperStyle.app ? 16 : 2,
-              ),
+              borderRadius: rounded(deeperStyle == DeeperStyle.app ? 16 : 2),
               border: Border.all(color: line),
             ),
             child: Row(
@@ -1266,7 +1284,7 @@ class _QuizOptionState extends State<_QuizOption>
                     ),
                   },
                 ),
-                const SizedBox(width: 8),
+                const Gap.across(8),
                 Expanded(
                   child: Text(
                     widget.label,
@@ -1283,20 +1301,23 @@ class _QuizOptionState extends State<_QuizOption>
           )
         : AnimatedContainer(
             duration: const Duration(milliseconds: 220),
-            padding: EdgeInsets.only(
-              top: pressed ? 4 : 0,
-              bottom: pressed ? 0 : 4,
+            padding: margins(
+              context,
+              EdgeInsets.only(top: pressed ? 4 : 0, bottom: pressed ? 0 : 4),
             ),
             decoration: BoxDecoration(
               color: chunkyEdge(line, p.isDark ? 0.08 : 0.1),
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: rounded(18),
             ),
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 220),
-              padding: const EdgeInsets.fromLTRB(12, 12, 16, 12),
+              padding: margins(
+                context,
+                const EdgeInsets.fromLTRB(12, 12, 16, 12),
+              ),
               decoration: BoxDecoration(
                 color: face,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: rounded(18),
                 border: Border.all(color: line, width: 1.6),
               ),
               child: Row(
@@ -1333,7 +1354,7 @@ class _QuizOptionState extends State<_QuizOption>
                       ),
                     },
                   ),
-                  const SizedBox(width: 12),
+                  const Gap.across(12),
                   Expanded(
                     child: Text(
                       widget.label,
@@ -1444,7 +1465,7 @@ class _WritePartState extends State<_WritePart> {
     final bool ed = deeperEditorial;
     final bool inApp = deeperStyle == DeeperStyle.app;
     final OutlineInputBorder edge = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(
+      borderRadius: rounded(
         inApp
             ? 16
             : ed
@@ -1460,7 +1481,7 @@ class _WritePartState extends State<_WritePart> {
       draw: widget.draw,
       title: widget.title,
       lead: widget.lead,
-      
+
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -1468,13 +1489,13 @@ class _WritePartState extends State<_WritePart> {
             phase: talking,
             child: !talking
                 ? const SizedBox(width: double.infinity)
-                : Padding(
+                : Pad(
                     padding: const EdgeInsets.only(bottom: 18),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         DeeperReaderBubble(text: asked, vivid: tone.vivid),
-                        SizedBox(height: ed ? 16 : 12),
+                        Gap(ed ? 16 : 12),
                         DeeperAnswerBubble(
                           tone: tone,
                           child: switch ((widget.busy, widget.result)) {
@@ -1542,7 +1563,7 @@ class _WritePartState extends State<_WritePart> {
               ),
             ),
           ),
-          SizedBox(height: ed ? 14 : 12),
+          Gap(ed ? 14 : 12),
           Align(
             alignment: ed
                 ? AlignmentDirectional.centerStart
@@ -1605,11 +1626,11 @@ class _WhyNot extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
+            Pad(
               padding: const EdgeInsets.only(top: 1),
               child: Icon(icon, size: 20, color: tone.accent),
             ),
-            const SizedBox(width: 10),
+            const Gap.across(10),
             Expanded(
               child: Text(
                 line,
@@ -1620,7 +1641,7 @@ class _WhyNot extends StatelessWidget {
         ),
         // The server's own words, for the TestFlight installs only.
         if (detail != null && detail.isNotEmpty)
-          Padding(
+          Pad(
             padding: const EdgeInsets.only(top: 6, left: 30),
             child: Text(
               detail,
@@ -1629,8 +1650,8 @@ class _WhyNot extends StatelessWidget {
             ),
           ),
         if (why == AskWhyNot.later) ...[
-          const SizedBox(height: 12),
-          Padding(
+          const Gap(12),
+          Pad(
             padding: const EdgeInsets.only(left: 30),
             child: _Retry(tone: tone, onTap: onRetry),
           ),
@@ -1639,10 +1660,10 @@ class _WhyNot extends StatelessWidget {
     );
     if (bare || deeperEditorial) return said;
     return Container(
-      padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+      padding: margins(context, const EdgeInsets.fromLTRB(14, 14, 14, 14)),
       decoration: BoxDecoration(
         color: tone.field,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: rounded(18),
         border: Border.all(color: tone.edge),
       ),
       child: said,
@@ -1666,9 +1687,9 @@ class _Retry extends StatelessWidget {
         onTap();
       },
       child: Container(
-        padding: const EdgeInsets.fromLTRB(12, 8, 16, 8),
+        padding: margins(context, const EdgeInsets.fromLTRB(12, 8, 16, 8)),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(
+          borderRadius: rounded(
             deeperEditorial && deeperStyle != DeeperStyle.app ? 2 : 99,
           ),
           border: Border.all(
@@ -1680,7 +1701,7 @@ class _Retry extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(Icons.refresh_rounded, size: 18, color: tone.accent),
-            const SizedBox(width: 6),
+            const Gap.across(6),
             Flexible(
               child: Text(
                 context.l10n.deeperRetry,

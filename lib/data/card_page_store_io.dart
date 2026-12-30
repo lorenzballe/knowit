@@ -43,14 +43,17 @@ class FilePageStore implements PageStore {
   final String folder;
 
   final Future<Directory> Function() _directory;
-  Future<Directory>? _home;
+  Directory? _home;
   int _writes = 0;
 
-  Future<Directory> get _folder => _home ??= () async {
+  /// The folder, once it is there. A phone that would not give it is asked
+  /// again the next time, and not for ever known to have none.
+  Future<Directory> _folder() async {
+    if (_home case final Directory d) return d;
     final Directory d = Directory('${(await _directory()).path}/$folder');
     await d.create(recursive: true);
-    return d;
-  }();
+    return _home = d;
+  }
 
   /// The file a page is kept in: its name with nothing a path could misread.
   static String fileName(String ref) =>
@@ -58,7 +61,7 @@ class FilePageStore implements PageStore {
 
   @override
   Future<String?> read(String ref) async {
-    final File f = File('${(await _folder).path}/${fileName(ref)}');
+    final File f = File('${(await _folder()).path}/${fileName(ref)}');
     if (!await f.exists()) return null;
     final String html = await f.readAsString();
     // Wanted again: the last to be let go.
@@ -70,7 +73,7 @@ class FilePageStore implements PageStore {
 
   @override
   Future<void> write(String ref, String html) async {
-    final Directory d = await _folder;
+    final Directory d = await _folder();
     final String name = fileName(ref);
     final File part = File('${d.path}/$name.part');
     await part.writeAsString(html, flush: true);

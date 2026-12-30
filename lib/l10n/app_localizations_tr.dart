@@ -1310,7 +1310,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get widgetStreakStart => 'Seri başlatmak için bugünün beşini oku.';
 
   @override
-  String get widgetFiveTitle => 'BUGÜNÜN BEŞİ';
+  String get widgetFiveTitle => 'Bugünün beşi';
 
   @override
   String widgetFiveRead(int n) {
@@ -1324,10 +1324,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get widgetFiveWaiting => 'Yeni beş kart seni bekliyor';
 
   @override
-  String get widgetShelfTitle => 'BUGÜNÜN RAFI';
+  String get widgetShelfTitle => 'Keşfet';
 
   @override
-  String get widgetShelfFrom => 'Bugünün rafından';
+  String get widgetShelfFrom => 'Keşfet’ten';
 
   @override
   String get dayStreakCaps => 'GÜNLÜK SERİ';
@@ -2751,6 +2751,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get nudgeTitle => 'Beşin hazır';
+
+  @override
+  String get nudgeEveningTitle => 'Beşin için hâlâ vakit var';
 
   @override
   String get nudgeBookTitle => 'Bu hafta ücretsiz';
@@ -10313,4 +10316,57 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get booksNewMonday => 'Her pazartesi yenileri';
+
+  @override
+  String threeGotWrong(int wrong, String said, String of) {
+    String _temp0 = intl.Intl.pluralLogic(
+      wrong,
+      locale: localeName,
+      other: '$of kişiden $said kişi yanıldı',
+      zero: 'Diğer herkes de doğru bildi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String threeGotWrongToo(int wrong, String said, String of) {
+    String _temp0 = intl.Intl.pluralLogic(
+      wrong,
+      locale: localeName,
+      other: '$of kişiden $said kişi de yanıldı',
+      zero: 'Diğer herkes doğru bildi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String threeCloserThan(int beaten, String said, String of) {
+    String _temp0 = intl.Intl.pluralLogic(
+      beaten,
+      locale: localeName,
+      other: '$of kişinin $said tanesinden daha yakınsın',
+      zero: 'Diğer herkes daha yakındı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get threeAmongFirst => 'Bugün ilk yanıtlayanlardan birisin';
+
+  @override
+  String get widgetStreakTitle => 'Günlük seri';
+
+  @override
+  String get nudgeAnswerTitle => 'Cevap geldi';
+
+  @override
+  String get trialEndEyebrow => 'Ücretsiz günlerin bitti';
+
+  @override
+  String courseNextIn(String subject) {
+    return 'Sırada: $subject';
+  }
+
+  @override
+  String get courseAnother => 'Başka bir kurs seç';
 }

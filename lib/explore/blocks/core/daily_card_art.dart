@@ -156,7 +156,7 @@ class DailyFrame extends StatelessWidget {
     final double height = kDailyHeight.value.toDouble();
     final Color? sink = scrim;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(30),
+      borderRadius: rounded(30),
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: ground,
@@ -198,12 +198,12 @@ class DailyFrame extends StatelessWidget {
               // ends, and the card grows.
               Container(
                 width: double.infinity,
-                padding: EdgeInsets.fromLTRB(
+                padding: margins(context, EdgeInsets.fromLTRB(
                   24,
                   sink == null ? height * artShare : 110,
                   24,
                   24,
-                ),
+                )),
                 decoration: sink == null
                     ? null
                     : BoxDecoration(gradient: sinking(sink)),
@@ -336,7 +336,7 @@ class DailyButton extends StatelessWidget {
       onTap: onTap,
       child: Container(
         constraints: const BoxConstraints(minHeight: 54),
-        padding: EdgeInsets.symmetric(horizontal: wide, vertical: 8),
+        padding: margins(context, EdgeInsets.symmetric(horizontal: wide, vertical: 8)),
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: quiet
@@ -344,7 +344,7 @@ class DailyButton extends StatelessWidget {
               : onPage
               ? context.p.inverse
               : const Color(0xFFF2F1EC),
-          borderRadius: BorderRadius.circular(27),
+          borderRadius: rounded(27),
         ),
         child: Text(
           label,
@@ -474,7 +474,7 @@ class PersonFace extends StatelessWidget {
           final double foot =
               _pad + card.under + (page.under - card.under) * at;
           return ClipRRect(
-            borderRadius: BorderRadius.circular(
+            borderRadius: rounded(
               card.corners + (page.corners - card.corners) * at,
             ),
             child: ColoredBox(
@@ -605,7 +605,7 @@ class NumberArt extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (item.text('image') case final String image) {
-      return Padding(
+      return Pad(
         padding: const EdgeInsets.fromLTRB(18, 8, 18, 6),
         child: Living(
           period: const Duration(seconds: 16),
@@ -872,7 +872,7 @@ class GemArt extends StatelessWidget {
       AssetImage('assets/daily/gem-${i % stills}.webp');
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) => Pad(
     padding: const EdgeInsets.fromLTRB(20, 26, 20, 0),
     child: Living(
       period: const Duration(seconds: 12),

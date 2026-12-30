@@ -325,7 +325,8 @@ class _TodayScreenState extends State<TodayScreen> {
     RetentionEvening.claim();
     final bool moment = _momentDue;
     _momentDue = false;
-    Future<void>.delayed(const Duration(milliseconds: 650), () async {
+    final Duration beat = Duration(milliseconds: AppState.kDoneMoment.value);
+    Future<void>.delayed(beat, () async {
       if (!mounted || !widget.app.todayCompleted || _magic) return;
       if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
       // A week a friend's code gave, once this first day is read: the
@@ -337,9 +338,9 @@ class _TodayScreenState extends State<TodayScreen> {
       // The first week's page or the first month's, when one is due
       // (lib/state/first_offers.dart): a level reached wins the evening.
       if (await showFirstOfferIfDue(context, widget.app)) return;
-      // The streak reaching two days, three or seven, small and once
-      // (lib/widgets/streak_moment.dart): never on an evening that had
-      // its moment already.
+      // The streak reaching one of its days (AppState.kStreakMoments),
+      // small and once (lib/widgets/streak_moment.dart): never on an
+      // evening that had its moment already.
       if (!mounted) return;
       if (await showStreakMomentIfDue(context, widget.app)) return;
       if (moment && mounted && await showDayMomentIfDue(context, widget.app)) {
@@ -645,7 +646,7 @@ class _TodayScreenState extends State<TodayScreen> {
     final Map<String, CardWhy> whys = _whys(app);
     // The reader's level in each subject, for the cards' subject lines.
     final Map<String, int> levels = cardLevels(app);
-    return Padding(
+    return Pad(
       key: key,
       // The sides come from the deck's own constant, so Today and the
       // re-read cannot drift apart again.
@@ -945,7 +946,7 @@ class TodaySkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // The padding, the header and the gaps of [_TodayScreenState._reading].
-    return const Padding(
+    return const Pad(
       padding: EdgeInsets.fromLTRB(
         kDeckMargin,
         kTodayHeadTop,
@@ -1013,7 +1014,7 @@ class _ReadingHeader extends StatelessWidget {
               children: [
                 Expanded(child: _row(context)),
                 if (total > 0 && index >= 0)
-                  Padding(
+                  Pad(
                     padding: const EdgeInsetsDirectional.only(
                       start: 12,
                       end: 6,
@@ -1065,12 +1066,15 @@ class _ReadingHeader extends StatelessWidget {
     final Widget? badge = streak <= 0
         ? null
         : Container(
-            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+            ),
             decoration: BoxDecoration(
               color: frozen
                   ? context.p.link.withValues(alpha: 0.22)
                   : context.p.line,
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: rounded(999),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -1083,7 +1087,7 @@ class _ReadingHeader extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                 ),
-                const SizedBox(width: 6),
+                const Gap.across(6),
                 Text(
                   context.l10n.streakDays(streak),
                   style: AppText.body(
@@ -1098,7 +1102,7 @@ class _ReadingHeader extends StatelessWidget {
     final List<Widget> back = [
       if (onBack != null) ...[
         BackCircle(onPressed: onBack!),
-        const SizedBox(width: 12),
+        const Gap.across(12),
       ],
     ];
     // Listen, at the far end of the row: the day's name and its badge as
@@ -1106,7 +1110,7 @@ class _ReadingHeader extends StatelessWidget {
     // gives way), and everything after them the entry's, which says all its
     // words where they fit and one where they do not.
     if (hint == null && onListen != null) {
-      return Padding(
+      return Pad(
         padding: const EdgeInsets.symmetric(horizontal: 6),
         child: LayoutBuilder(
           builder: (context, box) => Row(
@@ -1118,12 +1122,12 @@ class _ReadingHeader extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Flexible(child: title),
-                    const SizedBox(width: 10),
+                    const Gap.across(10),
                     ?badge,
                   ],
                 ),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
                 child: Align(
                   alignment: AlignmentDirectional.centerEnd,
@@ -1135,16 +1139,16 @@ class _ReadingHeader extends StatelessWidget {
         ),
       );
     }
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 6),
       child: Row(
         children: [
           ...back,
           Flexible(flex: 2, child: title),
-          const SizedBox(width: 10),
+          const Gap.across(10),
           ?badge,
           if (hint != null) ...[
-            const SizedBox(width: 12),
+            const Gap.across(12),
             // Three parts of the row's room to the day's name's two: the
             // name keeps its size in every language, and the hint, which
             // gives way, rarely has to.
@@ -1200,7 +1204,7 @@ class _SwipeHint extends StatelessWidget {
               ExcludeSemantics(
                 child: Icon(Icons.swipe_left_rounded, size: 18, color: ink),
               ),
-              const SizedBox(width: 6),
+              const Gap.across(6),
               Text(
                 text,
                 maxLines: 1,
@@ -1367,7 +1371,7 @@ class _GlassNote extends StatelessWidget {
   Widget build(BuildContext context) {
     final Palette p = context.p;
     final bool dark = p.isDark;
-    final BorderRadius round = BorderRadius.circular(18);
+    final BorderRadius round = rounded(18);
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: round,
@@ -1384,7 +1388,10 @@ class _GlassNote extends StatelessWidget {
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 22, sigmaY: 22),
           child: Container(
-            padding: const EdgeInsetsDirectional.fromSTEB(18, 4, 6, 4),
+            padding: margins(
+              context,
+              const EdgeInsetsDirectional.fromSTEB(18, 4, 6, 4),
+            ),
             decoration: BoxDecoration(
               borderRadius: round,
               color: dark
@@ -1418,11 +1425,14 @@ class _GlassNote extends StatelessWidget {
                       child: Container(
                         constraints: const BoxConstraints(minHeight: 44),
                         alignment: Alignment.center,
-                        padding: const EdgeInsets.symmetric(horizontal: 14),
+                        padding: margins(
+                          context,
+                          const EdgeInsets.symmetric(horizontal: 14),
+                        ),
                         margin: const EdgeInsets.symmetric(vertical: 4),
                         decoration: BoxDecoration(
                           color: p.ink.withValues(alpha: 0.08),
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: rounded(12),
                         ),
                         child: Text(
                           action,
@@ -1483,7 +1493,10 @@ class TodayDockRoom extends StatelessWidget {
           (MiniDock.voiceShown.value ? 1 : 0) +
           (BookPlayer.current.value == null ? 0 : 1);
       return AnimatedPadding(
-        padding: EdgeInsets.only(bottom: roomFor(context, capsules: capsules)),
+        padding: margins(
+          context,
+          EdgeInsets.only(bottom: roomFor(context, capsules: capsules)),
+        ),
         duration: Duration(
           milliseconds: MediaQuery.disableAnimationsOf(context) ? 0 : 320,
         ),

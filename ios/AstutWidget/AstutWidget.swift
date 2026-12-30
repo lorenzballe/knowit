@@ -2,23 +2,24 @@ import SwiftUI
 import WidgetKit
 
 // Four widgets from one extension: today's card, the streak, today's five
-// and today's shelf. The drawing is in AstutWidgetViews.swift; this is where
-// the data comes from, when each widget turns over, and where a tap goes.
+// and Explore. The drawing is in AstutWidgetViews.swift; this is where the
+// data comes from, when each widget turns over, and where a tap goes.
 //
 // Every widget is cards, and every card on one opens that very card: a card
-// of today's five opens on Today, a card of today's shelf in Explore. The
-// link names the widget, the card and where the card lives —
+// of today's five opens on Today, one of Explore's in Explore. The link
+// names the widget, the card and where the card lives —
 // astute://widget?from=card.systemSmall&card=<id>&in=today — and the app
 // lands on it.
 //
 // The app writes everything down in the shared App Group each time it
-// runs: today's next card and the one each of the next fourteen mornings
-// opens on, the streak and the week, today's five and tomorrow's, today's
-// shelf and the next fortnight's, and every line already in the reader's
-// language. Until that group exists on the Apple account the extension
-// cannot read any of it, so today's card and the shelf fall back on today's
-// shelf as the site publishes it — the same for everybody — and the other
-// two say where their data will come from.
+// runs: today's next card, today's five and the five of each of the next
+// fourteen mornings, the streak and the week, the day's cards from Explore
+// and the next fortnight's, every line already in the reader's language,
+// and the widgets' own numbers, which the server can move (`widget.*`).
+// Until that group exists on the Apple account the extension cannot read
+// any of it, so today's card and Explore fall back on the day's cards as
+// the site publishes them — the same for everybody — and the other two say
+// where their data will come from.
 
 // MARK: - What the app wrote down
 
@@ -29,6 +30,7 @@ enum Shared {
     let f = DateFormatter()
     f.dateFormat = "yyyy-MM-dd"
     f.locale = Locale(identifier: "en_US_POSIX")
+    f.calendar = Calendar(identifier: .gregorian)
     return f
   }()
 
@@ -42,12 +44,17 @@ enum Shared {
     ).day ?? 0
   }
 
+  /// The start of the day [days] after [date]'s own.
+  static func midnight(_ days: Int, after date: Date) -> Date {
+    let calendar = Calendar.current
+    let start = calendar.startOfDay(for: date)
+    return calendar.date(byAdding: .day, value: days, to: start) ?? start
+  }
+
   /// Everything the app handed over, or nil when it never has.
   static func snapshot() -> Snapshot? {
-    guard let d = UserDefaults(suiteName: group),
-      let date = d.string(forKey: "date"), !date.isEmpty
-    else { return nil }
-    return Snapshot(d, date: date)
+    guard let d = UserDefaults(suiteName: group) else { return nil }
+    return Snapshot { d.object(forKey: $0) }
   }
 }
 
@@ -55,137 +62,165 @@ enum Shared {
 enum CardPlace {
   /// One of today's five, opened on Today.
   static let today = "today"
-  /// A card of today's shelf, opened in Explore.
+  /// One of Explore's, opened there.
   static let shelf = "shelf"
 }
 
+/// What the app handed over (`AppState.homeWidgetData`), read back.
 struct Snapshot {
+  /// The day it is about.
   let date: String
-  let edition: Int
-  let cardId: String
-  let question: String
-  let topic: String
-  let color: String
-  let ink: String
-  let streak: Int
+  /// The next of that day's five to read, and whether they are all read.
+  let card: WidgetCard
   let done: Bool
   let footPlain: String
   let footStreak: String
   let footDone: String
-  let ahead: [String: String]
-  let aheadId: [String: String]
-  let aheadTopic: [String: String]
-  let aheadColor: [String: String]
-  let aheadInk: [String: String]
-  let streakCaption: String
+  /// The card each morning ahead opens on.
+  let ahead: [String: WidgetCard]
+  let streak: Int
+  /// The last day the streak still stands on with nothing more read, the
+  /// reader's freezes counted; empty from an app that did not say.
+  let streakUntil: String
+  let streakTitle: String
   let streakText: String
   let streakStart: String
-  let weekDone: String
+  let week: [Bool]
   let weekLabels: [String]
-  let five: [FiveCard]
-  let fiveTomorrow: [FiveCard]
+  let five: [WidgetCard]
   let fiveTitle: String
   let fiveReadText: String
   let fiveDone: String
   let fiveWaiting: String
-  /// Today's shelf and the next fortnight's, by date, each a JSON list.
-  let shelves: [String: String]
-  let shelfTitle: String
-  let shelfFrom: String
-  let shelfLine: String
+  let exploreTitle: String
+  let exploreFrom: String
+  let knobs: Knobs
+  /// The five of each morning ahead, and the day's cards from Explore, by
+  /// date: each a JSON list, read when its day is drawn.
+  private let fives: [String: String]
+  private let explore: [String: String]
 
-  init(_ d: UserDefaults, date: String) {
-    func text(_ key: String) -> String { d.string(forKey: key) ?? "" }
-    func map(_ key: String) -> [String: String] {
-      d.dictionary(forKey: key) as? [String: String] ?? [:]
-    }
-    self.date = date
-    edition = d.integer(forKey: "edition")
-    cardId = text("cardId")
-    question = text("question")
-    topic = text("topic")
-    color = text("color")
-    ink = text("ink")
-    streak = d.integer(forKey: "streak")
-    done = d.bool(forKey: "done")
+  /// Read from wherever [value] finds a key. Nil where there is no day in
+  /// it: the app has not written yet.
+  init?(_ value: (String) -> Any?) {
+    func text(_ key: String) -> String { value(key) as? String ?? "" }
+    func map(_ key: String) -> [String: String] { value(key) as? [String: String] ?? [:] }
+    let day = text("date")
+    if day.isEmpty { return nil }
+    date = day
+    done = (value("done") as? NSNumber)?.boolValue ?? false
     footPlain = text("footPlain")
     footStreak = text("footStreak")
     footDone = text("footDone")
-    ahead = map("ahead")
-    aheadId = map("aheadId")
-    aheadTopic = map("aheadTopic")
-    aheadColor = map("aheadColor")
-    aheadInk = map("aheadInk")
-    streakCaption = text("streakCaption")
+    streak = (value("streak") as? NSNumber)?.intValue ?? 0
+    streakUntil = text("streakUntil")
+    streakTitle = text("streakTitle")
     streakText = text("streakText")
     streakStart = text("streakStart")
-    weekDone = text("weekDone")
+    week = text("weekDone").map { $0 == "1" }
     weekLabels =
       (try? JSONSerialization.jsonObject(with: Data(text("weekLabels").utf8)) as? [String]) ?? []
-    five = Snapshot.cards(text("fiveJson"))
-    fiveTomorrow = Snapshot.cards(text("fiveTomorrowJson"))
+    five = WidgetCard.list(text("fiveJson"))
     fiveTitle = text("fiveTitle")
     fiveReadText = text("fiveReadText")
     fiveDone = text("fiveDone")
     fiveWaiting = text("fiveWaiting")
-    shelves = map("shelf")
-    shelfTitle = text("shelfTitle")
-    shelfFrom = text("shelfFrom")
-    shelfLine = text("shelfLine")
+    explore = map("shelf")
+    exploreTitle = text("shelfTitle")
+    exploreFrom = text("shelfFrom")
+    knobs = Knobs(json: text("knobs"))
+
+    var dealt = map("fiveAhead")
+    if dealt.isEmpty {
+      // From the version before the mornings were handed over whole:
+      // tomorrow's alone.
+      dealt[Shared.key(Shared.midnight(1, after: Shared.dayKey.date(from: day) ?? Date()))] =
+        text("fiveTomorrowJson")
+    }
+    fives = dealt
+
+    // The card, and the one each morning opens on. A name is in the
+    // reader's language and `subject` is the bank's own, which finds the
+    // mark; a version that handed over one of the two meant the bank's.
+    card = WidgetCard([
+      "id": text("cardId"), "topic": text("topic"),
+      "subject": text("subject").isEmpty ? text("topic") : text("subject"),
+      "color": text("color"), "ink": text("ink"), "question": text("question"),
+      "hard": value("hard") ?? false,
+    ])
+    let ids = map("aheadId")
+    let topics = map("aheadTopic")
+    let subjects = map("aheadSubject")
+    let colors = map("aheadColor")
+    let inks = map("aheadInk")
+    let hard = map("aheadHard")
+    var opens: [String: WidgetCard] = [:]
+    for (key, question) in map("ahead") where !question.isEmpty {
+      opens[key] = WidgetCard([
+        "id": ids[key] ?? "", "topic": topics[key] ?? "",
+        "subject": subjects[key] ?? topics[key] ?? "",
+        "color": colors[key] ?? "", "ink": inks[key] ?? "", "question": question,
+        "hard": hard[key] == "1",
+      ])
+    }
+    ahead = opens
   }
 
-  /// Today's shelf on a day, as the app handed it over: the cards at the
-  /// top of Explore that the reader has not read.
-  func shelf(_ key: String) -> [FiveCard] {
-    Snapshot.cards(shelves[key] ?? "")
-  }
+  /// The five a morning opens with, dealt by the app before it, none of them
+  /// read.
+  func five(_ key: String) -> [WidgetCard] { WidgetCard.list(fives[key] ?? "") }
 
-  static func cards(_ json: String) -> [FiveCard] {
-    guard let list = try? JSONSerialization.jsonObject(with: Data(json.utf8)) as? [[String: Any]]
-    else { return [] }
-    return list.map { FiveCard.from($0) }
+  /// The day's cards from Explore, less the ones the reader has read.
+  func explore(_ key: String) -> [WidgetCard] { WidgetCard.list(explore[key] ?? "") }
+
+  /// The streak on [day], [gap] days after this was written: it stands while
+  /// the reader's freezes cover the days between, as the app counts it, and
+  /// is asked for again after that.
+  func streak(on day: Date, gap: Int) -> Int {
+    if gap <= 0 { return streak }
+    if streakUntil.isEmpty { return gap == 1 && done ? streak : 0 }
+    return Shared.key(day) <= streakUntil ? streak : 0
   }
 }
 
-extension FiveCard {
-  /// A card as the app and the site write one: its id, subject, colour,
-  /// ink and question, and whether it has been read.
-  static func from(_ c: [String: Any]) -> FiveCard {
-    FiveCard(
-      topic: c["topic"] as? String ?? "",
-      color: Color(hex: c["color"] as? String ?? "", fallback: AstutPalette.night),
-      ink: Color(hex: c["ink"] as? String ?? "", fallback: .white),
-      read: c["read"] as? Bool ?? false,
-      id: c["id"] as? String ?? "",
-      question: c["question"] as? String ?? "")
+extension WidgetCard {
+  /// A card as the app and the site write one. [names] are the subjects'
+  /// in the reader's language, for a card that only says the bank's.
+  init(_ c: [String: Any], names: [String: String] = [:]) {
+    self.init()
+    let name = c["topic"] as? String ?? ""
+    let filed = c["subject"] as? String ?? ""
+    id = c["id"] as? String ?? ""
+    subject = filed.isEmpty ? name : filed
+    topic = names[subject] ?? name
+    color = Paint(hex: c["color"] as? String ?? "", fallback: .night)
+    ink = Paint(hex: c["ink"] as? String ?? "", fallback: .white)
+    question = c["question"] as? String ?? ""
+    hard = (c["hard"] as? NSNumber)?.boolValue ?? false
+    read = (c["read"] as? NSNumber)?.boolValue ?? false
+  }
+
+  static func list(_ json: String) -> [WidgetCard] {
+    let list = try? JSONSerialization.jsonObject(with: Data(json.utf8)) as? [[String: Any]]
+    return (list ?? []).map { WidgetCard($0) }.filter { !$0.question.isEmpty }
   }
 }
 
-// MARK: - Today's shelf and the question of the day, from the site
+// MARK: - The day's cards from the site
 
-/// Today's shelf for the weeks ahead, and the question of the day beside
-/// it, for a widget the app has not spoken to. Published with every deploy
-/// as widget/days.json; every card on it carries its id, so a tap still
-/// opens that card.
+/// The day's cards from Explore for the weeks ahead, for a widget the app
+/// has not spoken to. Published with every deploy as widget/days.json; every
+/// card on it carries its id, so a tap still opens that card, and the
+/// subjects' names go with it in every language the app speaks.
 enum WebDays {
-  struct Day {
-    let edition: Int
-    let id: String
-    let question: String
-    let topic: String
-    let color: String
-    let ink: String
-    let shelf: [FiveCard]
-  }
-
   static let url = URL(string: "https://astutetheapp.com/widget/days.json")!
   private static let cacheKey = "astut.webDays"
 
-  static func cached() -> [String: Day] {
+  static func cached() -> [String: [WidgetCard]] {
     parse(UserDefaults.standard.data(forKey: cacheKey))
   }
 
-  static func fetch(_ done: @escaping ([String: Day]) -> Void) {
+  static func fetch(_ done: @escaping ([String: [WidgetCard]]) -> Void) {
     let request = URLRequest(
       url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 12)
     URLSession.shared.dataTask(with: request) { data, _, _ in
@@ -199,53 +234,60 @@ enum WebDays {
     }.resume()
   }
 
-  private static func parse(_ data: Data?) -> [String: Day] {
+  static func parse(_ data: Data?) -> [String: [WidgetCard]] {
     guard let data,
       let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
       let days = root["days"] as? [String: [String: Any]]
     else { return [:] }
-    var out: [String: Day] = [:]
-    for (key, d) in days {
-      let shelf = (d["shelf"] as? [[String: Any]] ?? []).map { FiveCard.from($0) }
-      out[key] = Day(
-        edition: d["edition"] as? Int ?? 0,
-        id: d["id"] as? String ?? "",
-        question: d["question"] as? String ?? "",
-        topic: d["topic"] as? String ?? "",
-        color: d["color"] as? String ?? "",
-        ink: d["ink"] as? String ?? "",
-        shelf: shelf.filter { !$0.question.isEmpty })
+    let spoken = String((Bundle.main.preferredLocalizations.first ?? "en").prefix(2))
+    let names = (root["topics"] as? [String: [String: String]])?[spoken] ?? [:]
+    return days.mapValues { day in
+      // A copy kept from before the site carried the day's cards has the
+      // question of the day alone.
+      (day["shelf"] as? [[String: Any]] ?? [day])
+        .map { WidgetCard($0, names: names) }
+        .filter { !$0.question.isEmpty }
     }
-    return out
   }
 }
 
 // MARK: - Turning over through the day
 
+struct Turn {
+  let at: Date
+  /// Which turn of its day, by the clock, so a widget drawn again shows the
+  /// cards it was showing.
+  let number: Int
+}
+
 enum Turns {
-  /// The moments a day's shelf turns to its next card: from [start], and
-  /// then at every third hour until the day is over, so a widget showing
-  /// the shelf is not the same card all day.
-  static func times(from start: Date, through day: Date) -> [Date] {
+  /// How many moments a widget is drawn for at once; when they are over it
+  /// is asked again, and goes on from what the app handed over.
+  static let most = 48
+
+  /// The moments Explore's cards turn on [day], from [start]: every [hours]
+  /// hours by the clock, so a widget showing them is not the same all day.
+  static func of(_ day: Date, from start: Date, every hours: Int) -> [Turn] {
     let calendar = Calendar.current
-    var out = [start]
-    for hour in stride(from: 3, to: 24, by: 3) {
-      if let at = calendar.date(bySettingHour: hour, minute: 0, second: 0, of: day),
-        at > start
-      {
-        out.append(at)
+    let every = min(max(hours, 1), 24)
+    var out = [Turn(at: start, number: calendar.component(.hour, from: start) / every)]
+    for hour in stride(from: every, to: 24, by: every) {
+      if let at = calendar.date(bySettingHour: hour, minute: 0, second: 0, of: day), at > start {
+        out.append(Turn(at: at, number: hour / every))
       }
     }
     return out
   }
+}
 
-  /// [count] cards of [shelf] for the [turn]th turn of the day, wrapping
-  /// round the shelf: the medium widget shows two, the large four.
-  static func window(_ shelf: [FiveCard], turn: Int, count: Int) -> [FiveCard] {
-    guard !shelf.isEmpty, count > 0 else { return [] }
-    let n = min(count, shelf.count)
-    let start = (turn * n) % shelf.count
-    return (0..<n).map { shelf[(start + $0) % shelf.count] }
+extension Timeline {
+  /// [entries], and when they are over the widget is asked again: past the
+  /// last of them, or at midnight for one that stands alone, which nothing
+  /// else would end.
+  static func turning(_ entries: [EntryType], now: Date) -> Timeline<EntryType> {
+    Timeline(
+      entries: entries,
+      policy: entries.count > 1 ? .atEnd : .after(Shared.midnight(1, after: now)))
   }
 }
 
@@ -254,25 +296,22 @@ enum Turns {
 struct CardEntry: TimelineEntry {
   let date: Date
   let data: CardData
-  /// The card shown, by id, and where it lives in the app, so that a tap
-  /// opens it. Empty for a card with nothing behind it.
-  var card: String = ""
+  /// Where the card lives in the app, so that a tap opens it there.
   var place: String = CardPlace.today
+  var knobs = Knobs()
 }
 
 struct CardProvider: TimelineProvider {
   func placeholder(in context: Context) -> CardEntry {
-    CardEntry(date: Date(), data: CardProvider.resting)
+    CardEntry(date: Date(), data: CardProvider.sample)
   }
 
   func getSnapshot(in context: Context, completion: @escaping (CardEntry) -> Void) {
-    if let snap = Shared.snapshot(), let first = CardProvider.entries(snap, from: Date()).first {
-      completion(first)
-    } else if let first = CardProvider.entries(WebDays.cached(), from: Date()).first {
-      completion(first)
-    } else {
-      completion(placeholder(in: context))
-    }
+    let now = Date()
+    let first =
+      Shared.snapshot().flatMap { CardProvider.entries($0, from: now).first }
+      ?? CardProvider.entries(WebDays.cached(), from: now).first
+    completion(first ?? placeholder(in: context))
   }
 
   func getTimeline(in context: Context, completion: @escaping (Timeline<CardEntry>) -> Void) {
@@ -280,7 +319,7 @@ struct CardProvider: TimelineProvider {
     if let snap = Shared.snapshot() {
       let entries = CardProvider.entries(snap, from: now)
       if !entries.isEmpty {
-        completion(Timeline(entries: entries, policy: .atEnd))
+        completion(.turning(entries, now: now))
         return
       }
     }
@@ -293,130 +332,84 @@ struct CardProvider: TimelineProvider {
             entries: [CardEntry(date: now, data: CardProvider.resting)],
             policy: .after(now.addingTimeInterval(30 * 60))))
       } else {
-        completion(Timeline(entries: entries, policy: .atEnd))
+        completion(.turning(entries, now: now))
       }
     }
   }
 
-  /// A fixed card for a widget with nothing to show yet.
+  /// A card for the gallery, on a phone the app has not spoken to yet.
+  static let sample = CardData(
+    card: FiveProvider.sample.cards.first { !$0.read } ?? FiveProvider.sample.cards[0],
+    foot: Foot(text: String(localized: "Five cards a day, two minutes.")))
+
+  /// What a widget with nothing to show yet says.
   static let resting = CardData(
-    edition: 0, topic: "Astute",
-    question: String(localized: "Five cards a day, two minutes."),
-    color: AstutPalette.night, ink: AstutPalette.cream,
-    foot: "", footMark: .none, dots: [], dotsLine: "")
+    card: WidgetCard([
+      "topic": "Astute", "subject": "today", "color": "#141416", "ink": "#F2F1EC",
+      "question": String(localized: "Five cards a day, two minutes."),
+    ]))
 
   /// From the app: today's next card to read, as it wrote it — and once
-  /// the five are read, today's shelf, turning over every third hour — and
+  /// the five are read, one of Explore's, turning through the day — and
   /// each morning after it the card that morning opens on, from the
-  /// calendar it handed over. The streak and the five are only known for
-  /// the day the app last saw; a later morning says what the day is, not
-  /// what it did.
+  /// calendar it handed over. What was read is only known for the day the
+  /// app last saw; a later morning says what the day is, not what it did.
   static func entries(_ snap: Snapshot, from now: Date) -> [CardEntry] {
-    let calendar = Calendar.current
-    let base = Shared.days(from: snap.date, to: now)
+    let gap = Shared.days(from: snap.date, to: now)
     var out: [CardEntry] = []
     for i in 0...14 {
-      guard
-        let day = calendar.date(byAdding: .day, value: i, to: calendar.startOfDay(for: now))
-      else { continue }
+      let day = Shared.midnight(i, after: now)
+      let start = i == 0 ? now : day
       let key = Shared.key(day)
       let sameDay = key == snap.date
-      let start = i == 0 ? now : day
-      let edition = snap.edition + base + i
-      let read = snap.five.filter { $0.read }.count
-      if sameDay && snap.done {
-        let shelf = snap.shelf(key)
-        if !shelf.isEmpty {
-          out += shelfEntries(
-            shelf, from: start, through: day, edition: edition, foot: snap.shelfFrom,
-            dots: snap.five.map { $0.read }, dotsLine: snap.fiveDone)
-          continue
-        }
+      let cards = sameDay && snap.done && snap.knobs.explore ? snap.explore(key) : []
+      if !cards.isEmpty {
+        out += explore(
+          cards, on: day, from: start,
+          foot: Foot(text: snap.exploreFrom, mark: "explore", dots: snap.five.map { $0.read }),
+          knobs: snap.knobs)
+        continue
       }
-      let question = sameDay ? snap.question : (snap.ahead[key] ?? "")
-      if question.isEmpty { continue }
-      let topic = sameDay ? snap.topic : (snap.aheadTopic[key] ?? snap.topic)
-      let color = sameDay ? snap.color : (snap.aheadColor[key] ?? snap.color)
-      let ink = sameDay ? snap.ink : (snap.aheadInk[key] ?? snap.ink)
-      var foot = snap.footPlain
-      var mark = FootMark.none
+      guard let card = sameDay ? snap.card : snap.ahead[key], !card.question.isEmpty
+      else { continue }
+      var foot = Foot(text: snap.footPlain, dots: snap.five(key).map { _ in false })
+      let streak = snap.streak(on: day, gap: gap + i)
       if sameDay && snap.done {
-        foot = snap.footDone
-        mark = .done
-      } else if sameDay && snap.streak > 0 {
-        foot = snap.footStreak
-        mark = .streak
+        foot = Foot(text: snap.footDone, mark: "check")
+      } else if streak > 0 {
+        foot.text = snap.footStreak
+        foot.mark = "streak"
       }
-      out.append(
-        CardEntry(
-          date: start,
-          data: CardData(
-            edition: edition,
-            topic: topic, question: question,
-            color: Color(hex: color, fallback: AstutPalette.night),
-            ink: Color(hex: ink, fallback: .white),
-            foot: foot, footMark: mark,
-            dots: sameDay ? snap.five.map { $0.read } : [],
-            dotsLine: sameDay
-              ? (read == snap.five.count && read > 0 ? snap.fiveDone : snap.fiveReadText)
-              : ""),
-          card: sameDay ? snap.cardId : (snap.aheadId[key] ?? ""),
-          place: CardPlace.today))
+      if sameDay { foot.dots = snap.five.map { $0.read } }
+      out.append(CardEntry(date: start, data: CardData(card: card, foot: foot), knobs: snap.knobs))
     }
-    return out
+    return Array(out.prefix(Turns.most))
   }
 
-  /// From the site: today's shelf, the same for everybody, turning over
-  /// every third hour — or, from a copy kept before the site carried the
-  /// shelf, the question of the day. A week of it; the timeline ends there
-  /// and the site is asked again.
-  static func entries(_ days: [String: WebDays.Day], from now: Date) -> [CardEntry] {
-    let calendar = Calendar.current
+  /// From the site: the day's cards from Explore, the same for everybody,
+  /// turning through the day. The timeline ends after a week, and the site
+  /// is asked again.
+  static func entries(_ days: [String: [WidgetCard]], from now: Date) -> [CardEntry] {
     var out: [CardEntry] = []
     for i in 0...7 {
-      guard
-        let day = calendar.date(byAdding: .day, value: i, to: calendar.startOfDay(for: now)),
-        let d = days[Shared.key(day)]
-      else { continue }
-      let start = i == 0 ? now : day
-      if !d.shelf.isEmpty {
-        out += shelfEntries(
-          d.shelf, from: start, through: day, edition: d.edition,
-          foot: String(localized: "From today's shelf"), dots: [], dotsLine: "")
-      } else if !d.question.isEmpty {
-        out.append(
-          CardEntry(
-            date: start,
-            data: CardData(
-              edition: d.edition, topic: d.topic, question: d.question,
-              color: Color(hex: d.color, fallback: AstutPalette.night),
-              ink: Color(hex: d.ink, fallback: .white),
-              foot: String(localized: "Five cards a day, two minutes."), footMark: .none,
-              dots: [], dotsLine: ""),
-            card: d.id, place: CardPlace.shelf))
-      }
+      let day = Shared.midnight(i, after: now)
+      guard let cards = days[Shared.key(day)], !cards.isEmpty else { continue }
+      out += explore(
+        cards, on: day, from: i == 0 ? now : day,
+        foot: Foot(text: String(localized: "From Explore"), mark: "explore"), knobs: Knobs())
     }
-    return out
+    return Array(out.prefix(Turns.most))
   }
 
-  /// Today's shelf across the rest of a day, a card at a time.
-  static func shelfEntries(
-    _ shelf: [FiveCard], from start: Date, through day: Date, edition: Int, foot: String,
-    dots: [Bool], dotsLine: String
+  /// Explore's cards across the rest of a day, one at a time.
+  private static func explore(
+    _ cards: [WidgetCard], on day: Date, from start: Date, foot: Foot, knobs: Knobs
   ) -> [CardEntry] {
-    var out: [CardEntry] = []
-    for (turn, at) in Turns.times(from: start, through: day).enumerated() {
-      let card = shelf[turn % shelf.count]
-      out.append(
-        CardEntry(
-          date: at,
-          data: CardData(
-            edition: edition, topic: card.topic, question: card.question,
-            color: card.color, ink: card.ink, foot: foot, footMark: .shelf,
-            dots: dots, dotsLine: dotsLine),
-          card: card.id, place: CardPlace.shelf))
+    Turns.of(day, from: start, every: knobs.hours).map { turn in
+      CardEntry(
+        date: turn.at, data: CardData(card: cards[turn.number % cards.count], foot: foot),
+        place: CardPlace.shelf, knobs: knobs)
     }
-    return out
   }
 }
 
@@ -438,22 +431,26 @@ struct CardWidgetView: View {
   /// The card on the widget is the whole widget, so the whole widget opens
   /// it.
   private var link: URL? {
-    entry.card.isEmpty
-      ? AstutLink.from("card", family)
-      : AstutLink.card("card", family, id: entry.card, in: entry.place)
+    let id = entry.data.card.id
+    return id.isEmpty
+      ? AstutLink.from("card", family) : AstutLink.card("card", family, id: id, in: entry.place)
   }
 
   var body: some View {
-    switch size {
-    case .rectangular:
-      CardView(data: entry.data, size: .rectangular)
-        .astutBackground(Color.clear)
-        .widgetURL(link)
-    default:
-      CardView(data: entry.data, size: size)
-        .astutBackground(entry.data.color)
-        .widgetURL(link)
+    let size = size
+    Shown { look, margin in
+      CardView(
+        data: entry.data, size: size, look: size == .rectangular ? .tinted : look,
+        margin: margin, knobs: entry.knobs)
     }
+    .astutGround {
+      if size == .rectangular {
+        Color.clear
+      } else {
+        CardGround(card: entry.data.card)
+      }
+    }
+    .widgetURL(link)
   }
 }
 
@@ -466,9 +463,10 @@ struct TodayCardWidget: Widget {
     StaticConfiguration(kind: kind, provider: CardProvider()) { entry in
       CardWidgetView(entry: entry)
     }
-    .configurationDisplayName("Today's card")
-    .description("The next of today's cards, then today's shelf.")
+    .configurationDisplayName("Today’s card")
+    .description("The next of today’s cards, then one from Explore.")
     .supportedFamilies(TodayCardWidget.families)
+    .contentMarginsDisabled()
   }
 
   static var families: [WidgetFamily] {
@@ -484,68 +482,68 @@ struct TodayCardWidget: Widget {
 struct StreakEntry: TimelineEntry {
   let date: Date
   let data: StreakData
-  let known: Bool
+  var knobs = Knobs()
 }
 
 struct StreakProvider: TimelineProvider {
   func placeholder(in context: Context) -> StreakEntry {
-    StreakEntry(date: Date(), data: StreakProvider.sample, known: true)
+    StreakEntry(date: Date(), data: StreakProvider.sample)
   }
 
   func getSnapshot(in context: Context, completion: @escaping (StreakEntry) -> Void) {
-    completion(StreakProvider.entries(from: Date()).first ?? placeholder(in: context))
+    if let snap = Shared.snapshot() {
+      completion(StreakProvider.entries(snap, from: Date())[0])
+    } else {
+      // In the gallery, what it will look like; on a screen, what is asked.
+      completion(
+        context.isPreview ? placeholder(in: context) : StreakProvider.asking(from: Date()))
+    }
   }
 
   func getTimeline(in context: Context, completion: @escaping (Timeline<StreakEntry>) -> Void) {
-    completion(Timeline(entries: StreakProvider.entries(from: Date()), policy: .atEnd))
+    let now = Date()
+    completion(
+      .turning(
+        Shared.snapshot().map { StreakProvider.entries($0, from: now) }
+          ?? [StreakProvider.asking(from: now)],
+        now: now))
   }
 
   static let sample = StreakData(
-    streak: 12, caption: "DAY STREAK", text: "12 days", start: "",
+    streak: 12, title: String(localized: "Day streak"), text: "", start: "",
     week: [true, true, true, false, true, true, true],
     labels: ["M", "T", "W", "T", "F", "S", "S"])
 
-  /// Today, and the next two midnights. A streak survives a day that has
-  /// not been read yet, so the morning after the app last ran still shows
-  /// it, with today's dot open; two mornings on it cannot be vouched for,
-  /// and the widget asks for today's five instead.
-  static func entries(from now: Date) -> [StreakEntry] {
-    guard let snap = Shared.snapshot() else {
-      return [
-        StreakEntry(
-          date: now,
-          data: StreakData(
-            streak: 0, caption: "ASTUTE", text: "",
-            start: String(localized: "Open Astute to see your streak here."),
-            week: [], labels: []),
-          known: false)
-      ]
-    }
-    let calendar = Calendar.current
-    var out: [StreakEntry] = []
-    for i in 0...2 {
-      guard
-        let day = calendar.date(byAdding: .day, value: i, to: calendar.startOfDay(for: now))
-      else { continue }
+  static func asking(from now: Date) -> StreakEntry {
+    StreakEntry(
+      date: now,
+      data: StreakData(
+        streak: 0, title: String(localized: "Day streak"), text: "",
+        start: String(localized: "Open Astute to see your streak here."), week: [], labels: []))
+  }
+
+  /// Today, and each midnight of the week after it, so the days roll on by
+  /// themselves. A streak survives a day that has not been read yet, and
+  /// the days the reader's freezes cover; past those it cannot be vouched
+  /// for, and the widget asks for today's five instead.
+  static func entries(_ snap: Snapshot, from now: Date) -> [StreakEntry] {
+    (0...7).map { i in
+      let day = Shared.midnight(i, after: now)
       let gap = max(0, Shared.days(from: snap.date, to: day))
-      var week = snap.weekDone.map { $0 == "1" }
+      var week = snap.week
       var labels = snap.weekLabels
       if gap > 0 && week.count == 7 && labels.count == 7 {
-        let k = min(gap, 7)
-        week = Array(week.dropFirst(k)) + Array(repeating: false, count: k)
-        labels = Array(labels.dropFirst(k)) + Array(labels.prefix(k))
+        week = Array(week.dropFirst(min(gap, 7))) + Array(repeating: false, count: min(gap, 7))
+        labels = Array(labels.dropFirst(gap % 7)) + Array(labels.prefix(gap % 7))
       }
-      let alive = gap == 0 || (gap == 1 && snap.done)
-      out.append(
-        StreakEntry(
-          date: i == 0 ? now : day,
-          data: StreakData(
-            streak: alive ? snap.streak : 0,
-            caption: snap.streakCaption, text: snap.streakText,
-            start: snap.streakStart, week: week, labels: labels),
-          known: true))
+      return StreakEntry(
+        date: i == 0 ? now : day,
+        data: StreakData(
+          streak: snap.streak(on: day, gap: gap),
+          title: snap.streakTitle.isEmpty ? String(localized: "Day streak") : snap.streakTitle,
+          text: snap.streakText, start: snap.streakStart, week: week, labels: labels),
+        knobs: snap.knobs)
     }
-    return out
   }
 }
 
@@ -562,19 +560,22 @@ struct StreakWidgetView: View {
   }
 
   var body: some View {
+    let link = AstutLink.from("streak", family)
     switch size {
     case .circular:
-      StreakView(data: entry.data, size: .circular)
-        .astutAccessoryBackground()
-        .widgetURL(AstutLink.from("streak", family))
+      StreakView(data: entry.data, size: .circular, look: .tinted)
+        .astutDisc()
+        .widgetURL(link)
     case .inline:
       StreakView(data: entry.data, size: .inline)
-        .astutBackground(Color.clear)
-        .widgetURL(AstutLink.from("streak", family))
+        .astutGround { Color.clear }
+        .widgetURL(link)
     case .small:
-      StreakView(data: entry.data, size: .small)
-        .astutBackground { AstutLights() }
-        .widgetURL(AstutLink.from("streak", family))
+      Shown { look, margin in
+        StreakView(data: entry.data, size: .small, look: look, margin: margin, knobs: entry.knobs)
+      }
+      .astutGround { AstutLights() }
+      .widgetURL(link)
     }
   }
 }
@@ -589,6 +590,7 @@ struct StreakWidget: Widget {
     .configurationDisplayName("Streak")
     .description("Your days in a row, and the week.")
     .supportedFamilies(StreakWidget.families)
+    .contentMarginsDisabled()
   }
 
   static var families: [WidgetFamily] {
@@ -604,6 +606,7 @@ struct StreakWidget: Widget {
 struct FiveEntry: TimelineEntry {
   let date: Date
   let data: FiveData
+  var knobs = Knobs()
 }
 
 struct FiveProvider: TimelineProvider {
@@ -612,71 +615,83 @@ struct FiveProvider: TimelineProvider {
   }
 
   func getSnapshot(in context: Context, completion: @escaping (FiveEntry) -> Void) {
-    completion(FiveProvider.entries(from: Date()).first ?? placeholder(in: context))
+    if let snap = Shared.snapshot() {
+      completion(FiveProvider.entries(snap, from: Date())[0])
+    } else {
+      completion(context.isPreview ? placeholder(in: context) : FiveProvider.asking(from: Date()))
+    }
   }
 
   func getTimeline(in context: Context, completion: @escaping (Timeline<FiveEntry>) -> Void) {
-    completion(Timeline(entries: FiveProvider.entries(from: Date()), policy: .atEnd))
+    let now = Date()
+    completion(
+      .turning(
+        Shared.snapshot().map { FiveProvider.entries($0, from: now) }
+          ?? [FiveProvider.asking(from: now)],
+        now: now))
   }
 
+  /// Cards of the bank, for the gallery on a phone the app has not spoken to
+  /// yet; Android's pictures there show the same ones (tool/widget_samples.dart).
   static let sample = FiveData(
-    title: "TODAY'S FIVE",
+    title: String(localized: "Today’s five"),
     cards: [
-      FiveCard(
-        topic: "Space", color: Color(hex: "#2B5CFF", fallback: .blue), ink: .white, read: true,
-        question: "Why does the catalogue of known planets look so strange?"),
-      FiveCard(
-        topic: "Economics", color: Color(hex: "#FFE600", fallback: .yellow), ink: .black,
-        read: true, question: "Should cities scrap rules requiring parking spaces?"),
-      FiveCard(
-        topic: "Thinking", color: Color(hex: "#9B5CFF", fallback: .purple), ink: .white,
-        read: false, question: "Is three hires from one university a reason to look elsewhere?"),
-      FiveCard(
-        topic: "Language", color: Color(hex: "#00D9D9", fallback: .teal), ink: .black,
-        read: false, question: "Why do so many languages call their mother something like ma?"),
-      FiveCard(
-        topic: "Nature", color: Color(hex: "#00D451", fallback: .green), ink: .black,
-        read: false, question: "How much could an ant scaled up a hundred times lift?"),
+      WidgetCard([
+        "topic": "", "subject": "Economics", "color": "#FFE600", "ink": "#10100C", "read": true,
+        "question": "Why did container ships get slower?",
+      ]),
+      WidgetCard([
+        "topic": String(localized: "Nature"), "subject": "Nature", "color": "#00D451",
+        "ink": "#10100C", "read": true,
+        "question": "How long can a drinking straw be?",
+      ]),
+      WidgetCard([
+        "topic": String(localized: "Space"), "subject": "Space", "color": "#2B5CFF",
+        "ink": "#FFFFFF",
+        "question": "If the Sun vanished, when would Earth stop feeling its pull?",
+      ]),
+      WidgetCard([
+        "topic": "", "subject": "Language", "color": "#00D9D9", "ink": "#10100C",
+        "question": "Why does English say molten lava but melted butter?",
+      ]),
+      WidgetCard([
+        "topic": "", "subject": "Thinking", "color": "#F2F1EC", "ink": "#10100C",
+        "question": "Do eyes that glance up and to the right give a liar away?",
+      ]),
     ],
-    line: "2 of 5 read")
+    ends: ["2/5"])
 
-  /// Today as the app left it, and at midnight the new day's five, all
-  /// still to read — dealt by the app the night before.
-  static func entries(from now: Date) -> [FiveEntry] {
-    guard let snap = Shared.snapshot() else {
-      return [
-        FiveEntry(
-          date: now,
-          data: FiveData(
-            title: "ASTUTE", cards: [],
-            line: String(localized: "Open Astute to see today's five here.")))
-      ]
-    }
-    let calendar = Calendar.current
+  static func asking(from now: Date) -> FiveEntry {
+    FiveEntry(
+      date: now,
+      data: FiveData(
+        title: String(localized: "Today’s five"), cards: [], ends: [],
+        empty: String(localized: "Open Astute to see today’s five here.")))
+  }
+
+  /// Today as the app left it, and at each midnight after it the five that
+  /// morning opens with, all still to read — dealt by the app before it.
+  /// Past the last morning it dealt, the widget says a new five is waiting.
+  static func entries(_ snap: Snapshot, from now: Date) -> [FiveEntry] {
     var out: [FiveEntry] = []
-    let gap = Shared.days(from: snap.date, to: now)
-    if gap == 0 {
-      let read = snap.five.filter { $0.read }.count
-      out.append(
-        FiveEntry(
-          date: now,
-          data: FiveData(
-            title: snap.fiveTitle, cards: snap.five,
-            line: read == snap.five.count && read > 0 ? snap.fiveDone : snap.fiveReadText)))
-    }
-    if gap <= 1 {
-      let midnight =
-        gap == 0
-        ? calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now)) ?? now
-        : now
-      out.append(
-        FiveEntry(
-          date: midnight,
-          data: FiveData(title: snap.fiveTitle, cards: snap.fiveTomorrow, line: snap.fiveWaiting)))
-    } else {
-      out.append(
-        FiveEntry(
-          date: now, data: FiveData(title: snap.fiveTitle, cards: [], line: snap.fiveWaiting)))
+    for i in 0...14 {
+      let day = Shared.midnight(i, after: now)
+      let key = Shared.key(day)
+      let date = i == 0 ? now : day
+      var data = FiveData(title: snap.fiveTitle, cards: [], ends: [], empty: snap.fiveWaiting)
+      if key == snap.date {
+        let read = snap.five.filter { $0.read }.count
+        data.cards = snap.five
+        data.ends = [
+          read == snap.five.count && read > 0 ? snap.fiveDone : snap.fiveReadText,
+          "\(read)/\(snap.five.count)",
+        ]
+      } else {
+        data.cards = snap.five(key)
+        data.ends = [snap.fiveWaiting, "0/\(data.cards.count)"]
+      }
+      out.append(FiveEntry(date: date, data: data, knobs: snap.knobs))
+      if data.cards.isEmpty { break }
     }
     return out
   }
@@ -686,16 +701,12 @@ struct FiveWidgetView: View {
   @Environment(\.widgetFamily) private var family
   let entry: FiveEntry
 
-  private var large: Bool { family == .systemLarge }
-
   /// Each card opens itself, on Today.
   private var data: FiveData {
     var out = entry.data
-    out.cards = entry.data.cards.map { card -> FiveCard in
+    out.cards = entry.data.cards.map { card in
       var linked = card
-      if !card.id.isEmpty {
-        linked.link = AstutLink.card("five", family, id: card.id, in: CardPlace.today)
-      }
+      linked.link = AstutLink.card("five", family, id: card.id, in: CardPlace.today)
       return linked
     }
     return out
@@ -711,9 +722,12 @@ struct FiveWidgetView: View {
   }
 
   var body: some View {
-    FiveView(data: data, large: large)
-      .astutBackground(AstutPalette.night)
-      .widgetURL(next)
+    let large = family == .systemLarge
+    Shown { look, margin in
+      FiveView(data: data, large: large, look: look, margin: margin, knobs: entry.knobs)
+    }
+    .astutGround { Paint.night.color }
+    .widgetURL(next)
   }
 }
 
@@ -724,182 +738,171 @@ struct FiveWidget: Widget {
     StaticConfiguration(kind: kind, provider: FiveProvider()) { entry in
       FiveWidgetView(entry: entry)
     }
-    .configurationDisplayName("Today's five")
+    .configurationDisplayName("Today’s five")
     .description("The five cards of the day, and how far you are.")
     .supportedFamilies([.systemMedium, .systemLarge])
+    .contentMarginsDisabled()
   }
 }
 
-// MARK: - Today's shelf
+// MARK: - Explore
 
-struct ShelfEntry: TimelineEntry {
+struct ExploreEntry: TimelineEntry {
   let date: Date
-  let title: String
-  let line: String
-  /// The whole shelf for the day; each widget shows its share of it.
-  let shelf: [FiveCard]
-  /// Which turn of the day this is, so the shelf moves on.
-  let turn: Int
+  let data: ExploreData
+  var knobs = Knobs()
 }
 
-struct ShelfProvider: TimelineProvider {
-  func placeholder(in context: Context) -> ShelfEntry {
-    ShelfEntry(
-      date: Date(), title: "TODAY'S SHELF", line: "", shelf: ShelfProvider.sample, turn: 0)
+struct ExploreProvider: TimelineProvider {
+  func placeholder(in context: Context) -> ExploreEntry {
+    ExploreEntry(date: Date(), data: ExploreProvider.data(ExploreProvider.sample, turn: 0))
   }
 
-  func getSnapshot(in context: Context, completion: @escaping (ShelfEntry) -> Void) {
-    if let snap = Shared.snapshot(), let first = ShelfProvider.entries(snap, from: Date()).first {
-      completion(first)
-    } else if let first = ShelfProvider.entries(WebDays.cached(), from: Date()).first {
-      completion(first)
-    } else {
-      completion(placeholder(in: context))
-    }
+  func getSnapshot(in context: Context, completion: @escaping (ExploreEntry) -> Void) {
+    let now = Date()
+    let first =
+      Shared.snapshot().flatMap { ExploreProvider.entries($0, from: now).first }
+      ?? ExploreProvider.entries(WebDays.cached(), from: now).first
+    completion(first ?? placeholder(in: context))
   }
 
-  func getTimeline(in context: Context, completion: @escaping (Timeline<ShelfEntry>) -> Void) {
+  func getTimeline(in context: Context, completion: @escaping (Timeline<ExploreEntry>) -> Void) {
     let now = Date()
     if let snap = Shared.snapshot() {
-      let entries = ShelfProvider.entries(snap, from: now)
+      let entries = ExploreProvider.entries(snap, from: now)
       if !entries.isEmpty {
-        completion(Timeline(entries: entries, policy: .atEnd))
+        completion(.turning(entries, now: now))
         return
       }
     }
     WebDays.fetch { days in
-      let entries = ShelfProvider.entries(days, from: now)
+      let entries = ExploreProvider.entries(days, from: now)
       if entries.isEmpty {
         // Nothing yet: offline on first run. Try again in half an hour.
         completion(
           Timeline(
-            entries: [
-              ShelfEntry(
-                date: now, title: ShelfProvider.title, line: "", shelf: [], turn: 0)
-            ],
+            entries: [ExploreEntry(date: now, data: ExploreProvider.data([], turn: 0))],
             policy: .after(now.addingTimeInterval(30 * 60))))
       } else {
-        completion(Timeline(entries: entries, policy: .atEnd))
+        completion(.turning(entries, now: now))
       }
     }
   }
 
-  /// "TODAY'S SHELF" in the phone's language, for a widget the app has not
-  /// spoken to.
-  static var title: String {
-    String(localized: "Today's shelf").uppercased(with: Locale.current)
+  static func data(_ cards: [WidgetCard], turn: Int, title: String = "") -> ExploreData {
+    ExploreData(
+      cards: cards, turn: turn, title: title.isEmpty ? String(localized: "Explore") : title,
+      empty: String(localized: "Open Astute to see cards from Explore here."))
   }
 
+  /// Cards of the bank, for the gallery on a phone that has none yet.
   static let sample = [
-    FiveCard(
-      topic: "Nature", color: Color(hex: "#00D451", fallback: .green), ink: .black, read: false,
-      question: "An ant lifts 20 times its own weight. Scaled up 100 times, how much could it lift?"
-    ),
-    FiveCard(
-      topic: "Technology", color: Color(hex: "#00A6FF", fallback: .blue), ink: .black,
-      read: false,
-      question: "Two fingers land on a touch screen at once. How many points can it compute?"),
-    FiveCard(
-      topic: "Food", color: Color(hex: "#FF7A1A", fallback: .orange), ink: .black, read: false,
-      question: "Kona coffee grows low, yet rivals mountain coffee. What does altitude stand for?"),
-    FiveCard(
-      topic: "Space", color: Color(hex: "#2B5CFF", fallback: .blue), ink: .white, read: false,
-      question: "Why does the catalogue of known planets look so strange?"),
+    WidgetCard([
+      "topic": String(localized: "Nature"), "subject": "Nature", "color": "#00D451",
+      "ink": "#10100C",
+      "question": "Why is the world running out of sand?",
+    ]),
+    WidgetCard([
+      "topic": String(localized: "Food"), "subject": "Food", "color": "#FF7A1A",
+      "ink": "#10100C",
+      "question": "What keeps a loaf rising in a hot oven after its yeast has died?",
+    ]),
+    WidgetCard([
+      "topic": String(localized: "Space"), "subject": "Space", "color": "#2B5CFF",
+      "ink": "#FFFFFF",
+      "question": "Where does the atmosphere end?",
+    ]),
+    WidgetCard([
+      "topic": String(localized: "Music"), "subject": "Music", "color": "#C13AFF",
+      "ink": "#FFFFFF",
+      "question": "Why is a well-tuned piano deliberately out of tune?",
+    ]),
   ]
 
-  /// From the app: today's shelf and the next fortnight's, a day at a time,
-  /// turning over every third hour.
-  static func entries(_ snap: Snapshot, from now: Date) -> [ShelfEntry] {
-    let calendar = Calendar.current
-    var out: [ShelfEntry] = []
-    for i in 0...14 {
-      guard
-        let day = calendar.date(byAdding: .day, value: i, to: calendar.startOfDay(for: now))
-      else { continue }
-      let shelf = snap.shelf(Shared.key(day))
-      if shelf.isEmpty { continue }
-      for (turn, at) in Turns.times(from: i == 0 ? now : day, through: day).enumerated() {
-        out.append(
-          ShelfEntry(
-            date: at, title: snap.shelfTitle, line: snap.shelfLine, shelf: shelf, turn: turn))
-      }
-    }
-    return out
+  /// From the app: the day's cards from Explore and the next fortnight's, a
+  /// day at a time, turning through each.
+  static func entries(_ snap: Snapshot, from now: Date) -> [ExploreEntry] {
+    entries(from: now, days: 14, title: snap.exploreTitle, knobs: snap.knobs) { snap.explore($0) }
   }
 
   /// From the site, for a widget the app has not spoken to: a week of it,
   /// and then the site is asked again.
-  static func entries(_ days: [String: WebDays.Day], from now: Date) -> [ShelfEntry] {
-    let calendar = Calendar.current
-    var out: [ShelfEntry] = []
-    for i in 0...7 {
-      guard
-        let day = calendar.date(byAdding: .day, value: i, to: calendar.startOfDay(for: now)),
-        let d = days[Shared.key(day)], !d.shelf.isEmpty
-      else { continue }
-      for (turn, at) in Turns.times(from: i == 0 ? now : day, through: day).enumerated() {
-        out.append(
-          ShelfEntry(
-            date: at, title: title,
-            line: String(localized: "The same for everyone, and only today"),
-            shelf: d.shelf, turn: turn))
+  static func entries(_ days: [String: [WidgetCard]], from now: Date) -> [ExploreEntry] {
+    entries(from: now, days: 7, title: "", knobs: Knobs()) { days[$0] ?? [] }
+  }
+
+  private static func entries(
+    from now: Date, days: Int, title: String, knobs: Knobs, cards: (String) -> [WidgetCard]
+  ) -> [ExploreEntry] {
+    var out: [ExploreEntry] = []
+    for i in 0...days where out.count < Turns.most {
+      let day = Shared.midnight(i, after: now)
+      let shown = cards(Shared.key(day))
+      if shown.isEmpty { continue }
+      out += Turns.of(day, from: i == 0 ? now : day, every: knobs.hours).map { turn in
+        ExploreEntry(
+          date: turn.at, data: data(shown, turn: turn.number, title: title), knobs: knobs)
       }
     }
-    return out
+    return Array(out.prefix(Turns.most))
   }
 }
 
-struct ShelfWidgetView: View {
+struct ExploreWidgetView: View {
   @Environment(\.widgetFamily) private var family
-  let entry: ShelfEntry
+  let entry: ExploreEntry
 
-  private var large: Bool { family == .systemLarge }
-
-  /// This turn's share of the shelf, each card opening itself in Explore.
-  private var data: ShelfData {
-    let shown = Turns.window(entry.shelf, turn: entry.turn, count: large ? 4 : 2)
-    let cards = shown.map { card -> FiveCard in
+  /// Each card opens itself, in Explore.
+  private var data: ExploreData {
+    var out = entry.data
+    out.cards = entry.data.cards.map { card in
       var linked = card
       if !card.id.isEmpty {
         linked.link = AstutLink.card("shelf", family, id: card.id, in: CardPlace.shelf)
       }
       return linked
     }
-    return ShelfData(
-      title: entry.title, line: entry.line, cards: cards,
-      empty: String(localized: "Open Astute to see today's shelf here."))
+    return out
   }
 
-  /// A tap between the cards opens Explore, where the shelf is.
+  /// A tap between the cards opens Explore.
   var body: some View {
-    ShelfView(data: data, large: large)
-      .astutBackground(AstutPalette.night)
-      .widgetURL(AstutLink.from("shelf", family, in: CardPlace.shelf))
+    let large = family == .systemLarge
+    Shown { look, margin in
+      ExploreView(data: data, large: large, look: look, margin: margin, knobs: entry.knobs)
+    }
+    .astutGround { Paint.night.color }
+    .widgetURL(AstutLink.from("shelf", family, in: CardPlace.shelf))
   }
 }
 
-struct ShelfWidget: Widget {
+struct ExploreWidget: Widget {
+  // The kind it shipped with, when Explore's cards of the day were called
+  // today's shelf: one already on a home screen stays there.
   let kind = "AstutShelf"
 
   var body: some WidgetConfiguration {
-    StaticConfiguration(kind: kind, provider: ShelfProvider()) { entry in
-      ShelfWidgetView(entry: entry)
+    StaticConfiguration(kind: kind, provider: ExploreProvider()) { entry in
+      ExploreWidgetView(entry: entry)
     }
-    .configurationDisplayName("Today's shelf")
-    .description("Cards from the top of Explore, the same for everyone, and only today.")
+    .configurationDisplayName("Explore")
+    .description("A few cards from Explore, new ones through the day.")
     .supportedFamilies([.systemMedium, .systemLarge])
+    .contentMarginsDisabled()
   }
 }
 
 // MARK: - The bundle
 
-@main
+#if !ASTUT_PREVIEWS
+  @main
+#endif
 struct AstutWidgets: WidgetBundle {
   var body: some Widget {
     TodayCardWidget()
     StreakWidget()
     FiveWidget()
-    ShelfWidget()
+    ExploreWidget()
   }
 }
 
@@ -915,8 +918,8 @@ enum AstutLink {
     link(kind, family, card: nil, in: place)
   }
 
-  /// A tap on a card: one of today's five ("today") or a card of today's
-  /// shelf ("shelf").
+  /// A tap on a card: one of today's five ("today") or one of Explore's
+  /// ("shelf").
   static func card(_ kind: String, _ family: WidgetFamily, id: String, in place: String) -> URL? {
     link(kind, family, card: id.isEmpty ? nil : id, in: place)
   }
@@ -935,33 +938,57 @@ enum AstutLink {
   }
 }
 
-// MARK: - Grounds and margins
+// MARK: - Grounds, margins and looks
+
+/// How the phone is showing the widget, and the margin it would give it.
+///
+/// The widgets draw to their own edge (`contentMarginsDisabled`) and keep the
+/// phone's margin by hand, so a long question can come a little nearer the
+/// edge before it is made smaller.
+struct Shown<Content: View>: View {
+  @ViewBuilder let content: (Look, CGFloat) -> Content
+
+  var body: some View {
+    if #available(iOS 17.0, *) {
+      ShownNow(content: content)
+    } else {
+      // Before iOS 17 a widget is always in its own colours, on its own
+      // ground, and keeps its own margins.
+      content(.full, 16)
+    }
+  }
+}
+
+/// A tinted or a clear Home Screen draws the widget in one colour, and takes
+/// its ground away; StandBy and an iPad's Lock Screen take the ground alone.
+@available(iOS 17.0, *)
+private struct ShownNow<Content: View>: View {
+  @Environment(\.widgetRenderingMode) private var mode
+  @Environment(\.showsWidgetContainerBackground) private var grounded
+  @Environment(\.widgetContentMargins) private var margins
+  let content: (Look, CGFloat) -> Content
+
+  var body: some View {
+    content(mode != .fullColor ? .tinted : grounded ? .full : .bare, margins.leading)
+  }
+}
 
 extension View {
   /// The widget's ground. iOS 17 wants it declared as the container's
-  /// background, and pads the content by its own margins; before 17 the
-  /// widget pads and paints itself.
+  /// background, so that it can take it away; before that the widget paints
+  /// itself.
   @ViewBuilder
-  func astutBackground(_ color: Color) -> some View {
-    if #available(iOS 17.0, *) {
-      self.containerBackground(for: .widget) { color }
-    } else {
-      self.padding(16).background(color)
-    }
-  }
-
-  @ViewBuilder
-  func astutBackground<B: View>(@ViewBuilder _ ground: () -> B) -> some View {
+  func astutGround<B: View>(@ViewBuilder _ ground: () -> B) -> some View {
     if #available(iOS 17.0, *) {
       self.containerBackground(for: .widget) { ground() }
     } else {
-      self.padding(16).background(ground())
+      self.background(ground())
     }
   }
 
   /// The lock screen's round widgets sit on the system's own disc.
   @ViewBuilder
-  func astutAccessoryBackground() -> some View {
+  func astutDisc() -> some View {
     if #available(iOS 17.0, *) {
       self.containerBackground(for: .widget) { AccessoryWidgetBackground() }
     } else {

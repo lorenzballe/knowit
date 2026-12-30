@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
-import 'package:flutter/foundation.dart' show ValueListenable;
+import 'package:flutter/foundation.dart' show ValueListenable, listEquals;
 import 'package:flutter/material.dart' hide Step;
 import 'package:intl/intl.dart' hide TextDirection;
 
@@ -45,6 +45,7 @@ import '../widgets/move_words.dart';
 import '../widgets/skill_score.dart' show scoreUp, signedNumber;
 import '../widgets/training.dart';
 import '../l10n/dates.dart';
+import '../widgets/balanced_text.dart' show countsHeld;
 
 part 'journey_preview.dart';
 part 'journey_story.dart';
@@ -67,7 +68,7 @@ Widget _learnChapter(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       first,
-      const SizedBox(height: 8),
+      const Gap(8),
       TrainingChapter(app: app, skills: false),
     ],
   );
@@ -132,7 +133,7 @@ Widget _learnChapter(
 /// page; going back up even a little, it comes straight back over it
 /// ([QuickReturn]). The page goes soft under the status bar as Explore's
 /// does.
-class JourneyScreen extends StatefulWidget {
+class JourneyScreen extends StatefulWidget implements NamedScreen {
   const JourneyScreen({super.key, required this.app, required this.onBack});
 
   final AppState app;
@@ -143,6 +144,32 @@ class JourneyScreen extends StatefulWidget {
   /// others do not: the training, the practice, the week, the subjects and
   /// how the reader reasons.
   static const RemoteFlag kWhole = RemoteFlag('journey.whole', fallback: false);
+
+  /// The journey's chapters, by name and in order (`journey.chapters`), under
+  /// its title and, on the free plan, the preview's one figure and door. The
+  /// ones built first, then [kWholeChapters], the ones only the whole journey
+  /// has: the server can name any of them by itself. A chapter with nothing
+  /// to say yet, or switched off for the reader, leaves no gap.
+  static const RemoteParts kChapters = RemoteParts(
+    'journey.chapters',
+    fallback: ['learn', 'practice', 'week', 'subjects', 'coach', 'reason'],
+    of: kWholeChapters,
+  );
+
+  /// Every chapter there is, in the whole journey's order.
+  static const List<String> kWholeChapters = [
+    'learn',
+    'practice',
+    'week',
+    'weekGoal',
+    'subjects',
+    'coach',
+    'know',
+    'reason',
+    'habits',
+    'story',
+    'review',
+  ];
 
   /// How many subjects stand in it before See all; 0 takes them away.
   static const RemoteNumber kSubjects = RemoteNumber(
@@ -173,6 +200,9 @@ class JourneyScreen extends StatefulWidget {
   /// The tests of the chapters only the whole journey has ask for it here.
   @visibleForTesting
   static bool debugWhole = false;
+
+  @override
+  String get screenName => 'journey';
 
   @override
   State<JourneyScreen> createState() => _JourneyScreenState();
@@ -252,7 +282,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
     final l = context.l10n;
     final AppState app = widget.app;
     final JourneyRecord record = app.record;
-    const chapterGap = SizedBox(height: 36);
+    const chapterGap = Gap(36);
     // The free plan's preview: every chapter behind its veil, and one
     // figure in the clear over them (journey_preview.dart).
     final AppState? veil = journeyIsPreview(app) ? app : null;
@@ -302,6 +332,146 @@ class _JourneyScreenState extends State<JourneyScreen> {
       if (read) _Pair(_WorthTile(app: app), _HowHardTile(record: record)),
     ];
 
+    // The chapters in force: the server's, or the build's few, or all of
+    // them where the whole journey is on.
+    final List<String> named = JourneyScreen.kChapters.value;
+    final List<String> shown =
+        whole && listEquals(named, JourneyScreen.kChapters.fallback)
+        ? JourneyScreen.kWholeChapters
+        : named;
+
+    /// A chapter by its name, or null with nothing to say.
+    Widget? chapter(String name) {
+      switch (name) {
+        // What the reader is training first: their Astute score, the one
+        // number the journey keeps, and the skills they picked with theirs;
+        // or, in the looks of What to learn the developer tools try, the
+        // score alone, or what the look is about over the score: the aim,
+        // where the answers say they are strong, the aim read, or the
+        // week's skill (lib/widgets/learn_looks.dart).
+        case 'learn':
+          return _learnChapter(context, app, veil: veil);
+        // What to do now, under the number it moves.
+        case 'practice':
+          return _Chapter(
+            title: l.storyChapterPractice,
+            veil: veil,
+            child: _Practice(app: app),
+          );
+        // The week in one sentence. The questions its cards left stood
+        // under it, a list to read and nothing to do with it; they are at
+        // the foot of the page now, to be answered again (Review the week).
+        case 'week':
+          return _Chapter(
+            title: l.storyChapterWeek,
+            veil: veil,
+            child: app.weekGoalOn && !shown.contains('weekGoal')
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      // How often right when sure is told under How you
+                      // reason, over its own picture.
+                      if (storyHeadline(app).kind !=
+                          StoryHeadlineKind.sure) ...[
+                        _Headline(app: app),
+                        const Gap(16),
+                      ],
+                      WeekGoalPanel(app: app),
+                    ],
+                  )
+                : _Headline(app: app),
+          );
+        // The week's goal and its jollies (lib/retention/weekly_goal.dart).
+        case 'weekGoal' when app.weekGoalOn:
+          return _Chapter(
+            title: l.journeyChapterWeekGoal,
+            veil: veil,
+            child: WeekGoalPanel(app: app),
+          );
+        // Each subject's level, a row each, its path a tap away.
+        case 'subjects' when read && JourneyScreen.kSubjects.value > 0:
+          final bool known = shown.contains('know');
+          return _Chapter(
+            title: known ? l.journeyChapterLevels : l.journeyChapterKnow,
+            veil: veil,
+            child: _Stack([
+              if (!known && JourneyScreen.kWheel.value == 1)
+                _SubjectsTile(app: app, record: record),
+              SubjectLevelRows(
+                app: app,
+                first: whole ? null : JourneyScreen.kSubjects.value,
+              ),
+            ]),
+          );
+        case 'coach' when cardAiOn(app, language):
+          return _Chapter(
+            title: l.journeyChapterCoach,
+            veil: veil,
+            child: _Coach(app: app),
+          );
+        case 'know' when know.isNotEmpty:
+          return _Chapter(
+            title: l.journeyChapterKnow,
+            veil: veil,
+            child: _Stack(know),
+          );
+        case 'reason':
+          return _Chapter(
+            title: l.storyChapterReason,
+            veil: veil,
+            child: _Stack([
+              _HowYouReason(app: app),
+              // How far off the reader's sureness is, once there are enough
+              // answers to say: before, the line above says how many more,
+              // and an empty chart said it again.
+              if (whole && app.calibratedAnswers >= kCalibrationFloor)
+                _PointsOffTile(app: app, record: record),
+              // Right when sure and the moves spotted, once either has
+              // something: until then the line above says what it takes.
+              if (whole && (!_SureTile.isEmpty(record) || spotted.isNotEmpty))
+                _Pair(
+                  _SureTile(record: record),
+                  _MovesTile(app: app, record: record, have: spotted),
+                ),
+              if (whole && _MissingTile.missed(app).isNotEmpty)
+                _MissingTile(app: app),
+              // What the cards that ask did for the reader, in their own
+              // word; nothing until one has asked.
+              if (whole && app.reactions.isNotEmpty)
+                _Pair(
+                  _ReactionTile(app: app, changed: true),
+                  _ReactionTile(app: app, changed: false),
+                ),
+            ]),
+          );
+        case 'habits' when habits.isNotEmpty:
+          return _Chapter(
+            title: l.journeyChapterHabits,
+            veil: veil,
+            child: _Stack(habits),
+          );
+        case 'story':
+          return _Chapter(
+            title: l.storyChapterStory,
+            veil: veil,
+            child: _YourStory(app: app),
+          );
+        // The week gone over again: the cards first read this week, each
+        // that asks asked once more, from the first.
+        case 'review':
+          return _Chapter(
+            title: l.weekReviewTitle,
+            veil: veil,
+            child: _WeekReview(app: app, cards: week),
+          );
+      }
+      return null;
+    }
+
+    final List<Widget> chapters = [
+      for (final String name in shown) ?chapter(name),
+    ];
+
     final List<Widget> page = [
       // The title, beside where the way back stands, and gone with the
       // page as it scrolls.
@@ -311,150 +481,26 @@ class _JourneyScreenState extends State<JourneyScreen> {
         today: record.today,
         moved: _seen.moved,
       ),
-      const SizedBox(height: 18),
+      const Gap(18),
       // The preview's one figure in the clear, and its one quiet line, the
       // journey's door to the plans; the chapters under them veiled.
       if (veil != null) ...[
         _ClearCard(app: app, figure: _clear.figure),
         _PreviewDoor(app: app),
-        const SizedBox(height: 14),
+        const Gap(14),
       ],
-      // The journey in chapters: what the reader trains and what to
-      // practise first, then the week, then the numbers behind them,
+      // The journey in chapters: as built, what the reader trains and what
+      // to practise first, then the week, then the numbers behind them,
       // grouped by what they are about, and the story so far at the end.
-      // What the reader is training first: their Astute score, the one
-      // number the journey keeps, and the skills they picked with theirs;
-      // or, in the looks of What to learn the developer tools try, the
-      // score alone, or what the look is about over the score: the aim,
-      // where the answers say they are strong, the aim read, or the week's
-      // skill (lib/widgets/learn_looks.dart).
-      _learnChapter(context, app, veil: veil),
-      chapterGap,
-      // What to do now, under the number it moves.
-      _Chapter(
-        title: l.storyChapterPractice,
-        veil: veil,
-        child: _Practice(app: app),
-      ),
-      chapterGap,
-      // The week in one sentence. The questions its cards left stood under
-      // it, a list to read and nothing to do with it; they are at the foot
-      // of the page now, to be answered again (Review the week).
-      _Chapter(
-        title: l.storyChapterWeek,
-        veil: veil,
-        child: app.weekGoalOn && !whole
-            ? Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // How often right when sure is told under How you reason,
-                  // over its own picture.
-                  if (storyHeadline(app).kind != StoryHeadlineKind.sure) ...[
-                    _Headline(app: app),
-                    const SizedBox(height: 16),
-                  ],
-                  WeekGoalPanel(app: app),
-                ],
-              )
-            : _Headline(app: app),
-      ),
-      // The week's goal and its jollies (lib/retention/weekly_goal.dart).
-      if (app.weekGoalOn && whole) ...[
-        chapterGap,
-        _Chapter(
-          title: l.journeyChapterWeekGoal,
-          veil: veil,
-          child: WeekGoalPanel(app: app),
-        ),
+      for (int i = 0; i < chapters.length; i++) ...[
+        if (i > 0) chapterGap,
+        chapters[i],
       ],
-      // Each subject's level, a row each, its path a tap away.
-      if (read && JourneyScreen.kSubjects.value > 0) ...[
-        chapterGap,
-        _Chapter(
-          title: whole ? l.journeyChapterLevels : l.journeyChapterKnow,
-          veil: veil,
-          child: _Stack([
-            if (!whole && JourneyScreen.kWheel.value == 1)
-              _SubjectsTile(app: app, record: record),
-            SubjectLevelRows(
-              app: app,
-              first: whole ? null : JourneyScreen.kSubjects.value,
-            ),
-          ]),
-        ),
-      ],
-      if (cardAiOn(app, language)) ...[
-        chapterGap,
-        _Chapter(
-          title: l.journeyChapterCoach,
-          veil: veil,
-          child: _Coach(app: app),
-        ),
-      ],
-      if (whole && know.isNotEmpty) ...[
-        chapterGap,
-        _Chapter(
-          title: l.journeyChapterKnow,
-          veil: veil,
-          child: _Stack(know),
-        ),
-      ],
-      chapterGap,
-      _Chapter(
-        title: l.storyChapterReason,
-        veil: veil,
-        child: _Stack([
-          _HowYouReason(app: app),
-          // How far off the reader's sureness is, once there are enough
-          // answers to say: before, the line above says how many more,
-          // and an empty chart said it again.
-          if (whole && app.calibratedAnswers >= kCalibrationFloor)
-            _PointsOffTile(app: app, record: record),
-          // Right when sure and the moves spotted, once either has
-          // something: until then the line above says what it takes.
-          if (whole && (!_SureTile.isEmpty(record) || spotted.isNotEmpty))
-            _Pair(
-              _SureTile(record: record),
-              _MovesTile(app: app, record: record, have: spotted),
-            ),
-          if (whole && _MissingTile.missed(app).isNotEmpty)
-            _MissingTile(app: app),
-          // What the cards that ask did for the reader, in their own
-          // word; nothing until one has asked.
-          if (whole && app.reactions.isNotEmpty)
-            _Pair(
-              _ReactionTile(app: app, changed: true),
-              _ReactionTile(app: app, changed: false),
-            ),
-        ]),
-      ),
-      if (whole && habits.isNotEmpty) ...[
-        chapterGap,
-        _Chapter(
-          title: l.journeyChapterHabits,
-          veil: veil,
-          child: _Stack(habits),
-        ),
-      ],
-      if (whole) chapterGap,
-      if (whole) _Chapter(
-        title: l.storyChapterStory,
-        veil: veil,
-        child: _YourStory(app: app),
-      ),
-      // Last, the week gone over again: the cards first read this week,
-      // each that asks asked once more, from the first.
-      if (whole) chapterGap,
-      if (whole) _Chapter(
-        title: l.weekReviewTitle,
-        veil: veil,
-        child: _WeekReview(app: app, cards: week),
-      ),
       // The day, sent as five squares, once it is done: the way the app
       // travels, kept at the foot of the journey. The finished day sends
       // it too, on either plan.
       if (app.dayClosed) ...[
-        const SizedBox(height: 22),
+        const Gap(22),
         Center(
           child: ShareDay(app: app, from: 'journey'),
         ),
@@ -474,7 +520,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
           // too ([TopEdge]); at the top it stands beside the title.
           child: QuickReturn(
             clip: false,
-            header: Padding(
+            header: Pad(
               padding: EdgeInsets.only(left: 20, top: top + 8),
               child: Align(
                 alignment: Alignment.topLeft,
@@ -486,7 +532,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
               removeTop: true,
               child: ListView(
                 key: const ValueKey('journey-page'),
-                padding: EdgeInsets.fromLTRB(16, top + 8, 16, 30 + safe.bottom),
+                padding: margins(context, EdgeInsets.fromLTRB(16, top + 8, 16, 30 + safe.bottom)),
                 children: page,
               ),
             ),
@@ -554,7 +600,7 @@ class _Title extends StatelessWidget {
             ).difference(dayOfKey(on)).inDays,
           );
     final bool still = MediaQuery.disableAnimationsOf(context);
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(left: _back, right: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -588,7 +634,7 @@ class _Title extends StatelessWidget {
                 still: still,
                 child: !moved
                     ? const SizedBox(width: double.infinity)
-                    : Padding(
+                    : Pad(
                         key: const ValueKey('journey-since'),
                         padding: const EdgeInsets.only(top: 1),
                         child: Row(
@@ -601,7 +647,7 @@ class _Title extends StatelessWidget {
                                 shape: BoxShape.circle,
                               ),
                             ),
-                            const SizedBox(width: 7),
+                            const Gap.across(7),
                             Expanded(
                               child: Text(
                                 context.l10n.journeySince(days),
@@ -688,7 +734,7 @@ class _Box extends StatelessWidget {
     padding: padding,
     decoration: BoxDecoration(
       color: context.p.panel(0.06),
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: rounded(22),
     ),
     child: child,
   );
@@ -706,7 +752,7 @@ class _Stack extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       for (var i = 0; i < children.length; i++) ...[
-        if (i > 0) const SizedBox(height: 8),
+        if (i > 0) const Gap(8),
         children[i],
       ],
     ],
@@ -725,7 +771,7 @@ class _Pair extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(child: left),
-        const SizedBox(width: 8),
+        const Gap.across(8),
         Expanded(child: right),
       ],
     ),
@@ -854,8 +900,8 @@ class _BigLine extends StatelessWidget {
         Flexible(
           child: _Big(text, size: size, valueKey: valueKey),
         ),
-        if (unit != null) ...[const SizedBox(width: 6), _Unit(unit!)],
-        if (mark != null) ...[const SizedBox(width: 6), mark!],
+        if (unit != null) ...[const Gap.across(6), _Unit(unit!)],
+        if (mark != null) ...[const Gap.across(6), mark!],
       ],
     );
   }
@@ -922,7 +968,7 @@ class _Half extends StatelessWidget {
             ),
           ),
           if (empty != null) ...[
-            const SizedBox(height: 10),
+            const Gap(10),
             Text(
               empty,
               style: AppText.body(
@@ -933,7 +979,7 @@ class _Half extends StatelessWidget {
               ),
             ),
           ] else ...[
-            const SizedBox(height: 6),
+            const Gap(6),
             if (fig == null)
               _BigLine(value!, unit: unit, size: size)
             else
@@ -943,7 +989,7 @@ class _Half extends StatelessWidget {
                     _BigLine(text, unit: unit, mark: mark, size: size),
               ),
             if (sub != null) ...[
-              const SizedBox(height: 6),
+              const Gap(6),
               Text(
                 sub!,
                 style: AppText.body(
@@ -956,7 +1002,7 @@ class _Half extends StatelessWidget {
             ],
             if (foot != null) ...[
               const Spacer(),
-              const SizedBox(height: 16),
+              const Gap(16),
               foot!,
             ],
           ],
@@ -1177,11 +1223,11 @@ class _WorthTile extends StatelessWidget {
               width: 14,
               height: _spines[i],
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(3),
+                borderRadius: rounded(3),
                 color: i.isEven ? ink : ink.withValues(alpha: 0.7),
               ),
             ),
-            const SizedBox(width: 4),
+            const Gap.across(4),
           ],
           SizedBox(
             width: 14,
@@ -1233,12 +1279,12 @@ class _InARowTile extends StatelessWidget {
     Widget row(int from) => Row(
       children: [
         for (var i = from; i < from + 7; i++) ...[
-          if (i > from) const SizedBox(width: 3),
+          if (i > from) const Gap.across(3),
           Expanded(
             child: Container(
               height: 14,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(3),
+                borderRadius: rounded(3),
                 color: last14[i] ? ink : ink.withValues(alpha: 0.1),
               ),
             ),
@@ -1266,7 +1312,7 @@ class _InARowTile extends StatelessWidget {
           sub: record.daysIn <= 1
               ? null
               : l.journeyBestActive(app.bestStreak, active, record.daysIn),
-          foot: Column(children: [row(0), const SizedBox(height: 3), row(7)]),
+          foot: Column(children: [row(0), const Gap(3), row(7)]),
         ),
       ),
     );
@@ -1330,11 +1376,11 @@ class _SubjectsTile extends StatelessWidget {
     final int opened = values.where((v) => v > 0).length;
 
     // On the page itself: the wheel's own colours are its panel.
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(bottom: 14),
       child: Column(
         children: [
-          Padding(
+          Pad(
             padding: const EdgeInsets.symmetric(horizontal: 4),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -1348,7 +1394,7 @@ class _SubjectsTile extends StatelessWidget {
                   ),
                   (context, _, text, mark) => _BigLine(text, mark: mark),
                 ),
-                const SizedBox(width: 8),
+                const Gap.across(8),
                 Flexible(
                   child: _Unit(
                     month == null
@@ -1359,7 +1405,7 @@ class _SubjectsTile extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 6),
+          const Gap(6),
           LayoutBuilder(
             builder: (context, box) {
               final double k = 1.02 * math.min(1.0, box.maxWidth / 362);
@@ -1378,7 +1424,7 @@ class _SubjectsTile extends StatelessWidget {
               );
             },
           ),
-          Padding(
+          Pad(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Text(
               l.journeySubjectsTap,
@@ -1735,12 +1781,12 @@ class _ReadingTimeTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   for (var i = 0; i < perWeek.length; i++) ...[
-                    if (i > 0) const SizedBox(width: 3),
+                    if (i > 0) const Gap.across(3),
                     Expanded(
                       child: Container(
                         height: math.max(3, perWeek[i] / most * 34),
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(2),
+                          borderRadius: rounded(2),
                           color: i == perWeek.length - 1
                               ? ink.withValues(alpha: 0.25)
                               : i >= perWeek.length - 5
@@ -1802,7 +1848,7 @@ class _PointsOffTile extends StatelessWidget {
                     valueKey: const ValueKey('journey-gap'),
                   ),
                 ),
-              const SizedBox(width: 8),
+              const Gap.across(8),
               Expanded(
                 child: _Unit(
                   first != null && measured >= 2
@@ -1810,7 +1856,7 @@ class _PointsOffTile extends StatelessWidget {
                       : l.journeyPointsOff,
                 ),
               ),
-              const SizedBox(width: 8),
+              const Gap.across(8),
               Text(
                 _upper(
                   context,
@@ -1827,7 +1873,7 @@ class _PointsOffTile extends StatelessWidget {
             ],
           ),
           if (gap == null && toGo > 0) ...[
-            const SizedBox(height: 8),
+            const Gap(8),
             Text(
               l.journeyOffNotYet(toGo),
               style: AppText.body(
@@ -1838,7 +1884,7 @@ class _PointsOffTile extends StatelessWidget {
               ),
             ),
           ],
-          const SizedBox(height: 12),
+          const Gap(12),
           SizedBox(
             height: 130,
             child: CustomPaint(
@@ -2076,7 +2122,7 @@ class _MissingTile extends StatelessWidget {
             ),
           ),
           for (final m in rows) ...[
-            const SizedBox(height: 16),
+            const Gap(16),
             Row(
               crossAxisAlignment: CrossAxisAlignment.baseline,
               textBaseline: TextBaseline.alphabetic,
@@ -2091,7 +2137,7 @@ class _MissingTile extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 10),
+                const Gap.across(10),
                 Text(
                   '${m.right}/${m.met}',
                   style: AppText.body(
@@ -2104,7 +2150,7 @@ class _MissingTile extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 3),
+            const Gap(3),
             Text(
               moveLine(context.l10n, m.principle),
               style: AppText.body(
@@ -2113,9 +2159,9 @@ class _MissingTile extends StatelessWidget {
                 color: ink.withValues(alpha: 0.5),
               ),
             ),
-            const SizedBox(height: 8),
+            const Gap(8),
             ClipRRect(
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: rounded(999),
               child: LinearProgressIndicator(
                 value: m.share,
                 minHeight: 5,
@@ -2168,7 +2214,7 @@ class _WeekReview extends StatelessWidget {
 
   void _open(BuildContext context, List<Pill> deck, {int from = 0}) =>
       Navigator.of(context).push(
-        MaterialPageRoute(
+        AstuteRoute(
           builder: (_) => DeckViewerScreen(
             app: app,
             deck: deck,
@@ -2221,7 +2267,7 @@ class _WeekReview extends StatelessWidget {
           Text(l.weekReviewLine, style: line),
           // A few of the week's questions, each beside its card's colour.
           for (final Pill pill in asks) ...[
-            const SizedBox(height: 14),
+            const Gap(14),
             ExcludeSemantics(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -2236,7 +2282,7 @@ class _WeekReview extends StatelessWidget {
                     // Whole: a question cut short is not one to answer
                     // again. Four lines hold the longest on a small phone.
                     child: Text(
-                      pill.question,
+                      countsHeld(pill.question),
                       maxLines: 5,
                       overflow: TextOverflow.ellipsis,
                       style: AppText.display(
@@ -2250,7 +2296,7 @@ class _WeekReview extends StatelessWidget {
               ),
             ),
           ],
-          const SizedBox(height: 20),
+          const Gap(20),
           PrimaryButton(
             key: const ValueKey('journey-week-review-go'),
             label: l.weekReviewGo,
@@ -2270,13 +2316,13 @@ class _WeekReview extends StatelessWidget {
                   () => _open(context, cards, from: deck.length),
                   source: 'recap',
                 ),
-                child: Padding(
+                child: Pad(
                   padding: const EdgeInsets.only(top: 14, bottom: 2),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(Icons.lock_rounded, size: 14, color: p.link),
-                      const SizedBox(width: 6),
+                      const Gap.across(6),
                       Flexible(
                         child: Text(
                           l.weekRecapMore(more),
@@ -2339,7 +2385,7 @@ class _MemoryTile extends StatelessWidget {
         color: ink,
       );
       Widget bar(double v) => ClipRRect(
-        borderRadius: BorderRadius.circular(99),
+        borderRadius: rounded(99),
         child: SizedBox(
           height: 4,
           child: Stack(
@@ -2360,7 +2406,7 @@ class _MemoryTile extends StatelessWidget {
         children: [
           if (share == null) ...[
             Text('—', style: figure),
-            const SizedBox(height: 8),
+            const Gap(8),
             bar(0),
           ] else
             _count(
@@ -2384,16 +2430,16 @@ class _MemoryTile extends StatelessWidget {
                           child: Text(text, maxLines: 1, style: figure),
                         ),
                       ),
-                      if (mark != null) ...[const SizedBox(width: 5), mark],
+                      if (mark != null) ...[const Gap.across(5), mark],
                     ],
                   ),
-                  const SizedBox(height: 8),
+                  const Gap(8),
                   // The bar fills with the count.
                   bar(v),
                 ],
               ),
             ),
-          const SizedBox(height: 8),
+          const Gap(8),
           Text(
             after,
             style: AppText.body(
@@ -2424,16 +2470,16 @@ class _MemoryTile extends StatelessWidget {
                   valueKey: const ValueKey('journey-held'),
                 ),
               ),
-              const SizedBox(width: 8),
+              const Gap.across(8),
               Flexible(child: _Unit(l.journeyStillWithYou(held))),
             ],
           ),
-          const SizedBox(height: 16),
+          const Gap(16),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               for (var w = 0; w < kReviewLadder.length; w++) ...[
-                if (w > 0) const SizedBox(width: 14),
+                if (w > 0) const Gap.across(14),
                 Expanded(child: column(w)),
               ],
             ],
@@ -2524,7 +2570,7 @@ class _SpotTile extends StatelessWidget {
       sub: l.journeyRightShare(_percent(context, spot.share)),
       foot: ClipRRect(
         key: ValueKey('journey-spot-${spot.key}'),
-        borderRadius: BorderRadius.circular(99),
+        borderRadius: rounded(99),
         child: SizedBox(
           height: 6,
           child: Stack(
@@ -2656,7 +2702,7 @@ class _DaysTile extends StatelessWidget {
                           ),
                         ),
                       ),
-                      if (mark != null) ...[const SizedBox(width: 6), mark],
+                      if (mark != null) ...[const Gap.across(6), mark],
                     ],
                   ),
                 ),
@@ -2673,23 +2719,23 @@ class _DaysTile extends StatelessWidget {
                 ),
             ],
           ),
-          const SizedBox(height: 12),
+          const Gap(12),
           LayoutBuilder(
             builder: (context, box) {
               final double cell = (box.maxWidth - 12 * 3) / 13;
               return Row(
                 children: [
                   for (var w = 0; w < 13; w++) ...[
-                    if (w > 0) const SizedBox(width: 3),
+                    if (w > 0) const Gap.across(3),
                     Column(
                       children: [
                         for (var d = 0; d < 7; d++) ...[
-                          if (d > 0) const SizedBox(height: 3),
+                          if (d > 0) const Gap(3),
                           Container(
                             width: cell,
                             height: cell,
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(4),
+                              borderRadius: rounded(4),
                               color: shade(
                                 first.add(Duration(days: w * 7 + d)),
                               ),

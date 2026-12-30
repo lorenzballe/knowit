@@ -24,8 +24,11 @@ import '../widgets/ui.dart';
 /// month, neither of which was so, and before that a card drafted on the
 /// morning it was read and "the twelve you picked". When the list is empty
 /// and a monthly check runs, the words can say so again.
-class HowScreen extends StatelessWidget {
+class HowScreen extends StatelessWidget implements NamedScreen {
   const HowScreen({super.key});
+
+  @override
+  String get screenName => 'how';
 
   @override
   Widget build(BuildContext context) {
@@ -75,9 +78,12 @@ class HowScreen extends StatelessWidget {
                     ),
                   ),
                   builder: (context, top) => ListView(
-                    padding: EdgeInsets.fromLTRB(16, top + 20, 16, 28),
+                    padding: margins(
+                      context,
+                      EdgeInsets.fromLTRB(16, top + 20, 16, 28),
+                    ),
                     children: [
-                      Padding(
+                      Pad(
                         padding: const EdgeInsets.symmetric(horizontal: 6),
                         child: Text(
                           l.howTitle,
@@ -90,8 +96,8 @@ class HowScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 14),
-                      Padding(
+                      const Gap(14),
+                      Pad(
                         padding: const EdgeInsets.symmetric(horizontal: 6),
                         child: Text(
                           l.howIntro,
@@ -102,7 +108,7 @@ class HowScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 28),
+                      const Gap(28),
                       for (final s in steps) ...[
                         ColourPanel(
                           colour: s.colour,
@@ -114,7 +120,7 @@ class HowScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               HowScenePicture(s.scene),
-                              const SizedBox(height: 24),
+                              const Gap(24),
                               Text(
                                 s.title,
                                 style: AppText.display(
@@ -125,7 +131,7 @@ class HowScreen extends StatelessWidget {
                                   color: Colors.white,
                                 ),
                               ),
-                              const SizedBox(height: 10),
+                              const Gap(10),
                               Text(
                                 s.sub,
                                 style: AppText.body(
@@ -138,10 +144,10 @@ class HowScreen extends StatelessWidget {
                             ],
                           ),
                         ),
-                        const SizedBox(height: 12),
+                        const Gap(12),
                       ],
-                      const SizedBox(height: 22),
-                      Padding(
+                      const Gap(22),
+                      Pad(
                         padding: const EdgeInsets.symmetric(horizontal: 6),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -156,7 +162,7 @@ class HowScreen extends StatelessWidget {
                                 color: context.p.ink,
                               ),
                             ),
-                            const SizedBox(height: 8),
+                            const Gap(8),
                             Text(
                               '${l.howReportLine}\n${l.howFoot}',
                               style: AppText.body(
@@ -170,7 +176,7 @@ class HowScreen extends StatelessWidget {
                             // says how it is made
                             // (web/cards/covers/SOURCES.json has each one's
                             // record).
-                            const SizedBox(height: 26),
+                            const Gap(26),
                             Text(
                               l.howCoverCredit,
                               key: const ValueKey('how-cover-credit'),

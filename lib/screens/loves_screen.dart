@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../data/reader_profile.dart' show kMostLoved;
+import '../data/reader_profile.dart' show kLovesMost;
 import '../data/subject_icons.dart';
 import '../data/topics.dart' show inkOn;
 import '../l10n/l10n.dart';
@@ -112,7 +112,7 @@ class _LovesScreenState extends State<LovesScreen> {
   ].take(_most).toList();
 
   bool get _out => widget.skips > 0;
-  int get _most => _out ? widget.skips : kMostLoved;
+  int get _most => _out ? widget.skips : kLovesMost.value;
 
   /// True for a moment after a fourth subject was tapped: the line under
   /// the title says three is the most.
@@ -246,7 +246,7 @@ class _LovesScreenState extends State<LovesScreen> {
           ),
         ),
         if (_lined && !_out) ...[
-          const SizedBox(height: 7),
+          const Gap(7),
           Text(
             // Three is the most: said here, only when a fourth is tapped.
             _full
@@ -263,7 +263,7 @@ class _LovesScreenState extends State<LovesScreen> {
           ),
         ],
         if (!english && !widget.editing && !_out) ...[
-          const SizedBox(height: 6),
+          const Gap(6),
           Text(
             l.cardsInEnglishNote,
             key: const ValueKey('loves-cards-in-english'),
@@ -275,14 +275,14 @@ class _LovesScreenState extends State<LovesScreen> {
             ),
           ),
         ],
-        SizedBox(height: _lined ? 14 : 20),
+        Gap(_lined ? 14 : 20),
       ],
     );
     final Widget bottom = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: 14),
+        const Gap(14),
         FirstRunButton(
           key: const ValueKey('loves-done'),
           label: widget.editing
@@ -304,7 +304,7 @@ class _LovesScreenState extends State<LovesScreen> {
       fixed: scrolls,
       out: _out,
     );
-    return Padding(
+    return Pad(
       padding: EdgeInsets.fromLTRB(
         side,
         // Right under the notch, or under the corner's row where there is
@@ -376,7 +376,7 @@ class _LoveGrid extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (int c = 0; c < columns; c++) ...[
-          if (c > 0) const SizedBox(width: 8),
+          if (c > 0) const Gap.across(8),
           Expanded(
             child: r * columns + c < subjects.length
                 ? _LoveTile(
@@ -398,7 +398,7 @@ class _LoveGrid extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           for (int r = 0; r < rows; r++) ...[
-            if (r > 0) const SizedBox(height: 8),
+            if (r > 0) const Gap(8),
             SizedBox(height: height, child: row(r)),
           ],
         ],
@@ -439,11 +439,11 @@ class _LoveGrid extends StatelessWidget {
           ).createShader(rect),
           child: SingleChildScrollView(
             key: const ValueKey('loves-grid-scrolls'),
-            padding: const EdgeInsets.only(bottom: 18),
+            padding: margins(context, const EdgeInsets.only(bottom: 18)),
             child: Column(
               children: [
                 for (int r = 0; r < rows; r++) ...[
-                  if (r > 0) const SizedBox(height: 8),
+                  if (r > 0) const Gap(8),
                   SizedBox(height: math.max(height, _leastRow), child: row(r)),
                 ],
               ],
@@ -511,11 +511,14 @@ class _LoveTile extends StatelessWidget {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             curve: Curves.easeOutCubic,
-            padding: const EdgeInsets.symmetric(horizontal: 13),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 13),
+            ),
             decoration: BoxDecoration(
               color: ground,
               // No edge: the colour alone sets it apart.
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: rounded(18),
               boxShadow: on && !out
                   ? [
                       BoxShadow(
@@ -537,7 +540,7 @@ class _LoveTile extends StatelessWidget {
                     colorFilter: ColorFilter.mode(mark, BlendMode.srcIn),
                   ),
                 ),
-                const SizedBox(width: 9),
+                const Gap.across(9),
                 Expanded(
                   child: FitText(
                     context.l10n.subjectOf(subject.name),

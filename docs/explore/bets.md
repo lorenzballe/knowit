@@ -207,6 +207,22 @@ cards right where the scorecard publishes it (`crowdOf`).
 Builds from before the five counted today's three in `crowd/{day}`, which
 the rules still take from them.
 
+### Told question by question
+
+The same counts are said on each question the moment it is answered
+(`day_others.dart`, switch `three.others`), so nobody waits for the result to
+know how the others did: each answer fills to the part of today's players
+who picked it, and one line says how many got it wrong; on a share, the
+others' guesses stand as a hill over the track and the line says how many the
+reader was closer than. They are asked for before the answer, so they are
+there with it, and move while the question is on the screen: a small light
+beats while they do. Where today's players are fewer than `crowd.dailyMin`,
+everybody's answers to the card are said instead (`cardStats`, from
+`crowd.minAnswers` on), and with neither that the reader is among the first.
+Without the server the card is as it was before: the verdict alone.
+`three.confirm` off makes the tap the answer; `three.goOn` brings the next
+question by itself after so many seconds.
+
 ## The blocks: fields and examples
 
 Every section has an `id` and a `block`; `{"id": "x", "block": "bets-range"}`
@@ -413,8 +429,11 @@ as a fan of cards, how long, how many points, Play. It is
 played on, so that what comes after the challenge shows on the first screen;
 Play opens it into that taller card where it stands, the page moving down
 with it. The line of words under the head shows with the switch
-`challenge.line` on. Come back to once played, the result is one short row
-(`challenge.fold`).
+`challenge.line` on. The fan can go (`challenge.hand` off): the card is then
+as tall as its words. `challenge.title` is how large the head may be,
+`challenge.facts` how many facts stand over the button, `challenge.play` how
+tall the card is while it is played. Come back to once played, the result is
+one short row (`challenge.fold`).
 
 One size, no tone and no line under it. Its one field is `gap`, the room
 above it in points (0 to 120): it opens Explore and each subject's page, 6

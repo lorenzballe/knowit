@@ -436,7 +436,7 @@ class CrosswordOpening extends StatelessWidget {
         .clamp(maxScaleFactor: 1.6);
     final Crossword grid = game.grid;
     final List<Pill> stories = game.daily.stories;
-    return Padding(
+    return Pad(
       padding: EdgeInsets.only(bottom: room.foot),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -446,7 +446,10 @@ class CrosswordOpening extends StatelessWidget {
           Expanded(
             child: SingleChildScrollView(
               key: const ValueKey('crossword-opening'),
-              padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
+              padding: margins(
+                context,
+                const EdgeInsets.fromLTRB(20, 14, 20, 24),
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -455,7 +458,7 @@ class CrosswordOpening extends StatelessWidget {
                     textScaler: scaler,
                     style: challengeSmallCaps(tone, 12),
                   ),
-                  const SizedBox(height: 6),
+                  const Gap(6),
                   Text(
                     [
                       l.xwWordCount(grid.entries.length),
@@ -474,7 +477,7 @@ class CrosswordOpening extends StatelessWidget {
                           fontFeatures: const [FontFeature.tabularFigures()],
                         ),
                   ),
-                  const SizedBox(height: 28),
+                  const Gap(28),
                   Center(
                     child: ExcludeSemantics(
                       child: CustomPaint(
@@ -487,12 +490,12 @@ class CrosswordOpening extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 32),
+                  const Gap(32),
                   if (stories.isNotEmpty) ...[
                     ChallengeRule(colour: tone),
-                    const SizedBox(height: 8),
+                    const Gap(8),
                     GameLabel(l.xwMadeFrom),
-                    const SizedBox(height: 6),
+                    const Gap(6),
                     for (final Pill story in stories)
                       _StoryRow(
                         key: ValueKey('crossword-from-${story.id}'),
@@ -510,7 +513,7 @@ class CrosswordOpening extends StatelessWidget {
                         color: p.ink.withValues(alpha: 0.86),
                       ),
                     ),
-                  const SizedBox(height: 18),
+                  const Gap(18),
                   Text(
                     '${l.xwRules} ${l.xwHow}',
                     textScaler: scaler,
@@ -524,7 +527,7 @@ class CrosswordOpening extends StatelessWidget {
               ),
             ),
           ),
-          Padding(
+          Pad(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
             child: GameButton.primary(
               key: const ValueKey('crossword-begin'),
@@ -556,9 +559,9 @@ class _StoryRow extends StatelessWidget {
       button: true,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: rounded(12),
         child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 12),
+          padding: margins(context, const EdgeInsets.symmetric(vertical: 12)),
           decoration: BoxDecoration(
             border: Border(bottom: BorderSide(color: p.line, width: 0.8)),
           ),
@@ -581,7 +584,7 @@ class _StoryRow extends StatelessWidget {
                       ),
                     ),
                     if (outlet != null) ...[
-                      const SizedBox(height: 4),
+                      const Gap(4),
                       Text(
                         outlet,
                         textScaler: scaler,
@@ -595,7 +598,7 @@ class _StoryRow extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 10),
+              const Gap.across(10),
               Icon(Icons.chevron_right_rounded, size: 20, color: p.inkFaint),
             ],
           ),
@@ -845,7 +848,10 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
     final _Scope? picked = await showModalBottomSheet<_Scope>(
       context: context,
       backgroundColor: Colors.transparent,
-      builder: (context) => _HelpSheet(check: check),
+      builder: dressed(
+        'sheet crossword scope',
+        (context) => _HelpSheet(check: check),
+      ),
     );
     if (mounted) _openKeys();
     return mounted ? picked : null;
@@ -896,8 +902,11 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (context) =>
-          _ClueSheet(game: game, current: _entry, tone: widget.kit.look.tone),
+      builder: dressed(
+        'sheet crossword clues',
+        (context) =>
+            _ClueSheet(game: game, current: _entry, tone: widget.kit.look.tone),
+      ),
     );
     if (!mounted) return;
     if (picked != null) _toEntry(picked);
@@ -956,12 +965,12 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
           ),
         ),
         ChallengeRunningHead(id: game.id, room: room, title: kit.look.title),
-        Padding(
+        Pad(
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
           child: Row(
             children: [
               Icon(Icons.timer_outlined, size: 18, color: p.inkMuted),
-              const SizedBox(width: 6),
+              const Gap.across(6),
               ValueListenableBuilder<int>(
                 valueListenable: game.seconds,
                 builder: (context, s, _) => Text(
@@ -979,7 +988,7 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
                       ),
                 ),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
                 child: LayoutBuilder(
                   // Three ways aside, named; where their names don't fit,
@@ -1033,7 +1042,7 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
                         for (int i = 0; i < asides.length; i++) ...[
-                          if (i > 0) const SizedBox(width: 8),
+                          if (i > 0) const Gap.across(8),
                           _Aside(
                             key: ValueKey('crossword-${asides[i].$1}'),
                             icon: asides[i].$2,
@@ -1052,7 +1061,7 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
           ),
         ),
         Expanded(
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
             child: LayoutBuilder(
               // The grid at its own size, never under 30pt a square: when
@@ -1083,7 +1092,7 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
           ),
         ),
         if (message != null)
-          Padding(
+          Pad(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
             child: Semantics(
               liveRegion: true,
@@ -1100,7 +1109,7 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
               ),
             ),
           ),
-        Padding(
+        Pad(
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: _ClueBar(
             label: l.xwClueHead(entry.number, _direction(l, entry.across)),
@@ -1166,20 +1175,20 @@ class _Aside extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 36),
           child: Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: named ? 12 : 10,
-              vertical: 7,
+            padding: margins(
+              context,
+              EdgeInsets.symmetric(horizontal: named ? 12 : 10, vertical: 7),
             ),
             decoration: BoxDecoration(
               color: p.ink.withValues(alpha: p.isDark ? 0.09 : 0.06),
-              borderRadius: BorderRadius.circular(99),
+              borderRadius: rounded(99),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(icon, size: 16, color: p.ink),
                 if (named) ...[
-                  const SizedBox(width: 6),
+                  const Gap.across(6),
                   Text(
                     label,
                     maxLines: 1,
@@ -1347,12 +1356,12 @@ class _Cell extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
-        child: Padding(
+        child: Pad(
           padding: EdgeInsets.all(gap),
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: ground,
-              borderRadius: BorderRadius.circular(side * 0.14),
+              borderRadius: rounded(side * 0.14),
             ),
             child: Stack(
               children: [
@@ -1386,7 +1395,7 @@ class _Cell extends StatelessWidget {
                   ),
                 if (letter != null)
                   Center(
-                    child: Padding(
+                    child: Pad(
                       padding: EdgeInsets.only(top: side * 0.1),
                       child: Text(
                         letter!,
@@ -1469,7 +1478,7 @@ class _HelpSheet extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+          padding: margins(context, const EdgeInsets.fromLTRB(20, 0, 20, 12)),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1481,7 +1490,7 @@ class _HelpSheet extends StatelessWidget {
                   height: 4,
                   decoration: BoxDecoration(
                     color: p.inkFaint,
-                    borderRadius: BorderRadius.circular(2),
+                    borderRadius: rounded(2),
                   ),
                 ),
               ),
@@ -1495,28 +1504,28 @@ class _HelpSheet extends StatelessWidget {
                   color: p.ink,
                 ),
               ),
-              const SizedBox(height: 4),
+              const Gap(4),
               Text(
                 check ? l.xwCheckLine : l.xwRevealLine,
                 textScaler: scaler,
                 style: AppText.body(size: 14.5, height: 1.4, color: p.inkMuted),
               ),
-              const SizedBox(height: 14),
+              const Gap(14),
               for (final (int i, (_Scope, IconData, String) row)
                   in rows.indexed) ...[
-                if (i > 0) const SizedBox(height: 8),
+                if (i > 0) const Gap(8),
                 Semantics(
                   button: true,
                   child: Material(
                     color: p.ink.withValues(alpha: p.isDark ? 0.08 : 0.05),
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: rounded(16),
                     child: InkWell(
                       key: ValueKey('crossword-$kind-${row.$1.name}'),
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: rounded(16),
                       onTap: () => Navigator.of(context).pop(row.$1),
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(minHeight: 52),
-                        child: Padding(
+                        child: Pad(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 12,
@@ -1524,7 +1533,7 @@ class _HelpSheet extends StatelessWidget {
                           child: Row(
                             children: [
                               Icon(row.$2, size: 20, color: p.ink),
-                              const SizedBox(width: 12),
+                              const Gap.across(12),
                               Expanded(
                                 child: Text(
                                   row.$3,
@@ -1587,7 +1596,7 @@ class _ClueBar extends StatelessWidget {
         color: p.isDark
             ? Color.alphaBlend(p.ink.withValues(alpha: 0.07), p.surface)
             : p.surfaceRaised,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: rounded(20),
       ),
       child: Row(
         children: [
@@ -1601,7 +1610,7 @@ class _ClueBar extends StatelessWidget {
             child: GestureDetector(
               onTap: onTap,
               behavior: HitTestBehavior.opaque,
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1614,7 +1623,7 @@ class _ClueBar extends StatelessWidget {
                       textScaler: scaler,
                       style: challengeSmallCaps(tone, 12),
                     ),
-                    const SizedBox(height: 3),
+                    const Gap(3),
                     Text(
                       '$clue ($length)',
                       key: const ValueKey('crossword-clue'),
@@ -1727,18 +1736,18 @@ class _ClueSheetState extends State<_ClueSheet> {
                   height: 4,
                   decoration: BoxDecoration(
                     color: p.inkFaint,
-                    borderRadius: BorderRadius.circular(2),
+                    borderRadius: rounded(2),
                   ),
                 ),
               ),
-              Padding(
+              Pad(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Container(
                   key: const ValueKey('crossword-tabs'),
-                  padding: const EdgeInsets.all(3),
+                  padding: margins(context, const EdgeInsets.all(3)),
                   decoration: BoxDecoration(
                     color: p.ink.withValues(alpha: p.isDark ? 0.08 : 0.05),
-                    borderRadius: BorderRadius.circular(99),
+                    borderRadius: rounded(99),
                   ),
                   child: Row(
                     children: [
@@ -1759,7 +1768,7 @@ class _ClueSheetState extends State<_ClueSheet> {
                                   color: _across == across
                                       ? p.surfaceRaised
                                       : Colors.transparent,
-                                  borderRadius: BorderRadius.circular(99),
+                                  borderRadius: rounded(99),
                                 ),
                                 child: Text(
                                   across ? l.xwAcross : l.xwDown,
@@ -1777,11 +1786,14 @@ class _ClueSheetState extends State<_ClueSheet> {
                   ),
                 ),
               ),
-              const SizedBox(height: 8),
+              const Gap(8),
               Flexible(
                 child: ListView(
                   shrinkWrap: true,
-                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+                  padding: margins(
+                    context,
+                    const EdgeInsets.fromLTRB(20, 4, 20, 16),
+                  ),
                   children: [
                     for (final CrosswordEntry e in shown)
                       InkWell(
@@ -1789,7 +1801,7 @@ class _ClueSheetState extends State<_ClueSheet> {
                           'crossword-sheet-${e.number}${e.across ? 'a' : 'd'}',
                         ),
                         onTap: () => Navigator.of(context).pop(e),
-                        child: Padding(
+                        child: Pad(
                           padding: const EdgeInsets.symmetric(vertical: 11),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,12 +1,13 @@
-/// The streak reaching two days in a row, three, or seven, told once, small,
-/// as a level is (lib/widgets/level_up.dart): a screen of its own, black
-/// whatever the app's theme, "In a row" over the number in the app's
-/// display face, the day before's number giving way to today's, and one
-/// line: that a missed day is covered and how many freezes the reader
-/// holds, or, at seven on the free plan, the one more card of their own
-/// the week has earned for tomorrow. One firm tap as the number lands.
-/// Nothing else moves, and for a reader who asked for less motion nothing
-/// moves at all. A tap anywhere closes it.
+/// The streak reaching seven days in a row, or another of the days the
+/// server names (`streak.moments`), told once, small, as a level is
+/// (lib/widgets/level_up.dart): a screen of its own, black whatever the
+/// app's theme, "In a row" over the number in the app's display face, the
+/// day before's number giving way to today's, and one line: at seven on the
+/// free plan, the one more card of their own the week has earned for
+/// tomorrow; otherwise the goal the reader set, or that a missed day is
+/// covered and how many freezes they hold. One firm tap as the number
+/// lands. Nothing else moves, and for a reader who asked for less motion
+/// nothing moves at all. A tap anywhere closes it.
 ///
 /// It rises only at the calm moment after the five (TodayScreen), and only
 /// when the day was finished there: never on the evening a level rose or
@@ -59,7 +60,7 @@ Future<bool> showStreakMomentIfDue(BuildContext context, AppState app) async {
 final ThemeData _night = buildAstutoTheme(Brightness.dark);
 
 /// The screen.
-class StreakMomentScreen extends StatefulWidget {
+class StreakMomentScreen extends StatefulWidget implements NamedScreen {
   const StreakMomentScreen({
     super.key,
     required this.days,
@@ -67,7 +68,7 @@ class StreakMomentScreen extends StatefulWidget {
     required this.plus,
   });
 
-  /// The streak reached: two, three or seven.
+  /// The streak reached.
   final int days;
 
   /// The freezes the reader holds, as the moment rises.
@@ -84,7 +85,7 @@ class StreakMomentScreen extends StatefulWidget {
     required int days,
     required int freezes,
     required bool plus,
-  }) => PageRouteBuilder<void>(
+  }) => AstuteRouteBuilder<void>(
     fullscreenDialog: true,
     transitionDuration: const Duration(milliseconds: 600),
     reverseTransitionDuration: const Duration(milliseconds: 280),
@@ -122,6 +123,9 @@ class StreakMomentScreen extends StatefulWidget {
     if (freezes > 0) return l.freezeCoversLine(freezes);
     return l.streakMomentNext(days + 1);
   }
+
+  @override
+  String get screenName => 'streak';
 
   @override
   State<StreakMomentScreen> createState() => _StreakMomentScreenState();
@@ -213,7 +217,7 @@ class _StreakMomentScreenState extends State<StreakMomentScreen>
               final double t = _take.value;
               return Column(
                 children: [
-                  Padding(
+                  Pad(
                     padding: const EdgeInsets.fromLTRB(16, 6, 12, 0),
                     child: Align(
                       alignment: AlignmentDirectional.centerEnd,
@@ -238,7 +242,7 @@ class _StreakMomentScreenState extends State<StreakMomentScreen>
                       ].join('. '),
                       excludeSemantics: true,
                       child: Center(
-                        child: Padding(
+                        child: Pad(
                           padding: const EdgeInsets.symmetric(horizontal: 32),
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
@@ -256,7 +260,7 @@ class _StreakMomentScreenState extends State<StreakMomentScreen>
                                   ),
                                 ),
                               ),
-                              const SizedBox(height: 10),
+                              const Gap(10),
                               _Number(
                                 from: widget.days - 1,
                                 to: widget.days,
@@ -276,7 +280,7 @@ class _StreakMomentScreenState extends State<StreakMomentScreen>
                                   ),
                                 ),
                               ),
-                              const SizedBox(height: 34),
+                              const Gap(34),
                               Opacity(
                                 opacity: _Beat.line.transform(t),
                                 child: ConstrainedBox(
@@ -301,7 +305,7 @@ class _StreakMomentScreenState extends State<StreakMomentScreen>
                       ),
                     ),
                   ),
-                  const SizedBox(height: 72),
+                  const Gap(72),
                 ],
               );
             },

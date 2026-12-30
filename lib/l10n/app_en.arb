@@ -1286,7 +1286,7 @@
  "@widgetStreakStart": {
   "description": "The streak widget's line while there is no streak."
  },
- "widgetFiveTitle": "TODAY'S FIVE",
+ "widgetFiveTitle": "Today’s five",
  "@widgetFiveTitle": {
   "description": "The five widget's heading, in capitals."
  },
@@ -1307,8 +1307,8 @@
  "@widgetFiveWaiting": {
   "description": "The five widget after midnight, before the app has dealt the new day."
  },
- "widgetShelfTitle": "TODAY'S SHELF",
- "widgetShelfFrom": "From today's shelf",
+ "widgetShelfTitle": "Explore",
+ "widgetShelfFrom": "From Explore",
  "dayStreakCaps": "DAY STREAK",
  "sourceLabel": "Source · {source}",
  "@sourceLabel": {
@@ -2992,6 +2992,10 @@
  "holdToLikeLandsHere": "Hold any card you like and it lands here — and the app deals you more of the same.",
  "tapTheBookmarkLandsHere": "Tap the bookmark on any card and it lands here — the ones that changed how you think, kept.",
  "nudgeTitle": "Your five are ready",
+ "nudgeEveningTitle": "Still time for today’s five",
+ "@nudgeEveningTitle": {
+  "description": "The title of the evening reminder on a day whose five cards are still unread; under it stands the question of the next card. Calm, never a reproach."
+ },
  "nudgeBookTitle": "Free this week",
  "nudgeBookBody": "{title}, by {author}: the big ideas in {minutes} minutes.",
  "@nudgeBookBody": {
@@ -9174,7 +9178,7 @@
  },
  "streakMomentEyebrow": "In a row",
  "@streakMomentEyebrow": {
-  "description": "The small capitals over the streak's number on its moment, when it reaches two, three or seven days."
+  "description": "The small capitals over the streak's number on its moment, when it reaches seven days or another of the days the server names."
  },
  "streakMomentUnit": "{n, plural, =1{day} other{days}}",
  "@streakMomentUnit": {
@@ -10475,5 +10479,23 @@
   "booksOfTheWeek": "Books of the week",
   "@booksOfTheWeek": {"description": "Over the week's books, side by side at the head of the books, for a reader with Astute+ (one on the free plan reads bookFreeThisWeek there)."},
   "booksNewMonday": "New ones every Monday",
-  "@booksNewMonday": {"description": "Beside the name of the week's free books: when others take their place. Short."}
+  "@booksNewMonday": {"description": "Beside the name of the week's free books: when others take their place. Short."},
+  "threeGotWrong": "{wrong, plural, =0{Everyone else got this right too} other{{said} of {of} got this wrong}}",
+  "@threeGotWrong": {"description": "Today's challenge, on a question the reader just got right: how many of the others got it wrong, under the verdict. {wrong} decides the form, {said} is it as written, {of} is how many answered.", "placeholders": {"wrong": {"type": "int"}, "said": {"type": "String"}, "of": {"type": "String"}}},
+  "threeGotWrongToo": "{wrong, plural, =0{Everyone else got this right} other{{said} of {of} got this wrong too}}",
+  "@threeGotWrongToo": {"description": "Today's challenge, on a question the reader just got wrong: how many of the others got it wrong too, under the verdict. {wrong} decides the form, {said} is it as written, {of} is how many answered.", "placeholders": {"wrong": {"type": "int"}, "said": {"type": "String"}, "of": {"type": "String"}}},
+  "threeCloserThan": "{beaten, plural, =0{Everyone else was closer} other{Closer than {said} of {of}}}",
+  "@threeCloserThan": {"description": "Today's challenge, on a share the reader just guessed: how many of the others guessed further from the answer. {beaten} decides the form, {said} is it as written, {of} is how many answered.", "placeholders": {"beaten": {"type": "int"}, "said": {"type": "String"}, "of": {"type": "String"}}},
+  "threeAmongFirst": "You’re among the first to answer today",
+  "@threeAmongFirst": {"description": "Today's challenge, under the verdict of a question too few people have answered yet to say how the others did."},
+  "widgetStreakTitle": "Day streak",
+  "@widgetStreakTitle": {"description": "The streak widget's heading, over the number of days in a row."},
+  "nudgeAnswerTitle": "The answer is in",
+  "@nudgeAnswerTitle": {"description": "The title of the day's notification on the day the answer comes out to a question of the week the reader has answered. The question itself is the body."},
+  "trialEndEyebrow": "Your free days have ended",
+  "@trialEndEyebrow": {"description": "Over the page that says the store's free days are over, for a reader who did not stay: in capitals, like giftEndEyebrow beside it."},
+  "courseNextIn": "Next in {subject}",
+  "@courseNextIn": {"description": "Over the next course of the same subject, on the page at the end of a course.", "placeholders": {"subject": {"type": "String"}}},
+  "courseAnother": "Choose another",
+  "@courseAnother": {"description": "At the end of a course, under the next of its subject: the way to all the courses, to choose another."}
 }

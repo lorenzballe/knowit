@@ -6,6 +6,7 @@ import '../../../data/day_lines.dart';
 import '../../../data/topics.dart';
 import '../../../l10n/l10n.dart';
 import '../../../legal.dart' show openLink;
+import '../../../remote/remote.dart';
 import '../../../theme.dart';
 import '../../../utils/share_link.dart';
 import '../../../widgets/glow_outline.dart';
@@ -32,7 +33,9 @@ const GlowOutlineStyle kLineOutline = _outline == 'breath'
 /// sent on, with where it is from.
 ///
 /// On Explore for every subject any line; on a subject's page a line of
-/// its themes, and nothing on a page that has none.
+/// its themes, and nothing on a page that has none. The server adds lines to
+/// the build's, writes one for a day, or takes one away (`lines` of the
+/// document's `explore`, [dayLinesWith]).
 class LineOfDayBlock extends ExploreBlock with SectionLayout {
   const LineOfDayBlock();
 
@@ -49,13 +52,14 @@ class LineOfDayBlock extends ExploreBlock with SectionLayout {
     final DayLine? line = lineOfDay(
       host.app.today,
       subject: subject == null ? null : _keyOf(subject),
+      among: dayLinesWith(Remote.config.part('explore')['lines']),
     );
     if (line == null) return null;
     final String? title = section.title(host.language);
     return SectionFrame(
       title: title,
       line: section.subtitle(host.language),
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: DayLineCard(line: line, name: title),
       ),
@@ -142,15 +146,15 @@ class DayLineCard extends StatelessWidget {
         key: const ValueKey('day-line'),
         decoration: BoxDecoration(
           color: p.panel(0.045),
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: rounded(22),
         ),
         // A little more room than a card without an edge needs, so the
         // words stand clear of the light round them.
-        padding: const EdgeInsets.fromLTRB(20, 20, 8, 14),
+        padding: margins(context, const EdgeInsets.fromLTRB(20, 20, 8, 14)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
+            Pad(
               padding: const EdgeInsets.only(right: 12),
               child: Text(
                 '“${line.text}”',
@@ -163,7 +167,7 @@ class DayLineCard extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 14),
+            const Gap(14),
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -172,14 +176,14 @@ class DayLineCard extends StatelessWidget {
                     link: true,
                     child: InkWell(
                       key: const ValueKey('day-line-source'),
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: rounded(10),
                       onTap: () {
                         Analytics.capture('line source opened', {
                           'author': line.author,
                         });
                         openLink(line.url);
                       },
-                      child: Padding(
+                      child: Pad(
                         padding: const EdgeInsets.symmetric(vertical: 4),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -192,7 +196,7 @@ class DayLineCard extends StatelessWidget {
                                 color: p.ink,
                               ),
                             ),
-                            const SizedBox(height: 1),
+                            const Gap(1),
                             // The arrow held to the last word by a space that
                             // does not break, never on a line of its own.
                             Text(

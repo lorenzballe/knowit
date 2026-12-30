@@ -36,12 +36,20 @@ APPICON = ROOT / "ios" / "Runner" / "Assets.xcassets" / "AppIcon.appiconset"
 RES = ROOT / "android" / "app" / "src" / "main" / "res"
 
 INK = np.array([19, 19, 21.0])       # the A on the light icon
-# The dark ground is lit from above (the owner's choice, 28 December 2026):
-# LIT at the top edge, falling to SHADE by the time it reaches FALL of the way
-# down, and SHADE from there on.
-LIT = np.array([43, 43, 46.0])
-SHADE = np.array([21, 21, 23.0])
-FALL = 0.62
+# The dark ground is lit from above (the owner's choice, 28 December 2026), and
+# it is the one iOS draws behind the icons beside ours in dark mode: measured on
+# a phone under the Calculator, the Phone and Wiser alike (29 December), LIT at
+# the top edge, falling evenly to SHADE at FALL of the way down, no tint in it.
+LIT = np.array([33, 33, 33.0])
+SHADE = np.array([13, 13, 13.0])
+FALL = 1.0
+# What Icon Composer is told to have that on the phone. iOS spreads a gradient:
+# the build whose file said 43 to 21 was shown as 46 to 18, each end pushed out
+# by about an eighth of the way between the two, and it ignores where the file
+# says the fall ends. So the file says 31 to 15. Not Apple's ground by its name
+# ("system-dark"): Icon Composer on a Mac draws that one lighter, 52 to 16.
+FILE_LIT = np.array([31, 31, 31.0])
+FILE_SHADE = np.array([15, 15, 15.0])
 CREAM = np.array([244, 241, 234.0])  # the light ground; the A on the dark icon
 SIZE = 1024
 # The logo is now the A alone, cream on near-black, the same mark the launch
@@ -117,8 +125,8 @@ def ios_icon(card_rgb, card_a, letter):
         return f"srgb:{r:.5f},{g:.5f},{b:.5f},1.00000"
 
     lit = {
-        "linear-gradient": [colour(LIT), colour(SHADE)],
-        "orientation": {"start": {"x": 0.5, "y": 0}, "stop": {"x": 0.5, "y": FALL}},
+        "linear-gradient": [colour(FILE_LIT), colour(FILE_SHADE)],
+        "orientation": {"start": {"x": 0.5, "y": 0}, "stop": {"x": 0.5, "y": 1}},
     }
     doc = {
         "fill-specializations": [

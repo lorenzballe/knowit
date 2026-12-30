@@ -160,12 +160,9 @@ class _Headline extends StatelessWidget {
           Container(
             width: 34,
             height: 5,
-            decoration: BoxDecoration(
-              color: accent,
-              borderRadius: BorderRadius.circular(9),
-            ),
+            decoration: BoxDecoration(color: accent, borderRadius: rounded(9)),
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
         ],
         Text(
           line,
@@ -179,7 +176,7 @@ class _Headline extends StatelessWidget {
           ),
         ),
         if (after != null) ...[
-          const SizedBox(height: 10),
+          const Gap(10),
           Text(
             after,
             style: AppText.body(
@@ -286,7 +283,7 @@ class _HowYouReason extends StatelessWidget {
             _SubjectSpot(label: l.journeyMostMissed, subject: weak.key),
           ),
       if (over != null || app.reactions.isNotEmpty || surely)
-        Padding(
+        Pad(
           padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -365,7 +362,7 @@ class _SurePanel extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 10),
+            const Gap.across(10),
             Text(
               _percent(context, value / 100),
               style: AppText.display(
@@ -377,9 +374,9 @@ class _SurePanel extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 8),
+        const Gap(8),
         ClipRRect(
-          borderRadius: BorderRadius.circular(9),
+          borderRadius: rounded(9),
           child: SizedBox(
             height: 14,
             child: ColoredBox(
@@ -396,7 +393,7 @@ class _SurePanel extends StatelessWidget {
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       color: colour,
-                      borderRadius: BorderRadius.circular(9),
+                      borderRadius: rounded(9),
                     ),
                   ),
                 ),
@@ -425,7 +422,7 @@ class _SurePanel extends StatelessWidget {
             ),
           ),
           if (note case final String note) ...[
-            const SizedBox(height: 8),
+            const Gap(8),
             Text(
               note,
               style: AppText.body(
@@ -437,9 +434,9 @@ class _SurePanel extends StatelessWidget {
             ),
           ],
           if (sure != null && right != null) ...[
-            const SizedBox(height: 24),
+            const Gap(24),
             bar(l.journeySaySure, sure, Colors.white),
-            const SizedBox(height: 18),
+            const Gap(18),
             bar(l.journeyAreRight, right, LevelSun.disc),
           ],
         ],
@@ -468,7 +465,7 @@ class _SubjectSpot extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SubjectIcon(subject: t.name, size: 32, ink: t.ink),
-          const SizedBox(height: 26),
+          const Gap(26),
           Text(
             label,
             style: AppText.body(
@@ -478,7 +475,7 @@ class _SubjectSpot extends StatelessWidget {
               color: t.ink.withValues(alpha: .78),
             ),
           ),
-          const SizedBox(height: 3),
+          const Gap(3),
           Text(
             context.l10n.subjectName(subject),
             style: AppText.display(
@@ -505,13 +502,13 @@ class _Line extends StatelessWidget {
   final String? note;
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) => Pad(
     padding: const EdgeInsets.symmetric(vertical: 7),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Icon(icon, size: 20, color: context.p.ink.withValues(alpha: 0.7)),
-        const SizedBox(width: 12),
+        const Gap.across(12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -526,7 +523,7 @@ class _Line extends StatelessWidget {
                 ),
               ),
               if (note case final String note) ...[
-                const SizedBox(height: 4),
+                const Gap(4),
                 Text(
                   note,
                   style: AppText.body(
@@ -571,16 +568,19 @@ class _Locked extends StatelessWidget {
             ),
           ),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+            ),
             decoration: BoxDecoration(
               color: context.p.inverse,
-              borderRadius: BorderRadius.circular(99),
+              borderRadius: rounded(99),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(Icons.lock_rounded, size: 14, color: context.p.onInverse),
-                const SizedBox(width: 6),
+                const Gap.across(6),
                 Text(
                   context.l10n.storyUnlock,
                   style: AppText.body(
@@ -735,7 +735,7 @@ class _CoachState extends State<_Coach> {
           child: Row(
             children: [
               Expanded(child: Text(l.coachTeaser, style: line)),
-              const SizedBox(width: 10),
+              const Gap.across(10),
               const PlusLock(locked: true),
             ],
           ),
@@ -757,7 +757,7 @@ class _CoachState extends State<_Coach> {
                 color: ink.withValues(alpha: 0.6),
               ),
             ),
-            const SizedBox(width: 10),
+            const Gap.across(10),
             Text(l.deeperBusy, style: line),
           ],
         ),
@@ -786,7 +786,7 @@ class _CoachState extends State<_Coach> {
                     AskWhyNot.later => l.deeperTryAgain,
                   }, style: line),
                   if (debugToolsOn && (none.detail ?? '').isNotEmpty)
-                    Padding(
+                    Pad(
                       padding: const EdgeInsets.only(top: 4),
                       child: Text(
                         none.detail!,
@@ -811,7 +811,7 @@ class _CoachState extends State<_Coach> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(l.coachTeaser, style: line),
-            const SizedBox(height: 12),
+            const Gap(12),
             FilledButton(
               key: const ValueKey('journey-coach-ask'),
               onPressed: _ask,
@@ -896,10 +896,10 @@ class CoachFrameState extends State<CoachFrame>
     final Palette p = context.p;
     if (JourneyScreen.kCoachRim.value == 0) {
       return Container(
-        padding: const EdgeInsets.all(18),
+        padding: margins(context, const EdgeInsets.all(18)),
         decoration: BoxDecoration(
           color: p.panel(0.06),
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: rounded(22),
         ),
         child: widget.child,
       );
@@ -913,10 +913,7 @@ class CoachFrameState extends State<CoachFrame>
           dark: p.isDark,
         ),
         child: RepaintBoundary(
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: widget.child,
-          ),
+          child: Pad(padding: const EdgeInsets.all(18), child: widget.child),
         ),
       ),
     );
@@ -1005,7 +1002,7 @@ class _Practice extends StatelessWidget {
       'cards': deck.length,
     });
     Navigator.of(context).push(
-      MaterialPageRoute(
+      AstuteRoute(
         builder: (_) => DeckViewerScreen(
           app: app,
           deck: deck,
@@ -1159,7 +1156,7 @@ class _PracticeTile extends StatelessWidget {
                     if (locked) Icon(Icons.lock_rounded, size: 18, color: ink),
                   ],
                 ),
-                const SizedBox(height: 26),
+                const Gap(26),
                 Text(
                   label,
                   style: AppText.display(
@@ -1266,9 +1263,9 @@ class _YourStory extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const SizedBox(width: 14),
+                  const Gap.across(14),
                   Expanded(
-                    child: Padding(
+                    child: Pad(
                       padding: const EdgeInsets.only(bottom: 16),
                       child: Text(
                         steps[i].what,
@@ -1284,7 +1281,7 @@ class _YourStory extends StatelessWidget {
                     ),
                   ),
                   if (steps[i].when case final String date) ...[
-                    const SizedBox(width: 10),
+                    const Gap.across(10),
                     Text(
                       date,
                       style: AppText.body(
@@ -1334,7 +1331,7 @@ class _Chapter extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
+        Pad(
           padding: EdgeInsets.only(
             left: 4,
             right: 4,

@@ -11,6 +11,7 @@ import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/theme.dart';
+import 'package:astuto/widgets/balanced_text.dart' show countsHeld;
 import 'package:astuto/widgets/pill_card.dart';
 
 /// A card rising from under the top of the deck (no onAnswer yet) and the
@@ -69,7 +70,11 @@ void main() {
   }
 
   Rect question(WidgetTester t, Pill pill) =>
-      t.getRect(find.textContaining(pill.question.split(' ').take(3).join(' ')).first);
+      t.getRect(find
+          .textContaining(
+            countsHeld(pill.question).split(' ').take(3).join(' '),
+          )
+          .first);
 
   Future<void> shot(WidgetTester t, String name) async {
     if (Platform.environment['SHOTS'] != '1') return;

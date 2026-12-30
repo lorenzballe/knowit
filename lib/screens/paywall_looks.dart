@@ -215,7 +215,7 @@ class _CardStrip extends StatelessWidget {
                 children: [
                   for (int c = 0; c < copies; c++)
                     for (final Pill p in cards)
-                      Padding(
+                      Pad(
                         padding: EdgeInsetsDirectional.only(end: gap),
                         child: BoxTile(pill: p, box: tile),
                       ),
@@ -396,7 +396,7 @@ class _PlainFeatures extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final (int i, _Feature f) in features.indexed)
-          Padding(
+          Pad(
             padding: EdgeInsets.only(top: i == 0 ? 0 : gap),
             child: RiseIn.staggered(
               i,
@@ -437,7 +437,7 @@ class _PlainFeatures extends StatelessWidget {
             color: p.ink,
           ),
         ),
-        const SizedBox(height: 2),
+        const Gap(2),
         Text(
           f.sub,
           style: AppText.body(
@@ -454,19 +454,19 @@ class _PlainFeatures extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _FeatureCards(cards: mine, glyph: f.glyph, hue: hue),
-          const SizedBox(width: 14),
+          const Gap.across(14),
           Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(top: 2),
-              child: words,
-            ),
+            child: Pad(padding: const EdgeInsets.only(top: 2), child: words),
           ),
         ],
       );
     }
     return Container(
       key: ValueKey('paywall-feature-${f.glyph.name}'),
-      padding: const EdgeInsetsDirectional.only(start: 13, top: 1, bottom: 1),
+      padding: margins(
+        context,
+        const EdgeInsetsDirectional.only(start: 13, top: 1, bottom: 1),
+      ),
       decoration: BoxDecoration(
         border: BorderDirectional(start: BorderSide(color: hue, width: 2)),
       ),
@@ -544,7 +544,7 @@ class _TrialRail extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 7),
+        const Gap(7),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -565,7 +565,7 @@ class _TrialRail extends StatelessWidget {
                       textAlign: _alignOf(i, stops.length),
                       style: dayStyle,
                     ),
-                    const SizedBox(height: 1),
+                    const Gap(1),
                     FitText(
                       s.what,
                       maxLines: 2,
@@ -670,7 +670,7 @@ class _CheckLine extends StatelessWidget {
           color: _smallPrintStyle(context).color,
         ),
       ),
-      const SizedBox(width: 6),
+      const Gap.across(6),
       Flexible(
         child: Text(
           text,
@@ -713,7 +713,7 @@ class _CheckLines extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
+              Pad(
                 padding: EdgeInsets.only(top: math.max(0, (line - _check) / 2)),
                 child: ExcludeSemantics(
                   child: Icon(
@@ -723,7 +723,7 @@ class _CheckLines extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 6),
+              const Gap.across(6),
               Flexible(
                 child: Text(
                   text,
@@ -755,7 +755,7 @@ class _ScienceLine extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
+        Pad(
           padding: const EdgeInsets.only(top: 1),
           child: ExcludeSemantics(
             child: CustomPaint(
@@ -764,7 +764,7 @@ class _ScienceLine extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(width: 9),
+        const Gap.across(9),
         Expanded(
           child: Text.rich(
             TextSpan(
@@ -926,11 +926,14 @@ class _PlansSheetState extends State<_PlansSheet> {
                           ],
                         ),
                         child: SingleChildScrollView(
-                          padding: EdgeInsets.fromLTRB(
-                            22,
-                            10,
-                            22,
-                            homeBar > 0 ? homeBar : 16,
+                          padding: margins(
+                            context,
+                            EdgeInsets.fromLTRB(
+                              22,
+                              10,
+                              22,
+                              homeBar > 0 ? homeBar : 16,
+                            ),
                           ),
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
@@ -942,11 +945,11 @@ class _PlansSheetState extends State<_PlansSheet> {
                                   height: 4,
                                   decoration: BoxDecoration(
                                     color: p.ink.withValues(alpha: 0.18),
-                                    borderRadius: BorderRadius.circular(2),
+                                    borderRadius: rounded(2),
                                   ),
                                 ),
                               ),
-                              const SizedBox(height: 18),
+                              const Gap(18),
                               ...widget.children,
                             ],
                           ),

@@ -2,7 +2,7 @@
 // its end, what a step and a chapter end on, the subject's or the skill's
 // own page it stands on, and the list of every one.
 //
-//   OUT=/some/dir WHO=economics,skill.money STATE=start,mid,end \
+//   OUT=/some/dir WHO=economics,skill.money STATE=start,first,mid,end \
 //     ONLY=view,step,check,poor,page,every PAPER=true PLUS=true TONGUE=it \
 //     TALL=1900 WIDE=390 DPR=3 OPEN=<chapter ids> TAP=<keys> \
 //     flutter test tool/path_shots.dart --update-goldens
@@ -90,10 +90,15 @@ void main() {
     }
   });
 
-  /// How far the reader of the picture is: at the start, one chapter and a
-  /// half on, or at the end of the path.
+  /// How far the reader of the picture is: at the start, past the first step
+  /// alone, one chapter and a half on, or at the end of the path.
   Future<void> walk(AppState app, LearnPath path, String state) async {
     if (state == 'start') return;
+    if (state == 'first') {
+      final CardsStep first = path.steps.whereType<CardsStep>().first;
+      app.seenIds.addAll(first.cards.map((p) => p.id));
+      return;
+    }
     for (final (int i, PathChapter c) in path.chapters.indexed) {
       if (state == 'mid' && i > 1) break;
       for (final (int n, PathStep s) in c.steps.indexed) {
@@ -108,6 +113,12 @@ void main() {
             }
           case CheckStep():
             await app.markPaths({'check:${s.id}': '4/5'});
+          case ActStep():
+            final int of = s.act.count;
+            await app.markPaths({
+              'done:${s.id}': '1',
+              if (s.act.scored) s.id: '${of - 1}/$of',
+            });
         }
       }
     }
@@ -124,7 +135,12 @@ void main() {
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     tester.view
       ..physicalSize = Size(wide * 1.0, tall * 1.0) * dpr.toDouble()
-      ..devicePixelRatio = dpr.toDouble();
+      ..devicePixelRatio = dpr.toDouble()
+      // A sheet over the page keeps clear of the same bars.
+      ..padding = FakeViewPadding(
+        top: (tall < 700 ? 20.0 : 47.0) * dpr,
+        bottom: (tall < 700 ? 0.0 : 34.0) * dpr,
+      );
     addTearDown(tester.view.reset);
     // The shadows as a phone draws them: off, they are hard grey shapes.
     debugDisableShadows = false;
@@ -172,8 +188,10 @@ void main() {
     }
     // Then anything else by its key, one after the other: a step of the
     // chapter that is open.
-    for (final String k
-        in _asked('TAP', '').split(',').where((k) => k.isNotEmpty)) {
+    for (final String k in _asked(
+      'TAP',
+      '',
+    ).split(',').where((k) => k.isNotEmpty)) {
       final Finder at = find.byKey(ValueKey(k));
       if (at.evaluate().isEmpty) continue;
       await tester.tap(at);

@@ -15,8 +15,14 @@ final Map<String, BookSharpen> kBookSharpen = {
   for (final BookSharpen b in _all) b.book: b,
 };
 
+/// The server's layer for a book (`sharpen.json` in its folder under
+/// remote/books/), over the build's or for a book that has none; null as
+/// built. Set by RemoteBooks (lib/remote/remote_books.dart).
+BookSharpen? Function(String book) sharpenElsewhere = (_) => null;
+
 /// The layer for [book], if it has one.
-BookSharpen? sharpenOf(String book) => kBookSharpen[book];
+BookSharpen? sharpenOf(String book) =>
+    sharpenElsewhere(book) ?? kBookSharpen[book];
 
 const List<BookSharpen> _all = [
   // Morgan Housel, The Psychology of Money (2020). Eight parts.

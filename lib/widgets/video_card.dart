@@ -163,7 +163,7 @@ class _Frame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(corner),
+    borderRadius: rounded(corner),
     child: ColoredBox(
       color: Color(card.ground),
       child: LayoutBuilder(
@@ -176,7 +176,7 @@ class _Frame extends StatelessWidget {
               Positioned.fromRect(
                 rect: at,
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(filmCorner),
+                  borderRadius: rounded(filmCorner),
                   child: Image.asset(
                     card.posterFor(language),
                     fit: BoxFit.cover,
@@ -293,7 +293,7 @@ class _Clock extends StatelessWidget {
   Widget build(BuildContext context) => _Chip(
     children: [
       const Icon(Icons.play_arrow_rounded, size: 17, color: Colors.white),
-      const SizedBox(width: 3),
+      const Gap.across(3),
       Text(
         filmClock(card.length),
         style: AppText.label(
@@ -383,10 +383,10 @@ class _Chip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.fromLTRB(8, 5, 11, 5),
+    padding: margins(context, const EdgeInsets.fromLTRB(8, 5, 11, 5)),
     decoration: BoxDecoration(
       color: _filmInk.withValues(alpha: 0.86),
-      borderRadius: BorderRadius.circular(99),
+      borderRadius: rounded(99),
     ),
     child: Row(mainAxisSize: MainAxisSize.min, children: children),
   );
@@ -407,7 +407,7 @@ Future<void> openVideoCard(
     'language': card.languageFor(language),
   });
   return Navigator.of(context).push(
-    PageRouteBuilder<void>(
+    AstuteRouteBuilder<void>(
       opaque: false,
       transitionDuration: const Duration(milliseconds: 420),
       reverseTransitionDuration: const Duration(milliseconds: 340),
@@ -425,7 +425,7 @@ Future<void> openVideoCard(
 typedef FilmPlayerMaker = VideoPlayerController Function(Uri film);
 
 /// The card on the whole screen.
-class VideoCardScreen extends StatefulWidget {
+class VideoCardScreen extends StatefulWidget implements NamedScreen {
   const VideoCardScreen({
     super.key,
     required this.card,
@@ -453,6 +453,9 @@ class VideoCardScreen extends StatefulWidget {
         film,
         videoPlayerOptions: VideoPlayerOptions(mixWithOthers: true),
       );
+
+  @override
+  String get screenName => 'video card';
 
   @override
   State<VideoCardScreen> createState() => _VideoCardScreenState();
@@ -803,7 +806,7 @@ class _VideoCardScreenState extends State<VideoCardScreen>
                     child: Transform.scale(
                       scale: scale,
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(round),
+                        borderRadius: rounded(round),
                         child: Stack(
                           fit: StackFit.expand,
                           children: [
@@ -828,7 +831,7 @@ class _VideoCardScreenState extends State<VideoCardScreen>
                                   opacity: late,
                                   child: ClipRRect(
                                     key: const ValueKey('video-film'),
-                                    borderRadius: BorderRadius.circular(
+                                    borderRadius: rounded(
                                       across ? 0 : _filmCorner,
                                     ),
                                     child: VideoPlayer(player),
@@ -878,7 +881,7 @@ class _VideoCardScreenState extends State<VideoCardScreen>
                                         ),
                                       ),
                                     ),
-                                    const SizedBox(width: 14),
+                                    const Gap.across(14),
                                     GlassRound(
                                       symbol: GlassRound.close,
                                       label: l.closeLabel,
@@ -945,7 +948,7 @@ class _RunBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(2),
+    borderRadius: rounded(2),
     child: SizedBox(
       height: 3,
       child: LayoutBuilder(
@@ -1017,14 +1020,17 @@ class _Over extends StatelessWidget {
           return Stack(
             children: [
               atFoot(
-                Padding(
+                Pad(
                   padding: EdgeInsets.fromLTRB(28 * k, 0, 28 * k, 8),
                   child: Container(
                     key: const ValueKey('video-offline'),
-                    padding: const EdgeInsets.fromLTRB(16, 11, 16, 12),
+                    padding: margins(
+                      context,
+                      const EdgeInsets.fromLTRB(16, 11, 16, 12),
+                    ),
                     decoration: BoxDecoration(
                       color: _filmInk.withValues(alpha: 0.9),
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: rounded(18),
                     ),
                     child: Text(
                       l.videoOffline,
@@ -1051,7 +1057,7 @@ class _Over extends StatelessWidget {
                   behavior: HitTestBehavior.opaque,
                   onTap: onAgain,
                   // A finger's room round the chip.
-                  child: Padding(
+                  child: Pad(
                     padding: const EdgeInsets.all(8),
                     child: _Chip(
                       children: [
@@ -1060,7 +1066,7 @@ class _Over extends StatelessWidget {
                           size: 18,
                           color: Colors.white,
                         ),
-                        const SizedBox(width: 6),
+                        const Gap.across(6),
                         Text(
                           l.videoWatchAgain,
                           style: AppText.body(

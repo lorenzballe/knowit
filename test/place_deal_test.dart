@@ -303,8 +303,11 @@ void main() {
       final Set<String> handed = {
         data['cardId'] as String,
         ...(data['aheadId'] as Map<String, String>).values,
-        for (final String key in ['fiveJson', 'fiveTomorrowJson'])
-          for (final Object? c in jsonDecode(data[key] as String) as List)
+        for (final String day in [
+          data['fiveJson'] as String,
+          ...(data['fiveAhead'] as Map<String, String>).values,
+        ])
+          for (final Object? c in jsonDecode(day) as List)
             (c as Map)['id'] as String,
         for (final String day in (data['shelf'] as Map<String, String>).values)
           for (final Object? c in jsonDecode(day) as List)

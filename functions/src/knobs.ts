@@ -36,6 +36,7 @@ import {
 } from './limits.js';
 import { BEST_WEIGHT, DRAWN_WEIGHT, GOOD_WEIGHT, RULES } from './deal.js';
 import { TASTE_POWER } from './profile.js';
+import { type SayKeys, sayKeysOf } from './says.js';
 
 /** A number the server tunes by: what it keeps without a document, and the range a document may set. */
 export interface Tunable {
@@ -130,12 +131,20 @@ export class Knobs {
   private constructor(
     private readonly numbers: ReadonlyMap<string, number>,
     private readonly switches: ReadonlyMap<string, boolean>,
+    /** What the document asks readers to answer in front of everybody, by key (says.ts). */
+    readonly says: SayKeys,
+    /**
+     * How many parts of any book everybody hears: the app's own number of
+     * the parts everybody reads (`books.freeParts`, lib/data/books.dart),
+     * followed here, so that raising it is one number and not two.
+     */
+    readonly freeParts: number,
     /** The document's own name (its hash), or null for none. */
     readonly hash: string | null,
   ) {}
 
   /** Every knob as declared here: no document at all. */
-  static readonly built = new Knobs(new Map(), new Map(), null);
+  static readonly built = new Knobs(new Map(), new Map(), new Map(), 1, null);
 
   number(name: TunableName): number {
     return this.numbers.get(name) ?? TUNABLES[name].default;
@@ -169,7 +178,9 @@ export class Knobs {
         switches.set(name, (v as { on: boolean }).on);
       }
     }
-    return new Knobs(numbers, switches, typeof d.hash === 'string' ? d.hash : null);
+    const parts = tunables['books.freeParts'];
+    const freeParts = whole(parts) && parts >= 1 && parts <= 8 ? parts : 1;
+    return new Knobs(numbers, switches, sayKeysOf(doc), freeParts, typeof d.hash === 'string' ? d.hash : null);
   }
 }
 

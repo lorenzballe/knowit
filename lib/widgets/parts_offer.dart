@@ -67,7 +67,7 @@ class _PartsOfferCardState extends State<PartsOfferCard> {
     final AppState app = widget.app;
     unawaited(app.notedPartsOfferAnswered(chose: true));
     await navigator.push(
-      MaterialPageRoute<void>(
+      AstuteRoute<void>(
         builder: (route) => GenresScreen(
           app: app,
           onBack: () => Navigator.of(route).pop(),
@@ -93,7 +93,7 @@ class _PartsOfferCardState extends State<PartsOfferCard> {
       curve: Curves.easeOutCubic,
       alignment: Alignment.topCenter,
       child: shown
-          ? Padding(padding: widget.padding, child: _card(context))
+          ? Pad(padding: widget.padding, child: _card(context))
           : const SizedBox(width: double.infinity),
     );
   }
@@ -106,7 +106,7 @@ class _PartsOfferCardState extends State<PartsOfferCard> {
     return Material(
       key: const ValueKey('parts-offer'),
       color: p.surfaceRaised,
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: rounded(20),
       clipBehavior: Clip.antiAlias,
       child: MediaQuery.withClampedTextScaling(
         maxScaleFactor: 1.5,
@@ -116,7 +116,7 @@ class _PartsOfferCardState extends State<PartsOfferCard> {
               child: InkWell(
                 key: const ValueKey('parts-offer-choose'),
                 onTap: _choose,
-                child: Padding(
+                child: Pad(
                   padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
                   child: Text(
                     l.partsOfferRow,

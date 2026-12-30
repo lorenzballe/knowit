@@ -504,7 +504,7 @@ class _Place extends StatelessWidget {
               color: ink,
             ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
           ),
-          const SizedBox(width: 10),
+          const Gap.across(10),
           GameVerdictBadge(right: ok),
         ],
       );
@@ -729,7 +729,7 @@ class _WhatYearPlayState extends State<_WhatYearPlay> {
               ),
             ),
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           // The year: what the dial says — and once locked, the answer
           // beside what was said and the points, each told once.
           if (_told) ...[
@@ -761,7 +761,7 @@ class _WhatYearPlayState extends State<_WhatYearPlay> {
                 ],
               ),
             ),
-            const SizedBox(height: 6),
+            const Gap(6),
             Text(
               off == 0 ? l.whatYearExactly : l.whatYearOff(off),
               key: const ValueKey('what-year-off'),
@@ -775,7 +775,7 @@ class _WhatYearPlayState extends State<_WhatYearPlay> {
             ),
           ] else ...[
             GameLabel(l.whatYearYours),
-            const SizedBox(height: 2),
+            const Gap(2),
             Text(
               '$shownYear',
               key: const ValueKey('what-year-year'),
@@ -789,7 +789,7 @@ class _WhatYearPlayState extends State<_WhatYearPlay> {
               ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
             ),
           ],
-          const SizedBox(height: 10),
+          const Gap(10),
           YearDial(
             key: const ValueKey('what-year-dial'),
             value: shownYear,
@@ -798,11 +798,11 @@ class _WhatYearPlayState extends State<_WhatYearPlay> {
             answer: _told ? line.year : null,
             onChanged: _told ? null : _set,
           ),
-          const SizedBox(height: 10),
+          const Gap(10),
           Row(
             children: [
               for (final int by in const [-10, -1, 1, 10]) ...[
-                if (by != -10) const SizedBox(width: 8),
+                if (by != -10) const Gap.across(8),
                 Expanded(
                   child: GameOption(
                     key: ValueKey('what-year-step-$by'),
@@ -944,7 +944,7 @@ class _YearDialState extends State<YearDial>
           height: 68,
           decoration: BoxDecoration(
             color: p.ink.withValues(alpha: p.isDark ? 0.08 : 0.05),
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: rounded(14),
           ),
           clipBehavior: Clip.antiAlias,
           child: CustomPaint(
@@ -1265,7 +1265,7 @@ class _BeforeAfterPlayState extends State<_BeforeAfterPlay> {
                 child: MomentWords(line: above, min: 13, max: 24),
               ),
             ),
-            const SizedBox(height: 14),
+            const Gap(14),
             Expanded(
               flex: 6,
               child: SubjectCard(
@@ -1288,7 +1288,7 @@ class _BeforeAfterPlayState extends State<_BeforeAfterPlay> {
               onTap: _told ? null : () => _say(false),
             ),
           ),
-          const SizedBox(width: 12),
+          const Gap.across(12),
           Expanded(
             child: GameButton.plain(
               key: const ValueKey('before-after-after'),

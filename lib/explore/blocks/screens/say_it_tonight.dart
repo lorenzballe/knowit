@@ -133,7 +133,7 @@ class _Say extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (first != null)
-            Padding(
+            Pad(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: _Tonight(
                 pill: first,
@@ -145,14 +145,17 @@ class _Say extends StatelessWidget {
               ),
             ),
           if (row.isNotEmpty) ...[
-            const SizedBox(height: 6),
+            const Gap(6),
             SizedBox(
               height: 212 + 11 + 8 + _grow(context),
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.fromLTRB(20, 6, 20, 2),
+                padding: margins(
+                  context,
+                  const EdgeInsets.fromLTRB(20, 6, 20, 2),
+                ),
                 itemCount: row.length,
-                separatorBuilder: (_, _) => const SizedBox(width: 10),
+                separatorBuilder: (_, _) => const Gap.across(10),
                 itemBuilder: (context, i) {
                   host.seen(section, row[i]);
                   return _Line(
@@ -167,7 +170,7 @@ class _Say extends StatelessWidget {
             ),
           ],
           if (styleOn(section, 'counter')) ...[
-            const SizedBox(height: 4),
+            const Gap(4),
             ScreenPanel(
               padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
               radius: 20,
@@ -193,7 +196,7 @@ class _Say extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 14),
+                  const Gap.across(14),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -207,7 +210,7 @@ class _Say extends StatelessWidget {
                             color: p.ink,
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        const Gap(4),
                         Text(
                           l.screensSayCounts,
                           style: AppText.body(
@@ -384,7 +387,7 @@ class _Tonight extends StatelessWidget {
                   ),
                 ),
               ),
-              Padding(
+              Pad(
                 padding: const EdgeInsets.all(20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -401,7 +404,7 @@ class _Tonight extends StatelessWidget {
                                 '${l.screensSayTonight} · '
                                 '${l.subjectOf(pill.topic)}',
                           ),
-                          const SizedBox(height: 14),
+                          const Gap(14),
                           Text(
                             claimOf(pill),
                             style: AppText.display(
@@ -412,7 +415,7 @@ class _Tonight extends StatelessWidget {
                               color: pill.ink,
                             ),
                           ),
-                          const SizedBox(height: 14),
+                          const Gap(14),
                           Text(
                             reasonOf(pill),
                             style: AppText.body(
@@ -425,7 +428,7 @@ class _Tonight extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    const Gap(10),
                     Wrap(
                       spacing: 8,
                       runSpacing: 4,
@@ -486,7 +489,7 @@ class _Line extends StatelessWidget {
         children: [
           Container(
             height: height,
-            padding: const EdgeInsets.all(16),
+            padding: margins(context, const EdgeInsets.all(16)),
             decoration: cardFace(context, pill.color, radius: 22).copyWith(
               borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(22),
@@ -506,7 +509,7 @@ class _Line extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         FaceHead(pill: pill),
-                        const SizedBox(height: 10),
+                        const Gap(10),
                         Expanded(
                           child: ScaledText(
                             text: claimOf(pill),
@@ -526,7 +529,7 @@ class _Line extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 8),
+                const Gap(8),
                 _SaidButton(pill: pill, said: said, onTap: onSaid, small: true),
               ],
             ),

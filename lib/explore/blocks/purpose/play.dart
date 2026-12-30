@@ -149,7 +149,7 @@ class TrickTile extends StatelessWidget {
       child: Container(
         width: size.width,
         height: size.height,
-        padding: const EdgeInsets.all(18),
+        padding: margins(context, const EdgeInsets.all(18)),
         decoration: cardFace(context, p.color, radius: 22),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -159,7 +159,7 @@ class TrickTile extends StatelessWidget {
               trailing: read ? ReadMark(pill: p) : null,
             ),
             Expanded(
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.only(top: 14, bottom: 14),
                 child: CardQuestion(
                   text: p.question,
@@ -179,10 +179,10 @@ class TrickTile extends StatelessWidget {
                 faded: done && m != p.principle && m.name != picked,
                 onTap: done ? null : () => onPick(m),
               ),
-              if (m != options.last) const SizedBox(height: 6),
+              if (m != options.last) const Gap(6),
             ],
             if (done) ...[
-              const SizedBox(height: 12),
+              const Gap(12),
               Text(
                 picked == p.principle.name
                     ? l.tfRight
@@ -241,11 +241,14 @@ class _Option extends StatelessWidget {
             // 38 high as the canvas draws it; a move's name too long for
             // one line, at a larger text size, takes two.
             constraints: const BoxConstraints(minHeight: 38),
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+            ),
             alignment: Alignment.centerLeft,
             decoration: BoxDecoration(
               color: right ? p.ink : fillOn(p),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: rounded(12),
             ),
             child: Row(
               children: [
@@ -417,10 +420,10 @@ class PlayedBox extends StatelessWidget {
     final Palette pal = context.p;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
-      padding: const EdgeInsets.all(18),
+      padding: margins(context, const EdgeInsets.all(18)),
       decoration: BoxDecoration(
         color: pal.ink.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: rounded(22),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -435,20 +438,20 @@ class PlayedBox extends StatelessWidget {
               color: pal.ink,
             ),
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           IntrinsicHeight(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (int i = 0; i < stats.length; i++) ...[
-                  if (i > 0) const SizedBox(width: 8),
+                  if (i > 0) const Gap.across(8),
                   Expanded(
                     child: Container(
                       key: ValueKey('played-$i'),
-                      padding: const EdgeInsets.all(12),
+                      padding: margins(context, const EdgeInsets.all(12)),
                       decoration: BoxDecoration(
                         color: pal.ink.withValues(alpha: 0.06),
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: rounded(14),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -466,7 +469,7 @@ class PlayedBox extends StatelessWidget {
                               color: pal.ink,
                             ),
                           ),
-                          const SizedBox(height: 6),
+                          const Gap(6),
                           Text(
                             stats[i].$2,
                             style: AppText.body(
@@ -484,7 +487,7 @@ class PlayedBox extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           Text(
             footer,
             style: AppText.body(

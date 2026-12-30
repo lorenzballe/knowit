@@ -133,7 +133,7 @@ Future<String?> showReminderAsk(BuildContext context, AppState app) {
     useSafeArea: true,
     backgroundColor: Colors.transparent,
     barrierColor: const Color(0x8C141416),
-    builder: (_) => ReminderAsk(app: app),
+    builder: dressed('sheet reminder ask', (_) => ReminderAsk(app: app)),
   );
 }
 
@@ -267,9 +267,12 @@ class _ReminderAskState extends State<ReminderAsk> {
         color: p.surface,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
       ),
-      padding: EdgeInsets.only(
-        top: 12,
-        bottom: MediaQuery.paddingOf(context).bottom + 14,
+      padding: margins(
+        context,
+        EdgeInsets.only(
+          top: 12,
+          bottom: MediaQuery.paddingOf(context).bottom + 14,
+        ),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -281,11 +284,11 @@ class _ReminderAskState extends State<ReminderAsk> {
               height: 4,
               decoration: BoxDecoration(
                 color: p.inkMuted.withValues(alpha: 0.35),
-                borderRadius: BorderRadius.circular(9),
+                borderRadius: rounded(9),
               ),
             ),
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           // Everything above the answers scrolls, the answers stay: on the
           // smallest phone at the largest text the sheet is taller than the
           // screen, and "Remind me" is never the part that is out of view.
@@ -295,7 +298,10 @@ class _ReminderAskState extends State<ReminderAsk> {
                 SingleChildScrollView(
                   // The sides inside the scrolling, so that the light under
                   // the ground and under a tile is not cut at the gutter.
-                  padding: const EdgeInsets.fromLTRB(18, 4, 18, 20),
+                  padding: margins(
+                    context,
+                    const EdgeInsets.fromLTRB(18, 4, 18, 20),
+                  ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -306,7 +312,7 @@ class _ReminderAskState extends State<ReminderAsk> {
                         title: l.nudgeTitle,
                         question: _questionAt(_at),
                       ),
-                      const SizedBox(height: 24),
+                      const Gap(24),
                       Semantics(
                         header: true,
                         child: Text(
@@ -320,7 +326,7 @@ class _ReminderAskState extends State<ReminderAsk> {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 6),
+                      const Gap(6),
                       Text(
                         l.reminderAskLine,
                         style: AppText.body(
@@ -333,7 +339,7 @@ class _ReminderAskState extends State<ReminderAsk> {
                       // charge, with a warning still to come for it
                       // (AppState.trialWarning).
                       if (widget.app.warnsBeforeTrialEnds) ...[
-                        const SizedBox(height: 6),
+                        const Gap(6),
                         Text(
                           l.reminderAskTrialLine,
                           key: const ValueKey('reminder-ask-trial'),
@@ -345,7 +351,7 @@ class _ReminderAskState extends State<ReminderAsk> {
                           ),
                         ),
                       ],
-                      const SizedBox(height: 16),
+                      const Gap(16),
                       ReminderTiles(choices: choices),
                     ],
                   ),
@@ -372,7 +378,7 @@ class _ReminderAskState extends State<ReminderAsk> {
               ],
             ),
           ),
-          Padding(
+          Pad(
             padding: const EdgeInsets.fromLTRB(18, 2, 18, 0),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -448,9 +454,9 @@ class ReminderPreview extends StatelessWidget {
           key: const ValueKey('reminder-preview'),
           duration: _turn,
           curve: Curves.easeOutCubic,
-          padding: const EdgeInsets.fromLTRB(12, 15, 12, 12),
+          padding: margins(context, const EdgeInsets.fromLTRB(12, 15, 12, 12)),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: rounded(28),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
@@ -470,12 +476,12 @@ class ReminderPreview extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Padding(
+              Pad(
                 padding: const EdgeInsets.symmetric(horizontal: 6),
                 child: Row(
                   children: [
                     Icon(moment.glyph, size: 17, color: on),
-                    const SizedBox(width: 8),
+                    const Gap.across(8),
                     Expanded(
                       child: Text(
                         l.everyDayAt(time).toUpperCase(),
@@ -492,7 +498,7 @@ class ReminderPreview extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 13),
+              const Gap(13),
               apple
                   ? _AppleNotification(
                       time: time,
@@ -533,9 +539,9 @@ class _AppleNotification extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(12, 11, 14, 12),
+      padding: margins(context, const EdgeInsets.fromLTRB(12, 11, 14, 12)),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: rounded(20),
         // Glass: the ground shows through, faintly, under a milk that is
         // thicker at the foot; the edge catches the light.
         gradient: LinearGradient(
@@ -561,7 +567,7 @@ class _AppleNotification extends StatelessWidget {
       child: Row(
         children: [
           const _AppIcon(size: 38, round: false),
-          const SizedBox(width: 10),
+          const Gap.across(10),
           Expanded(
             child: _NotificationWords(
               time: time,
@@ -593,10 +599,10 @@ class _AndroidNotification extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(14, 13, 16, 14),
+      padding: margins(context, const EdgeInsets.fromLTRB(14, 13, 16, 14)),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.95),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: rounded(24),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.10),
@@ -609,7 +615,7 @@ class _AndroidNotification extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const _AppIcon(size: 36, round: true),
-          const SizedBox(width: 12),
+          const Gap.across(12),
           Expanded(
             child: _NotificationWords(
               time: time,
@@ -643,7 +649,7 @@ class _AppIcon extends StatelessWidget {
               // A breath of shadow, so the cream icon of the day keeps its
               // edge on the milk of the glass.
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(size * 0.2),
+                borderRadius: rounded(size * 0.2),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.12),
@@ -721,7 +727,7 @@ class _NotificationWords extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         head,
-        SizedBox(height: apple ? 1 : 3),
+        Gap(apple ? 1 : 3),
         FitText(
           title,
           style: AppText.body(
@@ -982,7 +988,7 @@ class ReminderTile extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(c.name, style: nameStyle(nameSize).copyWith(color: p.ink)),
-        const SizedBox(height: 3),
+        const Gap(3),
         Text(
           time ?? pick,
           style: time == null
@@ -990,7 +996,7 @@ class ReminderTile extends StatelessWidget {
               : timeStyle.copyWith(color: p.ink.withValues(alpha: 0.62)),
         ),
         if (note != null) ...[
-          const SizedBox(height: 5),
+          const Gap(5),
           Text(
             note,
             style: noteStyle.copyWith(color: p.ink.withValues(alpha: 0.55)),
@@ -1009,10 +1015,10 @@ class ReminderTile extends StatelessWidget {
         onTap: c.onTap,
         child: AnimatedContainer(
           duration: _turn,
-          padding: EdgeInsets.all(inset - edge),
+          padding: margins(context, EdgeInsets.all(inset - edge)),
           decoration: BoxDecoration(
             color: p.surfaceRaised,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: rounded(20),
             border: Border.all(
               color: on ? tone : tone.withValues(alpha: p.isDark ? 0.34 : 0.4),
               width: edge,
@@ -1035,9 +1041,9 @@ class ReminderTile extends StatelessWidget {
               ? Row(
                   children: [
                     ReminderDisc(moment: c.moment, size: _disc),
-                    const SizedBox(width: 12),
+                    const Gap.across(12),
                     Expanded(child: words),
-                    const SizedBox(width: 10),
+                    const Gap.across(10),
                     ring,
                   ],
                 )
@@ -1052,7 +1058,7 @@ class ReminderTile extends StatelessWidget {
                         ring,
                       ],
                     ),
-                    const SizedBox(height: 12),
+                    const Gap(12),
                     words,
                   ],
                 ),

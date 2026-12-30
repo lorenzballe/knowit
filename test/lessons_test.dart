@@ -186,6 +186,29 @@ void main() {
     ]);
   });
 
+  testWidgets('the server can take the voice away (lessonAudio): the lesson '
+      'is read as before', (tester) async {
+    courseReader = await readyApp();
+    Remote.adopt(
+      RemoteConfig.parse(
+        jsonEncode({
+          'schema': 1,
+          'hash': 'no-voice',
+          'app': {
+            'flags': {'lessonAudio': false},
+          },
+        }),
+      ),
+    );
+    addTearDown(Remote.reset);
+    final Course c = kCourses.first;
+    await pump(tester, ReadingPage(course: c, at: 0));
+    expect(find.byKey(ValueKey('listen-${c.lessons.first.id}')), findsNothing);
+    expect(find.text(c.lessons.first.title), findsOneWidget);
+    expect(find.byKey(const ValueKey('lesson-done')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('a source tapped opens the page it names', (tester) async {
     courseReader = await readyApp();
     final List<String> opened = [];

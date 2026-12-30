@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The dark ground of a hard card that fills its widget: under the middle of
+     its ring (widget_ring), so that none of the dark shows outside it. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:inset="1dp">
+    <shape android:shape="rectangle">
+        <solid android:color="#FFFFFFFF" />
+        <corners android:radius="@dimen/widget_corner" />
+    </shape>
+</inset>

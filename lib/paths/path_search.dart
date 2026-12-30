@@ -185,6 +185,7 @@ List<PathFound> _foundFor(_Asked what, AppState app, AppLocalizations l) {
             path.genre.label,
           ],
           LessonsStep(:final course) => [course.title],
+          ActStep() => [step.inLanguage(language).title, step.act.title],
           _ => const [],
         };
         if (names.isNotEmpty) {
@@ -617,10 +618,7 @@ class FoundRow extends StatelessWidget {
         width: wide,
         height: wide * 1.28,
         alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: colour,
-          borderRadius: BorderRadius.circular(12),
-        ),
+        decoration: BoxDecoration(color: colour, borderRadius: rounded(12)),
         child: mark,
       );
 
@@ -632,12 +630,12 @@ class FoundRow extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.only(bottom: 14),
           child: Row(
             children: [
               picture,
-              const SizedBox(width: 14),
+              const Gap.across(14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -652,7 +650,7 @@ class FoundRow extends StatelessWidget {
                       ),
                     ),
                     if (line.isNotEmpty) ...[
-                      const SizedBox(height: 2),
+                      const Gap(2),
                       Text(
                         line,
                         maxLines: 2,
@@ -667,7 +665,7 @@ class FoundRow extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
+              const Gap.across(8),
               Icon(Icons.chevron_right_rounded, color: p.inkMuted),
             ],
           ),

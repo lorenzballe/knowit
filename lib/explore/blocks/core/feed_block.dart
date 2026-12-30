@@ -61,6 +61,7 @@ import 'chapter_head.dart';
 import 'feed_cap.dart';
 import 'layout.dart';
 import 'shelves.dart';
+import '../../../widgets/dress.dart' show Pad;
 
 /// The shapes a band of the feed takes.
 enum FeedShape {
@@ -1145,7 +1146,7 @@ class _FeedChapter extends StatelessWidget {
   final String? line;
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) => Pad(
     padding: const EdgeInsets.only(bottom: 18),
     child: ChapterHead(title: title, line: line),
   );
@@ -1291,7 +1292,7 @@ class FeedBand extends StatelessWidget {
     for (final Pill pill in band.cards) {
       host.seen(section, pill);
     }
-    return Padding(
+    return Pad(
       padding: EdgeInsets.fromLTRB(20, index == 0 ? 0 : kFeedSpacing, 20, 0),
       child: SizedBox(
         height: band.height,

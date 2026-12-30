@@ -26,6 +26,7 @@ import 'package:astuto/explore/blocks/core/books_block.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/models/book_sharpen.dart';
 import 'package:astuto/models/book_summary.dart';
+import 'package:astuto/remote/remote.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/theme.dart';
 
@@ -144,6 +145,168 @@ void main() {
     test('something unreadable is let go', () async {
       final SharpenShelf s = await shelf({'knowit.sharpen': '{not json'});
       expect(s.takeaways, isEmpty);
+    });
+  });
+
+  group('as the server sets it', () {
+    tearDown(() {
+      Remote.reset();
+      sharpenElsewhere = (_) => null;
+    });
+
+    void off(List<String> flags) => Remote.adopt(
+      RemoteConfig.parse(
+        jsonEncode({
+          'schema': 1,
+          'hash': 'off-${flags.join('-')}',
+          'app': {
+            'flags': {for (final String f in flags) f: false},
+          },
+        }),
+      ),
+    );
+
+    testWidgets('each of the three can go, and leaves no hole; what was kept '
+        'stays (books.check, books.exercise, books.takeaway)', (tester) async {
+      const String b = 'the-psychology-of-money';
+      final AppState app = await readyApp();
+      await app.sharpen.finish(b, app.today.subtract(const Duration(days: 3)));
+      await app.sharpen.keepTakeaway(b, 'Enough is a number.', app.today);
+      Future<void> show() async {
+        await tester.pumpWidget(
+          _frame(
+            Scaffold(
+              body: ListView(
+                key: UniqueKey(),
+                children: [
+                  ChapterCheck(app: app, book: b, part: 0),
+                  ExerciseCard(app: app, book: b),
+                  TakeawayCard(app: app, book: b),
+                  BookReviewCard(app: app, titleOf: bookTitleOf),
+                  TakeawaysBox(app: app, titleOf: bookTitleOf),
+                ],
+              ),
+            ),
+          ),
+        );
+      }
+
+      tester.view.physicalSize = const Size(420, 4000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      Finder key(String k) => find.byKey(ValueKey(k));
+      // A card gone takes no room: a list leaves one of no height out of
+      // what it shows.
+      Finder one(Type card) => find.byType(card, skipOffstage: false);
+      await show();
+      for (final String k in [
+        'sharpen-check-0',
+        'sharpen-exercise',
+        'sharpen-takeaway-kept',
+        'sharpen-review',
+      ]) {
+        expect(key(k), findsOneWidget, reason: k);
+      }
+
+      off(['books.check']);
+      await show();
+      expect(key('sharpen-check-0'), findsNothing);
+      expect(key('sharpen-review'), findsNothing);
+      expect(bookReviewsDue(app), isEmpty);
+      expect(tester.getSize(one(ChapterCheck)).height, 0);
+      expect(key('sharpen-exercise'), findsOneWidget);
+
+      off(['books.exercise', 'books.takeaway']);
+      await show();
+      expect(key('sharpen-check-0'), findsOneWidget);
+      expect(tester.getSize(one(ExerciseCard)).height, 0);
+      expect(tester.getSize(one(TakeawayCard)).height, 0);
+      // The line kept is the reader's: still on their profile.
+      expect(find.text('“Enough is a number.”'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    test('its questions: what it writes stands, what it leaves out is the '
+        'build\'s, and a question it cannot take whole is passed over', () {
+      const String b = 'the-psychology-of-money';
+      final BookSharpen built = kBookSharpen[b]!;
+      Map<String, Object?> question(String prompt, {int right = 0}) => {
+        'prompt': prompt,
+        'options': [
+          for (int i = 0; i < 3; i++)
+            {
+              'text': 'Answer $i',
+              'why': 'The reason of answer $i.',
+              if (i == right) 'right': true,
+            },
+        ],
+      };
+      final BookSharpen read = BookSharpen.read(b, {
+        'checks': [question('First?', right: 2), question('Second?')],
+        'takeaways': ['One line.', 'Another.'],
+        // No right answer among them: not taken.
+        'reviews': [question('Third?', right: 9)],
+        'exercise': {'title': 'No steps'},
+      }, built: built)!;
+      expect(read.checks.map((q) => q.prompt), ['First?', 'Second?']);
+      expect(read.checks.first.right, 2);
+      expect(read.checkAfter(5), isNull);
+      expect(read.takeaways, ['One line.', 'Another.']);
+      expect(read.reviews, built.reviews);
+      expect(read.exercise, built.exercise);
+      // Nothing it can take: the build's; and none for a book with none.
+      expect(BookSharpen.read(b, {'checks': 7}, built: built), built);
+      expect(BookSharpen.read('new-book', 'words'), isNull);
+    });
+
+    test('an answer kept to a question since written with fewer gives way to '
+        'a new one', () async {
+      SharedPreferences.setMockInitialValues({});
+      final SharpenShelf s = SharpenShelf()
+        ..restore(await SharedPreferences.getInstance());
+      await s.answer('b', 0, 3, of: 4);
+      await s.answer('b', 0, 1, of: 4);
+      expect(s.of('b').answers, {0: 3});
+      await s.answer('b', 0, 1, of: 2);
+      expect(s.of('b').answers, {0: 1});
+    });
+
+    testWidgets('a book with none asks as the server writes it', (
+      tester,
+    ) async {
+      const String b = 'sapiens';
+      final AppState app = await readyApp();
+      expect(sharpenOf(b), isNull);
+      sharpenElsewhere = (id) => id != b
+          ? null
+          : BookSharpen.read(b, {
+              'exercise': {
+                'title': 'Ask one farmer',
+                'steps': ['Find one.', 'Ask.'],
+              },
+            });
+      await tester.pumpWidget(
+        _frame(
+          Scaffold(
+            body: ListView(
+              children: [
+                ChapterCheck(app: app, book: b, part: 0),
+                ExerciseCard(app: app, book: b),
+                TakeawayCard(app: app, book: b),
+              ],
+            ),
+          ),
+        ),
+      );
+      expect(find.text('Ask one farmer'), findsOneWidget);
+      for (final Type none in [ChapterCheck, TakeawayCard]) {
+        expect(
+          tester.getSize(find.byType(none, skipOffstage: false)).height,
+          0,
+          reason: '$none',
+        );
+      }
+      expect(tester.takeException(), isNull);
     });
   });
 

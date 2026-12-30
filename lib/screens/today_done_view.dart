@@ -44,7 +44,9 @@ import '../widgets/subject_icon.dart';
 import '../widgets/web/card_thumb.dart';
 import '../l10n/dates.dart';
 import '../remote/knobs.dart';
+import '../remote/remote_screens.dart' show LooksRemote;
 import '../widgets/remote_message.dart';
+import '../widgets/balanced_text.dart' show countsHeld;
 
 /// The Today tab once the five are done, from artboard 66a.
 ///
@@ -116,12 +118,13 @@ enum DoneHead {
 
   /// The day's name in the middle and its date under it, as a phone's
   /// photos name the day of the one in front; the day sent at the end of
-  /// the row. Only the camera draws it now.
+  /// the row.
   masthead,
 }
 
 /// The head the app ships: [DoneHead.none], no row over the shelf, so the
-/// card is bigger; the owner's choice on 29 November 2026.
+/// card is bigger; the owner's choice on 29 November 2026. The server can
+/// pick another (`looks`, `doneHead`).
 const DoneHead kDoneHead = DoneHead.none;
 
 class TodayDoneView extends StatefulWidget {
@@ -351,10 +354,23 @@ class TodayDoneView extends StatefulWidget {
   @visibleForTesting
   static DoneHead? headForShots;
 
-  /// How the head is drawn: the camera's, when it asks for one; none while
-  /// the developer tools ask for the day without its top row; else
-  /// [kDoneHead].
-  static DoneHead get head => headForShots ?? kDoneHead;
+  /// How the head is drawn: the camera's, when it asks for one; the
+  /// server's (`looks`, `doneHead`); else [kDoneHead].
+  static DoneHead get head =>
+      headForShots ??
+      DoneHead.values.asNameMap()[LooksRemote.of('doneHead')] ??
+      kDoneHead;
+
+  /// What the finished day holds, from the top (`done.parts`): the day's
+  /// cards on their shelf with the dots under them, the line about
+  /// tomorrow, the way to Your journey with the share beside it, the
+  /// theme the week suggests more of, what the shelf asks ([ShelfAsk]) and
+  /// the server's message. The shelf is the page, so no list leaves it out.
+  static const RemoteParts kParts = RemoteParts(
+    'done.parts',
+    fallback: ['shelf', 'tomorrow', 'actions', 'suggestion', 'ask', 'message'],
+    always: ['shelf'],
+  );
 
   /// Where the finished day is sent from (DebugLooks.shareDay): as it
   /// ships, A, "See again" and the share's mark at the end of the row; B,
@@ -705,48 +721,69 @@ class _TodayDoneViewState extends State<TodayDoneView>
     final int count = _count(deck);
     final int at = widget.at.clamp(0, count - 1);
     final DoneHead head = TodayDoneView.head;
+    final List<String> parts = TodayDoneView.kParts.value;
+    // The cards rise into the empty slack under the status bar, so only
+    // where nothing stands between the two.
+    _clear = parts.first == 'shelf' && head == DoneHead.none;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ?_head(context, deck, head),
-        Expanded(child: _shelf(context, deck, at)),
-        _dots(deck, count, at, head),
-        // Close under the dots: they count the deck, but they read as
-        // belonging to whatever line they sit nearest, and that line is
-        // the one about tomorrow.
-        Padding(
-          padding: const EdgeInsets.fromLTRB(24, 6, 24, 0),
-          child: TomorrowLine(lead: _tomorrowsLead(app)),
-        ),
-        // The way on is the journey: where the day just went, on the
-        // ladder. Beside it, the day sent as five squares.
-        Padding(
-          padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
-          child: _Actions(app: app),
-        ),
-        // What the shelf asks, when it asks anything: the question about
-        // usage data, or Which parts, once. A card among the rest, never a
-        // sheet over them (lib/widgets/shelf_ask.dart).
-        // Once a week at most: the theme read to the end most, and whether
-        // to deal more of it (lib/widgets/less_more.dart).
-        WeeklySuggestion(
-          app: app,
-          padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
-        ),
-        ShelfAsk(app: app, padding: const EdgeInsets.fromLTRB(24, 14, 24, 0)),
-        // And a message from the server, when one is due on the finished
-        // day (lib/widgets/remote_message.dart): nothing otherwise.
-        RemoteMessageSlot(
-          app: app,
-          place: 'today',
-          padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
-        ),
+        for (final String part in parts)
+          if (part == 'shelf') ...[
+            ?_head(context, deck, head),
+            Expanded(child: _shelf(context, deck, at)),
+            _dots(deck, count, at, head),
+          ] else
+            _part(app, part),
         // What the canvas leaves between the last line and the tab bar.
-        const SizedBox(height: 16),
+        const Gap(16),
       ],
     );
   }
+
+  /// A part of the page by its name in [TodayDoneView.kParts], every one
+  /// but the shelf.
+  Widget _part(AppState app, String name) => switch (name) {
+    // Close under the dots: they count the deck, but they read as
+    // belonging to whatever line they sit nearest, and that line is the
+    // one about tomorrow.
+    'tomorrow' => Pad(
+      padding: const EdgeInsets.fromLTRB(24, 6, 24, 0),
+      child: TomorrowLine(lead: _tomorrowsLead(app)),
+    ),
+    // The way on is the journey: where the day just went, on the ladder.
+    // Beside it, the day sent as five squares.
+    'actions' => Pad(
+      padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
+      child: _Actions(app: app),
+    ),
+    // Once a week at most: the theme read to the end most, and whether to
+    // deal more of it (lib/widgets/less_more.dart).
+    'suggestion' => WeeklySuggestion(
+      app: app,
+      padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
+    ),
+    // What the shelf asks, when it asks anything: the question about usage
+    // data, or Which parts, once. A card among the rest, never a sheet over
+    // them (lib/widgets/shelf_ask.dart).
+    'ask' => ShelfAsk(
+      app: app,
+      padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
+    ),
+    // And a message from the server, when one is due on the finished day
+    // (lib/widgets/remote_message.dart): nothing otherwise.
+    'message' => RemoteMessageSlot(
+      app: app,
+      place: 'today',
+      padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
+    ),
+    _ => const SizedBox.shrink(),
+  };
+
+  /// Whether nothing stands over the shelf: neither a part the server put
+  /// there nor a head with a row of its own.
+  bool _clear = true;
 
   /// What stands over the shelf, as [head] draws it: never "five read",
   /// which the shelf under it says. "See again" is back beside the day
@@ -797,7 +834,7 @@ class _TodayDoneViewState extends State<TodayDoneView>
           spacing: -0.4,
           color: ink,
         );
-        return Padding(
+        return Pad(
           // Today's name, while the five are read, stands the deck's margin
           // and six in, under its row's top room; the day's stands there
           // too.
@@ -857,7 +894,7 @@ class _TodayDoneViewState extends State<TodayDoneView>
                                   ),
                                 ),
                         ),
-                        const SizedBox(width: 12),
+                        const Gap.across(12),
                         // "See again" as it ships (A); where it is tried
                         // away, the five again are Explore's alone.
                         if (again)
@@ -879,12 +916,12 @@ class _TodayDoneViewState extends State<TodayDoneView>
       case DoneHead.none:
         // Nothing over the shelf but, on the day there is one, the aside;
         // a little air, so the card does not meet the status bar.
-        return Padding(
+        return Pad(
           padding: const EdgeInsets.fromLTRB(24, 6, 24, 0),
           child: _Aside(text: aside, centred: true, quiet: widget.asideQuiet),
         );
       case DoneHead.masthead:
-        return Padding(
+        return Pad(
           padding: const EdgeInsets.fromLTRB(18, 3, 18, 0),
           child: Row(
             children: [
@@ -932,7 +969,7 @@ class _TodayDoneViewState extends State<TodayDoneView>
                         ],
                       ),
               ),
-              const SizedBox(width: 8),
+              const Gap.across(8),
               share,
             ],
           ),
@@ -963,7 +1000,7 @@ class _TodayDoneViewState extends State<TodayDoneView>
             TodayDoneView.kSeeAgain.on(widget.app.remoteHere));
     if (!TodayDoneView.shareMarkOn) return dots;
     final AppState app = widget.app;
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 18),
       child: LayoutBuilder(
         builder: (context, box) {
@@ -988,7 +1025,7 @@ class _TodayDoneViewState extends State<TodayDoneView>
               SizedBox(
                 width: end(compact),
                 child: again
-                    ? Padding(
+                    ? Pad(
                         padding: const EdgeInsetsDirectional.only(start: inset),
                         child: Align(
                           alignment: AlignmentDirectional.centerStart,
@@ -1057,7 +1094,9 @@ class _TodayDoneViewState extends State<TodayDoneView>
           final double rise = riseFor(
             MediaQueryData.fromView(View.of(context)).viewPadding.top,
           );
-          _rise = widget.heading?.aside == null
+          _rise = !_clear
+              ? 0
+              : widget.heading?.aside == null
               ? rise
               : (rise + TodayDoneView.kRiseOverHint.value) * quiet;
           final double room = math.max(
@@ -1425,7 +1464,7 @@ class _CardFace extends StatelessWidget {
     // 15 up from the foot, on a page 366 across, so "tap to flip" is level
     // with the save and share on every card.
     final double k = width / 366;
-    final Widget words = Padding(
+    final Widget words = Pad(
       padding: TodayDoneView.kWordsAlign.value == 1
           ? EdgeInsets.fromLTRB(
               TodayDoneView.kWordsMargin.value * s,
@@ -1474,7 +1513,7 @@ class _CardFace extends StatelessWidget {
             ? _decoration(p, s, ground)
             : _decoration(p, s, CardThumb.waitingColour(p), glowing: false),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(34 * s),
+          borderRadius: rounded(34 * s),
           child: Transform.scale(
             scale: fill * inset,
             alignment: Alignment.topCenter,
@@ -1602,7 +1641,7 @@ class _CardFace extends StatelessWidget {
     return BoxDecoration(
       color: colour,
       // The deck's corner, at the shelf's scale: one card, one shape.
-      borderRadius: BorderRadius.circular(34 * s),
+      borderRadius: rounded(34 * s),
       // Ringed, a hard card; grey, as the rest of its edge, while its
       // picture comes.
       border: ring == null || !glowing
@@ -1692,13 +1731,13 @@ class _CardFace extends StatelessWidget {
                       SizedBox(width: 8 * s),
                       // The deck's own chip, at the shelf's scale.
                       Container(
-                        padding: EdgeInsets.symmetric(
+                        padding: margins(context, EdgeInsets.symmetric(
                           horizontal: 7 * s,
                           vertical: 2.5 * s,
-                        ),
+                        )),
                         decoration: BoxDecoration(
                           color: pill.wash,
-                          borderRadius: BorderRadius.circular(999),
+                          borderRadius: rounded(999),
                         ),
                         child: Text(
                           chip,
@@ -2068,7 +2107,7 @@ class _Front extends StatelessWidget {
           final double room = box.maxHeight - lineHeight - 1 - 36 * s;
           return (
             _fit(
-              pill.question,
+              countsHeld(pill.question),
               (size) => base.merge(_question(size)),
               box.maxWidth,
               room,
@@ -2105,7 +2144,7 @@ class _Front extends StatelessWidget {
               mainAxisSize: foot ? MainAxisSize.max : MainAxisSize.min,
               children: [
                 Text(
-                  pill.question,
+                  countsHeld(pill.question),
                   maxLines: lines,
                   overflow: TextOverflow.ellipsis,
                   style: _question(size),
@@ -2306,7 +2345,7 @@ class _Back extends StatelessWidget {
     TextStyle base,
     TextScaler scaler,
   ) =>
-      _height(pill.question, _questionStyle(s), width, base, scaler) +
+      _height(countsHeld(pill.question), _questionStyle(s), width, base, scaler) +
       48 * s +
       _height(pill.answer, _answerStyle(s), width, base, scaler) +
       1 +
@@ -2378,7 +2417,7 @@ class _Back extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: fits ? MainAxisSize.max : MainAxisSize.min,
           children: [
-            Text(pill.question, style: _questionStyle(s)),
+            Text(countsHeld(pill.question), style: _questionStyle(s)),
             SizedBox(height: 16 * s),
             Text(pill.answer, style: answer),
             if (TodayDoneView.kWordsPlain.value == 1)
@@ -2393,13 +2432,13 @@ class _Back extends StatelessWidget {
               // The line to keep in its box, as a drawn card's page has it.
               Container(
                 width: double.infinity,
-                padding: EdgeInsets.symmetric(
+                padding: margins(context, EdgeInsets.symmetric(
                   horizontal: 16 * s,
                   vertical: 9.5 * s,
-                ),
+                )),
                 decoration: BoxDecoration(
                   color: pill.ink.withValues(alpha: 0.09),
-                  borderRadius: BorderRadius.circular(14 * s),
+                  borderRadius: rounded(14 * s),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -2660,7 +2699,7 @@ class _Dots extends StatelessWidget {
                                         faint,
                                       ),
                               ),
-                        borderRadius: BorderRadius.circular(9),
+                        borderRadius: rounded(9),
                       ),
                     ),
                   ),
@@ -2722,7 +2761,7 @@ class TomorrowLine extends StatelessWidget {
       children: [
         if (lead != null) ...[
           CardMark(pill: lead, size: 20, ink: tint),
-          const SizedBox(width: 12),
+          const Gap.across(12),
         ],
         Expanded(
           child: FitText(
@@ -2792,7 +2831,7 @@ class _JourneyButtonState extends State<_JourneyButton> {
             height: 52,
             decoration: BoxDecoration(
               color: context.p.inverse,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: rounded(18),
             ),
             alignment: Alignment.center,
             child: Row(
@@ -2810,7 +2849,7 @@ class _JourneyButtonState extends State<_JourneyButton> {
                     ),
                   ),
                 ),
-                const SizedBox(width: 9),
+                const Gap.across(9),
                 widget.locked
                     ? Icon(
                         Icons.lock_rounded,
@@ -2968,7 +3007,7 @@ class _SeeAgainButton extends StatelessWidget {
                   : const EdgeInsets.fromLTRB(9, 0, 12, 0),
               decoration: BoxDecoration(
                 color: ink.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(999),
+                borderRadius: rounded(999),
               ),
               child: compact
                   ? mark
@@ -2976,7 +3015,7 @@ class _SeeAgainButton extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         mark,
-                        const SizedBox(width: 3),
+                        const Gap.across(3),
                         Text(
                           l.todaySeeAgain,
                           maxLines: 1,

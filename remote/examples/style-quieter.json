@@ -1,0 +1,12 @@
+{"_": "The whole look, a little changed: a warmer paper by day, Art a touch lighter, body text a step larger, everything a tenth quicker, and one screen alone, Saved, with a larger title and more air. Copy any of it into remote/style.json. python3 tool/remote/look.py lists the screens and the sizes each is set in.",
+ "colours": {
+  "light": {"surface": "#F8F4EC", "line": "#E8E1D3"},
+  "dark": {"raised": "#151519"}
+ },
+ "subjects": {"art": {"colour": "#FF1FA9"}},
+ "letters": {"body": {"*": 1.04}},
+ "corners": {"22": 26},
+ "pace": 110,
+ "screens": {
+  "saved": {"letters": {"27": 38, "26": 32}, "gaps": {"24": 32}, "light": {"surface": "#FFFFFF"}}
+ }}

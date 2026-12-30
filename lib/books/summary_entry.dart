@@ -90,7 +90,7 @@ class SummaryBlock extends StatelessWidget {
           onTap: () => openSummary(context, app, book),
         ),
         if (underway && summary != null) ...[
-          const SizedBox(height: 10),
+          const Gap(10),
           Row(
             children: [
               Expanded(
@@ -99,7 +99,7 @@ class SummaryBlock extends StatelessWidget {
                   style: _meta(p),
                 ),
               ),
-              const SizedBox(width: 8),
+              const Gap.across(8),
               Text(
                 l.summaryMinutesLeft(
                   math.max(1, summary.minutesLeft(place.part, place.through)),
@@ -108,9 +108,9 @@ class SummaryBlock extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 6),
+          const Gap(6),
           ClipRRect(
-            borderRadius: BorderRadius.circular(2),
+            borderRadius: rounded(2),
             child: LinearProgressIndicator(
               key: const ValueKey('summary-progress'),
               value: summary.progress(place.part, place.through),
@@ -121,7 +121,7 @@ class SummaryBlock extends StatelessWidget {
           ),
         ],
         if (listen) ...[
-          const SizedBox(height: 10),
+          const Gap(10),
           SheetTonal(
             key: const ValueKey('summary-listen'),
             label: !_going(mine)
@@ -145,7 +145,7 @@ class SummaryBlock extends StatelessWidget {
           ),
         ],
         if (!whole) ...[
-          const SizedBox(height: 10),
+          const Gap(10),
           Text(
             l.summaryFreeNote,
             key: const ValueKey('summary-free-note'),
@@ -159,7 +159,7 @@ class SummaryBlock extends StatelessWidget {
           ),
         ],
         if (summary != null) ...[
-          const SizedBox(height: 28),
+          const Gap(28),
           Text(
             l.summaryTitle.toUpperCase(),
             style: AppText.body(
@@ -169,14 +169,14 @@ class SummaryBlock extends StatelessWidget {
               color: p.ink.withValues(alpha: 0.5),
             ),
           ),
-          const SizedBox(height: 8),
+          const Gap(8),
           for (int i = 0; i < summary.parts.length; i++)
             SummaryPartRow(
               key: ValueKey('summary-part-$i'),
               n: i + 1,
               title: summary.parts[i].title,
               read: place?.read.contains(i) ?? false,
-              locked: !whole && i > 0,
+              locked: !whole && i >= kBookFreeParts.value,
               lit: _going(mine) && mine!.at == i,
               onTap: () => _openPart(context, i, whole),
             ),
@@ -191,10 +191,10 @@ class SummaryBlock extends StatelessWidget {
     color: p.ink.withValues(alpha: 0.55),
   );
 
-  /// Opens the reader at part [i]; past the free one, through the plans and
+  /// Opens the reader at part [i]; past the free ones, through the plans and
   /// straight to it.
   void _openPart(BuildContext context, int i, bool whole) {
-    if (whole || i == 0) {
+    if (whole || i < kBookFreeParts.value) {
       openSummary(context, app, book, at: i);
       return;
     }
@@ -240,7 +240,10 @@ class SummaryBlock extends StatelessWidget {
     }
     if (!context.mounted) return;
     int at = place != null && place.underway ? place.part : 0;
-    if (at >= summary.parts.length || (!whole && at > 0)) at = 0;
+    if (at >= summary.parts.length ||
+        (!whole && at >= kBookFreeParts.value)) {
+      at = 0;
+    }
     unawaited(
       startBookAudio(
         context,
@@ -308,7 +311,7 @@ class SummaryPartRow extends StatelessWidget {
                       size: 13,
                       color: p.ink.withValues(alpha: 0.65),
                     ),
-                    const SizedBox(width: 5),
+                    const Gap.across(5),
                     Flexible(
                       child: Text(
                         l.summaryNowPlaying.toUpperCase(),
@@ -322,7 +325,7 @@ class SummaryPartRow extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 4),
+                const Gap(4),
               ],
               Text(
                 title,
@@ -343,7 +346,7 @@ class SummaryPartRow extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(width: 10),
+        const Gap.across(10),
         Icon(
           locked
               ? Icons.lock_rounded
@@ -359,18 +362,18 @@ class SummaryPartRow extends StatelessWidget {
     );
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: rounded(14),
       child: lit
           ? Container(
               margin: const EdgeInsets.symmetric(vertical: 4),
-              padding: const EdgeInsets.fromLTRB(10, 12, 10, 12),
+              padding: margins(context, const EdgeInsets.fromLTRB(10, 12, 10, 12)),
               decoration: BoxDecoration(
                 color: p.surfaceRaised,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: rounded(16),
               ),
               child: row,
             )
-          : Padding(
+          : Pad(
               padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 2),
               child: row,
             ),

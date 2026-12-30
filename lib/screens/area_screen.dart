@@ -31,7 +31,7 @@ import 'card_path_screen.dart';
 import 'skills_hub_screen.dart' show cardShadow;
 import 'deck_viewer_screen.dart';
 
-class AreaScreen extends StatelessWidget {
+class AreaScreen extends StatelessWidget implements NamedScreen {
   const AreaScreen({super.key, required this.app, required this.area});
 
   final AppState app;
@@ -50,11 +50,14 @@ class AreaScreen extends StatelessWidget {
       'is_plus': app.isPlus,
     });
     return Navigator.of(context).push(
-      MaterialPageRoute<void>(
+      AstuteRoute<void>(
         builder: (_) => AreaScreen(app: app, area: area),
       ),
     );
   }
+
+  @override
+  String get screenName => 'area';
 
   @override
   Widget build(BuildContext context) {
@@ -104,7 +107,7 @@ class AreaScreen extends StatelessWidget {
         QuickReturn(
           clip: false,
           edgeAtRest: false,
-          header: Padding(
+          header: Pad(
             padding: EdgeInsets.fromLTRB(20, top + 8, 20, 4),
             child: SizedBox(
               height: 44,
@@ -121,11 +124,14 @@ class AreaScreen extends StatelessWidget {
             child: _Washed(
               hue: hue,
               child: ListView(
-                padding: EdgeInsets.only(
-                  bottom: MediaQuery.paddingOf(context).bottom + 10 + 56 + 12,
+                padding: margins(
+                  context,
+                  EdgeInsets.only(
+                    bottom: MediaQuery.paddingOf(context).bottom + 10 + 56 + 12,
+                  ),
                 ),
                 children: [
-                  Padding(
+                  Pad(
                     padding: EdgeInsets.fromLTRB(20, top + 8 + 44 + 18, 20, 0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -153,7 +159,7 @@ class AreaScreen extends StatelessWidget {
                                 color: inkOn(hue),
                               ),
                             ),
-                            const SizedBox(width: 14),
+                            const Gap.across(14),
                             Expanded(
                               child: Text(
                                 l.areaUsefulFor,
@@ -166,7 +172,7 @@ class AreaScreen extends StatelessWidget {
                             ),
                           ],
                         ),
-                        const SizedBox(height: 16),
+                        const Gap(16),
                         Semantics(
                           header: true,
                           child: Text(
@@ -180,7 +186,7 @@ class AreaScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 10),
+                        const Gap(10),
                         Text(
                           goalLine(l, area),
                           style: AppText.body(
@@ -193,7 +199,7 @@ class AreaScreen extends StatelessWidget {
                     ),
                   ),
                   if (moves.isNotEmpty) ...[
-                    const SizedBox(height: 22),
+                    const Gap(22),
                     _Pane(
                       title: l.areaCanDo,
                       children: [
@@ -216,7 +222,7 @@ class AreaScreen extends StatelessWidget {
                     ),
                   ],
                   if (steps.isNotEmpty) ...[
-                    const SizedBox(height: 12),
+                    const Gap(12),
                     _Pane(
                       title: l.areaPaths(paths.length),
                       children: [
@@ -244,11 +250,14 @@ class AreaScreen extends StatelessWidget {
             right: 0,
             bottom: 0,
             child: Container(
-              padding: EdgeInsets.fromLTRB(
-                20,
-                30,
-                20,
-                MediaQuery.paddingOf(context).bottom + 10,
+              padding: margins(
+                context,
+                EdgeInsets.fromLTRB(
+                  20,
+                  30,
+                  20,
+                  MediaQuery.paddingOf(context).bottom + 10,
+                ),
               ),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
@@ -290,7 +299,7 @@ class AreaScreen extends StatelessWidget {
       'rank': at + 1,
     });
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
+      AstuteRoute<void>(
         builder: (_) => DeckViewerScreen(
           app: app,
           deck: deck,
@@ -352,10 +361,10 @@ class _Pane extends StatelessWidget {
     final Palette p = context.p;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
-      padding: const EdgeInsets.fromLTRB(18, 18, 18, 6),
+      padding: margins(context, const EdgeInsets.fromLTRB(18, 18, 18, 6)),
       decoration: BoxDecoration(
         color: p.surfaceRaised,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: rounded(24),
         boxShadow: cardShadow(p),
       ),
       child: Column(
@@ -370,7 +379,7 @@ class _Pane extends StatelessWidget {
               color: p.ink,
             ),
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           ...children,
         ],
       ),
@@ -402,7 +411,7 @@ class _CanDo extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.only(bottom: 14),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -421,7 +430,7 @@ class _CanDo extends StatelessWidget {
                   color: legibleOn(hue, p.surfaceRaised),
                 ),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -435,7 +444,7 @@ class _CanDo extends StatelessWidget {
                         color: p.ink,
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    const Gap(2),
                     Text(
                       line,
                       style: AppText.body(
@@ -447,7 +456,7 @@ class _CanDo extends StatelessWidget {
                   ],
                 ),
               ),
-              Padding(
+              Pad(
                 padding: const EdgeInsets.only(top: 2, left: 8),
                 child: Icon(
                   Icons.arrow_forward_ios_rounded,
@@ -544,16 +553,16 @@ class _Step extends StatelessWidget {
                           margin: const EdgeInsets.symmetric(vertical: 6),
                           decoration: BoxDecoration(
                             color: done ? hue.withValues(alpha: 0.5) : off,
-                            borderRadius: BorderRadius.circular(2),
+                            borderRadius: rounded(2),
                           ),
                         ),
                       ),
                   ],
                 ),
               ),
-              const SizedBox(width: 14),
+              const Gap.across(14),
               Expanded(
-                child: Padding(
+                child: Pad(
                   padding: EdgeInsets.only(top: 1, bottom: last ? 12 : 18),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -567,7 +576,7 @@ class _Step extends StatelessWidget {
                           color: lit ? p.ink : p.inkMuted,
                         ),
                       ),
-                      const SizedBox(height: 2),
+                      const Gap(2),
                       Text(
                         caption,
                         style: AppText.body(size: 13, color: p.inkMuted),

@@ -146,6 +146,25 @@ class RemoteContext {
   /// new reader's gift, or a friend's week — not yet paid for.
   final bool trial;
 
+  /// Whether it is the new reader's gift, held on the phone with nothing
+  /// bought.
+  final bool gift;
+
+  /// The days left of the gift or of the store's free days, today included;
+  /// null with neither.
+  final int? freeLeft;
+
+  /// Whether Astute+ was theirs once, as a gift, a trial or a plan, and is
+  /// not any more.
+  final bool lapsed;
+
+  /// Whether today's five are done, how many days they have finished, how
+  /// long their streak is and how many cards they have read.
+  final bool doneToday;
+  final int doneDays;
+  final int streak;
+  final int read;
+
   const RemoteContext({
     required this.platform,
     required this.build,
@@ -154,6 +173,13 @@ class RemoteContext {
     required this.daysSinceInstall,
     required this.now,
     this.trial = false,
+    this.gift = false,
+    this.freeLeft,
+    this.lapsed = false,
+    this.doneToday = false,
+    this.doneDays = 0,
+    this.streak = 0,
+    this.read = 0,
   });
 }
 
@@ -362,6 +388,9 @@ class Remote {
 /// * `trial`: true for a reader whose Astute+ is a trial or a gift, false
 ///   for everybody else
 /// * `minDays`, `maxDays`: days since the install, inclusive
+/// * `joinedFrom`, `joinedBefore`: the app first opened on this phone on that
+///   day or after, or before it: `2027-01-10`. What is new is said to who
+///   had the app before it, never to who has only just found it
 /// * `from`, `until`: date keys, `2026-10-20`, inclusive, on the phone's
 ///   calendar
 /// * `weekdays`: `[1, 7]`, Monday is 1
@@ -407,10 +436,30 @@ abstract final class Audience {
         return value is bool && at.plus == value;
       case 'trial':
         return value is bool && at.trial == value;
+      case 'gift':
+        return value is bool && at.gift == value;
+      case 'lapsed':
+        return value is bool && at.lapsed == value;
+      case 'freeLeft':
+        return at.freeLeft != null && _between(at.freeLeft!, value);
+      case 'doneToday':
+        return value is bool && at.doneToday == value;
+      case 'doneDays':
+        return _between(at.doneDays, value);
+      case 'streak':
+        return _between(at.streak, value);
+      case 'read':
+        return _between(at.read, value);
       case 'minDays':
         return value is num && at.daysSinceInstall >= value;
       case 'maxDays':
         return value is num && at.daysSinceInstall <= value;
+      case 'joinedFrom':
+        final String? day = _day(value);
+        return day != null && _joined(at).compareTo(day) >= 0;
+      case 'joinedBefore':
+        final String? day = _day(value);
+        return day != null && _joined(at).compareTo(day) < 0;
       case 'from':
         final String? day = _day(value);
         return day != null && _key(at.now).compareTo(day) >= 0;
@@ -442,6 +491,19 @@ abstract final class Audience {
         return false;
     }
   }
+
+  /// Whether [n] is in [range]: one number, `3` or `[3]`, for that many or
+  /// more; `[3, 7]` from the least to the most, `[3, 3]` for three alone.
+  static bool _between(int n, Object? range) => switch (range) {
+    final num least || [final num least] => n >= least,
+    [final num least, final num most] => n >= least && n <= most,
+    _ => false,
+  };
+
+  /// The day the app was first opened on this phone.
+  static String _joined(RemoteContext at) => _key(
+    DateTime(at.now.year, at.now.month, at.now.day - at.daysSinceInstall),
+  );
 
   static String? _day(Object? value) =>
       value is String && RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(value)

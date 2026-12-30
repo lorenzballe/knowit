@@ -535,6 +535,55 @@ void main() {
         expect(on(after).body, on(before).body);
       },
     );
+
+    test('one that stands every week names what the reader has, or is not '
+        'theirs; a day with something of its own to say keeps it', () {
+      _take({
+        'notifications': {
+          'days': [
+            {
+              'weekdays': [4],
+              'title': {'en': '{step}'},
+              'body': {'en': 'The next step in “{chapter}”.'},
+            },
+          ],
+        },
+      });
+      Remote.who = () => _at();
+      String? value(String name) => switch (name) {
+        'step' => 'Spot the tricks',
+        'chapter' => 'Why things catch on',
+        _ => null,
+      };
+      // 24 December 2026 is a Thursday.
+      final said = NudgeRemote.forDay(
+        '2026-12-24',
+        'en',
+        question: 'Q?',
+        value: value,
+      )!;
+      expect(said.title, 'Spot the tricks');
+      expect(said.body, 'The next step in “Why things catch on”.');
+      expect(
+        NudgeRemote.forDay('2026-12-25', 'en', question: 'Q?', value: value),
+        isNull,
+      );
+      expect(
+        NudgeRemote.forDay('2026-12-24', 'en', question: 'Q?'),
+        isNull,
+        reason: 'no step to name',
+      );
+      expect(
+        NudgeRemote.forDay(
+          '2026-12-24',
+          'en',
+          question: 'Q?',
+          value: value,
+          special: true,
+        ),
+        isNull,
+      );
+    });
   });
 
   group('looks', () {

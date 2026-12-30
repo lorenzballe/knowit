@@ -27,10 +27,13 @@ import '../widgets/ui.dart' show BackCircle, ScreenView;
 /// (lib/widgets/skill_mark.dart). All twelve are on the screen at once, the
 /// rows sharing the height the phone has; only a text too large for that lets
 /// the grid scroll.
-class SkillsScreen extends StatefulWidget {
+class SkillsScreen extends StatefulWidget implements NamedScreen {
   const SkillsScreen({super.key, required this.app});
 
   final AppState app;
+
+  @override
+  String get screenName => 'skills';
 
   @override
   State<SkillsScreen> createState() => _SkillsScreenState();
@@ -94,14 +97,14 @@ class _SkillsScreenState extends State<SkillsScreen> {
               // The way back stays put above what scrolls: on iOS 26 it is
               // Apple's own glass button, a native view, and one inside a
               // scrolling list is drawn away from its place.
-              Padding(
+              Pad(
                 padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
                 child: Row(
                   children: [
                     BackCircle(
                       onPressed: () => Navigator.of(context).maybePop(),
                     ),
-                    const SizedBox(width: 12),
+                    const Gap.across(12),
                     Expanded(
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
@@ -116,7 +119,7 @@ class _SkillsScreenState extends State<SkillsScreen> {
                 ),
               ),
               Expanded(
-                child: Padding(
+                child: Pad(
                   padding: const EdgeInsets.fromLTRB(20, 10, 20, 4),
                   child: LayoutBuilder(
                     builder: (context, box) => _grid(
@@ -134,7 +137,7 @@ class _SkillsScreenState extends State<SkillsScreen> {
                   ),
                 ),
               ),
-              Padding(
+              Pad(
                 padding: EdgeInsets.fromLTRB(20, 8, 20, foot > 0 ? foot : 16),
                 child: ChunkyButton(
                   key: const ValueKey('skills-done'),
@@ -367,11 +370,11 @@ class _TileState extends State<_Tile> {
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 220),
                   curve: Curves.easeOut,
-                  padding: EdgeInsets.all(on ? 2 : 1),
+                  padding: margins(context, EdgeInsets.all(on ? 2 : 1)),
                   decoration: BoxDecoration(
                     gradient: on ? _hues : null,
                     color: on ? null : p.line,
-                    borderRadius: BorderRadius.circular(22),
+                    borderRadius: rounded(22),
                     boxShadow: [
                       BoxShadow(
                         color: skill.hues.last.withValues(
@@ -385,7 +388,7 @@ class _TileState extends State<_Tile> {
                   child: Container(
                     decoration: BoxDecoration(
                       color: ground,
-                      borderRadius: BorderRadius.circular(on ? 20 : 21),
+                      borderRadius: rounded(on ? 20 : 21),
                     ),
                     child: LayoutBuilder(
                       builder: (context, box) =>
@@ -424,10 +427,10 @@ class _TileState extends State<_Tile> {
   /// "In focus", in small capitals on the skill's hues.
   Widget _focus(String text) => Container(
     key: ValueKey('skill-focus-${widget.skill.name}'),
-    padding: const EdgeInsets.fromLTRB(8, 3, 8, 3),
+    padding: margins(context, const EdgeInsets.fromLTRB(8, 3, 8, 3)),
     decoration: BoxDecoration(
       gradient: _hues,
-      borderRadius: BorderRadius.circular(99),
+      borderRadius: rounded(99),
       boxShadow: [
         BoxShadow(
           color: widget.skill.hues.last.withValues(alpha: 0.3),
@@ -528,7 +531,7 @@ class _TileState extends State<_Tile> {
   /// on a line of its own.
   Widget _tall(String name) {
     final TextScaler scaler = MediaQuery.textScalerOf(context);
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.fromLTRB(12, 9, 12, 9),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -539,12 +542,12 @@ class _TileState extends State<_Tile> {
             child: Row(
               children: [
                 _badge(32),
-                const SizedBox(width: 10),
+                const Gap.across(10),
                 Expanded(child: _name(name, 14.5)),
               ],
             ),
           ),
-          const SizedBox(height: 17),
+          const Gap(17),
           _score(11.5),
         ],
       ),
@@ -555,12 +558,12 @@ class _TileState extends State<_Tile> {
   /// under the name.
   Widget _short(String name) {
     final TextScaler scaler = MediaQuery.textScalerOf(context);
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.fromLTRB(10, _Tile.padY, 10, _Tile.padY),
       child: Row(
         children: [
           _badge(28),
-          const SizedBox(width: 9),
+          const Gap.across(9),
           Expanded(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -572,7 +575,7 @@ class _TileState extends State<_Tile> {
                     child: _name(name, 13.5),
                   ),
                 ),
-                const SizedBox(height: 5),
+                const Gap(5),
                 _score(10.5),
               ],
             ),

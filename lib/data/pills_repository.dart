@@ -605,7 +605,10 @@ List<Pill> pillsAtRandom(
     theirs,
     (p) =>
         theirs.weightOf(weights, p) *
-        math.min(1, math.min(leanOf(p, taste), cooled[_Mix._keyOf[p.topic]] ?? 1)),
+        math.min(
+          1,
+          math.min(leanOf(p, taste), cooled[_Mix._keyOf[p.topic]] ?? 1),
+        ),
     rng: Random(historySeed(dateKey(date), exclude)),
     recipe: recipe,
     hold: loved != null,
@@ -983,6 +986,148 @@ List<Pill> pickedPills({
 
   if (topic != null) return pool.take(count).toList();
   return _roundTheSubjects(pool, seed: seed, count: count);
+}
+
+/// The days in a row of which no two share a card of [wheelOn]: today and the
+/// fortnight the home-screen widgets are handed.
+const int kWheelDays = 15;
+
+/// The cards a small window on the app turns through on [day], [many] of
+/// them: the widget's, from Explore. The same for everybody.
+///
+/// Not [pickedPills], which ranks the whole bank and so opens on the same
+/// handful every day until they are read. Here each good card has its day:
+/// no two days of [kWheelDays] share one, and all have had their turn before
+/// one is back. [loved] of them are of the best judged. One [left] out, read
+/// already, gives its place to the next of the same day's, and the others
+/// stay where they are.
+///
+/// [named], by id, are turned through instead, in the order they are given.
+List<Pill> wheelOn(
+  DateTime day, {
+  required int many,
+  int loved = 3,
+  List<String> named = const [],
+  bool Function(Pill card)? left,
+}) {
+  final int n = DateTime.utc(
+    day.year,
+    day.month,
+    day.day,
+  ).difference(DateTime.utc(2026)).inDays;
+
+  /// What of [wheel], turned [each] a day, is this day's: its places are
+  /// every [kWheelDays] turns along it, so another day's are others, and it
+  /// starts from a different one the next time round.
+  List<Pill> dayOf(List<Pill> wheel, int each) {
+    if (each < 1 || wheel.isEmpty) return const [];
+    final int turns = (wheel.length / each).ceil();
+    final List<int> own = [
+      for (int t = n % kWheelDays; t < turns; t += kWheelDays) t,
+    ];
+    if (own.isEmpty) own.add(n % turns);
+    final int first = (n ~/ kWheelDays) % own.length;
+    return [
+      for (int i = 0; i < own.length; i++)
+        ...wheel.skip(own[(first + i) % own.length] * each).take(each),
+    ];
+  }
+
+  /// [each] of [cards] beside [chosen]: one of a subject first, a second only
+  /// where nothing else is there.
+  List<Pill> some(List<Pill> cards, int each, List<Pill> chosen) {
+    final List<Pill> out = [];
+    for (final bool twice in const [false, true]) {
+      for (final Pill p in cards) {
+        if (out.length >= each) return out;
+        if (out.contains(p) || chosen.contains(p)) continue;
+        bool same(Pill o) => o.topic == p.topic;
+        if (!twice && (out.any(same) || chosen.any(same))) continue;
+        out.add(p);
+      }
+    }
+    return out;
+  }
+
+  final List<Pill> asked = named.map(PillBank.byId).nonNulls.toList();
+  if (named.isNotEmpty && asked.isEmpty) return const [];
+  final (List<Pill> best, List<Pill> good) = asked.isEmpty
+      ? _wheels()
+      : (const <Pill>[], asked);
+  final List<Pill> bests = dayOf(best, math.min(loved, many));
+  final List<Pill> lead = some(bests, math.min(loved, many), const []);
+  final List<Pill> goods = dayOf(good, many - lead.length);
+  final List<Pill> rest = asked.isEmpty
+      ? some(goods, many - lead.length, lead)
+      : goods.take(many).toList();
+
+  // The best stand where a phone is looked at most: a day's cards are up a
+  // few hours each, the last but one in the evening, then at noon, then in
+  // the morning.
+  final int whole = lead.length + rest.length;
+  final List<Pill> set = [];
+  for (int i = 0, b = 0, r = 0; i < whole; i++) {
+    final int fromEnd = whole - i;
+    final bool leads =
+        r >= rest.length ||
+        (b < lead.length && fromEnd.isEven && fromEnd ~/ 2 <= lead.length - b);
+    set.add(leads ? lead[b++] : rest[r++]);
+  }
+  if (left == null) return set;
+
+  final List<Pill> kept = [
+    for (final Pill p in set)
+      if (!left(p)) p,
+  ];
+  List<Pill> free(List<Pill> cards) => [
+    for (final Pill p in cards)
+      if (!left(p)) p,
+  ];
+  return [
+    for (final Pill p in set)
+      if (!left(p))
+        p
+      else if ((some(free(lead.contains(p) ? bests : goods), 1, kept) +
+                  some(free(goods), 1, kept) +
+                  // All of this day's are read: whatever is left of the others'.
+                  some(free(good), 1, kept))
+              .firstOrNull
+          case final Pill next)
+        () {
+          kept.add(next);
+          return next;
+        }(),
+  ];
+}
+
+List<Pill>? _wheelOf;
+(List<Pill>, List<Pill>) _turned = (const [], const []);
+
+/// The best judged of the cards and the good ones, each in the order
+/// [wheelOn] goes through them in — round the subjects, so a day's are of
+/// as many — worked out once for the bank in force. A bank nobody has judged
+/// turns whole.
+(List<Pill>, List<Pill>) _wheels() {
+  final List<Pill> live = PillBank.live;
+  if (identical(live, _wheelOf)) return _turned;
+  List<Pill> turned(bool Function(Pill) which) {
+    final List<(int, Pill)> placed = [
+      for (final Pill p in live)
+        if (which(p)) (_keyed('wheel ${p.id}'), p),
+    ]..sort((a, b) => a.$1.compareTo(b.$1));
+    return _roundTheSubjects(
+      [for (final (_, Pill p) in placed) p],
+      seed: 'wheel',
+      count: placed.length,
+    );
+  }
+
+  final List<Pill> good = turned((p) => p.pick == 1);
+  _wheelOf = live;
+  return _turned = (
+    turned((p) => p.pick > 1),
+    good.isEmpty ? turned((_) => true) : good,
+  );
 }
 
 /// The most [headlineCost] can be.

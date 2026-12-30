@@ -58,7 +58,7 @@ ricontrolla misure e testi.
 4. **Il file dell'app** (Produzione → Crea nuova release). GitHub lo prepara,
    la firma la metti tu, sul computer che ha la chiave di Google Play:
    - su GitHub apri **Actions → Android bundle**, l'ultima riga con la
-     spunta verde, e in fondo alla pagina scarica **astute-aab-1.0.3-15**,
+     spunta verde, e in fondo alla pagina scarica **astute-aab-1.0.3-18**,
      o quello col numero più alto (resta lì sette giorni; se non c'è più,
      «Run workflow» lo rifà);
    - sul computer, nella cartella del progetto:
@@ -162,7 +162,23 @@ d'uso: **Media playback**. Da incollare, in inglese:
    sull'annuale (la scheda la promette).
    Nomi, descrizioni e vantaggi dei due piani, nelle sei lingue, sono in
    `store/plans.md`.
-7. **Aggiungi per la revisione.**
+7. **Informazioni per la revisione → Note:** incolla questo testo così
+   com'è. Dice ad Apple le cose che non si vedono subito aprendo l'app: è
+   una sua regola, e una funzione nascosta è un motivo per rifiutarla.
+
+```
+Astute is a reading app: five cards a day, paths, short lessons and books in summary, on twenty subjects. No account is needed to use any of it. Signing in with Apple or Google only backs up the reader's progress.
+
+CONTENT FROM OUR SERVER. The cards, the lessons and some screens are HTML pages written by us and shown in WKWebView. They are the app's own content: things to read and small games on the same subjects. They cannot reach the network, ask for no permission, collect nothing and sell nothing. New ones are added in time, always of this kind. The app's wording, colours, sizes and the order of its sections are also read from our server.
+
+ASTUTE+ is a monthly or yearly subscription, with 14 days free on the yearly plan, sold only through In-App Purchase. A new reader who does not subscribe is also given some days of Astute+ on the first day, with no purchase and nothing to cancel: they simply end.
+
+NOT SWITCHED ON YET. An invitation (Profile): a reader sends a friend a link, and both get a free week of Astute+. Nothing is bought. It is in the app and turned off; we may turn it on later.
+
+AI. With Astute+ an assistant (Anthropic's Claude) explains a card or answers a question about a news story. The app asks for consent before anything is sent, and says what is sent.
+```
+
+8. **Aggiungi per la revisione.**
 
 ## Google Play: Sicurezza dei dati
 

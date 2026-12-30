@@ -206,7 +206,7 @@ class PurposeShelf extends StatelessWidget {
     if (trailing == null) {
       head = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [name, const SizedBox(height: 3), why],
+        children: [name, const Gap(3), why],
       );
     } else if (trailingAtFoot) {
       head = Row(
@@ -215,10 +215,10 @@ class PurposeShelf extends StatelessWidget {
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [name, const SizedBox(height: 3), why],
+              children: [name, const Gap(3), why],
             ),
           ),
-          const SizedBox(width: 10),
+          const Gap.across(10),
           trailing!,
         ],
       );
@@ -231,11 +231,11 @@ class PurposeShelf extends StatelessWidget {
           Row(
             children: [
               Expanded(child: name),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               trailing!,
             ],
           ),
-          const SizedBox(height: 4),
+          const Gap(4),
           why,
         ],
       );
@@ -244,7 +244,7 @@ class PurposeShelf extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
+        Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -334,9 +334,9 @@ class PurposeHead extends StatelessWidget {
     return Row(
       children: [
         CardMark(pill: pill, size: 15, ink: ink ?? pill.ink),
-        const SizedBox(width: 7),
+        const Gap.across(7),
         if (trailingAtEnd) Expanded(child: name) else Flexible(child: name),
-        if (trailing != null) ...[const SizedBox(width: 6), trailing!],
+        if (trailing != null) ...[const Gap.across(6), trailing!],
       ],
     );
   }
@@ -381,7 +381,7 @@ class PlainTile extends StatelessWidget {
       child: Container(
         width: size.width,
         height: size.height,
-        padding: const EdgeInsets.all(16),
+        padding: margins(context, const EdgeInsets.all(16)),
         decoration: cardFace(context, p.color, radius: radius),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -391,7 +391,7 @@ class PlainTile extends StatelessWidget {
               trailing: read ? ReadMark(pill: p) : null,
             ),
             Expanded(
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.only(top: 10),
                 child: CardQuestion(
                   text: p.question,

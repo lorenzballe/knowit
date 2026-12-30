@@ -71,7 +71,7 @@ class QuietButton extends StatelessWidget {
       onTap: onPressed,
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 10),
+        padding: margins(context, const EdgeInsets.symmetric(vertical: 10)),
         alignment: Alignment.center,
         child: Text(
           label,
@@ -133,7 +133,7 @@ class SkipCorner extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
-          child: Padding(
+          child: Pad(
             padding: EdgeInsets.fromLTRB(22, 4, edge - inset, 4),
             child: Text(
               context.l10n.skip,
@@ -307,7 +307,7 @@ class WeekStrip extends StatelessWidget {
       children: List.generate(7, (i) {
         final DateTime day = DateTime(now.year, now.month, now.day - (6 - i));
         return Expanded(
-          child: Padding(
+          child: Pad(
             padding: EdgeInsets.only(right: i == 6 ? 0 : 6),
             child: Column(
               children: [
@@ -317,10 +317,10 @@ class WeekStrip extends StatelessWidget {
                     color: week[i]
                         ? (onColor ?? context.p.inverse)
                         : (offColor ?? context.p.line),
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: rounded(10),
                   ),
                 ),
-                const SizedBox(height: 8),
+                const Gap(8),
                 Text(
                   letters[day.weekday % 7],
                   style: AppText.label(
@@ -355,7 +355,7 @@ class PaperCard extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         color: context.p.surfaceRaised,
-        borderRadius: BorderRadius.circular(radius),
+        borderRadius: rounded(radius),
       ),
       child: child,
     );
@@ -378,7 +378,7 @@ class TopicDot extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(2),
+        borderRadius: rounded(2),
         border: cardHairline(color, context.p.surfaceRaised),
       ),
     );
@@ -411,16 +411,16 @@ class NudgeSwitch extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: () => onChanged(!value),
         // The switch is 30 high; the target round it is 44.
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(vertical: 7),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             width: 50,
             height: 30,
-            padding: const EdgeInsets.all(3),
+            padding: margins(context, const EdgeInsets.all(3)),
             decoration: BoxDecoration(
               color: value ? context.p.ink : context.p.lineStrong,
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: rounded(999),
             ),
             alignment: value ? Alignment.centerRight : Alignment.centerLeft,
             child: Container(
@@ -501,7 +501,7 @@ class TopicFilterRow extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         padding: EdgeInsets.zero,
         itemCount: topics.length + 1,
-        separatorBuilder: (_, _) => const SizedBox(width: 8),
+        separatorBuilder: (_, _) => const Gap.across(8),
         itemBuilder: (context, i) {
           final String? key = i == 0 ? null : topics[i - 1];
           final bool on = picked == key;
@@ -516,14 +516,14 @@ class TopicFilterRow extends StatelessWidget {
               child: Container(
                 constraints: const BoxConstraints(minWidth: 44),
                 margin: const EdgeInsets.symmetric(vertical: 5),
-                padding: EdgeInsets.only(
-                  left: style == null ? 13 : 8,
-                  right: 13,
+                padding: margins(
+                  context,
+                  EdgeInsets.only(left: style == null ? 13 : 8, right: 13),
                 ),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: on ? context.p.inverse : context.p.surfaceRaised,
-                  borderRadius: BorderRadius.circular(999),
+                  borderRadius: rounded(999),
                   border: Border.all(
                     color: on ? Colors.transparent : context.p.line,
                   ),
@@ -540,7 +540,7 @@ class TopicFilterRow extends StatelessWidget {
                         ink: style.ink,
                         size: 18,
                       ),
-                      const SizedBox(width: 7),
+                      const Gap.across(7),
                     ],
                     Text(
                       style == null

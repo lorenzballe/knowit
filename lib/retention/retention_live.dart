@@ -128,7 +128,7 @@ class _Page extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: context.p.surface,
     body: SafeArea(
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.fromLTRB(24, 10, 24, 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -207,7 +207,7 @@ class DayEndScreen extends StatelessWidget {
     const double ring = 212, step = 50, width = 19;
     return _Page(
       children: [
-        const SizedBox(height: 30),
+        const Gap(30),
         Text(
           l.dayEndKicker(day, n),
           style: AppText.body(
@@ -216,7 +216,7 @@ class DayEndScreen extends StatelessWidget {
             color: p.inkMuted,
           ),
         ),
-        const SizedBox(height: 4),
+        const Gap(4),
         Text(
           read >= n ? l.dayEndAll(_word(n), n) : l.dayEndSome(read, n),
           style: AppText.display(
@@ -226,7 +226,7 @@ class DayEndScreen extends StatelessWidget {
             color: p.ink,
           ),
         ),
-        const SizedBox(height: 30),
+        const Gap(30),
         Center(
           child: SizedBox(
             width: ring,
@@ -250,12 +250,12 @@ class DayEndScreen extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 30),
+        const Gap(30),
         for (final SubjectLevel s in subs) ...[
           Row(
             children: [
               markDisc(kTopics[s.key]!.name, _hue(s), 34, lip: false),
-              const SizedBox(width: 14),
+              const Gap.across(14),
               Expanded(
                 child: Row(
                   children: [
@@ -271,7 +271,7 @@ class DayEndScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const Gap.across(8),
                     Text(
                       l.dayEndRowLevel(s.level),
                       style: AppText.body(size: 14, color: p.inkMuted),
@@ -289,20 +289,23 @@ class DayEndScreen extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
         ],
         const Spacer(),
         if (next case final SubjectLevel s) ...[
           Container(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+            padding: margins(
+              context,
+              const EdgeInsets.fromLTRB(16, 14, 16, 14),
+            ),
             decoration: BoxDecoration(
               color: _hue(s).withValues(alpha: p.isDark ? 0.16 : 0.14),
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: rounded(20),
             ),
             child: Row(
               children: [
                 markDisc(kTopics[s.key]!.name, _hue(s), 40),
-                const SizedBox(width: 14),
+                const Gap.across(14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -315,7 +318,7 @@ class DayEndScreen extends StatelessWidget {
                           color: p.ink,
                         ),
                       ),
-                      const SizedBox(height: 2),
+                      const Gap(2),
                       Text(
                         (s.level + 1 - 1) ~/ 2 != (s.level - 1) ~/ 2
                             ? l.dayEndNextTier(tierName(context, s.level + 1))
@@ -328,10 +331,10 @@ class DayEndScreen extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
         ],
         _button(context, l.dayEndGo, 'day-end-go'),
-        const SizedBox(height: 6),
+        const Gap(6),
       ],
     );
   }
@@ -470,7 +473,7 @@ class ImprovingScreen extends StatelessWidget {
     final int span = (top - base).clamp(1, 10);
     return _Page(
       children: [
-        const SizedBox(height: 30),
+        const Gap(30),
         Text(
           d.first ? l.improvingKickerFirst : l.improvingKicker,
           style: AppText.body(
@@ -479,7 +482,7 @@ class ImprovingScreen extends StatelessWidget {
             color: p.inkMuted,
           ),
         ),
-        const SizedBox(height: 4),
+        const Gap(4),
         Text(
           d.subject == null
               ? l.improvingTitleAll
@@ -491,12 +494,12 @@ class ImprovingScreen extends StatelessWidget {
             color: p.ink,
           ),
         ),
-        const SizedBox(height: 24),
+        const Gap(24),
         Container(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
+          padding: margins(context, const EdgeInsets.fromLTRB(20, 18, 20, 16)),
           decoration: BoxDecoration(
             color: p.surfaceRaised,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: rounded(24),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -508,7 +511,7 @@ class ImprovingScreen extends StatelessWidget {
                     '${d.now}',
                     style: AppText.display(size: 56, height: 0.9, color: c),
                   ),
-                  Padding(
+                  Pad(
                     padding: const EdgeInsets.only(left: 6, bottom: 6),
                     child: Text(
                       l.improvingOutOf,
@@ -521,15 +524,15 @@ class ImprovingScreen extends StatelessWidget {
                   ),
                   const Spacer(),
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 5,
+                    padding: margins(
+                      context,
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                     ),
                     decoration: BoxDecoration(
                       color: hue.withValues(
                         alpha: d.subject == null ? 0.08 : 0.18,
                       ),
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: rounded(20),
                     ),
                     child: Text(
                       l.improvingDelta(d.delta, narrow.format(d.since)),
@@ -542,12 +545,12 @@ class ImprovingScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 4),
+              const Gap(4),
               Text(
                 l.improvingCaption,
                 style: AppText.body(size: 14, color: p.inkMuted),
               ),
-              const SizedBox(height: 20),
+              const Gap(20),
               SizedBox(
                 height: 130,
                 child: Row(
@@ -555,7 +558,7 @@ class ImprovingScreen extends StatelessWidget {
                   children: [
                     for (int i = 0; i < d.bars.length; i++)
                       Expanded(
-                        child: Padding(
+                        child: Pad(
                           padding: EdgeInsets.only(
                             right: i == d.bars.length - 1 ? 0 : 8,
                           ),
@@ -574,10 +577,10 @@ class ImprovingScreen extends StatelessWidget {
                                       : hue.withValues(
                                           alpha: p.isDark ? 0.28 : 0.22,
                                         ),
-                                  borderRadius: BorderRadius.circular(6),
+                                  borderRadius: rounded(6),
                                 ),
                               ),
-                              const SizedBox(height: 8),
+                              const Gap(8),
                               Text(
                                 dateKey(d.bars[i].$1) == today
                                     ? l.improvingToday
@@ -606,7 +609,7 @@ class ImprovingScreen extends StatelessWidget {
           ),
         ),
         if (d.others.isNotEmpty) ...[
-          const SizedBox(height: 28),
+          const Gap(28),
           Text(
             l.improvingAlso,
             style: AppText.body(
@@ -615,12 +618,12 @@ class ImprovingScreen extends StatelessWidget {
               color: p.inkMuted,
             ),
           ),
-          const SizedBox(height: 12),
+          const Gap(12),
           for (final (String k, int a, int b) in d.others) ...[
             Row(
               children: [
                 markDisc(kTopics[k]!.name, kTopics[k]!.color, 34, lip: false),
-                const SizedBox(width: 14),
+                const Gap.across(14),
                 Expanded(
                   child: Text(
                     l.subjectName(k),
@@ -632,7 +635,7 @@ class ImprovingScreen extends StatelessWidget {
                   ),
                 ),
                 Text('$a', style: AppText.body(size: 16, color: p.inkFaint)),
-                Padding(
+                Pad(
                   padding: const EdgeInsets.symmetric(horizontal: 6),
                   child: Icon(
                     Icons.arrow_forward_rounded,
@@ -650,12 +653,12 @@ class ImprovingScreen extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 14),
+            const Gap(14),
           ],
         ],
         const Spacer(),
         _button(context, l.improvingGo, 'improving-go'),
-        const SizedBox(height: 6),
+        const Gap(6),
       ],
     );
   }
@@ -694,7 +697,7 @@ class WeekCells extends StatelessWidget {
                       WeekDay.today => p.surfaceRaised,
                       _ => p.line,
                     },
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: rounded(12),
                     boxShadow: days[i] == WeekDay.today
                         ? [
                             BoxShadow(
@@ -737,7 +740,7 @@ class WeekCells extends StatelessWidget {
                     _ => null,
                   },
                 ),
-                const SizedBox(height: 8),
+                const Gap(8),
                 Text(
                   _cap(narrow.format(week.start.add(Duration(days: i))))
                       .characters
@@ -773,7 +776,7 @@ Widget _jollyLine(BuildContext context, WeekGoal w) {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Icon(Icons.ac_unit_rounded, size: 20, color: p.ink),
-      const SizedBox(width: 12),
+      const Gap.across(12),
       Expanded(
         child: Text.rich(
           TextSpan(
@@ -811,7 +814,7 @@ Widget _weekBars(BuildContext context, WeekGoal w) {
           margin: const EdgeInsets.only(left: 5),
           decoration: BoxDecoration(
             color: w.pastWeekFull(back) ? p.ink : p.line,
-            borderRadius: BorderRadius.circular(6),
+            borderRadius: rounded(6),
           ),
         ),
       Container(
@@ -819,17 +822,14 @@ Widget _weekBars(BuildContext context, WeekGoal w) {
         height: 34,
         margin: const EdgeInsets.only(left: 5),
         alignment: Alignment.bottomCenter,
-        decoration: BoxDecoration(
-          color: p.line,
-          borderRadius: BorderRadius.circular(6),
-        ),
+        decoration: BoxDecoration(color: p.line, borderRadius: rounded(6)),
         child: FractionallySizedBox(
           heightFactor: (w.count / w.goal).clamp(0.0, 1.0),
           widthFactor: 1,
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: p.ink.withValues(alpha: w.full ? 1 : 0.45),
-              borderRadius: BorderRadius.circular(6),
+              borderRadius: rounded(6),
             ),
           ),
         ),
@@ -850,7 +850,7 @@ class WeekGoalScreen extends StatelessWidget {
     final int run = w.fullWeeksBefore();
     return _Page(
       children: [
-        const SizedBox(height: 30),
+        const Gap(30),
         Text(
           l.weekGoalKicker,
           style: AppText.body(
@@ -859,7 +859,7 @@ class WeekGoalScreen extends StatelessWidget {
             color: p.inkMuted,
           ),
         ),
-        const SizedBox(height: 4),
+        const Gap(4),
         Row(
           children: [
             Expanded(
@@ -873,7 +873,7 @@ class WeekGoalScreen extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 12),
+            const Gap.across(12),
             fitRing(
               92,
               (w.count / w.goal).clamp(0.0, 1.0),
@@ -887,14 +887,14 @@ class WeekGoalScreen extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 26),
+        const Gap(26),
         WeekCells(week: w),
-        const SizedBox(height: 24),
+        const Gap(24),
         Container(
-          padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+          padding: margins(context, const EdgeInsets.fromLTRB(18, 16, 18, 16)),
           decoration: BoxDecoration(
             color: p.surfaceRaised,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: rounded(22),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -913,7 +913,7 @@ class WeekGoalScreen extends StatelessWidget {
                             color: p.ink,
                           ),
                         ),
-                        const SizedBox(height: 2),
+                        const Gap(2),
                         Text(
                           l.weekGoalRunNext,
                           style: AppText.body(size: 14, color: p.inkMuted),
@@ -924,16 +924,16 @@ class WeekGoalScreen extends StatelessWidget {
                   _weekBars(context, w),
                 ],
               ),
-              const SizedBox(height: 14),
+              const Gap(14),
               Container(height: 1, color: p.line),
-              const SizedBox(height: 14),
+              const Gap(14),
               _jollyLine(context, w),
             ],
           ),
         ),
         const Spacer(),
         _button(context, l.weekGoalGo, 'week-goal-go'),
-        const SizedBox(height: 6),
+        const Gap(6),
       ],
     );
   }
@@ -982,7 +982,7 @@ class WeekGoalPanel extends StatelessWidget {
                   : null,
             ),
           ),
-          const SizedBox(height: 7),
+          const Gap(7),
           Text(
             _cap(narrow.format(w.start.add(Duration(days: i))))
                 .characters
@@ -1014,17 +1014,17 @@ class WeekGoalPanel extends StatelessWidget {
               color: Colors.white,
             ),
           ),
-          const SizedBox(height: 22),
+          const Gap(22),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               for (int i = 0; i < 7; i++) ...[
-                if (i > 0) const SizedBox(width: 7),
+                if (i > 0) const Gap.across(7),
                 Expanded(child: day(i)),
               ],
             ],
           ),
-          const SizedBox(height: 18),
+          const Gap(18),
           Text.rich(
             TextSpan(
               children: [
@@ -1072,7 +1072,7 @@ class _SubjectLevelRowsState extends State<SubjectLevelRows> {
     final List<SubjectLevel> levels = _all || widget.first == null
         ? every
         : every.take(widget.first!).toList();
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Column(
         children: [
@@ -1090,7 +1090,7 @@ class _SubjectLevelRowsState extends State<SubjectLevelRows> {
                 onTap: () => setState(() => _all = true),
                 child: SizedBox(
                   width: double.infinity,
-                  child: Padding(
+                  child: Pad(
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     child: Text(
                       l.learnSeeAll,
@@ -1122,16 +1122,16 @@ class _SubjectLevelRowsState extends State<SubjectLevelRows> {
       key: ValueKey('journey-level-${s.key}'),
       behavior: HitTestBehavior.opaque,
       onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
+        AstuteRoute<void>(
           builder: (_) => SubjectPathScreen(app: app, subject: s.key),
         ),
       ),
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.symmetric(vertical: 12),
         child: Row(
           children: [
             markDisc(t.name, t.color, 36, lip: false),
-            const SizedBox(width: 14),
+            const Gap.across(14),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -1150,16 +1150,16 @@ class _SubjectLevelRowsState extends State<SubjectLevelRows> {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      const Gap.across(8),
                       Text(
                         tierName(context, s.level),
                         style: AppText.body(size: 14, color: p.inkMuted),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 8),
+                  const Gap(8),
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(3),
+                    borderRadius: rounded(3),
                     child: SizedBox(
                       height: 6,
                       child: LinearProgressIndicator(
@@ -1174,7 +1174,7 @@ class _SubjectLevelRowsState extends State<SubjectLevelRows> {
                 ],
               ),
             ),
-            const SizedBox(width: 10),
+            const Gap.across(10),
             Icon(Icons.chevron_right_rounded, size: 22, color: p.inkFaint),
           ],
         ),
@@ -1197,7 +1197,7 @@ abstract final class RetentionEvening {
 
   static Future<void> _push(BuildContext context, Widget page) =>
       Navigator.of(context).push(
-        PageRouteBuilder<void>(
+        AstuteRouteBuilder<void>(
           opaque: true,
           transitionDuration: const Duration(milliseconds: 380),
           pageBuilder: (_, _, _) => page,

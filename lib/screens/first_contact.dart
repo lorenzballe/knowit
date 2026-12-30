@@ -13,6 +13,7 @@ import '../widgets/fit_text.dart';
 import '../widgets/subject_icon.dart';
 import '../widgets/ui.dart' show SkipCorner;
 import 'mix_screen.dart' show FirstRunButton, MixSubject, kMixSubjects;
+import '../widgets/balanced_text.dart' show countsHeld;
 
 /// The first run's second step where `firstRun.contact` is on, right after
 /// the one card played: two covers, and the reader taps the one they would
@@ -86,7 +87,7 @@ class _FirstPairsScreenState extends State<FirstPairsScreen> {
       child: Scaffold(
         key: const ValueKey('first-pairs'),
         backgroundColor: Colors.black,
-        body: Padding(
+        body: Pad(
           padding: EdgeInsets.fromLTRB(
             18,
             safe.top > 14 ? safe.top : 14,
@@ -105,7 +106,7 @@ class _FirstPairsScreenState extends State<FirstPairsScreen> {
                   inset: 18,
                 ),
               ),
-              const SizedBox(height: 4),
+              const Gap(4),
               Text(
                 l.firstPairsTitle,
                 style: AppText.display(
@@ -115,7 +116,7 @@ class _FirstPairsScreenState extends State<FirstPairsScreen> {
                   color: Colors.white,
                 ),
               ),
-              const SizedBox(height: 8),
+              const Gap(8),
               Text(
                 l.firstPairsBody,
                 style: AppText.body(
@@ -124,7 +125,7 @@ class _FirstPairsScreenState extends State<FirstPairsScreen> {
                   color: Colors.white.withValues(alpha: 0.62),
                 ),
               ),
-              const SizedBox(height: 16),
+              const Gap(16),
               Expanded(
                 child: AnimatedSwitcher(
                   duration: const Duration(milliseconds: 260),
@@ -134,13 +135,13 @@ class _FirstPairsScreenState extends State<FirstPairsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Expanded(child: _cover(a, 0)),
-                      const SizedBox(height: 12),
+                      const Gap(12),
                       Expanded(child: _cover(b, 1)),
                     ],
                   ),
                 ),
               ),
-              const SizedBox(height: 14),
+              const Gap(14),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -154,12 +155,12 @@ class _FirstPairsScreenState extends State<FirstPairsScreen> {
                         color: Colors.white.withValues(
                           alpha: i <= _pair ? 0.9 : 0.24,
                         ),
-                        borderRadius: BorderRadius.circular(4),
+                        borderRadius: rounded(4),
                       ),
                     ),
                 ],
               ),
-              const SizedBox(height: 6),
+              const Gap(6),
               Semantics(
                 button: true,
                 child: GestureDetector(
@@ -207,7 +208,7 @@ class _FirstPairsScreenState extends State<FirstPairsScreen> {
               clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
                 color: pill.color,
-                borderRadius: BorderRadius.circular(28),
+                borderRadius: rounded(28),
               ),
               child: Stack(
                 children: [
@@ -225,7 +226,7 @@ class _FirstPairsScreenState extends State<FirstPairsScreen> {
                       ),
                     ),
                   ),
-                  Padding(
+                  Pad(
                     padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
                     child: _coverText(pill),
                   ),
@@ -244,7 +245,7 @@ class _FirstPairsScreenState extends State<FirstPairsScreen> {
       Row(
         children: [
           SubjectIcon(subject: pill.topic, size: 16, ink: pill.ink),
-          const SizedBox(width: 7),
+          const Gap.across(7),
           Flexible(
             child: Text(
               context.l10n.subjectOf(pill.topic).toUpperCase(),
@@ -259,13 +260,13 @@ class _FirstPairsScreenState extends State<FirstPairsScreen> {
           ),
         ],
       ),
-      const SizedBox(height: 10),
+      const Gap(10),
       Expanded(
         child: Align(
           alignment: Alignment.topLeft,
           child: ExcludeSemantics(
             child: FitText(
-              pill.question,
+              countsHeld(pill.question),
               maxLines: 5,
               minSize: 16,
               wholeWords: true,
@@ -336,7 +337,7 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
           builder: (context, box) => SingleChildScrollView(
             child: ConstrainedBox(
               constraints: BoxConstraints(minHeight: box.maxHeight),
-              child: Padding(
+              child: Pad(
                 padding: EdgeInsets.fromLTRB(
                   22,
                   (safe.top > 14 ? safe.top : 14) + 28,
@@ -360,7 +361,7 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
                             color: Colors.white,
                           ),
                         ),
-                        const SizedBox(height: 26),
+                        const Gap(26),
                         if (widget.loved.isEmpty)
                           _line(l.firstMirrorOpen, strong: true)
                         else
@@ -370,17 +371,31 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
-                                  for (final String key in widget.loved) ...[
-                                    _subject(key, l.subjectName(key)),
-                                    const SizedBox(height: 8),
+                                  for (final List<String> row in _rows()) ...[
+                                    Row(
+                                      children: [
+                                        for (final (int i, String key)
+                                            in row.indexed) ...[
+                                          if (i > 0) const Gap.across(8),
+                                          Expanded(
+                                            child: _subject(
+                                              key,
+                                              l.subjectName(key),
+                                              half: row.length > 1,
+                                            ),
+                                          ),
+                                        ],
+                                      ],
+                                    ),
+                                    const Gap(8),
                                   ],
                                 ],
                               ),
                             ),
                           ),
-                        const SizedBox(height: 6),
+                        const Gap(6),
                         _line(l.firstMirrorToday),
-                        const SizedBox(height: 6),
+                        const Gap(6),
                         Align(
                           alignment: Alignment.centerLeft,
                           child: Semantics(
@@ -413,7 +428,7 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const SizedBox(height: 24),
+                        const Gap(24),
                         if (widget.askWhen) ...[
                           Text(
                             l.firstMirrorWhen,
@@ -423,11 +438,11 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
                               color: Colors.white,
                             ),
                           ),
-                          const SizedBox(height: 12),
+                          const Gap(12),
                           Row(
                             children: [
                               for (var i = 0; i < times.length; i++) ...[
-                                if (i > 0) const SizedBox(width: 8),
+                                if (i > 0) const Gap.across(8),
                                 Expanded(
                                   child: _time(times[i].$1, times[i].$2),
                                 ),
@@ -435,7 +450,7 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
                             ],
                           ),
                         ],
-                        const SizedBox(height: 22),
+                        const Gap(22),
                         FirstRunButton(
                           key: const ValueKey('first-mirror-done'),
                           label: l.startReading,
@@ -453,29 +468,41 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
     );
   }
 
-  Widget _subject(String key, String name) {
+  /// The loved as they are laid: one a row, or two by two where the server
+  /// lets a reader love more than three (`firstRun.lovesMost`), so the page is
+  /// no taller and its button stays on the first screen.
+  List<List<String>> _rows() {
+    final List<String> loved = widget.loved;
+    final int across = loved.length > 3 ? 2 : 1;
+    return [
+      for (int i = 0; i < loved.length; i += across)
+        loved.sublist(i, math.min(i + across, loved.length)),
+    ];
+  }
+
+  Widget _subject(String key, String name, {bool half = false}) {
     final MixSubject? s = kMixSubjects.where((s) => s.key == key).firstOrNull;
     final Color colour = s?.color ?? Colors.white;
     final Color ink = inkOn(colour);
     return Container(
       height: 68,
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      decoration: BoxDecoration(
-        color: colour,
-        borderRadius: BorderRadius.circular(22),
+      padding: margins(
+        context,
+        EdgeInsets.symmetric(horizontal: half ? 15 : 20),
       ),
+      decoration: BoxDecoration(color: colour, borderRadius: rounded(22)),
       child: Row(
         children: [
-          SubjectIcon(subject: s?.name ?? name, size: 24, ink: ink),
-          const SizedBox(width: 14),
+          SubjectIcon(subject: s?.name ?? name, size: half ? 21 : 24, ink: ink),
+          Gap.across(half ? 10 : 14),
           Expanded(
             child: FitText(
               name,
               maxLines: 1,
-              minSize: 16,
+              minSize: half ? 13 : 16,
               ellipsis: true,
               style: AppText.display(
-                size: 24,
+                size: half ? 19 : 24,
                 weight: FontWeight.w600,
                 color: ink,
               ),
@@ -487,10 +514,10 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
   }
 
   Widget _line(String text, {bool strong = false}) => Container(
-    padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+    padding: margins(context, const EdgeInsets.fromLTRB(18, 16, 18, 16)),
     decoration: BoxDecoration(
       color: Colors.white.withValues(alpha: strong ? 0.14 : 0.08),
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: rounded(22),
     ),
     child: Text(
       text,
@@ -524,10 +551,10 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
           duration: const Duration(milliseconds: 160),
           height: 52,
           alignment: Alignment.center,
-          padding: const EdgeInsets.symmetric(horizontal: 6),
+          padding: margins(context, const EdgeInsets.symmetric(horizontal: 6)),
           decoration: BoxDecoration(
             color: on ? Colors.white : Colors.white.withValues(alpha: 0.12),
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: rounded(18),
           ),
           child: FittedBox(
             fit: BoxFit.scaleDown,

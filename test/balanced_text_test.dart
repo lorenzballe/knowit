@@ -2,6 +2,8 @@
 // the full width, never one more, and no word left alone on the last.
 //
 //   flutter test test/balanced_text_test.dart
+import 'dart:ui' show LineMetrics;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -82,5 +84,64 @@ void main() {
     final Size set = _set(tester);
     expect(set.height, 40);
     expect(set.width, lessThanOrEqualTo(300));
+  });
+
+  group('ProseText', () {
+    Future<List<LineMetrics>> lines(
+      WidgetTester tester,
+      double width,
+      String text,
+    ) async {
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Align(
+            alignment: Alignment.topLeft,
+            child: SizedBox(
+              width: width,
+              child: ProseText(text, style: _style),
+            ),
+          ),
+        ),
+      );
+      final TextPainter painter = TextPainter(
+        text: const TextSpan(text: ''),
+        textDirection: TextDirection.ltr,
+      )..text = TextSpan(text: text, style: _style);
+      painter.layout(maxWidth: _set(tester).width);
+      return painter.computeLineMetrics();
+    }
+
+    testWidgets('a last word by itself is given company, on as many lines', (
+      tester,
+    ) async {
+      final List<LineMetrics> set = await lines(
+        tester,
+        220,
+        'aaaa bbbb cccc dddd eeee',
+      );
+      expect(set, hasLength(2));
+      expect(set.last.width, greaterThanOrEqualTo(90));
+      expect(set.first.width, greaterThan(120), reason: 'not broken evenly');
+    });
+
+    testWidgets('what ends well keeps the whole width', (tester) async {
+      await lines(tester, 220, 'aaaa bbbb cccc dddd eeee ffff gggg');
+      expect(_set(tester).width, 220);
+      await lines(tester, 220, 'aaaa bbbb');
+      expect(_set(tester), const Size(220, 10));
+    });
+
+    testWidgets('where no width would do, it is left as it was', (
+      tester,
+    ) async {
+      final List<LineMetrics> set = await lines(
+        tester,
+        220,
+        'aaaaaaaaaaaaaaaaaaaaaa bb',
+      );
+      expect(set, hasLength(2));
+      expect(_set(tester).width, 220);
+    });
   });
 }

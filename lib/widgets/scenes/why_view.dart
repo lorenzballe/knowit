@@ -446,7 +446,7 @@ class _WhySceneViewState extends State<WhySceneView>
     final view = SizedBox(
       height: viewH,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: rounded(18),
         child: GestureDetector(
           // While there is digging to do, the section is the scene's: a tap
           // digs, a pull upward digs, and a sideways drag is held so the
@@ -503,10 +503,10 @@ class _WhySceneViewState extends State<WhySceneView>
                         child: Align(
                           alignment: Alignment.bottomLeft,
                           child: Container(
-                            padding: const EdgeInsets.fromLTRB(8, 5, 11, 5),
+                            padding: margins(context, const EdgeInsets.fromLTRB(8, 5, 11, 5)),
                             decoration: BoxDecoration(
                               color: ground,
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: rounded(12),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
@@ -515,7 +515,7 @@ class _WhySceneViewState extends State<WhySceneView>
                                   dimension: 14,
                                   child: CustomPaint(painter: _TapPainter(ink)),
                                 ),
-                                const SizedBox(width: 7),
+                                const Gap.across(7),
                                 Flexible(
                                   child: Text(
                                     context.l10n.sceneWhyHint,
@@ -912,7 +912,7 @@ class _StepText extends StatelessWidget {
     children: [
       Text(step.text, style: style),
       if (step.hasFigure) ...[
-        const SizedBox(height: 10),
+        const Gap(10),
         Opacity(
           opacity: figure,
           child: Transform.translate(
@@ -922,10 +922,10 @@ class _StepText extends StatelessWidget {
               children: [
                 DecoratedBox(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: rounded(10),
                     color: color,
                   ),
-                  child: Padding(
+                  child: Pad(
                     padding: const EdgeInsets.fromLTRB(10, 6, 10, 6),
                     child: Text(
                       step.figure,
@@ -943,7 +943,7 @@ class _StepText extends StatelessWidget {
                   ),
                 ),
                 if (step.unit.isNotEmpty) ...[
-                  const SizedBox(width: 10),
+                  const Gap.across(10),
                   Flexible(
                     child: Text(
                       step.unit,
@@ -1010,14 +1010,14 @@ class _Chip extends StatelessWidget {
           child: Material(
             color: fill,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: rounded(14),
             ),
             clipBehavior: Clip.antiAlias,
             child: InkWell(
               onTap: onTap,
               splashColor: ink.withValues(alpha: 0.12),
               highlightColor: ink.withValues(alpha: 0.06),
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.symmetric(horizontal: 14),
                 child: Row(
                   children: [
@@ -1035,7 +1035,7 @@ class _Chip extends StatelessWidget {
                       ),
                     ),
                     if (mark != 0) ...[
-                      const SizedBox(width: 8),
+                      const Gap.across(8),
                       SizedBox.square(
                         dimension: 15,
                         child: CustomPaint(
@@ -1083,7 +1083,7 @@ class _Verdict extends StatelessWidget {
             color: color.withValues(alpha: 0.78),
           ),
         ),
-        const SizedBox(height: 5),
+        const Gap(5),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -1095,8 +1095,8 @@ class _Verdict extends StatelessWidget {
                 style: _verdictStyle(color),
               ),
             ),
-            const SizedBox(width: 9),
-            Padding(
+            const Gap.across(9),
+            Pad(
               padding: const EdgeInsets.only(top: 2.5),
               child: SizedBox.square(
                 dimension: 13,
@@ -1200,7 +1200,7 @@ class _AskButton extends StatelessWidget {
                     color: ground,
                   ),
                 ),
-                const SizedBox(width: 10),
+                const Gap.across(10),
                 Transform.translate(
                   offset: Offset(0, nudge * 0.35),
                   child: SizedBox(

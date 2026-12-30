@@ -3,6 +3,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
 import '../analytics.dart';
+import '../widgets/dress.dart';
 import 'session.dart';
 
 /// Which screen the reader is on, how long they stay on it, how far down
@@ -554,7 +555,8 @@ class _ScreenViewState extends State<ScreenView> {
             onPointerDown: _down,
             onPointerUp: _up,
             onPointerCancel: (event) => _downs.remove(event.pointer),
-            child: widget.child,
+            // As the server dresses the screen of this name.
+            child: Dressed(name: widget.name, child: widget.child),
           ),
         ),
       ),

@@ -69,7 +69,7 @@ class RangeBlock extends BetBlock {
           ),
         ),
         if (shelf.flag('slip', true)) ...[
-          const SizedBox(height: 28),
+          const Gap(28),
           BetSlip(
             onlySection: shelf.id,
             kinds: const {'range'},
@@ -249,7 +249,7 @@ class RangeTile extends StatelessWidget {
                 color: ink.ink,
               ),
             ),
-            const SizedBox(width: 10),
+            const Gap.across(10),
             Expanded(
               child: Text(
                 n.range(lo, hi),
@@ -264,7 +264,7 @@ class RangeTile extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 10),
+        const Gap(10),
         BetTrack(
           key: ValueKey('bets-range-track-${pill.id}'),
           ink: ink,
@@ -275,7 +275,7 @@ class RangeTile extends StatelessWidget {
           answer: laid ? (answer.value, answer.value) : null,
           onChanged: open ? (v) => keep(g: v) : null,
         ),
-        const SizedBox(height: 12),
+        const Gap(12),
         BetChips(
           labels: widthLabels,
           width: inner,
@@ -296,7 +296,7 @@ class RangeTile extends StatelessWidget {
                 : null,
           ),
         ),
-        const SizedBox(height: 12),
+        const Gap(12),
         foot,
       ],
     );

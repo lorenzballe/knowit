@@ -90,7 +90,7 @@ class YourPathRow extends StatelessWidget {
         key: ValueKey('your-path-${path.id}'),
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(vertical: 17),
           child: Row(
             children: [
@@ -101,7 +101,7 @@ class YourPathRow extends StatelessWidget {
                     Row(
                       children: [
                         PathMark(path: path, size: 16, ink: mark),
-                        const SizedBox(width: 8),
+                        const Gap.across(8),
                         Flexible(
                           child: Text(
                             pathName(context, path),
@@ -117,7 +117,7 @@ class YourPathRow extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 5),
+                    const Gap(5),
                     Text(
                       stepTitle(context, next),
                       maxLines: 2,
@@ -130,7 +130,7 @@ class YourPathRow extends StatelessWidget {
                         color: p.ink,
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const Gap(12),
                     PathBars(
                       shares: [
                         for (final c in path.chapters) reader.shareOf(c),
@@ -142,7 +142,7 @@ class YourPathRow extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 18),
+              const Gap.across(18),
               Semantics(
                 button: true,
                 label: context.l10n.nextStep,
@@ -175,7 +175,7 @@ class YourPathRow extends StatelessWidget {
 
 /// Every path there is, each by its own picture: the skills' or the
 /// subjects', by a switch over them, the reader's own first in each.
-class EveryPathScreen extends StatefulWidget {
+class EveryPathScreen extends StatefulWidget implements NamedScreen {
   const EveryPathScreen({super.key, required this.app});
 
   final AppState app;
@@ -189,10 +189,12 @@ class EveryPathScreen extends StatefulWidget {
       'from': from,
       'is_plus': app.isPlus,
     });
-    return Navigator.of(
-      context,
-    ).push(MaterialPageRoute<void>(builder: (_) => EveryPathScreen(app: app)));
+    return Navigator.of(context)
+        .push(AstuteRoute<void>(builder: (_) => EveryPathScreen(app: app)));
   }
+
+  @override
+  String get screenName => 'every path';
 
   @override
   State<EveryPathScreen> createState() => _EveryPathScreenState();
@@ -261,7 +263,10 @@ class _EveryPathScreenState extends State<EveryPathScreen> {
                   controller: _scroll,
                   slivers: [
                     SliverPadding(
-                      padding: EdgeInsets.fromLTRB(side, top + 14, side, 18),
+                      padding: margins(
+                        context,
+                        EdgeInsets.fromLTRB(side, top + 14, side, 18),
+                      ),
                       sliver: SliverToBoxAdapter(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -279,7 +284,7 @@ class _EveryPathScreenState extends State<EveryPathScreen> {
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 18),
+                            const Gap(18),
                             AppSegmented(
                               labels: [l.skillsHubTitle, l.profileTipSubjects],
                               selected: _side,
@@ -291,11 +296,14 @@ class _EveryPathScreenState extends State<EveryPathScreen> {
                       ),
                     ),
                     SliverPadding(
-                      padding: EdgeInsets.fromLTRB(
-                        side,
-                        0,
-                        side,
-                        MediaQuery.paddingOf(context).bottom + 28,
+                      padding: margins(
+                        context,
+                        EdgeInsets.fromLTRB(
+                          side,
+                          0,
+                          side,
+                          MediaQuery.paddingOf(context).bottom + 28,
+                        ),
                       ),
                       sliver: SliverGrid.builder(
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(

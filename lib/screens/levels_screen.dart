@@ -16,13 +16,17 @@ import '../widgets/ui.dart';
 /// far the next one is, and what is still to come. A tap on the sun of Your
 /// journey opens it. It took the place of two pages, the path and the week,
 /// that said the journey again in grey (24 December 2026).
-class LevelsScreen extends StatefulWidget {
+class LevelsScreen extends StatefulWidget implements NamedScreen {
   const LevelsScreen({super.key, required this.app});
 
   final AppState app;
 
-  static void open(BuildContext context, AppState app) => Navigator.of(context)
-      .push(MaterialPageRoute<void>(builder: (_) => LevelsScreen(app: app)));
+  static void open(BuildContext context, AppState app) =>
+      Navigator.of(context)
+          .push(AstuteRoute<void>(builder: (_) => LevelsScreen(app: app)));
+
+  @override
+  String get screenName => 'levels';
 
   @override
   State<LevelsScreen> createState() => _LevelsScreenState();
@@ -53,7 +57,7 @@ class _LevelsScreenState extends State<LevelsScreen> {
           header: Row(
             children: [
               BackCircle(onPressed: () => Navigator.of(context).maybePop()),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
                 child: Text(
                   l.journeyChapterLevels,
@@ -70,11 +74,14 @@ class _LevelsScreenState extends State<LevelsScreen> {
           ),
           builder: (context, top) => ListView(
             key: const ValueKey('levels-page'),
-            padding: EdgeInsets.fromLTRB(
-              20,
-              top + 18,
-              20,
-              32 + MediaQuery.paddingOf(context).bottom,
+            padding: margins(
+              context,
+              EdgeInsets.fromLTRB(
+                20,
+                top + 18,
+                20,
+                32 + MediaQuery.paddingOf(context).bottom,
+              ),
             ),
             children: [
               for (int i = 0; i < kScoreLevels.length; i++)
@@ -104,7 +111,7 @@ class _Level extends StatelessWidget {
     final Color hue = at == 0 ? LevelSun.disc : LevelSun.rings[at - 1];
     return Semantics(
       container: true,
-      child: Padding(
+      child: Pad(
         key: ValueKey('level-${level.id}'),
         padding: EdgeInsets.symmetric(vertical: here ? 14 : 9),
         child: Row(
@@ -136,7 +143,7 @@ class _Level extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 18),
+            const Gap.across(18),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -151,7 +158,7 @@ class _Level extends StatelessWidget {
                         color: hue,
                       ),
                     ),
-                    const SizedBox(height: 5),
+                    const Gap(5),
                   ],
                   FitText(
                     l.scoreLevel(level.id),
@@ -165,7 +172,7 @@ class _Level extends StatelessWidget {
                       color: ahead ? ink.withValues(alpha: .5) : ink,
                     ),
                   ),
-                  const SizedBox(height: 3),
+                  const Gap(3),
                   Text(
                     !here
                         ? l.journeyToGoPoints(level.from)

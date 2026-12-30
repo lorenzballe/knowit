@@ -405,9 +405,9 @@ class PathsBlock extends ExploreBlock with SectionLayout {
         height: _PathTile.height,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: margins(context, const EdgeInsets.symmetric(horizontal: 20)),
           itemCount: paths.length,
-          separatorBuilder: (_, _) => const SizedBox(width: 10),
+          separatorBuilder: (_, _) => const Gap.across(10),
           itemBuilder: (context, i) => _PathTile(
             path: paths[i],
             read: paths[i].cards
@@ -441,7 +441,7 @@ Future<void> openPath(
     ..followPath(path.topicKey);
   final bool whole = app.isPlus;
   return Navigator.of(context).push(
-    MaterialPageRoute(
+    AstuteRoute(
       builder: (_) => DeckViewerScreen(
         app: app,
         deck: whole ? path.cards : path.cards.take(kPathFree).toList(),
@@ -497,9 +497,9 @@ class PathMore extends StatelessWidget {
       key: const ValueKey('path-more'),
       decoration: BoxDecoration(
         color: shade ?? style.color,
-        borderRadius: BorderRadius.circular(34),
+        borderRadius: rounded(34),
       ),
-      padding: const EdgeInsets.fromLTRB(28, 28, 28, 22),
+      padding: margins(context, const EdgeInsets.fromLTRB(28, 28, 28, 22)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -514,7 +514,7 @@ class PathMore extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 18),
+          const Gap(18),
           // The next card's question: what the rest of the path is, put
           // the way the card itself will put it.
           Text(
@@ -528,7 +528,7 @@ class PathMore extends StatelessWidget {
               color: ink.withValues(alpha: 0.72),
             ),
           ),
-          const SizedBox(height: 10),
+          const Gap(10),
           Expanded(
             child: ScaledText(
               key: const ValueKey('path-more-next'),
@@ -545,19 +545,19 @@ class PathMore extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 22),
+          const Gap(22),
           // The path: the two read, the rest still to come.
           ExcludeSemantics(
             child: Row(
               children: [
                 for (int i = 0; i < path.cards.length; i++) ...[
-                  if (i > 0) const SizedBox(width: 4),
+                  if (i > 0) const Gap.across(4),
                   Expanded(
                     child: Container(
                       height: 6,
                       decoration: BoxDecoration(
                         color: ink.withValues(alpha: i < kPathFree ? 0.9 : 0.2),
-                        borderRadius: BorderRadius.circular(3),
+                        borderRadius: rounded(3),
                       ),
                     ),
                   ),
@@ -565,7 +565,7 @@ class PathMore extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 18),
+          const Gap(18),
           Text(
             (name ?? context.l10n.themeOf(path.genre)).toUpperCase(),
             maxLines: 1,
@@ -577,7 +577,7 @@ class PathMore extends StatelessWidget {
               color: ink.withValues(alpha: 0.72),
             ),
           ),
-          const SizedBox(height: 6),
+          const Gap(6),
           Semantics(
             header: true,
             child: Text(
@@ -591,7 +591,7 @@ class PathMore extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 8),
+          const Gap(8),
           Text(
             line ?? context.l10n.pathMoreLine,
             style: AppText.body(
@@ -600,7 +600,7 @@ class PathMore extends StatelessWidget {
               color: ink.withValues(alpha: 0.82),
             ),
           ),
-          const SizedBox(height: 22),
+          const Gap(22),
           _InkButton(
             key: const ValueKey('path-more-go'),
             label: go ?? context.l10n.pathMoreGo,
@@ -648,10 +648,7 @@ class _InkButton extends StatelessWidget {
         child: Container(
           height: 54,
           alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: ink,
-            borderRadius: BorderRadius.circular(18),
-          ),
+          decoration: BoxDecoration(color: ink, borderRadius: rounded(18)),
           child: Text(
             label,
             style: AppText.body(
@@ -703,10 +700,10 @@ class _PathTile extends StatelessWidget {
         child: Container(
           width: width,
           height: height,
-          padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+          padding: margins(context, const EdgeInsets.fromLTRB(14, 14, 14, 14)),
           decoration: BoxDecoration(
             color: style.color,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: rounded(22),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -717,13 +714,13 @@ class _PathTile extends StatelessWidget {
                   const Spacer(),
                   if (locked) ...[
                     Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 7,
-                        vertical: 3,
+                      padding: margins(
+                        context,
+                        const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
                       ),
                       decoration: BoxDecoration(
                         color: ink.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(99),
+                        borderRadius: rounded(99),
                       ),
                       child: Text(
                         context.l10n.pathFree(kPathFree),
@@ -734,7 +731,7 @@ class _PathTile extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 5),
+                    const Gap.across(5),
                     Icon(
                       Icons.lock_rounded,
                       size: 15,
@@ -756,7 +753,7 @@ class _PathTile extends StatelessWidget {
                   color: ink,
                 ),
               ),
-              const SizedBox(height: 10),
+              const Gap(10),
               // A theme gone deeper says which part it is at: 2/3.
               Text(
                 (path.part > 1
@@ -773,12 +770,12 @@ class _PathTile extends StatelessWidget {
                   color: ink.withValues(alpha: 0.7),
                 ),
               ),
-              const SizedBox(height: 8),
+              const Gap(8),
               // Ten steps, the read ones filled: the path at a glance.
               Row(
                 children: [
                   for (int i = 0; i < path.cards.length; i++) ...[
-                    if (i > 0) const SizedBox(width: 3),
+                    if (i > 0) const Gap.across(3),
                     Expanded(
                       child: Container(
                         height: 4,
@@ -790,7 +787,7 @@ class _PathTile extends StatelessWidget {
                                 ? 0.12
                                 : 0.22,
                           ),
-                          borderRadius: BorderRadius.circular(2),
+                          borderRadius: rounded(2),
                         ),
                       ),
                     ),

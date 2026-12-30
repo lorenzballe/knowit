@@ -105,6 +105,7 @@ class FitText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final String text = countsHeld(this.text);
     return LayoutBuilder(
       builder: (context, box) {
         final double width = box.maxWidth.isFinite ? box.maxWidth : 1e9;

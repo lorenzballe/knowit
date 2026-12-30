@@ -30,7 +30,7 @@ Future<void> requirePlus(
     return;
   }
   await Navigator.of(context).push(
-    MaterialPageRoute(
+    AstuteRoute(
       builder: (_) => PaywallScreen(app: app, source: source),
     ),
   );
@@ -53,16 +53,19 @@ class PlusLock extends StatelessWidget {
     if (!locked) return const SizedBox.shrink();
     return Container(
       margin: const EdgeInsets.only(left: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+      padding: margins(
+        context,
+        const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+      ),
       decoration: BoxDecoration(
         color: context.p.link.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: rounded(999),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(Icons.lock_rounded, size: 12, color: context.p.link),
-          const SizedBox(width: 4),
+          const Gap.across(4),
           Text(
             'Astute+',
             style: AppText.label(

@@ -44,7 +44,6 @@ import 'package:astuto/state/app_state.dart';
 import 'package:astuto/state/debug_looks.dart';
 import 'package:astuto/widgets/hold_to_keep.dart';
 import 'package:astuto/sync/reader_snapshot.dart';
-import 'package:astuto/sync/served.dart';
 import 'package:astuto/sync/tally.dart';
 import 'package:astuto/utils/share_link.dart' show ShareRef, cardLink;
 import 'package:astuto/utils/widget_open.dart';
@@ -625,10 +624,7 @@ void main() {
       find.byKey(const ValueKey('top-picks'), skipOffstage: false),
       findsOneWidget,
     );
-    expect(
-      find.text('Astute’s top ten', skipOffstage: false),
-      findsOneWidget,
-    );
+    expect(find.text('Astute’s top ten', skipOffstage: false), findsOneWidget);
     // Further down, a question from every subject.
     final Finder asking = find.text(
       'A question from every subject',
@@ -1460,7 +1456,6 @@ void main() {
       // tap on it lands on it — not the first that asks, which a deck that
       // opens on a card that tells would not show first.
       final Pill next = app.todaysDeck[app.todayIndex];
-      expect(data['edition'], editionOf(DateTime.now()));
       expect(data['cardId'], next.id);
       expect(data['question'], next.question);
       expect(data['streak'], 7);
@@ -1473,6 +1468,7 @@ void main() {
       // The card's own colour and ink, so the widget draws it the way the
       // app does — as "#RRGGBB", which is all Swift and Kotlin need to read.
       expect(data['topic'], next.topic);
+      expect(data['subject'], next.topic);
       expect(data['color'], AppState.hexOf(next.color));
       expect(data['ink'], AppState.hexOf(next.ink));
       expect(data['color'], matches(RegExp(r'^#[0-9A-F]{6}$')));
@@ -1505,6 +1501,14 @@ void main() {
       expect(aheadColor[dateKey(third)], AppState.hexOf(thirdCard.color));
       expect(aheadInk[dateKey(third)], AppState.hexOf(thirdCard.ink));
       expect(aheadTopic[dateKey(third)], thirdCard.topic);
+      expect((data['aheadSubject'] as Map)[dateKey(third)], thirdCard.topic);
+      // And the five it opens with, whole, the card first among them.
+      final fiveAhead = data['fiveAhead'] as Map<String, String>;
+      expect(fiveAhead, hasLength(AppState.kPlannedDays));
+      expect(fiveAhead.keys, isNot(contains(dateKey(DateTime.now()))));
+      final thirds = jsonDecode(fiveAhead[dateKey(third)]!) as List;
+      expect((thirds.first as Map)['id'], thirdCard.id);
+      expect(thirds.every((c) => (c as Map)['read'] == false), isTrue);
       // And nothing a stranger reading the home screen should not see.
       expect(data.keys, isNot(contains('answers')));
 
@@ -1553,7 +1557,7 @@ void main() {
       const initials = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
       expect(labels.last, initials[now.weekday % 7]);
       expect(labels.first, initials[ago(6).weekday % 7]);
-      expect(data['streakCaption'], 'DAY STREAK');
+      expect(data['streakTitle'], 'Day streak');
       expect(data['streakText'], '2 days');
       expect(data['streakStart'], "Read today's five to start a streak.");
 
@@ -1573,12 +1577,8 @@ void main() {
         orderedEquals(app.todaysDeck.map((p) => AppState.hexOf(p.color))),
       );
       expect(five('fiveJson').where((c) => c['read'] == true), isEmpty);
-      expect(
-        five('fiveTomorrowJson').map((c) => c['topic']),
-        orderedEquals(app.tomorrowsDeck.map((p) => p.topic)),
-      );
       expect(data['fiveRead'], 0);
-      expect(data['fiveTitle'], "TODAY'S FIVE");
+      expect(data['fiveTitle'], 'Today’s five');
       expect(data['fiveReadText'], '0 of 5 read');
       expect(data['fiveDone'], 'All five read');
       expect(data['fiveWaiting'], 'A new five is waiting');
@@ -1638,97 +1638,97 @@ void main() {
           five.map((c) => c['question']),
           orderedEquals(app.todaysDeck.map((p) => p.question)),
         );
+        final DateTime noon = DateTime.now();
+        final String tomorrow = dateKey(
+          DateTime(noon.year, noon.month, noon.day + 1),
+        );
         expect(
-          cardsIn(data['fiveTomorrowJson']).map((c) => c['id']),
+          cardsIn((data['fiveAhead'] as Map)[tomorrow]).map((c) => c['id']),
           orderedEquals(app.tomorrowsDeck.map((p) => p.id)),
         );
 
-        // Today's shelf, the same for everybody: with no server, the phone's
-        // own pick, which is what Explore shows at its top.
+        // The day's cards from Explore, the same for everybody, whatever
+        // the server's own shelf of the day is.
         final shelf = data['shelf'] as Map<String, String>;
         expect(shelf.keys, orderedEquals((data['ahead'] as Map).keys));
         final DateTime now = DateTime.now();
-        final List<Pill> picked = pickedPills(seed: daySeed(now), count: 60);
+        // None for grown-ups only, none that says where the reader lives: a
+        // home screen is seen by whoever is near it. And none of the five on
+        // the widget beside it, nor of the evening before's.
+        final List<Set<Object?>> fives = [
+          {for (final c in five) c['id']},
+          for (final Object? raw in (data['fiveAhead'] as Map).values)
+            {for (final c in cardsIn(raw)) c['id']},
+        ];
+        List<Pill> wheel(DateTime day) {
+          final int i = shelf.keys.toList().indexOf(dateKey(day));
+          final Set<Object?> beside = {...fives[i], if (i > 0) ...fives[i - 1]};
+          return wheelOn(
+            day,
+            many: AppState.kWidgetShelf,
+            left: (p) => p.mature || p.isAboutAPlace || beside.contains(p.id),
+          );
+        }
+
+        for (final (int i, String day) in shelf.keys.indexed) {
+          expect(
+            {for (final c in cardsIn(shelf[day])) c['id']}
+                .intersection({...fives[i], if (i > 0) ...fives[i - 1]}),
+            isEmpty,
+            reason: day,
+          );
+        }
+        final List<Pill> picked = wheel(now);
         final today = cardsIn(shelf[dateKey(now)]);
         expect(today, hasLength(AppState.kWidgetShelf));
         expect(
           today.map((c) => c['id']),
-          orderedEquals(picked.take(AppState.kWidgetShelf).map((p) => p.id)),
+          orderedEquals(picked.map((p) => p.id)),
         );
         final Pill first = picked.first;
         expect(today.first, {
           'id': first.id,
           'topic': first.topic,
+          'subject': first.topic,
           'color': AppState.hexOf(first.color),
           'ink': AppState.hexOf(first.ink),
           'question': first.question,
+          // A hard one is drawn ringed, as the app draws it.
+          if (first.difficulty == Difficulty.hard) 'hard': true,
         });
         // And each morning ahead its own, so the shelf turns over at midnight
         // without the app.
         final DateTime later = DateTime(now.year, now.month, now.day + 5);
         expect(
           cardsIn(shelf[dateKey(later)]).map((c) => c['id']),
-          orderedEquals(
-            pickedPills(
-              seed: daySeed(later),
-              count: 60,
-            ).take(AppState.kWidgetShelf).map((p) => p.id),
-          ),
+          orderedEquals(wheel(later).map((p) => p.id)),
         );
+        // None of them twice in all that time: a widget looked at every
+        // morning has something new on it every morning.
+        final List<Object?> handed = [
+          for (final String day in shelf.keys)
+            for (final c in cardsIn(shelf[day])) c['id'],
+        ];
+        expect(handed.toSet(), hasLength(handed.length));
         // Its lines, in the reader's language.
-        expect(data['shelfTitle'], "TODAY'S SHELF");
-        expect(data['shelfFrom'], "From today's shelf");
-        expect(data['shelfLine'], 'The same for everyone, and only today');
+        expect(data['shelfTitle'], 'Explore');
+        expect(data['shelfFrom'], 'From Explore');
 
-        // A card of the shelf read in Explore is not offered again: the next
-        // of the day's pick takes its place.
+        // A card of the shelf read in Explore is not offered again: another
+        // takes its place, and the others stay.
         await app.markReadElsewhere(first.id);
         data = app.homeWidgetData();
         final after = cardsIn((data['shelf'] as Map)[dateKey(now)]);
         expect(after.map((c) => c['id']), isNot(contains(first.id)));
         expect(after, hasLength(AppState.kWidgetShelf));
-        expect(after.last['id'], picked[AppState.kWidgetShelf].id);
+        expect(
+          after.map((c) => c['id']).toSet().intersection({
+            for (final Pill p in picked) p.id,
+          }),
+          hasLength(AppState.kWidgetShelf - 1),
+        );
       },
     );
-
-    test("today's shelf is the server's, once it has answered", () async {
-      final List<Pill> theirs = PillBank.cards.reversed.take(10).toList();
-      final MemoryServedStore store = MemoryServedStore()
-        ..shelves = ServedExplore(
-          day: dateKey(DateTime.now()),
-          today: theirs,
-          asking: const [],
-          topWeek: const [],
-          topMonth: const [],
-          loved: const [],
-          bySubject: const {},
-        );
-      final Served served = Served(storeOverride: store, uidOverride: 'me');
-      Served.useForTest(served);
-      addTearDown(() => Served.useForTest(Served()));
-      await served.explore();
-
-      SharedPreferences.setMockInitialValues(_installed());
-      final app = AppState(pushWidget: (_) async {});
-      await app.init();
-      final shelf = app.homeWidgetData()['shelf'] as Map<String, String>;
-      final DateTime now = DateTime.now();
-      expect(
-        cardsIn(shelf[dateKey(now)]).map((c) => c['id']),
-        orderedEquals(theirs.take(AppState.kWidgetShelf).map((p) => p.id)),
-      );
-      // Tomorrow's the server has not put together yet: the phone's pick.
-      final DateTime tomorrow = DateTime(now.year, now.month, now.day + 1);
-      expect(
-        cardsIn(shelf[dateKey(tomorrow)]).map((c) => c['id']),
-        orderedEquals(
-          pickedPills(
-            seed: daySeed(tomorrow),
-            count: 60,
-          ).take(AppState.kWidgetShelf).map((p) => p.id),
-        ),
-      );
-    });
 
     test('a tap is read from what the phone hands over, old or new', () {
       final WidgetOpen open = WidgetOpen.read({
@@ -1918,7 +1918,45 @@ void main() {
       expect(app.todayIndex, 2, reason: 'reading back moves nothing on');
     });
 
-    testWidgets('a card of the five still to read opens Today, on the deck', (
+    testWidgets('a card of the five still to read comes to the front of '
+        'Today, wherever in the five it was', (tester) async {
+      SharedPreferences.setMockInitialValues(_installed());
+      final phone = _WidgetPhone(tester)..listen();
+      await tester.pumpWidget(const AstutoApp());
+      await _settle(tester);
+      final AppState app = tester
+          .widget<TodayScreen>(find.byType(TodayScreen))
+          .app;
+      await _swipeCardAway(tester);
+      expect(app.todayIndex, 1);
+      final List<String> five = [for (final p in app.todaysDeck) p.id];
+      await _openProfile(tester);
+      expect(_onTab(tester, 'Profile'), isTrue);
+
+      // Further on than the next card.
+      await phone.tapRunning({
+        'from': 'five.systemMedium',
+        'card': five[3],
+        'in': 'today',
+      });
+      expect(_onTab(tester, 'Today'), isTrue);
+      expect(find.byType(DeckViewerScreen), findsNothing);
+      final PillCardStack stack = tester.widget(find.byType(PillCardStack));
+      expect(stack.deck[stack.index].id, five[3]);
+      // The others keep their order behind it, and nothing counts as read.
+      expect(
+        app.todaysDeck.map((p) => p.id),
+        orderedEquals([five[0], five[3], five[1], five[2], five[4]]),
+      );
+      expect(app.todayIndex, 1);
+      // Kept with the day: a restart finds it in front.
+      final AppState again = AppState(pushWidget: (_) async {});
+      await tester.runAsync(again.init);
+      expect(again.todaysDeck[again.todayIndex].id, five[3]);
+      again.dispose();
+    });
+
+    testWidgets('a card from a day that is over opens over Today, on its own', (
       tester,
     ) async {
       SharedPreferences.setMockInitialValues(_installed());
@@ -1928,19 +1966,25 @@ void main() {
       final AppState app = tester
           .widget<TodayScreen>(find.byType(TodayScreen))
           .app;
-      await _openProfile(tester);
-      expect(_onTab(tester, 'Profile'), isTrue);
-
-      // Further on than the next card: the five are read in order, so the
-      // deck is where it waits.
+      final Pill other = PillBank.cards.firstWhere(
+        (p) =>
+            p.web == null &&
+            !p.isAboutAPlace &&
+            !app.todaysDeck.any((q) => q.id == p.id),
+      );
       await phone.tapRunning({
-        'from': 'card.systemSmall',
-        'card': app.todaysDeck[3].id,
+        'from': 'five.systemLarge',
+        'card': other.id,
         'in': 'today',
       });
+      final viewer = tester.widget<DeckViewerScreen>(
+        find.byType(DeckViewerScreen),
+      );
+      expect(viewer.deck.map((p) => p.id), [other.id]);
+      expect(viewer.countsAsRead, isTrue);
+      await tester.tap(find.byIcon(Icons.close_rounded));
+      await _settle(tester);
       expect(_onTab(tester, 'Today'), isTrue);
-      expect(find.byType(DeckViewerScreen), findsNothing);
-      expect(find.byType(PillCardStack), findsOneWidget);
       expect(app.todayIndex, 0);
     });
 

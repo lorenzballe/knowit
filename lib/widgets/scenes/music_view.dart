@@ -553,7 +553,7 @@ class _ChordViewState extends State<_ChordView>
               ground: widget.ground,
               ring: _ring,
             ),
-            SizedBox(height: compact ? 4 : 10),
+            Gap(compact ? 4 : 10),
             Expanded(
               child: ExcludeSemantics(
                 child: RepaintBoundary(
@@ -574,14 +574,14 @@ class _ChordViewState extends State<_ChordView>
                 ),
               ),
             ),
-            SizedBox(height: compact ? 4 : 10),
+            Gap(compact ? 4 : 10),
             _Caption(
               text: moment?.text ?? s.hint,
               lines: 3,
               ink: ink,
               calm: calm,
             ),
-            SizedBox(height: compact ? 6 : 12),
+            Gap(compact ? 6 : 12),
             SizedBox(
               height: keysH,
               child: _Keyboard(
@@ -941,7 +941,7 @@ class _HarmonicsViewState extends State<_HarmonicsView>
               ground: widget.ground,
               ring: _ring,
             ),
-            SizedBox(height: compact ? 4 : 10),
+            Gap(compact ? 4 : 10),
             Expanded(
               child: ExcludeSemantics(
                 child: RepaintBoundary(
@@ -965,14 +965,14 @@ class _HarmonicsViewState extends State<_HarmonicsView>
                 ),
               ),
             ),
-            SizedBox(height: compact ? 4 : 10),
+            Gap(compact ? 4 : 10),
             _Caption(
               text: moment?.text ?? s.hint,
               lines: 3,
               ink: ink,
               calm: calm,
             ),
-            SizedBox(height: compact ? 6 : 12),
+            Gap(compact ? 6 : 12),
             SizedBox(
               height: barsH,
               child: Row(
@@ -1032,7 +1032,7 @@ class _HarmonicBar extends StatelessWidget {
       excludeSemantics: true,
       child: _MusicScenePress(
         onDown: (_) => onTap(),
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(horizontal: 3),
           child: Column(
             children: [
@@ -1046,7 +1046,7 @@ class _HarmonicBar extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 5),
+              const Gap(5),
               Text(
                 _hz(hertz),
                 maxLines: 1,
@@ -1163,7 +1163,7 @@ class _Head extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           style: AppText.label(size: 10.5, color: ink.withValues(alpha: 0.6)),
         ),
-        const SizedBox(height: 2),
+        const Gap(2),
         Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -1212,7 +1212,7 @@ class _Head extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 10),
+            const Gap.across(10),
             _Pill(
               label: playing ? stop : listen,
               icon: playing ? Icons.stop_rounded : Icons.play_arrow_rounded,
@@ -1477,10 +1477,10 @@ class _Pill extends StatelessWidget {
           duration: const Duration(milliseconds: 160),
           child: Container(
             height: 44,
-            padding: const EdgeInsets.fromLTRB(12, 0, 16, 0),
+            padding: margins(context, const EdgeInsets.fromLTRB(12, 0, 16, 0)),
             decoration: BoxDecoration(
               color: filled ? ink : Colors.transparent,
-              borderRadius: BorderRadius.circular(22),
+              borderRadius: rounded(22),
               border: filled
                   ? null
                   : Border.all(color: ink.withValues(alpha: 0.45), width: 1.5),
@@ -1489,7 +1489,7 @@ class _Pill extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(icon, size: 22, color: fg),
-                const SizedBox(width: 4),
+                const Gap.across(4),
                 Text(
                   label,
                   maxLines: 1,
@@ -1767,7 +1767,7 @@ class _LayersViewState extends State<_LayersView>
                       ),
                     ),
                   ),
-                  const SizedBox(width: 10),
+                  const Gap.across(10),
                   _Pill(
                     label: _playing ? s.stop : s.listen,
                     icon: _playing
@@ -1782,7 +1782,7 @@ class _LayersViewState extends State<_LayersView>
                 ],
               ),
             ),
-            SizedBox(height: compact ? 6 : 12),
+            Gap(compact ? 6 : 12),
             Expanded(
               child: _Grid(
                 scene: s,
@@ -1795,7 +1795,7 @@ class _LayersViewState extends State<_LayersView>
                 ground: widget.ground,
               ),
             ),
-            SizedBox(height: compact ? 6 : 12),
+            Gap(compact ? 6 : 12),
             _Caption(text: _line, lines: 3, ink: ink, calm: calm),
           ],
         );
@@ -1839,7 +1839,7 @@ class _Beats extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 12),
+            const Gap.across(12),
           ],
           Text(
             '${bpm.round()} BPM',
@@ -1912,7 +1912,7 @@ class _Grid extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            const SizedBox(width: 8),
+                            const Gap.across(8),
                             Expanded(
                               child: RepaintBoundary(
                                 child: CustomPaint(
@@ -1963,10 +1963,10 @@ class _Chip extends StatelessWidget {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 160),
       height: height,
-      padding: const EdgeInsets.symmetric(horizontal: 9),
+      padding: margins(context, const EdgeInsets.symmetric(horizontal: 9)),
       decoration: BoxDecoration(
         color: on ? ink : Colors.transparent,
-        borderRadius: BorderRadius.circular(height / 2),
+        borderRadius: rounded(height / 2),
         border: Border.all(
           color: on ? ink : ink.withValues(alpha: 0.4),
           width: 1.5,
@@ -1980,7 +1980,7 @@ class _Chip extends StatelessWidget {
             size: 15,
             color: fg,
           ),
-          const SizedBox(width: 4),
+          const Gap.across(4),
           Flexible(
             child: Text(
               name,

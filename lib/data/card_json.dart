@@ -45,7 +45,7 @@ const kCardKinds = ['read', 'pickOne', 'number', 'estimate', 'debate', 'page'];
 
 /// The topic key for a card, from the display name the model carries.
 String topicKeyOf(String topicName) {
-  for (final e in kTopics.entries) {
+  for (final e in kBuiltTopics.entries) {
     if (e.value.name == topicName) return e.key;
   }
   throw FormatException('no topic is called "$topicName"');
@@ -336,7 +336,7 @@ Pill cardFromJson(Map<String, Object?> raw) {
   final id = text('id');
   if (id.isEmpty) throw const FormatException('a card has no id');
   final topicKey = text('topic');
-  final style = kTopics[topicKey];
+  final style = kBuiltTopics[topicKey];
   if (style == null) throw LaterCard('unknown topic "$topicKey"', id);
   final question = text('question');
   if (question.isEmpty) throw FormatException('no question', id);

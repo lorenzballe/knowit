@@ -2751,6 +2751,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get nudgeTitle => _words.text('nudgeTitle') ?? _base.nudgeTitle;
 
   @override
+  String get nudgeEveningTitle =>
+      _words.text('nudgeEveningTitle') ?? _base.nudgeEveningTitle;
+
+  @override
   String get nudgeBookTitle =>
       _words.text('nudgeBookTitle') ?? _base.nudgeBookTitle;
 
@@ -10628,4 +10632,60 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get booksNewMonday =>
       _words.text('booksNewMonday') ?? _base.booksNewMonday;
+
+  @override
+  String threeGotWrong(int wrong, String said, String of) => elided(
+    _words.format('threeGotWrong', localeName, {
+          'wrong': wrong,
+          'said': said,
+          'of': of,
+        }) ??
+        _base.threeGotWrong(wrong, said, of),
+  );
+
+  @override
+  String threeGotWrongToo(int wrong, String said, String of) => elided(
+    _words.format('threeGotWrongToo', localeName, {
+          'wrong': wrong,
+          'said': said,
+          'of': of,
+        }) ??
+        _base.threeGotWrongToo(wrong, said, of),
+  );
+
+  @override
+  String threeCloserThan(int beaten, String said, String of) => elided(
+    _words.format('threeCloserThan', localeName, {
+          'beaten': beaten,
+          'said': said,
+          'of': of,
+        }) ??
+        _base.threeCloserThan(beaten, said, of),
+  );
+
+  @override
+  String get threeAmongFirst =>
+      _words.text('threeAmongFirst') ?? _base.threeAmongFirst;
+
+  @override
+  String get widgetStreakTitle =>
+      _words.text('widgetStreakTitle') ?? _base.widgetStreakTitle;
+
+  @override
+  String get nudgeAnswerTitle =>
+      _words.text('nudgeAnswerTitle') ?? _base.nudgeAnswerTitle;
+
+  @override
+  String get trialEndEyebrow =>
+      _words.text('trialEndEyebrow') ?? _base.trialEndEyebrow;
+
+  @override
+  String courseNextIn(String subject) => elided(
+    _words.format('courseNextIn', localeName, {'subject': subject}) ??
+        _base.courseNextIn(subject),
+  );
+
+  @override
+  String get courseAnother =>
+      _words.text('courseAnother') ?? _base.courseAnother;
 }

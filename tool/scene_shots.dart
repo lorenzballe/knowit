@@ -196,6 +196,8 @@ void main() {
               await shoot('3-ask');
               await tapText(guess.options.first);
             }
+          case RankScene():
+            await tapText('Lock it in');
           default:
             break;
         }

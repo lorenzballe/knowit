@@ -338,7 +338,7 @@ class _TranslateSceneViewState extends State<TranslateSceneView>
                 paper: paper,
                 stub: stub,
               ),
-              child: Padding(
+              child: Pad(
                 padding: EdgeInsets.fromLTRB(
                   padX,
                   big ? 16 : 12,
@@ -350,7 +350,7 @@ class _TranslateSceneViewState extends State<TranslateSceneView>
                   children: [
                     _letterhead(big),
                     if (_s.title.isNotEmpty && roomy) ...[
-                      SizedBox(height: big ? 14 : 10),
+                      Gap(big ? 14 : 10),
                       Text(
                         _s.title,
                         maxLines: 1,
@@ -364,7 +364,7 @@ class _TranslateSceneViewState extends State<TranslateSceneView>
                         ),
                       ),
                     ],
-                    SizedBox(height: big ? 12 : 8),
+                    Gap(big ? 12 : 8),
                     Expanded(child: _sheet(big, paper)),
                     SizedBox(height: stub, child: _stub(context, big)),
                   ],
@@ -402,7 +402,7 @@ class _TranslateSceneViewState extends State<TranslateSceneView>
               ),
             ),
             if (_s.ref.isNotEmpty) ...[
-              const SizedBox(width: 10),
+              const Gap.across(10),
               Text(
                 _s.ref,
                 style: AppText.body(
@@ -414,13 +414,13 @@ class _TranslateSceneViewState extends State<TranslateSceneView>
             ],
           ],
         ),
-        const SizedBox(height: 8),
+        const Gap(8),
         // A letterhead's rule, heavy.
         Container(
           height: 3,
           decoration: BoxDecoration(
             color: ink,
-            borderRadius: BorderRadius.circular(2),
+            borderRadius: rounded(2),
           ),
         ),
       ],
@@ -658,7 +658,7 @@ class _TranslateSceneViewState extends State<TranslateSceneView>
                     style: strong,
                   ),
                 ),
-                const SizedBox(width: 6),
+                const Gap.across(6),
                 _TranslateVerdict(
                   right: g == _s.catchIndex,
                   ink: ink,
@@ -671,15 +671,15 @@ class _TranslateSceneViewState extends State<TranslateSceneView>
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: _again,
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.only(left: 14),
             child: Container(
               height: 18,
               alignment: Alignment.center,
-              padding: const EdgeInsets.symmetric(horizontal: 10),
+              padding: margins(context, const EdgeInsets.symmetric(horizontal: 10)),
               decoration: BoxDecoration(
                 color: ink,
-                borderRadius: BorderRadius.circular(9),
+                borderRadius: rounded(9),
               ),
               child: Text(
                 l.sceneTryAgain,
@@ -728,7 +728,7 @@ class _TranslateSceneViewState extends State<TranslateSceneView>
             dimension: 16,
             child: CustomPaint(painter: _TranslateTapPainter(ink)),
           ),
-          const SizedBox(width: 8),
+          const Gap.across(8),
           Flexible(
             child: Text(
               (_s.asksForGuess ? l.sceneTapToPick : l.sceneTranslateHint)
@@ -750,7 +750,7 @@ class _TranslateSceneViewState extends State<TranslateSceneView>
       );
     }
 
-    return Padding(
+    return Pad(
       padding: EdgeInsets.only(top: big ? 20 : 16),
       child: AnimatedSwitcher(
         duration: Duration(milliseconds: _calm ? 0 : 280),
@@ -780,12 +780,12 @@ class _TranslateSceneViewState extends State<TranslateSceneView>
                   Expanded(
                     child: Align(alignment: Alignment.centerLeft, child: left),
                   ),
-                  const SizedBox(width: 10),
+                  const Gap.across(10),
                   right,
                 ],
               ),
             ),
-            const SizedBox(height: 6),
+            const Gap(6),
             Semantics(liveRegion: true, child: main),
           ],
         ),

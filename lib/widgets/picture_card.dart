@@ -110,7 +110,7 @@ class PictureCard extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: rounded(24),
           child: Stack(
             fit: StackFit.expand,
             children: [
@@ -131,7 +131,7 @@ class PictureCard extends StatelessWidget {
                   ),
                 ),
               ),
-              Padding(
+              Pad(
                 padding: const EdgeInsets.fromLTRB(18, 18, 16, 18),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.end,
@@ -151,7 +151,7 @@ class PictureCard extends StatelessWidget {
                                   overflow: TextOverflow.ellipsis,
                                   style: small,
                                 ),
-                                const SizedBox(height: 3),
+                                const Gap(3),
                                 FitText(
                                   title,
                                   maxLines: 2,
@@ -166,7 +166,7 @@ class PictureCard extends StatelessWidget {
                                     color: Colors.white,
                                   ),
                                 ),
-                                const SizedBox(height: 4),
+                                const Gap(4),
                                 _Line(
                                   line,
                                   short: short,
@@ -178,7 +178,7 @@ class PictureCard extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(width: 12),
+                        const Gap.across(12),
                         PictureGo(
                           key: goKey,
                           label: '${context.l10n.pathContinue}: $title',
@@ -187,7 +187,7 @@ class PictureCard extends StatelessWidget {
                       ],
                     ),
                     if (shares.isNotEmpty) ...[
-                      const SizedBox(height: 13),
+                      const Gap(13),
                       PathBars(
                         shares: shares,
                         colour: colour,

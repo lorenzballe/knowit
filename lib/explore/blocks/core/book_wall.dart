@@ -85,7 +85,7 @@ class BookWall extends StatelessWidget {
       height: tall,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: margins(context, const EdgeInsets.symmetric(horizontal: 20)),
         clipBehavior: Clip.none,
         itemCount: first + (rest.length / 2).ceil(),
         separatorBuilder: (_, _) => const SizedBox(width: _between),
@@ -192,7 +192,7 @@ class _Begun extends StatelessWidget {
   Widget build(BuildContext context) => ClipRRect(
     borderRadius: const BorderRadius.vertical(bottom: Radius.circular(6)),
     child: Container(
-      padding: const EdgeInsets.fromLTRB(8, 18, 8, 8),
+      padding: margins(context, const EdgeInsets.fromLTRB(8, 18, 8, 8)),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
@@ -248,14 +248,14 @@ class _WeekCard extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: rounded(24),
           child: SizedBox(
             width: width,
             child: Stack(
               fit: StackFit.expand,
               children: [
                 BookLight(book: book),
-                Padding(
+                Pad(
                   padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
                   child: Column(
                     children: [
@@ -273,13 +273,13 @@ class _WeekCard extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 14),
+                      const Gap(14),
                       DecoratedBox(
                         decoration: BoxDecoration(
                           color: _ink,
-                          borderRadius: BorderRadius.circular(99),
+                          borderRadius: rounded(99),
                         ),
-                        child: Padding(
+                        child: Pad(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 12,
                             vertical: 6,
@@ -298,7 +298,7 @@ class _WeekCard extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      const Gap(8),
                       Text(
                         read > 0 && read < of
                             ? l.pathReadOf(read, of)
@@ -381,17 +381,17 @@ class BookWide extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: rounded(24),
           child: Stack(
             fit: StackFit.expand,
             children: [
               BookLight(book: book),
-              Padding(
+              Pad(
                 padding: const EdgeInsets.all(16),
                 child: Row(
                   children: [
                     BookCover(book: book, width: _cover, listenMark: heard),
-                    const SizedBox(width: 16),
+                    const Gap.across(16),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -410,7 +410,7 @@ class BookWide extends StatelessWidget {
                               color: _ink,
                             ),
                           ),
-                          const SizedBox(height: 6),
+                          const Gap(6),
                           Expanded(
                             child: Text(
                               about ?? book.book.author,
@@ -423,7 +423,7 @@ class BookWide extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const SizedBox(height: 6),
+                          const Gap(6),
                           Text(
                             [?badge, last].join(' · '),
                             maxLines: 1,
@@ -436,7 +436,7 @@ class BookWide extends StatelessWidget {
                             ),
                           ),
                           if (begun) ...[
-                            const SizedBox(height: 8),
+                            const Gap(8),
                             PathBars(
                               shares: [read / of],
                               colour: _ink,

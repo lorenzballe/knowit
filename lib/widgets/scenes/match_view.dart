@@ -1166,9 +1166,7 @@ class _MatchTile extends StatelessWidget {
     final face = Color.lerp(ink, ground, turn)!;
     return LayoutBuilder(
       builder: (context, box) {
-        final radius = BorderRadius.circular(
-          (box.maxHeight * 0.28).clamp(10.0, 18.0),
-        );
+        final radius = rounded((box.maxHeight * 0.28).clamp(10.0, 18.0));
         return AnimatedScale(
           scale: raised ? 1.03 : 1,
           duration: const Duration(milliseconds: 140),
@@ -1190,7 +1188,7 @@ class _MatchTile extends StatelessWidget {
                     ]
                   : null,
             ),
-            child: Padding(
+            child: Pad(
               padding: EdgeInsets.symmetric(horizontal: padH - 2),
               child: Align(
                 alignment: Alignment.centerLeft,

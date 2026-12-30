@@ -125,9 +125,9 @@ class HardBlock extends ExploreBlock with SectionLayout {
         height: 236,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: margins(context, const EdgeInsets.symmetric(horizontal: 20)),
           itemCount: cards.length,
-          separatorBuilder: (_, _) => const SizedBox(width: 10),
+          separatorBuilder: (_, _) => const Gap.across(10),
           itemBuilder: (context, i) {
             host.seen(section, pills[i]);
             return _Dare(
@@ -168,7 +168,7 @@ class _Dare extends StatelessWidget {
       onTap: onTap,
       child: Container(
         width: 204,
-        padding: const EdgeInsets.fromLTRB(17, 13, 17, 16),
+        padding: margins(context, const EdgeInsets.fromLTRB(17, 13, 17, 16)),
         decoration: cardFace(context, pill.color, radius: 24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -189,7 +189,7 @@ class _Dare extends StatelessWidget {
                     ),
                   ),
                 ),
-                Padding(
+                Pad(
                   padding: const EdgeInsets.only(top: 5),
                   child: read
                       ? Semantics(
@@ -204,7 +204,7 @@ class _Dare extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 3),
+            const Gap(3),
             Text(
               l.hardRight,
               maxLines: 1,
@@ -215,7 +215,7 @@ class _Dare extends StatelessWidget {
                 color: ink,
               ),
             ),
-            const SizedBox(height: 13),
+            const Gap(13),
             Expanded(
               child: ScaledText(
                 text: pill.question,

@@ -29,7 +29,7 @@ Future<void> showRecordShareSheet(BuildContext context, AppState app) {
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     barrierColor: const Color(0x8C141416),
-    builder: (_) => _RecordShareSheet(app: app),
+    builder: dressed('sheet share record', (_) => _RecordShareSheet(app: app)),
   );
 }
 
@@ -170,15 +170,15 @@ class _RecordShareSheetState extends State<_RecordShareSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(height: 16),
+            const Gap(16),
             ShareSheetTitle(context.l10n.recordShareTitle),
-            const SizedBox(height: 20),
+            const Gap(20),
             Center(
               child: SizedBox(
                 width: 260,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(24),
+                    borderRadius: rounded(24),
                     boxShadow: const [
                       BoxShadow(
                         color: Color(0x40000000),
@@ -206,13 +206,13 @@ class _RecordShareSheetState extends State<_RecordShareSheet> {
                 ),
               ),
             ),
-            const SizedBox(height: 16),
+            const Gap(16),
             Text(
               context.l10n.recordSharePrivate,
               textAlign: TextAlign.center,
               style: AppText.body(size: 12.5, color: context.p.inkMuted),
             ),
-            const SizedBox(height: 22),
+            const Gap(22),
             ShareTargets(
               message: _shareText,
               link: ShareRef.record.link,
@@ -255,10 +255,10 @@ class RecordCard extends StatelessWidget {
     return AspectRatio(
       aspectRatio: 4 / 5,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(28, 24, 28, 22),
+        padding: margins(context, const EdgeInsets.fromLTRB(28, 24, 28, 22)),
         decoration: BoxDecoration(
           color: _ground,
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: rounded(24),
           boxShadow: const [
             BoxShadow(
               color: Color(0x29000000),
@@ -283,17 +283,20 @@ class RecordCard extends StatelessWidget {
               words: l.recordSaid,
               value: l.crowdPct(summary.said.round()),
             ),
-            const SizedBox(height: 16),
+            const Gap(16),
             _Claim(
               words: l.recordRight,
               value: l.crowdPct(summary.wasRight.round()),
             ),
-            const SizedBox(height: 18),
+            const Gap(18),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+              ),
               decoration: BoxDecoration(
                 color: _ink,
-                borderRadius: BorderRadius.circular(999),
+                borderRadius: rounded(999),
               ),
               child: Text(
                 summary.verdict(l),
@@ -306,7 +309,7 @@ class RecordCard extends StatelessWidget {
             ),
             const Spacer(flex: 3),
             Container(height: 1, color: _ink.withValues(alpha: 0.18)),
-            const SizedBox(height: 13),
+            const Gap(13),
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -320,7 +323,7 @@ class RecordCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 12),
+                const Gap.across(12),
                 // The name, and the address a picture needs to be found by.
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
@@ -333,7 +336,7 @@ class RecordCard extends StatelessWidget {
                         color: _ink.withValues(alpha: 0.6),
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    const Gap(2),
                     Text(
                       kSiteHost,
                       style: AppText.body(
@@ -389,7 +392,7 @@ class _Claim extends StatelessWidget {
               color: RecordCard._ink.withValues(alpha: 0.6),
             ),
           ),
-          const SizedBox(height: 2),
+          const Gap(2),
         ],
         FittedBox(
           fit: BoxFit.scaleDown,
@@ -409,7 +412,7 @@ class _Claim extends StatelessWidget {
                 ),
               ),
               if (tail.isNotEmpty) ...[
-                const SizedBox(width: 8),
+                const Gap.across(8),
                 Text(
                   tail,
                   style: AppText.display(

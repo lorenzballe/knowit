@@ -116,11 +116,12 @@ const SourceFoot builtSourceFoot = _sourceFootName == 'line'
 
 /// The way being tried in this run: the one picked in the developer tools,
 /// so the owner can try the four on his own phone (Profile → Debug, "Card
-/// foot"); else the build's own. Read wherever the foot is drawn — a card
+/// foot"); else the server's (`looks`, `cardFoot`); else the build's own.
+/// Read wherever the foot is drawn — a card
 /// in words, the sheets that carry the report, and a drawn card's page,
 /// which is told it as `foot` ([PageEnv]) — and listened to
 /// ([DebugLooks.cardFoot]) where a card is on the screen, so a change shows
-/// at once. A build without the tools never reads the pick.
+/// at once. A build without the tools reads the server's alone.
 SourceFoot get sourceFoot => switch (DebugLooks.cardFootPicked) {
   CardFootPick.a => SourceFoot.line,
   CardFootPick.b => SourceFoot.stack,
@@ -204,7 +205,7 @@ class _ReportLineState extends State<ReportLine> {
               size: 16,
               color: colour,
             ),
-            const SizedBox(width: 7),
+            const Gap.across(7),
             Flexible(
               child: Text(
                 done ? context.l10n.reportedThanks : context.l10n.reportProblem,
@@ -241,7 +242,7 @@ class _ReportLineState extends State<ReportLine> {
                       ),
                       // The words are small; the target round them is a
                       // finger's.
-                      child: Padding(
+                      child: Pad(
                         padding: const EdgeInsets.symmetric(vertical: 11),
                         child: row,
                       ),
@@ -250,7 +251,7 @@ class _ReportLineState extends State<ReportLine> {
                 ),
         );
         return done
-            ? Padding(
+            ? Pad(
                 padding: const EdgeInsets.symmetric(vertical: 11),
                 child: line,
               )
@@ -322,7 +323,7 @@ class _ReportFlagState extends State<ReportFlag> {
                 key: ValueKey('report-flag-$id'),
                 behavior: HitTestBehavior.opaque,
                 onTap: () => reportFrom(context, widget.pill),
-                child: Padding(padding: const EdgeInsets.all(7), child: mark),
+                child: Pad(padding: const EdgeInsets.all(7), child: mark),
               ),
             ),
           ),

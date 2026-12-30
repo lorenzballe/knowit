@@ -194,6 +194,19 @@ class Subscription extends ChangeNotifier {
     return FreeTrial(endsAt: ends.toLocal(), price: _yearPriceFor(plus));
   }
 
+  /// The store's free days the reader is in, or was in last and never paid
+  /// past: set to renew or not, running or over. Null when what they hold,
+  /// or held last, was paid for.
+  FreeDays? get freeDays {
+    final EntitlementInfo? plus = _plus;
+    if (plus == null || plus.periodType != PeriodType.trial) return null;
+    final DateTime? from = DateTime.tryParse(plus.latestPurchaseDate);
+    final DateTime? ends = DateTime.tryParse(plus.expirationDate ?? '');
+    return from == null || ends == null
+        ? null
+        : (from: from.toLocal(), ends: ends.toLocal());
+  }
+
   /// The year's price, if [plus] was unlocked by the year on sale. A Google
   /// Play product is named with its base plan after a colon, so both ways of
   /// naming it are tried.

@@ -396,7 +396,7 @@ class PlayerGlass extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final BorderRadius br = BorderRadius.circular(radius);
+    final BorderRadius br = rounded(radius);
     if (appleGlass) {
       return LiquidGlassContainer(
         config: LiquidGlassConfig(
@@ -551,7 +551,7 @@ class _MiniArt extends StatelessWidget {
         dimension: size,
         child: DecoratedBox(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: rounded(8),
             color: p.isDark ? const Color(0xFF3A3A3C) : const Color(0xFFE5E5EA),
           ),
           child: Icon(
@@ -591,7 +591,7 @@ class StoryArt extends StatelessWidget {
       dimension: size,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(radius),
+          borderRadius: rounded(radius),
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -654,7 +654,7 @@ Future<void> showNowPlaying(BuildContext context) => showModalBottomSheet<void>(
   useSafeArea: false,
   backgroundColor: Colors.transparent,
   barrierColor: Colors.black.withValues(alpha: 0.55),
-  builder: (_) => const NowPlayingSheet(),
+  builder: dressed('sheet now playing', (_) => const NowPlayingSheet()),
 );
 
 /// Plays [lesson] of [course] and opens "Now playing".
@@ -873,17 +873,17 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
               ),
               Column(
                 children: [
-                  const SizedBox(height: 7),
+                  const Gap(7),
                   Container(
                     width: 36,
                     height: 5,
                     decoration: BoxDecoration(
                       color: Colors.white.withValues(alpha: 0.32),
-                      borderRadius: BorderRadius.circular(3),
+                      borderRadius: rounded(3),
                     ),
                   ),
-                  const SizedBox(height: 8),
-                  Padding(
+                  const Gap(8),
+                  Pad(
                     padding: const EdgeInsets.symmetric(horizontal: 24),
                     child: Row(
                       children: [
@@ -911,7 +911,7 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                                   color: Colors.white.withValues(alpha: 0.55),
                                 ),
                               ),
-                              const SizedBox(height: 3),
+                              const Gap(3),
                               Text(
                                 story != null
                                     ? context.l10n.newsTodaysNews
@@ -962,12 +962,12 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                           : _ArtView(key: const ValueKey('art'), v: v),
                     ),
                   ),
-                  Padding(
+                  Pad(
                     padding: const EdgeInsets.symmetric(horizontal: 32),
                     child: _Scrubber(v: v),
                   ),
-                  const SizedBox(height: 10),
-                  Padding(
+                  const Gap(10),
+                  Pad(
                     padding: const EdgeInsets.symmetric(horizontal: 24),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1013,7 +1013,7 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                                     duration: const Duration(milliseconds: 180),
                                     transitionBuilder: (c, a) =>
                                         ScaleTransition(scale: a, child: c),
-                                    child: Padding(
+                                    child: Pad(
                                       key: ValueKey(v.playing),
                                       padding: EdgeInsets.only(
                                         left: v.playing ? 0 : 5,
@@ -1068,8 +1068,8 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 18),
-                  Padding(
+                  const Gap(18),
+                  Pad(
                     padding: const EdgeInsets.symmetric(horizontal: 6),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -1116,15 +1116,18 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                             onTap: _toggleQueue,
                             top: AnimatedContainer(
                               duration: const Duration(milliseconds: 200),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 2,
+                              padding: margins(
+                                context,
+                                const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 2,
+                                ),
                               ),
                               decoration: BoxDecoration(
                                 color: _queue
                                     ? Colors.white.withValues(alpha: 0.9)
                                     : Colors.transparent,
-                                borderRadius: BorderRadius.circular(8),
+                                borderRadius: rounded(8),
                               ),
                               child: Icon(
                                 CupertinoIcons.list_bullet,
@@ -1203,7 +1206,7 @@ class _ArtView extends StatelessWidget {
         final double art = math
             .min(box.maxWidth - 64, box.maxHeight - 72 - titleHeight)
             .clamp(110.0, 340.0);
-        return Padding(
+        return Pad(
           padding: const EdgeInsets.symmetric(horizontal: 32),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1216,7 +1219,7 @@ class _ArtView extends StatelessWidget {
                   curve: v.playing ? Curves.easeOutBack : Curves.easeOutCubic,
                   child: Container(
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: rounded(14),
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withValues(
@@ -1245,7 +1248,7 @@ class _ArtView extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: titleStyle,
               ),
-              const SizedBox(height: 5),
+              const Gap(5),
               Text(
                 storyLine ??
                     (course == null
@@ -1260,7 +1263,7 @@ class _ArtView extends StatelessWidget {
                   color: Colors.white.withValues(alpha: 0.62),
                 ),
               ),
-              const SizedBox(height: 14),
+              const Gap(14),
             ],
           ),
         );
@@ -1287,17 +1290,17 @@ class _QueueView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: 18),
+        const Gap(18),
         if (now != null)
-          Padding(
+          Pad(
             padding: const EdgeInsets.fromLTRB(24, 0, 12, 0),
             child: Row(
               children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: rounded(10),
                   child: CourseCover(spec: now.cover, size: 76, radius: 10),
                 ),
-                const SizedBox(width: 14),
+                const Gap.across(14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1305,7 +1308,7 @@ class _QueueView extends StatelessWidget {
                       Row(
                         children: [
                           _Bars(on: v.playing, color: v.cover.color),
-                          const SizedBox(width: 7),
+                          const Gap.across(7),
                           Text(
                             v.playing || v.loading
                                 ? context.l10n.summaryNowPlaying.toUpperCase()
@@ -1319,7 +1322,7 @@ class _QueueView extends StatelessWidget {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 5),
+                      const Gap(5),
                       Text(
                         now.title,
                         maxLines: 2,
@@ -1336,8 +1339,8 @@ class _QueueView extends StatelessWidget {
               ],
             ),
           ),
-        const SizedBox(height: 18),
-        Padding(
+        const Gap(18),
+        Pad(
           padding: const EdgeInsets.fromLTRB(24, 0, 16, 4),
           child: Row(
             children: [
@@ -1423,7 +1426,7 @@ class _QueueView extends StatelessWidget {
                     onReorderItem: v.moveInQueue,
                     proxyDecorator: (child, i, a) => Material(
                       color: Colors.white.withValues(alpha: 0.08),
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: rounded(14),
                       child: child,
                     ),
                     itemBuilder: (context, i) => _QueueRow(
@@ -1457,7 +1460,7 @@ class _Bars extends StatelessWidget {
           margin: const EdgeInsets.only(right: 1.6),
           decoration: BoxDecoration(
             color: Color.lerp(color, Colors.white, 0.35),
-            borderRadius: BorderRadius.circular(2),
+            borderRadius: rounded(2),
           ),
         ),
     ],
@@ -1480,12 +1483,12 @@ class _QueueRow extends StatelessWidget {
         HapticFeedback.selectionClick();
         VoicePlayer.instance.playFromQueue(index);
       },
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.fromLTRB(24, 7, 6, 7),
         child: Row(
           children: [
             CourseCover(spec: item.cover, size: 54, radius: 8),
-            const SizedBox(width: 14),
+            const Gap.across(14),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -1501,7 +1504,7 @@ class _QueueRow extends StatelessWidget {
                       color: Colors.white,
                     ),
                   ),
-                  const SizedBox(height: 3),
+                  const Gap(3),
                   Row(
                     children: [
                       Text(
@@ -1515,7 +1518,7 @@ class _QueueRow extends StatelessWidget {
                         ),
                       ),
                       if (m == null) ...[
-                        const SizedBox(width: 8),
+                        const Gap.across(8),
                         SizedBox.square(
                           dimension: 11,
                           child: CircularProgressIndicator(
@@ -1583,7 +1586,7 @@ Future<void> _itemMenu(
     context: context,
     backgroundColor: Colors.transparent,
     barrierColor: Colors.black.withValues(alpha: 0.4),
-    builder: (context) {
+    builder: dressed('sheet voice queue', (context) {
       Widget action(
         String key,
         IconData icon,
@@ -1597,7 +1600,7 @@ Future<void> _itemMenu(
           Navigator.of(context).pop();
           go();
         },
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           child: Row(
             children: [
@@ -1606,7 +1609,7 @@ Future<void> _itemMenu(
                 size: 20,
                 color: danger ? const Color(0xFFFF6B6B) : Colors.white,
               ),
-              const SizedBox(width: 14),
+              const Gap.across(14),
               Text(
                 label,
                 style: AppText.body(
@@ -1620,7 +1623,7 @@ Future<void> _itemMenu(
         ),
       );
       return SafeArea(
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
           child: PlayerGlass(
             radius: 26,
@@ -1629,12 +1632,12 @@ Future<void> _itemMenu(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Padding(
+                Pad(
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
                   child: Row(
                     children: [
                       CourseCover(spec: item.cover, size: 44, radius: 7),
-                      const SizedBox(width: 12),
+                      const Gap.across(12),
                       Expanded(
                         child: Text(
                           item.title,
@@ -1680,13 +1683,13 @@ Future<void> _itemMenu(
                     context.l10n.playerRestart,
                     () => v.seek(Duration.zero),
                   ),
-                const SizedBox(height: 8),
+                const Gap(8),
               ],
             ),
           ),
         ),
       );
-    },
+    }),
   );
 }
 
@@ -1760,7 +1763,7 @@ class _Labelled extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           SizedBox(height: 24, child: Center(child: top)),
-          const SizedBox(height: 5),
+          const Gap(5),
           Text(
             label,
             maxLines: 1,
@@ -1844,7 +1847,7 @@ class _ScrubberState extends State<_Scrubber> {
                       height: on ? 11 : 5,
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: 0.2),
-                        borderRadius: BorderRadius.circular(6),
+                        borderRadius: rounded(6),
                       ),
                     ),
                     AnimatedContainer(
@@ -1854,7 +1857,7 @@ class _ScrubberState extends State<_Scrubber> {
                       width: math.max(on ? 11 : 5, w * share),
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: on ? 1 : 0.88),
-                        borderRadius: BorderRadius.circular(6),
+                        borderRadius: rounded(6),
                       ),
                     ),
                     if (on)
@@ -1867,7 +1870,7 @@ class _ScrubberState extends State<_Scrubber> {
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                             color: Colors.white,
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: rounded(14),
                             boxShadow: [
                               BoxShadow(
                                 color: Colors.black.withValues(alpha: 0.3),
@@ -1918,7 +1921,10 @@ Future<void> showSleepTimer(
   isScrollControlled: true,
   backgroundColor: Colors.transparent,
   barrierColor: Colors.black.withValues(alpha: 0.35),
-  builder: (_) => SleepTimerSheet(controls: controls, tint: tint),
+  builder: dressed(
+    'sheet voice list',
+    (_) => SleepTimerSheet(controls: controls, tint: tint),
+  ),
 );
 
 class SleepTimerSheet extends StatelessWidget {
@@ -1965,7 +1971,7 @@ class SleepTimerSheet extends StatelessWidget {
               height: 84,
               decoration: BoxDecoration(
                 color: on ? Colors.white : Colors.white.withValues(alpha: 0.07),
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: rounded(20),
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -1978,7 +1984,7 @@ class SleepTimerSheet extends StatelessWidget {
                       color: on ? Colors.black : Colors.white,
                     ),
                   ),
-                  const SizedBox(height: 5),
+                  const Gap(5),
                   Text(
                     m == 60
                         ? context.l10n.playerHourUnit
@@ -2009,7 +2015,7 @@ class SleepTimerSheet extends StatelessWidget {
           child: PlayerGlass(
             radius: 34,
             tint: c,
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 18),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -2021,11 +2027,11 @@ class SleepTimerSheet extends StatelessWidget {
                       height: 5,
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: 0.28),
-                        borderRadius: BorderRadius.circular(3),
+                        borderRadius: rounded(3),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 18),
+                  const Gap(18),
                   Row(
                     children: [
                       Icon(
@@ -2033,7 +2039,7 @@ class SleepTimerSheet extends StatelessWidget {
                         color: Colors.white.withValues(alpha: 0.9),
                         size: 22,
                       ),
-                      const SizedBox(width: 10),
+                      const Gap.across(10),
                       Expanded(
                         child: Text(
                           context.l10n.playerSleepTimer,
@@ -2042,13 +2048,16 @@ class SleepTimerSheet extends StatelessWidget {
                       ),
                       if (!off)
                         Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 5,
+                          padding: margins(
+                            context,
+                            const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 5,
+                            ),
                           ),
                           decoration: BoxDecoration(
                             color: Colors.white.withValues(alpha: 0.12),
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: rounded(12),
                           ),
                           child: Text(
                             v.sleepAtEnd
@@ -2065,7 +2074,7 @@ class SleepTimerSheet extends StatelessWidget {
                         ),
                     ],
                   ),
-                  const SizedBox(height: 6),
+                  const Gap(6),
                   Text(
                     context.l10n.playerSleepLine,
                     style: AppText.body(
@@ -2074,17 +2083,17 @@ class SleepTimerSheet extends StatelessWidget {
                       color: Colors.white.withValues(alpha: 0.55),
                     ),
                   ),
-                  const SizedBox(height: 18),
+                  const Gap(18),
                   for (int row = 0; row < 2; row++) ...[
                     Row(
                       children: [
                         for (int i = 0; i < 3; i++) ...[
-                          if (i > 0) const SizedBox(width: 10),
+                          if (i > 0) const Gap.across(10),
                           Expanded(child: tile(minutes[row * 3 + i])),
                         ],
                       ],
                     ),
-                    const SizedBox(height: 10),
+                    const Gap(10),
                   ],
                   PlayerPress(
                     key: const ValueKey('sleep-end'),
@@ -2094,12 +2103,15 @@ class SleepTimerSheet extends StatelessWidget {
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
                       height: 56,
-                      padding: const EdgeInsets.symmetric(horizontal: 18),
+                      padding: margins(
+                        context,
+                        const EdgeInsets.symmetric(horizontal: 18),
+                      ),
                       decoration: BoxDecoration(
                         color: v.sleepAtEnd
                             ? Colors.white
                             : Colors.white.withValues(alpha: 0.07),
-                        borderRadius: BorderRadius.circular(18),
+                        borderRadius: rounded(18),
                       ),
                       child: Row(
                         children: [
@@ -2108,7 +2120,7 @@ class SleepTimerSheet extends StatelessWidget {
                             size: 17,
                             color: v.sleepAtEnd ? Colors.black : Colors.white,
                           ),
-                          const SizedBox(width: 12),
+                          const Gap.across(12),
                           Expanded(
                             child: Text(
                               v.endLabel(context.l10n),
@@ -2127,7 +2139,7 @@ class SleepTimerSheet extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const Gap(8),
                   PlayerPress(
                     key: const ValueKey('sleep-off'),
                     label: off
@@ -2201,11 +2213,11 @@ class ContinueListeningCard extends StatelessWidget {
         );
         final int index =
             last.course.lessons.indexWhere((l) => l.id == last.lesson.id) + 1;
-        return Padding(
+        return Pad(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
           child: Container(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(22),
+              borderRadius: rounded(22),
               gradient: LinearGradient(
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,
@@ -2217,7 +2229,7 @@ class ContinueListeningCard extends StatelessWidget {
             ),
             child: Material(
               type: MaterialType.transparency,
-              borderRadius: BorderRadius.circular(22),
+              borderRadius: rounded(22),
               clipBehavior: Clip.antiAlias,
               child: InkWell(
                 key: const ValueKey('continue-listening'),
@@ -2225,13 +2237,13 @@ class ContinueListeningCard extends StatelessWidget {
                   onPlay?.call();
                   listenTo(context, last.course, last.lesson);
                 },
-                child: Padding(
+                child: Pad(
                   padding: const EdgeInsets.fromLTRB(12, 12, 14, 12),
                   child: Row(
                     children: [
                       Container(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: rounded(12),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withValues(alpha: 0.4),
@@ -2242,7 +2254,7 @@ class ContinueListeningCard extends StatelessWidget {
                         ),
                         child: CourseCover(spec: cover, size: 92, radius: 12),
                       ),
-                      const SizedBox(width: 14),
+                      const Gap.across(14),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -2254,7 +2266,7 @@ class ContinueListeningCard extends StatelessWidget {
                                   size: 13,
                                   color: c,
                                 ),
-                                const SizedBox(width: 5),
+                                const Gap.across(5),
                                 Flexible(
                                   child: Text(
                                     context.l10n.playerContinueListening,
@@ -2270,7 +2282,7 @@ class ContinueListeningCard extends StatelessWidget {
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 6),
+                            const Gap(6),
                             Text(
                               last.lesson.title,
                               maxLines: 2,
@@ -2281,7 +2293,7 @@ class ContinueListeningCard extends StatelessWidget {
                                 color: p.ink,
                               ),
                             ),
-                            const SizedBox(height: 4),
+                            const Gap(4),
                             Text(
                               context.l10n.playerLessonIn(
                                 index,
@@ -2295,7 +2307,7 @@ class ContinueListeningCard extends StatelessWidget {
                                 color: p.ink.withValues(alpha: 0.56),
                               ),
                             ),
-                            const SizedBox(height: 3),
+                            const Gap(3),
                             Text(
                               context.l10n.summaryMinutesLeft(minutesLeft),
                               style: _tabular(
@@ -2309,7 +2321,7 @@ class ContinueListeningCard extends StatelessWidget {
                           ],
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      const Gap.across(10),
                       PlayerPress(
                         key: const ValueKey('continue-listening-play'),
                         label: on && v.playing
@@ -2441,10 +2453,10 @@ class PlayAllButton extends StatelessWidget {
               ? v.resume
               : () => v.playAll(items),
           child: Container(
-            padding: const EdgeInsets.fromLTRB(8, 6, 14, 6),
+            padding: margins(context, const EdgeInsets.fromLTRB(8, 6, 14, 6)),
             decoration: BoxDecoration(
               color: fill ?? color.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: rounded(20),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -2462,9 +2474,9 @@ class PlayAllButton extends StatelessWidget {
                     color: fill ?? Colors.white,
                   ),
                 ),
-                const SizedBox(width: 8),
+                const Gap.across(8),
                 _Wavelet(color: color, on: on),
-                const SizedBox(width: 8),
+                const Gap.across(8),
                 Text(
                   on ? 'Playing' : label,
                   style: AppText.body(
@@ -2502,7 +2514,7 @@ class _Wavelet extends StatelessWidget {
             margin: const EdgeInsets.symmetric(horizontal: 1),
             decoration: BoxDecoration(
               color: color.withValues(alpha: 0.8),
-              borderRadius: BorderRadius.circular(2),
+              borderRadius: rounded(2),
             ),
           ),
       ],

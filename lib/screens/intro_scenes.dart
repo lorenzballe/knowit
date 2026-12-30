@@ -258,7 +258,7 @@ class _Mark extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(size * .24),
+        borderRadius: rounded(size * .24),
         boxShadow: const [
           BoxShadow(
             color: Color(0xB3000000),
@@ -334,7 +334,7 @@ class _Moon extends StatelessWidget {
       height: 14,
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(2.6),
+        borderRadius: rounded(2.6),
         boxShadow: [
           BoxShadow(color: color.withValues(alpha: .85), blurRadius: 16),
         ],
@@ -470,7 +470,7 @@ class _CardFront extends StatelessWidget {
       width: width,
       height: height,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(width * .1),
+        borderRadius: rounded(width * .1),
         boxShadow: const [
           BoxShadow(
             color: Color(0x99000000),
@@ -606,7 +606,7 @@ class IntroTwenty extends StatelessWidget {
               subject.color,
               out,
             ),
-            borderRadius: BorderRadius.circular(7),
+            borderRadius: rounded(7),
             border: Border.all(
               color: Colors.black.withValues(alpha: .35),
               width: .6,
@@ -795,7 +795,7 @@ class IntroMix extends StatelessWidget {
             height: height,
             decoration: BoxDecoration(
               color: color,
-              borderRadius: BorderRadius.circular(2.6 + (width * .1 - 2.6) * g),
+              borderRadius: rounded(2.6 + (width * .1 - 2.6) * g),
               boxShadow: [
                 BoxShadow(
                   color: color.withValues(alpha: .85 * (1 - g)),
@@ -858,10 +858,13 @@ class IntroSure extends StatelessWidget {
                 child: Container(
                   key: const ValueKey('intro-sure-card'),
                   margin: const EdgeInsets.symmetric(horizontal: 14),
-                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                  padding: margins(
+                    context,
+                    const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                  ),
                   decoration: BoxDecoration(
                     color: subject.color,
-                    borderRadius: BorderRadius.circular(22),
+                    borderRadius: rounded(22),
                     boxShadow: const [
                       BoxShadow(
                         color: Color(0x80000000),
@@ -874,7 +877,7 @@ class IntroSure extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _Eyebrow(subject: subject, ink: ink),
-                      const SizedBox(height: 8),
+                      const Gap(8),
                       Text(
                         kIntroSureQuestion,
                         maxLines: 2,
@@ -886,7 +889,7 @@ class IntroSure extends StatelessWidget {
                           color: ink,
                         ),
                       ),
-                      const SizedBox(height: 11),
+                      const Gap(11),
                       Text(
                         l.howSureAreYou,
                         maxLines: 1,
@@ -897,7 +900,7 @@ class IntroSure extends StatelessWidget {
                           color: ink.withValues(alpha: .6),
                         ),
                       ),
-                      const SizedBox(height: 7),
+                      const Gap(7),
                       _Chips(
                         ink: ink,
                         fill: subject.color,
@@ -908,13 +911,13 @@ class IntroSure extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 12),
+              const Gap(12),
               // What was said and how often it was right, on one ruler from
               // fifty to a hundred: the mark set at ninety, and the one the
               // answers put at seventy sliding back to it. A measure, read
               // as a chart in a paper is read, where the ten cards that
               // turned over before read as a game.
-              Padding(
+              Pad(
                 key: const ValueKey('intro-sure-ruler'),
                 padding: const EdgeInsets.symmetric(horizontal: 26),
                 child: SizedBox(
@@ -957,7 +960,7 @@ class _Eyebrow extends StatelessWidget {
           size: 12,
           ink: ink.withValues(alpha: .7),
         ),
-        const SizedBox(width: 6),
+        const Gap.across(6),
         Flexible(
           child: Text(
             context.l10n.subjectOf(subject.name).toUpperCase(),
@@ -1015,7 +1018,7 @@ class _Chips extends StatelessWidget {
                     child: Container(
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(_height / 2),
+                        borderRadius: rounded(_height / 2),
                         border: Border.all(
                           color: ink.withValues(alpha: .3),
                           width: 1.2,
@@ -1044,7 +1047,7 @@ class _Chips extends StatelessWidget {
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: ink,
-                      borderRadius: BorderRadius.circular(_height / 2),
+                      borderRadius: rounded(_height / 2),
                     ),
                     child: Text(
                       '${50 + 10 * at.round()}%',
@@ -1224,10 +1227,13 @@ class IntroSource extends StatelessWidget {
                     key: const ValueKey('intro-source-card'),
                     width: 246,
                     height: 228,
-                    padding: const EdgeInsets.fromLTRB(16, 15, 16, 14),
+                    padding: margins(
+                      context,
+                      const EdgeInsets.fromLTRB(16, 15, 16, 14),
+                    ),
                     decoration: BoxDecoration(
                       color: subject.color,
-                      borderRadius: BorderRadius.circular(22),
+                      borderRadius: rounded(22),
                       boxShadow: const [
                         BoxShadow(
                           color: Color(0x99000000),
@@ -1240,7 +1246,7 @@ class IntroSource extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         _Eyebrow(subject: subject, ink: ink),
-                        const SizedBox(height: 8),
+                        const Gap(8),
                         Text(
                           kIntroSourceQuestion,
                           maxLines: 2,
@@ -1252,12 +1258,15 @@ class IntroSource extends StatelessWidget {
                             color: ink,
                           ),
                         ),
-                        const SizedBox(height: 10),
+                        const Gap(10),
                         Container(
-                          padding: const EdgeInsets.fromLTRB(10, 8, 10, 9),
+                          padding: margins(
+                            context,
+                            const EdgeInsets.fromLTRB(10, 8, 10, 9),
+                          ),
                           decoration: BoxDecoration(
                             color: ink.withValues(alpha: .08),
-                            borderRadius: BorderRadius.circular(11),
+                            borderRadius: rounded(11),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1273,7 +1282,7 @@ class IntroSource extends StatelessWidget {
                                   color: ink.withValues(alpha: .55),
                                 ),
                               ),
-                              const SizedBox(height: 4),
+                              const Gap(4),
                               Text(
                                 kIntroSourceMove,
                                 maxLines: 3,
@@ -1328,10 +1337,7 @@ class IntroSource extends StatelessWidget {
           child: Container(
             width: 228,
             height: 220,
-            decoration: BoxDecoration(
-              color: color,
-              borderRadius: BorderRadius.circular(22),
-            ),
+            decoration: BoxDecoration(color: color, borderRadius: rounded(22)),
           ),
         ),
       ),
@@ -1367,7 +1373,7 @@ class _Marked extends StatelessWidget {
                 key: const ValueKey('intro-source-mark'),
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: .5),
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: rounded(8),
                 ),
               ),
             ),

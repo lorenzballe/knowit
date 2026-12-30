@@ -16,6 +16,7 @@ import '../measure/card_read.dart';
 import '../measure/screens.dart';
 import '../models/pill.dart';
 import '../models/place.dart';
+import '../remote/knobs.dart';
 import '../remote/today_plan.dart';
 import '../state/debug_looks.dart';
 import '../state/music_sound.dart';
@@ -66,6 +67,16 @@ const double kTodayFoot = 4;
 /// phone: it read as set apart from its own page (the owner, 15 December
 /// 2026). Now the card stands right under the row and is the taller for it.
 const double kTodayHeadGap = 0;
+
+/// How far a card is carried, in points, before letting go of it sends it on
+/// (`deck.throw`): nearer than that it comes home. A quick flick sends it
+/// from anywhere.
+const RemoteNumber kDeckThrow = RemoteNumber(
+  'deck.throw',
+  fallback: 78,
+  min: 50,
+  max: 140,
+);
 
 /// Drag sideways to advance, tap to flip — a stack of up to three cards
 /// peeking below the top one.
@@ -385,11 +396,14 @@ class _PillCardStackState extends State<PillCardStack>
     final String? was = old.index < old.deck.length
         ? old.deck[old.index].id
         : null;
-    if (was != _top?.id) {
+    final bool another = was != _top?.id;
+    if (another) {
       _dealt = _top?.id != _rising;
       _rising = null;
     }
-    if (old.index != widget.index) {
+    // Moved on, or another card in front at the same place in the day: one
+    // asked for from a widget (AppState.bringForward).
+    if (old.index != widget.index || another) {
       _drag = Offset.zero;
       _flipped = _upOnBack;
       _answeredHere = false;
@@ -651,7 +665,7 @@ class _PillCardStackState extends State<PillCardStack>
           content: Row(
             children: [
               Icon(Icons.groups_rounded, size: 18, color: context.p.onInverse),
-              const SizedBox(width: 10),
+              const Gap.across(10),
               Expanded(child: Text(line)),
             ],
           ),
@@ -785,7 +799,8 @@ class _PillCardStackState extends State<PillCardStack>
     final bool back = heading.dx > 0 && heading.dx.abs() > heading.dy.abs();
     // Either carried far enough or thrown hard enough. Distance alone made a
     // quick flick do nothing, which is the gesture most people actually make.
-    final bool gone = !back && (_drag.distance > 78 || thrown.distance > 620);
+    final bool gone =
+        !back && (_drag.distance > kDeckThrow.value || thrown.distance > 620);
     if (gone) {
       // Straight down, and thrown rather than carried: the one heading a
       // card is never sent in by accident, so it can mean something —
@@ -1032,6 +1047,7 @@ class _PillCardStackState extends State<PillCardStack>
       return;
     }
     HapticFeedback.selectionClick();
+    _pages[top.id]?.settle();
     setState(() => _flipped = !_flipped);
     _read?.turned(toBack: _flipped);
     _hintIn(_flipped ? _hintAfterBack : _hintAfterFront);
@@ -1162,7 +1178,7 @@ class _PillCardStackState extends State<PillCardStack>
         // At the top of its room, under the row over it, rather than in
         // its middle: where a tall phone leaves more than a card's tallest
         // proportion, the black left over goes under the deck.
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.only(top: _airTop),
           child: Align(
             alignment: Alignment.topCenter,
@@ -1504,7 +1520,7 @@ class _DeckSkeletonState extends State<DeckSkeleton>
       height: tall,
       decoration: BoxDecoration(
         color: shape,
-        borderRadius: BorderRadius.circular(radius ?? tall / 2),
+        borderRadius: rounded(radius ?? tall / 2),
       ),
     );
     Widget round(double size) => Container(
@@ -1513,7 +1529,7 @@ class _DeckSkeletonState extends State<DeckSkeleton>
       decoration: BoxDecoration(color: shape, shape: BoxShape.circle),
     );
 
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(top: _PillCardStackState._airTop),
       child: Align(
         alignment: Alignment.topCenter,
@@ -1530,7 +1546,7 @@ class _DeckSkeletonState extends State<DeckSkeleton>
             // The question's lines at the size a card sets its question.
             final double q = math.max(height * 0.034, 18) * 0.92;
             final double inner = box.maxWidth - 52;
-            final Widget shapes = Padding(
+            final Widget shapes = Pad(
               padding: const EdgeInsets.fromLTRB(26, 26, 26, 22),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -1539,7 +1555,7 @@ class _DeckSkeletonState extends State<DeckSkeleton>
                   Row(
                     children: [
                       round(14),
-                      const SizedBox(width: 9),
+                      const Gap.across(9),
                       bar(inner * 0.22, 10),
                       const Spacer(),
                       bar(inner * 0.3, 22),
@@ -1558,7 +1574,7 @@ class _DeckSkeletonState extends State<DeckSkeleton>
                     child: Container(
                       decoration: BoxDecoration(
                         color: shape.withValues(alpha: shape.a * 0.7),
-                        borderRadius: BorderRadius.circular(22),
+                        borderRadius: rounded(22),
                       ),
                     ),
                   ),
@@ -1569,7 +1585,7 @@ class _DeckSkeletonState extends State<DeckSkeleton>
                       bar(inner * 0.36, 10),
                       const Spacer(),
                       round(34),
-                      const SizedBox(width: 10),
+                      const Gap.across(10),
                       round(34),
                     ],
                   ),
@@ -1593,7 +1609,7 @@ class _DeckSkeletonState extends State<DeckSkeleton>
                       child: DecoratedBox(
                         decoration: BoxDecoration(
                           color: behind,
-                          borderRadius: BorderRadius.circular(34),
+                          borderRadius: rounded(34),
                         ),
                       ),
                     ),
@@ -1602,7 +1618,7 @@ class _DeckSkeletonState extends State<DeckSkeleton>
                     child: DecoratedBox(
                       decoration: BoxDecoration(
                         color: card,
-                        borderRadius: BorderRadius.circular(34),
+                        borderRadius: rounded(34),
                       ),
                       // The light lights the shapes alone, never the card's
                       // ground between them.

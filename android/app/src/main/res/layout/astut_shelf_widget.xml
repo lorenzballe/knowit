@@ -1,167 +1,168 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Today's shelf: two cards from the top of Explore, side by side, the
-     same for everybody and only today. Each is a card the way the app
-     draws one — its subject's colour for a ground, the subject as an
-     eyebrow, the question in the display face — and each opens itself.
-     The grounds are images the provider tints per card, since RemoteViews
-     cannot recolour a shape. -->
+<!-- Cards from Explore: two side by side, or four where the widget is tall
+     enough, each on its subject's colour. A card's ground and ring are
+     images, so the provider can tint them; its words are a picture the app
+     draws in its own typefaces (Sheet.kt). -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/shelf_root"
+    android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:importantForAccessibility="no"
         android:scaleType="fitXY"
-        android:src="@drawable/widget_plain_night"
-        android:contentDescription="@null" />
+        android:src="@drawable/widget_plain_night" />
+
+    <ImageView
+        android:id="@+id/shelf_message"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitStart"
+        android:visibility="gone" />
 
     <LinearLayout
+        android:id="@+id/shelf_cards"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="16dp">
-
-        <TextView
-            android:id="@+id/shelf_title"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="ASTUTE"
-            android:textColor="#9EF2F1EC"
-            android:textSize="10sp"
-            android:letterSpacing="0.15"
-            android:textStyle="bold"
-            android:maxLines="1"
-            android:ellipsize="end" />
+        android:padding="8dp"
+        android:visibility="gone">
 
         <LinearLayout
-            android:id="@+id/shelf_row"
+            android:id="@+id/shelf_row_0"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:layout_marginTop="10dp"
             android:orientation="horizontal">
 
             <FrameLayout
                 android:id="@+id/shelf_card_0"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_marginEnd="4dp">
+                android:layout_weight="1">
 
                 <ImageView
                     android:id="@+id/shelf_ground_0"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
                     android:scaleType="fitXY"
-                    android:src="@drawable/tile_fill"
-                    android:contentDescription="@null" />
+                    android:src="@drawable/card_fill" />
 
-                <LinearLayout
+                <ImageView
+                    android:id="@+id/shelf_ring_0"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:orientation="vertical"
-                    android:padding="11dp">
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/card_ring" />
 
-                    <TextView
-                        android:id="@+id/shelf_topic_0"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text=""
-                        android:textSize="8.5sp"
-                        android:letterSpacing="0.12"
-                        android:textStyle="bold"
-                        android:maxLines="1"
-                        android:ellipsize="end" />
-
-                    <TextView
-                        android:id="@+id/shelf_question_0"
-                        android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        android:layout_weight="1"
-                        android:layout_marginTop="6dp"
-                        android:gravity="bottom|start"
-                        android:text=""
-                        android:textSize="14sp"
-                        android:autoSizeTextType="uniform"
-                        android:autoSizeMinTextSize="10sp"
-                        android:autoSizeMaxTextSize="15sp"
-                        android:lineSpacingMultiplier="1.08"
-                        android:maxLines="6"
-                        android:ellipsize="end"
-                        android:fontFamily="serif"
-                        android:textStyle="bold" />
-                </LinearLayout>
+                <ImageView
+                    android:id="@+id/shelf_face_0"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitStart" />
             </FrameLayout>
 
             <FrameLayout
                 android:id="@+id/shelf_card_1"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_marginStart="4dp">
+                android:layout_marginStart="8dp"
+                android:layout_weight="1">
 
                 <ImageView
                     android:id="@+id/shelf_ground_1"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
                     android:scaleType="fitXY"
-                    android:src="@drawable/tile_fill"
-                    android:contentDescription="@null" />
+                    android:src="@drawable/card_fill" />
 
-                <LinearLayout
+                <ImageView
+                    android:id="@+id/shelf_ring_1"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:orientation="vertical"
-                    android:padding="11dp">
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/card_ring" />
 
-                    <TextView
-                        android:id="@+id/shelf_topic_1"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text=""
-                        android:textSize="8.5sp"
-                        android:letterSpacing="0.12"
-                        android:textStyle="bold"
-                        android:maxLines="1"
-                        android:ellipsize="end" />
-
-                    <TextView
-                        android:id="@+id/shelf_question_1"
-                        android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        android:layout_weight="1"
-                        android:layout_marginTop="6dp"
-                        android:gravity="bottom|start"
-                        android:text=""
-                        android:textSize="14sp"
-                        android:autoSizeTextType="uniform"
-                        android:autoSizeMinTextSize="10sp"
-                        android:autoSizeMaxTextSize="15sp"
-                        android:lineSpacingMultiplier="1.08"
-                        android:maxLines="6"
-                        android:ellipsize="end"
-                        android:fontFamily="serif"
-                        android:textStyle="bold" />
-                </LinearLayout>
+                <ImageView
+                    android:id="@+id/shelf_face_1"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitStart" />
             </FrameLayout>
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/shelf_empty"
+        <LinearLayout
+            android:id="@+id/shelf_row_1"
             android:layout_width="match_parent"
             android:layout_height="0dp"
+            android:layout_marginTop="8dp"
             android:layout_weight="1"
-            android:layout_marginTop="10dp"
-            android:gravity="center_vertical"
-            android:visibility="gone"
-            android:text=""
-            android:textColor="#F2F1EC"
-            android:textSize="15sp"
-            android:fontFamily="serif"
-            android:textStyle="bold"
-            android:maxLines="3"
-            android:ellipsize="end" />
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/shelf_card_2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+
+                <ImageView
+                    android:id="@+id/shelf_ground_2"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/card_fill" />
+
+                <ImageView
+                    android:id="@+id/shelf_ring_2"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/card_ring" />
+
+                <ImageView
+                    android:id="@+id/shelf_face_2"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitStart" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/shelf_card_3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1">
+
+                <ImageView
+                    android:id="@+id/shelf_ground_3"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/card_fill" />
+
+                <ImageView
+                    android:id="@+id/shelf_ring_3"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/card_ring" />
+
+                <ImageView
+                    android:id="@+id/shelf_face_3"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitStart" />
+            </FrameLayout>
+        </LinearLayout>
     </LinearLayout>
 </FrameLayout>

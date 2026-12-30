@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import '../remote/knobs.dart';
 import '../theme.dart';
 import '../widgets/balanced_text.dart';
+import '../widgets/fit_text.dart';
 import '../widgets/scaled_text.dart';
 import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart' show BackCircle;
@@ -130,12 +131,15 @@ class _CoursePageState extends State<CoursePage> {
                   children: [
                     ListView(
                       physics: const ClampingScrollPhysics(),
-                      padding: const EdgeInsets.only(bottom: 20),
+                      padding: margins(
+                        context,
+                        const EdgeInsets.only(bottom: 20),
+                      ),
                       children: [
                         SizedBox(height: head, child: _head(under)),
-                        const SizedBox(height: 24),
+                        const Gap(24),
                         for (final Widget row in widget.rows)
-                          Padding(
+                          Pad(
                             padding: const EdgeInsets.symmetric(horizontal: 20),
                             child: row,
                           ),
@@ -167,14 +171,14 @@ class _CoursePageState extends State<CoursePage> {
               ),
             ),
           ),
-          Padding(
+          Pad(
             padding: EdgeInsets.fromLTRB(20, 8, 20, media.padding.bottom + 12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 widget.action,
                 if (widget.note case final String note?) ...[
-                  const SizedBox(height: 8),
+                  const Gap(8),
                   Text(
                     note,
                     textAlign: TextAlign.center,
@@ -264,14 +268,14 @@ class _CoursePageState extends State<CoursePage> {
                   child: Row(
                     children: [
                       for (int i = 0; i < widget.of; i++) ...[
-                        if (i > 0) const SizedBox(width: 4),
+                        if (i > 0) const Gap.across(4),
                         Expanded(
                           child: DecoratedBox(
                             decoration: BoxDecoration(
                               color: i < widget.done
                                   ? ink
                                   : ink.withValues(alpha: 0.2),
-                              borderRadius: BorderRadius.circular(3),
+                              borderRadius: rounded(3),
                             ),
                             child: const SizedBox.expand(),
                           ),
@@ -337,6 +341,8 @@ class CourseStep extends StatelessWidget {
     this.line,
     this.number,
     this.icon,
+    this.sign,
+    this.dense = false,
     required this.color,
     required this.ink,
     required this.now,
@@ -363,6 +369,13 @@ class CourseStep extends StatelessWidget {
   /// not one of the course's own.
   final int? number;
   final IconData? icon;
+
+  /// What it is, drawn on its mark in place of either, and there while it is
+  /// locked too: the padlock is then at the row's end ([trailing]).
+  final Widget Function(Color ink, double size)? sign;
+
+  /// Set closer, for a list of many: a title keeps to its line.
+  final bool dense;
   final Color color;
   final Color ink;
 
@@ -376,16 +389,17 @@ class CourseStep extends StatelessWidget {
   final bool last;
   final VoidCallback? onTap;
 
-  static const double _disc = 44;
-
   @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
+    final double disc = dense ? 40 : 44, air = dense ? 8 : 12;
     final bool lit = now || done;
     final Color on = lit ? ink : p.inkMuted;
     final Color text = now || done ? p.ink : p.inkMuted;
     final Widget mark = done
         ? Icon(Icons.check_rounded, size: 24, color: on)
+        : sign != null
+        ? sign!(on, dense ? 21 : 23)
         : locked && !now
         ? Icon(Icons.lock_rounded, size: 18, color: on)
         : icon != null
@@ -411,27 +425,27 @@ class CourseStep extends StatelessWidget {
         child: Stack(
           children: [
             PositionedDirectional(
-              start: _disc / 2 - 1.5,
+              start: disc / 2 - 1.5,
               width: 3,
               top: 0,
-              height: 12,
+              height: air,
               child: rail(!first, lit ? color : rest),
             ),
             PositionedDirectional(
-              start: _disc / 2 - 1.5,
+              start: disc / 2 - 1.5,
               width: 3,
-              top: 12 + _disc / 2,
+              top: air + disc / 2,
               bottom: 0,
               child: rail(!last, done ? color : rest),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12),
+            Pad(
+              padding: EdgeInsets.symmetric(vertical: air),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    width: _disc,
-                    height: _disc,
+                    width: disc,
+                    height: disc,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: lit ? color : rest,
@@ -439,31 +453,45 @@ class CourseStep extends StatelessWidget {
                     ),
                     child: mark,
                   ),
-                  const SizedBox(width: 16),
+                  const Gap.across(16),
                   Expanded(
                     child: ConstrainedBox(
-                      constraints: const BoxConstraints(minHeight: _disc),
+                      constraints: BoxConstraints(minHeight: disc),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          BalancedText(
-                            title,
-                            style: AppText.display(
-                              size: line == null ? 19 : 22,
-                              weight: FontWeight.w600,
-                              height: 1.15,
-                              spacing: -0.4,
-                              color: text,
+                          if (dense)
+                            FitText(
+                              title,
+                              maxLines: 1,
+                              minSize: 16,
+                              style: AppText.display(
+                                size: 20,
+                                weight: FontWeight.w600,
+                                height: 1.15,
+                                spacing: -0.4,
+                                color: text,
+                              ),
+                            )
+                          else
+                            BalancedText(
+                              title,
+                              style: AppText.display(
+                                size: line == null ? 19 : 22,
+                                weight: FontWeight.w600,
+                                height: 1.15,
+                                spacing: -0.4,
+                                color: text,
+                              ),
                             ),
-                          ),
                           if (line case final String line?) ...[
-                            const SizedBox(height: 3),
+                            Gap(dense ? 1 : 3),
                             Text(
                               line,
                               style: AppText.body(
-                                size: 14.5,
+                                size: dense ? 14 : 14.5,
                                 height: 1.3,
                                 color: p.inkMuted,
                               ),
@@ -474,10 +502,10 @@ class CourseStep extends StatelessWidget {
                     ),
                   ),
                   if (trailing case final Widget end?)
-                    Padding(
+                    Pad(
                       padding: const EdgeInsetsDirectional.only(start: 12),
                       child: ConstrainedBox(
-                        constraints: const BoxConstraints(minHeight: _disc),
+                        constraints: BoxConstraints(minHeight: disc),
                         child: Center(widthFactor: 1, child: end),
                       ),
                     ),

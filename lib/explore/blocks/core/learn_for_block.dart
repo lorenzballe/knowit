@@ -156,7 +156,7 @@ class LearnForBlock extends ExploreBlock with SectionLayout {
 
     final List<Widget> rows = [];
     void gap() {
-      if (rows.isNotEmpty) rows.add(const SizedBox(height: 24));
+      if (rows.isNotEmpty) rows.add(const Gap(24));
     }
 
     if (cards.length >= 3) {
@@ -264,7 +264,7 @@ class _Label extends StatelessWidget {
   final VoidCallback onAll;
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) => Pad(
     padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
     child: Row(
       children: [

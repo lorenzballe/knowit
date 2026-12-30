@@ -24,6 +24,7 @@ import '../data/topics.dart';
 import '../explore/blocks/core/books_block.dart'
     show BookCover, openBookPage, weekBooks;
 import '../l10n/l10n.dart';
+import '../paths/act_icon.dart';
 import '../paths/path_rows.dart' show subjectsWanted;
 import '../paths/path_steps.dart';
 import '../paths/paths.dart';
@@ -159,15 +160,17 @@ class SixthInviteCard extends StatelessWidget {
     final PathLook look = own == null
         ? lookOf(context, path)
         : (colour: own.color, ink: own.ink);
-    final Widget mark = own == null
+    final Widget mark = step is ActStep
+        ? StepIcon(sign: stepSign(step), size: wide * 0.18, ink: look.ink)
+        : own == null
         ? PathMark(path: path, size: wide * 0.16, ink: look.ink)
         : SubjectIcon(subject: own.name, size: wide * 0.16, ink: look.ink);
     return DecoratedBox(
       decoration: BoxDecoration(
         color: Color.lerp(look.colour, const Color(0xFF000000), behind * 0.16),
-        borderRadius: BorderRadius.circular(wide * 0.12),
+        borderRadius: rounded(wide * 0.12),
       ),
-      child: Padding(
+      child: Pad(
         padding: EdgeInsets.all(wide * 0.1),
         child: Column(
           crossAxisAlignment: behind == 2
@@ -207,7 +210,7 @@ class SixthInviteCard extends StatelessWidget {
   Widget? _course(BuildContext context, int at) {
     final l = context.l10n;
     final List<Course> begun = coursesBegun();
-    final List<Course> all = shelfCourses();
+    final List<Course> all = shelfCourses(most: null);
     final Course? going = begun.reversed
         .where((c) => _nextOf(c) >= 0 && lessonOpen(c, _nextOf(c)))
         .firstOrNull;
@@ -402,7 +405,7 @@ class _Fan extends StatelessWidget {
                 child: side == 0
                     ? DecoratedBox(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(w * 0.1),
+                          borderRadius: rounded(w * 0.1),
                           boxShadow: const [
                             BoxShadow(
                               color: Color(0x66000000),

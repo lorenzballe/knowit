@@ -14,8 +14,25 @@ import '../data/book_sharpen_content.dart';
 import '../data/sharpen_shelf.dart';
 import '../l10n/l10n.dart';
 import '../models/book_sharpen.dart';
+import '../remote/knobs.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
+
+/// Whether a book asks: a question after each part of its summary, and the
+/// two that come back days after it is finished (`books.check`).
+const RemoteFlag kBookCheck = RemoteFlag('books.check', fallback: true);
+
+/// Whether a book read to its end offers one thing to do this week
+/// (`books.exercise`), and whether it offers a line to take away
+/// (`books.takeaway`). What the reader took on or kept stays theirs.
+const RemoteFlag kBookExercise = RemoteFlag('books.exercise', fallback: true);
+const RemoteFlag kBookTakeaway = RemoteFlag('books.takeaway', fallback: true);
+
+/// The questions of finished books due back today, none while books do not
+/// ask ([kBookCheck]).
+List<DueReview> bookReviewsDue(AppState app) => kBookCheck.on(app.remoteHere)
+    ? app.sharpen.due(app.today)
+    : const <DueReview>[];
 
 const Color _kRight = Color(0xFF2F7D5B);
 
@@ -32,7 +49,7 @@ Widget _eyebrow(BuildContext context, String text) => Text(
 
 BoxDecoration _panel(Palette p) => BoxDecoration(
   color: p.surfaceRaised,
-  borderRadius: BorderRadius.circular(22),
+  borderRadius: rounded(22),
 );
 
 /// A question answered once: its options, then the reason for the one
@@ -56,16 +73,18 @@ class SharpenQuestionView extends StatelessWidget {
   Widget build(BuildContext context) {
     final Palette p = context.p;
     final l = context.l10n;
-    final int? at = picked;
+    // A pick of a question the server has since written with fewer answers is
+    // no pick of this one.
+    final int? at = (picked ?? 0) < question.options.length ? picked : null;
     final SharpenOption? chosen = at == null ? null : question.options[at];
     return Container(
-      padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
+      padding: margins(context, const EdgeInsets.fromLTRB(18, 18, 18, 18)),
       decoration: _panel(p),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _eyebrow(context, eyebrow),
-          const SizedBox(height: 8),
+          const Gap(8),
           Text(
             question.prompt,
             style: AppText.display(
@@ -75,9 +94,9 @@ class SharpenQuestionView extends StatelessWidget {
               color: p.ink,
             ),
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           for (int i = 0; i < question.options.length; i++)
-            Padding(
+            Pad(
               padding: const EdgeInsets.only(bottom: 8),
               child: _OptionTile(
                 key: ValueKey('sharpen-option-$i'),
@@ -93,7 +112,7 @@ class SharpenQuestionView extends StatelessWidget {
               ),
             ),
           if (chosen != null) ...[
-            const SizedBox(height: 6),
+            const Gap(6),
             Text(
               chosen.right ? l.sharpenCheckRight : l.sharpenCheckNotQuite,
               key: const ValueKey('sharpen-verdict'),
@@ -103,13 +122,13 @@ class SharpenQuestionView extends StatelessWidget {
                 color: chosen.right ? _kRight : p.alert,
               ),
             ),
-            const SizedBox(height: 4),
+            const Gap(4),
             Text(
               chosen.why,
               style: AppText.body(size: 15, height: 1.45, color: p.ink),
             ),
             if (!chosen.right && question.right >= 0) ...[
-              const SizedBox(height: 8),
+              const Gap(8),
               Text(
                 _alone(question.options[question.right].why),
                 style: AppText.body(
@@ -160,11 +179,11 @@ class _OptionTile extends StatelessWidget {
       selected: state == _Tile.right || state == _Tile.wrong,
       child: Material(
         color: bg,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: rounded(16),
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
-          child: Padding(
+          borderRadius: rounded(16),
+          child: Pad(
             padding: const EdgeInsets.fromLTRB(14, 13, 14, 13),
             child: Text(
               text,
@@ -198,10 +217,12 @@ class ChapterCheck extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final SharpenQuestion? q = sharpenOf(book)?.checkAfter(part);
-    if (q == null) return const SizedBox.shrink();
+    if (q == null || !kBookCheck.on(app.remoteHere)) {
+      return const SizedBox.shrink();
+    }
     return ListenableBuilder(
       listenable: app.sharpen,
-      builder: (context, _) => Padding(
+      builder: (context, _) => Pad(
         padding: const EdgeInsets.only(bottom: 20),
         child: SharpenQuestionView(
           key: ValueKey('sharpen-check-$part'),
@@ -209,7 +230,9 @@ class ChapterCheck extends StatelessWidget {
           question: q,
           picked: app.sharpen.of(book).answers[part],
           onPick: (i) {
-            unawaited(app.sharpen.answer(book, part, i));
+            unawaited(
+              app.sharpen.answer(book, part, i, of: q.options.length),
+            );
             Analytics.capture('book check answered', {
               'book': book,
               'part': part + 1,
@@ -232,7 +255,11 @@ class ExerciseCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final BookExercise? ex = sharpenOf(book)?.exercise;
-    if (ex == null) return const SizedBox.shrink();
+    if (ex == null ||
+        ex.steps.isEmpty ||
+        !kBookExercise.on(app.remoteHere)) {
+      return const SizedBox.shrink();
+    }
     final Palette p = context.p;
     final l = context.l10n;
     return ListenableBuilder(
@@ -242,10 +269,10 @@ class ExerciseCard extends StatelessWidget {
         final bool taken = r.exerciseAt != null;
         return Container(
           key: const ValueKey('sharpen-exercise'),
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
+          padding: margins(context, const EdgeInsets.fromLTRB(20, 20, 20, 18)),
           decoration: BoxDecoration(
             color: p.inverse,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: rounded(22),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -259,7 +286,7 @@ class ExerciseCard extends StatelessWidget {
                   color: p.onInverse.withValues(alpha: 0.6),
                 ),
               ),
-              const SizedBox(height: 8),
+              const Gap(8),
               Text(
                 ex.title,
                 style: AppText.display(
@@ -269,9 +296,9 @@ class ExerciseCard extends StatelessWidget {
                   color: p.onInverse,
                 ),
               ),
-              const SizedBox(height: 12),
+              const Gap(12),
               for (int i = 0; i < ex.steps.length; i++)
-                Padding(
+                Pad(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -300,7 +327,7 @@ class ExerciseCard extends StatelessWidget {
                     ],
                   ),
                 ),
-              const SizedBox(height: 8),
+              const Gap(8),
               if (r.exerciseDone)
                 Text(
                   l.sharpenExerciseDoneSaid,
@@ -395,7 +422,11 @@ class _TakeawayCardState extends State<TakeawayCard> {
   @override
   Widget build(BuildContext context) {
     final BookSharpen? s = sharpenOf(widget.book);
-    if (s == null) return const SizedBox.shrink();
+    if (s == null ||
+        s.takeaways.isEmpty ||
+        !kBookTakeaway.on(widget.app.remoteHere)) {
+      return const SizedBox.shrink();
+    }
     final Palette p = context.p;
     final l = context.l10n;
     return ListenableBuilder(
@@ -405,7 +436,7 @@ class _TakeawayCardState extends State<TakeawayCard> {
         final bool same = kept != null && kept == _text.text.trim();
         return Container(
           key: const ValueKey('sharpen-takeaway'),
-          padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
+          padding: margins(context, const EdgeInsets.fromLTRB(18, 18, 18, 18)),
           decoration: _panel(p),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -418,12 +449,12 @@ class _TakeawayCardState extends State<TakeawayCard> {
                   color: p.ink,
                 ),
               ),
-              const SizedBox(height: 4),
+              const Gap(4),
               Text(
                 l.sharpenTakeawayLine,
                 style: AppText.body(size: 14, height: 1.4, color: p.inkMuted),
               ),
-              const SizedBox(height: 12),
+              const Gap(12),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
@@ -438,7 +469,7 @@ class _TakeawayCardState extends State<TakeawayCard> {
                         key: ValueKey('sharpen-takeaway-$i'),
                         customBorder: const StadiumBorder(),
                         onTap: () => _text.text = s.takeaways[i],
-                        child: Padding(
+                        child: Pad(
                           padding: const EdgeInsets.fromLTRB(14, 9, 14, 9),
                           child: Text(
                             s.takeaways[i],
@@ -455,7 +486,7 @@ class _TakeawayCardState extends State<TakeawayCard> {
                     ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const Gap(12),
               TextField(
                 key: const ValueKey('sharpen-takeaway-field'),
                 controller: _text,
@@ -474,12 +505,12 @@ class _TakeawayCardState extends State<TakeawayCard> {
                   filled: true,
                   fillColor: p.surface,
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: rounded(16),
                     borderSide: BorderSide.none,
                   ),
                 ),
               ),
-              const SizedBox(height: 12),
+              const Gap(12),
               Align(
                 alignment: Alignment.centerRight,
                 child: same
@@ -542,7 +573,7 @@ class _BookReviewCardState extends State<BookReviewCard> {
     return ListenableBuilder(
       listenable: widget.app.sharpen,
       builder: (context, _) {
-        final List<DueReview> due = widget.app.sharpen.due(widget.app.today);
+        final List<DueReview> due = bookReviewsDue(widget.app);
         final DueReview? r = _answered ?? due.firstOrNull;
         if (r == null) return const SizedBox.shrink();
         return SharpenQuestionView(
@@ -583,19 +614,19 @@ class TakeawaysBox extends StatelessWidget {
         final List<Takeaway> all = app.sharpen.takeaways;
         if (all.isEmpty) return const SizedBox.shrink();
         final Palette p = context.p;
-        return Padding(
+        return Pad(
           padding: const EdgeInsets.only(top: 22),
           child: Container(
             key: const ValueKey('profile-takeaways'),
-            padding: const EdgeInsets.fromLTRB(18, 16, 18, 8),
+            padding: margins(context, const EdgeInsets.fromLTRB(18, 16, 18, 8)),
             decoration: _panel(p),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _eyebrow(context, context.l10n.sharpenTakeawaysProfile),
-                const SizedBox(height: 10),
+                const Gap(10),
                 for (final Takeaway t in all)
-                  Padding(
+                  Pad(
                     padding: const EdgeInsets.only(bottom: 12),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -609,7 +640,7 @@ class TakeawaysBox extends StatelessWidget {
                             color: p.ink,
                           ),
                         ),
-                        const SizedBox(height: 3),
+                        const Gap(3),
                         Text(
                           titleOf(t.book),
                           style: AppText.body(size: 13, color: p.inkMuted),

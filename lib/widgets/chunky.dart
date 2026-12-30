@@ -98,19 +98,22 @@ class _ChunkyButtonState extends State<ChunkyButton> {
             height: widget.height,
             decoration: BoxDecoration(
               color: fill,
-              borderRadius: BorderRadius.circular(radius),
+              borderRadius: rounded(radius),
               boxShadow: _enabled ? widget.shadow : null,
             ),
             alignment: Alignment.center,
             // Room at the ends, so a label shrunk to fit still stops short
             // of the round ends instead of running into them.
-            padding: const EdgeInsets.symmetric(horizontal: 22),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 22),
+            ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (widget.leading != null) ...[
                   widget.leading!,
-                  const SizedBox(width: 9),
+                  const Gap.across(9),
                 ],
                 // A label that would not fit shrinks rather than ends in
                 // dots: "Fünf weitere freischalten" is a button too, and a
@@ -131,7 +134,7 @@ class _ChunkyButtonState extends State<ChunkyButton> {
                   ),
                 ),
                 if (widget.trailing != null) ...[
-                  const SizedBox(width: 9),
+                  const Gap.across(9),
                   widget.trailing!,
                 ],
               ],
@@ -217,20 +220,23 @@ class _ChunkyOptionState extends State<ChunkyOption> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 70),
           margin: const EdgeInsets.only(bottom: 11),
-          decoration: BoxDecoration(
-            color: line,
-            borderRadius: BorderRadius.circular(15),
-          ),
-          padding: EdgeInsets.only(
-            top: pressed ? kChunkDepth : 0,
-            bottom: pressed ? 0 : kChunkDepth,
+          decoration: BoxDecoration(color: line, borderRadius: rounded(15)),
+          padding: margins(
+            context,
+            EdgeInsets.only(
+              top: pressed ? kChunkDepth : 0,
+              bottom: pressed ? 0 : kChunkDepth,
+            ),
           ),
           child: Container(
             width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+            ),
             decoration: BoxDecoration(
               color: face,
-              borderRadius: BorderRadius.circular(15),
+              borderRadius: rounded(15),
               border: Border.all(color: line, width: 1.6),
             ),
             child: Text(

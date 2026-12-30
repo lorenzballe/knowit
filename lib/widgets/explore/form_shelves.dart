@@ -111,10 +111,13 @@ class _TrueFalseCard extends StatelessWidget {
             opacity: done && !picked && !ringed ? 0.4 : 1,
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 220),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+              ),
               decoration: BoxDecoration(
                 color: picked ? pill.ink : pill.ink.withValues(alpha: 0),
-                borderRadius: BorderRadius.circular(99),
+                borderRadius: rounded(99),
                 border: Border.all(
                   color: pill.ink.withValues(alpha: ringed ? 1 : 0),
                   width: 1.5,
@@ -148,7 +151,7 @@ class _TrueFalseCard extends StatelessWidget {
       child: SizedBox(
         width: 200 * ShelfScale.of(context),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: rounded(22),
           child: CustomPaint(
             painter: _SplitPainter(pill.color, shade(pill.color, 0.84)),
             child: Stack(
@@ -167,12 +170,12 @@ class _TrueFalseCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                Padding(
+                Pad(
                   padding: const EdgeInsets.fromLTRB(16, 16, 6, 8),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Padding(
+                      Pad(
                         padding: const EdgeInsets.only(right: 10),
                         child: CardHead(
                           pill: pill,
@@ -180,7 +183,7 @@ class _TrueFalseCard extends StatelessWidget {
                         ),
                       ),
                       Expanded(
-                        child: Padding(
+                        child: Pad(
                           padding: const EdgeInsets.only(top: 10, right: 10),
                           child: CardQuestion(
                             text: pill.question,
@@ -191,7 +194,7 @@ class _TrueFalseCard extends StatelessWidget {
                         ),
                       ),
                       if (done)
-                        Padding(
+                        Pad(
                           padding: const EdgeInsets.only(bottom: 4, right: 10),
                           child: Text(
                             right
@@ -269,7 +272,7 @@ BoxDecoration editorialFace(
   final Palette p = context.p;
   return BoxDecoration(
     color: p.surfaceRaised,
-    borderRadius: BorderRadius.circular(radius),
+    borderRadius: rounded(radius),
     gradient: LinearGradient(
       begin: Alignment.topCenter,
       end: Alignment.bottomCenter,
@@ -303,7 +306,7 @@ class _SubjectLine extends StatelessWidget {
     return Row(
       children: [
         CardMark(pill: pill, size: 15, ink: subjectInk(context, pill)),
-        const SizedBox(width: 8),
+        const Gap.across(8),
         Expanded(
           child: Text(
             upper(context, context.l10n.subjectOf(pill.topic)),
@@ -356,7 +359,10 @@ class EditorialRow extends StatelessWidget {
           onTap: () => onOpen(pills, p),
           child: Container(
             width: 232 * ShelfScale.of(context),
-            padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
+            padding: margins(
+              context,
+              const EdgeInsets.fromLTRB(18, 18, 18, 18),
+            ),
             decoration: editorialFace(context, p.color),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -367,7 +373,7 @@ class EditorialRow extends StatelessWidget {
                       ? ReadMark(pill: p, color: subjectInk(context, p))
                       : null,
                 ),
-                const SizedBox(height: 14),
+                const Gap(14),
                 Expanded(
                   child: CardQuestion(
                     text: p.question,
@@ -428,7 +434,10 @@ class StoryRow extends StatelessWidget {
             onTap: () => onPlay(pills, p, at(tile)),
             child: Container(
               width: 252 * ShelfScale.of(context),
-              padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+              padding: margins(
+                context,
+                const EdgeInsets.fromLTRB(18, 16, 18, 18),
+              ),
               decoration: editorialFace(context, p.color, radius: 26),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -437,7 +446,7 @@ class StoryRow extends StatelessWidget {
                   Row(
                     children: [
                       for (int k = 0; k < n; k++) ...[
-                        if (k > 0) const SizedBox(width: 4),
+                        if (k > 0) const Gap.across(4),
                         Expanded(
                           child: Container(
                             height: 3,
@@ -445,20 +454,20 @@ class StoryRow extends StatelessWidget {
                               color: k == 0
                                   ? tone
                                   : pal.ink.withValues(alpha: 0.14),
-                              borderRadius: BorderRadius.circular(2),
+                              borderRadius: rounded(2),
                             ),
                           ),
                         ),
                       ],
                     ],
                   ),
-                  const SizedBox(height: 16),
+                  const Gap(16),
                   _SubjectLine(
                     pill: p,
                     trailing: isRead(p) ? ReadMark(pill: p, color: tone) : null,
                   ),
                   Expanded(
-                    child: Padding(
+                    child: Pad(
                       padding: const EdgeInsets.only(top: 12, bottom: 14),
                       child: CardQuestion(
                         text: p.question,
@@ -471,16 +480,19 @@ class StoryRow extends StatelessWidget {
                   ),
                   Container(
                     height: 34,
-                    padding: const EdgeInsets.fromLTRB(10, 0, 14, 0),
+                    padding: margins(
+                      context,
+                      const EdgeInsets.fromLTRB(10, 0, 14, 0),
+                    ),
                     decoration: BoxDecoration(
                       color: p.color,
-                      borderRadius: BorderRadius.circular(99),
+                      borderRadius: rounded(99),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(Icons.play_arrow_rounded, size: 18, color: p.ink),
-                        const SizedBox(width: 4),
+                        const Gap.across(4),
                         Text(
                           context.l10n.minutesShort(storyMinutes(p)),
                           style: AppText.label(
@@ -556,7 +568,7 @@ class OriginRow extends StatelessWidget {
           onTap: () => onOpen(pills, p),
           child: Container(
             width: 206 * ShelfScale.of(context),
-            padding: const EdgeInsets.all(16),
+            padding: margins(context, const EdgeInsets.all(16)),
             decoration: cardFace(context, p.color, radius: 22),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -565,13 +577,13 @@ class OriginRow extends StatelessWidget {
                   pill: p,
                   trailing: isRead(p) ? ReadMark(pill: p) : null,
                 ),
-                const SizedBox(height: 14),
+                const Gap(14),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.baseline,
                   textBaseline: TextBaseline.alphabetic,
                   children: [
                     Text(upper(context, l.firstLabel), style: label),
-                    const SizedBox(width: 8),
+                    const Gap.across(8),
                     Flexible(
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
@@ -591,7 +603,7 @@ class OriginRow extends StatelessWidget {
                     ),
                   ],
                 ),
-                Padding(
+                Pad(
                   padding: const EdgeInsets.fromLTRB(0, 12, 0, 10),
                   child: Row(
                     children: [
@@ -601,7 +613,7 @@ class OriginRow extends StatelessWidget {
                           painter: _Dashes(hairOn(p)),
                         ),
                       ),
-                      const SizedBox(width: 6),
+                      const Gap.across(6),
                       Text(upper(context, l.todayLabel), style: label),
                     ],
                   ),
@@ -685,10 +697,10 @@ class SharpRow extends StatelessWidget {
           onTap: () => onOpen(pills, p),
           child: Container(
             width: 204 * ShelfScale.of(context),
-            padding: const EdgeInsets.all(16),
+            padding: margins(context, const EdgeInsets.all(16)),
             decoration: BoxDecoration(
               color: ground,
-              borderRadius: BorderRadius.circular(22),
+              borderRadius: rounded(22),
               border: Border.all(color: accent, width: 1.5),
             ),
             child: Column(
@@ -703,7 +715,7 @@ class SharpRow extends StatelessWidget {
                   trailing: isRead(p) ? ReadMark(pill: p, color: accent) : null,
                 ),
                 Expanded(
-                  child: Padding(
+                  child: Pad(
                     padding: const EdgeInsets.only(top: 10, bottom: 10),
                     child: CardQuestion(
                       text: p.question,
@@ -714,13 +726,13 @@ class SharpRow extends StatelessWidget {
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 7,
-                    vertical: 4,
+                  padding: margins(
+                    context,
+                    const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
                   ),
                   decoration: BoxDecoration(
                     color: accent,
-                    borderRadius: BorderRadius.circular(6),
+                    borderRadius: rounded(6),
                   ),
                   child: Text(
                     upper(context, context.l10n.hardBadge),
@@ -787,23 +799,26 @@ class CameBackRow extends StatelessWidget {
           onTap: () => onOpen(shelf, p),
           child: Container(
             width: 200 * ShelfScale.of(context),
-            padding: const EdgeInsets.all(16),
+            padding: margins(context, const EdgeInsets.all(16)),
             decoration: cardFace(context, p.color, radius: 22),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
                   height: 26,
-                  padding: const EdgeInsets.fromLTRB(8, 0, 10, 0),
+                  padding: margins(
+                    context,
+                    const EdgeInsets.fromLTRB(8, 0, 10, 0),
+                  ),
                   decoration: BoxDecoration(
                     color: p.ink,
-                    borderRadius: BorderRadius.circular(99),
+                    borderRadius: rounded(99),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(Icons.replay_rounded, size: 14, color: p.color),
-                      const SizedBox(width: 6),
+                      const Gap.across(6),
                       Flexible(
                         child: Text(
                           upper(context, after(context, c.days)),
@@ -822,7 +837,7 @@ class CameBackRow extends StatelessWidget {
                   ),
                 ),
                 Expanded(
-                  child: Padding(
+                  child: Pad(
                     padding: const EdgeInsets.only(top: 12, bottom: 8),
                     child: CardQuestion(
                       text: p.question,
@@ -835,7 +850,7 @@ class CameBackRow extends StatelessWidget {
                 Row(
                   children: [
                     CardMark(pill: p, size: 14, ink: subOn(p)),
-                    const SizedBox(width: 7),
+                    const Gap.across(7),
                     // Gives way in a language that takes more words to say
                     // it, rather than running off the card.
                     Flexible(
@@ -897,7 +912,7 @@ class MoveRow extends StatelessWidget {
           onTap: () => onOpen(pills, p),
           child: Container(
             width: 196 * ShelfScale.of(context),
-            padding: const EdgeInsets.all(16),
+            padding: margins(context, const EdgeInsets.all(16)),
             decoration: cardFace(context, p.color, radius: 20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -907,7 +922,7 @@ class MoveRow extends StatelessWidget {
                   trailing: isRead(p) ? ReadMark(pill: p) : null,
                 ),
                 Expanded(
-                  child: Padding(
+                  child: Pad(
                     padding: const EdgeInsets.only(top: 10, bottom: 9),
                     child: CardQuestion(
                       text: p.question,
@@ -918,14 +933,14 @@ class MoveRow extends StatelessWidget {
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.only(top: 9),
+                  padding: margins(context, const EdgeInsets.only(top: 9)),
                   decoration: BoxDecoration(
                     border: Border(top: BorderSide(color: hairOn(p))),
                   ),
                   child: Row(
                     children: [
                       Icon(Icons.search_rounded, size: 14, color: p.ink),
-                      const SizedBox(width: 6),
+                      const Gap.across(6),
                       Expanded(
                         child: Text(
                           hidesInLine(context.l10n, p),
@@ -963,10 +978,13 @@ class MoveBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color ink = context.p.ink;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
+      padding: margins(
+        context,
+        const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
+      ),
       decoration: BoxDecoration(
         color: lit ? context.p.inverse : ink.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: rounded(8),
       ),
       child: Text(
         label,
@@ -1033,7 +1051,7 @@ class WhatIfRow extends StatelessWidget {
                     ),
                   ),
                 ),
-                Padding(
+                Pad(
                   padding: const EdgeInsets.all(18),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1043,7 +1061,7 @@ class WhatIfRow extends StatelessWidget {
                         trailing: isRead(p) ? ReadMark(pill: p) : null,
                       ),
                       Expanded(
-                        child: Padding(
+                        child: Pad(
                           padding: const EdgeInsets.only(top: 12, bottom: 12),
                           child: CardQuestion(
                             text: p.question,
@@ -1056,14 +1074,17 @@ class WhatIfRow extends StatelessWidget {
                         ),
                       ),
                       Container(
-                        padding: const EdgeInsets.only(top: 11),
+                        padding: margins(
+                          context,
+                          const EdgeInsets.only(top: 11),
+                        ),
                         decoration: BoxDecoration(
                           border: Border(top: BorderSide(color: hairOn(p))),
                         ),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Padding(
+                            Pad(
                               padding: const EdgeInsets.only(top: 1),
                               child: Icon(
                                 Icons.replay_rounded,
@@ -1071,7 +1092,7 @@ class WhatIfRow extends StatelessWidget {
                                 color: p.ink,
                               ),
                             ),
-                            const SizedBox(width: 7),
+                            const Gap.across(7),
                             Expanded(
                               child: Text(
                                 p.ask,
@@ -1135,7 +1156,7 @@ class HowSureShelf extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
+        Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1143,7 +1164,7 @@ class HowSureShelf extends StatelessWidget {
               Row(
                 children: [
                   Kicker(kicker ?? context.l10n.whatYouBelieve),
-                  const SizedBox(width: 10),
+                  const Gap.across(10),
                   Expanded(
                     child: Container(
                       height: 1,
@@ -1153,7 +1174,7 @@ class HowSureShelf extends StatelessWidget {
                   ?trailing,
                 ],
               ),
-              const SizedBox(height: 9),
+              const Gap(9),
               Text(
                 title ?? context.l10n.howSure,
                 style: AppText.display(
@@ -1167,7 +1188,7 @@ class HowSureShelf extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         SideRow(
           height: 200,
           count: pills.length,
@@ -1179,7 +1200,7 @@ class HowSureShelf extends StatelessWidget {
               onTap: () => onOpen(pills, p),
               child: Container(
                 width: 290 * ShelfScale.of(context),
-                padding: const EdgeInsets.all(16),
+                padding: margins(context, const EdgeInsets.all(16)),
                 decoration: cardFace(context, p.color, radius: 20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1189,7 +1210,7 @@ class HowSureShelf extends StatelessWidget {
                       trailing: isRead(p) ? ReadMark(pill: p) : null,
                     ),
                     Expanded(
-                      child: Padding(
+                      child: Pad(
                         padding: const EdgeInsets.only(top: 10),
                         child: CardQuestion(
                           text: p.question,
@@ -1242,15 +1263,12 @@ class _UseTodayListState extends State<UseTodayList> {
     final List<Pill> shown = _all
         ? widget.pills
         : widget.pills.take(3).toList();
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final Pill p in shown) ...[
-            _row(context, p),
-            const SizedBox(height: 7),
-          ],
+          for (final Pill p in shown) ...[_row(context, p), const Gap(7)],
           if (widget.pills.length > 3)
             Semantics(
               key: const ValueKey('use-today-all'),
@@ -1263,7 +1281,7 @@ class _UseTodayListState extends State<UseTodayList> {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: context.p.ink.withValues(alpha: 0.06),
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: rounded(16),
                   ),
                   child: Text(
                     _all
@@ -1291,7 +1309,7 @@ class _UseTodayListState extends State<UseTodayList> {
       onTap: () => widget.onOpen(widget.pills, p),
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 15),
+        padding: margins(context, const EdgeInsets.fromLTRB(16, 14, 16, 15)),
         decoration: cardFace(context, p.color, radius: 17),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1300,7 +1318,7 @@ class _UseTodayListState extends State<UseTodayList> {
               pill: p,
               trailing: widget.isRead(p) ? ReadMark(pill: p) : null,
             ),
-            const SizedBox(height: 8),
+            const Gap(8),
             Text(
               p.question,
               maxLines: 4,

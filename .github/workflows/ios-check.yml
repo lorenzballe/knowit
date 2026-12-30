@@ -11,15 +11,141 @@ name: iOS build check
 # thirteen minutes a merge became some 130 of the month's. Codemagic builds
 # the app for the stores anyway.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "app = only build the whole app; icon = only draw and compile the icon (two minutes); widgets = only check and draw the widgets (four minutes); all = the three"
+        type: choice
+        options: [all, app, icon, widgets]
+        default: all
+      grounds:
+        description: "With icon: other grounds to draw beside ours, e.g. 43,21,.62 33,13,1 system-dark"
+        type: string
+        default: ""
+      runner:
+        description: "The Mac to run on, when GitHub has none of the usual ones free"
+        type: choice
+        options: [macos-15, macos-15-intel, macos-26]
+        default: macos-15
 
+# A run of the icon does not stop one of the widgets.
 concurrency:
-  group: ios-check
+  group: ios-check-${{ github.ref }}-${{ inputs.only }}-${{ inputs.runner }}
   cancel-in-progress: true
 
 jobs:
+  # The icon alone: compiled as Xcode compiles it, then drawn by Icon
+  # Composer's own tool in each look of a phone. The pictures are kept with
+  # the run, and the log says the greys of the ground from top to bottom, to
+  # set beside the ones measured on a phone (tool/icons/fan20.py).
+  icon:
+    if: inputs.only == 'all' || inputs.only == 'icon'
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            ios/Runner
+            tool/icons
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Compile it
+        run: |
+          xcodebuild -version
+          mkdir -p compiled
+          xcrun actool ios/Runner/AppIcon.icon --compile compiled --app-icon AppIcon --platform iphoneos \
+            --minimum-deployment-target 15.0 --output-partial-info-plist compiled/partial.plist \
+            --output-format human-readable-text --errors --warnings --notices
+          ls -la compiled
+      - name: Draw it
+        env:
+          GROUNDS: ${{ inputs.grounds }}
+        run: |
+          tool="$(xcode-select -p)/../Applications/Icon Composer.app/Contents/Executables/ictool"
+          "$tool" --help || true
+          mkdir -p drawn
+          for look in Default Dark TintedDark ClearDark; do
+            "$tool" ios/Runner/AppIcon.icon --export-image --output-file "drawn/$look.png" --platform iOS --rendition "$look" --width 1024 --height 1024 --scale 1 \
+              || "$tool" ios/Runner/AppIcon.icon --export-preview iOS "$look" 1024 1024 1 "drawn/$look.png" || echo "no $look"
+          done
+          python3 -m pip install --quiet --break-system-packages pillow || python3 -m pip install --quiet pillow
+          if [ -n "$GROUNDS" ]; then
+            mkdir -p trials
+            python3 tool/icons/greys.py --try ios/Runner/AppIcon.icon trials $GROUNDS
+            for icon in trials/*.icon; do
+              name="$(basename "$icon" .icon)"
+              "$tool" "$icon" --export-image --output-file "drawn/try-$name.png" --platform iOS --rendition Dark --width 1024 --height 1024 --scale 1 || echo "no $name"
+            done
+          fi
+          python3 tool/icons/greys.py drawn/*.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: icon-as-ios-draws-it
+          path: drawn
+          retention-days: 7
+
+  # The widgets alone: checked against the oldest iPhone the app runs on,
+  # then drawn to pictures by their own code from what the app hands them
+  # (tool/widget_previews), and a twelfth of the bank's questions measured on
+  # every size of widget. The pictures are kept with the run.
+  widgets:
+    if: inputs.only == 'all' || inputs.only == 'widgets'
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            ios/AstutWidget
+            ios/Flutter
+            ios/Runner.xcodeproj
+            tool/widget_previews
+            assets/fonts
+            lib/data
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Draw them
+        run: tool/widget_previews/draw.sh drawn
+      # The extension as the project file has it, on its own: a source, a font
+      # or a language left out of the target is met here, minutes before the
+      # whole app would say so. What Flutter writes before a build is stood in
+      # for by a version and a package with nothing in it.
+      - name: Build the extension by itself
+        run: |
+          printf 'FLUTTER_BUILD_NAME=1.0.0\nFLUTTER_BUILD_NUMBER=1\n' > ios/Flutter/Generated.xcconfig
+          name=FlutterGeneratedPluginSwiftPackage
+          package="ios/Flutter/ephemeral/Packages/$name"
+          mkdir -p "$package/Sources/$name"
+          echo 'public let nothing = 0' > "$package/Sources/$name/Nothing.swift"
+          {
+            echo '// swift-tools-version: 5.9'
+            echo 'import PackageDescription'
+            echo "let package = Package(name: \"$name\", platforms: [.iOS(.v15)],"
+            echo "  products: [.library(name: \"$name\", type: .static, targets: [\"$name\"])],"
+            echo "  targets: [.target(name: \"$name\")])"
+          } > "$package/Package.swift"
+          built="$RUNNER_TEMP/extension"
+          xcodebuild -project ios/Runner.xcodeproj -target AstutWidgetExtension -configuration Release \
+            -sdk iphoneos CODE_SIGNING_ALLOWED=NO SYMROOT="$built" OBJROOT="$built/work" build > "$built.log" 2>&1 \
+            || { grep -E "error|warning: unable|BUILD" "$built.log" | head -40; tail -20 "$built.log"; exit 1; }
+          ls "$built/Release-iphoneos/AstutWidgetExtension.appex"
+          test -f "$built/Release-iphoneos/AstutWidgetExtension.appex/Fraunces.ttf"
+          test -f "$built/Release-iphoneos/AstutWidgetExtension.appex/Figtree.ttf"
+          test -d "$built/Release-iphoneos/AstutWidgetExtension.appex/it.lproj"
+          test -f "$built/Release-iphoneos/AstutWidgetExtension.appex/PrivacyInfo.xcprivacy"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: widgets-as-ios-draws-them
+          path: drawn
+          retention-days: 7
+
   build:
-    runs-on: macos-15
+    if: inputs.only == 'all' || inputs.only == 'app'
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4

@@ -59,6 +59,7 @@ import 'bet_host.dart';
 import 'bets_day.dart';
 import 'block.dart';
 import 'daily_deal.dart';
+import 'day_others.dart';
 import 'daily_slot.dart';
 import 'deal.dart';
 import 'five_challenge.dart';
@@ -458,7 +459,7 @@ class ThreeBlock extends BetBlock {
       slot: DailySlot.of(shelf.section),
       pick: today.pick,
       personal: today.personal,
-      child: Padding(
+      child: Pad(
         key: ValueKey('bets-${shelf.section.id}'),
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
         child: today.format == SlotFormat.quiz
@@ -603,8 +604,19 @@ class _DailyStep extends StatelessWidget {
   bool get _last => at == cards.length - 1;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => DayOthers(
+    game: game,
+    cards: cards,
+    pill: cards[at],
+    on: kThreeOthers.on(host.app.remoteHere),
+    answered: bet != null,
+    onNext: onNext,
+    builder: _build,
+  );
+
+  Widget _build(BuildContext context, OthersSaid others) {
     final l = context.l10n;
+    final bool withOthers = kThreeOthers.on(host.app.remoteHere);
     final Pill pill = cards[at];
     final DailyKind kind = dailyKindOf(pill) ?? DailyKind.pick;
     final BetsDay day = BetsDay.instance;
@@ -622,8 +634,10 @@ class _DailyStep extends StatelessWidget {
         ? int.tryParse(bet!.said)
         : (draft['o'] as num?)?.toInt();
 
-    Future<void> lockIn() async {
-      final String response = share != null ? plainResponse(guess) : '$chosen';
+    Future<void> lockIn([int? picked]) async {
+      final String response = share != null
+          ? plainResponse(guess)
+          : '${picked ?? chosen}';
       BetFeel.lay();
       final int points = dailyPoints(pill, response);
       // A card already answered elsewhere is played all the same, as the
@@ -668,6 +682,7 @@ class _DailyStep extends StatelessWidget {
             laid: laid,
             ink: ink,
             numbers: n,
+            others: withOthers ? others : null,
             onChanged: (v) => day.keepDraft(key, {'g': v}),
           )
         : _PickGame(
@@ -677,10 +692,34 @@ class _DailyStep extends StatelessWidget {
             ink: ink,
             big: bare,
             tile: tile,
+            others: withOthers ? others : null,
             onPick: (i) {
+              // Where the server asks for no "Lock in", the tap is the
+              // answer.
+              if (!kThreeConfirm.on(host.app.remoteHere)) {
+                unawaited(lockIn(i));
+                return;
+              }
               BetFeel.tick();
               day.keepDraft(key, {'o': i});
             },
+          );
+    // What the others said, under the verdict; its room is kept from the
+    // start, so nothing moves when it comes.
+    final Widget? crowd = !withOthers
+        ? null
+        : SizedBox(
+            height: OthersLine.height * scale,
+            child: laid
+                ? OthersLine(
+                    pill: pill,
+                    others: others,
+                    right: bet!.right,
+                    ink: ink,
+                    answer: share?.value,
+                    guess: share == null ? null : guess,
+                  )
+                : null,
           );
 
     List<Widget> laidFoot(Bet bet) {
@@ -710,7 +749,8 @@ class _DailyStep extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(height: bare ? 10 : 6),
+        if (crowd != null && !bare) ...[const Gap(4), crowd],
+        Gap(bare ? 10 : 6),
         if (bare)
           Align(
             alignment: Alignment.centerLeft,
@@ -724,13 +764,13 @@ class _DailyStep extends StatelessWidget {
                 child: child,
               ),
               child: Container(
-                padding: const EdgeInsets.symmetric(
+                padding: margins(context, const EdgeInsets.symmetric(
                   horizontal: 12,
                   vertical: 6,
-                ),
+                )),
                 decoration: BoxDecoration(
                   color: ink.ink,
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: rounded(20),
                 ),
                 child: Text(
                   l.threePoints(dailyPoints(pill, bet.said)),
@@ -757,7 +797,7 @@ class _DailyStep extends StatelessWidget {
         // Why, at a size that is read, not a small print; only where the
         // document asks for it (`three.explain`): the why is the end's.
         if (BetButton.kExplain.value == 1)
-          Padding(
+          Pad(
             padding: const EdgeInsets.only(top: 8),
             child: Text(
               firstLines(pill.answer, max: null),
@@ -770,7 +810,7 @@ class _DailyStep extends StatelessWidget {
               ),
             ),
           ),
-        const SizedBox(height: 18),
+        const Gap(18),
         BetButton(
           key: const ValueKey('three-next'),
           label: _last ? l.threeSeeScore : l.threeNext,
@@ -794,7 +834,7 @@ class _DailyStep extends StatelessWidget {
           quiet: !ready,
           onTap: ready ? lockIn : null,
         ),
-        if (!bare) const SizedBox(height: 8),
+        if (!bare) const Gap(8),
         if (!bare)
           Center(
             child: Text(
@@ -817,6 +857,7 @@ class _DailyStep extends StatelessWidget {
         scale: scale,
         laid: laid,
         lockIn: lockIn,
+        crowd: crowd,
         ready: share != null || chosen != null,
       );
     }
@@ -841,7 +882,7 @@ class _DailyStep extends StatelessWidget {
       children: [
         _DailyHead(game: game, at: at, of: cards.length, ink: ink),
         if (subtitle != null) ...[
-          const SizedBox(height: 10),
+          const Gap(10),
           Text(
             subtitle,
             key: const ValueKey('three-subtitle'),
@@ -858,7 +899,7 @@ class _DailyStep extends StatelessWidget {
         Row(
           children: [
             CardMark(pill: pill, size: 14, ink: ink.mark),
-            const SizedBox(width: 7),
+            const Gap.across(7),
             Flexible(
               child: Text(
                 PageOf.headOf(context, pill).toUpperCase(),
@@ -875,7 +916,7 @@ class _DailyStep extends StatelessWidget {
         ),
       ],
     );
-    final Widget question = Padding(
+    final Widget question = Pad(
       padding: EdgeInsets.only(top: height == SlotHeight.compact ? 8 : 10),
       child: LayoutBuilder(
         builder: (context, box) => Text(
@@ -895,13 +936,13 @@ class _DailyStep extends StatelessWidget {
         ),
       ),
     );
-    final Widget bottom = Padding(
+    final Widget bottom = Pad(
       padding: EdgeInsets.only(top: height == SlotHeight.compact ? 14 : 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           game0,
-          const SizedBox(height: 14),
+          const Gap(14),
           BetFoot(
             state: laid ? 'laid' : 'open',
             shown: Column(
@@ -921,10 +962,10 @@ class _DailyStep extends StatelessWidget {
         key: ValueKey('three-card-${pill.id}'),
         decoration: BoxDecoration(
           color: ink.ground,
-          borderRadius: BorderRadius.circular(26),
+          borderRadius: rounded(26),
           border: ink.edge,
         ),
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+        padding: margins(context, const EdgeInsets.fromLTRB(20, 18, 20, 18)),
         child: SlotSpread(
           least: least,
           balance: roomy,
@@ -955,6 +996,7 @@ class _DailyStep extends StatelessWidget {
     required bool laid,
     required Future<void> Function() lockIn,
     required bool ready,
+    Widget? crowd,
   }) {
     final l = context.l10n;
     final BetNumbers n = BetNumbers(
@@ -971,7 +1013,12 @@ class _DailyStep extends StatelessWidget {
           // The least the page needs: below it, the page scrolls rather
           // than squeeze.
           final double least =
-              72 + 68 + (3 * BetButton.kTile.value + 104) * scale;
+              72 +
+              68 +
+              (3 * BetButton.kTile.value +
+                      104 +
+                      (crowd == null ? 0 : OthersLine.height + 2)) *
+                  scale;
           final double height = math.max(box.maxHeight, least);
           Widget? came;
           // The why waits for the end, where "See the why" tells each card in
@@ -1023,7 +1070,7 @@ class _DailyStep extends StatelessWidget {
                   ),
                 ),
                 // Points are shown when there are some: none is not a prize.
-                if (points > 0) const SizedBox(width: 10),
+                if (points > 0) const Gap.across(10),
                 if (points > 0)
                   TweenAnimationBuilder<double>(
                     tween: Tween(begin: 0, end: 1),
@@ -1032,13 +1079,13 @@ class _DailyStep extends StatelessWidget {
                     builder: (context, v, child) =>
                         Transform.scale(scale: 0.7 + 0.3 * v, child: child),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(
+                      padding: margins(context, const EdgeInsets.symmetric(
                         horizontal: 12,
                         vertical: 6,
-                      ),
+                      )),
                       decoration: BoxDecoration(
                         color: ink.ink,
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: rounded(20),
                       ),
                       child: Text(
                         l.threePoints(points),
@@ -1058,7 +1105,7 @@ class _DailyStep extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   verdict,
-                  const SizedBox(height: 8),
+                  const Gap(8),
                   Expanded(
                     child: FitText(
                       firstLines(pill.answer, max: null),
@@ -1104,7 +1151,7 @@ class _DailyStep extends StatelessWidget {
                   child: Row(
                     children: [
                       CardMark(pill: pill, size: 18, ink: ink.mark),
-                      const SizedBox(width: 9),
+                      const Gap.across(9),
                       Expanded(
                         child: Text(
                           PageOf.headOf(context, pill).toUpperCase(),
@@ -1128,13 +1175,13 @@ class _DailyStep extends StatelessWidget {
                           color: ink.ink,
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      const Gap.across(10),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 9),
+                        padding: margins(context, const EdgeInsets.symmetric(horizontal: 9)),
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
                           color: ink.ink.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: rounded(20),
                         ),
                         child: Text(
                           '${_runningScore()}',
@@ -1149,7 +1196,7 @@ class _DailyStep extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(height: 14),
+                const Gap(14),
                 // Before it is answered, the question takes all the room
                 // the answers leave it, set as large as that room holds;
                 // once answered, a box of one height, the rest for what
@@ -1178,7 +1225,7 @@ class _DailyStep extends StatelessWidget {
                         ),
                         // The verdict's room is kept before there is one, so
                         // the question never changes size when it comes.
-                        const SizedBox(height: 10),
+                        const Gap(10),
                         ConstrainedBox(
                           constraints: BoxConstraints(minHeight: 32 * scale),
                           child: Align(
@@ -1187,12 +1234,16 @@ class _DailyStep extends StatelessWidget {
                             child: verdict,
                           ),
                         ),
+                        if (crowd != null) ...[
+                          SizedBox(height: 2 * scale),
+                          crowd,
+                        ],
                       ],
                     ),
                   ),
-                const SizedBox(height: 12),
+                const Gap(12),
                 game,
-                const SizedBox(height: 12),
+                const Gap(12),
                 if (tight)
                   Expanded(
                     child: came == null
@@ -1209,7 +1260,7 @@ class _DailyStep extends StatelessWidget {
                             ),
                           ),
                   ),
-                SizedBox(height: tight ? 10 : 4),
+                Gap(tight ? 10 : 4),
                 if (laid)
                   BetButton(
                     key: const ValueKey('three-next'),
@@ -1252,6 +1303,7 @@ class _ShareGame extends StatelessWidget {
     required this.ink,
     required this.numbers,
     required this.onChanged,
+    this.others,
   });
 
   final Pill pill;
@@ -1262,22 +1314,48 @@ class _ShareGame extends StatelessWidget {
   final BetNumbers numbers;
   final ValueChanged<double> onChanged;
 
+  /// What the others guessed, along the track once the reader's own is
+  /// locked in; null where they are not shown.
+  final OthersSaid? others;
+
   @override
   Widget build(BuildContext context) {
+    final List<int>? hill = laid && (others?.stats?.hasShares ?? false)
+        ? others!.stats!.shares
+        : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          numbers.percent(guess),
-          style: AppText.display(
-            size: 40,
-            weight: FontWeight.w600,
-            height: 1,
-            spacing: -1,
-            color: ink.ink,
-          ),
+        // The reader's figure gives its place to everybody's guesses once it
+        // is locked in: the line above says what it was.
+        Stack(
+          children: [
+            AnimatedOpacity(
+              duration: betMotion(context, 260),
+              opacity: hill == null ? 1 : 0,
+              child: Pad(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: Text(
+                    numbers.percent(guess),
+                    style: AppText.display(
+                      size: 40,
+                      weight: FontWeight.w600,
+                      height: 1,
+                      spacing: -1,
+                      color: ink.ink,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            if (hill != null)
+              Positioned.fill(
+                child: GuessHill(guesses: hill, answer: answer.value, ink: ink),
+              ),
+          ],
         ),
-        const SizedBox(height: 12),
         BetTrack(
           key: ValueKey('three-track-${pill.id}'),
           ink: ink,
@@ -1305,6 +1383,7 @@ class _PickGame extends StatelessWidget {
     required this.onPick,
     this.big = false,
     this.tile,
+    this.others,
   });
 
   final Pill pill;
@@ -1319,6 +1398,13 @@ class _PickGame extends StatelessWidget {
 
   /// On the challenge's own page: taller targets, each with its letter.
   final bool big;
+
+  /// What the others picked, on each option once the reader's own is locked
+  /// in; null where they are not shown.
+  final OthersSaid? others;
+
+  /// The share of the others who picked the option [i], once it may be said.
+  double? _share(int i) => laid ? others?.stats?.pickShare(i) : null;
 
   /// Whether two short answers (true or false, yes or no) stand side by side.
   bool _pair(BuildContext context) {
@@ -1337,7 +1423,7 @@ class _PickGame extends StatelessWidget {
     double size = BetButton.kAnswer.value.toDouble();
     final double room = _pair(context)
         ? (width - 10) / 2 - _Option.beside - 24
-        : width - _Option.beside;
+        : width - _Option.beside - (others == null ? 0 : _Option.figure);
     if (!room.isFinite || room <= 0) return size;
     final TextScaler scaler = MediaQuery.textScalerOf(context);
     final TextDirection direction = Directionality.of(context);
@@ -1376,16 +1462,19 @@ class _PickGame extends StatelessWidget {
     final l = context.l10n;
     final PickOne pick = pill.challenge as PickOne;
     final bool letters = big && BetButton.kLetters.value == 1;
-    Widget option(int i) => _Option(
+    Widget option(int i, {bool? centred}) => _Option(
       key: ValueKey('three-option-${pill.id}-$i'),
       label: pick.options[i],
       ink: ink,
       big: big,
       // Two short words side by side stand in the middle of their halves.
-      centred: !letters,
+      centred: centred ?? !letters,
       letter: letters ? String.fromCharCode(65 + i) : null,
       height: tile,
       size: size,
+      figures: others != null && !_pair(context),
+      share: _share(i),
+      mine: i == chosen,
       state: !laid
           ? (i == chosen ? _OptionState.chosen : _OptionState.idle)
           : i == pick.correct
@@ -1412,7 +1501,7 @@ class _PickGame extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(child: option(0)),
-              const SizedBox(width: 10),
+              const Gap.across(10),
               Expanded(child: option(1)),
             ],
           ),
@@ -1423,7 +1512,7 @@ class _PickGame extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(child: option(0)),
-            const SizedBox(width: 8),
+            const Gap.across(8),
             Expanded(child: option(1)),
           ],
         ),
@@ -1433,31 +1522,8 @@ class _PickGame extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (int i = 0; i < pick.options.length; i++) ...[
-          if (i > 0) SizedBox(height: big ? 10 : 8),
-          _Option(
-            key: ValueKey('three-option-${pill.id}-$i'),
-            label: pick.options[i],
-            ink: ink,
-            big: big,
-            letter: letters ? String.fromCharCode(65 + i) : null,
-            height: tile,
-            size: size,
-            state: !laid
-                ? (i == chosen ? _OptionState.chosen : _OptionState.idle)
-                : i == pick.correct
-                ? _OptionState.right
-                : i == chosen
-                ? _OptionState.wrong
-                : _OptionState.out,
-            said: !laid
-                ? null
-                : i == pick.correct
-                ? l.betsRight
-                : i == chosen
-                ? l.betsYourPick
-                : null,
-            onTap: laid ? null : () => onPick(i),
-          ),
+          if (i > 0) Gap(big ? 10 : 8),
+          option(i, centred: false),
         ],
       ],
     );
@@ -1482,6 +1548,9 @@ class _Option extends StatelessWidget {
     this.size,
     this.big = false,
     this.centred = false,
+    this.figures = false,
+    this.share,
+    this.mine = false,
   });
 
   final String label;
@@ -1506,12 +1575,34 @@ class _Option extends StatelessWidget {
   /// and the tick's room.
   static const double beside = 18 + 14 + 8 + 20;
 
+  /// The room a share of the others takes at the option's end, before the
+  /// tick.
+  static const double figure = 44;
+
+  /// Whether the option keeps [figure]'s room from the start, so its words
+  /// never rewrap when the others come.
+  final bool figures;
+
+  /// The share of the others who picked it, 0 to 1; null while the question
+  /// is open, or where it is not known.
+  final double? share;
+
+  /// Whether the reader picked it.
+  final bool mine;
+
   static TextStyle words(double size, Color? color) => AppText.body(
     size: size,
     weight: FontWeight.w600,
     height: 1.2,
     color: color,
   );
+
+  static TextStyle _figures(Color color) => AppText.body(
+    size: 15,
+    weight: FontWeight.w700,
+    height: 1.2,
+    color: color,
+  ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
 
   /// The option's letter in a round mark at its left, on the challenge's
   /// own page; null on a shelf.
@@ -1533,17 +1624,120 @@ class _Option extends StatelessWidget {
       _OptionState.wrong => Icons.close_rounded,
       _ => null,
     };
+    final double? share = this.share;
+    final String? percent = share == null
+        ? null
+        : BetNumbers(Localizations.localeOf(context).languageCode).percent(
+            (share * 100).roundToDouble(),
+          );
+    final EdgeInsets insets = height != null
+        ? const EdgeInsets.fromLTRB(18, 3, 14, 3)
+        : letter != null
+        ? const EdgeInsets.fromLTRB(12, 12, 16, 12)
+        : big
+        ? const EdgeInsets.fromLTRB(18, 12, 14, 12)
+        : const EdgeInsets.fromLTRB(16, 12, 14, 12);
+
+    // What stands on the option, in [fg]: once the others' share is known it
+    // is drawn on two grounds, the fill's and the option's.
+    Widget row(Color fg) => Pad(
+      padding: insets,
+      child: Row(
+        children: [
+          // As much room as the tick's, so the words stand in the option's
+          // own middle.
+          if (centred) SizedBox(width: height == null ? 30 : 24),
+          if (letter case final String mark) ...[
+            AnimatedContainer(
+              duration: motion,
+              width: 34,
+              height: 34,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: lit && share == null
+                    ? ink.onInk.withValues(alpha: 0.16)
+                    : fg.withValues(alpha: 0.1),
+              ),
+              child: Text(
+                mark,
+                style: AppText.body(
+                  size: 14,
+                  weight: FontWeight.w800,
+                  color: fg,
+                ),
+              ),
+            ),
+            const Gap.across(12),
+          ],
+          Expanded(
+            child: Column(
+              // As tall as its words, so they stand in the middle.
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (height != null)
+                  BalancedText(
+                    label,
+                    textAlign: centred ? TextAlign.center : TextAlign.start,
+                    style: words(size ?? 16, fg),
+                  )
+                else
+                  Text(
+                    label,
+                    textAlign: centred ? TextAlign.center : null,
+                    style: AppText.body(
+                      size: big ? 17 : 15,
+                      weight: FontWeight.w600,
+                      height: 1.3,
+                      color: fg,
+                    ),
+                  ),
+                // Two short answers side by side have no room at their end:
+                // the share stands under the word.
+                if (percent != null && centred)
+                  Text(
+                    percent,
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    style: _figures(fg),
+                  ),
+              ],
+            ),
+          ),
+          if (figures || (percent != null && !centred))
+            SizedBox(
+              width: figure,
+              child: percent == null
+                  ? null
+                  : FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: Text(percent, maxLines: 1, style: _figures(fg)),
+                    ),
+            ),
+          // The tick's room kept from the start, so the words never rewrap,
+          // nor the option grow, once the pick is locked in.
+          const Gap.across(8),
+          SizedBox(
+            width: 20,
+            child: icon == null ? null : Icon(icon, size: 20, color: fg),
+          ),
+        ],
+      ),
+    );
     return Semantics(
       button: onTap != null,
       selected: state == _OptionState.chosen,
-      label: said == null ? label : '$label. $said',
+      label: [label, ?said, ?percent].join('. '),
       excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: AnimatedOpacity(
           duration: motion,
-          opacity: state == _OptionState.out ? 0.45 : 1,
+          // Stepped back, but still read where it says who picked it.
+          opacity: state != _OptionState.out ? 1 : (share == null ? 0.45 : 0.8),
           child: AnimatedContainer(
             duration: motion,
             curve: Curves.easeOutCubic,
@@ -1551,86 +1745,27 @@ class _Option extends StatelessWidget {
             constraints: height != null
                 ? null
                 : BoxConstraints(minHeight: big ? 60 : 48),
-            padding: height != null
-                ? const EdgeInsets.fromLTRB(18, 3, 14, 3)
-                : letter != null
-                ? const EdgeInsets.fromLTRB(12, 12, 16, 12)
-                : big
-                ? const EdgeInsets.fromLTRB(18, 12, 14, 12)
-                : const EdgeInsets.fromLTRB(16, 12, 14, 12),
+            clipBehavior: share == null ? Clip.none : Clip.antiAlias,
             decoration: BoxDecoration(
-              color: lit
+              color: share != null
+                  ? ink.fill
+                  : lit
                   ? ink.ink
                   : state == _OptionState.wrong
                   // The wrong pick is a deeper fill, never a line.
                   ? ink.ink.withValues(alpha: 0.16)
                   : ink.fill,
-              borderRadius: BorderRadius.circular(big ? 18 : 14),
+              borderRadius: rounded(big ? 18 : 14),
             ),
-            child: Row(
-              children: [
-                // As much room as the tick's, so the words stand in the
-                // option's own middle.
-                if (centred) SizedBox(width: height == null ? 30 : 24),
-                if (letter case final String mark) ...[
-                  AnimatedContainer(
-                    duration: motion,
-                    width: 34,
-                    height: 34,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: lit
-                          ? ink.onInk.withValues(alpha: 0.16)
-                          : ink.ink.withValues(alpha: 0.1),
-                    ),
-                    child: Text(
-                      mark,
-                      style: AppText.body(
-                        size: 14,
-                        weight: FontWeight.w800,
-                        color: fg,
-                      ),
-                    ),
+            child: share == null
+                ? row(fg)
+                : OptionShare(
+                    share: share,
+                    right: state == _OptionState.right,
+                    mine: mine,
+                    ink: ink,
+                    words: (context, color) => row(color),
                   ),
-                  const SizedBox(width: 12),
-                ],
-                Expanded(
-                  child: height != null
-                      ? Column(
-                          // As tall as its words, so they stand in the middle.
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            BalancedText(
-                              label,
-                              textAlign: centred
-                                  ? TextAlign.center
-                                  : TextAlign.start,
-                              style: words(size ?? 16, fg),
-                            ),
-                          ],
-                        )
-                      : Text(
-                          label,
-                          textAlign: centred ? TextAlign.center : null,
-                          style: AppText.body(
-                            size: big ? 17 : 15,
-                            weight: FontWeight.w600,
-                            height: 1.3,
-                            color: fg,
-                          ),
-                        ),
-                ),
-                // The tick's room kept from the start, so the words never
-                // rewrap, nor the option grow, once the pick is locked in.
-                const SizedBox(width: 8),
-                SizedBox(
-                  width: 20,
-                  child: icon == null ? null : Icon(icon, size: 20, color: fg),
-                ),
-              ],
-            ),
           ),
         ),
       ),
@@ -1665,7 +1800,7 @@ class _DailyHead extends StatelessWidget {
           ),
         ),
         BetKicker(l.threeStep(at + 1, of), color: ink.ink, size: 12),
-        const SizedBox(width: 8),
+        const Gap.across(8),
         ExcludeSemantics(
           child: Row(
             children: [
@@ -1676,7 +1811,7 @@ class _DailyHead extends StatelessWidget {
                   height: 4,
                   decoration: BoxDecoration(
                     color: i <= at ? ink.ink : ink.ink.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(2),
+                    borderRadius: rounded(2),
                   ),
                 ),
             ],
@@ -1934,7 +2069,7 @@ class _DailyResultState extends State<DailyResult> {
             : points >= 40
             ? ink.ink.withValues(alpha: 0.45)
             : Colors.transparent,
-        borderRadius: BorderRadius.circular(5),
+        borderRadius: rounded(5),
         border: Border.all(color: ink.ink, width: 1.8),
       ),
     );
@@ -1945,9 +2080,9 @@ class _DailyResultState extends State<DailyResult> {
         Container(
           decoration: BoxDecoration(
             color: ink.ground,
-            borderRadius: BorderRadius.circular(26),
+            borderRadius: rounded(26),
           ),
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+          padding: margins(context, const EdgeInsets.fromLTRB(20, 18, 20, 18)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -1955,7 +2090,7 @@ class _DailyResultState extends State<DailyResult> {
                 game.kind == DailyGameKind.five ? l.fiveDone : l.threeDone,
                 color: ink.ink,
               ),
-              const SizedBox(height: 10),
+              const Gap(10),
               // The score as large as the card allows, a square a card at
               // its right whatever the text size.
               Semantics(
@@ -1986,8 +2121,8 @@ class _DailyResultState extends State<DailyResult> {
                                 color: ink.ink,
                               ),
                             ),
-                            const SizedBox(width: 8),
-                            Padding(
+                            const Gap.across(8),
+                            Pad(
                               padding: const EdgeInsets.only(bottom: 8),
                               child: Text(
                                 l.dailyOf(game.max),
@@ -2002,8 +2137,8 @@ class _DailyResultState extends State<DailyResult> {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 10),
-                    Padding(
+                    const Gap.across(10),
+                    Pad(
                       padding: const EdgeInsets.only(bottom: 10),
                       child: Row(
                         children: [
@@ -2014,7 +2149,7 @@ class _DailyResultState extends State<DailyResult> {
                   ],
                 ),
               ),
-              const SizedBox(height: 14),
+              const Gap(14),
               _Standing(
                 counts: counts,
                 pending: DailyCrowd.isSending(_key),
@@ -2025,7 +2160,7 @@ class _DailyResultState extends State<DailyResult> {
                 ink: ink,
                 numbers: n,
               ),
-              const SizedBox(height: 12),
+              const Gap(12),
               _EachToggle(
                 key: const ValueKey('three-each'),
                 open: _each,
@@ -2034,7 +2169,7 @@ class _DailyResultState extends State<DailyResult> {
                 onTap: () => setState(() => _each = !_each),
               ),
               if (_each) ...[
-                const SizedBox(height: 6),
+                const Gap(6),
                 for (final (int i, Pill c) in widget.cards.indexed)
                   _DailyRow(
                     pill: c,
@@ -2054,7 +2189,7 @@ class _DailyResultState extends State<DailyResult> {
                     ),
                   ),
               ],
-              const SizedBox(height: 12),
+              const Gap(12),
               // Today's five, where the server says so, goes on as a
               // challenge: the same five for a friend, on the site, with
               // the score to beat. Each button on a line of its own, as
@@ -2082,16 +2217,16 @@ class _DailyResultState extends State<DailyResult> {
                         onTap: () => _send(context, total),
                       ),
                     ),
-                    const SizedBox(width: 10),
+                    const Gap.across(10),
                     Expanded(child: _why(l, ink)),
                   ],
                 ),
-              if (_challenges) ...[const SizedBox(height: 10), _why(l, ink)],
+              if (_challenges) ...[const Gap(10), _why(l, ink)],
             ],
           ),
         ),
         if (before != null) ...[
-          const SizedBox(height: 10),
+          const Gap(10),
           Text(
             game.kind == DailyGameKind.five
                 ? l.fiveYesterday(before)
@@ -2148,9 +2283,9 @@ class _DailyResultState extends State<DailyResult> {
                 excludeSemantics: true,
                 child: InkWell(
                   key: const ValueKey('three-each'),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: rounded(12),
                   onTap: () => _review(context, counts),
-                  child: Padding(
+                  child: Pad(
                     padding: const EdgeInsets.fromLTRB(8, 4, 0, 4),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -2175,7 +2310,7 @@ class _DailyResultState extends State<DailyResult> {
               ),
             ],
           ),
-          const SizedBox(height: 6),
+          const Gap(6),
           SizedBox(
             height: MediaQuery.textScalerOf(context).scale(28) * 2.2,
             child: Align(
@@ -2196,7 +2331,7 @@ class _DailyResultState extends State<DailyResult> {
               ),
             ),
           ),
-          const SizedBox(height: 8),
+          const Gap(8),
           Semantics(
             label:
                 '${l.betsScoreSentence(right, game.size)} '
@@ -2224,7 +2359,7 @@ class _DailyResultState extends State<DailyResult> {
                             color: ink.ink,
                           ),
                         ),
-                        const SizedBox(width: 6),
+                        const Gap.across(6),
                         Text(
                           l.dailyOf(game.max),
                           style: AppText.body(
@@ -2240,7 +2375,7 @@ class _DailyResultState extends State<DailyResult> {
               ],
             ),
           ),
-          const SizedBox(height: 8),
+          const Gap(8),
           // Where it stands, in one line; the line kept empty while it
           // cannot be said, so nothing under it moves.
           SizedBox(
@@ -2273,7 +2408,7 @@ class _DailyResultState extends State<DailyResult> {
                   child: Row(
                     children: [
                       for (final (int i, Pill p) in widget.cards.indexed) ...[
-                        if (i > 0) const SizedBox(width: 12),
+                        if (i > 0) const Gap.across(12),
                         Column(
                           children: [
                             _Verdict(
@@ -2282,7 +2417,7 @@ class _DailyResultState extends State<DailyResult> {
                               delay: i,
                               size: 50,
                             ),
-                            const SizedBox(height: 8),
+                            const Gap(8),
                             Text(
                               '${_points(widget.bets[i])}',
                               style: AppText.body(
@@ -2348,7 +2483,7 @@ class _DailyResultState extends State<DailyResult> {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
-      builder: (sheet) {
+      builder: dressed('sheet three why', (sheet) {
         final l = sheet.l10n;
         final Palette p = sheet.p;
         final BetInk ink = BetInk(
@@ -2372,7 +2507,7 @@ class _DailyResultState extends State<DailyResult> {
           maxChildSize: 0.95,
           builder: (sheet, scroll) => ListView(
             controller: scroll,
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+            padding: margins(context, const EdgeInsets.fromLTRB(20, 12, 20, 28)),
             children: [
               Center(
                 child: Container(
@@ -2380,13 +2515,13 @@ class _DailyResultState extends State<DailyResult> {
                   height: 4,
                   decoration: BoxDecoration(
                     color: p.lineStrong,
-                    borderRadius: BorderRadius.circular(2),
+                    borderRadius: rounded(2),
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
+              const Gap(16),
               BetKicker(l.dailyEach, color: ink.ink),
-              const SizedBox(height: 12),
+              const Gap(12),
               _Standing(
                 counts: counts,
                 pending: DailyCrowd.isSending(_key),
@@ -2400,7 +2535,7 @@ class _DailyResultState extends State<DailyResult> {
                 full: false,
               ),
               if (before != null) ...[
-                const SizedBox(height: 10),
+                const Gap(10),
                 Text(
                   l.fiveYesterday(before),
                   key: const ValueKey('three-yesterday'),
@@ -2411,7 +2546,7 @@ class _DailyResultState extends State<DailyResult> {
                   ),
                 ),
               ],
-              const SizedBox(height: 16),
+              const Gap(16),
               for (final (int i, Pill c) in widget.cards.indexed)
                 _DailyRow(
                   pill: c,
@@ -2436,7 +2571,7 @@ class _DailyResultState extends State<DailyResult> {
             ],
           ),
         );
-      },
+      }),
     );
   }
 
@@ -2636,7 +2771,7 @@ class _Standing extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 12),
+        const Gap(12),
         if (c != null && players >= threeCrowdFloor)
           _Spread(
             key: const ValueKey('three-spread'),
@@ -2648,7 +2783,7 @@ class _Standing extends StatelessWidget {
         else
           ExcludeSemantics(
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(4),
+              borderRadius: rounded(4),
               child: LinearProgressIndicator(
                 value: score / game.max,
                 minHeight: 8,
@@ -2735,7 +2870,7 @@ class _Spread extends StatelessWidget {
                             color: i == mine
                                 ? ink.ink
                                 : ink.ink.withValues(alpha: 0.2),
-                            borderRadius: BorderRadius.circular(3),
+                            borderRadius: rounded(3),
                           ),
                         ),
                       ),
@@ -2743,7 +2878,7 @@ class _Spread extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 6),
+              const Gap(6),
               SizedBox(
                 height: MediaQuery.textScalerOf(context).scale(16),
                 child: Stack(
@@ -2882,7 +3017,7 @@ class _DailyRow extends StatelessWidget {
     final ({String text, double? share})? crowd = panel == null
         ? _crowd(l)
         : null;
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(bottom: 8),
       child: Semantics(
         button: true,
@@ -2902,12 +3037,12 @@ class _DailyRow extends StatelessWidget {
         excludeSemantics: true,
         child: Material(
           color: ink.fill,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: rounded(16),
           child: InkWell(
             key: ValueKey('three-row-${pill.id}'),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: rounded(16),
             onTap: onTap,
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -2922,7 +3057,7 @@ class _DailyRow extends StatelessWidget {
                             Row(
                               children: [
                                 CardMark(pill: pill, size: 11, ink: ink.sub),
-                                const SizedBox(width: 6),
+                                const Gap.across(6),
                                 Flexible(
                                   child: Text(
                                     PageOf.headOf(context, pill).toUpperCase(),
@@ -2937,7 +3072,7 @@ class _DailyRow extends StatelessWidget {
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 5),
+                            const Gap(5),
                             // The whole question, however many lines it
                             // takes: nothing in the game is cut.
                             Text(
@@ -2949,7 +3084,7 @@ class _DailyRow extends StatelessWidget {
                                 color: ink.ink,
                               ),
                             ),
-                            const SizedBox(height: 3),
+                            const Gap(3),
                             Text(
                               said,
                               style: AppText.body(
@@ -2961,7 +3096,7 @@ class _DailyRow extends StatelessWidget {
                           ],
                         ),
                       ),
-                      const SizedBox(width: 12),
+                      const Gap.across(12),
                       Text(
                         '$points',
                         key: ValueKey('three-pts-${pill.id}'),
@@ -2974,7 +3109,7 @@ class _DailyRow extends StatelessWidget {
                     ],
                   ),
                   if (panel != null) ...[
-                    const SizedBox(height: 12),
+                    const Gap(12),
                     CrowdPanel(
                       key: ValueKey('three-row-panel-${pill.id}'),
                       shown: panel,
@@ -2983,10 +3118,10 @@ class _DailyRow extends StatelessWidget {
                     ),
                   ],
                   if (crowd != null) ...[
-                    const SizedBox(height: 10),
+                    const Gap(10),
                     if (crowd.share case final double share) ...[
                       ClipRRect(
-                        borderRadius: BorderRadius.circular(2),
+                        borderRadius: rounded(2),
                         child: LinearProgressIndicator(
                           value: share,
                           minHeight: 4,
@@ -2994,7 +3129,7 @@ class _DailyRow extends StatelessWidget {
                           valueColor: AlwaysStoppedAnimation(ink.ink),
                         ),
                       ),
-                      const SizedBox(height: 6),
+                      const Gap(6),
                     ],
                     Text(
                       crowd.text,
@@ -3042,7 +3177,7 @@ class _EachToggle extends StatelessWidget {
     excludeSemantics: true,
     child: InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: rounded(12),
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 44),
         child: Row(
@@ -3095,10 +3230,10 @@ class _OutlineButton extends StatelessWidget {
           ),
         ),
         alignment: Alignment.center,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        padding: margins(context, const EdgeInsets.symmetric(horizontal: 12, vertical: 8)),
         decoration: BoxDecoration(
           color: filled ? ink.ink : ink.ink.withValues(alpha: 0.12),
-          borderRadius: BorderRadius.circular(99),
+          borderRadius: rounded(99),
         ),
         child: Text(
           label,

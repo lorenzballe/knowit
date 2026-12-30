@@ -10,12 +10,19 @@ import '../../../data/pills_repository.dart' show daysBetween;
 import '../../../data/topics.dart';
 import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
+import '../../../remote/page_answers.dart';
+import '../../../remote/remote_messages.dart' show MessageAction;
+import '../../../remote/remote_pages.dart';
 import '../../../screens/mix_screen.dart' show kMixSubjects;
+import '../../../screens/remote_page_screen.dart' show pageReaderOf;
 import '../../../theme.dart';
 import '../../../widgets/explore/card_tiles.dart';
 import '../../../widgets/explore/parts.dart' show FlatButton, Kicker, upper;
 import '../../../widgets/fit_text.dart';
 import '../../../widgets/subject_icon.dart';
+import '../../../widgets/press_scale.dart';
+import '../../../widgets/remote_action.dart';
+import '../../../widgets/web/page_messages.dart';
 import '../../../widgets/web/web_surface.dart' show WebSurfaces;
 import '../../../widgets/web/web_surface_view.dart' show webSurface;
 import '../../explore_block.dart';
@@ -118,7 +125,7 @@ class TextBlock extends ExploreBlock with SectionLayout {
             ),
           ),
           if (_said(section, host, 'by') case final String by) ...[
-            const SizedBox(height: 12),
+            const Gap(12),
             Kicker(by, color: context.p.inkMuted),
           ],
         ],
@@ -136,14 +143,14 @@ class TextBlock extends ExploreBlock with SectionLayout {
     return SectionFrame(
       title: section.title(host.language),
       line: section.subtitle(host.language),
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         // A headline stands against a rule of its subject's colour, as
         // tall as the headline is, whatever it wraps to.
         child: section.json['kind'] == 'headline' && !centred
             ? Container(
                 width: double.infinity,
-                padding: const EdgeInsets.only(left: 14),
+                padding: margins(context, const EdgeInsets.only(left: 14)),
                 decoration: BoxDecoration(
                   border: Border(left: BorderSide(color: accent, width: 4)),
                 ),
@@ -227,14 +234,17 @@ class CountdownBlock extends ExploreBlock with SectionLayout {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
+          Pad(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Container(
               key: ValueKey('countdown-${section.id}'),
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
+              padding: margins(
+                context,
+                const EdgeInsets.fromLTRB(20, 18, 20, 20),
+              ),
               decoration: BoxDecoration(
                 color: ground,
-                borderRadius: BorderRadius.circular(24),
+                borderRadius: rounded(24),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -255,7 +265,7 @@ class CountdownBlock extends ExploreBlock with SectionLayout {
                           ),
                         ),
                         if (days > 0)
-                          Padding(
+                          Pad(
                             padding: const EdgeInsets.only(bottom: 9),
                             child: Text(
                               upper(context, l.dayWord(days)),
@@ -269,7 +279,7 @@ class CountdownBlock extends ExploreBlock with SectionLayout {
                           ),
                       ],
                     ),
-                  if (figure != null) const SizedBox(height: 8),
+                  if (figure != null) const Gap(8),
                   Text(
                     line,
                     style: AppText.display(
@@ -285,7 +295,7 @@ class CountdownBlock extends ExploreBlock with SectionLayout {
             ),
           ),
           if (cards.isNotEmpty) ...[
-            const SizedBox(height: 12),
+            const Gap(12),
             TileRow(
               size: size,
               pills: cards,
@@ -344,7 +354,10 @@ class SubjectsBlock extends ExploreBlock with SectionLayout {
         height: height + 4,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+          padding: margins(
+            context,
+            const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+          ),
           itemCount: keys.length,
           separatorBuilder: (_, _) => SizedBox(width: size == 's' ? 7 : 8),
           itemBuilder: (context, i) {
@@ -391,10 +404,10 @@ class _SubjectTile extends StatelessWidget {
         duration: const Duration(milliseconds: 250),
         height: 36,
         constraints: const BoxConstraints(minWidth: 44),
-        padding: const EdgeInsets.symmetric(horizontal: 13),
+        padding: margins(context, const EdgeInsets.symmetric(horizontal: 13)),
         decoration: BoxDecoration(
           color: on ? topic.color : context.p.ink.withValues(alpha: 0.06),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: rounded(12),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -404,7 +417,7 @@ class _SubjectTile extends StatelessWidget {
               size: 14,
               ink: on ? ink : topic.color,
             ),
-            const SizedBox(width: 8),
+            const Gap.across(8),
             Text(
               name,
               style: AppText.body(
@@ -421,10 +434,10 @@ class _SubjectTile extends StatelessWidget {
       face = Container(
         width: box.width,
         height: box.height,
-        padding: const EdgeInsets.fromLTRB(12, 11, 10, 10),
+        padding: margins(context, const EdgeInsets.fromLTRB(12, 11, 10, 10)),
         decoration: BoxDecoration(
           color: topic.color,
-          borderRadius: BorderRadius.circular(size == 'l' ? 20 : 17),
+          borderRadius: rounded(size == 'l' ? 20 : 17),
           border: on
               ? Border.all(color: context.p.ink, width: 2.5)
               : Border.all(color: topic.color, width: 0),
@@ -505,18 +518,18 @@ class PromoBlock extends ExploreBlock with SectionLayout {
     return SectionFrame(
       title: section.title(host.language),
       line: section.subtitle(host.language),
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: GestureDetector(
           key: ValueKey('promo-${section.id}'),
           behavior: HitTestBehavior.opaque,
           onTap: open,
           child: Container(
-            padding: const EdgeInsets.fromLTRB(22, 20, 22, 22),
-            decoration: BoxDecoration(
-              color: ground,
-              borderRadius: BorderRadius.circular(26),
+            padding: margins(
+              context,
+              const EdgeInsets.fromLTRB(22, 20, 22, 22),
             ),
+            decoration: BoxDecoration(color: ground, borderRadius: rounded(26)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -524,7 +537,7 @@ class PromoBlock extends ExploreBlock with SectionLayout {
                   _said(section, host, 'kicker') ?? l.plusName,
                   color: ink.withValues(alpha: 0.6),
                 ),
-                const SizedBox(height: 10),
+                const Gap(10),
                 FitText(
                   _said(section, host, 'headline') ?? l.paywallOutcomeTitle,
                   maxLines: 3,
@@ -537,7 +550,7 @@ class PromoBlock extends ExploreBlock with SectionLayout {
                     color: ink,
                   ),
                 ),
-                const SizedBox(height: 10),
+                const Gap(10),
                 Text(
                   _said(section, host, 'line') ?? l.paywallOutcomeLine,
                   style: AppText.body(
@@ -546,7 +559,7 @@ class PromoBlock extends ExploreBlock with SectionLayout {
                     color: ink.withValues(alpha: 0.72),
                   ),
                 ),
-                const SizedBox(height: 18),
+                const Gap(18),
                 FlatButton(
                   label: _said(section, host, 'button') ?? l.getPlus,
                   background: ink,
@@ -608,15 +621,15 @@ class DividerBlock extends ExploreBlock with SectionLayout {
       child: Container(height: 1, color: context.p.line),
     );
     final String? label = _said(section, host, 'label');
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Row(
         children: [
           rule,
           if (label != null) ...[
-            const SizedBox(width: 12),
+            const Gap.across(12),
             Kicker(label, color: context.p.inkMuted),
-            const SizedBox(width: 12),
+            const Gap.across(12),
             rule,
           ],
         ],
@@ -645,6 +658,9 @@ class WebBlock extends ExploreBlock with SectionLayout {
     BuildContext context, {
     required String html,
     required double height,
+    ValueChanged<PageMessage>? onMessage,
+    PageReader? reader,
+    Object? kept,
   })?
   webSection = _drawn;
 
@@ -652,7 +668,17 @@ class WebBlock extends ExploreBlock with SectionLayout {
     BuildContext context, {
     required String html,
     required double height,
-  }) => webSurface(context, html: html, height: height);
+    ValueChanged<PageMessage>? onMessage,
+    PageReader? reader,
+    Object? kept,
+  }) => webSurface(
+    context,
+    html: html,
+    height: height,
+    onMessage: onMessage,
+    reader: reader,
+    kept: kept,
+  );
 
   @override
   String get name => 'web';
@@ -665,7 +691,19 @@ class WebBlock extends ExploreBlock with SectionLayout {
   ) {
     final draw = webSection;
     if (draw == null || !WebSurfaces.available) return null;
-    final String? html = _said(section, host, 'html');
+    // Written out in the section, or one of the document's pages of ours,
+    // once it is on this phone.
+    final Object? named = section.json['page'];
+    final RemotePage? page = named is String ? RemotePages.ready(named) : null;
+    final String? html = page == null
+        ? _said(section, host, 'html')
+        : RemotePages.html(page);
+    // One that opens what this phone has not got is not there to be tapped.
+    final Object? opens = section.json['action'];
+    final MessageAction? action = MessageAction.parse(opens);
+    if (opens != null && (action == null || !canRun(host.app, action))) {
+      return null;
+    }
     final Object? rawHeight = section.json['height'];
     if (html == null ||
         rawHeight is! num ||
@@ -674,19 +712,67 @@ class WebBlock extends ExploreBlock with SectionLayout {
       return null;
     }
     final double height = rawHeight.toDouble();
+    final bool wide = section.json['wide'] == true;
+    final String from = 'explore ${section.id}';
+    final Widget drawn = SizedBox(
+      key: ValueKey('web-${section.id}'),
+      height: height,
+      width: double.infinity,
+      child: draw(
+        context,
+        html: html,
+        height: height,
+        reader: page == null ? null : pageReaderOf(host.app),
+        kept: page == null ? null : RemotePages.keptBy(page.id),
+        onMessage: (message) {
+          switch (message) {
+            case PageGo(action: final said):
+              final MessageAction? a = MessageAction.parse(said);
+              if (a != null) runAction(context, host.app, a, from: from);
+            case PageKeep(:final value) when page != null:
+              RemotePages.keep(page.id, value);
+            case PageAsks():
+              answerPage(host.app, context.l10n, message, page: page);
+            default:
+              break;
+          }
+        },
+      ),
+    );
+    final String? title = section.title(host.language);
     return SectionFrame(
-      title: section.title(host.language),
+      title: title,
       line: section.subtitle(host.language),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Pad(
+        padding: EdgeInsets.symmetric(horizontal: wide ? 0 : 20),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(22),
-          child: SizedBox(
-            key: ValueKey('web-${section.id}'),
-            height: height,
-            width: double.infinity,
-            child: draw(context, html: html, height: height),
-          ),
+          borderRadius: wide ? BorderRadius.zero : rounded(22),
+          child: action == null
+              ? drawn
+              : PressScale(
+                  live: true,
+                  child: Semantics(
+                    button: true,
+                    label:
+                        _said(section, host, 'label') ??
+                        page?.titleIn(host.language) ??
+                        title,
+                    child: Stack(
+                      children: [
+                        drawn,
+                        // Over the page: the whole of it is one button.
+                        Positioned.fill(
+                          child: GestureDetector(
+                            key: ValueKey('web-go-${section.id}'),
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () =>
+                                runAction(context, host.app, action, from: from),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
         ),
       ),
     );

@@ -54,8 +54,10 @@ Future<void> showVoiceNotice(
   });
   final String? choice = await showAstuteSheet<String>(
     context,
-    builder: (_) =>
-        VoiceNoticeSheet(notice: notice, upsell: upsell, now: now()),
+    builder: dressed(
+      'sheet voice limit',
+      (_) => VoiceNoticeSheet(notice: notice, upsell: upsell, now: now()),
+    ),
   );
   if (choice == 'plus' && app != null && context.mounted) {
     await requirePlus(context, app, () {}, source: kVoiceLimitSource);
@@ -131,19 +133,19 @@ class VoiceNoticeSheet extends StatelessWidget {
       child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: room),
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(26, 22, 26, 18),
+          padding: margins(context, const EdgeInsets.fromLTRB(26, 22, 26, 18)),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Center(child: _Medallion(resting: limit == null)),
-              const SizedBox(height: 18),
+              const Gap(18),
               Text(
                 l.voiceLimitEyebrow.toUpperCase(),
                 textAlign: TextAlign.center,
                 style: AppText.label(size: 12, color: p.inkFaint),
               ),
-              const SizedBox(height: 8),
+              const Gap(8),
               Text(
                 title,
                 textAlign: TextAlign.center,
@@ -154,13 +156,13 @@ class VoiceNoticeSheet extends StatelessWidget {
                   color: p.ink,
                 ),
               ),
-              const SizedBox(height: 10),
+              const Gap(10),
               Text(
                 body,
                 textAlign: TextAlign.center,
                 style: AppText.body(size: 15, height: 1.45, color: p.inkMuted),
               ),
-              const SizedBox(height: 26),
+              const Gap(26),
               if (upsell)
                 SheetActions(
                   primaryKey: const ValueKey('voice-limit-plus-button'),

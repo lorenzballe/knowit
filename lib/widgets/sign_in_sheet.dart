@@ -139,7 +139,7 @@ Future<bool> showSignInSheet(
   Analytics.capture('sign in sheet shown', {'from': door.from});
   final bool? signedIn = await showAstuteSheet<bool>(
     context,
-    builder: (_) {
+    builder: dressed('sheet sign in', (_) {
       final Widget sheet = SignInSheet(account: account, app: app, door: door);
       // The intro is black whatever the theme, and a paper sheet rising
       // over it would be a second app; everywhere else the sheet follows
@@ -147,7 +147,7 @@ Future<bool> showSignInSheet(
       return door == SignInDoor.intro
           ? Theme(data: buildAstutoTheme(Brightness.dark), child: sheet)
           : sheet;
-    },
+    }),
   );
   Analytics.capture('sign in sheet closed', {
     'from': door.from,
@@ -321,7 +321,7 @@ class _SignInSheetState extends State<SignInSheet>
     final String line = _done || _running != null ? l.signInVeilLine : askLine;
     final Duration swap = Duration(milliseconds: still ? 0 : 260);
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(22, 18, 22, 10),
+      padding: margins(context, const EdgeInsets.fromLTRB(22, 18, 22, 10)),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -336,7 +336,7 @@ class _SignInSheetState extends State<SignInSheet>
                   : EmblemState.idle,
             ),
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           Semantics(
             header: true,
             liveRegion: true,
@@ -356,7 +356,7 @@ class _SignInSheetState extends State<SignInSheet>
               ),
             ),
           ),
-          const SizedBox(height: 8),
+          const Gap(8),
           AnimatedSwitcher(
             duration: swap,
             child: Text(
@@ -366,7 +366,7 @@ class _SignInSheetState extends State<SignInSheet>
               style: AppText.body(size: 15, height: 1.4, color: p.inkMuted),
             ),
           ),
-          const SizedBox(height: 24),
+          const Gap(24),
           AnimatedSize(
             duration: swap,
             curve: Curves.easeOutCubic,
@@ -391,7 +391,7 @@ class _SignInSheetState extends State<SignInSheet>
                         enabled: free,
                         onTap: () => _go('Apple'),
                       ),
-                      const SizedBox(height: 10),
+                      const Gap(10),
                       _ProviderButton(
                         key: const ValueKey('sign-in-google'),
                         label: waiting == 'Google'
@@ -408,7 +408,7 @@ class _SignInSheetState extends State<SignInSheet>
                       // Said where the reader is looking, and read out as it
                       // changes.
                       if (note != null)
-                        Padding(
+                        Pad(
                           padding: const EdgeInsets.only(top: 14),
                           child: Semantics(
                             liveRegion: true,
@@ -426,7 +426,7 @@ class _SignInSheetState extends State<SignInSheet>
                           ),
                         ),
                       if (detail != null)
-                        Padding(
+                        Pad(
                           padding: const EdgeInsets.only(top: 6),
                           child: SelectableText(
                             detail,
@@ -435,7 +435,7 @@ class _SignInSheetState extends State<SignInSheet>
                             style: AppText.body(size: 13, color: p.inkFaint),
                           ),
                         ),
-                      const SizedBox(height: 4),
+                      const Gap(4),
                       SheetSecondary(
                         key: const ValueKey('sign-in-not-now'),
                         label: l.signInNotNow,
@@ -493,12 +493,15 @@ class _ProviderButton extends StatelessWidget {
           opacity: enabled || busy ? 1 : 0.4,
           child: Container(
             constraints: const BoxConstraints(minHeight: 54),
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+            ),
             decoration: BoxDecoration(
               color: solid
                   ? p.inverse
                   : p.ink.withValues(alpha: p.isDark ? 0.08 : 0.05),
-              borderRadius: BorderRadius.circular(27),
+              borderRadius: rounded(27),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -522,7 +525,7 @@ class _ProviderButton extends StatelessWidget {
                         : leading(ink),
                   ),
                 ),
-                const SizedBox(width: 10),
+                const Gap.across(10),
                 Flexible(
                   child: Text(
                     label,

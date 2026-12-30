@@ -163,7 +163,7 @@ GitHub Pages (`.github/workflows/deploy.yml`):
   link shows.
 - `/app/` is the app, built for the web: the live preview.
 - `/cards/cards.json` is the card bank the app refreshes from, and
-  `/widget/days.json` today's shelf the iPhone widgets fall back on, with
+  `/widget/days.json` the day's cards the iPhone widgets fall back on, with
   the question of the day beside it. Both stay at the paths the app reads,
   and the old
   `lorenzballe.github.io/knowit/` addresses redirect to the domain.
@@ -1680,28 +1680,43 @@ nor on a build that cannot show Astute+ (the web app).
 ## The home-screen widgets
 
 Four, drawn in the app's own type and colours. Every one of them is cards —
-today's five, or today's shelf from the top of Explore, the same for
-everyone — and every card on one opens that very card in the app:
+today's five, or the day's cards from Explore, the same for everyone — and
+every card on one opens that very card in the app:
 
 - **Today's card** — the next of today's five to read, which is the card
-  Today opens on: on its subject's colour, with the subject as an eyebrow,
-  the question set large and the streak in the foot. Once the five are read
-  it turns to today's shelf, a card at a time, moving on every third hour
-  so it is not the same card all day, with a line at the foot that says it
-  is from today's shelf. Small, medium, large (with a dot for each of the
-  five), and the lock-screen rectangle on iOS 16+.
+  Today opens on, drawn as the app draws a card: its subject's colour for a
+  ground, the subject's mark and name over the question, a hard one dark and
+  ringed, and at the foot the streak and the day's five as dots. Once the
+  five are read it turns to cards from Explore, one at a time, moving on
+  every third hour so it is not the same card all day, and the foot says
+  where it is from. Small, medium, large, and the lock-screen rectangle on
+  iOS 16+.
 - **Today's five** — the day's five in their colours, in the order they are
-  read, solid with a tick once read, and how far the day has got; each card
-  its own tap. Medium; and on iOS large, the five one above the other with
-  the start of each question.
-- **Today's shelf** — cards from the top of Explore, the same for everyone
-  and only today: two side by side, or four on the large one, each on its
-  subject's colour with its question in the display face, the shelf moving
-  on every third hour. Medium and large on iOS; a resizable 4×2 on Android,
-  with two.
+  read, each with its subject's mark, solid with a tick once read, and how
+  far the day has got; each card its own tap. Medium; and large, the five one
+  above the other, each with its question.
+- **Explore** — cards from Explore, the same for everyone and only today:
+  two side by side, or four on the large one, moving on every third hour.
+  Medium and large on iOS; resizable on Android, two or four as it is tall.
 - **Streak** — the days in a row, large, and the week under it: seven dots,
-  filled for a day read through, today's ringed. Small, and on the lock
-  screen a ring for the week round the number, and a line.
+  filled for a day read through, today's ringed. It keeps its number for as
+  long as the app would, the freezes counted. Small, and on the lock screen a
+  ring for the week round the number, and a line.
+
+**No question cut.** A question is set as large as its words leave room for
+(`Typeset`, on both phones), and where it needs more the foot goes first,
+then a little of the margin, then the mark and the name; it is never set
+under 12 points, and never broken in the middle of a word. The few that
+cannot stand whole even so — fewer than one in a hundred on a small widget,
+and one in eight on the lock screen of the smallest iPhones — end on a whole
+word, and Explore's widget leaves them to another day.
+
+**Moved from the server.** The sizes, the lines' height, the margin, the row
+at the top and the one at the foot, the colour of a card still to read, the
+hours from one card to the next, and whether the card widget turns to
+Explore's: the numbers called `widget.` in docs/REMOTE.md, which the app
+hands the widgets with everything else (`lib/remote/widget_knobs.dart`). A
+widget the app has not spoken to yet has the build's own, which are the same.
 
 **Where a tap goes.** A widget opens the app on a link that names it, and
 on a card the card and where it lives:
@@ -1714,15 +1729,18 @@ says a tap has just come in, since a tap on a running app and its return to
 the foreground arrive in no promised order; asking clears it, so it is
 followed once. The tabs land on it (`AstutoShell._land`):
 
-- a card of today's five not read yet → Today, where the deck is waiting:
-  the five are read in order, so a card further on is still Today;
+- a card of today's five not read yet → Today, in front of the deck,
+  wherever in the five it was; the others keep their order behind it
+  (`AppState.bringForward`);
 - a card of today's five already read → Today, with that card open over it
   in the viewer among the cards read so far, read back — the ones still to
   come are not turned over from there;
-- a card of today's shelf → Explore, put back the way it opens, with that
-  card open in the viewer among the shelf, as a tap on it there opens it —
-  first, when the shelf in the app no longer holds it;
-- the streak, or a card from a day that is over → Today.
+- one of Explore's → Explore, put back the way it opens, with that card
+  open in the viewer among the day's, as a tap on it there opens it — first,
+  when Explore no longer holds it;
+- a card from a day that is over → Today, with that card open over it, on
+  its own;
+- the streak → Today.
 
 Whatever was open over the tabs gives way, and a tap that comes in on the
 splash, through the first run or on the come-back screen waits for the tabs.
@@ -1736,31 +1754,40 @@ The widgets are native — WidgetKit on iOS, `AppWidgetProvider`s on
 Android — and neither can run Dart, so the app hands over what they will
 need through the `astut/widget` channel (`homeWidgetData`), at launch, on
 coming back to the foreground, after every card and on leaving: today's next
-card with its id, colour and ink; the card each of the next fourteen
-mornings opens on, the first of its five; the streak and the week; today's
-five and tomorrow's, every card with its id and question; today's shelf and
-each of the next fourteen mornings' — the server's for today once it has
-answered, and otherwise the phone's own pick, which is the server's too, less
-whatever the reader has read; and every line they can say, already in the
-reader's language. So they turn over at midnight whether or not the app is
-opened — the week rolls a dot on, the five turn to tomorrow's, all still to
-read, the shelf to tomorrow's — and go quiet after a fortnight rather than
-lying.
+card with its id, its colour and ink, and its subject's name as the reader
+reads it; today's five, each with its id and question; for each of the next
+fourteen mornings its five and the one it opens on; the streak, the last day
+it stands with nothing more read, and the week; the day's cards from Explore
+and each of those mornings' — the server's for today once it has answered,
+and otherwise the phone's own pick, which is the server's too, less whatever
+the reader has read; the widgets' own numbers; and every line they can say,
+already in the reader's language. So they turn over at midnight whether or
+not the app is opened — the week rolls a dot on, the five turn to the new
+morning's, all still to read, Explore's to the new day's — and go quiet after
+a fortnight rather than lying.
 
 On iOS, before the app has ever handed anything over — or while the App
-Group below is missing — today's card and today's shelf are not blank: they
-read today's shelf from `widget/days.json`, which the web deploy publishes
+Group below is missing — today's card and Explore's are not blank: they read
+the day's cards from `widget/days.json`, which the web deploy publishes
 beside the app (`tool/widget_days.dart`, two months of it, every card with
-its id, so a tap still opens that card), and keep the last copy for when the
-phone is offline.
+its id, so a tap still opens that card, and the subjects' names in every
+language of the app), and keep the last copy for when the phone is offline.
 
 **Android** is `AstutWidget.kt`, `AstutStreakWidget.kt`,
-`AstutFiveWidget.kt` and `AstutShelfWidget.kt`, their layouts (grounds drawn
-white and tinted by the provider, since `RemoteViews` cannot recolour a
-shape), and the receivers in the manifest, named in the widget picker in all
-thirteen languages. `MainActivity` is single-top, so a tap on a running app
-arrives in `onNewIntent`. `.github/workflows/android-check.yml` builds a
-debug APK on every push that touches them.
+`AstutFiveWidget.kt` and `AstutShelfWidget.kt` over what they share: one
+widget at every size the launcher may show it at (`DrawnWidget.kt`), the
+cards and how one is laid out (`Cards.kt`), and the type (`Type.kt`). A
+launcher cannot load an app's typefaces — Android leaves them out of what a
+`RemoteViews` may ask for — so the app draws the words itself, in its
+Fraunces and Figtree, and hands them over as a picture (`Sheet.kt`), with a
+description for whoever has the screen read out. The grounds are drawn white
+and tinted by the provider, since `RemoteViews` cannot recolour a shape. The
+receivers are in the manifest, named in the widget picker in all thirteen
+languages; the picker shows a sample of each (`drawable-<language>-nodpi`,
+and on Android 15 and later the reader's own cards), and so does the dialog
+that adds one from the app. `MainActivity` is single-top, so a tap on a
+running app arrives in `onNewIntent`. `.github/workflows/android-check.yml`,
+run by hand, builds a debug APK and draws the widgets.
 
 **iOS** is the `AstutWidgetExtension` target in `Runner.xcodeproj`, built
 from `ios/AstutWidget/`: the four widgets in one `WidgetBundle`
@@ -1777,13 +1804,30 @@ both. Both the app and the widget carry the App Group
 the hand-over into the group's defaults and asks WidgetKit to reload; the
 widgets' timeline providers read them back.
 
-**Seeing them without a phone.** `tool/widget_previews/Render.swift` draws
-every widget, home screen and lock screen — today's shelf medium and large
-and the large five among them, and today's card turned to the shelf — in
-Italian and in English, from the very views the extension uses, and
-`.github/workflows/widget-previews.yml` runs it on a Mac on every change
-and publishes the pictures on the `widget-previews` branch
-(`widgets-it.png`, `widgets-en.png`).
+**Drawn once, copied by a tool.** The subjects' marks are the app's
+(`lib/data/subject_icons.dart`), written down for both phones by
+`tool/widget_marks.py`; the words an Android widget says on its own are the
+iPhone's (`Localizable.xcstrings`), by `tool/widget_words.py`. The sheet that
+offers the widget (`lib/widgets/widget_ask.dart`) draws the very one that
+arrives, line for line (`lib/widgets/home_widget_face.dart`).
+`test/widget_marks_test.dart` fails while any of them differs from the app.
+
+**Seeing them without a phone.** `flutter test tool/widget_samples.dart`
+writes what the app hands over for a few readers, short and long questions,
+in English, German, Italian, Japanese and Russian
+(`tool/widget_previews/samples.json`). From those and the widgets' own code:
+
+- `tool/widget_previews/draw.sh`, on a Mac, draws the iPhone's on the home
+  screen by day and by night, tinted, in StandBy, at every size an iPhone or
+  an iPad has, the days the reader is away, and before the app has run; and
+  counts the questions each size would cut, over a twelfth of the bank, or
+  all of it with `EVERY=1`.
+  `.github/workflows/widget-previews.yml` runs it on every change and
+  publishes the pictures on the `widget-previews` branch; the `widgets` job
+  of `ios-check.yml` does from any branch, by hand.
+- `tool/widget_previews/android/draw.sh`, on anything with Java and the
+  Android SDK, does the same for Android's, in the phone's own drawing code
+  without an emulator, and with `gallery` makes the picker's samples again.
 
 Two things the tree cannot do by itself:
 
@@ -1796,14 +1840,15 @@ Two things the tree cannot do by itself:
   `com.astuto.app.AstutWidget` (the build registers the second if it is
   missing) open App Groups → Configure and tick it. Until then the build
   checks the profiles, leaves the group out of both entitlements instead of
-  failing at signing: today's card and today's shelf show today's shelf
+  failing at signing: today's card and Explore's show the day's cards
   from the web, still opening the card tapped, and the streak and the five
   ask for the app to be opened.
 - **Compiling it needs a Mac**, so `.github/workflows/ios-check.yml` runs
-  `flutter build ios --release --no-codesign` on a GitHub macOS runner on
-  every push to `main` that touches `ios/` or `lib/`, and lists what was
-  embedded. It signs nothing and uploads nothing; it only says whether the
-  project as checked in still compiles, which a phone cannot.
+  `flutter build ios --release --no-codesign` on a GitHub macOS runner, by
+  hand, and lists what was embedded. It signs nothing and uploads nothing; it
+  only says whether the project as checked in still compiles, which a phone
+  cannot. Its `widgets` job builds the extension by itself in a minute, beside
+  its pictures.
 
 ## Selling Astute+
 

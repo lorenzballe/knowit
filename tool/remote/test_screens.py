@@ -121,6 +121,36 @@ class PaywallTest(unittest.TestCase):
         self.assertTrue(_said(p, f"{retired!r} is retired"), p)
         self.assertTrue(_said(p, f"{long!r} asks"), p)
 
+    def test_what_stands_under_the_first_screen(self):
+        self.assertEqual(paywall.check({"below": ["compare", "features", "faq"]}), [])
+        self.assertEqual(paywall.check({"below": list(kit.screens("under"))}), [])
+        p = paywall.check({"below": ["compare", "restore", "compare"]})
+        self.assertTrue(_said(p, "below: 'restore' is not one of"), p)
+        self.assertTrue(_said(p, "names one twice"), p)
+        self.assertTrue(_said(paywall.check({"below": []}), "names at least one"))
+
+    def test_reviews_say_whose_and_from_where(self):
+        """The shape alone: there is no review in the repository, and none is
+        ever written by anybody but a reader."""
+        good = {"stars": 5, "quote": "x", "name": "x", "store": "google"}
+        self.assertEqual(paywall.check({"reviews": [good]}), [])
+        self.assertEqual(paywall.check({"reviews": [{**good, "quote": {"it": "x", "en": "x"}, "original": "it"}]}), [])
+        for bad, why in (
+            ([], "leave the key out while there are none"),
+            ([{**good, "stars": 6}], "1 to 5"),
+            ([{**good, "stars": True}], "1 to 5"),
+            ([{**good, "quote": "x" * 241}], "at most 240"),
+            ([{**good, "name": " "}], "name it was left under"),
+            ([{**good, "store": "amazon"}], "the store it was left on"),
+            ([{**good, "quote": {"it": "x", "en": "x"}}], "does not say which it was written in"),
+            ([{**good, "quote": "Placeholder review text"}], "stand-in"),
+            ([{**good, "date": "2027-01-01"}], "is not a key of a review"),
+            (["five stars"], "is {"),
+            ([good] * 13, "12 is the most"),
+        ):
+            with self.subTest(why=why):
+                self.assertTrue(_said(paywall.check({"reviews": bad}), why), paywall.check({"reviews": bad}))
+
     def test_the_build_s_own_hand_would_pass_too(self):
         text = (kit.ROOT / "lib" / "screens" / "paywall_show.dart").read_text(encoding="utf-8")
         named = {}
@@ -199,12 +229,19 @@ class NotificationsTest(unittest.TestCase):
                                                         "body": {"en": "Today: {question}"}}],
                                               "off": ["freeze", "book"]}), [])
 
+    def test_every_week_and_what_the_reader_has(self):
+        self.assertEqual(notifications.check({"days": [{"weekdays": [4], "title": {"en": "{step}"},
+                                                        "body": {"en": "The next step in “{chapter}”, {streak} days in a row."}}]}), [])
+        p = notifications.check({"days": [{"weekdays": [0], "title": {"en": "Hi"}},
+                                          {"weekdays": [4], "date": "2026-12-24", "title": {"en": "Hi"}}]})
+        self.assertTrue(_said(p, "1 (Monday) to 7"), p)
+        self.assertTrue(_said(p, "not both"), p)
+
     def test_placeholders_and_the_trial_warning(self):
         p = notifications.check({"days": [{"date": "x", "title": {"en": "{name}"}, "body": {"en": "{streak}"}}],
                                  "trialWarning": False, "off": ["gift"]})
         self.assertTrue(_said(p, "says its day"), p)
         self.assertTrue(_said(p, "{name} is not something"), p)
-        self.assertTrue(_said(p, "{streak} is not something"), p)
         self.assertTrue(_said(p, "the trial's warning is never the server's"), p)
         self.assertTrue(_said(p, "'gift' is not one of"), p)
 
@@ -258,6 +295,72 @@ class MessagesTest(unittest.TestCase):
 
     def test_audience_with_trial(self):
         self.assertEqual(messages.check({"messages": [self._m(audience={"trial": True, "platforms": ["ios"]})]}), [])
+
+    # ── over the app, as it is opened ──
+
+    def _w(self, **over):
+        return self._m(**{"place": "open", "style": "window", "title": {"en": "Paths have things to do"},
+                          "times": 1, **over})
+
+    def test_a_window_with_its_points_and_its_two_ways_out(self):
+        m = self._w(later={"en": "Later"}, button={"en": "See the paths"}, action={"open": "paths"},
+                    points=[{"title": {"en": "Short lessons"}, "line": {"en": "Two minutes each."}}])
+        self.assertEqual(messages.check({"messages": [m]}), [])
+
+    def test_what_rises_stands_at_open_and_not_for_ever(self):
+        self.assertTrue(messages.check({"messages": [self._m(style="window")]}))
+        self.assertTrue(messages.check({"messages": [self._m(place="open", style="banner", times=1)]}))
+        endless = self._w()
+        del endless["times"]
+        self.assertTrue(messages.check({"messages": [endless]}))
+
+    def test_a_window_says_little(self):
+        point = {"title": {"en": "One"}, "line": {"en": "A line."}}
+        for over in ({"title": {"en": "x" * 61}}, {"body": {"en": "x" * 171}}, {"points": [point] * 4},
+                     {"points": [{"line": {"en": "No title"}}]}, {"picture": "https://example.com/a.png"}):
+            self.assertTrue(messages.check({"messages": [self._w(**over)]}), over)
+
+    def test_a_page_is_one_of_ours(self):
+        self.assertEqual(messages.check({"messages": [self._w(style="page", page="trust-your-eyes")]}), [])
+        self.assertTrue(messages.check({"messages": [self._w(style="page", page="no-such-page")]}))
+        self.assertTrue(messages.check({"messages": [self._w(style="page")]}))
+
+    def test_words_the_app_fills_in_are_for_builds_that_do(self):
+        title = {"en": "Everything is open until {until}"}
+        self.assertEqual(messages.check({"messages": [self._m(title=title, audience={"gift": True})]}), [])
+        self.assertTrue(_said(messages.check({"messages": [self._m(title=title)]}), "write the braces out"))
+        said = messages.check({"messages": [self._m(title={"en": "Hello {name}"}, audience={"gift": True})]})
+        self.assertTrue(_said(said, "is not something the app fills in"), said)
+
+    def test_the_new_doors(self):
+        msgs = [self._m(id=f"d{i}", action=a) for i, a in enumerate([
+            {"open": "path", "id": "economics"}, {"open": "path", "id": "skill.money"}, {"open": "paths"},
+            {"open": "skills"}, {"open": "invite"}, {"open": "page", "id": "trust-your-eyes"},
+            {"open": "tab", "id": "explore"}])]
+        self.assertEqual(messages.check({"messages": msgs}), [])
+        for wrong in ({"open": "path", "id": "astrology"}, {"open": "tab", "id": "settings"}, {"open": "page"}):
+            self.assertTrue(messages.check({"messages": [self._m(action=wrong)]}), wrong)
+
+    def test_a_deck_a_lesson_a_step_and_a_person(self):
+        two = ",".join(_tf(2))
+        msgs = [self._m(id=f"d{i}", action=a) for i, a in enumerate([
+            {"open": "cards", "id": two, "at": 1, "title": "Two of them"},
+            {"open": "lesson", "id": sorted(messages.lessons())[0]},
+            {"open": "path", "id": "economics/prices"},
+            {"open": "step", "id": "human_body/bo-brain-eyes"},
+            {"open": "step", "id": "human_body/step:bo-brain-eyes"},
+            {"open": "person", "id": sorted(messages.founders())[0]},
+            {"open": "saved"}, {"open": "liked"}, {"open": "archive"}, {"open": "notes"}])]
+        self.assertEqual(messages.check({"messages": msgs}), [])
+        for wrong, words in (
+                ({"open": "cards", "id": two + ",no-such-card"}, "no-such-card"),
+                ({"open": "lesson", "id": "no-such-lesson"}, "no-such-lesson"),
+                ({"open": "path", "id": "economics/no-such"}, "is not a chapter of economics"),
+                ({"open": "step", "id": "human_body"}, "names a step after its path"),
+                ({"open": "step", "id": "human_body/no-such-step"}, "is not a step of human_body"),
+                ({"open": "person", "id": "nobody"}, "nobody")):
+            said = messages.check({"messages": [self._m(action=wrong)]})
+            self.assertTrue(_said(said, words), (wrong, said))
 
 
 if __name__ == "__main__":

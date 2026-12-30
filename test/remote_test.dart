@@ -192,6 +192,12 @@ void main() {
       expect(Audience.allows({'plus': false}, _at()), isTrue);
       expect(Audience.allows({'minDays': 2, 'maxDays': 7}, _at()), isTrue);
       expect(Audience.allows({'minDays': 4}, _at()), isFalse);
+      // Three days in on the 20th of October: they joined on the 17th.
+      expect(Audience.allows({'joinedBefore': '2026-10-18'}, _at()), isTrue);
+      expect(Audience.allows({'joinedBefore': '2026-10-17'}, _at()), isFalse);
+      expect(Audience.allows({'joinedFrom': '2026-10-17'}, _at()), isTrue);
+      expect(Audience.allows({'joinedFrom': '2026-10-18'}, _at()), isFalse);
+      expect(Audience.allows({'joinedBefore': 'soon'}, _at()), isFalse);
     });
 
     test('dates, weekdays and hours, on the phone\'s calendar', () {

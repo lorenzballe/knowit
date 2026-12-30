@@ -73,12 +73,18 @@ class _AmbientLoopState extends State<AmbientLoop>
   );
 
   @override
-  void initState() {
-    super.initState();
-    // Never Future.delayed for a stagger: a pending timer outlives a disposed
-    // widget and hangs pumpAndSettle. Where a phase offset is wanted the
-    // period carries it instead.
-    _c.repeat(reverse: widget.reverse);
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Where less motion is asked for nothing runs, not even unseen: a clock
+    // that ticks keeps the phone drawing.
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _c.stop();
+    } else if (!_c.isAnimating) {
+      // Never Future.delayed for a stagger: a pending timer outlives a
+      // disposed widget and hangs pumpAndSettle. Where a phase offset is
+      // wanted the period carries it instead.
+      _c.repeat(reverse: widget.reverse);
+    }
   }
 
   @override

@@ -115,7 +115,7 @@ class YearsBlock extends ShapeBlock {
       height: marker + 12 + size.card + 4,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(vertical: 2),
+        padding: margins(context, const EdgeInsets.symmetric(vertical: 2)),
         itemCount: cards.length,
         itemBuilder: (context, i) {
           final Pill p = cards[i];
@@ -164,7 +164,7 @@ class YearsBlock extends ShapeBlock {
                           ruler: ruler,
                         ),
                       ),
-                      const SizedBox(height: 12),
+                      const Gap(12),
                       SizedBox(
                         height: size.card,
                         child: CardTap(
@@ -229,7 +229,7 @@ class _Marker extends StatelessWidget {
             decoration: BoxDecoration(color: dotColour, shape: BoxShape.circle),
           ),
         ),
-        const SizedBox(width: 2),
+        const Gap.across(2),
         Flexible(
           child: Container(
             color: page,

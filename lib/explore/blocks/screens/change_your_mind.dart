@@ -142,13 +142,13 @@ class _Mind extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
+          Pad(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (int i = 0; i < claims.length; i++) ...[
-                  if (i > 0) const SizedBox(height: 10),
+                  if (i > 0) const Gap(10),
                   _Claim(
                     key: ValueKey('mind-${claims[i].id}'),
                     pill: claims[i],
@@ -164,7 +164,7 @@ class _Mind extends StatelessWidget {
             ),
           ),
           if (styleOn(section, 'summary')) ...[
-            const SizedBox(height: 12),
+            const Gap(12),
             ScreenPanel(
               padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
               radius: 20,
@@ -184,7 +184,7 @@ class _Mind extends StatelessWidget {
                       color: p.ink,
                     ),
                   ),
-                  const SizedBox(height: 6),
+                  const Gap(6),
                   Text(
                     l.screensMindFoot,
                     style: AppText.body(
@@ -233,7 +233,7 @@ class _Claim extends StatelessWidget {
     final int? after = stance.after;
     final double type = bySize(size, s: 19, m: 23, l: 26);
     return Container(
-      padding: const EdgeInsets.all(18),
+      padding: margins(context, const EdgeInsets.all(18)),
       decoration: cardFace(context, pill.color, radius: 22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -245,7 +245,7 @@ class _Claim extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 FaceHead(pill: pill, after: l.screensMindClaim),
-                const SizedBox(height: 14),
+                const Gap(14),
                 Text(
                   claimOf(pill),
                   style: AppText.display(
@@ -259,7 +259,7 @@ class _Claim extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           _Scale(
             keyName: 'mind-before-${pill.id}',
             pill: pill,
@@ -271,9 +271,9 @@ class _Claim extends StatelessWidget {
             onPick: before == null ? onBefore : null,
           ),
           if (before != null) ...[
-            const SizedBox(height: 14),
+            const Gap(14),
             Container(height: 1, color: hairOn(pill)),
-            const SizedBox(height: 14),
+            const Gap(14),
             Text(
               upper(context, l.screensMindKnow),
               style: AppText.label(
@@ -283,7 +283,7 @@ class _Claim extends StatelessWidget {
                 color: sub,
               ),
             ),
-            const SizedBox(height: 6),
+            const Gap(6),
             Text(
               evidenceOf(pill),
               style: AppText.body(
@@ -293,7 +293,7 @@ class _Claim extends StatelessWidget {
                 color: ink,
               ),
             ),
-            const SizedBox(height: 14),
+            const Gap(14),
             _Scale(
               keyName: 'mind-after-${pill.id}',
               pill: pill,
@@ -306,7 +306,7 @@ class _Claim extends StatelessWidget {
               onPick: after == null ? (place) => onAfter(before, place) : null,
             ),
             if (after != null) ...[
-              const SizedBox(height: 14),
+              const Gap(14),
               Text(
                 _result(l, before, after),
                 key: ValueKey('mind-result-${pill.id}'),
@@ -396,7 +396,7 @@ class _Scale extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
+              const Gap.across(8),
               ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: box.maxWidth * 0.6),
                 child: Text(

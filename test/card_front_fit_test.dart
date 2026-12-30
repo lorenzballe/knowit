@@ -10,6 +10,7 @@ import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/theme.dart';
+import 'package:astuto/widgets/balanced_text.dart' show countsHeld;
 import 'package:astuto/widgets/pill_card.dart';
 
 /// The question side of the cards that ask, on every phone we design for:
@@ -179,10 +180,14 @@ void main() {
           // The question's last line, and the room between it and the
           // first answer: a short question may leave some, never a band.
           final Rect question = tester.getRect(
-            find.textContaining(pill.question, findRichText: true).first,
+            find
+                .textContaining(countsHeld(pill.question), findRichText: true)
+                .first,
           );
           final RenderParagraph? words = tester.renderObject(
-            find.textContaining(pill.question, findRichText: true).first,
+            find
+                .textContaining(countsHeld(pill.question), findRichText: true)
+                .first,
           ) as RenderParagraph?;
           final double drawn = words == null
               ? question.height

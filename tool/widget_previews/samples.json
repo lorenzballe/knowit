@@ -1,0 +1,940 @@
+{
+ "en-new": {
+  "date": "2026-12-30",
+  "cardId": "psychology-midas-touch",
+  "question": "Does a light touch from your waiter change how much you tip?",
+  "topic": "Psychology",
+  "subject": "Psychology",
+  "color": "#9B5CFF",
+  "ink": "#FFFFFF",
+  "hard": false,
+  "streak": 0,
+  "streakUntil": "",
+  "done": false,
+  "footPlain": "Five cards, two minutes.",
+  "footStreak": "0-day streak",
+  "footDone": "Done for today",
+  "ahead": {
+   "2026-12-30": "Does a light touch from your waiter change how much you tip?",
+   "2026-12-31": "Why is mescaline considered to have low addiction potential?",
+   "2027-01-01": "How many countries have the death penalty for homosexuality?",
+   "2027-01-02": "What is the Micromouse equivalent of the Fosbury flop?"
+  },
+  "aheadId": {
+   "2026-12-30": "psychology-midas-touch",
+   "2026-12-31": "medicine-mescaline-dopamine-reward",
+   "2027-01-01": "life-death-penalty-homosexuality",
+   "2027-01-02": "technology-micromouse-diagonal-cut-15"
+  },
+  "aheadTopic": {
+   "2026-12-30": "Psychology",
+   "2026-12-31": "Medicine",
+   "2027-01-01": "Life",
+   "2027-01-02": "Technology"
+  },
+  "aheadSubject": {
+   "2026-12-30": "Psychology",
+   "2026-12-31": "Medicine",
+   "2027-01-01": "Life",
+   "2027-01-02": "Technology"
+  },
+  "aheadColor": {
+   "2026-12-30": "#9B5CFF",
+   "2026-12-31": "#FF3B30",
+   "2027-01-01": "#FFC49B",
+   "2027-01-02": "#00A6FF"
+  },
+  "aheadInk": {
+   "2026-12-30": "#FFFFFF",
+   "2026-12-31": "#FFFFFF",
+   "2027-01-01": "#10100C",
+   "2027-01-02": "#10100C"
+  },
+  "aheadHard": {},
+  "streakTitle": "Day streak",
+  "streakText": "0 days",
+  "streakStart": "Read today's five to start a streak.",
+  "weekDone": "0000000",
+  "weekLabels": "[\"T\",\"F\",\"S\",\"S\",\"M\",\"T\",\"W\"]",
+  "fiveJson": "[{\"id\":\"psychology-midas-touch\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a light touch from your waiter change how much you tip?\",\"read\":false},{\"id\":\"economics-1929-4\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"In the 1930s, which best predicted how soon a country's economy began to recover?\",\"read\":false},{\"id\":\"science-kepler-water-units\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Before atoms were known, where did Kepler suspect a snowflake's six sides come from?\",\"read\":false},{\"id\":\"maths-sandpile-any-size\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Why can one grain of sand set off an avalanche of any size?\",\"read\":false},{\"id\":\"food-meat-1\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"Per kilogram, which puts the most greenhouse gas into the air: beef, dark chocolate, coffee, cheese or chicken?\",\"read\":false}]",
+  "fiveAhead": {
+   "2026-12-31": "[{\"id\":\"medicine-mescaline-dopamine-reward\",\"topic\":\"Medicine\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Why is mescaline considered to have low addiction potential?\",\"read\":false},{\"id\":\"pop_culture-celebrity-9\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"When Tiger Woods's scandal broke in 2009, roughly how much shareholder value did his sponsors lose, by one estimate?\",\"read\":false},{\"id\":\"human_body-circulation-4\",\"topic\":\"Human body\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"An arteriole relaxes and its radius grows by 19%. At the same pressure, how much more blood flows through it?\",\"read\":false},{\"id\":\"music-hooks-8\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Players of an online game named pop songs from short clips as fast as they could. How quickly was the catchiest one named?\",\"read\":false},{\"id\":\"art-seeing-for-yourself-2\",\"topic\":\"Art\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"A visitor at the Metropolitan Museum stops in front of a famous painting. How long do they spend looking at it?\",\"read\":false}]",
+   "2027-01-01": "[{\"id\":\"life-death-penalty-homosexuality\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"How many countries have the death penalty for homosexuality?\",\"read\":false},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true,\"read\":false},{\"id\":\"space-living-on-mars-1\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"A crew flies six months to Mars, stays 500 days, then flies six months home. Which part gives the most radiation?\",\"read\":false},{\"id\":\"weird_facts-covered-ferris-wheel\",\"topic\":\"Weird facts\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat has a record-breaking Ferris wheel. What record does it hold?\",\"read\":false},{\"id\":\"philosophy-choice-2\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"In Benjamin Libet's 1983 experiment, people flicked a wrist whenever they chose. How long before the flick did their brain start preparing?\",\"read\":false}]",
+   "2027-01-02": "[{\"id\":\"technology-micromouse-diagonal-cut-15\",\"topic\":\"Technology\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"What is the Micromouse equivalent of the Fosbury flop?\",\"read\":false},{\"id\":\"science-probability-9\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"True or false: precinct vote counts whose first digits break Benford's law are a reliable sign of electoral fraud?\",\"read\":false},{\"id\":\"sport-hosting-8\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"In August 2012, the month of the London Olympics, how did overseas visits to the UK compare with August 2011?\",\"read\":false},{\"id\":\"life-time-4\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"On an average day, which takes Americans the most time: watching TV, eating, socialising in person or reading?\",\"read\":false},{\"id\":\"space-distances-3\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"In films, spaceships swerve through crowded asteroid fields. In the real asteroid belt, how far apart are neighbouring rocks?\",\"read\":false}]"
+  },
+  "fiveRead": 0,
+  "fiveTitle": "Today’s five",
+  "fiveReadText": "0 of 5 read",
+  "fiveDone": "All five read",
+  "fiveWaiting": "A new five is waiting",
+  "shelf": {
+   "2026-12-30": "[{\"id\":\"cinema-editing-2\",\"topic\":\"Cinema\",\"subject\":\"Cinema\",\"color\":\"#6E3AFF\",\"ink\":\"#FFFFFF\",\"question\":\"In a typical Hollywood feature made between 1930 and 1960, how long did the average shot last?\"},{\"id\":\"science-insulation-3\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"What share of a single-glazed window's resistance to heat loss comes from its 4 mm of glass?\"},{\"id\":\"technology-induction-magnetic-field\",\"topic\":\"Technology\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"How does an induction hob heat a pot with no flame?\"},{\"id\":\"art-seeing-for-yourself-2\",\"topic\":\"Art\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"A visitor at the Metropolitan Museum stops in front of a famous painting. How long do they spend looking at it?\"},{\"id\":\"psychology-the-open-door\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"One view: show what makes you odd, even if most people leave?\"},{\"id\":\"medicine-how-they-work-6\",\"topic\":\"Medicine\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Pfizer's 2020 trial reported 95% efficacy against Covid. Roughly what share of its vaccinated volunteers fell ill with it?\",\"hard\":true},{\"id\":\"human_body-egg-breaks-spell\",\"topic\":\"Human body\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"What happens to the egg's chemical signals once one sperm gets in?\"},{\"id\":\"philosophy-trolley-problems-1\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"The runaway trolley feels like a puzzle made for self-driving cars. When do you think each part of it appeared?\"}]",
+   "2026-12-31": "[{\"id\":\"history-british-4\",\"topic\":\"History\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"What did enslaved people in the British Caribbean get when slavery was abolished in 1834?\"},{\"id\":\"maths-compounding-3\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"A bank pays 100% a year on £1. What if it paid half that every six months, or a twelfth every month?\"},{\"id\":\"thinking-confusion-helps-memory\",\"topic\":\"Thinking\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"What good comes from feeling confused while learning?\"},{\"id\":\"pop_culture-celebrity-4\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"A 2001 study found Oscar-winning actors outlived other nominees by almost four years. What did a 2006 reanalysis find?\",\"hard\":true},{\"id\":\"psychology-slot-reward-loop\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why do flashing lights and frequent small wins keep players playing?\"},{\"id\":\"music-chord-loops-2\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Pachelbel's Canon sounds as if it has played at weddings for centuries. When do you think it became famous?\"},{\"id\":\"art-turn-the-ambassadors\",\"topic\":\"Art\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"Two powerful men, painted in 1533. And a smear across the floor. Turn the picture until you see what it is.\"},{\"id\":\"space-reusable-boosters-8\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: a rocket took off, hovered and landed upright on its own engines as early as 1993?\"}]",
+   "2027-01-01": "[{\"id\":\"sport-coin-tosses-3\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"A referee's coin might land heads far more often than tails. How can it still settle a match fairly, and at what cost?\"},{\"id\":\"weird_facts-wombats-4\",\"topic\":\"Weird facts\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: the northern hairy-nosed wombat recovered from about 35 animals mainly through captive breeding?\"},{\"id\":\"psychology-midas-touch\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a light touch from your waiter change how much you tip?\"},{\"id\":\"nature-forecasting-4\",\"topic\":\"Nature\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Since the 1980s, how fast has the range of useful weather forecasts grown?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"technology-refresh-rates-2\",\"topic\":\"Technology\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"A 60 Hz flat screen, like an old 60 Hz tube TV, shows 60 frames a second. How long is each frame lit?\"},{\"id\":\"history-greenland-compact\",\"topic\":\"History\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"Instead of buying Greenland, what deal might Trump offer it?\"},{\"id\":\"economics-averages-that-mislead-2\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"American households' average net worth in 2022 was about $1.06 million. What did the typical household, in the middle, own?\"}]",
+   "2027-01-02": "[{\"id\":\"language-brand-names-4\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Otis lost its trademark on the word escalator in 1950. How does a company lose its own name?\"},{\"id\":\"food-crust-9\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"A baguette is a cylinder 6 cm across with a 3 mm crust. Ignoring the ends, what percentage of its volume is crust?\",\"hard\":true},{\"id\":\"maths-sandpile-any-size\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Why can one grain of sand set off an avalanche of any size?\"},{\"id\":\"life-spending-4\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Where does most of the average American household's money go: housing, food, transport, health care or entertainment?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"psychology-first-impressions-2\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"A recruiter opens your CV. How long do they look at it before deciding whether you are worth a call?\"},{\"id\":\"weird_facts-marble-football-fields\",\"topic\":\"Weird facts\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat's marble, laid flat: how many football fields would it cover?\"},{\"id\":\"human_body-breathing-1\",\"topic\":\"Human body\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"A swimmer out of their depth begins to drown. How long do they usually struggle at the surface before going under?\"}]"
+  },
+  "shelfTitle": "Explore",
+  "shelfFrom": "From Explore",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}"
+ },
+ "en-two": {
+  "date": "2026-12-30",
+  "cardId": "science-kepler-water-units",
+  "question": "Before atoms were known, where did Kepler suspect a snowflake's six sides come from?",
+  "topic": "Science",
+  "subject": "Science",
+  "color": "#00E5A0",
+  "ink": "#10100C",
+  "hard": false,
+  "streak": 12,
+  "streakUntil": "2026-12-31",
+  "done": false,
+  "footPlain": "Five cards, two minutes.",
+  "footStreak": "12-day streak",
+  "footDone": "Done for today",
+  "ahead": {
+   "2026-12-30": "Before atoms were known, where did Kepler suspect a snowflake's six sides come from?",
+   "2026-12-31": "Why is mescaline considered to have low addiction potential?",
+   "2027-01-01": "How long can a drinking straw be?",
+   "2027-01-02": "What is the Micromouse equivalent of the Fosbury flop?"
+  },
+  "aheadId": {
+   "2026-12-30": "science-kepler-water-units",
+   "2026-12-31": "medicine-mescaline-dopamine-reward",
+   "2027-01-01": "nature-longest-straw",
+   "2027-01-02": "technology-micromouse-diagonal-cut-15"
+  },
+  "aheadTopic": {
+   "2026-12-30": "Science",
+   "2026-12-31": "Medicine",
+   "2027-01-01": "Nature",
+   "2027-01-02": "Technology"
+  },
+  "aheadSubject": {
+   "2026-12-30": "Science",
+   "2026-12-31": "Medicine",
+   "2027-01-01": "Nature",
+   "2027-01-02": "Technology"
+  },
+  "aheadColor": {
+   "2026-12-30": "#00E5A0",
+   "2026-12-31": "#FF3B30",
+   "2027-01-01": "#00D451",
+   "2027-01-02": "#00A6FF"
+  },
+  "aheadInk": {
+   "2026-12-30": "#10100C",
+   "2026-12-31": "#FFFFFF",
+   "2027-01-01": "#10100C",
+   "2027-01-02": "#10100C"
+  },
+  "aheadHard": {},
+  "streakTitle": "Day streak",
+  "streakText": "12 days",
+  "streakStart": "Read today's five to start a streak.",
+  "weekDone": "1101110",
+  "weekLabels": "[\"T\",\"F\",\"S\",\"S\",\"M\",\"T\",\"W\"]",
+  "fiveJson": "[{\"id\":\"psychology-midas-touch\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a light touch from your waiter change how much you tip?\",\"read\":true},{\"id\":\"economics-1929-4\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"In the 1930s, which best predicted how soon a country's economy began to recover?\",\"read\":true},{\"id\":\"science-kepler-water-units\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Before atoms were known, where did Kepler suspect a snowflake's six sides come from?\",\"read\":false},{\"id\":\"maths-sandpile-any-size\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Why can one grain of sand set off an avalanche of any size?\",\"read\":false},{\"id\":\"food-meat-1\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"Per kilogram, which puts the most greenhouse gas into the air: beef, dark chocolate, coffee, cheese or chicken?\",\"read\":false}]",
+  "fiveAhead": {
+   "2026-12-31": "[{\"id\":\"medicine-mescaline-dopamine-reward\",\"topic\":\"Medicine\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Why is mescaline considered to have low addiction potential?\",\"read\":false},{\"id\":\"pop_culture-celebrity-9\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"When Tiger Woods's scandal broke in 2009, roughly how much shareholder value did his sponsors lose, by one estimate?\",\"read\":false},{\"id\":\"human_body-circulation-4\",\"topic\":\"Human body\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"An arteriole relaxes and its radius grows by 19%. At the same pressure, how much more blood flows through it?\",\"read\":false},{\"id\":\"music-hooks-8\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Players of an online game named pop songs from short clips as fast as they could. How quickly was the catchiest one named?\",\"read\":false},{\"id\":\"art-seeing-for-yourself-2\",\"topic\":\"Art\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"A visitor at the Metropolitan Museum stops in front of a famous painting. How long do they spend looking at it?\",\"read\":false}]",
+   "2027-01-01": "[{\"id\":\"nature-longest-straw\",\"topic\":\"Nature\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\",\"read\":false},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true,\"read\":false},{\"id\":\"language-dialects-5\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"True or false: dialects on either side of the Dutch–German border can be closer to each other than to Standard German?\",\"read\":false},{\"id\":\"human_body-miracle-cures-1\",\"topic\":\"Human body\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"Four reasons a remedy that does nothing can still seem to work. Which reason explains each grateful customer?\",\"read\":false},{\"id\":\"life-conversation-1\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"You say something and the person you are talking to goes quiet. How long a silence before it starts to feel like rejection?\",\"read\":false}]",
+   "2027-01-02": "[{\"id\":\"technology-micromouse-diagonal-cut-15\",\"topic\":\"Technology\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"What is the Micromouse equivalent of the Fosbury flop?\",\"read\":false},{\"id\":\"science-probability-9\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"True or false: precinct vote counts whose first digits break Benford's law are a reliable sign of electoral fraud?\",\"read\":false},{\"id\":\"sport-hosting-8\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"In August 2012, the month of the London Olympics, how did overseas visits to the UK compare with August 2011?\",\"read\":false},{\"id\":\"life-time-4\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"On an average day, which takes Americans the most time: watching TV, eating, socialising in person or reading?\",\"read\":false},{\"id\":\"space-distances-3\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"In films, spaceships swerve through crowded asteroid fields. In the real asteroid belt, how far apart are neighbouring rocks?\",\"read\":false}]"
+  },
+  "fiveRead": 2,
+  "fiveTitle": "Today’s five",
+  "fiveReadText": "2 of 5 read",
+  "fiveDone": "All five read",
+  "fiveWaiting": "A new five is waiting",
+  "shelf": {
+   "2026-12-30": "[{\"id\":\"cinema-editing-2\",\"topic\":\"Cinema\",\"subject\":\"Cinema\",\"color\":\"#6E3AFF\",\"ink\":\"#FFFFFF\",\"question\":\"In a typical Hollywood feature made between 1930 and 1960, how long did the average shot last?\"},{\"id\":\"science-insulation-3\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"What share of a single-glazed window's resistance to heat loss comes from its 4 mm of glass?\"},{\"id\":\"technology-induction-magnetic-field\",\"topic\":\"Technology\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"How does an induction hob heat a pot with no flame?\"},{\"id\":\"art-seeing-for-yourself-2\",\"topic\":\"Art\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"A visitor at the Metropolitan Museum stops in front of a famous painting. How long do they spend looking at it?\"},{\"id\":\"psychology-the-open-door\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"One view: show what makes you odd, even if most people leave?\"},{\"id\":\"medicine-how-they-work-6\",\"topic\":\"Medicine\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Pfizer's 2020 trial reported 95% efficacy against Covid. Roughly what share of its vaccinated volunteers fell ill with it?\",\"hard\":true},{\"id\":\"human_body-egg-breaks-spell\",\"topic\":\"Human body\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"What happens to the egg's chemical signals once one sperm gets in?\"},{\"id\":\"philosophy-trolley-problems-1\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"The runaway trolley feels like a puzzle made for self-driving cars. When do you think each part of it appeared?\"}]",
+   "2026-12-31": "[{\"id\":\"history-british-4\",\"topic\":\"History\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"What did enslaved people in the British Caribbean get when slavery was abolished in 1834?\"},{\"id\":\"maths-compounding-3\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"A bank pays 100% a year on £1. What if it paid half that every six months, or a twelfth every month?\"},{\"id\":\"thinking-confusion-helps-memory\",\"topic\":\"Thinking\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"What good comes from feeling confused while learning?\"},{\"id\":\"pop_culture-celebrity-4\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"A 2001 study found Oscar-winning actors outlived other nominees by almost four years. What did a 2006 reanalysis find?\",\"hard\":true},{\"id\":\"psychology-slot-reward-loop\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why do flashing lights and frequent small wins keep players playing?\"},{\"id\":\"music-chord-loops-2\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Pachelbel's Canon sounds as if it has played at weddings for centuries. When do you think it became famous?\"},{\"id\":\"art-turn-the-ambassadors\",\"topic\":\"Art\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"Two powerful men, painted in 1533. And a smear across the floor. Turn the picture until you see what it is.\"},{\"id\":\"space-reusable-boosters-8\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: a rocket took off, hovered and landed upright on its own engines as early as 1993?\"}]",
+   "2027-01-01": "[{\"id\":\"sport-coin-tosses-3\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"A referee's coin might land heads far more often than tails. How can it still settle a match fairly, and at what cost?\"},{\"id\":\"weird_facts-wombats-4\",\"topic\":\"Weird facts\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: the northern hairy-nosed wombat recovered from about 35 animals mainly through captive breeding?\"},{\"id\":\"psychology-midas-touch\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a light touch from your waiter change how much you tip?\"},{\"id\":\"nature-forecasting-4\",\"topic\":\"Nature\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Since the 1980s, how fast has the range of useful weather forecasts grown?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"technology-refresh-rates-2\",\"topic\":\"Technology\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"A 60 Hz flat screen, like an old 60 Hz tube TV, shows 60 frames a second. How long is each frame lit?\"},{\"id\":\"history-greenland-compact\",\"topic\":\"History\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"Instead of buying Greenland, what deal might Trump offer it?\"},{\"id\":\"economics-averages-that-mislead-2\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"American households' average net worth in 2022 was about $1.06 million. What did the typical household, in the middle, own?\"}]",
+   "2027-01-02": "[{\"id\":\"language-brand-names-4\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Otis lost its trademark on the word escalator in 1950. How does a company lose its own name?\"},{\"id\":\"food-crust-9\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"A baguette is a cylinder 6 cm across with a 3 mm crust. Ignoring the ends, what percentage of its volume is crust?\",\"hard\":true},{\"id\":\"maths-sandpile-any-size\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Why can one grain of sand set off an avalanche of any size?\"},{\"id\":\"life-spending-4\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Where does most of the average American household's money go: housing, food, transport, health care or entertainment?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"psychology-first-impressions-2\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"A recruiter opens your CV. How long do they look at it before deciding whether you are worth a call?\"},{\"id\":\"weird_facts-marble-football-fields\",\"topic\":\"Weird facts\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat's marble, laid flat: how many football fields would it cover?\"},{\"id\":\"human_body-breathing-1\",\"topic\":\"Human body\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"A swimmer out of their depth begins to drown. How long do they usually struggle at the surface before going under?\"}]"
+  },
+  "shelfTitle": "Explore",
+  "shelfFrom": "From Explore",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}"
+ },
+ "en-done": {
+  "date": "2026-12-30",
+  "cardId": "psychology-midas-touch",
+  "question": "Does a light touch from your waiter change how much you tip?",
+  "topic": "Psychology",
+  "subject": "Psychology",
+  "color": "#9B5CFF",
+  "ink": "#FFFFFF",
+  "hard": false,
+  "streak": 13,
+  "streakUntil": "2027-01-01",
+  "done": true,
+  "footPlain": "Five cards, two minutes.",
+  "footStreak": "13-day streak",
+  "footDone": "Done for today",
+  "ahead": {
+   "2026-12-30": "Does a light touch from your waiter change how much you tip?",
+   "2026-12-31": "Why is mescaline considered to have low addiction potential?",
+   "2027-01-01": "How long can a drinking straw be?",
+   "2027-01-02": "What is the Micromouse equivalent of the Fosbury flop?"
+  },
+  "aheadId": {
+   "2026-12-30": "psychology-midas-touch",
+   "2026-12-31": "medicine-mescaline-dopamine-reward",
+   "2027-01-01": "nature-longest-straw",
+   "2027-01-02": "technology-micromouse-diagonal-cut-15"
+  },
+  "aheadTopic": {
+   "2026-12-30": "Psychology",
+   "2026-12-31": "Medicine",
+   "2027-01-01": "Nature",
+   "2027-01-02": "Technology"
+  },
+  "aheadSubject": {
+   "2026-12-30": "Psychology",
+   "2026-12-31": "Medicine",
+   "2027-01-01": "Nature",
+   "2027-01-02": "Technology"
+  },
+  "aheadColor": {
+   "2026-12-30": "#9B5CFF",
+   "2026-12-31": "#FF3B30",
+   "2027-01-01": "#00D451",
+   "2027-01-02": "#00A6FF"
+  },
+  "aheadInk": {
+   "2026-12-30": "#FFFFFF",
+   "2026-12-31": "#FFFFFF",
+   "2027-01-01": "#10100C",
+   "2027-01-02": "#10100C"
+  },
+  "aheadHard": {},
+  "streakTitle": "Day streak",
+  "streakText": "13 days",
+  "streakStart": "Read today's five to start a streak.",
+  "weekDone": "1101111",
+  "weekLabels": "[\"T\",\"F\",\"S\",\"S\",\"M\",\"T\",\"W\"]",
+  "fiveJson": "[{\"id\":\"psychology-midas-touch\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a light touch from your waiter change how much you tip?\",\"read\":true},{\"id\":\"economics-1929-4\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"In the 1930s, which best predicted how soon a country's economy began to recover?\",\"read\":true},{\"id\":\"science-kepler-water-units\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Before atoms were known, where did Kepler suspect a snowflake's six sides come from?\",\"read\":true},{\"id\":\"maths-sandpile-any-size\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Why can one grain of sand set off an avalanche of any size?\",\"read\":true},{\"id\":\"food-meat-1\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"Per kilogram, which puts the most greenhouse gas into the air: beef, dark chocolate, coffee, cheese or chicken?\",\"read\":true}]",
+  "fiveAhead": {
+   "2026-12-31": "[{\"id\":\"medicine-mescaline-dopamine-reward\",\"topic\":\"Medicine\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Why is mescaline considered to have low addiction potential?\",\"read\":false},{\"id\":\"pop_culture-celebrity-9\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"When Tiger Woods's scandal broke in 2009, roughly how much shareholder value did his sponsors lose, by one estimate?\",\"read\":false},{\"id\":\"human_body-circulation-4\",\"topic\":\"Human body\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"An arteriole relaxes and its radius grows by 19%. At the same pressure, how much more blood flows through it?\",\"read\":false},{\"id\":\"music-hooks-8\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Players of an online game named pop songs from short clips as fast as they could. How quickly was the catchiest one named?\",\"read\":false},{\"id\":\"art-seeing-for-yourself-2\",\"topic\":\"Art\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"A visitor at the Metropolitan Museum stops in front of a famous painting. How long do they spend looking at it?\",\"read\":false}]",
+   "2027-01-01": "[{\"id\":\"nature-longest-straw\",\"topic\":\"Nature\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\",\"read\":false},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true,\"read\":false},{\"id\":\"language-dialects-5\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"True or false: dialects on either side of the Dutch–German border can be closer to each other than to Standard German?\",\"read\":false},{\"id\":\"human_body-miracle-cures-1\",\"topic\":\"Human body\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"Four reasons a remedy that does nothing can still seem to work. Which reason explains each grateful customer?\",\"read\":false},{\"id\":\"life-conversation-1\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"You say something and the person you are talking to goes quiet. How long a silence before it starts to feel like rejection?\",\"read\":false}]",
+   "2027-01-02": "[{\"id\":\"technology-micromouse-diagonal-cut-15\",\"topic\":\"Technology\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"What is the Micromouse equivalent of the Fosbury flop?\",\"read\":false},{\"id\":\"science-probability-9\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"True or false: precinct vote counts whose first digits break Benford's law are a reliable sign of electoral fraud?\",\"read\":false},{\"id\":\"sport-hosting-8\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"In August 2012, the month of the London Olympics, how did overseas visits to the UK compare with August 2011?\",\"read\":false},{\"id\":\"life-time-4\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"On an average day, which takes Americans the most time: watching TV, eating, socialising in person or reading?\",\"read\":false},{\"id\":\"space-distances-3\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"In films, spaceships swerve through crowded asteroid fields. In the real asteroid belt, how far apart are neighbouring rocks?\",\"read\":false}]"
+  },
+  "fiveRead": 5,
+  "fiveTitle": "Today’s five",
+  "fiveReadText": "5 of 5 read",
+  "fiveDone": "All five read",
+  "fiveWaiting": "A new five is waiting",
+  "shelf": {
+   "2026-12-30": "[{\"id\":\"cinema-editing-2\",\"topic\":\"Cinema\",\"subject\":\"Cinema\",\"color\":\"#6E3AFF\",\"ink\":\"#FFFFFF\",\"question\":\"In a typical Hollywood feature made between 1930 and 1960, how long did the average shot last?\"},{\"id\":\"science-insulation-3\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"What share of a single-glazed window's resistance to heat loss comes from its 4 mm of glass?\"},{\"id\":\"technology-induction-magnetic-field\",\"topic\":\"Technology\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"How does an induction hob heat a pot with no flame?\"},{\"id\":\"art-seeing-for-yourself-2\",\"topic\":\"Art\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"A visitor at the Metropolitan Museum stops in front of a famous painting. How long do they spend looking at it?\"},{\"id\":\"psychology-the-open-door\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"One view: show what makes you odd, even if most people leave?\"},{\"id\":\"medicine-how-they-work-6\",\"topic\":\"Medicine\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Pfizer's 2020 trial reported 95% efficacy against Covid. Roughly what share of its vaccinated volunteers fell ill with it?\",\"hard\":true},{\"id\":\"human_body-egg-breaks-spell\",\"topic\":\"Human body\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"What happens to the egg's chemical signals once one sperm gets in?\"},{\"id\":\"philosophy-trolley-problems-1\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"The runaway trolley feels like a puzzle made for self-driving cars. When do you think each part of it appeared?\"}]",
+   "2026-12-31": "[{\"id\":\"history-british-4\",\"topic\":\"History\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"What did enslaved people in the British Caribbean get when slavery was abolished in 1834?\"},{\"id\":\"maths-compounding-3\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"A bank pays 100% a year on £1. What if it paid half that every six months, or a twelfth every month?\"},{\"id\":\"thinking-confusion-helps-memory\",\"topic\":\"Thinking\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"What good comes from feeling confused while learning?\"},{\"id\":\"pop_culture-celebrity-4\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"A 2001 study found Oscar-winning actors outlived other nominees by almost four years. What did a 2006 reanalysis find?\",\"hard\":true},{\"id\":\"psychology-slot-reward-loop\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why do flashing lights and frequent small wins keep players playing?\"},{\"id\":\"music-chord-loops-2\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Pachelbel's Canon sounds as if it has played at weddings for centuries. When do you think it became famous?\"},{\"id\":\"art-turn-the-ambassadors\",\"topic\":\"Art\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"Two powerful men, painted in 1533. And a smear across the floor. Turn the picture until you see what it is.\"},{\"id\":\"space-reusable-boosters-8\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: a rocket took off, hovered and landed upright on its own engines as early as 1993?\"}]",
+   "2027-01-01": "[{\"id\":\"sport-coin-tosses-3\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"A referee's coin might land heads far more often than tails. How can it still settle a match fairly, and at what cost?\"},{\"id\":\"weird_facts-wombats-4\",\"topic\":\"Weird facts\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: the northern hairy-nosed wombat recovered from about 35 animals mainly through captive breeding?\"},{\"id\":\"psychology-midas-touch\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a light touch from your waiter change how much you tip?\"},{\"id\":\"nature-forecasting-4\",\"topic\":\"Nature\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Since the 1980s, how fast has the range of useful weather forecasts grown?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"technology-refresh-rates-2\",\"topic\":\"Technology\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"A 60 Hz flat screen, like an old 60 Hz tube TV, shows 60 frames a second. How long is each frame lit?\"},{\"id\":\"history-greenland-compact\",\"topic\":\"History\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"Instead of buying Greenland, what deal might Trump offer it?\"},{\"id\":\"economics-averages-that-mislead-2\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"American households' average net worth in 2022 was about $1.06 million. What did the typical household, in the middle, own?\"}]",
+   "2027-01-02": "[{\"id\":\"language-brand-names-4\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Otis lost its trademark on the word escalator in 1950. How does a company lose its own name?\"},{\"id\":\"food-crust-9\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"A baguette is a cylinder 6 cm across with a 3 mm crust. Ignoring the ends, what percentage of its volume is crust?\",\"hard\":true},{\"id\":\"maths-sandpile-any-size\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Why can one grain of sand set off an avalanche of any size?\"},{\"id\":\"life-spending-4\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Where does most of the average American household's money go: housing, food, transport, health care or entertainment?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"psychology-first-impressions-2\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"A recruiter opens your CV. How long do they look at it before deciding whether you are worth a call?\"},{\"id\":\"weird_facts-marble-football-fields\",\"topic\":\"Weird facts\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat's marble, laid flat: how many football fields would it cover?\"},{\"id\":\"human_body-breathing-1\",\"topic\":\"Human body\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"A swimmer out of their depth begins to drown. How long do they usually struggle at the surface before going under?\"}]"
+  },
+  "shelfTitle": "Explore",
+  "shelfFrom": "From Explore",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}"
+ },
+ "en-long": {
+  "date": "2026-12-30",
+  "cardId": "medicine-chronic-8",
+  "question": "Diagnosed by pressing tender points, fibromyalgia patients were about 90% women. Once symptom questionnaires replaced the pressure test, what did the ratio become?",
+  "topic": "Medicine",
+  "subject": "Medicine",
+  "color": "#FF3B30",
+  "ink": "#FFFFFF",
+  "hard": true,
+  "streak": 128,
+  "streakUntil": "2026-12-31",
+  "done": false,
+  "footPlain": "Five cards, two minutes.",
+  "footStreak": "128-day streak",
+  "footDone": "Done for today",
+  "ahead": {
+   "2026-12-30": "Diagnosed by pressing tender points, fibromyalgia patients were about 90% women. Once symptom questionnaires replaced the pressure test, what did the ratio become?",
+   "2026-12-31": "Ashgabat has a record-breaking Ferris wheel. What record does it hold?",
+   "2027-01-01": "The runaway trolley feels like a puzzle made for self-driving cars. When do you think each part of it appeared?",
+   "2027-01-02": "How did a handheld with a greenish, unlit screen beat colour rivals through the early 1990s?"
+  },
+  "aheadId": {
+   "2026-12-30": "medicine-chronic-8",
+   "2026-12-31": "weird_facts-covered-ferris-wheel",
+   "2027-01-01": "philosophy-trolley-problems-1",
+   "2027-01-02": "pop_culture-gadgets-1"
+  },
+  "aheadTopic": {
+   "2026-12-30": "Medicine",
+   "2026-12-31": "Weird facts",
+   "2027-01-01": "Philosophy",
+   "2027-01-02": "Pop culture"
+  },
+  "aheadSubject": {
+   "2026-12-30": "Medicine",
+   "2026-12-31": "Weird facts",
+   "2027-01-01": "Philosophy",
+   "2027-01-02": "Pop culture"
+  },
+  "aheadColor": {
+   "2026-12-30": "#FF3B30",
+   "2026-12-31": "#E040FB",
+   "2027-01-01": "#4C6FFF",
+   "2027-01-02": "#FF3D7F"
+  },
+  "aheadInk": {
+   "2026-12-30": "#FFFFFF",
+   "2026-12-31": "#FFFFFF",
+   "2027-01-01": "#FFFFFF",
+   "2027-01-02": "#FFFFFF"
+  },
+  "aheadHard": {
+   "2026-12-30": "1"
+  },
+  "streakTitle": "Day streak",
+  "streakText": "128 days",
+  "streakStart": "Read today's five to start a streak.",
+  "weekDone": "1101110",
+  "weekLabels": "[\"T\",\"F\",\"S\",\"S\",\"M\",\"T\",\"W\"]",
+  "fiveJson": "[{\"id\":\"thinking-1\",\"topic\":\"Thinking\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"A school of 2,000 screens every pupil for a condition that affects 1 in 500. The screen catches 90% of cases and wrongly flags 5%. A child is flagged. Odds they have it?\",\"hard\":true,\"read\":true},{\"id\":\"psychology-naming-feelings-2\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"People afraid of spiders approached a tarantula while describing their fear aloud, reassuring themselves, or thinking of other things. Who reacted least a week later?\",\"read\":true},{\"id\":\"medicine-chronic-8\",\"topic\":\"Medicine\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Diagnosed by pressing tender points, fibromyalgia patients were about 90% women. Once symptom questionnaires replaced the pressure test, what did the ratio become?\",\"hard\":true,\"read\":false},{\"id\":\"technology-telephones-5\",\"topic\":\"Technology\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"When US towns switched telephone exchanges to automatic dialling, cutting operator jobs, what happened to employment among the next generation of young women?\",\"read\":false},{\"id\":\"space-cosmic-background-3\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"In 2014 BICEP2 announced a swirl pattern in the cosmic background, hailed as gravitational waves from the universe's first instant. What mostly caused it?\",\"read\":false}]",
+  "fiveAhead": {
+   "2026-12-31": "[{\"id\":\"weird_facts-covered-ferris-wheel\",\"topic\":\"Weird facts\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat has a record-breaking Ferris wheel. What record does it hold?\",\"read\":false},{\"id\":\"pop_culture-celebrity-9\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"When Tiger Woods's scandal broke in 2009, roughly how much shareholder value did his sponsors lose, by one estimate?\",\"read\":false},{\"id\":\"human_body-circulation-4\",\"topic\":\"Human body\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"An arteriole relaxes and its radius grows by 19%. At the same pressure, how much more blood flows through it?\",\"read\":false},{\"id\":\"science-cleaning-5\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Soap on your hands under the tap. How long should the scrubbing last to clear most of the germs?\",\"read\":false},{\"id\":\"philosophy-certainty-11\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"You give a rumour 1 chance in 100. Each independent source confirming it is ten times likelier if it's true. How sure after each?\",\"read\":false}]",
+   "2027-01-01": "[{\"id\":\"philosophy-trolley-problems-1\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"The runaway trolley feels like a puzzle made for self-driving cars. When do you think each part of it appeared?\",\"read\":false},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true,\"read\":false},{\"id\":\"language-dialects-5\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"True or false: dialects on either side of the Dutch–German border can be closer to each other than to Standard German?\",\"read\":false},{\"id\":\"music-rhythm-in-the-body-2\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Many dance and pop tracks sit close to 120 beats a minute. How long does one step of a person's everyday walk take?\",\"read\":false},{\"id\":\"food-meat-1\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"Per kilogram, which puts the most greenhouse gas into the air: beef, dark chocolate, coffee, cheese or chicken?\",\"read\":false}]",
+   "2027-01-02": "[{\"id\":\"pop_culture-gadgets-1\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"How did a handheld with a greenish, unlit screen beat colour rivals through the early 1990s?\",\"read\":false},{\"id\":\"science-probability-9\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"True or false: precinct vote counts whose first digits break Benford's law are a reliable sign of electoral fraud?\",\"read\":false},{\"id\":\"sport-hosting-8\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"In August 2012, the month of the London Olympics, how did overseas visits to the UK compare with August 2011?\",\"read\":false},{\"id\":\"music-hooks-11\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Maria, from West Side Story, opens on the so-called devil's interval. Why does it sound restless rather than evil?\",\"read\":false},{\"id\":\"economics-interest-11\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Which grows fastest in a typical recent year: credit card debt, a mortgage, money in shares, or money in savings?\",\"read\":false}]"
+  },
+  "fiveRead": 2,
+  "fiveTitle": "Today’s five",
+  "fiveReadText": "2 of 5 read",
+  "fiveDone": "All five read",
+  "fiveWaiting": "A new five is waiting",
+  "shelf": {
+   "2026-12-30": "[{\"id\":\"cinema-editing-2\",\"topic\":\"Cinema\",\"subject\":\"Cinema\",\"color\":\"#6E3AFF\",\"ink\":\"#FFFFFF\",\"question\":\"In a typical Hollywood feature made between 1930 and 1960, how long did the average shot last?\"},{\"id\":\"science-insulation-3\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"What share of a single-glazed window's resistance to heat loss comes from its 4 mm of glass?\"},{\"id\":\"technology-induction-magnetic-field\",\"topic\":\"Technology\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"How does an induction hob heat a pot with no flame?\"},{\"id\":\"art-seeing-for-yourself-2\",\"topic\":\"Art\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"A visitor at the Metropolitan Museum stops in front of a famous painting. How long do they spend looking at it?\"},{\"id\":\"psychology-the-open-door\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"One view: show what makes you odd, even if most people leave?\"},{\"id\":\"medicine-how-they-work-6\",\"topic\":\"Medicine\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Pfizer's 2020 trial reported 95% efficacy against Covid. Roughly what share of its vaccinated volunteers fell ill with it?\",\"hard\":true},{\"id\":\"human_body-egg-breaks-spell\",\"topic\":\"Human body\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"What happens to the egg's chemical signals once one sperm gets in?\"},{\"id\":\"philosophy-trolley-problems-1\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"The runaway trolley feels like a puzzle made for self-driving cars. When do you think each part of it appeared?\"}]",
+   "2026-12-31": "[{\"id\":\"history-british-4\",\"topic\":\"History\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"What did enslaved people in the British Caribbean get when slavery was abolished in 1834?\"},{\"id\":\"maths-compounding-3\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"A bank pays 100% a year on £1. What if it paid half that every six months, or a twelfth every month?\"},{\"id\":\"thinking-confusion-helps-memory\",\"topic\":\"Thinking\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"What good comes from feeling confused while learning?\"},{\"id\":\"pop_culture-celebrity-4\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"A 2001 study found Oscar-winning actors outlived other nominees by almost four years. What did a 2006 reanalysis find?\",\"hard\":true},{\"id\":\"science-kepler-water-units\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Before atoms were known, where did Kepler suspect a snowflake's six sides come from?\"},{\"id\":\"music-chord-loops-2\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Pachelbel's Canon sounds as if it has played at weddings for centuries. When do you think it became famous?\"},{\"id\":\"art-turn-the-ambassadors\",\"topic\":\"Art\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"Two powerful men, painted in 1533. And a smear across the floor. Turn the picture until you see what it is.\"},{\"id\":\"space-reusable-boosters-8\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: a rocket took off, hovered and landed upright on its own engines as early as 1993?\"}]",
+   "2027-01-01": "[{\"id\":\"sport-coin-tosses-3\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"A referee's coin might land heads far more often than tails. How can it still settle a match fairly, and at what cost?\"},{\"id\":\"weird_facts-wombats-4\",\"topic\":\"Weird facts\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: the northern hairy-nosed wombat recovered from about 35 animals mainly through captive breeding?\"},{\"id\":\"medicine-mescaline-dopamine-reward\",\"topic\":\"Medicine\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Why is mescaline considered to have low addiction potential?\"},{\"id\":\"nature-forecasting-4\",\"topic\":\"Nature\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Since the 1980s, how fast has the range of useful weather forecasts grown?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"technology-refresh-rates-2\",\"topic\":\"Technology\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"A 60 Hz flat screen, like an old 60 Hz tube TV, shows 60 frames a second. How long is each frame lit?\"},{\"id\":\"history-greenland-compact\",\"topic\":\"History\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"Instead of buying Greenland, what deal might Trump offer it?\"},{\"id\":\"economics-averages-that-mislead-2\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"American households' average net worth in 2022 was about $1.06 million. What did the typical household, in the middle, own?\"}]",
+   "2027-01-02": "[{\"id\":\"language-brand-names-4\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Otis lost its trademark on the word escalator in 1950. How does a company lose its own name?\"},{\"id\":\"food-crust-9\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"A baguette is a cylinder 6 cm across with a 3 mm crust. Ignoring the ends, what percentage of its volume is crust?\",\"hard\":true},{\"id\":\"maths-sandpile-any-size\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Why can one grain of sand set off an avalanche of any size?\"},{\"id\":\"life-spending-4\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Where does most of the average American household's money go: housing, food, transport, health care or entertainment?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"psychology-first-impressions-2\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"A recruiter opens your CV. How long do they look at it before deciding whether you are worth a call?\"},{\"id\":\"weird_facts-marble-football-fields\",\"topic\":\"Weird facts\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat's marble, laid flat: how many football fields would it cover?\"},{\"id\":\"human_body-breathing-1\",\"topic\":\"Human body\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"A swimmer out of their depth begins to drown. How long do they usually struggle at the surface before going under?\"}]"
+  },
+  "shelfTitle": "Explore",
+  "shelfFrom": "From Explore",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}"
+ },
+ "en-short": {
+  "date": "2026-12-30",
+  "cardId": "life-boundaries-3",
+  "question": "Should parents check their teenager's phone messages to keep them safe?",
+  "topic": "Life",
+  "subject": "Life",
+  "color": "#FFC49B",
+  "ink": "#10100C",
+  "hard": false,
+  "streak": 3,
+  "streakUntil": "2026-12-31",
+  "done": false,
+  "footPlain": "Five cards, two minutes.",
+  "footStreak": "3-day streak",
+  "footDone": "Done for today",
+  "ahead": {
+   "2026-12-30": "Should parents check their teenager's phone messages to keep them safe?",
+   "2026-12-31": "Your cough is a week old. The doctor gives you an antibiotic prescription to use only if you get worse. Do you use it?",
+   "2027-01-01": "How many countries have the death penalty for homosexuality?",
+   "2027-01-02": "Why is a well-tuned piano deliberately out of tune?"
+  },
+  "aheadId": {
+   "2026-12-30": "life-boundaries-3",
+   "2026-12-31": "medicine-when-not-to-take-them-3",
+   "2027-01-01": "life-death-penalty-homosexuality",
+   "2027-01-02": "music-piano-1"
+  },
+  "aheadTopic": {
+   "2026-12-30": "Life",
+   "2026-12-31": "Medicine",
+   "2027-01-01": "Life",
+   "2027-01-02": "Music"
+  },
+  "aheadSubject": {
+   "2026-12-30": "Life",
+   "2026-12-31": "Medicine",
+   "2027-01-01": "Life",
+   "2027-01-02": "Music"
+  },
+  "aheadColor": {
+   "2026-12-30": "#FFC49B",
+   "2026-12-31": "#FF3B30",
+   "2027-01-01": "#FFC49B",
+   "2027-01-02": "#C13AFF"
+  },
+  "aheadInk": {
+   "2026-12-30": "#10100C",
+   "2026-12-31": "#FFFFFF",
+   "2027-01-01": "#10100C",
+   "2027-01-02": "#FFFFFF"
+  },
+  "aheadHard": {},
+  "streakTitle": "Day streak",
+  "streakText": "3 days",
+  "streakStart": "Read today's five to start a streak.",
+  "weekDone": "1101110",
+  "weekLabels": "[\"T\",\"F\",\"S\",\"S\",\"M\",\"T\",\"W\"]",
+  "fiveJson": "[{\"id\":\"language-latin-roots-2\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Why does English have both frail and fragile, from the same Latin word?\",\"read\":true},{\"id\":\"life-boundaries-3\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Should parents check their teenager's phone messages to keep them safe?\",\"read\":false},{\"id\":\"nature-magnetic-sense-4\",\"topic\":\"Nature\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why do magnetic bacteria in northern ponds swim towards magnetic north?\",\"read\":false},{\"id\":\"philosophy-animals-3\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"Is it wrong to eat an animal that had a good life and a painless death?\",\"read\":false},{\"id\":\"psychology-overconfidence-3\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Is a little overconfidence, on balance, good for the person who has it?\",\"read\":false}]",
+  "fiveAhead": {
+   "2026-12-31": "[{\"id\":\"medicine-when-not-to-take-them-3\",\"topic\":\"Medicine\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Your cough is a week old. The doctor gives you an antibiotic prescription to use only if you get worse. Do you use it?\",\"read\":false},{\"id\":\"pop_culture-celebrity-9\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"When Tiger Woods's scandal broke in 2009, roughly how much shareholder value did his sponsors lose, by one estimate?\",\"read\":false},{\"id\":\"human_body-circulation-4\",\"topic\":\"Human body\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"An arteriole relaxes and its radius grows by 19%. At the same pressure, how much more blood flows through it?\",\"read\":false},{\"id\":\"space-star-death-6\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What put radioactive iron-60 into seabed crusts across the world's oceans about two million years ago?\",\"read\":false},{\"id\":\"sport-betting-odds-3\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"A tipster won 14 of his last 20 football bets at odds of 1.91. Is he beating the bookmaker?\",\"read\":false}]",
+   "2027-01-01": "[{\"id\":\"life-death-penalty-homosexuality\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"How many countries have the death penalty for homosexuality?\",\"read\":false},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true,\"read\":false},{\"id\":\"language-dialects-5\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"True or false: dialects on either side of the Dutch–German border can be closer to each other than to Standard German?\",\"read\":false},{\"id\":\"sport-cheap-or-expensive-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"On a flat road, how much of a cyclist's effort goes into pushing air rather than rolling the bike?\",\"read\":false},{\"id\":\"cinema-spot-the-trick-2\",\"topic\":\"Cinema\",\"subject\":\"Cinema\",\"color\":\"#6E3AFF\",\"ink\":\"#FFFFFF\",\"question\":\"A stunt car really drives at 50 km/h. How fast can the camera make it look, without touching the car?\",\"read\":false}]",
+   "2027-01-02": "[{\"id\":\"music-piano-1\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false},{\"id\":\"science-probability-9\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"True or false: precinct vote counts whose first digits break Benford's law are a reliable sign of electoral fraud?\",\"read\":false},{\"id\":\"sport-hosting-8\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"In August 2012, the month of the London Olympics, how did overseas visits to the UK compare with August 2011?\",\"read\":false},{\"id\":\"psychology-midas-touch\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a light touch from your waiter change how much you tip?\",\"read\":false},{\"id\":\"life-time-4\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"On an average day, which takes Americans the most time: watching TV, eating, socialising in person or reading?\",\"read\":false}]"
+  },
+  "fiveRead": 1,
+  "fiveTitle": "Today’s five",
+  "fiveReadText": "1 of 5 read",
+  "fiveDone": "All five read",
+  "fiveWaiting": "A new five is waiting",
+  "shelf": {
+   "2026-12-30": "[{\"id\":\"cinema-editing-2\",\"topic\":\"Cinema\",\"subject\":\"Cinema\",\"color\":\"#6E3AFF\",\"ink\":\"#FFFFFF\",\"question\":\"In a typical Hollywood feature made between 1930 and 1960, how long did the average shot last?\"},{\"id\":\"science-insulation-3\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"What share of a single-glazed window's resistance to heat loss comes from its 4 mm of glass?\"},{\"id\":\"technology-induction-magnetic-field\",\"topic\":\"Technology\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"How does an induction hob heat a pot with no flame?\"},{\"id\":\"art-seeing-for-yourself-2\",\"topic\":\"Art\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"A visitor at the Metropolitan Museum stops in front of a famous painting. How long do they spend looking at it?\"},{\"id\":\"psychology-the-open-door\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"One view: show what makes you odd, even if most people leave?\"},{\"id\":\"medicine-how-they-work-6\",\"topic\":\"Medicine\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Pfizer's 2020 trial reported 95% efficacy against Covid. Roughly what share of its vaccinated volunteers fell ill with it?\",\"hard\":true},{\"id\":\"human_body-egg-breaks-spell\",\"topic\":\"Human body\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"What happens to the egg's chemical signals once one sperm gets in?\"},{\"id\":\"philosophy-trolley-problems-1\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"The runaway trolley feels like a puzzle made for self-driving cars. When do you think each part of it appeared?\"}]",
+   "2026-12-31": "[{\"id\":\"history-british-4\",\"topic\":\"History\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"What did enslaved people in the British Caribbean get when slavery was abolished in 1834?\"},{\"id\":\"maths-compounding-3\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"A bank pays 100% a year on £1. What if it paid half that every six months, or a twelfth every month?\"},{\"id\":\"thinking-confusion-helps-memory\",\"topic\":\"Thinking\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"What good comes from feeling confused while learning?\"},{\"id\":\"pop_culture-celebrity-4\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"A 2001 study found Oscar-winning actors outlived other nominees by almost four years. What did a 2006 reanalysis find?\",\"hard\":true},{\"id\":\"science-kepler-water-units\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Before atoms were known, where did Kepler suspect a snowflake's six sides come from?\"},{\"id\":\"music-chord-loops-2\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Pachelbel's Canon sounds as if it has played at weddings for centuries. When do you think it became famous?\"},{\"id\":\"art-turn-the-ambassadors\",\"topic\":\"Art\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"Two powerful men, painted in 1533. And a smear across the floor. Turn the picture until you see what it is.\"},{\"id\":\"space-reusable-boosters-8\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: a rocket took off, hovered and landed upright on its own engines as early as 1993?\"}]",
+   "2027-01-01": "[{\"id\":\"sport-coin-tosses-3\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"A referee's coin might land heads far more often than tails. How can it still settle a match fairly, and at what cost?\"},{\"id\":\"weird_facts-wombats-4\",\"topic\":\"Weird facts\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: the northern hairy-nosed wombat recovered from about 35 animals mainly through captive breeding?\"},{\"id\":\"medicine-mescaline-dopamine-reward\",\"topic\":\"Medicine\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Why is mescaline considered to have low addiction potential?\"},{\"id\":\"nature-forecasting-4\",\"topic\":\"Nature\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Since the 1980s, how fast has the range of useful weather forecasts grown?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"technology-refresh-rates-2\",\"topic\":\"Technology\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"A 60 Hz flat screen, like an old 60 Hz tube TV, shows 60 frames a second. How long is each frame lit?\"},{\"id\":\"history-greenland-compact\",\"topic\":\"History\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"Instead of buying Greenland, what deal might Trump offer it?\"},{\"id\":\"economics-averages-that-mislead-2\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"American households' average net worth in 2022 was about $1.06 million. What did the typical household, in the middle, own?\"}]",
+   "2027-01-02": "[{\"id\":\"language-brand-names-4\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Otis lost its trademark on the word escalator in 1950. How does a company lose its own name?\"},{\"id\":\"food-crust-9\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"A baguette is a cylinder 6 cm across with a 3 mm crust. Ignoring the ends, what percentage of its volume is crust?\",\"hard\":true},{\"id\":\"maths-sandpile-any-size\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Why can one grain of sand set off an avalanche of any size?\"},{\"id\":\"life-spending-4\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Where does most of the average American household's money go: housing, food, transport, health care or entertainment?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"psychology-first-impressions-2\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"A recruiter opens your CV. How long do they look at it before deciding whether you are worth a call?\"},{\"id\":\"weird_facts-marble-football-fields\",\"topic\":\"Weird facts\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat's marble, laid flat: how many football fields would it cover?\"},{\"id\":\"human_body-breathing-1\",\"topic\":\"Human body\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"A swimmer out of their depth begins to drown. How long do they usually struggle at the surface before going under?\"}]"
+  },
+  "shelfTitle": "Explore",
+  "shelfFrom": "From Explore",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}"
+ },
+ "it-two": {
+  "date": "2026-12-30",
+  "cardId": "science-kepler-water-units",
+  "question": "Before atoms were known, where did Kepler suspect a snowflake's six sides come from?",
+  "topic": "Scienza",
+  "subject": "Science",
+  "color": "#00E5A0",
+  "ink": "#10100C",
+  "hard": false,
+  "streak": 12,
+  "streakUntil": "2026-12-31",
+  "done": false,
+  "footPlain": "Cinque carte, due minuti.",
+  "footStreak": "Serie di 12 giorni",
+  "footDone": "Fatto per oggi",
+  "ahead": {
+   "2026-12-30": "Before atoms were known, where did Kepler suspect a snowflake's six sides come from?",
+   "2026-12-31": "Why is mescaline considered to have low addiction potential?",
+   "2027-01-01": "How long can a drinking straw be?",
+   "2027-01-02": "What is the Micromouse equivalent of the Fosbury flop?"
+  },
+  "aheadId": {
+   "2026-12-30": "science-kepler-water-units",
+   "2026-12-31": "medicine-mescaline-dopamine-reward",
+   "2027-01-01": "nature-longest-straw",
+   "2027-01-02": "technology-micromouse-diagonal-cut-15"
+  },
+  "aheadTopic": {
+   "2026-12-30": "Scienza",
+   "2026-12-31": "Medicina",
+   "2027-01-01": "Natura",
+   "2027-01-02": "Tecnologia"
+  },
+  "aheadSubject": {
+   "2026-12-30": "Science",
+   "2026-12-31": "Medicine",
+   "2027-01-01": "Nature",
+   "2027-01-02": "Technology"
+  },
+  "aheadColor": {
+   "2026-12-30": "#00E5A0",
+   "2026-12-31": "#FF3B30",
+   "2027-01-01": "#00D451",
+   "2027-01-02": "#00A6FF"
+  },
+  "aheadInk": {
+   "2026-12-30": "#10100C",
+   "2026-12-31": "#FFFFFF",
+   "2027-01-01": "#10100C",
+   "2027-01-02": "#10100C"
+  },
+  "aheadHard": {},
+  "streakTitle": "Giorni di serie",
+  "streakText": "12 giorni",
+  "streakStart": "Leggi le cinque di oggi per iniziare una serie.",
+  "weekDone": "1101110",
+  "weekLabels": "[\"G\",\"V\",\"S\",\"D\",\"L\",\"M\",\"M\"]",
+  "fiveJson": "[{\"id\":\"psychology-midas-touch\",\"topic\":\"Psicologia\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a light touch from your waiter change how much you tip?\",\"read\":true},{\"id\":\"economics-1929-4\",\"topic\":\"Economia\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"In the 1930s, which best predicted how soon a country's economy began to recover?\",\"read\":true},{\"id\":\"science-kepler-water-units\",\"topic\":\"Scienza\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Before atoms were known, where did Kepler suspect a snowflake's six sides come from?\",\"read\":false},{\"id\":\"maths-sandpile-any-size\",\"topic\":\"Matematica\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Why can one grain of sand set off an avalanche of any size?\",\"read\":false},{\"id\":\"food-meat-1\",\"topic\":\"Cibo\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"Per kilogram, which puts the most greenhouse gas into the air: beef, dark chocolate, coffee, cheese or chicken?\",\"read\":false}]",
+  "fiveAhead": {
+   "2026-12-31": "[{\"id\":\"medicine-mescaline-dopamine-reward\",\"topic\":\"Medicina\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Why is mescaline considered to have low addiction potential?\",\"read\":false},{\"id\":\"pop_culture-celebrity-9\",\"topic\":\"Cultura pop\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"When Tiger Woods's scandal broke in 2009, roughly how much shareholder value did his sponsors lose, by one estimate?\",\"read\":false},{\"id\":\"human_body-circulation-4\",\"topic\":\"Corpo umano\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"An arteriole relaxes and its radius grows by 19%. At the same pressure, how much more blood flows through it?\",\"read\":false},{\"id\":\"music-hooks-8\",\"topic\":\"Musica\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Players of an online game named pop songs from short clips as fast as they could. How quickly was the catchiest one named?\",\"read\":false},{\"id\":\"art-seeing-for-yourself-2\",\"topic\":\"Arte\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"A visitor at the Metropolitan Museum stops in front of a famous painting. How long do they spend looking at it?\",\"read\":false}]",
+   "2027-01-01": "[{\"id\":\"nature-longest-straw\",\"topic\":\"Natura\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\",\"read\":false},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Scienza\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true,\"read\":false},{\"id\":\"language-dialects-5\",\"topic\":\"Lingua\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"True or false: dialects on either side of the Dutch–German border can be closer to each other than to Standard German?\",\"read\":false},{\"id\":\"human_body-miracle-cures-1\",\"topic\":\"Corpo umano\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"Four reasons a remedy that does nothing can still seem to work. Which reason explains each grateful customer?\",\"read\":false},{\"id\":\"life-conversation-1\",\"topic\":\"Vita\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"You say something and the person you are talking to goes quiet. How long a silence before it starts to feel like rejection?\",\"read\":false}]",
+   "2027-01-02": "[{\"id\":\"technology-micromouse-diagonal-cut-15\",\"topic\":\"Tecnologia\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"What is the Micromouse equivalent of the Fosbury flop?\",\"read\":false},{\"id\":\"science-probability-9\",\"topic\":\"Scienza\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"True or false: precinct vote counts whose first digits break Benford's law are a reliable sign of electoral fraud?\",\"read\":false},{\"id\":\"sport-hosting-8\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"In August 2012, the month of the London Olympics, how did overseas visits to the UK compare with August 2011?\",\"read\":false},{\"id\":\"life-time-4\",\"topic\":\"Vita\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"On an average day, which takes Americans the most time: watching TV, eating, socialising in person or reading?\",\"read\":false},{\"id\":\"space-distances-3\",\"topic\":\"Spazio\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"In films, spaceships swerve through crowded asteroid fields. In the real asteroid belt, how far apart are neighbouring rocks?\",\"read\":false}]"
+  },
+  "fiveRead": 2,
+  "fiveTitle": "Le cinque di oggi",
+  "fiveReadText": "2 su 5 lette",
+  "fiveDone": "Tutte e cinque lette",
+  "fiveWaiting": "Ti aspettano cinque carte nuove",
+  "shelf": {
+   "2026-12-30": "[{\"id\":\"cinema-editing-2\",\"topic\":\"Cinema\",\"subject\":\"Cinema\",\"color\":\"#6E3AFF\",\"ink\":\"#FFFFFF\",\"question\":\"In a typical Hollywood feature made between 1930 and 1960, how long did the average shot last?\"},{\"id\":\"science-insulation-3\",\"topic\":\"Scienza\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"What share of a single-glazed window's resistance to heat loss comes from its 4 mm of glass?\"},{\"id\":\"technology-induction-magnetic-field\",\"topic\":\"Tecnologia\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"How does an induction hob heat a pot with no flame?\"},{\"id\":\"art-seeing-for-yourself-2\",\"topic\":\"Arte\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"A visitor at the Metropolitan Museum stops in front of a famous painting. How long do they spend looking at it?\"},{\"id\":\"psychology-the-open-door\",\"topic\":\"Psicologia\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"One view: show what makes you odd, even if most people leave?\"},{\"id\":\"medicine-how-they-work-6\",\"topic\":\"Medicina\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Pfizer's 2020 trial reported 95% efficacy against Covid. Roughly what share of its vaccinated volunteers fell ill with it?\",\"hard\":true},{\"id\":\"human_body-egg-breaks-spell\",\"topic\":\"Corpo umano\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"What happens to the egg's chemical signals once one sperm gets in?\"},{\"id\":\"philosophy-trolley-problems-1\",\"topic\":\"Filosofia\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"The runaway trolley feels like a puzzle made for self-driving cars. When do you think each part of it appeared?\"}]",
+   "2026-12-31": "[{\"id\":\"history-british-4\",\"topic\":\"Storia\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"What did enslaved people in the British Caribbean get when slavery was abolished in 1834?\"},{\"id\":\"maths-compounding-3\",\"topic\":\"Matematica\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"A bank pays 100% a year on £1. What if it paid half that every six months, or a twelfth every month?\"},{\"id\":\"thinking-confusion-helps-memory\",\"topic\":\"Pensiero\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"What good comes from feeling confused while learning?\"},{\"id\":\"pop_culture-celebrity-4\",\"topic\":\"Cultura pop\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"A 2001 study found Oscar-winning actors outlived other nominees by almost four years. What did a 2006 reanalysis find?\",\"hard\":true},{\"id\":\"psychology-slot-reward-loop\",\"topic\":\"Psicologia\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why do flashing lights and frequent small wins keep players playing?\"},{\"id\":\"music-chord-loops-2\",\"topic\":\"Musica\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Pachelbel's Canon sounds as if it has played at weddings for centuries. When do you think it became famous?\"},{\"id\":\"art-turn-the-ambassadors\",\"topic\":\"Arte\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"Two powerful men, painted in 1533. And a smear across the floor. Turn the picture until you see what it is.\"},{\"id\":\"space-reusable-boosters-8\",\"topic\":\"Spazio\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: a rocket took off, hovered and landed upright on its own engines as early as 1993?\"}]",
+   "2027-01-01": "[{\"id\":\"sport-coin-tosses-3\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"A referee's coin might land heads far more often than tails. How can it still settle a match fairly, and at what cost?\"},{\"id\":\"weird_facts-wombats-4\",\"topic\":\"Stranezze\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: the northern hairy-nosed wombat recovered from about 35 animals mainly through captive breeding?\"},{\"id\":\"psychology-midas-touch\",\"topic\":\"Psicologia\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a light touch from your waiter change how much you tip?\"},{\"id\":\"nature-forecasting-4\",\"topic\":\"Natura\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Since the 1980s, how fast has the range of useful weather forecasts grown?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Filosofia\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"technology-refresh-rates-2\",\"topic\":\"Tecnologia\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"A 60 Hz flat screen, like an old 60 Hz tube TV, shows 60 frames a second. How long is each frame lit?\"},{\"id\":\"history-greenland-compact\",\"topic\":\"Storia\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"Instead of buying Greenland, what deal might Trump offer it?\"},{\"id\":\"economics-averages-that-mislead-2\",\"topic\":\"Economia\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"American households' average net worth in 2022 was about $1.06 million. What did the typical household, in the middle, own?\"}]",
+   "2027-01-02": "[{\"id\":\"language-brand-names-4\",\"topic\":\"Lingua\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Otis lost its trademark on the word escalator in 1950. How does a company lose its own name?\"},{\"id\":\"food-crust-9\",\"topic\":\"Cibo\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"A baguette is a cylinder 6 cm across with a 3 mm crust. Ignoring the ends, what percentage of its volume is crust?\",\"hard\":true},{\"id\":\"maths-sandpile-any-size\",\"topic\":\"Matematica\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Why can one grain of sand set off an avalanche of any size?\"},{\"id\":\"life-spending-4\",\"topic\":\"Vita\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Where does most of the average American household's money go: housing, food, transport, health care or entertainment?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Spazio\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"psychology-first-impressions-2\",\"topic\":\"Psicologia\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"A recruiter opens your CV. How long do they look at it before deciding whether you are worth a call?\"},{\"id\":\"weird_facts-marble-football-fields\",\"topic\":\"Stranezze\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat's marble, laid flat: how many football fields would it cover?\"},{\"id\":\"human_body-breathing-1\",\"topic\":\"Corpo umano\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"A swimmer out of their depth begins to drown. How long do they usually struggle at the surface before going under?\"}]"
+  },
+  "shelfTitle": "Esplora",
+  "shelfFrom": "Da Esplora",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}"
+ },
+ "it-done": {
+  "date": "2026-12-30",
+  "cardId": "psychology-midas-touch",
+  "question": "Does a light touch from your waiter change how much you tip?",
+  "topic": "Psicologia",
+  "subject": "Psychology",
+  "color": "#9B5CFF",
+  "ink": "#FFFFFF",
+  "hard": false,
+  "streak": 13,
+  "streakUntil": "2027-01-01",
+  "done": true,
+  "footPlain": "Cinque carte, due minuti.",
+  "footStreak": "Serie di 13 giorni",
+  "footDone": "Fatto per oggi",
+  "ahead": {
+   "2026-12-30": "Does a light touch from your waiter change how much you tip?",
+   "2026-12-31": "Why is mescaline considered to have low addiction potential?",
+   "2027-01-01": "How long can a drinking straw be?",
+   "2027-01-02": "What is the Micromouse equivalent of the Fosbury flop?"
+  },
+  "aheadId": {
+   "2026-12-30": "psychology-midas-touch",
+   "2026-12-31": "medicine-mescaline-dopamine-reward",
+   "2027-01-01": "nature-longest-straw",
+   "2027-01-02": "technology-micromouse-diagonal-cut-15"
+  },
+  "aheadTopic": {
+   "2026-12-30": "Psicologia",
+   "2026-12-31": "Medicina",
+   "2027-01-01": "Natura",
+   "2027-01-02": "Tecnologia"
+  },
+  "aheadSubject": {
+   "2026-12-30": "Psychology",
+   "2026-12-31": "Medicine",
+   "2027-01-01": "Nature",
+   "2027-01-02": "Technology"
+  },
+  "aheadColor": {
+   "2026-12-30": "#9B5CFF",
+   "2026-12-31": "#FF3B30",
+   "2027-01-01": "#00D451",
+   "2027-01-02": "#00A6FF"
+  },
+  "aheadInk": {
+   "2026-12-30": "#FFFFFF",
+   "2026-12-31": "#FFFFFF",
+   "2027-01-01": "#10100C",
+   "2027-01-02": "#10100C"
+  },
+  "aheadHard": {},
+  "streakTitle": "Giorni di serie",
+  "streakText": "13 giorni",
+  "streakStart": "Leggi le cinque di oggi per iniziare una serie.",
+  "weekDone": "1101111",
+  "weekLabels": "[\"G\",\"V\",\"S\",\"D\",\"L\",\"M\",\"M\"]",
+  "fiveJson": "[{\"id\":\"psychology-midas-touch\",\"topic\":\"Psicologia\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a light touch from your waiter change how much you tip?\",\"read\":true},{\"id\":\"economics-1929-4\",\"topic\":\"Economia\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"In the 1930s, which best predicted how soon a country's economy began to recover?\",\"read\":true},{\"id\":\"science-kepler-water-units\",\"topic\":\"Scienza\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Before atoms were known, where did Kepler suspect a snowflake's six sides come from?\",\"read\":true},{\"id\":\"maths-sandpile-any-size\",\"topic\":\"Matematica\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Why can one grain of sand set off an avalanche of any size?\",\"read\":true},{\"id\":\"food-meat-1\",\"topic\":\"Cibo\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"Per kilogram, which puts the most greenhouse gas into the air: beef, dark chocolate, coffee, cheese or chicken?\",\"read\":true}]",
+  "fiveAhead": {
+   "2026-12-31": "[{\"id\":\"medicine-mescaline-dopamine-reward\",\"topic\":\"Medicina\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Why is mescaline considered to have low addiction potential?\",\"read\":false},{\"id\":\"pop_culture-celebrity-9\",\"topic\":\"Cultura pop\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"When Tiger Woods's scandal broke in 2009, roughly how much shareholder value did his sponsors lose, by one estimate?\",\"read\":false},{\"id\":\"human_body-circulation-4\",\"topic\":\"Corpo umano\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"An arteriole relaxes and its radius grows by 19%. At the same pressure, how much more blood flows through it?\",\"read\":false},{\"id\":\"music-hooks-8\",\"topic\":\"Musica\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Players of an online game named pop songs from short clips as fast as they could. How quickly was the catchiest one named?\",\"read\":false},{\"id\":\"art-seeing-for-yourself-2\",\"topic\":\"Arte\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"A visitor at the Metropolitan Museum stops in front of a famous painting. How long do they spend looking at it?\",\"read\":false}]",
+   "2027-01-01": "[{\"id\":\"nature-longest-straw\",\"topic\":\"Natura\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\",\"read\":false},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Scienza\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true,\"read\":false},{\"id\":\"language-dialects-5\",\"topic\":\"Lingua\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"True or false: dialects on either side of the Dutch–German border can be closer to each other than to Standard German?\",\"read\":false},{\"id\":\"human_body-miracle-cures-1\",\"topic\":\"Corpo umano\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"Four reasons a remedy that does nothing can still seem to work. Which reason explains each grateful customer?\",\"read\":false},{\"id\":\"life-conversation-1\",\"topic\":\"Vita\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"You say something and the person you are talking to goes quiet. How long a silence before it starts to feel like rejection?\",\"read\":false}]",
+   "2027-01-02": "[{\"id\":\"technology-micromouse-diagonal-cut-15\",\"topic\":\"Tecnologia\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"What is the Micromouse equivalent of the Fosbury flop?\",\"read\":false},{\"id\":\"science-probability-9\",\"topic\":\"Scienza\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"True or false: precinct vote counts whose first digits break Benford's law are a reliable sign of electoral fraud?\",\"read\":false},{\"id\":\"sport-hosting-8\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"In August 2012, the month of the London Olympics, how did overseas visits to the UK compare with August 2011?\",\"read\":false},{\"id\":\"life-time-4\",\"topic\":\"Vita\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"On an average day, which takes Americans the most time: watching TV, eating, socialising in person or reading?\",\"read\":false},{\"id\":\"space-distances-3\",\"topic\":\"Spazio\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"In films, spaceships swerve through crowded asteroid fields. In the real asteroid belt, how far apart are neighbouring rocks?\",\"read\":false}]"
+  },
+  "fiveRead": 5,
+  "fiveTitle": "Le cinque di oggi",
+  "fiveReadText": "5 su 5 lette",
+  "fiveDone": "Tutte e cinque lette",
+  "fiveWaiting": "Ti aspettano cinque carte nuove",
+  "shelf": {
+   "2026-12-30": "[{\"id\":\"cinema-editing-2\",\"topic\":\"Cinema\",\"subject\":\"Cinema\",\"color\":\"#6E3AFF\",\"ink\":\"#FFFFFF\",\"question\":\"In a typical Hollywood feature made between 1930 and 1960, how long did the average shot last?\"},{\"id\":\"science-insulation-3\",\"topic\":\"Scienza\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"What share of a single-glazed window's resistance to heat loss comes from its 4 mm of glass?\"},{\"id\":\"technology-induction-magnetic-field\",\"topic\":\"Tecnologia\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"How does an induction hob heat a pot with no flame?\"},{\"id\":\"art-seeing-for-yourself-2\",\"topic\":\"Arte\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"A visitor at the Metropolitan Museum stops in front of a famous painting. How long do they spend looking at it?\"},{\"id\":\"psychology-the-open-door\",\"topic\":\"Psicologia\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"One view: show what makes you odd, even if most people leave?\"},{\"id\":\"medicine-how-they-work-6\",\"topic\":\"Medicina\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Pfizer's 2020 trial reported 95% efficacy against Covid. Roughly what share of its vaccinated volunteers fell ill with it?\",\"hard\":true},{\"id\":\"human_body-egg-breaks-spell\",\"topic\":\"Corpo umano\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"What happens to the egg's chemical signals once one sperm gets in?\"},{\"id\":\"philosophy-trolley-problems-1\",\"topic\":\"Filosofia\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"The runaway trolley feels like a puzzle made for self-driving cars. When do you think each part of it appeared?\"}]",
+   "2026-12-31": "[{\"id\":\"history-british-4\",\"topic\":\"Storia\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"What did enslaved people in the British Caribbean get when slavery was abolished in 1834?\"},{\"id\":\"maths-compounding-3\",\"topic\":\"Matematica\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"A bank pays 100% a year on £1. What if it paid half that every six months, or a twelfth every month?\"},{\"id\":\"thinking-confusion-helps-memory\",\"topic\":\"Pensiero\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"What good comes from feeling confused while learning?\"},{\"id\":\"pop_culture-celebrity-4\",\"topic\":\"Cultura pop\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"A 2001 study found Oscar-winning actors outlived other nominees by almost four years. What did a 2006 reanalysis find?\",\"hard\":true},{\"id\":\"psychology-slot-reward-loop\",\"topic\":\"Psicologia\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why do flashing lights and frequent small wins keep players playing?\"},{\"id\":\"music-chord-loops-2\",\"topic\":\"Musica\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Pachelbel's Canon sounds as if it has played at weddings for centuries. When do you think it became famous?\"},{\"id\":\"art-turn-the-ambassadors\",\"topic\":\"Arte\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"Two powerful men, painted in 1533. And a smear across the floor. Turn the picture until you see what it is.\"},{\"id\":\"space-reusable-boosters-8\",\"topic\":\"Spazio\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: a rocket took off, hovered and landed upright on its own engines as early as 1993?\"}]",
+   "2027-01-01": "[{\"id\":\"sport-coin-tosses-3\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"A referee's coin might land heads far more often than tails. How can it still settle a match fairly, and at what cost?\"},{\"id\":\"weird_facts-wombats-4\",\"topic\":\"Stranezze\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: the northern hairy-nosed wombat recovered from about 35 animals mainly through captive breeding?\"},{\"id\":\"psychology-midas-touch\",\"topic\":\"Psicologia\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a light touch from your waiter change how much you tip?\"},{\"id\":\"nature-forecasting-4\",\"topic\":\"Natura\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Since the 1980s, how fast has the range of useful weather forecasts grown?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Filosofia\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"technology-refresh-rates-2\",\"topic\":\"Tecnologia\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"A 60 Hz flat screen, like an old 60 Hz tube TV, shows 60 frames a second. How long is each frame lit?\"},{\"id\":\"history-greenland-compact\",\"topic\":\"Storia\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"Instead of buying Greenland, what deal might Trump offer it?\"},{\"id\":\"economics-averages-that-mislead-2\",\"topic\":\"Economia\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"American households' average net worth in 2022 was about $1.06 million. What did the typical household, in the middle, own?\"}]",
+   "2027-01-02": "[{\"id\":\"language-brand-names-4\",\"topic\":\"Lingua\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Otis lost its trademark on the word escalator in 1950. How does a company lose its own name?\"},{\"id\":\"food-crust-9\",\"topic\":\"Cibo\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"A baguette is a cylinder 6 cm across with a 3 mm crust. Ignoring the ends, what percentage of its volume is crust?\",\"hard\":true},{\"id\":\"maths-sandpile-any-size\",\"topic\":\"Matematica\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Why can one grain of sand set off an avalanche of any size?\"},{\"id\":\"life-spending-4\",\"topic\":\"Vita\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Where does most of the average American household's money go: housing, food, transport, health care or entertainment?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Spazio\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"psychology-first-impressions-2\",\"topic\":\"Psicologia\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"A recruiter opens your CV. How long do they look at it before deciding whether you are worth a call?\"},{\"id\":\"weird_facts-marble-football-fields\",\"topic\":\"Stranezze\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat's marble, laid flat: how many football fields would it cover?\"},{\"id\":\"human_body-breathing-1\",\"topic\":\"Corpo umano\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"A swimmer out of their depth begins to drown. How long do they usually struggle at the surface before going under?\"}]"
+  },
+  "shelfTitle": "Esplora",
+  "shelfFrom": "Da Esplora",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}"
+ },
+ "de-two": {
+  "date": "2026-12-30",
+  "cardId": "science-kepler-water-units",
+  "question": "Before atoms were known, where did Kepler suspect a snowflake's six sides come from?",
+  "topic": "Wissenschaft",
+  "subject": "Science",
+  "color": "#00E5A0",
+  "ink": "#10100C",
+  "hard": false,
+  "streak": 12,
+  "streakUntil": "2026-12-31",
+  "done": false,
+  "footPlain": "Fünf Karten, zwei Minuten.",
+  "footStreak": "12 Tage in Serie",
+  "footDone": "Für heute erledigt",
+  "ahead": {
+   "2026-12-30": "Before atoms were known, where did Kepler suspect a snowflake's six sides come from?",
+   "2026-12-31": "Why is mescaline considered to have low addiction potential?",
+   "2027-01-01": "How long can a drinking straw be?",
+   "2027-01-02": "What is the Micromouse equivalent of the Fosbury flop?"
+  },
+  "aheadId": {
+   "2026-12-30": "science-kepler-water-units",
+   "2026-12-31": "medicine-mescaline-dopamine-reward",
+   "2027-01-01": "nature-longest-straw",
+   "2027-01-02": "technology-micromouse-diagonal-cut-15"
+  },
+  "aheadTopic": {
+   "2026-12-30": "Wissenschaft",
+   "2026-12-31": "Medizin",
+   "2027-01-01": "Natur",
+   "2027-01-02": "Technik"
+  },
+  "aheadSubject": {
+   "2026-12-30": "Science",
+   "2026-12-31": "Medicine",
+   "2027-01-01": "Nature",
+   "2027-01-02": "Technology"
+  },
+  "aheadColor": {
+   "2026-12-30": "#00E5A0",
+   "2026-12-31": "#FF3B30",
+   "2027-01-01": "#00D451",
+   "2027-01-02": "#00A6FF"
+  },
+  "aheadInk": {
+   "2026-12-30": "#10100C",
+   "2026-12-31": "#FFFFFF",
+   "2027-01-01": "#10100C",
+   "2027-01-02": "#10100C"
+  },
+  "aheadHard": {},
+  "streakTitle": "Tage in Serie",
+  "streakText": "12 Tage",
+  "streakStart": "Lies die fünf von heute, um eine Serie zu starten.",
+  "weekDone": "1101110",
+  "weekLabels": "[\"D\",\"F\",\"S\",\"S\",\"M\",\"D\",\"M\"]",
+  "fiveJson": "[{\"id\":\"psychology-midas-touch\",\"topic\":\"Psychologie\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a light touch from your waiter change how much you tip?\",\"read\":true},{\"id\":\"economics-1929-4\",\"topic\":\"Wirtschaft\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"In the 1930s, which best predicted how soon a country's economy began to recover?\",\"read\":true},{\"id\":\"science-kepler-water-units\",\"topic\":\"Wissenschaft\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Before atoms were known, where did Kepler suspect a snowflake's six sides come from?\",\"read\":false},{\"id\":\"maths-sandpile-any-size\",\"topic\":\"Mathematik\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Why can one grain of sand set off an avalanche of any size?\",\"read\":false},{\"id\":\"food-meat-1\",\"topic\":\"Essen\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"Per kilogram, which puts the most greenhouse gas into the air: beef, dark chocolate, coffee, cheese or chicken?\",\"read\":false}]",
+  "fiveAhead": {
+   "2026-12-31": "[{\"id\":\"medicine-mescaline-dopamine-reward\",\"topic\":\"Medizin\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Why is mescaline considered to have low addiction potential?\",\"read\":false},{\"id\":\"pop_culture-celebrity-9\",\"topic\":\"Popkultur\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"When Tiger Woods's scandal broke in 2009, roughly how much shareholder value did his sponsors lose, by one estimate?\",\"read\":false},{\"id\":\"human_body-circulation-4\",\"topic\":\"Körper\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"An arteriole relaxes and its radius grows by 19%. At the same pressure, how much more blood flows through it?\",\"read\":false},{\"id\":\"music-hooks-8\",\"topic\":\"Musik\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Players of an online game named pop songs from short clips as fast as they could. How quickly was the catchiest one named?\",\"read\":false},{\"id\":\"art-seeing-for-yourself-2\",\"topic\":\"Kunst\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"A visitor at the Metropolitan Museum stops in front of a famous painting. How long do they spend looking at it?\",\"read\":false}]",
+   "2027-01-01": "[{\"id\":\"nature-longest-straw\",\"topic\":\"Natur\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\",\"read\":false},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Wissenschaft\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true,\"read\":false},{\"id\":\"language-dialects-5\",\"topic\":\"Sprache\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"True or false: dialects on either side of the Dutch–German border can be closer to each other than to Standard German?\",\"read\":false},{\"id\":\"human_body-miracle-cures-1\",\"topic\":\"Körper\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"Four reasons a remedy that does nothing can still seem to work. Which reason explains each grateful customer?\",\"read\":false},{\"id\":\"life-conversation-1\",\"topic\":\"Leben\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"You say something and the person you are talking to goes quiet. How long a silence before it starts to feel like rejection?\",\"read\":false}]",
+   "2027-01-02": "[{\"id\":\"technology-micromouse-diagonal-cut-15\",\"topic\":\"Technik\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"What is the Micromouse equivalent of the Fosbury flop?\",\"read\":false},{\"id\":\"science-probability-9\",\"topic\":\"Wissenschaft\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"True or false: precinct vote counts whose first digits break Benford's law are a reliable sign of electoral fraud?\",\"read\":false},{\"id\":\"sport-hosting-8\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"In August 2012, the month of the London Olympics, how did overseas visits to the UK compare with August 2011?\",\"read\":false},{\"id\":\"life-time-4\",\"topic\":\"Leben\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"On an average day, which takes Americans the most time: watching TV, eating, socialising in person or reading?\",\"read\":false},{\"id\":\"space-distances-3\",\"topic\":\"Weltraum\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"In films, spaceships swerve through crowded asteroid fields. In the real asteroid belt, how far apart are neighbouring rocks?\",\"read\":false}]"
+  },
+  "fiveRead": 2,
+  "fiveTitle": "Die fünf von heute",
+  "fiveReadText": "2 von 5 gelesen",
+  "fiveDone": "Alle fünf gelesen",
+  "fiveWaiting": "Fünf neue Karten warten",
+  "shelf": {
+   "2026-12-30": "[{\"id\":\"cinema-editing-2\",\"topic\":\"Kino\",\"subject\":\"Cinema\",\"color\":\"#6E3AFF\",\"ink\":\"#FFFFFF\",\"question\":\"In a typical Hollywood feature made between 1930 and 1960, how long did the average shot last?\"},{\"id\":\"science-insulation-3\",\"topic\":\"Wissenschaft\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"What share of a single-glazed window's resistance to heat loss comes from its 4 mm of glass?\"},{\"id\":\"technology-induction-magnetic-field\",\"topic\":\"Technik\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"How does an induction hob heat a pot with no flame?\"},{\"id\":\"art-seeing-for-yourself-2\",\"topic\":\"Kunst\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"A visitor at the Metropolitan Museum stops in front of a famous painting. How long do they spend looking at it?\"},{\"id\":\"psychology-the-open-door\",\"topic\":\"Psychologie\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"One view: show what makes you odd, even if most people leave?\"},{\"id\":\"medicine-how-they-work-6\",\"topic\":\"Medizin\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Pfizer's 2020 trial reported 95% efficacy against Covid. Roughly what share of its vaccinated volunteers fell ill with it?\",\"hard\":true},{\"id\":\"human_body-egg-breaks-spell\",\"topic\":\"Körper\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"What happens to the egg's chemical signals once one sperm gets in?\"},{\"id\":\"philosophy-trolley-problems-1\",\"topic\":\"Philosophie\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"The runaway trolley feels like a puzzle made for self-driving cars. When do you think each part of it appeared?\"}]",
+   "2026-12-31": "[{\"id\":\"history-british-4\",\"topic\":\"Geschichte\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"What did enslaved people in the British Caribbean get when slavery was abolished in 1834?\"},{\"id\":\"maths-compounding-3\",\"topic\":\"Mathematik\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"A bank pays 100% a year on £1. What if it paid half that every six months, or a twelfth every month?\"},{\"id\":\"thinking-confusion-helps-memory\",\"topic\":\"Denken\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"What good comes from feeling confused while learning?\"},{\"id\":\"pop_culture-celebrity-4\",\"topic\":\"Popkultur\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"A 2001 study found Oscar-winning actors outlived other nominees by almost four years. What did a 2006 reanalysis find?\",\"hard\":true},{\"id\":\"psychology-slot-reward-loop\",\"topic\":\"Psychologie\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why do flashing lights and frequent small wins keep players playing?\"},{\"id\":\"music-chord-loops-2\",\"topic\":\"Musik\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Pachelbel's Canon sounds as if it has played at weddings for centuries. When do you think it became famous?\"},{\"id\":\"art-turn-the-ambassadors\",\"topic\":\"Kunst\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"Two powerful men, painted in 1533. And a smear across the floor. Turn the picture until you see what it is.\"},{\"id\":\"space-reusable-boosters-8\",\"topic\":\"Weltraum\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: a rocket took off, hovered and landed upright on its own engines as early as 1993?\"}]",
+   "2027-01-01": "[{\"id\":\"sport-coin-tosses-3\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"A referee's coin might land heads far more often than tails. How can it still settle a match fairly, and at what cost?\"},{\"id\":\"weird_facts-wombats-4\",\"topic\":\"Kurioses\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: the northern hairy-nosed wombat recovered from about 35 animals mainly through captive breeding?\"},{\"id\":\"psychology-midas-touch\",\"topic\":\"Psychologie\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a light touch from your waiter change how much you tip?\"},{\"id\":\"nature-forecasting-4\",\"topic\":\"Natur\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Since the 1980s, how fast has the range of useful weather forecasts grown?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophie\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"technology-refresh-rates-2\",\"topic\":\"Technik\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"A 60 Hz flat screen, like an old 60 Hz tube TV, shows 60 frames a second. How long is each frame lit?\"},{\"id\":\"history-greenland-compact\",\"topic\":\"Geschichte\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"Instead of buying Greenland, what deal might Trump offer it?\"},{\"id\":\"economics-averages-that-mislead-2\",\"topic\":\"Wirtschaft\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"American households' average net worth in 2022 was about $1.06 million. What did the typical household, in the middle, own?\"}]",
+   "2027-01-02": "[{\"id\":\"language-brand-names-4\",\"topic\":\"Sprache\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Otis lost its trademark on the word escalator in 1950. How does a company lose its own name?\"},{\"id\":\"food-crust-9\",\"topic\":\"Essen\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"A baguette is a cylinder 6 cm across with a 3 mm crust. Ignoring the ends, what percentage of its volume is crust?\",\"hard\":true},{\"id\":\"maths-sandpile-any-size\",\"topic\":\"Mathematik\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Why can one grain of sand set off an avalanche of any size?\"},{\"id\":\"life-spending-4\",\"topic\":\"Leben\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Where does most of the average American household's money go: housing, food, transport, health care or entertainment?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Weltraum\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"psychology-first-impressions-2\",\"topic\":\"Psychologie\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"A recruiter opens your CV. How long do they look at it before deciding whether you are worth a call?\"},{\"id\":\"weird_facts-marble-football-fields\",\"topic\":\"Kurioses\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat's marble, laid flat: how many football fields would it cover?\"},{\"id\":\"human_body-breathing-1\",\"topic\":\"Körper\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"A swimmer out of their depth begins to drown. How long do they usually struggle at the surface before going under?\"}]"
+  },
+  "shelfTitle": "Entdecken",
+  "shelfFrom": "Aus Entdecken",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}"
+ },
+ "de-done": {
+  "date": "2026-12-30",
+  "cardId": "psychology-midas-touch",
+  "question": "Does a light touch from your waiter change how much you tip?",
+  "topic": "Psychologie",
+  "subject": "Psychology",
+  "color": "#9B5CFF",
+  "ink": "#FFFFFF",
+  "hard": false,
+  "streak": 13,
+  "streakUntil": "2027-01-01",
+  "done": true,
+  "footPlain": "Fünf Karten, zwei Minuten.",
+  "footStreak": "13 Tage in Serie",
+  "footDone": "Für heute erledigt",
+  "ahead": {
+   "2026-12-30": "Does a light touch from your waiter change how much you tip?",
+   "2026-12-31": "Why is mescaline considered to have low addiction potential?",
+   "2027-01-01": "How long can a drinking straw be?",
+   "2027-01-02": "What is the Micromouse equivalent of the Fosbury flop?"
+  },
+  "aheadId": {
+   "2026-12-30": "psychology-midas-touch",
+   "2026-12-31": "medicine-mescaline-dopamine-reward",
+   "2027-01-01": "nature-longest-straw",
+   "2027-01-02": "technology-micromouse-diagonal-cut-15"
+  },
+  "aheadTopic": {
+   "2026-12-30": "Psychologie",
+   "2026-12-31": "Medizin",
+   "2027-01-01": "Natur",
+   "2027-01-02": "Technik"
+  },
+  "aheadSubject": {
+   "2026-12-30": "Psychology",
+   "2026-12-31": "Medicine",
+   "2027-01-01": "Nature",
+   "2027-01-02": "Technology"
+  },
+  "aheadColor": {
+   "2026-12-30": "#9B5CFF",
+   "2026-12-31": "#FF3B30",
+   "2027-01-01": "#00D451",
+   "2027-01-02": "#00A6FF"
+  },
+  "aheadInk": {
+   "2026-12-30": "#FFFFFF",
+   "2026-12-31": "#FFFFFF",
+   "2027-01-01": "#10100C",
+   "2027-01-02": "#10100C"
+  },
+  "aheadHard": {},
+  "streakTitle": "Tage in Serie",
+  "streakText": "13 Tage",
+  "streakStart": "Lies die fünf von heute, um eine Serie zu starten.",
+  "weekDone": "1101111",
+  "weekLabels": "[\"D\",\"F\",\"S\",\"S\",\"M\",\"D\",\"M\"]",
+  "fiveJson": "[{\"id\":\"psychology-midas-touch\",\"topic\":\"Psychologie\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a light touch from your waiter change how much you tip?\",\"read\":true},{\"id\":\"economics-1929-4\",\"topic\":\"Wirtschaft\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"In the 1930s, which best predicted how soon a country's economy began to recover?\",\"read\":true},{\"id\":\"science-kepler-water-units\",\"topic\":\"Wissenschaft\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Before atoms were known, where did Kepler suspect a snowflake's six sides come from?\",\"read\":true},{\"id\":\"maths-sandpile-any-size\",\"topic\":\"Mathematik\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Why can one grain of sand set off an avalanche of any size?\",\"read\":true},{\"id\":\"food-meat-1\",\"topic\":\"Essen\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"Per kilogram, which puts the most greenhouse gas into the air: beef, dark chocolate, coffee, cheese or chicken?\",\"read\":true}]",
+  "fiveAhead": {
+   "2026-12-31": "[{\"id\":\"medicine-mescaline-dopamine-reward\",\"topic\":\"Medizin\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Why is mescaline considered to have low addiction potential?\",\"read\":false},{\"id\":\"pop_culture-celebrity-9\",\"topic\":\"Popkultur\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"When Tiger Woods's scandal broke in 2009, roughly how much shareholder value did his sponsors lose, by one estimate?\",\"read\":false},{\"id\":\"human_body-circulation-4\",\"topic\":\"Körper\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"An arteriole relaxes and its radius grows by 19%. At the same pressure, how much more blood flows through it?\",\"read\":false},{\"id\":\"music-hooks-8\",\"topic\":\"Musik\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Players of an online game named pop songs from short clips as fast as they could. How quickly was the catchiest one named?\",\"read\":false},{\"id\":\"art-seeing-for-yourself-2\",\"topic\":\"Kunst\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"A visitor at the Metropolitan Museum stops in front of a famous painting. How long do they spend looking at it?\",\"read\":false}]",
+   "2027-01-01": "[{\"id\":\"nature-longest-straw\",\"topic\":\"Natur\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\",\"read\":false},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Wissenschaft\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true,\"read\":false},{\"id\":\"language-dialects-5\",\"topic\":\"Sprache\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"True or false: dialects on either side of the Dutch–German border can be closer to each other than to Standard German?\",\"read\":false},{\"id\":\"human_body-miracle-cures-1\",\"topic\":\"Körper\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"Four reasons a remedy that does nothing can still seem to work. Which reason explains each grateful customer?\",\"read\":false},{\"id\":\"life-conversation-1\",\"topic\":\"Leben\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"You say something and the person you are talking to goes quiet. How long a silence before it starts to feel like rejection?\",\"read\":false}]",
+   "2027-01-02": "[{\"id\":\"technology-micromouse-diagonal-cut-15\",\"topic\":\"Technik\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"What is the Micromouse equivalent of the Fosbury flop?\",\"read\":false},{\"id\":\"science-probability-9\",\"topic\":\"Wissenschaft\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"True or false: precinct vote counts whose first digits break Benford's law are a reliable sign of electoral fraud?\",\"read\":false},{\"id\":\"sport-hosting-8\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"In August 2012, the month of the London Olympics, how did overseas visits to the UK compare with August 2011?\",\"read\":false},{\"id\":\"life-time-4\",\"topic\":\"Leben\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"On an average day, which takes Americans the most time: watching TV, eating, socialising in person or reading?\",\"read\":false},{\"id\":\"space-distances-3\",\"topic\":\"Weltraum\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"In films, spaceships swerve through crowded asteroid fields. In the real asteroid belt, how far apart are neighbouring rocks?\",\"read\":false}]"
+  },
+  "fiveRead": 5,
+  "fiveTitle": "Die fünf von heute",
+  "fiveReadText": "5 von 5 gelesen",
+  "fiveDone": "Alle fünf gelesen",
+  "fiveWaiting": "Fünf neue Karten warten",
+  "shelf": {
+   "2026-12-30": "[{\"id\":\"cinema-editing-2\",\"topic\":\"Kino\",\"subject\":\"Cinema\",\"color\":\"#6E3AFF\",\"ink\":\"#FFFFFF\",\"question\":\"In a typical Hollywood feature made between 1930 and 1960, how long did the average shot last?\"},{\"id\":\"science-insulation-3\",\"topic\":\"Wissenschaft\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"What share of a single-glazed window's resistance to heat loss comes from its 4 mm of glass?\"},{\"id\":\"technology-induction-magnetic-field\",\"topic\":\"Technik\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"How does an induction hob heat a pot with no flame?\"},{\"id\":\"art-seeing-for-yourself-2\",\"topic\":\"Kunst\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"A visitor at the Metropolitan Museum stops in front of a famous painting. How long do they spend looking at it?\"},{\"id\":\"psychology-the-open-door\",\"topic\":\"Psychologie\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"One view: show what makes you odd, even if most people leave?\"},{\"id\":\"medicine-how-they-work-6\",\"topic\":\"Medizin\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Pfizer's 2020 trial reported 95% efficacy against Covid. Roughly what share of its vaccinated volunteers fell ill with it?\",\"hard\":true},{\"id\":\"human_body-egg-breaks-spell\",\"topic\":\"Körper\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"What happens to the egg's chemical signals once one sperm gets in?\"},{\"id\":\"philosophy-trolley-problems-1\",\"topic\":\"Philosophie\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"The runaway trolley feels like a puzzle made for self-driving cars. When do you think each part of it appeared?\"}]",
+   "2026-12-31": "[{\"id\":\"history-british-4\",\"topic\":\"Geschichte\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"What did enslaved people in the British Caribbean get when slavery was abolished in 1834?\"},{\"id\":\"maths-compounding-3\",\"topic\":\"Mathematik\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"A bank pays 100% a year on £1. What if it paid half that every six months, or a twelfth every month?\"},{\"id\":\"thinking-confusion-helps-memory\",\"topic\":\"Denken\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"What good comes from feeling confused while learning?\"},{\"id\":\"pop_culture-celebrity-4\",\"topic\":\"Popkultur\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"A 2001 study found Oscar-winning actors outlived other nominees by almost four years. What did a 2006 reanalysis find?\",\"hard\":true},{\"id\":\"psychology-slot-reward-loop\",\"topic\":\"Psychologie\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why do flashing lights and frequent small wins keep players playing?\"},{\"id\":\"music-chord-loops-2\",\"topic\":\"Musik\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Pachelbel's Canon sounds as if it has played at weddings for centuries. When do you think it became famous?\"},{\"id\":\"art-turn-the-ambassadors\",\"topic\":\"Kunst\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"Two powerful men, painted in 1533. And a smear across the floor. Turn the picture until you see what it is.\"},{\"id\":\"space-reusable-boosters-8\",\"topic\":\"Weltraum\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: a rocket took off, hovered and landed upright on its own engines as early as 1993?\"}]",
+   "2027-01-01": "[{\"id\":\"sport-coin-tosses-3\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"A referee's coin might land heads far more often than tails. How can it still settle a match fairly, and at what cost?\"},{\"id\":\"weird_facts-wombats-4\",\"topic\":\"Kurioses\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: the northern hairy-nosed wombat recovered from about 35 animals mainly through captive breeding?\"},{\"id\":\"psychology-midas-touch\",\"topic\":\"Psychologie\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a light touch from your waiter change how much you tip?\"},{\"id\":\"nature-forecasting-4\",\"topic\":\"Natur\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Since the 1980s, how fast has the range of useful weather forecasts grown?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophie\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"technology-refresh-rates-2\",\"topic\":\"Technik\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"A 60 Hz flat screen, like an old 60 Hz tube TV, shows 60 frames a second. How long is each frame lit?\"},{\"id\":\"history-greenland-compact\",\"topic\":\"Geschichte\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"Instead of buying Greenland, what deal might Trump offer it?\"},{\"id\":\"economics-averages-that-mislead-2\",\"topic\":\"Wirtschaft\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"American households' average net worth in 2022 was about $1.06 million. What did the typical household, in the middle, own?\"}]",
+   "2027-01-02": "[{\"id\":\"language-brand-names-4\",\"topic\":\"Sprache\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Otis lost its trademark on the word escalator in 1950. How does a company lose its own name?\"},{\"id\":\"food-crust-9\",\"topic\":\"Essen\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"A baguette is a cylinder 6 cm across with a 3 mm crust. Ignoring the ends, what percentage of its volume is crust?\",\"hard\":true},{\"id\":\"maths-sandpile-any-size\",\"topic\":\"Mathematik\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Why can one grain of sand set off an avalanche of any size?\"},{\"id\":\"life-spending-4\",\"topic\":\"Leben\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Where does most of the average American household's money go: housing, food, transport, health care or entertainment?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Weltraum\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"psychology-first-impressions-2\",\"topic\":\"Psychologie\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"A recruiter opens your CV. How long do they look at it before deciding whether you are worth a call?\"},{\"id\":\"weird_facts-marble-football-fields\",\"topic\":\"Kurioses\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat's marble, laid flat: how many football fields would it cover?\"},{\"id\":\"human_body-breathing-1\",\"topic\":\"Körper\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"A swimmer out of their depth begins to drown. How long do they usually struggle at the surface before going under?\"}]"
+  },
+  "shelfTitle": "Entdecken",
+  "shelfFrom": "Aus Entdecken",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}"
+ },
+ "ja-two": {
+  "date": "2026-12-30",
+  "cardId": "science-kepler-water-units",
+  "question": "Before atoms were known, where did Kepler suspect a snowflake's six sides come from?",
+  "topic": "科学",
+  "subject": "Science",
+  "color": "#00E5A0",
+  "ink": "#10100C",
+  "hard": false,
+  "streak": 12,
+  "streakUntil": "2026-12-31",
+  "done": false,
+  "footPlain": "5枚のカード、2分。",
+  "footStreak": "12日連続",
+  "footDone": "今日は完了",
+  "ahead": {
+   "2026-12-30": "Before atoms were known, where did Kepler suspect a snowflake's six sides come from?",
+   "2026-12-31": "Why is mescaline considered to have low addiction potential?",
+   "2027-01-01": "How long can a drinking straw be?",
+   "2027-01-02": "What is the Micromouse equivalent of the Fosbury flop?"
+  },
+  "aheadId": {
+   "2026-12-30": "science-kepler-water-units",
+   "2026-12-31": "medicine-mescaline-dopamine-reward",
+   "2027-01-01": "nature-longest-straw",
+   "2027-01-02": "technology-micromouse-diagonal-cut-15"
+  },
+  "aheadTopic": {
+   "2026-12-30": "科学",
+   "2026-12-31": "医学",
+   "2027-01-01": "自然",
+   "2027-01-02": "テクノロジー"
+  },
+  "aheadSubject": {
+   "2026-12-30": "Science",
+   "2026-12-31": "Medicine",
+   "2027-01-01": "Nature",
+   "2027-01-02": "Technology"
+  },
+  "aheadColor": {
+   "2026-12-30": "#00E5A0",
+   "2026-12-31": "#FF3B30",
+   "2027-01-01": "#00D451",
+   "2027-01-02": "#00A6FF"
+  },
+  "aheadInk": {
+   "2026-12-30": "#10100C",
+   "2026-12-31": "#FFFFFF",
+   "2027-01-01": "#10100C",
+   "2027-01-02": "#10100C"
+  },
+  "aheadHard": {},
+  "streakTitle": "連続日数",
+  "streakText": "12日",
+  "streakStart": "今日の5枚を読んで連続記録を始めよう。",
+  "weekDone": "1101110",
+  "weekLabels": "[\"木\",\"金\",\"土\",\"日\",\"月\",\"火\",\"水\"]",
+  "fiveJson": "[{\"id\":\"psychology-midas-touch\",\"topic\":\"心理学\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a light touch from your waiter change how much you tip?\",\"read\":true},{\"id\":\"economics-1929-4\",\"topic\":\"経済\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"In the 1930s, which best predicted how soon a country's economy began to recover?\",\"read\":true},{\"id\":\"science-kepler-water-units\",\"topic\":\"科学\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Before atoms were known, where did Kepler suspect a snowflake's six sides come from?\",\"read\":false},{\"id\":\"maths-sandpile-any-size\",\"topic\":\"数学\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Why can one grain of sand set off an avalanche of any size?\",\"read\":false},{\"id\":\"food-meat-1\",\"topic\":\"食\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"Per kilogram, which puts the most greenhouse gas into the air: beef, dark chocolate, coffee, cheese or chicken?\",\"read\":false}]",
+  "fiveAhead": {
+   "2026-12-31": "[{\"id\":\"medicine-mescaline-dopamine-reward\",\"topic\":\"医学\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Why is mescaline considered to have low addiction potential?\",\"read\":false},{\"id\":\"pop_culture-celebrity-9\",\"topic\":\"ポップカルチャー\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"When Tiger Woods's scandal broke in 2009, roughly how much shareholder value did his sponsors lose, by one estimate?\",\"read\":false},{\"id\":\"human_body-circulation-4\",\"topic\":\"人体\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"An arteriole relaxes and its radius grows by 19%. At the same pressure, how much more blood flows through it?\",\"read\":false},{\"id\":\"music-hooks-8\",\"topic\":\"音楽\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Players of an online game named pop songs from short clips as fast as they could. How quickly was the catchiest one named?\",\"read\":false},{\"id\":\"art-seeing-for-yourself-2\",\"topic\":\"アート\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"A visitor at the Metropolitan Museum stops in front of a famous painting. How long do they spend looking at it?\",\"read\":false}]",
+   "2027-01-01": "[{\"id\":\"nature-longest-straw\",\"topic\":\"自然\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\",\"read\":false},{\"id\":\"science-gravel-third-friction\",\"topic\":\"科学\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true,\"read\":false},{\"id\":\"language-dialects-5\",\"topic\":\"言語\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"True or false: dialects on either side of the Dutch–German border can be closer to each other than to Standard German?\",\"read\":false},{\"id\":\"human_body-miracle-cures-1\",\"topic\":\"人体\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"Four reasons a remedy that does nothing can still seem to work. Which reason explains each grateful customer?\",\"read\":false},{\"id\":\"life-conversation-1\",\"topic\":\"暮らし\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"You say something and the person you are talking to goes quiet. How long a silence before it starts to feel like rejection?\",\"read\":false}]",
+   "2027-01-02": "[{\"id\":\"technology-micromouse-diagonal-cut-15\",\"topic\":\"テクノロジー\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"What is the Micromouse equivalent of the Fosbury flop?\",\"read\":false},{\"id\":\"science-probability-9\",\"topic\":\"科学\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"True or false: precinct vote counts whose first digits break Benford's law are a reliable sign of electoral fraud?\",\"read\":false},{\"id\":\"sport-hosting-8\",\"topic\":\"スポーツ\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"In August 2012, the month of the London Olympics, how did overseas visits to the UK compare with August 2011?\",\"read\":false},{\"id\":\"life-time-4\",\"topic\":\"暮らし\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"On an average day, which takes Americans the most time: watching TV, eating, socialising in person or reading?\",\"read\":false},{\"id\":\"space-distances-3\",\"topic\":\"宇宙\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"In films, spaceships swerve through crowded asteroid fields. In the real asteroid belt, how far apart are neighbouring rocks?\",\"read\":false}]"
+  },
+  "fiveRead": 2,
+  "fiveTitle": "今日の5枚",
+  "fiveReadText": "5枚中2枚読了",
+  "fiveDone": "5枚すべて読了",
+  "fiveWaiting": "新しい5枚が待っています",
+  "shelf": {
+   "2026-12-30": "[{\"id\":\"cinema-editing-2\",\"topic\":\"映画\",\"subject\":\"Cinema\",\"color\":\"#6E3AFF\",\"ink\":\"#FFFFFF\",\"question\":\"In a typical Hollywood feature made between 1930 and 1960, how long did the average shot last?\"},{\"id\":\"science-insulation-3\",\"topic\":\"科学\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"What share of a single-glazed window's resistance to heat loss comes from its 4 mm of glass?\"},{\"id\":\"technology-induction-magnetic-field\",\"topic\":\"テクノロジー\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"How does an induction hob heat a pot with no flame?\"},{\"id\":\"art-seeing-for-yourself-2\",\"topic\":\"アート\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"A visitor at the Metropolitan Museum stops in front of a famous painting. How long do they spend looking at it?\"},{\"id\":\"psychology-the-open-door\",\"topic\":\"心理学\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"One view: show what makes you odd, even if most people leave?\"},{\"id\":\"medicine-how-they-work-6\",\"topic\":\"医学\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Pfizer's 2020 trial reported 95% efficacy against Covid. Roughly what share of its vaccinated volunteers fell ill with it?\",\"hard\":true},{\"id\":\"human_body-egg-breaks-spell\",\"topic\":\"人体\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"What happens to the egg's chemical signals once one sperm gets in?\"},{\"id\":\"philosophy-trolley-problems-1\",\"topic\":\"哲学\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"The runaway trolley feels like a puzzle made for self-driving cars. When do you think each part of it appeared?\"}]",
+   "2026-12-31": "[{\"id\":\"history-british-4\",\"topic\":\"歴史\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"What did enslaved people in the British Caribbean get when slavery was abolished in 1834?\"},{\"id\":\"maths-compounding-3\",\"topic\":\"数学\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"A bank pays 100% a year on £1. What if it paid half that every six months, or a twelfth every month?\"},{\"id\":\"thinking-confusion-helps-memory\",\"topic\":\"思考\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"What good comes from feeling confused while learning?\"},{\"id\":\"pop_culture-celebrity-4\",\"topic\":\"ポップカルチャー\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"A 2001 study found Oscar-winning actors outlived other nominees by almost four years. What did a 2006 reanalysis find?\",\"hard\":true},{\"id\":\"psychology-slot-reward-loop\",\"topic\":\"心理学\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why do flashing lights and frequent small wins keep players playing?\"},{\"id\":\"music-chord-loops-2\",\"topic\":\"音楽\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Pachelbel's Canon sounds as if it has played at weddings for centuries. When do you think it became famous?\"},{\"id\":\"art-turn-the-ambassadors\",\"topic\":\"アート\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"Two powerful men, painted in 1533. And a smear across the floor. Turn the picture until you see what it is.\"},{\"id\":\"space-reusable-boosters-8\",\"topic\":\"宇宙\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: a rocket took off, hovered and landed upright on its own engines as early as 1993?\"}]",
+   "2027-01-01": "[{\"id\":\"sport-coin-tosses-3\",\"topic\":\"スポーツ\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"A referee's coin might land heads far more often than tails. How can it still settle a match fairly, and at what cost?\"},{\"id\":\"weird_facts-wombats-4\",\"topic\":\"へんな事実\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: the northern hairy-nosed wombat recovered from about 35 animals mainly through captive breeding?\"},{\"id\":\"psychology-midas-touch\",\"topic\":\"心理学\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a light touch from your waiter change how much you tip?\"},{\"id\":\"nature-forecasting-4\",\"topic\":\"自然\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Since the 1980s, how fast has the range of useful weather forecasts grown?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"哲学\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"technology-refresh-rates-2\",\"topic\":\"テクノロジー\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"A 60 Hz flat screen, like an old 60 Hz tube TV, shows 60 frames a second. How long is each frame lit?\"},{\"id\":\"history-greenland-compact\",\"topic\":\"歴史\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"Instead of buying Greenland, what deal might Trump offer it?\"},{\"id\":\"economics-averages-that-mislead-2\",\"topic\":\"経済\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"American households' average net worth in 2022 was about $1.06 million. What did the typical household, in the middle, own?\"}]",
+   "2027-01-02": "[{\"id\":\"language-brand-names-4\",\"topic\":\"言語\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Otis lost its trademark on the word escalator in 1950. How does a company lose its own name?\"},{\"id\":\"food-crust-9\",\"topic\":\"食\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"A baguette is a cylinder 6 cm across with a 3 mm crust. Ignoring the ends, what percentage of its volume is crust?\",\"hard\":true},{\"id\":\"maths-sandpile-any-size\",\"topic\":\"数学\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Why can one grain of sand set off an avalanche of any size?\"},{\"id\":\"life-spending-4\",\"topic\":\"暮らし\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Where does most of the average American household's money go: housing, food, transport, health care or entertainment?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"宇宙\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"psychology-first-impressions-2\",\"topic\":\"心理学\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"A recruiter opens your CV. How long do they look at it before deciding whether you are worth a call?\"},{\"id\":\"weird_facts-marble-football-fields\",\"topic\":\"へんな事実\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat's marble, laid flat: how many football fields would it cover?\"},{\"id\":\"human_body-breathing-1\",\"topic\":\"人体\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"A swimmer out of their depth begins to drown. How long do they usually struggle at the surface before going under?\"}]"
+  },
+  "shelfTitle": "探す",
+  "shelfFrom": "「探す」から",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}"
+ },
+ "ja-done": {
+  "date": "2026-12-30",
+  "cardId": "psychology-midas-touch",
+  "question": "Does a light touch from your waiter change how much you tip?",
+  "topic": "心理学",
+  "subject": "Psychology",
+  "color": "#9B5CFF",
+  "ink": "#FFFFFF",
+  "hard": false,
+  "streak": 13,
+  "streakUntil": "2027-01-01",
+  "done": true,
+  "footPlain": "5枚のカード、2分。",
+  "footStreak": "13日連続",
+  "footDone": "今日は完了",
+  "ahead": {
+   "2026-12-30": "Does a light touch from your waiter change how much you tip?",
+   "2026-12-31": "Why is mescaline considered to have low addiction potential?",
+   "2027-01-01": "How long can a drinking straw be?",
+   "2027-01-02": "What is the Micromouse equivalent of the Fosbury flop?"
+  },
+  "aheadId": {
+   "2026-12-30": "psychology-midas-touch",
+   "2026-12-31": "medicine-mescaline-dopamine-reward",
+   "2027-01-01": "nature-longest-straw",
+   "2027-01-02": "technology-micromouse-diagonal-cut-15"
+  },
+  "aheadTopic": {
+   "2026-12-30": "心理学",
+   "2026-12-31": "医学",
+   "2027-01-01": "自然",
+   "2027-01-02": "テクノロジー"
+  },
+  "aheadSubject": {
+   "2026-12-30": "Psychology",
+   "2026-12-31": "Medicine",
+   "2027-01-01": "Nature",
+   "2027-01-02": "Technology"
+  },
+  "aheadColor": {
+   "2026-12-30": "#9B5CFF",
+   "2026-12-31": "#FF3B30",
+   "2027-01-01": "#00D451",
+   "2027-01-02": "#00A6FF"
+  },
+  "aheadInk": {
+   "2026-12-30": "#FFFFFF",
+   "2026-12-31": "#FFFFFF",
+   "2027-01-01": "#10100C",
+   "2027-01-02": "#10100C"
+  },
+  "aheadHard": {},
+  "streakTitle": "連続日数",
+  "streakText": "13日",
+  "streakStart": "今日の5枚を読んで連続記録を始めよう。",
+  "weekDone": "1101111",
+  "weekLabels": "[\"木\",\"金\",\"土\",\"日\",\"月\",\"火\",\"水\"]",
+  "fiveJson": "[{\"id\":\"psychology-midas-touch\",\"topic\":\"心理学\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a light touch from your waiter change how much you tip?\",\"read\":true},{\"id\":\"economics-1929-4\",\"topic\":\"経済\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"In the 1930s, which best predicted how soon a country's economy began to recover?\",\"read\":true},{\"id\":\"science-kepler-water-units\",\"topic\":\"科学\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Before atoms were known, where did Kepler suspect a snowflake's six sides come from?\",\"read\":true},{\"id\":\"maths-sandpile-any-size\",\"topic\":\"数学\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Why can one grain of sand set off an avalanche of any size?\",\"read\":true},{\"id\":\"food-meat-1\",\"topic\":\"食\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"Per kilogram, which puts the most greenhouse gas into the air: beef, dark chocolate, coffee, cheese or chicken?\",\"read\":true}]",
+  "fiveAhead": {
+   "2026-12-31": "[{\"id\":\"medicine-mescaline-dopamine-reward\",\"topic\":\"医学\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Why is mescaline considered to have low addiction potential?\",\"read\":false},{\"id\":\"pop_culture-celebrity-9\",\"topic\":\"ポップカルチャー\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"When Tiger Woods's scandal broke in 2009, roughly how much shareholder value did his sponsors lose, by one estimate?\",\"read\":false},{\"id\":\"human_body-circulation-4\",\"topic\":\"人体\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"An arteriole relaxes and its radius grows by 19%. At the same pressure, how much more blood flows through it?\",\"read\":false},{\"id\":\"music-hooks-8\",\"topic\":\"音楽\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Players of an online game named pop songs from short clips as fast as they could. How quickly was the catchiest one named?\",\"read\":false},{\"id\":\"art-seeing-for-yourself-2\",\"topic\":\"アート\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"A visitor at the Metropolitan Museum stops in front of a famous painting. How long do they spend looking at it?\",\"read\":false}]",
+   "2027-01-01": "[{\"id\":\"nature-longest-straw\",\"topic\":\"自然\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\",\"read\":false},{\"id\":\"science-gravel-third-friction\",\"topic\":\"科学\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true,\"read\":false},{\"id\":\"language-dialects-5\",\"topic\":\"言語\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"True or false: dialects on either side of the Dutch–German border can be closer to each other than to Standard German?\",\"read\":false},{\"id\":\"human_body-miracle-cures-1\",\"topic\":\"人体\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"Four reasons a remedy that does nothing can still seem to work. Which reason explains each grateful customer?\",\"read\":false},{\"id\":\"life-conversation-1\",\"topic\":\"暮らし\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"You say something and the person you are talking to goes quiet. How long a silence before it starts to feel like rejection?\",\"read\":false}]",
+   "2027-01-02": "[{\"id\":\"technology-micromouse-diagonal-cut-15\",\"topic\":\"テクノロジー\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"What is the Micromouse equivalent of the Fosbury flop?\",\"read\":false},{\"id\":\"science-probability-9\",\"topic\":\"科学\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"True or false: precinct vote counts whose first digits break Benford's law are a reliable sign of electoral fraud?\",\"read\":false},{\"id\":\"sport-hosting-8\",\"topic\":\"スポーツ\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"In August 2012, the month of the London Olympics, how did overseas visits to the UK compare with August 2011?\",\"read\":false},{\"id\":\"life-time-4\",\"topic\":\"暮らし\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"On an average day, which takes Americans the most time: watching TV, eating, socialising in person or reading?\",\"read\":false},{\"id\":\"space-distances-3\",\"topic\":\"宇宙\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"In films, spaceships swerve through crowded asteroid fields. In the real asteroid belt, how far apart are neighbouring rocks?\",\"read\":false}]"
+  },
+  "fiveRead": 5,
+  "fiveTitle": "今日の5枚",
+  "fiveReadText": "5枚中5枚読了",
+  "fiveDone": "5枚すべて読了",
+  "fiveWaiting": "新しい5枚が待っています",
+  "shelf": {
+   "2026-12-30": "[{\"id\":\"cinema-editing-2\",\"topic\":\"映画\",\"subject\":\"Cinema\",\"color\":\"#6E3AFF\",\"ink\":\"#FFFFFF\",\"question\":\"In a typical Hollywood feature made between 1930 and 1960, how long did the average shot last?\"},{\"id\":\"science-insulation-3\",\"topic\":\"科学\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"What share of a single-glazed window's resistance to heat loss comes from its 4 mm of glass?\"},{\"id\":\"technology-induction-magnetic-field\",\"topic\":\"テクノロジー\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"How does an induction hob heat a pot with no flame?\"},{\"id\":\"art-seeing-for-yourself-2\",\"topic\":\"アート\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"A visitor at the Metropolitan Museum stops in front of a famous painting. How long do they spend looking at it?\"},{\"id\":\"psychology-the-open-door\",\"topic\":\"心理学\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"One view: show what makes you odd, even if most people leave?\"},{\"id\":\"medicine-how-they-work-6\",\"topic\":\"医学\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Pfizer's 2020 trial reported 95% efficacy against Covid. Roughly what share of its vaccinated volunteers fell ill with it?\",\"hard\":true},{\"id\":\"human_body-egg-breaks-spell\",\"topic\":\"人体\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"What happens to the egg's chemical signals once one sperm gets in?\"},{\"id\":\"philosophy-trolley-problems-1\",\"topic\":\"哲学\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"The runaway trolley feels like a puzzle made for self-driving cars. When do you think each part of it appeared?\"}]",
+   "2026-12-31": "[{\"id\":\"history-british-4\",\"topic\":\"歴史\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"What did enslaved people in the British Caribbean get when slavery was abolished in 1834?\"},{\"id\":\"maths-compounding-3\",\"topic\":\"数学\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"A bank pays 100% a year on £1. What if it paid half that every six months, or a twelfth every month?\"},{\"id\":\"thinking-confusion-helps-memory\",\"topic\":\"思考\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"What good comes from feeling confused while learning?\"},{\"id\":\"pop_culture-celebrity-4\",\"topic\":\"ポップカルチャー\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"A 2001 study found Oscar-winning actors outlived other nominees by almost four years. What did a 2006 reanalysis find?\",\"hard\":true},{\"id\":\"psychology-slot-reward-loop\",\"topic\":\"心理学\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why do flashing lights and frequent small wins keep players playing?\"},{\"id\":\"music-chord-loops-2\",\"topic\":\"音楽\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Pachelbel's Canon sounds as if it has played at weddings for centuries. When do you think it became famous?\"},{\"id\":\"art-turn-the-ambassadors\",\"topic\":\"アート\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"Two powerful men, painted in 1533. And a smear across the floor. Turn the picture until you see what it is.\"},{\"id\":\"space-reusable-boosters-8\",\"topic\":\"宇宙\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: a rocket took off, hovered and landed upright on its own engines as early as 1993?\"}]",
+   "2027-01-01": "[{\"id\":\"sport-coin-tosses-3\",\"topic\":\"スポーツ\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"A referee's coin might land heads far more often than tails. How can it still settle a match fairly, and at what cost?\"},{\"id\":\"weird_facts-wombats-4\",\"topic\":\"へんな事実\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: the northern hairy-nosed wombat recovered from about 35 animals mainly through captive breeding?\"},{\"id\":\"psychology-midas-touch\",\"topic\":\"心理学\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a light touch from your waiter change how much you tip?\"},{\"id\":\"nature-forecasting-4\",\"topic\":\"自然\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Since the 1980s, how fast has the range of useful weather forecasts grown?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"哲学\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"technology-refresh-rates-2\",\"topic\":\"テクノロジー\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"A 60 Hz flat screen, like an old 60 Hz tube TV, shows 60 frames a second. How long is each frame lit?\"},{\"id\":\"history-greenland-compact\",\"topic\":\"歴史\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"Instead of buying Greenland, what deal might Trump offer it?\"},{\"id\":\"economics-averages-that-mislead-2\",\"topic\":\"経済\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"American households' average net worth in 2022 was about $1.06 million. What did the typical household, in the middle, own?\"}]",
+   "2027-01-02": "[{\"id\":\"language-brand-names-4\",\"topic\":\"言語\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Otis lost its trademark on the word escalator in 1950. How does a company lose its own name?\"},{\"id\":\"food-crust-9\",\"topic\":\"食\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"A baguette is a cylinder 6 cm across with a 3 mm crust. Ignoring the ends, what percentage of its volume is crust?\",\"hard\":true},{\"id\":\"maths-sandpile-any-size\",\"topic\":\"数学\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Why can one grain of sand set off an avalanche of any size?\"},{\"id\":\"life-spending-4\",\"topic\":\"暮らし\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Where does most of the average American household's money go: housing, food, transport, health care or entertainment?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"宇宙\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"psychology-first-impressions-2\",\"topic\":\"心理学\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"A recruiter opens your CV. How long do they look at it before deciding whether you are worth a call?\"},{\"id\":\"weird_facts-marble-football-fields\",\"topic\":\"へんな事実\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat's marble, laid flat: how many football fields would it cover?\"},{\"id\":\"human_body-breathing-1\",\"topic\":\"人体\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"A swimmer out of their depth begins to drown. How long do they usually struggle at the surface before going under?\"}]"
+  },
+  "shelfTitle": "探す",
+  "shelfFrom": "「探す」から",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}"
+ },
+ "ru-two": {
+  "date": "2026-12-30",
+  "cardId": "science-kepler-water-units",
+  "question": "Before atoms were known, where did Kepler suspect a snowflake's six sides come from?",
+  "topic": "Наука",
+  "subject": "Science",
+  "color": "#00E5A0",
+  "ink": "#10100C",
+  "hard": false,
+  "streak": 12,
+  "streakUntil": "2026-12-31",
+  "done": false,
+  "footPlain": "Пять карточек, две минуты.",
+  "footStreak": "12 дней подряд",
+  "footDone": "На сегодня всё",
+  "ahead": {
+   "2026-12-30": "Before atoms were known, where did Kepler suspect a snowflake's six sides come from?",
+   "2026-12-31": "Why is mescaline considered to have low addiction potential?",
+   "2027-01-01": "How long can a drinking straw be?",
+   "2027-01-02": "What is the Micromouse equivalent of the Fosbury flop?"
+  },
+  "aheadId": {
+   "2026-12-30": "science-kepler-water-units",
+   "2026-12-31": "medicine-mescaline-dopamine-reward",
+   "2027-01-01": "nature-longest-straw",
+   "2027-01-02": "technology-micromouse-diagonal-cut-15"
+  },
+  "aheadTopic": {
+   "2026-12-30": "Наука",
+   "2026-12-31": "Медицина",
+   "2027-01-01": "Природа",
+   "2027-01-02": "Технологии"
+  },
+  "aheadSubject": {
+   "2026-12-30": "Science",
+   "2026-12-31": "Medicine",
+   "2027-01-01": "Nature",
+   "2027-01-02": "Technology"
+  },
+  "aheadColor": {
+   "2026-12-30": "#00E5A0",
+   "2026-12-31": "#FF3B30",
+   "2027-01-01": "#00D451",
+   "2027-01-02": "#00A6FF"
+  },
+  "aheadInk": {
+   "2026-12-30": "#10100C",
+   "2026-12-31": "#FFFFFF",
+   "2027-01-01": "#10100C",
+   "2027-01-02": "#10100C"
+  },
+  "aheadHard": {},
+  "streakTitle": "Дней подряд",
+  "streakText": "12 дней",
+  "streakStart": "Прочитай сегодняшние пять, чтобы начать серию.",
+  "weekDone": "1101110",
+  "weekLabels": "[\"Ч\",\"П\",\"С\",\"В\",\"П\",\"В\",\"С\"]",
+  "fiveJson": "[{\"id\":\"psychology-midas-touch\",\"topic\":\"Психология\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a light touch from your waiter change how much you tip?\",\"read\":true},{\"id\":\"economics-1929-4\",\"topic\":\"Экономика\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"In the 1930s, which best predicted how soon a country's economy began to recover?\",\"read\":true},{\"id\":\"science-kepler-water-units\",\"topic\":\"Наука\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Before atoms were known, where did Kepler suspect a snowflake's six sides come from?\",\"read\":false},{\"id\":\"maths-sandpile-any-size\",\"topic\":\"Математика\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Why can one grain of sand set off an avalanche of any size?\",\"read\":false},{\"id\":\"food-meat-1\",\"topic\":\"Еда\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"Per kilogram, which puts the most greenhouse gas into the air: beef, dark chocolate, coffee, cheese or chicken?\",\"read\":false}]",
+  "fiveAhead": {
+   "2026-12-31": "[{\"id\":\"medicine-mescaline-dopamine-reward\",\"topic\":\"Медицина\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Why is mescaline considered to have low addiction potential?\",\"read\":false},{\"id\":\"pop_culture-celebrity-9\",\"topic\":\"Поп-культура\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"When Tiger Woods's scandal broke in 2009, roughly how much shareholder value did his sponsors lose, by one estimate?\",\"read\":false},{\"id\":\"human_body-circulation-4\",\"topic\":\"Тело человека\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"An arteriole relaxes and its radius grows by 19%. At the same pressure, how much more blood flows through it?\",\"read\":false},{\"id\":\"music-hooks-8\",\"topic\":\"Музыка\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Players of an online game named pop songs from short clips as fast as they could. How quickly was the catchiest one named?\",\"read\":false},{\"id\":\"art-seeing-for-yourself-2\",\"topic\":\"Искусство\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"A visitor at the Metropolitan Museum stops in front of a famous painting. How long do they spend looking at it?\",\"read\":false}]",
+   "2027-01-01": "[{\"id\":\"nature-longest-straw\",\"topic\":\"Природа\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\",\"read\":false},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Наука\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true,\"read\":false},{\"id\":\"language-dialects-5\",\"topic\":\"Язык\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"True or false: dialects on either side of the Dutch–German border can be closer to each other than to Standard German?\",\"read\":false},{\"id\":\"human_body-miracle-cures-1\",\"topic\":\"Тело человека\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"Four reasons a remedy that does nothing can still seem to work. Which reason explains each grateful customer?\",\"read\":false},{\"id\":\"life-conversation-1\",\"topic\":\"Жизнь\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"You say something and the person you are talking to goes quiet. How long a silence before it starts to feel like rejection?\",\"read\":false}]",
+   "2027-01-02": "[{\"id\":\"technology-micromouse-diagonal-cut-15\",\"topic\":\"Технологии\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"What is the Micromouse equivalent of the Fosbury flop?\",\"read\":false},{\"id\":\"science-probability-9\",\"topic\":\"Наука\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"True or false: precinct vote counts whose first digits break Benford's law are a reliable sign of electoral fraud?\",\"read\":false},{\"id\":\"sport-hosting-8\",\"topic\":\"Спорт\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"In August 2012, the month of the London Olympics, how did overseas visits to the UK compare with August 2011?\",\"read\":false},{\"id\":\"life-time-4\",\"topic\":\"Жизнь\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"On an average day, which takes Americans the most time: watching TV, eating, socialising in person or reading?\",\"read\":false},{\"id\":\"space-distances-3\",\"topic\":\"Космос\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"In films, spaceships swerve through crowded asteroid fields. In the real asteroid belt, how far apart are neighbouring rocks?\",\"read\":false}]"
+  },
+  "fiveRead": 2,
+  "fiveTitle": "Пять на сегодня",
+  "fiveReadText": "Прочитано 2 из 5",
+  "fiveDone": "Все пять прочитаны",
+  "fiveWaiting": "Ждут пять новых карточек",
+  "shelf": {
+   "2026-12-30": "[{\"id\":\"cinema-editing-2\",\"topic\":\"Кино\",\"subject\":\"Cinema\",\"color\":\"#6E3AFF\",\"ink\":\"#FFFFFF\",\"question\":\"In a typical Hollywood feature made between 1930 and 1960, how long did the average shot last?\"},{\"id\":\"science-insulation-3\",\"topic\":\"Наука\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"What share of a single-glazed window's resistance to heat loss comes from its 4 mm of glass?\"},{\"id\":\"technology-induction-magnetic-field\",\"topic\":\"Технологии\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"How does an induction hob heat a pot with no flame?\"},{\"id\":\"art-seeing-for-yourself-2\",\"topic\":\"Искусство\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"A visitor at the Metropolitan Museum stops in front of a famous painting. How long do they spend looking at it?\"},{\"id\":\"psychology-the-open-door\",\"topic\":\"Психология\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"One view: show what makes you odd, even if most people leave?\"},{\"id\":\"medicine-how-they-work-6\",\"topic\":\"Медицина\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Pfizer's 2020 trial reported 95% efficacy against Covid. Roughly what share of its vaccinated volunteers fell ill with it?\",\"hard\":true},{\"id\":\"human_body-egg-breaks-spell\",\"topic\":\"Тело человека\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"What happens to the egg's chemical signals once one sperm gets in?\"},{\"id\":\"philosophy-trolley-problems-1\",\"topic\":\"Философия\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"The runaway trolley feels like a puzzle made for self-driving cars. When do you think each part of it appeared?\"}]",
+   "2026-12-31": "[{\"id\":\"history-british-4\",\"topic\":\"История\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"What did enslaved people in the British Caribbean get when slavery was abolished in 1834?\"},{\"id\":\"maths-compounding-3\",\"topic\":\"Математика\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"A bank pays 100% a year on £1. What if it paid half that every six months, or a twelfth every month?\"},{\"id\":\"thinking-confusion-helps-memory\",\"topic\":\"Мышление\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"What good comes from feeling confused while learning?\"},{\"id\":\"pop_culture-celebrity-4\",\"topic\":\"Поп-культура\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"A 2001 study found Oscar-winning actors outlived other nominees by almost four years. What did a 2006 reanalysis find?\",\"hard\":true},{\"id\":\"psychology-slot-reward-loop\",\"topic\":\"Психология\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why do flashing lights and frequent small wins keep players playing?\"},{\"id\":\"music-chord-loops-2\",\"topic\":\"Музыка\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Pachelbel's Canon sounds as if it has played at weddings for centuries. When do you think it became famous?\"},{\"id\":\"art-turn-the-ambassadors\",\"topic\":\"Искусство\",\"subject\":\"Art\",\"color\":\"#FF00A8\",\"ink\":\"#FFFFFF\",\"question\":\"Two powerful men, painted in 1533. And a smear across the floor. Turn the picture until you see what it is.\"},{\"id\":\"space-reusable-boosters-8\",\"topic\":\"Космос\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: a rocket took off, hovered and landed upright on its own engines as early as 1993?\"}]",
+   "2027-01-01": "[{\"id\":\"sport-coin-tosses-3\",\"topic\":\"Спорт\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"A referee's coin might land heads far more often than tails. How can it still settle a match fairly, and at what cost?\"},{\"id\":\"weird_facts-wombats-4\",\"topic\":\"Курьёзы\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: the northern hairy-nosed wombat recovered from about 35 animals mainly through captive breeding?\"},{\"id\":\"psychology-midas-touch\",\"topic\":\"Психология\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a light touch from your waiter change how much you tip?\"},{\"id\":\"nature-forecasting-4\",\"topic\":\"Природа\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Since the 1980s, how fast has the range of useful weather forecasts grown?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Философия\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"technology-refresh-rates-2\",\"topic\":\"Технологии\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"A 60 Hz flat screen, like an old 60 Hz tube TV, shows 60 frames a second. How long is each frame lit?\"},{\"id\":\"history-greenland-compact\",\"topic\":\"История\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"Instead of buying Greenland, what deal might Trump offer it?\"},{\"id\":\"economics-averages-that-mislead-2\",\"topic\":\"Экономика\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"American households' average net worth in 2022 was about $1.06 million. What did the typical household, in the middle, own?\"}]",
+   "2027-01-02": "[{\"id\":\"language-brand-names-4\",\"topic\":\"Язык\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Otis lost its trademark on the word escalator in 1950. How does a company lose its own name?\"},{\"id\":\"food-crust-9\",\"topic\":\"Еда\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"A baguette is a cylinder 6 cm across with a 3 mm crust. Ignoring the ends, what percentage of its volume is crust?\",\"hard\":true},{\"id\":\"maths-sandpile-any-size\",\"topic\":\"Математика\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Why can one grain of sand set off an avalanche of any size?\"},{\"id\":\"life-spending-4\",\"topic\":\"Жизнь\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Where does most of the average American household's money go: housing, food, transport, health care or entertainment?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Космос\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"psychology-first-impressions-2\",\"topic\":\"Психология\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"A recruiter opens your CV. How long do they look at it before deciding whether you are worth a call?\"},{\"id\":\"weird_facts-marble-football-fields\",\"topic\":\"Курьёзы\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat's marble, laid flat: how many football fields would it cover?\"},{\"id\":\"human_body-breathing-1\",\"topic\":\"Тело человека\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"A swimmer out of their depth begins to drown. How long do they usually struggle at the surface before going under?\"}]"
+  },
+  "shelfTitle": "Обзор",
+  "shelfFrom": "Из «Обзора»",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}"
+ }
+}

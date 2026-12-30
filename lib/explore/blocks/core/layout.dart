@@ -91,7 +91,7 @@ class SectionFrame extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
+        Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -100,14 +100,11 @@ class SectionFrame extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(child: head ?? const SizedBox.shrink()),
-                    if (trailing != null) ...[
-                      const SizedBox(width: 12),
-                      trailing!,
-                    ],
+                    if (trailing != null) ...[const Gap.across(12), trailing!],
                   ],
                 ),
               if (why != null) ...[
-                if (head != null || trailing != null) const SizedBox(height: 3),
+                if (head != null || trailing != null) const Gap(3),
                 BalancedText(
                   why,
                   style: AppText.body(
@@ -120,7 +117,7 @@ class SectionFrame extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 12),
+        const Gap(12),
         child,
       ],
     );

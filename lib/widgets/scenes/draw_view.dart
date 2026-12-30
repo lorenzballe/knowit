@@ -309,9 +309,9 @@ class _DrawSceneViewState extends State<DrawSceneView>
                 child: SizedBox(width: box.maxWidth, child: readouts),
               ),
             ),
-            SizedBox(height: compact ? 8 : 12),
+            Gap(compact ? 8 : 12),
             Expanded(child: _chartArea(context)),
-            SizedBox(height: compact ? 8 : 12),
+            Gap(compact ? 8 : 12),
             SizedBox(
               height: compact ? 54 : 58,
               child: Row(
@@ -351,7 +351,7 @@ class _DrawSceneViewState extends State<DrawSceneView>
                       ),
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const Gap.across(12),
                   _locked
                       ? _AgainButton(
                           ink: ink,
@@ -541,7 +541,7 @@ class _Readouts extends StatelessWidget {
             color: ink.withValues(alpha: 0.6),
           ),
         ),
-        const SizedBox(height: 2),
+        const Gap(2),
         FittedBox(
           fit: BoxFit.scaleDown,
           alignment: Alignment.centerLeft,
@@ -567,7 +567,7 @@ class _Readouts extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(child: block(youCaption, you, strong: truth == null)),
-          const SizedBox(width: 12),
+          const Gap.across(12),
           Expanded(child: block(truthCaption, truth, strong: true)),
         ],
       ),
@@ -610,11 +610,14 @@ class _LockButton extends StatelessWidget {
                   : const Duration(milliseconds: 220),
               curve: Curves.easeOut,
               height: 44,
-              padding: const EdgeInsets.symmetric(horizontal: 18),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 18),
+              ),
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: on ? ink : ink.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(22),
+                borderRadius: rounded(22),
               ),
               child: Text(
                 label,

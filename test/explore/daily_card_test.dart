@@ -13,7 +13,9 @@ import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/explore/blocks/core/daily_card_art.dart';
 import 'package:astuto/explore/blocks/core/daily_card_block.dart';
 import 'package:astuto/explore/blocks/core/daily_card_page.dart';
+import 'package:astuto/explore/blocks/core/daily_card_line.dart';
 import 'package:astuto/explore/blocks/core/daily_card_play.dart';
+import 'package:astuto/explore/blocks/core/daily_card_poll.dart';
 import 'package:astuto/explore/blocks/core/daily_card_rows.dart';
 import 'package:astuto/explore/blocks/core/daily_card_stance.dart';
 import 'package:astuto/explore/explore_block.dart';
@@ -21,6 +23,7 @@ import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/state/app_state.dart';
+import 'package:astuto/sync/daily_says.dart';
 import 'package:astuto/widgets/web/card_thumb.dart';
 
 import 'core_harness.dart';
@@ -37,6 +40,13 @@ final List<Map<String, Object?>> _document = [
 final List<Map<String, Object?>> _rows = [
   for (final s in _document)
     if (s['block'] == 'daily-card') s,
+];
+
+/// Those with days of the week of their own; the week's question stands
+/// there the whole of it.
+final List<Map<String, Object?>> _ofADay = [
+  for (final s in _rows)
+    if ((s['audience'] as Map?)?['weekdays'] != null) s,
 ];
 
 /// The rows of drawn cards, which take a day of the week each from a row a
@@ -170,12 +180,19 @@ void main() {
     // As a build that has never heard of the drawn rows reads it...
     List<int> days(Iterable<Map<String, Object?>> rows) =>
         [for (final s in rows) ...weekdaysOf(s['audience'])]..sort();
-    expect(days(_rows), [1, 2, 3, 4, 5, 6, 7]);
+    expect(days(_ofADay), [1, 2, 3, 4, 5, 6, 7]);
+    expect(
+      [
+        for (final s in _rows)
+          if (!_ofADay.contains(s)) s['id'],
+      ],
+      ['daily-week'],
+    );
     // ... and as this one does: a day given up is another row's.
     expect(
       [
         ...days(_drawn),
-        for (final s in _rows)
+        for (final s in _ofADay)
           for (final int d in weekdaysOf(s['audience']))
             if (!_given(s).contains(d)) d,
       ]..sort(),
@@ -269,6 +286,7 @@ void main() {
             find.byType(switch ((kind, look)) {
               ('side', _) => StanceRow,
               ('estimate', _) => PlayRow,
+              ('poll', _) => PollRow,
               ('number', null) => NumberOpen,
               ('hard', null) => HardRow,
               ('story', null) => PosterRow,
@@ -388,20 +406,25 @@ void main() {
     expect(dots().t, 1);
   });
 
-  testWidgets('claims stand in a row; a view said opens both sides, the far '
-      'one first, and the next claim; where they stood is kept', (
+  testWidgets('a place is chosen, locked in, and kept while the others come '
+      'to stand on the same line; an arrow brings the next claim', (
     tester,
   ) async {
     final app = await readyApp();
     final CoreHost host = CoreHost(app);
     final List<Object?> items = _of('side')['items']! as List;
-    final Map<Object?, Object?> item = items.first! as Map;
-    final String id = item['card']! as String;
-    final List<Object?> sides = item['sides']! as List;
-    final Finder forIt = find.text((sides[0]! as Map)['title']! as String);
-    final Finder against = find.text((sides[1]! as Map)['title']! as String);
-    final Finder scale = find.byKey(const ValueKey('stance-scale'));
+    final String id = (items.first! as Map)['card']! as String;
+    // Thirty of forty are for it, five are not, five see both sides.
+    final MemorySaysStore store = MemorySaysStore({
+      DailySays.keyOf('side', id): const SayCounts({90: 30, 50: 5, 8: 5}),
+    });
+    DailySays.useForTest(store);
+    addTearDown(() => DailySays.useForTest(null, on: false));
     Finder claim(int i) => find.text((items[i]! as Map)['question']! as String);
+    Finder on(String key, String card) => find.descendant(
+      of: find.byKey(ValueKey('stance-$card')),
+      matching: find.byKey(ValueKey(key)),
+    );
     final ExploreSection row = sectionsOf([
       {..._of('side'), 'audience': null, 'items': items.take(3).toList()},
     ]).single;
@@ -409,34 +432,205 @@ void main() {
       tester,
       host,
       [row],
-      size: const Size(390, 1500),
+      size: const Size(390, 900),
       calm: true,
     );
     await show();
-    host.pushScreen = tester
-        .state<NavigatorState>(find.byType(Navigator).first)
-        .push;
-    // The next one is seen to be there, and nothing is open yet.
+    await tester.pump();
     expect(claim(0), findsOneWidget);
-    expect(claim(1), findsOneWidget);
+    expect(find.text('Slide to where you stand'), findsWidgets);
     expect(find.text('See both sides'), findsNothing);
-    final Rect at = tester.getRect(scale.first);
-    // Dragged all the way: the row stays where it is.
+    // Nothing to lock in yet.
+    await tester.tap(on('stance-lock', id));
+    await tester.pumpAndSettle();
+    expect(host.leaned, isEmpty);
+    // Dragged all the way: the row stays where it is, and nothing is said.
     final double left = tester.getTopLeft(claim(0)).dx;
+    final Rect at = tester.getRect(on('stance-scale', id));
     await tester.dragFrom(at.center, Offset(at.width / 2, 0));
     await tester.pumpAndSettle();
     expect(tester.getTopLeft(claim(0)).dx, left);
+    expect(find.text('I completely agree'), findsOneWidget);
+    expect(host.leaned, isEmpty);
+    expect(store.said, isEmpty);
+    // Thought again, then locked in: once, where it stands now.
+    await tester.dragFrom(
+      Offset(at.right - 22, at.center.dy),
+      const Offset(-60, 0),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('I mostly agree'), findsOneWidget);
+    await tester.tap(on('stance-lock', id));
+    await tester.pump();
+    await tester.pumpAndSettle();
     expect(host.leaned.single.$1, id);
     expect(host.leaned.single.$2, 0);
-    expect(find.text('I completely agree'), findsOneWidget);
+    expect(store.said.single.$1, DailySays.keyOf('side', id));
+    // The others are there at once, on the same card: how many stand with
+    // the reader over the line, and at the other end how many do not.
+    expect(find.text('75% stand with you', findRichText: true), findsOneWidget);
+    expect(find.text('Disagree  13%', findRichText: true), findsOneWidget);
+    expect(find.text('Agree', findRichText: true), findsWidgets);
+    // The place no longer moves under a finger passing by.
+    expect(on('stance-scale', id), findsNothing);
+    expect(tester.getTopLeft(claim(0)).dx, left);
+    // One tap, and the next one is asked.
+    final double before = tester.getTopLeft(claim(1)).dx;
+    await tester.tap(on('stance-next', id));
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(claim(1)).dx, lessThan(before - 200));
 
+    // On coming back the row opens on the first not answered, and the first
+    // one is as it was left.
+    await app.recordAnswer(id, '0', confidence: 90);
+    await tester.pumpWidget(const SizedBox());
+    await show();
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(claim(1)).dx, lessThan(60));
+  });
+
+  testWidgets('who is early is told so, and nothing is made up; without the '
+      'server the place alone is told', (tester) async {
+    final List<Object?> items = _of('side')['items']! as List;
+    final String id = (items.first! as Map)['card']! as String;
+    addTearDown(() => DailySays.useForTest(null, on: false));
+    Future<void> lockIn(SaysStore? store) async {
+      DailySays.useForTest(store);
+      final app = await readyApp();
+      await tester.pumpWidget(const SizedBox());
+      await pumpSections(
+        tester,
+        CoreHost(app),
+        [_one('side')],
+        size: const Size(390, 900),
+        calm: true,
+      );
+      await tester.pump();
+      final Rect at = tester.getRect(
+        find.byKey(const ValueKey('stance-scale')),
+      );
+      await tester.tapAt(Offset(at.left + 40, at.center.dy));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('stance-lock')));
+      await tester.pump();
+      await tester.pumpAndSettle();
+      expect(find.textContaining('%', findRichText: true), findsNothing);
+    }
+
+    await lockIn(
+      MemorySaysStore({
+        DailySays.keyOf('side', id): const SayCounts({90: 3}),
+      }),
+    );
+    expect(find.text('You’re among the first to say'), findsOneWidget);
+    await lockIn(null);
+    expect(find.text('I completely disagree'), findsOneWidget);
+    await lockIn(MemorySaysStore()..failing = true);
+    expect(find.text('I completely disagree'), findsOneWidget);
+    // Nobody at all beside the reader, among many.
+    final MemorySaysStore far = MemorySaysStore({
+      DailySays.keyOf('side', id): const SayCounts({90: 30}),
+    });
+    DailySays.useForTest(far);
+    final app = await readyApp();
+    await tester.pumpWidget(const SizedBox());
+    await pumpSections(
+      tester,
+      CoreHost(app),
+      [_one('side')],
+      size: const Size(390, 900),
+      calm: true,
+    );
+    await tester.pump();
+    final Rect at = tester.getRect(find.byKey(const ValueKey('stance-scale')));
+    await tester.tapAt(Offset(at.left + 40, at.center.dy));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('stance-lock')));
+    await tester.pumpAndSettle();
+    expect(find.text('Nobody else stands here yet'), findsOneWidget);
+  });
+
+  testWidgets('the document can have a place said as the finger lifts, and '
+      'nobody else shown', (tester) async {
+    final RemoteConfig before = Remote.config;
+    addTearDown(() => Remote.adopt(before));
+    addTearDown(() => DailySays.useForTest(null, on: false));
+    Remote.adopt(
+      RemoteConfig.parse(
+        jsonEncode({
+          'schema': 1,
+          'hash': 'no-button',
+          'app': {
+            'flags': {'daily.confirm': false, 'daily.others': false},
+          },
+          'strings': <String, Object?>{},
+          'looks': null,
+        }),
+      ),
+    );
+    final List<Object?> items = _of('side')['items']! as List;
+    final String id = (items.first! as Map)['card']! as String;
+    DailySays.useForTest(
+      MemorySaysStore({
+        DailySays.keyOf('side', id): const SayCounts({90: 30}),
+      }),
+    );
+    final app = await readyApp();
+    final CoreHost host = CoreHost(app);
+    await pumpSections(
+      tester,
+      host,
+      [_one('side')],
+      size: const Size(390, 900),
+      calm: true,
+    );
+    final Rect at = tester.getRect(find.byKey(const ValueKey('stance-scale')));
+    await tester.tapAt(Offset(at.right - 60, at.center.dy));
+    await tester.pumpAndSettle();
+    expect(host.leaned, hasLength(1));
+    expect(find.textContaining('%', findRichText: true), findsNothing);
+    expect(find.text('I mostly agree'), findsOneWidget);
+  });
+
+  testWidgets('both sides are heard on a page, the far one first, and the '
+      'reader may move; heard to the end, the next claim comes', (
+    tester,
+  ) async {
+    DailySays.useForTest(null);
+    addTearDown(() => DailySays.useForTest(null, on: false));
+    final app = await readyApp();
+    final CoreHost host = CoreHost(app);
+    final List<Object?> items = _of('side')['items']! as List;
+    final Map<Object?, Object?> item = items.first! as Map;
+    final List<Object?> sides = item['sides']! as List;
+    final Finder forIt = find.text((sides[0]! as Map)['title']! as String);
+    final Finder against = find.text((sides[1]! as Map)['title']! as String);
+    final Finder scale = find.byKey(const ValueKey('stance-scale'));
+    final Finder next = find.text((items[1]! as Map)['question']! as String);
+    await pumpSections(
+      tester,
+      host,
+      sectionsOf([
+        {..._of('side'), 'audience': null, 'items': items.take(3).toList()},
+      ]),
+      size: const Size(390, 1500),
+      calm: true,
+    );
+    host.pushScreen = tester
+        .state<NavigatorState>(find.byType(Navigator).first)
+        .push;
+    final Rect at = tester.getRect(scale.first);
+    await tester.tapAt(Offset(at.right - 70, at.center.dy));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('stance-lock')).first);
+    await tester.pumpAndSettle();
+    final double before = tester.getTopLeft(next).dx;
     await tester.tap(find.text('See both sides'));
     await tester.pumpAndSettle();
     // The far side speaks first, alone; the near one is a button away.
     final Finder on = find.byKey(const ValueKey('stance-voice'));
     expect(against, findsOneWidget);
     expect(forIt, findsNothing);
-    expect(find.byKey(const ValueKey('stance-next')), findsNothing);
     await tester.tap(on);
     await tester.pumpAndSettle();
     expect(forIt, findsOneWidget);
@@ -454,23 +648,12 @@ void main() {
     expect(find.text('You changed your mind'), findsOneWidget);
     expect(host.leaned, hasLength(1));
     expect(host.notes.last.$2, 'stance moved');
-    // The next claim is asked before its reasons are given.
-    await tester.tap(find.byKey(const ValueKey('stance-next')));
-    // The scale not touched yet keeps moving: no settling.
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
-    expect(claim(1), findsOneWidget);
-    expect(on, findsNothing);
-    await tester.tapAt(tester.getCenter(scale));
+    // Back on the row, on the next claim.
+    await tester.tap(find.byKey(const ValueKey('stance-next')).last);
     await tester.pumpAndSettle();
-    expect(host.leaned, hasLength(2));
-    expect(on, findsOneWidget);
-
-    await app.recordAnswer(id, '1', confidence: 90);
-    await tester.pumpWidget(const SizedBox());
-    await show();
-    await tester.pumpAndSettle();
-    expect(find.text('I completely disagree'), findsOneWidget);
+    expect(find.byType(StancePage), findsNothing);
+    expect(tester.getTopLeft(next).dx, lessThan(before - 200));
+    expect(find.text('Lock it in'), findsWidgets);
   });
 
   testWidgets('a claim is read without scrolling, on a phone of any size', (
@@ -518,11 +701,11 @@ void main() {
                 ),
                 child: StancePage(
                   key: ValueKey('$size-$i-$at'),
-                  items: all,
-                  start: i,
+                  item: all[i],
                   words: row.words,
-                  of: (_) => (first: at, at: at),
-                  onSettle: (_, _) {},
+                  of: () => (first: at, at: at),
+                  onSettle: (_) {},
+                  last: false,
                 ),
               ),
             ),
@@ -554,6 +737,16 @@ void main() {
     final app = await readyApp();
     final CoreHost host = CoreHost(app);
     final Map<Object?, Object?> item = _shock as Map;
+    // The answer is 67: 40 was closer than the thirty at 5, not than the ten
+    // at 70.
+    final MemorySaysStore store = MemorySaysStore({
+      DailySays.keyOf('guess', item['card']! as String): const SayCounts({
+        5: 30,
+        70: 10,
+      }),
+    });
+    DailySays.useForTest(store);
+    addTearDown(() => DailySays.useForTest(null, on: false));
     Future<void> show() => pumpSections(
       tester,
       host,
@@ -562,8 +755,11 @@ void main() {
       calm: true,
     );
     await show();
-    expect(find.byKey(const ValueKey('guess-lock')), findsNothing);
     expect(find.text(item['line']! as String), findsNothing);
+    // Not touched yet: there is nothing to lock in.
+    await tester.tap(find.byKey(const ValueKey('guess-lock')));
+    await tester.pumpAndSettle();
+    expect(host.notes, isEmpty);
     final Rect bar = tester.getRect(find.byKey(const ValueKey('guess-bar')));
     await tester.tapAt(Offset(bar.left + bar.width * .4, bar.center.dy));
     await tester.pumpAndSettle();
@@ -574,6 +770,8 @@ void main() {
     expect(find.text('67%'), findsOneWidget);
     expect(find.text('You said 40% · off by 27'), findsOneWidget);
     expect(find.text(item['line']! as String), findsOneWidget);
+    expect(find.text('Closer than 75% of people'), findsOneWidget);
+    expect(store.said.single.$2, 40);
     expect(host.notes.single.$2, 'daily played');
     // Told once: the bar no longer moves, and it is there on coming back.
     await tester.tapAt(Offset(bar.left + bar.width * .9, bar.center.dy));
@@ -585,6 +783,29 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('You said 40% · off by 27'), findsOneWidget);
     DailyPlayed.reset();
+  });
+
+  test('the dots keep the shape of the crowd, and are people while few', () {
+    // Nine people: nine dots, each where they stand.
+    final Crowd few = Crowd.of(
+      const SayCounts({0: 2, 50: 3, 100: 4}),
+      columns: 51,
+      rows: 9,
+    );
+    expect([few.pile(0), few.pile(25), few.pile(50)], [2, 3, 4]);
+    expect(few.dots(25), hasLength(9));
+    // Thousands: no pile over the room, the tallest where most stand.
+    final Crowd many = Crowd.of(
+      SayCounts({for (int i = 0; i <= 100; i++) i: i < 50 ? 10 : 40}),
+      columns: 51,
+      rows: 9,
+    );
+    expect(many.piles, everyElement(lessThanOrEqualTo(9)));
+    expect(many.pile(45), greaterThan(3 * many.pile(5)));
+    for (final CrowdDot d in many.dots(3)) {
+      expect(d.when, inInclusiveRange(0, 1));
+    }
+    expect(Crowd.none.pile(4), 0);
   });
 
   testWidgets('a person opens their story, on a small phone with large text '
@@ -708,7 +929,7 @@ void main() {
   group('the day’s card says it is the day’s', () {
     // Monday 28 December 2026 to the Sunday after.
     DateTime on(int weekday) => DateTime(2026, 12, 27 + weekday, 9, 41);
-    ExploreSection of(DateTime day) => sectionsOf([..._rows, ..._drawn])
+    ExploreSection of(DateTime day) => sectionsOf([..._ofADay, ..._drawn])
         .singleWhere(
           (s) =>
               weekdaysOf(s.audience).contains(day.weekday) && !givesWay(s, day),

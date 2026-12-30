@@ -12,12 +12,14 @@ import '../widgets/reveal_body.dart';
 import '../widgets/share_sheet.dart';
 import '../widgets/card_edge.dart';
 import '../widgets/hard_ring.dart';
+import '../widgets/leaving.dart';
 import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart';
 import '../data/topics.dart';
 import '../widgets/web/card_thumb.dart';
 import 'deck_viewer_screen.dart';
 import '../analytics.dart';
+import '../widgets/balanced_text.dart' show countsHeld;
 
 /// A single pill opened out of the archive or the saved list: the whole thing
 /// at once, no flip needed.
@@ -32,7 +34,7 @@ import '../analytics.dart';
 /// misses — the cards beside it are a swipe away, in the order they were
 /// shown there: going back out and in again for each was the way through a
 /// shelf, one card at a time.
-class PillDetailScreen extends StatefulWidget {
+class PillDetailScreen extends StatefulWidget implements NamedScreen {
   final Pill pill;
   final AppState app;
 
@@ -46,6 +48,9 @@ class PillDetailScreen extends StatefulWidget {
     required this.app,
     this.among = const [],
   });
+
+  @override
+  String get screenName => 'pill detail';
 
   @override
   State<PillDetailScreen> createState() => _PillDetailScreenState();
@@ -70,7 +75,6 @@ class _PillDetailScreenState extends State<PillDetailScreen> {
 
   @override
   void dispose() {
-    BookPlayerRoom.cardsClosed();
     _pages.dispose();
     super.dispose();
   }
@@ -103,8 +107,10 @@ class _PillDetailScreenState extends State<PillDetailScreen> {
       : Color.alphaBlend(pill.color.withValues(alpha: 0.10), context.p.surface);
 
   @override
-  Widget build(BuildContext context) =>
-      DockFootless(child: Builder(builder: _built));
+  Widget build(BuildContext context) => Leaving(
+    onGone: BookPlayerRoom.cardsClosed,
+    child: DockFootless(child: Builder(builder: _built)),
+  );
 
   Widget _built(BuildContext context) {
     return ScreenView(
@@ -186,7 +192,7 @@ class _PillDetailScreenState extends State<PillDetailScreen> {
                       if (mounted) setState(() {});
                     },
                   ),
-                  const SizedBox(width: 8),
+                  const Gap.across(8),
                   _RoundAction(
                     label: saved
                         ? context.l10n.removeFromSaved
@@ -200,7 +206,7 @@ class _PillDetailScreenState extends State<PillDetailScreen> {
                       if (mounted) setState(() {});
                     },
                   ),
-                  const SizedBox(width: 8),
+                  const Gap.across(8),
                   _RoundAction(
                     label: context.l10n.shareThisPill,
                     icon: Icons.ios_share_rounded,
@@ -210,19 +216,22 @@ class _PillDetailScreenState extends State<PillDetailScreen> {
                 ],
               ),
               builder: (context, top) => ListView(
-                padding: EdgeInsets.fromLTRB(22, top + 20, 22, 28),
+                padding: margins(
+                  context,
+                  EdgeInsets.fromLTRB(22, top + 20, 22, 28),
+                ),
                 children: [
                   _CardHead(pill: pill, onOpen: () => _openCard(context, pill)),
-                  const SizedBox(height: 22),
+                  const Gap(22),
                   if (answered != null) ...[
                     _AnsweredLine(pill: pill, given: answered),
-                    const SizedBox(height: 16),
+                    const Gap(16),
                   ],
                   // The same reveal the card shows. This used to print
                   // pill.answer alone, which on a worked problem is the last
                   // line of the solution and on a debate is one side of it.
                   RevealBody.onPage(pill, context.p),
-                  const SizedBox(height: 24),
+                  const Gap(24),
                   CardNoteSection(app: widget.app, pill: pill),
                 ],
               ),
@@ -237,7 +246,7 @@ class _PillDetailScreenState extends State<PillDetailScreen> {
   /// a card in words face down, to be turned over again. The viewer says,
   /// in its 'card closed', that it was opened from here.
   void _openCard(BuildContext context, Pill pill) => Navigator.of(context).push(
-    MaterialPageRoute(
+    AstuteRoute(
       builder: (_) => DeckViewerScreen(
         app: widget.app,
         deck: [pill],
@@ -300,7 +309,7 @@ class _CardHead extends StatelessWidget {
               child: _ringed(
                 context,
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(30),
+                  borderRadius: rounded(30),
                   child: AspectRatio(
                     // The picture's own shape: the card whole.
                     aspectRatio: 458 / 758,
@@ -336,7 +345,7 @@ class _CardHead extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         _Play(pill: pill, label: l.playTheCard, onTap: onOpen),
       ],
     );
@@ -383,7 +392,10 @@ class _Words extends StatelessWidget {
       ),
     );
     return Container(
-      padding: EdgeInsets.fromLTRB(26, 26, 26, foot == null ? 26 : 20),
+      padding: margins(
+        context,
+        EdgeInsets.fromLTRB(26, 26, 26, foot == null ? 26 : 20),
+      ),
       decoration: face
           ? cardFace(
               context,
@@ -403,13 +415,13 @@ class _Words extends StatelessWidget {
             Row(
               children: [
                 Flexible(child: subject),
-                const SizedBox(width: 9),
+                const Gap.across(9),
                 HardTag(accent: ring, ground: shown.color),
               ],
             ),
-          const SizedBox(height: 18),
+          const Gap(18),
           Text(
-            pill.question,
+            countsHeld(pill.question),
             style: AppText.display(
               size: 26,
               weight: FontWeight.w600,
@@ -418,7 +430,7 @@ class _Words extends StatelessWidget {
               color: onCard,
             ),
           ),
-          if (foot != null) ...[const SizedBox(height: 18), foot!],
+          if (foot != null) ...[const Gap(18), foot!],
         ],
       ),
     );
@@ -438,16 +450,16 @@ class _Open extends StatelessWidget {
     final Color ink = HardRing.on(pill) ? context.p.ink : pill.ink;
     return Container(
       height: 36,
-      padding: const EdgeInsets.fromLTRB(11, 0, 14, 0),
+      padding: margins(context, const EdgeInsets.fromLTRB(11, 0, 14, 0)),
       decoration: BoxDecoration(
         color: ink.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: rounded(999),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(Icons.open_in_full_rounded, size: 16, color: ink),
-          const SizedBox(width: 7),
+          const Gap.across(7),
           // Smaller rather than cut or spilling: at a large text size the
           // words are wider than the card.
           Flexible(
@@ -505,7 +517,7 @@ class _Play extends StatelessWidget {
           height: 52,
           decoration: BoxDecoration(
             color: ground,
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: rounded(999),
             border: ring == null
                 ? null
                 : Border.all(color: ring, width: HardRing.width),
@@ -514,7 +526,7 @@ class _Play extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(Icons.play_arrow_rounded, size: 24, color: ink),
-              const SizedBox(width: 6),
+              const Gap.across(6),
               Text(
                 label,
                 style: AppText.body(
@@ -609,7 +621,7 @@ class _AnsweredLine extends StatelessWidget {
           size: 16,
           color: right ? context.p.ink : context.p.alert,
         ),
-        const SizedBox(width: 8),
+        const Gap.across(8),
         Flexible(
           child: Text(
             right

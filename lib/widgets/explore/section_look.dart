@@ -15,6 +15,7 @@ library;
 import 'package:flutter/material.dart';
 
 import '../../explore/explore_block.dart';
+import '../dress.dart' show Pad;
 
 /// The shelves the engine sizes with a [ShelfScale]: the ones that draw a
 /// single size of their own and read no `size` themselves.
@@ -120,7 +121,7 @@ class _Tinted extends StatelessWidget {
           ],
         ),
       ),
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.symmetric(vertical: 18),
         child: child,
       ),

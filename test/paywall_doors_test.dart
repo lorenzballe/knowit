@@ -554,7 +554,7 @@ void main() {
       );
       // What is free and what is not, said by every door about a thing the
       // free plan gives a part of.
-      expect(kFreeArchiveDays, 7);
+      expect(kFreeArchiveDays.value, 7);
       await open(tester, 'archive');
       expect(
         line(tester),

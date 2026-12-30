@@ -101,7 +101,7 @@ class PathDoor extends StatelessWidget {
         child: InkWell(
           customBorder: const StadiumBorder(),
           onTap: () => _open(context, path, where.at),
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.fromLTRB(14, 9, 12, 9),
             // Smaller rather than cut or spilling: at a large text size a
             // long theme and the way on are wider than the screen.
@@ -111,7 +111,7 @@ class PathDoor extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   SubjectIcon(subject: style.name, size: 14, ink: tint),
-                  const SizedBox(width: 8),
+                  const Gap.across(8),
                   Text(
                     place ? '$theme · $at' : theme,
                     maxLines: 1,
@@ -121,7 +121,7 @@ class PathDoor extends StatelessWidget {
                       color: p.ink,
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const Gap.across(12),
                   Text(
                     l.pathDoorNext,
                     maxLines: 1,

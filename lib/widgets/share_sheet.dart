@@ -17,6 +17,7 @@ import '../utils/share_origin.dart';
 import 'scaled_text.dart';
 import 'source_foot.dart';
 import 'share_targets.dart';
+import 'balanced_text.dart' show countsHeld;
 
 /// Opens the share sheet for [pill]: the card as it leaves, and the ways it
 /// can go.
@@ -40,7 +41,7 @@ Future<void> showShareSheet(BuildContext context, Pill pill) {
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     barrierColor: const Color(0x8C141416),
-    builder: (_) => _ShareSheet(pill: pill),
+    builder: dressed('sheet share', (_) => _ShareSheet(pill: pill)),
   );
 }
 
@@ -169,9 +170,9 @@ class _ShareSheetState extends State<_ShareSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(height: 16),
+            const Gap(16),
             ShareSheetTitle(context.l10n.shareThisCard),
-            const SizedBox(height: 20),
+            const Gap(20),
             // The card as it leaves, small, lifted off the sheet. Laid out
             // at its one size and shown shrunk, so the picture made from it
             // is the same on every phone and sharp at a story's size.
@@ -180,7 +181,7 @@ class _ShareSheetState extends State<_ShareSheet> {
                 width: 212,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(22),
+                    borderRadius: rounded(22),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withValues(alpha: 0.28),
@@ -209,7 +210,7 @@ class _ShareSheetState extends State<_ShareSheet> {
                 ),
               ),
             ),
-            const SizedBox(height: 18),
+            const Gap(18),
             Text(
               context.l10n.shareAnswerNote,
               key: const ValueKey('share-note'),
@@ -220,7 +221,7 @@ class _ShareSheetState extends State<_ShareSheet> {
                 color: context.p.inkMuted,
               ),
             ),
-            const SizedBox(height: 22),
+            const Gap(22),
             ShareTargets(
               message: _message,
               link: cardLink(pill.id),
@@ -237,7 +238,7 @@ class _ShareSheetState extends State<_ShareSheet> {
             // it, and the sheet closing once the report has gone
             // (source_foot.dart).
             if (sourceFoot == SourceFoot.stack) ...[
-              const SizedBox(height: 8),
+              const Gap(8),
               ReportLine(
                 key: const ValueKey('share-report'),
                 pill: pill,
@@ -271,10 +272,10 @@ class _ShareCard extends StatelessWidget {
       key: const ValueKey('share-picture'),
       aspectRatio: 4 / 5,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(28, 26, 28, 22),
+        padding: margins(context, const EdgeInsets.fromLTRB(28, 26, 28, 22)),
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(26),
+          borderRadius: rounded(26),
           // A soft light from the top corner and a little dusk at the foot:
           // the subject's colour with some depth to it, so the picture reads
           // as a printed card rather than a flat swatch.
@@ -302,7 +303,7 @@ class _ShareCard extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                 ),
-                const SizedBox(width: 8),
+                const Gap.across(8),
                 Flexible(
                   child: Text(
                     context.l10n.subjectOf(pill.topic).toUpperCase(),
@@ -317,13 +318,13 @@ class _ShareCard extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 18),
+            const Gap(18),
             // Set as large as the space above the bar move will take: the
             // card is four by five whatever the question's length, so a long
             // question comes down in size rather than running off the foot.
             Expanded(
               child: ScaledText(
-                text: pill.question,
+                text: countsHeld(pill.question),
                 min: 16,
                 max: 40,
                 alignment: Alignment.topLeft,
@@ -336,7 +337,7 @@ class _ShareCard extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 14),
+            const Gap(14),
             // What is asked, and nothing of the answer: a picture in a feed
             // is a question to stop on, and the answer is a tap away on
             // the card's page.
@@ -352,9 +353,9 @@ class _ShareCard extends StatelessWidget {
                   color: onCard.withValues(alpha: 0.85),
                 ),
               ),
-            const SizedBox(height: 16),
+            const Gap(16),
             Container(height: 1, color: onCard.withValues(alpha: 0.16)),
-            const SizedBox(height: 12),
+            const Gap(12),
             // The name, and where to find it: a picture in a chat or a
             // story loses the link that went with it, so the address is
             // on the picture itself.

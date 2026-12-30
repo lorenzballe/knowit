@@ -312,10 +312,13 @@ abstract final class DebugLooks {
   /// it ships.
   static bool get todayWithoutTopRow => !debugToolsOn || noTopRow.value;
 
-  /// The profile's top as picked for this run: the plan's own, unless the
-  /// tools are on and another was picked.
+  /// The profile's top as picked for this run: the one picked with the
+  /// tools on, else the server's, else the plan's own.
   static ProfileTopPick get profileTopPicked =>
-      debugToolsOn ? profileTop.value : ProfileTopPick.auto;
+      debugToolsOn && profileTop.value != ProfileTopPick.auto
+      ? profileTop.value
+      : ProfileTopPick.values.asNameMap()[LooksRemote.of('profileTop')] ??
+            ProfileTopPick.auto;
 
   /// Where the day is sent from in this run: as it ships, unless the tools
   /// are on and another way was picked.
@@ -341,10 +344,11 @@ abstract final class DebugLooks {
       ? learn.value
       : LearnLook.values.asNameMap()[LooksRemote.of('learn')] ?? learnShips;
 
-  /// The card's foot as picked for this run: none, so the build's own,
-  /// unless the tools are on and one was picked.
+  /// The card's foot as picked for this run: the one picked with the tools
+  /// on, else the server's, else none, so the build's own.
   static CardFootPick? get cardFootPicked =>
-      debugToolsOn ? cardFoot.value : null;
+      (debugToolsOn ? cardFoot.value : null) ??
+      CardFootPick.values.asNameMap()[LooksRemote.of('cardFoot')];
 
   /// The picture the day is sent as in this run: the one that ships, unless
   /// the tools are on and another was picked.

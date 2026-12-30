@@ -365,7 +365,7 @@ class BetShelf extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
+        Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -378,7 +378,7 @@ class BetShelf extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(child: name),
-                    const SizedBox(width: 12),
+                    const Gap.across(12),
                     trailing!,
                   ],
                 ),
@@ -396,7 +396,7 @@ class BetShelf extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 11),
+        const Gap(11),
         child,
       ],
     );
@@ -419,10 +419,10 @@ class BetWallet extends StatelessWidget {
           child: Container(
             key: const ValueKey('bets-wallet'),
             constraints: const BoxConstraints(minHeight: 30),
-            padding: const EdgeInsets.fromLTRB(8, 4, 11, 4),
+            padding: margins(context, const EdgeInsets.fromLTRB(8, 4, 11, 4)),
             decoration: BoxDecoration(
               color: context.p.inverse,
-              borderRadius: BorderRadius.circular(99),
+              borderRadius: rounded(99),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -432,7 +432,7 @@ class BetWallet extends StatelessWidget {
                   size: 15,
                   color: context.p.onInverse,
                 ),
-                const SizedBox(width: 6),
+                const Gap.across(6),
                 Text(
                   '$points',
                   style: AppText.body(
@@ -537,7 +537,7 @@ class BetFrame extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (top != null) ...[top!, const SizedBox(height: 14)],
+        if (top != null) ...[top!, const Gap(14)],
         CardHead(
           pill: pill,
           label: context.l10n.subjectOf(pill.topic),
@@ -552,7 +552,7 @@ class BetFrame extends StatelessWidget {
                 )
               : null,
         ),
-        const SizedBox(height: 12),
+        const Gap(12),
         // In a row the question has the room of four lines whatever its
         // length, as the canvas gives it, so every game on the row starts
         // level with its neighbours'; a tile grows downwards when its bet
@@ -565,16 +565,16 @@ class BetFrame extends StatelessWidget {
           ),
           child: Text(pill.question, style: questionStyle(qSize, ink.ink)),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         game,
       ],
     );
     final Widget tile = Container(
       width: size.width,
-      padding: EdgeInsets.all(size.padding),
+      padding: margins(context, EdgeInsets.all(size.padding)),
       decoration: BoxDecoration(
         color: ink.ground,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: rounded(22),
         border: ink.edge,
       ),
       child: body,
@@ -669,7 +669,7 @@ class BetWhy extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(top: 6),
       child: Text(
         firstLines(pill.answer, max: null),
@@ -753,12 +753,15 @@ class BetChip extends StatelessWidget {
             duration: motion,
             curve: Curves.easeOutCubic,
             constraints: BoxConstraints(minHeight: height),
-            padding: EdgeInsets.symmetric(horizontal: padding, vertical: 4),
+            padding: margins(
+              context,
+              EdgeInsets.symmetric(horizontal: padding, vertical: 4),
+            ),
             decoration: BoxDecoration(
               color: on
                   ? ink.ink
                   : (ring ? ink.ink.withValues(alpha: 0) : ink.fill),
-              borderRadius: BorderRadius.circular(radius),
+              borderRadius: rounded(radius),
               border: Border.all(
                 color: ring ? ink.ink : ink.ink.withValues(alpha: 0),
                 width: 2,
@@ -778,7 +781,7 @@ class BetChip extends StatelessWidget {
                         ExcludeSemantics(
                           child: Icon(icon, size: 15, color: fg),
                         ),
-                        const SizedBox(width: 7),
+                        const Gap.across(7),
                         Flexible(child: text),
                       ],
                     ),
@@ -1026,12 +1029,12 @@ class SureStep extends StatelessWidget {
             color: ink.ink,
           ),
         ),
-        const SizedBox(height: 10),
+        const Gap(10),
         if (row)
           Row(
             children: [
               for (int i = 0; i < kConfidenceLevels.length; i++) ...[
-                if (i > 0) const SizedBox(width: 6),
+                if (i > 0) const Gap.across(6),
                 Expanded(child: level(kConfidenceLevels[i])),
               ],
             ],
@@ -1372,7 +1375,10 @@ class _BetRowState extends State<BetRow> {
     return SingleChildScrollView(
       controller: _scroll,
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+      padding: margins(
+        context,
+        const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+      ),
       child: IntrinsicHeight(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1406,7 +1412,7 @@ class BetColumn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

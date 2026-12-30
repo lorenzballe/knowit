@@ -2,38 +2,77 @@ package com.astuto.app
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
-import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.content.SharedPreferences
-import android.graphics.Color
+import android.view.View
 import android.widget.RemoteViews
-import org.json.JSONArray
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Date
-import java.util.Locale
-import kotlin.math.roundToInt
+import java.util.concurrent.atomic.AtomicInteger
 
-/// The next card to read today, on the home screen — drawn the way the app
-/// draws a card: the subject's colour for a ground, the subject as an
-/// eyebrow, the question set large, and a foot with the streak. Once the
-/// five are read, a card of today's shelf, turning over every third hour,
-/// and the foot says where it is from.
+/// The next card to read today, on the home screen, drawn as the app draws a
+/// card: the subject's colour for a ground, its mark and name over the
+/// question, the question as large as the widget has room for, and a foot
+/// with the streak when it leaves one. Once the five are read, a card from
+/// Explore, another every few hours, and the foot says where it is from.
 ///
 /// Everything it shows was written down by the app the last time it ran:
 /// the widget reads it back and picks the card for today's date, so it
 /// turns over at midnight whether or not the app is opened. Tapping it
 /// opens that very card in the app.
-class AstutWidget : AppWidgetProvider() {
-    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
-        render(context, manager, ids)
+class AstutWidget : DrawnWidget() {
+    override fun draw(on: Desk): RemoteViews {
+        val snap = on.snap
+        val knobs = on.knobs
+        // The five read, the widget turns to Explore's cards.
+        val turned = if (snap.done && knobs.explore) snap.explore else emptyList()
+        val given = turned.getOrNull(snap.turn % turned.size.coerceAtLeast(1)) ?: snap.card
+        val resting = given.question.isEmpty()
+        val card = if (!resting) given else WidgetCard(
+            question = on.word(R.string.widget_card_empty), ink = Shades.CREAM,
+        )
+        val place = if (turned.isEmpty()) PLACE_TODAY else PLACE_SHELF
+        val five = snap.five.map { it.read }
+        val foot = when {
+            resting -> null
+            turned.isNotEmpty() -> Foot(snap.text("shelfFrom"), R.drawable.mark_explore, five)
+            snap.done -> Foot(snap.text("footDone"), R.drawable.mark_check, five)
+            snap.streak > 0 -> Foot(snap.text("footStreak"), R.drawable.mark_streak, five)
+            else -> Foot(snap.text("footPlain"), dots = five)
+        }
+
+        val views = on.views(R.layout.astut_widget)
+        views.setImageViewResource(
+            R.id.card_ground, if (card.hard) R.drawable.widget_core else R.drawable.widget_background,
+        )
+        views.setInt(R.id.card_ground, "setColorFilter", card.ground)
+        views.setViewVisibility(R.id.card_ring, if (card.hard) View.VISIBLE else View.GONE)
+        views.setInt(R.id.card_ring, "setColorFilter", card.color)
+        val most = knobs.most(on.width, on.height)
+        val plan = Plan.of(
+            on.type, card.question, on.width, on.height, most, Step.card(most, knobs), knobs,
+        )
+        views.setImageViewBitmap(R.id.card_face, on.sheet {
+            card(
+                card, plan, knobs, foot,
+                mark = if (resting) R.drawable.mark_today else Marks.of(card.subject),
+            )
+        })
+        views.setContentDescription(
+            R.id.card_face,
+            listOf(card.topic, card.question, foot?.text ?: "").filter { it.isNotEmpty() }
+                .joinToString(". "),
+        )
+        views.setOnClickPendingIntent(
+            android.R.id.background, openApp(on.context, CODE_CARD, "card.home", card.id, place),
+        )
+        return views
     }
 
     companion object {
         internal const val PREFS = "astut_widget"
-        private const val PAPER = 0xFF141416.toInt()
+
+        /// The four of them.
+        private val all = listOf(AstutWidget(), AstutStreakWidget(), AstutFiveWidget(), AstutShelfWidget())
 
         /// Keeps what the app handed over, all of it, for all four widgets:
         /// words and numbers as they come, and each day of a calendar map
@@ -55,89 +94,25 @@ class AstutWidget : AppWidgetProvider() {
             prefs.apply()
         }
 
-        /// Redraws every widget of Astute on the home screen.
+        private val asked = AtomicInteger()
+
+        /// Redraws every widget of Astute on the home screen. Asked again
+        /// before it has begun, it does it once, with the latest.
         fun refreshAll(context: Context) {
-            val manager = AppWidgetManager.getInstance(context)
-            fun ids(provider: Class<*>) = manager.getAppWidgetIds(ComponentName(context, provider))
-            render(context, manager, ids(AstutWidget::class.java))
-            AstutStreakWidget.render(context, manager, ids(AstutStreakWidget::class.java))
-            AstutFiveWidget.render(context, manager, ids(AstutFiveWidget::class.java))
-            AstutShelfWidget.render(context, manager, ids(AstutShelfWidget::class.java))
-        }
-
-        /// Draws every instance of the widget from what is stored.
-        fun render(context: Context, manager: AppWidgetManager, ids: IntArray) {
-            if (ids.isEmpty()) return
-            val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            val today = todayKey()
-            val stored = prefs.getString("date", "") ?: ""
-            val sameDay = stored == today
-            fun text(key: String) = prefs.getString(key, "") ?: ""
-            fun today(key: String, aheadMap: String): String {
-                val own = text(key)
-                // Today's own line while the app has seen today; otherwise
-                // the calendar's line for this date, handed over in advance.
-                return if (sameDay) own else prefs.getString("${aheadMap}_$today", null) ?: own
-            }
-            val edition = prefs.getInt("edition", 0) + daysBetween(stored, today)
-            val streak = prefs.getInt("streak", 0)
-            val done = sameDay && prefs.getBoolean("done", false)
-            // The five read, the widget turns to today's shelf.
-            val shelf = if (done) shelfOn(prefs, today) else emptyList()
-
-            val topic: String
-            val question: String
-            val color: Int
-            val ink: Int
-            val card: String
-            val place: String
-            val foot: String
-            if (shelf.isNotEmpty()) {
-                val on = shelf[turnOfDay() % shelf.size]
-                topic = on.topic
-                question = on.question
-                color = on.color
-                ink = on.ink
-                card = on.id
-                place = PLACE_SHELF
-                foot = "◎ " + text("shelfFrom")
-            } else {
-                topic = today("topic", "aheadTopic")
-                question = today("question", "ahead")
-                color = parse(today("color", "aheadColor"), PAPER)
-                ink = parse(today("ink", "aheadInk"), Color.WHITE)
-                card = today("cardId", "aheadId")
-                place = PLACE_TODAY
-                // The streak is only known for the day the app last saw; a
-                // later morning says what the day is, not what it did.
-                foot = when {
-                    !sameDay -> text("footPlain")
-                    done -> "✓ " + text("footDone")
-                    streak > 0 -> "● " + text("footStreak")
-                    else -> text("footPlain")
+            val app = context.applicationContext
+            val turn = asked.incrementAndGet()
+            queue.execute {
+                if (turn != asked.get()) return@execute
+                val manager = AppWidgetManager.getInstance(app)
+                for (widget in all) {
+                    for (id in placed(app, manager, widget)) widget.show(app, manager, id)
                 }
-            }
-            val eyebrow = if (topic.isEmpty()) "ASTUTE" else "✦ " + topic.uppercase(Locale.getDefault())
-            val dim = (ink and 0x00FFFFFF) or (0xB8 shl 24)
-            val faint = (ink and 0x00FFFFFF) or (0xC7 shl 24)
-
-            val pending = openApp(context, CODE_CARD, "card.home", card, place)
-            val empty = context.getString(R.string.widget_card_empty)
-            for (id in ids) {
-                val views = RemoteViews(context.packageName, R.layout.astut_widget)
-                views.setInt(R.id.widget_bg, "setColorFilter", color)
-                views.setTextViewText(R.id.widget_eyebrow, eyebrow)
-                views.setTextColor(R.id.widget_eyebrow, dim)
-                views.setTextViewText(R.id.widget_edition, if (edition > 0) "#$edition" else "")
-                views.setTextColor(R.id.widget_edition, dim)
-                views.setTextViewText(R.id.widget_question, question.ifEmpty { empty })
-                views.setTextColor(R.id.widget_question, ink)
-                views.setTextViewText(R.id.widget_foot, foot)
-                views.setTextColor(R.id.widget_foot, faint)
-                views.setOnClickPendingIntent(R.id.widget_root, pending)
-                manager.updateAppWidget(id, views)
+                leaveSamples(app, all)
             }
         }
+
+        private fun placed(context: Context, manager: AppWidgetManager, widget: DrawnWidget) =
+            manager.getAppWidgetIds(ComponentName(context, widget.javaClass))
 
         /// The extras that name the widget a tap came from, the card it
         /// landed on, and where that card lives: [PLACE_TODAY] or
@@ -149,7 +124,7 @@ class AstutWidget : AppWidgetProvider() {
         /// One of today's five, opened on Today.
         internal const val PLACE_TODAY = "today"
 
-        /// A card of today's shelf, opened in Explore.
+        /// One of Explore's, opened there.
         internal const val PLACE_SHELF = "shelf"
 
         /// A request code for every place on a widget that can be tapped.
@@ -185,81 +160,10 @@ class AstutWidget : AppWidgetProvider() {
         /// per widget.
         fun installed(context: Context): List<String> {
             val manager = AppWidgetManager.getInstance(context)
-            fun count(provider: Class<*>) =
-                manager.getAppWidgetIds(ComponentName(context, provider)).size
-            return List(count(AstutWidget::class.java)) { "card.home" } +
-                List(count(AstutStreakWidget::class.java)) { "streak.home" } +
-                List(count(AstutFiveWidget::class.java)) { "five.home" } +
-                List(count(AstutShelfWidget::class.java)) { "shelf.home" }
-        }
-
-        /// Today's shelf on [day], as the app handed it over: the cards at
-        /// the top of Explore the reader has not read.
-        internal fun shelfOn(prefs: SharedPreferences, day: String): List<WidgetCard> =
-            WidgetCard.list(prefs.getString("shelf_$day", "") ?: "", PAPER, Color.WHITE)
-
-        /// Which third of a day's eight it is: the shelf turns to its next
-        /// card every third hour, so a widget showing it is not the same
-        /// card all day.
-        internal fun turnOfDay(): Int = Calendar.getInstance().get(Calendar.HOUR_OF_DAY) / 3
-
-        internal fun todayKey(): String = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
-
-        /// "#RRGGBB" as the app writes it, or the fallback when it did not.
-        internal fun parse(hex: String, fallback: Int): Int {
-            val s = hex.trim()
-            if (s.length != 7 || !s.startsWith("#")) return fallback
-            return try {
-                Color.parseColor(s)
-            } catch (e: IllegalArgumentException) {
-                fallback
-            }
-        }
-
-        /// Whole days from one date to another. Rounded, not cut: the day the
-        /// clocks go forward is 23 hours long, and still a day.
-        internal fun daysBetween(from: String, to: String): Int {
-            if (from.isEmpty()) return 0
-            return try {
-                val format = SimpleDateFormat("yyyy-MM-dd", Locale.US)
-                val a = format.parse(from)?.time ?: return 0
-                val b = format.parse(to)?.time ?: return 0
-                ((b - a) / 86_400_000.0).roundToInt()
-            } catch (e: Exception) {
-                0
-            }
-        }
-    }
-}
-
-/// A card as the app hands it over: its id, subject, colours and question,
-/// and whether it has been read.
-internal class WidgetCard(
-    val id: String,
-    val topic: String,
-    val color: Int,
-    val ink: Int,
-    val question: String,
-    val read: Boolean,
-) {
-    companion object {
-        /// A JSON list of cards, as the app writes them, with the colours to
-        /// fall back on where one is missing.
-        fun list(json: String, color: Int, ink: Int): List<WidgetCard> = try {
-            val list = JSONArray(json)
-            List(list.length()) {
-                val card = list.getJSONObject(it)
-                WidgetCard(
-                    id = card.optString("id", ""),
-                    topic = card.optString("topic", ""),
-                    color = AstutWidget.parse(card.optString("color", ""), color),
-                    ink = AstutWidget.parse(card.optString("ink", ""), ink),
-                    question = card.optString("question", ""),
-                    read = card.optBoolean("read", false),
-                )
-            }
-        } catch (e: Exception) {
-            emptyList()
+            return listOf("card.home", "streak.home", "five.home", "shelf.home")
+                .zip(all).flatMap { (name, widget) ->
+                    List(placed(context, manager, widget).size) { name }
+                }
         }
     }
 }

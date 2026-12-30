@@ -176,16 +176,16 @@ class WorkWallet extends StatelessWidget {
       builder: (context, _) => Container(
         key: const ValueKey('work-wallet'),
         height: 26,
-        padding: const EdgeInsets.fromLTRB(7, 0, 10, 0),
+        padding: margins(context, const EdgeInsets.fromLTRB(7, 0, 10, 0)),
         decoration: BoxDecoration(
           color: context.p.inverse,
-          borderRadius: BorderRadius.circular(99),
+          borderRadius: rounded(99),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(Icons.adjust_rounded, size: 15, color: context.p.onInverse),
-            const SizedBox(width: 5),
+            const Gap.across(5),
             Text(
               '${ExplorePlay.instance.points}',
               style: AppText.body(
@@ -241,17 +241,20 @@ class _Head extends StatelessWidget {
             trailing: read ? ReadMark(pill: pill) : null,
           ),
         ),
-        const SizedBox(width: 8),
+        const Gap.across(8),
         // The game wins the room: in a long language the subject's name
         // gives way first, and the mark beside it still says the subject.
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 196),
           child: Container(
             key: ValueKey('work-game-${pill.id}'),
-            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+            ),
             decoration: BoxDecoration(
               color: pill.ink,
-              borderRadius: BorderRadius.circular(6),
+              borderRadius: rounded(6),
             ),
             child: Text(
               upper(context, _gameOf(context, kind)),
@@ -299,7 +302,7 @@ class _Frame extends StatelessWidget {
       child: Container(
         width: kWorkCardWidth,
         height: kWorkCardHeight,
-        padding: const EdgeInsets.all(18),
+        padding: margins(context, const EdgeInsets.all(18)),
         decoration: cardFace(context, pill.color, radius: 22),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -309,7 +312,7 @@ class _Frame extends StatelessWidget {
             // the row starts at the same height, and every game sits on
             // the card's foot.
             Expanded(
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.only(top: 12, bottom: 12),
                 child: CardQuestion(
                   text: pill.question,
@@ -378,7 +381,7 @@ class _Track extends StatelessWidget {
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       color: fillOn(pill),
-                      borderRadius: BorderRadius.circular(9),
+                      borderRadius: rounded(9),
                     ),
                   ),
                 ),
@@ -391,7 +394,7 @@ class _Track extends StatelessWidget {
                     child: DecoratedBox(
                       decoration: BoxDecoration(
                         color: pill.ink,
-                        borderRadius: BorderRadius.circular(9),
+                        borderRadius: rounded(9),
                       ),
                     ),
                   )
@@ -408,7 +411,7 @@ class _Track extends StatelessWidget {
                     child: DecoratedBox(
                       decoration: BoxDecoration(
                         color: hairOn(pill),
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: rounded(8),
                       ),
                     ),
                   ),
@@ -421,7 +424,7 @@ class _Track extends StatelessWidget {
                     child: DecoratedBox(
                       decoration: BoxDecoration(
                         color: pill.ink,
-                        borderRadius: BorderRadius.circular(2),
+                        borderRadius: rounded(2),
                       ),
                     ),
                   ),
@@ -471,7 +474,7 @@ class _Figure extends StatelessWidget {
             color: pill.ink,
           ),
         ),
-        const SizedBox(width: 10),
+        const Gap.across(10),
         Expanded(
           child: Align(alignment: Alignment.centerRight, child: side),
         ),
@@ -535,7 +538,7 @@ class _PickCard extends StatelessWidget {
       game: Column(
         children: [
           for (int k = 0; k < c.options.length; k++) ...[
-            if (k > 0) const SizedBox(height: 6),
+            if (k > 0) const Gap(6),
             _option(k, c, said, done),
           ],
         ],
@@ -563,7 +566,7 @@ class _PickCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 12),
             decoration: BoxDecoration(
               color: lit ? p.ink : fillOn(p),
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: rounded(10),
             ),
             child: Row(
               children: [
@@ -642,7 +645,7 @@ class _SlideCard extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 10),
+          const Gap(10),
           _Track(
             pill: p,
             value: v,
@@ -651,7 +654,7 @@ class _SlideCard extends StatelessWidget {
                 ? null
                 : (x) => play.put(key, {'v': x, 'ck': false}),
           ),
-          const SizedBox(height: 12),
+          const Gap(12),
           if (checked) ...[
             _Verdict(
               '${l.itIs(inSentence(card.said))} ${l.slideOff(off)}',
@@ -780,7 +783,7 @@ class _CloserCard extends StatelessWidget {
                       child: DecoratedBox(
                         decoration: BoxDecoration(
                           color: fillOn(p),
-                          borderRadius: BorderRadius.circular(9),
+                          borderRadius: rounded(9),
                         ),
                       ),
                     ),
@@ -794,7 +797,7 @@ class _CloserCard extends StatelessWidget {
                       child: DecoratedBox(
                         decoration: BoxDecoration(
                           color: hairOn(p),
-                          borderRadius: BorderRadius.circular(7),
+                          borderRadius: rounded(7),
                         ),
                       ),
                     ),
@@ -807,7 +810,7 @@ class _CloserCard extends StatelessWidget {
                         child: DecoratedBox(
                           decoration: BoxDecoration(
                             color: p.ink,
-                            borderRadius: BorderRadius.circular(2),
+                            borderRadius: rounded(2),
                           ),
                         ),
                       ),
@@ -816,7 +819,7 @@ class _CloserCard extends StatelessWidget {
               );
             },
           ),
-          const SizedBox(height: 7),
+          const Gap(7),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -825,7 +828,7 @@ class _CloserCard extends StatelessWidget {
               Text('100%', style: tick),
             ],
           ),
-          const SizedBox(height: 12),
+          const Gap(12),
           if (!done) ...[
             Row(
               crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -843,7 +846,7 @@ class _CloserCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
+                const Gap.across(8),
                 Text(
                   upper(context, l.stepOf(taps.length + 1, steps)),
                   style: AppText.label(
@@ -855,9 +858,9 @@ class _CloserCard extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 10),
-            Row(children: [pick(false), const SizedBox(width: 8), pick(true)]),
-            const SizedBox(height: 10),
+            const Gap(10),
+            Row(children: [pick(false), const Gap.across(8), pick(true)]),
+            const Gap(10),
           ],
           _Verdict(message, key: ValueKey('closer-said-${p.id}'), pill: p),
           if (done) _Why(p),
@@ -911,7 +914,7 @@ class _BiggerCard extends StatelessWidget {
                 },
           child: ColoredBox(
             color: p.color,
-            child: Padding(
+            child: Pad(
               padding: EdgeInsets.fromLTRB(
                 18,
                 j == 0 ? 18 : 14,
@@ -926,7 +929,7 @@ class _BiggerCard extends StatelessWidget {
                   else
                     CardHead(pill: p),
                   Expanded(
-                    child: Padding(
+                    child: Pad(
                       padding: const EdgeInsets.only(top: 9, bottom: 8),
                       child: CardQuestion(
                         text: p.question,
@@ -954,10 +957,10 @@ class _BiggerCard extends StatelessWidget {
                             color: p.ink,
                           ),
                         ),
-                        const SizedBox(width: 10),
+                        const Gap.across(10),
                         if (big) ...[
                           Icon(Icons.check_rounded, size: 16, color: p.ink),
-                          const SizedBox(width: 4),
+                          const Gap.across(4),
                         ],
                         Flexible(
                           child: Text(
@@ -973,7 +976,7 @@ class _BiggerCard extends StatelessWidget {
                           ),
                         ),
                         // Room for the "or" on the seam.
-                        const SizedBox(width: 40),
+                        const Gap.across(40),
                       ],
                     ),
                   ),
@@ -991,7 +994,7 @@ class _BiggerCard extends StatelessWidget {
       child: Stack(
         children: [
           ClipRRect(
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: rounded(22),
             child: Column(children: [half(0, a), half(1, b)]),
           ),
           Positioned(
@@ -1079,7 +1082,7 @@ class _RangeCard extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 10),
+          const Gap(10),
           _Track(
             pill: p,
             value: g,
@@ -1087,7 +1090,7 @@ class _RangeCard extends StatelessWidget {
             answer: locked ? card.value : null,
             onChanged: locked ? null : (x) => keep(guess: x),
           ),
-          const SizedBox(height: 12),
+          const Gap(12),
           // Once the bet is laid the widths have done their work: the band
           // on the track still shows the one chosen, and the room goes to
           // what the bet came to and why.
@@ -1104,7 +1107,7 @@ class _RangeCard extends StatelessWidget {
             Row(
               children: [
                 for (int j = 0; j < _widths.length; j++) ...[
-                  if (j > 0) const SizedBox(width: 6),
+                  if (j > 0) const Gap.across(6),
                   Expanded(
                     child: FlatButton(
                       key: ValueKey('range-${p.id}-$j'),
@@ -1122,7 +1125,7 @@ class _RangeCard extends StatelessWidget {
                 ],
               ],
             ),
-            const SizedBox(height: 10),
+            const Gap(10),
             FlatButton(
               key: ValueKey('range-bet-${p.id}'),
               label: l.betWord,
@@ -1196,12 +1199,12 @@ class _StakeCard extends StatelessWidget {
           Row(
             children: [
               for (int j = 0; j < c.options.length; j++) ...[
-                if (j > 0) const SizedBox(width: 6),
+                if (j > 0) const Gap.across(6),
                 Expanded(child: _stakeOption(context, j, c, o, done)),
               ],
             ],
           ),
-          const SizedBox(height: 12),
+          const Gap(12),
           if (done) ...[
             _Verdict(
               '${win ? l.youWin(_stakes[k]) : l.youLose(_stakes[k])} '
@@ -1222,9 +1225,9 @@ class _StakeCard extends StatelessWidget {
                     color: subOn(p),
                   ),
                 ),
-                const SizedBox(width: 8),
+                const Gap.across(8),
                 for (int j = 0; j < _stakes.length; j++) ...[
-                  if (j > 0) const SizedBox(width: 5),
+                  if (j > 0) const Gap.across(5),
                   Opacity(
                     opacity: _stakes[j] > wallet && j != k ? 0.35 : 1,
                     child: FlatButton(
@@ -1241,7 +1244,7 @@ class _StakeCard extends StatelessWidget {
                     ),
                   ),
                 ],
-                const SizedBox(width: 8),
+                const Gap.across(8),
                 // The bet takes what room the stakes leave, and keeps to the
                 // right of it: on a narrow card it gives way before the row
                 // runs off the edge.
@@ -1326,11 +1329,11 @@ class _StakeCard extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 220),
           height: 46,
-          padding: const EdgeInsets.symmetric(horizontal: 6),
+          padding: margins(context, const EdgeInsets.symmetric(horizontal: 6)),
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: on ? p.ink : (done ? p.ink.withValues(alpha: 0) : fillOn(p)),
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: rounded(12),
             border: Border.all(
               color: lost ? p.ink : p.ink.withValues(alpha: 0),
               width: 2,
@@ -1363,7 +1366,7 @@ class _Why extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(top: 6),
       child: Text(
         firstLines(pill.answer, max: 150),

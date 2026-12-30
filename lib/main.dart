@@ -7,6 +7,7 @@ import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:in_app_review/in_app_review.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollDirection;
+import 'package:flutter/scheduler.dart' show timeDilation;
 import 'package:native_liquid_glass/native_liquid_glass.dart'
     show LiquidGlassTabBar, LiquidGlassTabItem, NativeLiquidGlassIcon;
 import 'package:flutter/services.dart';
@@ -23,9 +24,12 @@ import 'cloud.dart';
 import 'data/topics.dart' show DayGround, kTopicOrder;
 import 'data/levels.dart' show LevelMemory;
 import 'data/pill_bank.dart';
-import 'data/reader_profile.dart' show kMostLoved;
+import 'data/reader_profile.dart' show kLovesMost;
 import 'data/pills_repository.dart' show dateKey;
 import 'debug_flags.dart';
+import 'paths/path_steps.dart' show nextStepIn;
+import 'remote/remote_pages.dart' show RemotePages;
+import 'screens/remote_page_screen.dart' show StandIn;
 import 'screens/comeback_screen.dart';
 import 'screens/crafting_screen.dart';
 import 'screens/deck_viewer_screen.dart';
@@ -61,6 +65,7 @@ import 'utils/reminders.dart' show remindersSupported;
 import 'utils/upright.dart';
 import 'theme.dart';
 import 'widgets/consent_card.dart' show ConsentCard;
+import 'widgets/dress.dart' show standIn;
 import 'widgets/deeper_sheet.dart';
 import 'widgets/place_ask.dart';
 import 'widgets/launch_intro.dart' show LaunchIntro, LaunchMark;
@@ -70,13 +75,17 @@ import 'remote/build_number.dart';
 import 'remote/gate.dart';
 import 'remote/knobs.dart';
 import 'remote/remote.dart';
-import 'remote/remote_strings.dart';
+import 'remote/remote_strings.dart' hide RemoteMessage;
+import 'remote/remote_messages.dart' show RemoteMessage;
+import 'remote/style.dart';
 import 'screens/gate_screen.dart';
 import 'screens/personalize_screen.dart';
 import 'state/personal_answers.dart';
 import 'widgets/news/news_ask.dart';
 import 'widgets/news/news_story_page.dart';
 import 'store_links.dart';
+import 'widgets/remote_action.dart' show TabDoor;
+import 'widgets/remote_message.dart' show messageDue, raiseMessage;
 import 'widgets/reminder_ask.dart';
 import 'widgets/notif_preprompt.dart'
     show offerNotificationSettings, showNotifPrePrompt;
@@ -300,6 +309,8 @@ class _AstutoAppState extends State<AstutoApp> {
     super.initState();
     // A tap on a card's source opens Go deeper, wherever the card is.
     GoDeeper.open = (context, pill) => showDeeperSheet(context, _app, pill);
+    // A reminder that names the next step on the reader's path.
+    nextStepOf = nextStepIn;
     // A question about a story of the news, answered by Claude.
     NewsAsk.reader = _app;
     // More or less of a story's subject, from the foot of a news page.
@@ -312,6 +323,8 @@ class _AstutoAppState extends State<AstutoApp> {
     // And newer courses, published with the site (CourseCatalog): wherever
     // a course is listed, it is there at once.
     CourseCatalog.revision.addListener(_onChanged);
+    // A screen the server has drawn again is shown in the build's place.
+    standIn = (name, page) => StandIn(app: _app, name: name, child: page);
     _app.init();
   }
 
@@ -324,6 +337,7 @@ class _AstutoAppState extends State<AstutoApp> {
     _app.removeListener(_onChanged);
     Remote.revision.removeListener(_onChanged);
     CourseCatalog.revision.removeListener(_onChanged);
+    standIn = null;
     super.dispose();
   }
 
@@ -353,18 +367,25 @@ class _AstutoAppState extends State<AstutoApp> {
       // document brings new ones.
       builder: (context, child) {
         DayGround.on = !context.p.isDark;
+        // How fast what moves moves, for the whole app (`style.pace`).
+        timeDilation = 100 / AppStyle.now.pace;
         return PhoneFrame(
-          child: RemoteWordsScope(
-            child: GateKeeper(
-              app: _app,
-              // A book read aloud keeps a small player over every screen.
-              child: BookPlayerHost(
+          // And how everything is dressed (lib/remote/style.dart): each screen
+          // has its own over this one, by its name.
+          child: Dressed(
+            name: 'app',
+            child: RemoteWordsScope(
+              child: GateKeeper(
                 app: _app,
-                // And a lesson heard keeps its own, just above the tab bar on
-                // every tab, a tap from "Now playing" (lib/courses/).
-                child: VoicePlayerHost(
+                // A book read aloud keeps a small player over every screen.
+                child: BookPlayerHost(
                   app: _app,
-                  child: child ?? const SizedBox.shrink(),
+                  // And a lesson heard keeps its own, just above the tab bar on
+                  // every tab, a tap from "Now playing" (lib/courses/).
+                  child: VoicePlayerHost(
+                    app: _app,
+                    child: child ?? const SizedBox.shrink(),
+                  ),
                 ),
               ),
             ),
@@ -548,15 +569,15 @@ class _AstutoRootState extends State<AstutoRoot> {
   /// starts in this session can be told from one the phone already knew.
   bool? _hadTrial;
 
-  /// The beat between the reminder sheet's moment arriving and the sheet
-  /// rising, so what the reader just did — the shelf coming up, a paywall
-  /// closing — lands first.
-  static const Duration _kReminderAskBeat = Duration(milliseconds: 1500);
+  /// The beat between a sheet's moment arriving and the sheet rising, so
+  /// what the reader just did — the shelf coming up, a paywall closing —
+  /// lands first (`asks.waitMs`).
+  static Duration get _askBeat => Duration(milliseconds: AppState.asksWaitMs);
 
   /// On a later day the finished shelf has its own line to read first
-  /// ("Hold a card you like"): the sheet waits longer, so the two never
-  /// arrive together (the owner, 17 December 2026).
-  static const Duration _kReminderAskLaterBeat = Duration(milliseconds: 4500);
+  /// ("Hold a card you like"): the reminder's sheet waits three seconds
+  /// longer, so the two never arrive together (the owner, 17 December 2026).
+  static Duration get _askLaterBeat => _askBeat + const Duration(seconds: 3);
   Timer? _reminderAskTimer;
 
   /// The tip after the first finished day, that everything is in Profile
@@ -630,8 +651,9 @@ class _AstutoRootState extends State<AstutoRoot> {
   bool _handover = false;
   bool _stageResolved = false;
 
-  /// The card the first run plays before its offer, while it does.
-  Pill? _firstRunCard;
+  /// The cards the first run plays before its offer, while it does: one,
+  /// as built (AppState.kFirstRunCards).
+  List<Pill> _firstRunCards = const [];
 
   /// True while the first run is the one that opens on a card
   /// (`firstRun.contact`): the card, the pairs, the three loved, the
@@ -682,6 +704,7 @@ class _AstutoRootState extends State<AstutoRoot> {
         _placeAskedThisSitting = false;
         _updateAskedThisSitting = false;
         _updateAskTimer?.cancel();
+        _openingTimer?.cancel();
         _updateAskTimer = null;
         Experiments.sittingEnded();
         _placeAskTimer?.cancel();
@@ -739,6 +762,8 @@ class _AstutoRootState extends State<AstutoRoot> {
     // suggest a newer build: each sheet is asked again whether this is its
     // moment.
     Remote.revision.addListener(_onRemoteChanged);
+    // What a message opens may land after the document that names it.
+    RemotePages.landed.addListener(_considerOpening);
     // A widget's tap: the one that started the app, and any that brings it
     // back, which the phone also says the moment it arrives.
     onWidgetOpened(_takeWidgetOpen);
@@ -858,7 +883,11 @@ class _AstutoRootState extends State<AstutoRoot> {
     // The trial goes first, so a plan that turns on with a trial is heard of
     // with the trial already known — and for the same reason it waits for
     // an answer: before one, no trial means "not asked", not "none".
-    if (store.ready) _app.applyTrial(store.trial);
+    if (store.ready) {
+      _app
+        ..applyFreeDays(store.freeDays)
+        ..applyTrial(store.trial);
+    }
     if (store.ready || store.reviewAccess) _app.applyEntitlement(store.isPlus);
   }
 
@@ -927,6 +956,14 @@ class _AstutoRootState extends State<AstutoRoot> {
     _considerProfileTip();
   }
 
+  /// Notes that a question is being put: nothing else asks in this sitting,
+  /// and the days the server keeps free between two of them
+  /// (AppState.kAsksGap) start again from today.
+  void _noteAsked() {
+    _askedThisSitting = true;
+    unawaited(_app.notedAsk());
+  }
+
   /// Whether the app's own sheet can lead anywhere here: a phone, whose
   /// reminders can be delivered, with a system prompt behind the sheet to
   /// put. The web build has neither, and a test has no Firebase.
@@ -947,7 +984,7 @@ class _AstutoRootState extends State<AstutoRoot> {
     // The sheet is a question too, and the store's rating prompt never
     // follows one in the same session.
     _pushAskedThisSession = true;
-    _askedThisSitting = true;
+    _noteAsked();
     _trialAskDue = false;
     // Where the sheet starts, and whether the reader's habit chose it: read
     // against the time answered, it says whether the habit was the right
@@ -1076,15 +1113,12 @@ class _AstutoRootState extends State<AstutoRoot> {
     if (_reminderAskTimer?.isActive ?? false) return;
     final bool laterDay =
         _reminderAskReason() == 'day done' && _app.completedDates.length > 1;
-    _reminderAskTimer = Timer(
-      laterDay ? _kReminderAskLaterBeat : _kReminderAskBeat,
-      () {
-        _reminderAskTimer = null;
-        if (!mounted || _askingForPush) return;
-        final String? reason = _reminderAskReason();
-        if (reason != null) _offerReminder(reason);
-      },
-    );
+    _reminderAskTimer = Timer(laterDay ? _askLaterBeat : _askBeat, () {
+      _reminderAskTimer = null;
+      if (!mounted || _askingForPush) return;
+      final String? reason = _reminderAskReason();
+      if (reason != null) _offerReminder(reason);
+    });
   }
 
   /// Whether the evening is free for its last word: on Today, a day's five
@@ -1126,7 +1160,7 @@ class _AstutoRootState extends State<AstutoRoot> {
       return;
     }
     if (_skillsTimer?.isActive ?? false) return;
-    _skillsTimer = Timer(_kReminderAskBeat, () async {
+    _skillsTimer = Timer(_askBeat, () async {
       _skillsTimer = null;
       if (!mounted || !_skillsAskDue()) return;
       _askingSkills = true;
@@ -1135,7 +1169,7 @@ class _AstutoRootState extends State<AstutoRoot> {
         _askingSkills = false;
         return;
       }
-      _askedThisSitting = true;
+      _noteAsked();
       await _app.notedSkillsAsked();
       if (mounted) {
         await showSkillsSheet(context, _app, from: 'evening', asked: true);
@@ -1165,7 +1199,7 @@ class _AstutoRootState extends State<AstutoRoot> {
       return;
     }
     if (_tipTimer?.isActive ?? false) return;
-    _tipTimer = Timer(_kReminderAskBeat, () async {
+    _tipTimer = Timer(_askBeat, () async {
       _tipTimer = null;
       if (!mounted || !_profileTipDue()) return;
       _showingTip = true;
@@ -1235,7 +1269,7 @@ class _AstutoRootState extends State<AstutoRoot> {
       return;
     }
     if (_placeAskTimer?.isActive ?? false) return;
-    _placeAskTimer = Timer(_kReminderAskBeat, () {
+    _placeAskTimer = Timer(_askBeat, () {
       _placeAskTimer = null;
       if (!mounted || _placeAskReason() == null) return;
       _offerPlace();
@@ -1280,7 +1314,7 @@ class _AstutoRootState extends State<AstutoRoot> {
       return;
     }
     if (_widgetAskTimer?.isActive ?? false) return;
-    _widgetAskTimer = Timer(_kReminderAskBeat, () {
+    _widgetAskTimer = Timer(_askBeat, () {
       _widgetAskTimer = null;
       if (!mounted || _widgetAskReason() == null) return;
       _offerWidget();
@@ -1293,7 +1327,7 @@ class _AstutoRootState extends State<AstutoRoot> {
     try {
       // A phone with a widget placed, or nothing to ask, has had its turn
       // without a sheet: the sitting is still free for anything else.
-      if (await offerWidget(context, _app)) _askedThisSitting = true;
+      if (await offerWidget(context, _app)) _noteAsked();
     } finally {
       _askingForWidget = false;
     }
@@ -1307,6 +1341,7 @@ class _AstutoRootState extends State<AstutoRoot> {
     _askedThisSitting = true;
     try {
       _placeAskedThisSitting = await offerPlace(context, _app);
+      if (_placeAskedThisSitting) _noteAsked();
     } finally {
       _askingForPlace = false;
     }
@@ -1400,7 +1435,7 @@ class _AstutoRootState extends State<AstutoRoot> {
   Future<void> _askForReview() async {
     if (_askingForReview) return;
     _askingForReview = true;
-    _askedThisSitting = true;
+    _noteAsked();
     await _app.notedReviewAsked();
     await Future<void>.delayed(const Duration(seconds: 2));
     // The store's sheet is the phone's own, drawn over everything: never
@@ -1432,7 +1467,9 @@ class _AstutoRootState extends State<AstutoRoot> {
     _accountAskTimer?.cancel();
     _weekAskTimer?.cancel();
     _updateAskTimer?.cancel();
+    _openingTimer?.cancel();
     Remote.revision.removeListener(_onRemoteChanged);
+    RemotePages.landed.removeListener(_considerOpening);
     _app.removeListener(_onAppStateChanged);
     _lifecycle?.dispose();
     Subscription.instance.removeListener(_onEntitlementChanged);
@@ -1511,7 +1548,7 @@ class _AstutoRootState extends State<AstutoRoot> {
       return;
     }
     if (_accountAskTimer?.isActive ?? false) return;
-    _accountAskTimer = Timer(_kReminderAskBeat, () {
+    _accountAskTimer = Timer(_askBeat, () {
       _accountAskTimer = null;
       if (!mounted || _accountAskReason() == null) return;
       _offerAccount();
@@ -1522,7 +1559,7 @@ class _AstutoRootState extends State<AstutoRoot> {
   Future<void> _offerAccount() async {
     if (_askingForAccount) return;
     _askingForAccount = true;
-    _askedThisSitting = true;
+    _noteAsked();
     try {
       await _app.notedAccountOffered();
       if (!mounted) return;
@@ -1575,7 +1612,7 @@ class _AstutoRootState extends State<AstutoRoot> {
       return;
     }
     if (_weekAskTimer?.isActive ?? false) return;
-    _weekAskTimer = Timer(_kReminderAskBeat, () {
+    _weekAskTimer = Timer(_askBeat, () {
       _weekAskTimer = null;
       if (!mounted || _weekAskReason() == null) return;
       _offerWeek();
@@ -1630,10 +1667,11 @@ class _AstutoRootState extends State<AstutoRoot> {
     if (_updateAskBuild() == null) {
       _updateAskTimer?.cancel();
       _updateAskTimer = null;
+      _considerOpening();
       return;
     }
     if (_updateAskTimer?.isActive ?? false) return;
-    _updateAskTimer = Timer(_kReminderAskBeat, () {
+    _updateAskTimer = Timer(_askBeat, () {
       _updateAskTimer = null;
       if (!mounted) return;
       final int? build = _updateAskBuild();
@@ -1674,6 +1712,45 @@ class _AstutoRootState extends State<AstutoRoot> {
     } finally {
       _askingForUpdate = false;
     }
+  }
+
+  // ── What the server wants said as the app opens ──────────────────────
+
+  bool _opening = false;
+  Timer? _openingTimer;
+
+  /// The message for the moment the app is open and at rest (`open`,
+  /// lib/remote/remote_messages.dart), or null: under the same manners as the
+  /// update's window, which goes before it, and one a sitting.
+  RemoteMessage? _openingDue() {
+    if (!_app.ready || _stage != _Stage.shell || !_onTop) return null;
+    if (_askingForPush || _askingForPlace || _askingForAccount) return null;
+    if (_askingForUpdate || _askedThisSitting || _opening) return null;
+    if (_app.todayIndex > 0 && !_app.dayClosed) return null;
+    return messageDue(_app, 'open', _language, rises: true);
+  }
+
+  void _considerOpening() {
+    if (!mounted) return;
+    if (_openingDue() == null) {
+      _openingTimer?.cancel();
+      _openingTimer = null;
+      return;
+    }
+    if (_openingTimer?.isActive ?? false) return;
+    _openingTimer = Timer(_askBeat, () async {
+      _openingTimer = null;
+      if (!mounted) return;
+      final RemoteMessage? message = _openingDue();
+      if (message == null) return;
+      _opening = true;
+      _askedThisSitting = true;
+      try {
+        await raiseMessage(context, _app, message);
+      } finally {
+        _opening = false;
+      }
+    });
   }
 
   /// A newer remote document was taken up. Its switches can put a sheet
@@ -1721,9 +1798,9 @@ class _AstutoRootState extends State<AstutoRoot> {
     if (_app.contactFirst) {
       // A card in the hand before anything is asked.
       _contact = true;
-      final Pill? card = _app.firstRunCard;
-      if (card == null) return _toPairs();
-      _firstRunCard = card;
+      final List<Pill> cards = _app.firstRunCards;
+      if (cards.isEmpty) return _toPairs();
+      _firstRunCards = cards;
       _go(_Stage.firstCard);
       return;
     }
@@ -1818,9 +1895,7 @@ class _AstutoRootState extends State<AstutoRoot> {
   Future<void> _endOnboardingAsked() async {
     if (learnAsksAim) {
       await Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => AimScreen(app: _app, firstRun: true),
-        ),
+        AstuteRoute<void>(builder: (_) => AimScreen(app: _app, firstRun: true)),
       );
       if (!mounted) return;
     }
@@ -1835,16 +1910,21 @@ class _AstutoRootState extends State<AstutoRoot> {
     // offer of the trial would: after the one card, or at once when the
     // opening has no card left for this reader.
     final bool gift = giftDue(_app);
-    final Pill? card = gift || trialOfferDue(_app) ? _app.firstRunCard : null;
-    if (card == null) {
-      if (_app.firstDayOn) return _afterFirstCard(offers: true);
+    final List<Pill> cards = gift || trialOfferDue(_app)
+        ? _app.firstRunCards
+        : const [];
+    if (cards.isEmpty) {
+      // Nor where the server plays none: the offer or the gift comes at once.
+      if (_app.firstDayOn || AppState.kFirstRunCards.value == 0) {
+        return _afterFirstCard(offers: true);
+      }
       if (gift) {
         _go(_Stage.gift);
         return;
       }
       return _finishOnboarding();
     }
-    _firstRunCard = card;
+    _firstRunCards = cards;
     _go(_Stage.firstCard);
   }
 
@@ -2081,17 +2161,23 @@ class _AstutoRootState extends State<AstutoRoot> {
       // The questions over, and before the first card: a light round the
       // edge, and one line.
       case _Stage.crafting:
-        return CraftingScreen(onDone: () => unawaited(_endOnboarding()));
+        return CraftingScreen(
+          // The three loved, or everything they said they want to learn.
+          subjects: _app.lovedTopics.isNotEmpty
+              ? _app.lovedTopics
+              : _app.pickedTopics.toList(),
+          onDone: () => unawaited(_endOnboarding()),
+        );
 
       // Behind `trial.firstRun`: one real card, the opening's best for this
       // reader, before anything is offered to them.
       case _Stage.firstCard:
-        final Pill? card = _firstRunCard;
-        if (card == null) return const SizedBox.shrink();
+        if (_firstRunCards.isEmpty) return const SizedBox.shrink();
         return FirstCardScreen(
-          key: ValueKey('first-card-${card.id}'),
+          key: ValueKey('first-card-${_firstRunCards.first.id}'),
           app: _app,
-          card: card,
+          card: _firstRunCards.first,
+          more: _firstRunCards.sublist(1),
           onDone: _afterFirstCard,
         );
 
@@ -2099,7 +2185,7 @@ class _AstutoRootState extends State<AstutoRoot> {
         return FirstPairsScreen(
           cards: _pairCards,
           onDone: (picked) {
-            _guessed = picked.take(kMostLoved).toList();
+            _guessed = picked.take(kLovesMost.value).toList();
             _go(_Stage.loves);
           },
         );
@@ -2237,7 +2323,7 @@ class _SplashState extends State<_Splash> {
             bottom: false,
             minimum: const EdgeInsets.only(top: 12),
             child: Builder(
-              builder: (context) => Padding(
+              builder: (context) => Pad(
                 padding: EdgeInsets.only(
                   bottom: MediaQuery.paddingOf(context).bottom,
                 ),
@@ -2359,12 +2445,17 @@ class _AstutoShellState extends State<AstutoShell>
     super.initState();
     _pages.addListener(_followPage);
     _jump.addListener(_followJump);
+    TabDoor.open = _openTab;
     // A tap that came in before the tabs existed — on the splash, through
     // the first run — is followed as soon as they do.
     widget.widgetOpen?.addListener(_followWidget);
     _followWidget();
     widget.openTune?.addListener(_openTune);
   }
+
+  /// Where something of the server's leads to a tab: a message's button, a
+  /// section, a page of ours (lib/widgets/remote_action.dart).
+  void _openTab(String name) => _goTo(_tabNames.indexOf(name), by: 'remote');
 
   /// From the tip after the first day: Profile itself, where the tip's
   /// three things are. Profile listens to the same counter and, once the
@@ -2397,6 +2488,7 @@ class _AstutoShellState extends State<AstutoShell>
   void dispose() {
     widget.widgetOpen?.removeListener(_followWidget);
     widget.openTune?.removeListener(_openTune);
+    if (TabDoor.open == _openTab) TabDoor.open = null;
     _profileGuide.dispose();
     _pages.removeListener(_followPage);
     _pages.dispose();
@@ -2425,12 +2517,12 @@ class _AstutoShellState extends State<AstutoShell>
 
   /// Where a widget's tap lands: exactly on the card it showed.
   ///
-  /// One of today's five still to read is the deck on Today — the five are
-  /// read in order, so the deck is where it is waiting. One already read
-  /// opens over Today, read back, among the cards read so far: the ones
-  /// still to come stay face down where they are. A card of today's shelf
-  /// opens in Explore, among the shelf it came from. Anything else — the
-  /// streak, a card from a day that is over — is Today.
+  /// One of today's five still to read comes to the front of the deck on
+  /// Today, wherever in the five it was. One already read opens over Today,
+  /// read back, among the cards read so far: the ones still to come stay
+  /// face down where they are. One of Explore's opens there, among the
+  /// cards it came with. One from a day that is over opens over Today, on
+  /// its own. Anything else — the streak, a card that is no more — is Today.
   void _land() {
     final ValueNotifier<WidgetOpen?>? pending = widget.widgetOpen;
     final WidgetOpen? open = pending?.value;
@@ -2465,7 +2557,7 @@ class _AstutoShellState extends State<AstutoShell>
           : PillBank.byId(id);
       if (card == null) return;
       Navigator.of(context).push(
-        MaterialPageRoute(
+        AstuteRoute(
           builder: (_) => DeckViewerScreen(
             app: app,
             deck: [card],
@@ -2488,18 +2580,32 @@ class _AstutoShellState extends State<AstutoShell>
     }
 
     _goTo(0, by: 'widget');
-    final int at = id == null
-        ? -1
-        : app.todaysDeck.indexWhere((p) => p.id == id);
-    if (at < 0 || at >= app.todayIndex) return;
-    final List<Pill> read = app.todaysDeck.take(app.todayIndex).toList();
+    if (id == null) return;
+    final int at = app.todaysDeck.indexWhere((p) => p.id == id);
+    if (at >= app.todayIndex) {
+      // Still to read: in front, wherever in the five it was.
+      app.bringForward(id);
+      return;
+    }
+    // Read already, it opens among the ones read so far, and only those. One
+    // that is not today's — tapped on a widget still on the day before, or
+    // on a morning the app has dealt otherwise since — opens on its own.
+    final Pill? other = at >= 0 || PillBank.isRetired(id)
+        ? null
+        : PillBank.byId(id);
+    if (at < 0 && other == null) return;
     Navigator.of(context).push(
-      MaterialPageRoute(
+      AstuteRoute(
         builder: (_) => DeckViewerScreen(
           app: app,
-          deck: read,
-          title: context.l10n.tabToday,
-          initialIndex: at,
+          deck: other != null
+              ? [other]
+              : app.todaysDeck.take(app.todayIndex).toList(),
+          title: other != null
+              ? context.l10n.subjectOf(other.topic)
+              : context.l10n.tabToday,
+          initialIndex: other != null ? 0 : at,
+          countsAsRead: other != null,
           source: 'widget',
         ),
       ),
@@ -2796,7 +2902,7 @@ class _AstutoShellState extends State<AstutoShell>
                             // and the profile scroll on under a glass bar,
                             // and pad their own foot so the last row can
                             // still be lifted clear of it.
-                            builder: (context) => Padding(
+                            builder: (context) => Pad(
                               padding: EdgeInsets.only(
                                 bottom: i == 0 || !barGlass
                                     ? MediaQuery.paddingOf(context).bottom
@@ -3020,7 +3126,7 @@ class _AstutoTabBar extends StatelessWidget {
     if (!appleGlass) return _solidBar(context);
     final double foot = MediaQuery.paddingOf(context).bottom;
     final Widget bar = _appleBar(context);
-    return Padding(
+    return Pad(
       padding: EdgeInsets.fromLTRB(22, 4, 22, MiniDock.appleBarFoot(foot)),
       child: small == null
           ? bar
@@ -3043,7 +3149,7 @@ class _AstutoTabBar extends StatelessWidget {
   /// photographs the app. A solid floating bar; the lit tab a pill of the
   /// inverse colour, its name unfurling in it as the reader arrives.
   Widget _solidBar(BuildContext context) {
-    return Padding(
+    return Pad(
       padding: EdgeInsets.fromLTRB(
         18,
         4,
@@ -3056,7 +3162,7 @@ class _AstutoTabBar extends StatelessWidget {
           color: context.p.surfaceRaised,
           // A little less round than a pill: 26 on the bar and 16 on the lit
           // tab, the pair chosen on the tab-bar sheet (107b).
-          borderRadius: BorderRadius.circular(26),
+          borderRadius: rounded(26),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(
@@ -3096,7 +3202,7 @@ class _AstutoTabBar extends StatelessWidget {
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => onChanged(i),
-                    child: Padding(
+                    child: Pad(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 4,
                         vertical: 5,
@@ -3104,7 +3210,7 @@ class _AstutoTabBar extends StatelessWidget {
                       child: DecoratedBox(
                         decoration: BoxDecoration(
                           color: context.p.ink.withValues(alpha: 0.09 * on),
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: rounded(20),
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -3114,7 +3220,7 @@ class _AstutoTabBar extends StatelessWidget {
                               size: 22,
                               color: lit2,
                             ),
-                            const SizedBox(height: 2),
+                            const Gap(2),
                             Text(
                               label,
                               maxLines: 1,
