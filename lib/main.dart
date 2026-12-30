@@ -72,6 +72,7 @@ import 'remote/gate.dart';
 import 'remote/knobs.dart';
 import 'remote/remote.dart';
 import 'remote/remote_strings.dart';
+import 'remote/style.dart';
 import 'screens/gate_screen.dart';
 import 'screens/personalize_screen.dart';
 import 'state/personal_answers.dart';
