@@ -2437,5 +2437,6 @@
   "threeCloserThan": "{beaten, plural, =0{Diğer herkes daha yakındı} other{{of} kişinin {said} tanesinden daha yakınsın}}",
   "threeAmongFirst": "Bugün ilk yanıtlayanlardan birisin",
   "widgetStreakTitle": "Günlük seri",
-  "nudgeAnswerTitle": "Cevap geldi"
+  "nudgeAnswerTitle": "Cevap geldi",
+  "trialEndEyebrow": "Ücretsiz günlerin bitti"
 }

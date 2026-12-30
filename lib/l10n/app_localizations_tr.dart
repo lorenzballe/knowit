@@ -10358,4 +10358,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get nudgeAnswerTitle => 'Cevap geldi';
+
+  @override
+  String get trialEndEyebrow => 'Ücretsiz günlerin bitti';
 }

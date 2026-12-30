@@ -1,3 +1,8 @@
+/// The store's free days themselves, paid for afterwards or not: when they
+/// began and when they end. The reader who cancelled them has them to the
+/// last, and is told nothing of a charge ([FreeTrial]).
+typedef FreeDays = ({DateTime from, DateTime ends});
+
 /// A free trial the store says will turn into a paid year: when it ends,
 /// and what the year costs from then, in the store's own words.
 ///

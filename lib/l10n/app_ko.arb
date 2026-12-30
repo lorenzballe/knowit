@@ -2437,5 +2437,6 @@
   "threeCloserThan": "{beaten, plural, =0{다른 사람들이 더 가까웠어요} other{{of}명 중 {said}명보다 가까웠어요}}",
   "threeAmongFirst": "오늘 가장 먼저 답한 사람 중 하나예요",
   "widgetStreakTitle": "연속 일수",
-  "nudgeAnswerTitle": "정답이 나왔어요"
+  "nudgeAnswerTitle": "정답이 나왔어요",
+  "trialEndEyebrow": "무료 이용 기간이 끝났어요"
 }

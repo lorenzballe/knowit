@@ -41,6 +41,8 @@ const Map<String, String> kStepSigns = {
   'spot':
       'M2.5 12S6 5.6 12 5.6 21.5 12 21.5 12 18 18.4 12 18.4 2.5 12 2.5 12z '
       'M12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 1 0 0-5.6z',
+  'page':
+      'M12 3.2l2.2 6.6 6.6 2.2-6.6 2.2-2.2 6.6-2.2-6.6L3.2 12l6.6-2.2z',
   'talk':
       'M6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4'
       'A2.5 2.5 0 0 1 4 13.5v-7A2.5 2.5 0 0 1 6.5 4z',
@@ -50,7 +52,7 @@ const Map<String, String> kStepSigns = {
 String stepSign(PathStep step) => switch (step) {
   CardsStep() => 'cards',
   LessonsStep() => 'course',
-  ActStep(:final act) => act.kind,
+  ActStep(:final act) => act.sign,
   CheckStep() => 'check',
 };
 

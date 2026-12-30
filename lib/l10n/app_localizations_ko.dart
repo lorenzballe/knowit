@@ -10058,4 +10058,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get nudgeAnswerTitle => '정답이 나왔어요';
+
+  @override
+  String get trialEndEyebrow => '무료 이용 기간이 끝났어요';
 }

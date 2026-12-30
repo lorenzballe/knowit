@@ -10009,4 +10009,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get nudgeAnswerTitle => '答案揭晓';
+
+  @override
+  String get trialEndEyebrow => '你的免费试用已结束';
 }

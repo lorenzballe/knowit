@@ -11,64 +11,163 @@
 /// * `card` — the subject's colour whole, as a cover: a kicker, the title in
 ///   Fraunces, a line, a button in the ink of the colour;
 /// * `sheet` — the app's own sheet (lib/widgets/astute_sheet.dart), risen
-///   once on a day it is due, over the place it is for.
+///   once on a day it is due, over the place it is for;
+/// * `window` — the window with a picture (lib/widgets/astute_window.dart),
+///   risen the same way, or as the app opens;
+/// * `page` — a page of ours over the whole screen
+///   (lib/screens/remote_page_screen.dart), the same.
 ///
-/// What its button opens is done here ([runMessageAction]); a message that
-/// names a card, a book, a course or a subject this phone has not got is
-/// never shown.
+/// What its button opens is the app's one list of doors
+/// (lib/widgets/remote_action.dart); a message that names a card, a book, a
+/// course, a subject, a path or a page this phone has not got is never shown.
 library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:intl/intl.dart' show DateFormat;
 
 import '../analytics.dart';
-import '../courses/courses.dart';
-import '../courses/courses_screen.dart';
-import '../data/books.dart';
-import '../data/pill_bank.dart';
 import '../data/topics.dart';
-import '../explore/blocks/core/books_block.dart' show openBookPage;
+import '../l10n/dates.dart';
 import '../l10n/l10n.dart';
-import '../legal.dart';
-import '../models/pill.dart';
 import '../remote/remote.dart';
 import '../remote/remote_messages.dart';
-import '../screens/deck_viewer_screen.dart';
-import '../screens/journey_screen.dart' show openJourney;
-import '../screens/paywall_screen.dart';
-import '../screens/reader_library_screen.dart';
-import '../screens/subject_home_screen.dart';
+import '../remote/remote_pages.dart';
+import '../screens/remote_page_screen.dart' show openRemotePage;
 import '../state/app_state.dart';
+import '../sync/subscription.dart';
 import '../theme.dart';
 import 'astute_sheet.dart';
+import 'astute_window.dart';
 import 'press_scale.dart';
+import 'remote_action.dart';
 import 'subject_icon.dart';
 import 'ui.dart';
 
-/// The message due in [place] for [app]'s reader, or null.
-RemoteMessage? messageDue(AppState app, String place, String language) =>
-    RemoteMessages.due(
-      place,
-      app.remoteContext(language),
-      subjects: app.pickedTopics,
-      subjectKnown: kTopics.containsKey,
-      known: (a) => _has(app, a),
-    );
+/// The message due in [place] for [app]'s reader, or null; with [rises], one
+/// that rises over the app, once a day.
+RemoteMessage? messageDue(
+  AppState app,
+  String place,
+  String language, {
+  bool rises = false,
+}) => RemoteMessages.due(
+  place,
+  app.remoteContext(language),
+  subjects: app.pickedTopics,
+  subjectKnown: kTopics.containsKey,
+  known: (a) => canRun(app, a),
+  pageKnown: (page) => RemotePages.ready(page) != null,
+  value: (name) => messageValue(app, name, language),
+  rises: rises,
+);
 
-/// Whether the phone has what [action] names.
-bool _has(AppState app, MessageAction action) => switch (action.open) {
-  'card' => PillBank.byId(action.id!) != null,
-  'book' => _book(app, action.id!) != null,
-  'course' => kCourses.any((c) => c.id == action.id),
-  'subject' => kTopics.containsKey(action.id),
-  _ => true,
-};
-
-CardBook? _book(AppState app, String id) {
-  for (final CardBook b in booksOf(PillBank.live, today: app.today)) {
-    if (b.id == id) return b;
+/// What a message's words mean by [name] ([kMessageValues]), for [app]'s
+/// reader; null where there is no such thing to say.
+String? messageValue(AppState app, String name, String language) {
+  String? more(int n) => n > 0 ? '$n' : null;
+  switch (name) {
+    case 'until':
+      final DateTime? until = app.freeUntil;
+      if (until == null) return null;
+      try {
+        return formatDay(DateFormat.MMMMd(language), until);
+      } catch (_) {
+        return formatDay(DateFormat.MMMMd('en'), until);
+      }
+    case 'left':
+      return app.freeLeft?.toString();
+    case 'streak':
+      return more(app.liveStreak);
+    case 'read':
+      return more(app.seenIds.length);
+    case 'days':
+      return more(app.completedDates.length);
+    case 'month':
+      return Subscription.instance.monthly?.storeProduct.priceString;
+    case 'year':
+      return Subscription.instance.yearly?.storeProduct.priceString;
+    default:
+      return null;
   }
-  return null;
+}
+
+/// Raises [m], one that rises, over [context]'s screen, and does what its
+/// button says. Put away for good once it is acted on, or closed; one with
+/// `times` comes back that many days until it is.
+Future<void> raiseMessage(
+  BuildContext context,
+  AppState app,
+  RemoteMessage m,
+) async {
+  // With its picture already here, or with the app's own.
+  final bool here =
+      m.style == 'window' &&
+      m.picture != null &&
+      await PictureScene.ready(context, m.picture!);
+  if (!context.mounted) return;
+  RemoteMessages.shown(m, app.remoteHere.now);
+  if (_said.add('shown:${m.id}')) {
+    Analytics.capture('message shown', {
+      'message': m.id,
+      'place': m.place,
+      'style': m.style,
+    });
+  }
+  final bool go;
+  switch (m.style) {
+    case 'page':
+      await openRemotePage(context, app, m.page!, from: 'message ${m.id}');
+      go = false;
+    case 'window':
+      final TopicStyle? topic = _topicOf(m);
+      go =
+          await showAstuteWindow(
+            context,
+            AstuteWindow(
+              key: ValueKey('message-${m.id}'),
+              title: m.title,
+              kicker: m.kicker,
+              body: m.body,
+              points: [
+                for (final p in m.points) WindowPoint(p.title, p.line),
+              ],
+              // With nowhere to go, the one button closes it.
+              button: m.action == null
+                  ? m.later ?? context.l10n.closeLabel
+                  : m.button ?? context.l10n.messageOpen,
+              later: m.action == null
+                  ? null
+                  : m.later ?? context.l10n.messageNotNow,
+              scene: here
+                  ? PictureScene(url: m.picture!)
+                  : topic != null
+                  ? SubjectScene(topic: topic)
+                  : const FanScene(),
+              goKey: const ValueKey('message-go'),
+              laterKey: const ValueKey('message-later'),
+            ),
+          ) ??
+          false;
+    default:
+      go =
+          await showAstuteSheet<bool>(
+            context,
+            builder: dressed('sheet message', (_) => MessageSheet(message: m)),
+          ) ??
+          false;
+  }
+  if (go) {
+    if (m.style == 'window') MessageLog.dismiss(m.id);
+    if (context.mounted) await runMessageAction(context, app, m);
+    return;
+  }
+  if (m.dismissible && m.times == null) MessageLog.dismiss(m.id);
+  Analytics.capture('message dismissed', {
+    'message': m.id,
+    'place': m.place,
+    'style': m.style,
+  });
 }
 
 /// Does what [message]'s button says.
@@ -85,45 +184,13 @@ Future<void> runMessageAction(
     'action': a?.open,
   });
   if (a == null) return;
-  switch (a.open) {
-    case 'card':
-      final Pill? pill = PillBank.byId(a.id!);
-      if (pill == null) return;
-      await openDeckViewer(
-        context,
-        app,
-        [pill],
-        message.title,
-        countsAsRead: true,
-        source: 'message',
-      );
-    case 'book':
-      final CardBook? book = _book(app, a.id!);
-      if (book == null) return;
-      await openBookPage(context, app, book, from: 'message');
-    case 'course':
-      for (final Course c in kCourses) {
-        if (c.id == a.id) return openCourse(context, c);
-      }
-    case 'courses':
-      openCourses(context, subject: a.id);
-    case 'subject':
-      await SubjectHomeScreen.open(context, app, a.id!, from: 'message');
-    case 'library':
-      await openReaderLibrary(context, app, from: 'message');
-    case 'journey':
-      openJourney(context, app);
-    case 'paywall':
-      if (app.paidPlus) return;
-      await Navigator.of(context).push(
-        AstuteRoute<void>(
-          builder: (_) =>
-              PaywallScreen(app: app, source: 'message ${message.id}'),
-        ),
-      );
-    case 'url':
-      await openLink(a.url!);
-  }
+  await runAction(
+    context,
+    app,
+    a,
+    from: 'message ${message.id}',
+    title: message.title,
+  );
 }
 
 /// The place a message can stand in: the one due there, drawn as it says,
@@ -166,7 +233,7 @@ class _RemoteMessageSlotState extends State<RemoteMessageSlot> {
       final String language = Localizations.localeOf(context).languageCode;
       final RemoteMessage? m = messageDue(widget.app, widget.place, language);
       if (m == null || _away.contains(m.id)) return const SizedBox.shrink();
-      if (m.style == 'sheet') {
+      if (m.rises) {
         _riseOnce(m);
         return const SizedBox.shrink();
       }
@@ -210,7 +277,7 @@ class _RemoteMessageSlotState extends State<RemoteMessageSlot> {
     setState(() => _away.add(m.id));
   }
 
-  /// A sheet rises once on a day it is due, and once in a sitting.
+  /// One that rises does it once on a day it is due, and once in a sitting.
   void _riseOnce(RemoteMessage m) {
     final DateTime now = widget.app.remoteContext('en').now;
     final String today =
@@ -223,22 +290,7 @@ class _RemoteMessageSlotState extends State<RemoteMessageSlot> {
         _said.remove('sheet:${m.id}');
         return;
       }
-      _seen(m);
-      final bool? go = await showAstuteSheet<bool>(
-        context,
-        builder: dressed('sheet message', (_) => MessageSheet(message: m)),
-      );
-      if (!mounted) return;
-      if (go ?? false) {
-        await runMessageAction(context, widget.app, m);
-      } else if (m.dismissible) {
-        MessageLog.dismiss(m.id);
-        Analytics.capture('message dismissed', {
-          'message': m.id,
-          'place': m.place,
-          'style': m.style,
-        });
-      }
+      await raiseMessage(context, widget.app, m);
     });
   }
 }

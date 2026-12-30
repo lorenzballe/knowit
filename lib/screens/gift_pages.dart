@@ -588,11 +588,16 @@ class _GiftDays extends StatelessWidget {
 /// Whether the gift's end could be said today, whatever the store will say:
 /// a gift over and never said to be, for a reader with no plan. Today
 /// looks for the page ([showGiftEndWhenDue]) only then.
+///
+/// The store's free days end the same way, on the same page; the store is
+/// who knows of them, so any reader without Astute+ is worth the question.
 bool giftEndMayBeDue(AppState app) =>
-    app.giftEndsOn != null &&
-    app.giftEndShownOn == null &&
-    !app.onGift &&
-    !app.paidPlus;
+    (app.giftEndsOn != null &&
+        app.giftEndShownOn == null &&
+        !app.onGift &&
+        !app.paidPlus) ||
+    (!app.isPlus &&
+        (app.remoteContext('en').lapsed || Subscription.instance.ready));
 
 /// [showGiftEndIfDue], once the store has answered — a few seconds at the
 /// most, at launch — so that a plan bought on another phone is heard of
@@ -621,17 +626,28 @@ bool _giftEndLooking = false;
 /// over [context]'s screen — Today, the morning after the gift, before the
 /// five are begun — and only while Today is the screen in front. Noted as
 /// it rises, so it rises once whatever happens next. True when it rose.
+///
+/// The store's free days, over and not paid past, come first: they are the
+/// later of the two, and say what the reader last had ([trialEndDue]).
 Future<bool> showGiftEndIfDue(BuildContext context, AppState app) async {
-  if (_giftEndLooking || !giftEndDue(app)) return false;
+  final FreeDays? had = trialEndDue(app)
+      ? Subscription.instance.freeDays
+      : null;
+  if (_giftEndLooking || (had == null && !giftEndDue(app))) return false;
   // Never over another screen, nor from a tab the reader has left.
   if (!(ModalRoute.of(context)?.isCurrent ?? true)) return false;
   if (!(ScreenPresence.maybeOf(context)?.showing ?? true)) return false;
   _giftEndLooking = true;
   try {
-    await app.notedGiftEnd();
+    if (had != null) await app.notedTrialEnd(had.ends);
+    // With both over, the one page says it for both.
+    if (had == null || app.giftEndsOn != null) await app.notedGiftEnd();
     if (!context.mounted) return false;
     unawaited(
-      Navigator.of(context, rootNavigator: true).push(GiftEndScreen.route(app)),
+      Navigator.of(
+        context,
+        rootNavigator: true,
+      ).push(GiftEndScreen.route(app, had: had)),
     );
     return true;
   } finally {
@@ -646,11 +662,15 @@ class GiftEndScreen extends StatefulWidget implements NamedScreen {
   const GiftEndScreen({
     super.key,
     required this.app,
+    this.had,
     this.numbers,
     this.preview = false,
   });
 
   final AppState app;
+
+  /// The store's free days it says the end of; null, the gift's.
+  final FreeDays? had;
 
   /// What it says: the reader's own numbers, worked out as it opens, when
   /// null; a preview's otherwise.
@@ -664,6 +684,7 @@ class GiftEndScreen extends StatefulWidget implements NamedScreen {
   /// less motion, there at once.
   static Route<void> route(
     AppState app, {
+    FreeDays? had,
     GiftNumbers? numbers,
     bool preview = false,
   }) => AstuteRouteBuilder<void>(
@@ -671,7 +692,7 @@ class GiftEndScreen extends StatefulWidget implements NamedScreen {
     transitionDuration: const Duration(milliseconds: 600),
     reverseTransitionDuration: const Duration(milliseconds: 280),
     pageBuilder: (_, _, _) =>
-        GiftEndScreen(app: app, numbers: numbers, preview: preview),
+        GiftEndScreen(app: app, had: had, numbers: numbers, preview: preview),
     transitionsBuilder: (context, animation, _, child) =>
         MediaQuery.disableAnimationsOf(context)
         ? child
@@ -698,7 +719,10 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
   final Stopwatch _open = Stopwatch()..start();
 
   late final GiftNumbers _numbers =
-      widget.numbers ?? GiftNumbers.of(widget.app);
+      widget.numbers ?? GiftNumbers.of(widget.app, had: widget.had);
+
+  /// What the funnel calls the days that are over.
+  String get _of => widget.had == null ? 'gift' : 'trial';
 
   @override
   void initState() {
@@ -707,6 +731,7 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
     Subscription.instance.addListener(_watchPlan);
     if (!widget.preview) {
       Analytics.capture('gift end shown', {
+        'of': _of,
         'days_read': _numbers.days,
         'cards_read': _numbers.cards,
         'asked': _numbers.asked,
@@ -726,6 +751,7 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
     Subscription.instance.removeListener(_watchPlan);
     if (!widget.preview) {
       Analytics.capture('gift end closed', {
+        'of': _of,
         'left_by': _leftBy,
         'ms_open': _open.elapsedMilliseconds,
         'is_plus': widget.app.isPlus,
@@ -757,7 +783,7 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
     _leftBy = 'keep';
     Navigator.of(context).pushReplacement(
       AstuteRoute<void>(
-        builder: (_) => PaywallScreen(app: widget.app, source: 'gift end'),
+        builder: (_) => PaywallScreen(app: widget.app, source: '$_of end'),
       ),
     );
   }
@@ -808,7 +834,10 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
                 : 10,
           ),
           Text(
-            _offerCaps(context, l.giftEndEyebrow),
+            _offerCaps(
+              context,
+              widget.had == null ? l.giftEndEyebrow : l.trialEndEyebrow,
+            ),
             key: const ValueKey('gift-end-eyebrow'),
             style: AppText.label(
               size: 12,

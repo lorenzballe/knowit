@@ -8,7 +8,7 @@
 library;
 
 import 'dart:convert';
-import 'dart:ui' show Color, Offset, Rect, Size;
+import 'package:flutter/painting.dart' show Color, EdgeInsets, Offset, Rect, Size;
 
 import '../../models/pill.dart';
 import '../small_print.dart';
@@ -54,7 +54,16 @@ sealed class PageMessage {
       case 'tap':
         return const PageTap();
       case 'done':
-        return const PageDone();
+        return PageDone(right: number(raw['right'])?.round());
+      case 'close':
+        return const PageClose();
+      case 'go':
+        return PageGo(raw);
+      case 'at':
+        final double? at = number(raw['at']);
+        return at == null ? null : PageAt(at);
+      case 'keep':
+        return PageKeep(raw['value']);
       case 'haptic':
         final Object? kind = raw['kind'];
         return PageHaptic(kind is String ? kind : 'light');
@@ -173,9 +182,40 @@ class PageTap extends PageMessage {
   const PageTap();
 }
 
-/// The page is finished with the card: it goes on, as a throw sends it.
+/// The page is finished with the card: it goes on, as a throw sends it. A
+/// page that is a whole screen is over, and where it is a step of a path says
+/// how many of its things were right.
 class PageDone extends PageMessage {
-  const PageDone();
+  const PageDone({this.right});
+
+  final int? right;
+}
+
+/// A page that is a whole screen asks to be left.
+class PageClose extends PageMessage {
+  const PageClose();
+}
+
+/// It asks for another place of the app: what a message's button can open,
+/// written the same way (MessageAction in lib/remote/remote_messages.dart).
+class PageGo extends PageMessage {
+  const PageGo(this.action);
+
+  final Object? action;
+}
+
+/// How many of its things are behind the reader.
+class PageAt extends PageMessage {
+  const PageAt(this.at);
+
+  final double at;
+}
+
+/// What it wants kept on the phone, handed back to it the next time.
+class PageKeep extends PageMessage {
+  const PageKeep(this.value);
+
+  final Object? value;
 }
 
 /// A tap of the phone under the finger: `light`, `medium`, `heavy`,
@@ -276,6 +316,40 @@ class PageHard {
   };
 }
 
+/// How far the reader is, for a page that is a whole screen: what it might
+/// want to speak to them by, and nothing that says who they are.
+class PageReader {
+  const PageReader({
+    this.plus = false,
+    this.trial = false,
+    this.days = 0,
+    this.streak = 0,
+    this.read = 0,
+    this.subjects = const {},
+  });
+
+  /// Whether they are on Astute+, and whether it is a trial or a gift.
+  final bool plus;
+  final bool trial;
+
+  /// Days since the app was first opened on this phone.
+  final int days;
+  final int streak;
+
+  /// How many cards they have read, in all and by subject.
+  final int read;
+  final Map<String, int> subjects;
+
+  Map<String, Object?> toJson() => {
+    'plus': plus,
+    'trial': trial,
+    'days': days,
+    'streak': streak,
+    'read': read,
+    'subjects': subjects,
+  };
+}
+
 /// Where the page is shown, as the app tells it: everything a card might
 /// want to know about the reader and the phone, and nothing about who they
 /// are.
@@ -345,6 +419,15 @@ class PageEnv {
   /// card, and a page given none draws itself as it always has.
   final PageHard? hard;
 
+  /// What the phone's own bars and corners cover, for a page as large as the
+  /// screen; the app's own way out counts as one of them.
+  final EdgeInsets safe;
+
+  /// For a page that is a whole screen: how far its reader is, and what it
+  /// asked to have kept ([PageKeep]).
+  final PageReader? reader;
+  final Object? kept;
+
   const PageEnv({
     this.dark = true,
     this.language = 'en',
@@ -364,6 +447,9 @@ class PageEnv {
     this.deeper,
     this.why,
     this.hard,
+    this.safe = EdgeInsets.zero,
+    this.reader,
+    this.kept,
   });
 
   PageEnv copyWith({bool? shown, Size? size}) => PageEnv(
@@ -385,6 +471,9 @@ class PageEnv {
     deeper: deeper,
     why: why,
     hard: hard,
+    safe: safe,
+    reader: reader,
+    kept: kept,
   );
 
   Map<String, Object?> toJson() => {
@@ -397,7 +486,12 @@ class PageEnv {
     'platform': platform,
     'shown': shown,
     'size': {'w': size.width.round(), 'h': size.height.round()},
-    'safe': const {'top': 0, 'right': 0, 'bottom': 0, 'left': 0},
+    'safe': {
+      'top': safe.top.round(),
+      'right': safe.right.round(),
+      'bottom': safe.bottom.round(),
+      'left': safe.left.round(),
+    },
     'corner': corner == null
         ? null
         : {'w': corner!.width.round(), 'h': corner!.height.round()},
@@ -413,6 +507,8 @@ class PageEnv {
     if (deeper != null) 'deeper': deeper,
     if (why != null) 'why': why,
     if (hard != null) 'hard': hard!.toJson(),
+    if (reader != null) 'reader': reader!.toJson(),
+    if (kept != null) 'kept': kept,
   };
 
   /// What changed from [old] that the page should be told, or null when

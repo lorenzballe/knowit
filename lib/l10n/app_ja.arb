@@ -2437,5 +2437,6 @@
   "threeCloserThan": "{beaten, plural, =0{ほかの人のほうが近い予想でした} other{{of}人中{said}人より近い予想}}",
   "threeAmongFirst": "今日は早い回答者のひとりです",
   "widgetStreakTitle": "連続日数",
-  "nudgeAnswerTitle": "答えが出ました"
+  "nudgeAnswerTitle": "答えが出ました",
+  "trialEndEyebrow": "無料期間が終わりました"
 }

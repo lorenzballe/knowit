@@ -2437,5 +2437,6 @@
   "threeCloserThan": "{beaten, plural, =0{其他人都更接近} other{比 {of} 人中的 {said} 人更接近}}",
   "threeAmongFirst": "你是今天最早作答的人之一",
   "widgetStreakTitle": "连续天数",
-  "nudgeAnswerTitle": "答案揭晓"
+  "nudgeAnswerTitle": "答案揭晓",
+  "trialEndEyebrow": "你的免费试用已结束"
 }

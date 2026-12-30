@@ -8,12 +8,18 @@
 //   {t:'ready'}                                the first frame is drawn: the poster can go
 //   {t:'answer', choice, correct, sure}        what the reader committed to, recorded like a native answer
 //   {t:'flip'}  {t:'tap'}                      turn the card over: asked for, or a tap the page left alone
-//   {t:'done'}                                 send the card on, as a throw would
+//   {t:'done', right}                          send the card on, as a throw would; a page that is a whole screen is
+//                                              over, with how many were right where it is a step of a path
 //   {t:'haptic', kind}                         light, medium, heavy, selection, success, warning, error
 //   {t:'open', url}                            a link, opened outside the app
 //   {t:'zones', rects}                         where the page wants every touch, [[x, y, w, h], ...]
 //   {t:'pan', phase, dx, dy, vx, vy}           on the web build only: a drag that is the deck's, not the page's
 //   {t:'error', message}                       something on the page broke
+// And, from a page that is a whole screen (remote/pages/, lib/screens/remote_page_screen.dart):
+//   {t:'close'}                                the way out
+//   {t:'go', open, id, url}                    another place of the app, named as a message's button names one
+//   {t:'at', at}                               how many of its things are behind the reader, for the bar over a step
+//   {t:'keep', value}                          kept on the phone, and in env.kept the next time
 // App to page: {t:'env', env} when something about the reader changes (theme, language, reduced
 // motion, sound, size), {t:'show'} when the card comes in front of the reader, {t:'hide'} when it goes.
 (() => {
@@ -92,7 +98,11 @@
     why: () => send({t: 'why'}),
     flip: () => send({t: 'flip'}),
     tap: () => send({t: 'tap'}),
-    done: () => send({t: 'done'}),
+    done: right => send(Number.isFinite(right) ? {t: 'done', right: Math.round(right)} : {t: 'done'}),
+    close: () => send({t: 'close'}),
+    go: (open, id) => send({t: 'go', open: String(open), id: id == null ? null : String(id)}),
+    at: things => send({t: 'at', at: Number(things) || 0}),
+    keep: value => { env.kept = value; send({t: 'keep', value}); },
     haptic: kind => send({t: 'haptic', kind: String(kind || 'light')}),
     open: url => send({t: 'open', url: String(url)}),
     zones: rects => send({t: 'zones', rects}),

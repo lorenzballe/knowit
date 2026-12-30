@@ -15,6 +15,8 @@ import 'dart:math' as math;
 
 import '../explore/blocks/core/daily_card_block.dart' show DailyItem, wordsOf;
 import '../remote/remote.dart';
+import '../remote/remote_pages.dart';
+import 'act_icon.dart' show kStepSigns;
 
 /// Something a step has the reader read or do.
 sealed class PathAct {
@@ -34,6 +36,9 @@ sealed class PathAct {
 
   /// Its kind, as the document writes it.
   String get kind;
+
+  /// The sign it goes by in its chapter (act_icon.dart).
+  String get sign => kind;
 
   /// Whether how it went is told at its end ("5 of 6 right").
   bool get scored => true;
@@ -459,9 +464,61 @@ PathAct? readAct(String id, Object? raw, String language) {
       return who == null || turns == null
           ? null
           : TalkAct(id: id, title: title, ask: ask, who: who, turns: turns);
+    case 'page':
+      final Object? page = raw['page'], count = raw['count'];
+      final Object? minutes = raw['minutes'], sign = raw['sign'];
+      if (page is! String || !RemotePages.now.containsKey(page)) return null;
+      return PageAct(
+        id: id,
+        title: title,
+        ask: ask,
+        page: page,
+        says: say(raw['says']),
+        count: count is int && count > 0 ? count : 1,
+        seconds: ((minutes is num && minutes > 0 ? minutes : 2) * 60).round(),
+        scored: raw['scored'] == true,
+        sign: sign is String && kStepSigns.containsKey(sign) ? sign : 'page',
+      );
     default:
       return null;
   }
+}
+
+/// A page of ours (lib/remote/remote_pages.dart) that is the whole step:
+/// whatever the build has no kind for, drawn and played by the page itself,
+/// which says how far the reader is and when it is done (`at` and `done`,
+/// docs/cards/kit/astute-bridge.js).
+class PageAct extends PathAct {
+  const PageAct({
+    required super.id,
+    required super.title,
+    required super.ask,
+    required this.page,
+    required this.count,
+    required this.seconds,
+    this.says,
+    this.scored = false,
+    this.sign = 'page',
+  });
+
+  /// Its id in the document's `pages`.
+  final String page;
+
+  /// What it has the reader do, in a word or two; null, the document's own
+  /// word for a page.
+  final String? says;
+
+  @override
+  final int count;
+  @override
+  final int seconds;
+  @override
+  final bool scored;
+  @override
+  final String sign;
+
+  @override
+  String get kind => 'page';
 }
 
 List<DailyItem>? _items(

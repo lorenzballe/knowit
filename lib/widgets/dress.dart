@@ -132,12 +132,19 @@ abstract interface class NamedScreen {
   String get screenName;
 }
 
+/// What stands in a screen's place where the server says so
+/// (`style.screens.<name>.page`): set as the app starts (StandIn,
+/// lib/screens/remote_page_screen.dart), null where nothing can.
+Widget Function(String name, Widget page)? standIn;
+
 /// [page] dressed by its own name, all of it: what it reads of the palette
 /// and of its margins before it draws a thing included. Every page the app
 /// opens goes through here ([AstuteRoute], [AstuteRouteBuilder]).
-Widget dressedPage(Widget page) => page is NamedScreen
-    ? Dressed(name: (page as NamedScreen).screenName, child: page)
-    : page;
+Widget dressedPage(Widget page) {
+  if (page is! NamedScreen) return page;
+  final String name = (page as NamedScreen).screenName;
+  return Dressed(name: name, child: standIn?.call(name, page) ?? page);
+}
 
 /// [builder]'s sheet, or window, dressed by [name].
 WidgetBuilder dressed(String name, WidgetBuilder builder) =>

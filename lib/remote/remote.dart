@@ -146,6 +146,25 @@ class RemoteContext {
   /// new reader's gift, or a friend's week — not yet paid for.
   final bool trial;
 
+  /// Whether it is the new reader's gift, held on the phone with nothing
+  /// bought.
+  final bool gift;
+
+  /// The days left of the gift or of the store's free days, today included;
+  /// null with neither.
+  final int? freeLeft;
+
+  /// Whether Astute+ was theirs once, as a gift, a trial or a plan, and is
+  /// not any more.
+  final bool lapsed;
+
+  /// Whether today's five are done, how many days they have finished, how
+  /// long their streak is and how many cards they have read.
+  final bool doneToday;
+  final int doneDays;
+  final int streak;
+  final int read;
+
   const RemoteContext({
     required this.platform,
     required this.build,
@@ -154,6 +173,13 @@ class RemoteContext {
     required this.daysSinceInstall,
     required this.now,
     this.trial = false,
+    this.gift = false,
+    this.freeLeft,
+    this.lapsed = false,
+    this.doneToday = false,
+    this.doneDays = 0,
+    this.streak = 0,
+    this.read = 0,
   });
 }
 
@@ -407,6 +433,20 @@ abstract final class Audience {
         return value is bool && at.plus == value;
       case 'trial':
         return value is bool && at.trial == value;
+      case 'gift':
+        return value is bool && at.gift == value;
+      case 'lapsed':
+        return value is bool && at.lapsed == value;
+      case 'freeLeft':
+        return at.freeLeft != null && _between(at.freeLeft!, value);
+      case 'doneToday':
+        return value is bool && at.doneToday == value;
+      case 'doneDays':
+        return _between(at.doneDays, value);
+      case 'streak':
+        return _between(at.streak, value);
+      case 'read':
+        return _between(at.read, value);
       case 'minDays':
         return value is num && at.daysSinceInstall >= value;
       case 'maxDays':
@@ -442,6 +482,15 @@ abstract final class Audience {
         return false;
     }
   }
+
+  /// Whether [n] is in [range]: `[least, most]`, or one number for exactly
+  /// that many; no most, `[least]`, for that many or more.
+  static bool _between(int n, Object? range) => switch (range) {
+    final num only => n == only,
+    [final num least] => n >= least,
+    [final num least, final num most] => n >= least && n <= most,
+    _ => false,
+  };
 
   static String? _day(Object? value) =>
       value is String && RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(value)

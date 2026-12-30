@@ -1,0 +1,112 @@
+import 'package:flutter/material.dart';
+
+import '../../l10n/l10n.dart';
+import '../../remote/remote_messages.dart' show MessageAction;
+import '../../remote/remote_pages.dart';
+import '../../screens/remote_page_screen.dart' show pageReaderOf;
+import '../../theme.dart';
+import '../../widgets/remote_action.dart';
+import '../../widgets/web/page_messages.dart';
+import '../../widgets/web/web_surface_view.dart';
+import '../acts.dart';
+import 'stage.dart';
+
+/// A step that is a page of ours: the page fills the room under the bar, says
+/// how many of its things are behind the reader (`at`) and when it is over
+/// (`done`), and only then is there the way on, at the foot every step has.
+class PagePlay extends StatefulWidget {
+  const PagePlay({super.key, required this.act, required this.stage});
+
+  final PageAct act;
+  final ActStage stage;
+
+  @override
+  State<PagePlay> createState() => _PagePlayState();
+}
+
+class _PagePlayState extends State<PagePlay> {
+  late final PageReader _reader = pageReaderOf(widget.stage.app);
+  bool _done = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Here before it was: asked for again, as the reader is waiting for it.
+    if (RemotePages.ready(widget.act.page) == null) RemotePages.fetch();
+  }
+
+  void _heard(PageMessage message) {
+    switch (message) {
+      case PageAt(:final at):
+        if (!_done) widget.stage.at(at.clamp(0, widget.act.count));
+      case PageDone(:final right):
+        if (!_done) setState(() => _done = true);
+        widget.stage.done(right?.clamp(0, widget.act.count));
+      case PageClose():
+        if (_done) widget.stage.leave();
+      case PageGo(:final action):
+        final MessageAction? a = MessageAction.parse(action);
+        if (a != null) {
+          runAction(context, widget.stage.app, a, from: 'step ${widget.act.id}');
+        }
+      case PageKeep(:final value):
+        RemotePages.keep(widget.act.page, value);
+      default:
+        break;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<int>(
+    valueListenable: RemotePages.landed,
+    builder: (context, _, _) {
+      final RemotePage? page = RemotePages.ready(widget.act.page);
+      if (page == null) {
+        return Center(
+          child: SizedBox.square(
+            dimension: 26,
+            child: CircularProgressIndicator(
+              key: const ValueKey('page-waiting'),
+              strokeWidth: 2.4,
+              color: context.p.inkFaint,
+            ),
+          ),
+        );
+      }
+      return Column(
+        children: [
+          Expanded(
+            child: KitPageView(
+              key: ValueKey('page-${page.id}'),
+              html: RemotePages.html(page)!,
+              whole: true,
+              ground: context.p.surface,
+              reader: _reader,
+              kept: RemotePages.keptBy(page.id),
+              onMessage: _heard,
+            ),
+          ),
+          AnimatedSize(
+            duration: MediaQuery.disableAnimationsOf(context)
+                ? const Duration(milliseconds: 1)
+                : const Duration(milliseconds: 320),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topCenter,
+            child: _done
+                ? Pad(
+                    padding: const EdgeInsets.symmetric(horizontal: kActPad),
+                    child: ActFoot(
+                      text: '',
+                      next: context.l10n.pathContinue,
+                      colour: widget.stage.look.colour,
+                      ink: widget.stage.look.ink,
+                      onNext: widget.stage.leave,
+                    ),
+                  )
+                : const SizedBox(width: double.infinity),
+          ),
+        ],
+      );
+    },
+  );
+}

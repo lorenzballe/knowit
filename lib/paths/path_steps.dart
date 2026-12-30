@@ -27,7 +27,7 @@ import '../widgets/premium.dart';
 import '../widgets/scaled_text.dart';
 import '../widgets/subject_icon.dart';
 import 'act_screen.dart';
-import 'acts.dart' show actWord;
+import 'acts.dart' show PageAct, actWord;
 import 'path_rows.dart' show openPathPage;
 import 'paths.dart';
 
@@ -122,6 +122,9 @@ String stepTitle(BuildContext context, PathStep step) => switch (step) {
 /// What a step has the reader do, in a word or two: "Match", "Read"; empty
 /// where its name says it.
 String stepKind(BuildContext context, PathStep step) => switch (step) {
+  ActStep() when step.inLanguage(languageOf(context.l10n)) is PageAct =>
+    (step.inLanguage(languageOf(context.l10n)) as PageAct).says ??
+        actWord('page.kind', languageOf(context.l10n), 'Try it'),
   ActStep(:final act) => actWord(
     '${act.kind}.kind',
     languageOf(context.l10n),

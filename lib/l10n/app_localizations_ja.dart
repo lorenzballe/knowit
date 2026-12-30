@@ -10014,4 +10014,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get nudgeAnswerTitle => '答えが出ました';
+
+  @override
+  String get trialEndEyebrow => '無料期間が終わりました';
 }

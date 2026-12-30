@@ -10590,4 +10590,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get nudgeAnswerTitle => 'È arrivata la risposta';
+
+  @override
+  String get trialEndEyebrow => 'I tuoi giorni gratis sono finiti';
 }

@@ -11250,4 +11250,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get nudgeAnswerTitle => 'Ответ готов';
+
+  @override
+  String get trialEndEyebrow => 'Твои бесплатные дни закончились';
 }

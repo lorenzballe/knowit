@@ -10609,4 +10609,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get nudgeAnswerTitle => 'Het antwoord is er';
+
+  @override
+  String get trialEndEyebrow => 'Je gratis dagen zijn voorbij';
 }

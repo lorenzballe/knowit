@@ -2437,5 +2437,6 @@
   "threeCloserThan": "{beaten, plural, =0{Остальные были ближе} other{Ближе, чем {said} из {of}}}",
   "threeAmongFirst": "Ты среди первых, кто ответил сегодня",
   "widgetStreakTitle": "Дней подряд",
-  "nudgeAnswerTitle": "Ответ готов"
+  "nudgeAnswerTitle": "Ответ готов",
+  "trialEndEyebrow": "Твои бесплатные дни закончились"
 }

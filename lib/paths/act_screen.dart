@@ -22,6 +22,7 @@ import 'paths.dart';
 import 'play/line_play.dart';
 import 'play/match_play.dart';
 import 'play/order_play.dart';
+import 'play/page_play.dart';
 import 'play/read_play.dart';
 import 'play/sort_play.dart';
 import 'play/spot_play.dart';
@@ -199,6 +200,7 @@ class _ActScreenState extends State<ActScreen> {
                   SpotAct() => SpotPlay(act: act, stage: stage),
                   GuessAct() || SideAct() => LinePlay(act: act, stage: stage),
                   TalkAct() => TalkPlay(act: act, stage: stage),
+                  PageAct() => PagePlay(act: act, stage: stage),
                 },
               ),
       ),

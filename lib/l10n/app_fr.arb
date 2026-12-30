@@ -2437,5 +2437,6 @@
   "threeCloserThan": "{beaten, plural, =0{Tous les autres étaient plus proches} other{Plus proche que {said} sur {of}}}",
   "threeAmongFirst": "Tu es parmi les premiers à répondre aujourd’hui",
   "widgetStreakTitle": "Jours de série",
-  "nudgeAnswerTitle": "La réponse est là"
+  "nudgeAnswerTitle": "La réponse est là",
+  "trialEndEyebrow": "Tes jours gratuits sont terminés"
 }

@@ -10602,4 +10602,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get nudgeAnswerTitle => 'Ya está la respuesta';
+
+  @override
+  String get trialEndEyebrow => 'Tus días gratis han terminado';
 }

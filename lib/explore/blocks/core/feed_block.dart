@@ -61,7 +61,7 @@ import 'chapter_head.dart';
 import 'feed_cap.dart';
 import 'layout.dart';
 import 'shelves.dart';
-import '../../../widgets/dress.dart' show Pad, margins;
+import '../../../widgets/dress.dart' show Pad;
 
 /// The shapes a band of the feed takes.
 enum FeedShape {

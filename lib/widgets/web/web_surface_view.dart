@@ -34,10 +34,31 @@ Widget webSurface(
 
 /// A kit page that fills the box it is given. See [webSurface].
 class KitPageView extends StatefulWidget {
-  const KitPageView({super.key, required this.html, this.onMessage});
+  const KitPageView({
+    super.key,
+    required this.html,
+    this.onMessage,
+    this.whole = false,
+    this.safe = EdgeInsets.zero,
+    this.reader,
+    this.kept,
+    this.ground = const Color(0x00000000),
+  });
 
   final String html;
   final ValueChanged<PageMessage>? onMessage;
+
+  /// A page that is a screen of its own (lib/screens/remote_page_screen.dart):
+  /// every touch on it is the page's, which scrolls by itself, and it is told
+  /// what the phone covers of it ([safe]), how far its reader is and what it
+  /// asked to have kept.
+  final bool whole;
+  final EdgeInsets safe;
+  final PageReader? reader;
+  final Object? kept;
+
+  /// What stands there before the page has drawn anything.
+  final Color ground;
 
   @override
   State<KitPageView> createState() => _KitPageViewState();
@@ -83,6 +104,9 @@ class _KitPageViewState extends State<KitPageView> {
         : 'ios',
     shown: true,
     size: size,
+    safe: widget.safe,
+    reader: widget.reader,
+    kept: widget.kept,
   );
 
   /// Tells a page already drawn what changed about where it is shown.
@@ -105,7 +129,7 @@ class _KitPageViewState extends State<KitPageView> {
       _env = env;
       _loaded = widget.html;
       setState(() => _ready = false);
-      await _surface.load(page, background: const Color(0x00000000));
+      await _surface.load(page, background: widget.ground);
     } catch (error) {
       debugPrint('Astute: a kit page did not load: $error');
     } finally {
@@ -147,7 +171,9 @@ class _KitPageViewState extends State<KitPageView> {
                   ? Duration.zero
                   : const Duration(milliseconds: 160),
               child: _surface.view(
-                gestures: pageGestures(WebTouch.drags, zones: () => _zones),
+                gestures: widget.whole
+                    ? wholePageGestures
+                    : pageGestures(WebTouch.drags, zones: () => _zones),
               ),
             ),
           ),

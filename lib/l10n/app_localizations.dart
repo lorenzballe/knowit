@@ -14738,6 +14738,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The answer is in'**
   String get nudgeAnswerTitle;
+
+  /// Over the page that says the store's free days are over, for a reader who did not stay: in capitals, like giftEndEyebrow beside it.
+  ///
+  /// In en, this message translates to:
+  /// **'Your free days have ended'**
+  String get trialEndEyebrow;
 }
 
 class _AppLocalizationsDelegate

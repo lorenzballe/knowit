@@ -2437,5 +2437,6 @@
   "threeCloserThan": "{beaten, plural, =0{Alle anderen zaten dichterbij} other{Dichterbij dan {said} van de {of}}}",
   "threeAmongFirst": "Je bent vandaag een van de eersten",
   "widgetStreakTitle": "Dagen op rij",
-  "nudgeAnswerTitle": "Het antwoord is er"
+  "nudgeAnswerTitle": "Het antwoord is er",
+  "trialEndEyebrow": "Je gratis dagen zijn voorbij"
 }

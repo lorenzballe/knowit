@@ -1,8 +1,9 @@
 /// Messages from the server (`messages`): a banner, a card or a sheet,
-/// placed on Today's finished day, Explore, Profile or the library, for the
-/// readers an audience lets in, between two dates, as often as the server
-/// allows, opening what the server names — a card, a book, a course, a
-/// subject, the plans, a page of our site.
+/// placed on Today's finished day, Explore, Profile or the library, or a
+/// window or a whole page of ours as the app opens, for the readers an
+/// audience lets in, between two dates, as often as the server allows,
+/// opening what the server names — a card, a book, a course, a path, the
+/// plans, a page of ours, a page of our site.
 ///
 /// ```json
 /// {"messages": [
@@ -24,6 +25,10 @@
 /// the rest stand. What a reader has seen and put away is kept on the
 /// phone ([MessageLog]), so a message capped at three days is three days.
 /// The views are in lib/widgets/remote_message.dart.
+///
+/// Its words can name what only the phone knows of the reader, in braces:
+/// "Yours until {until}" ([kMessageValues]). One whose value there is not is
+/// not shown.
 library;
 
 import 'dart:convert';
@@ -34,12 +39,37 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'remote.dart';
 import 'remote_screens.dart';
 
-/// Where a message can stand.
-const List<String> kMessagePlaces = ['today', 'explore', 'profile', 'library'];
+/// Where a message can stand: in a screen, or over the app as it opens and
+/// is at rest (`open`), never in the middle of the five.
+const List<String> kMessagePlaces = [
+  'today',
+  'explore',
+  'profile',
+  'library',
+  'open',
+];
 
 /// How it can be drawn: a slim row, a card with room for a line and a
-/// button, or a sheet that rises once over the place.
-const List<String> kMessageStyles = ['banner', 'card', 'sheet'];
+/// button; or, once over the place, a sheet, a window with a picture
+/// (lib/widgets/astute_window.dart), or a page of ours (remote_pages.dart).
+const List<String> kMessageStyles = ['banner', 'card', 'sheet', 'window', 'page'];
+
+/// The ones that rise over the app, and are put away by hand.
+const List<String> kMessageRises = ['sheet', 'window', 'page'];
+
+/// What a message's words can name, in braces: the last day of what the
+/// reader has for free and how many days are left of it, their streak, the
+/// cards they have read, the days they have finished, and what Astute+ costs
+/// them a month and a year.
+const List<String> kMessageValues = [
+  'until',
+  'left',
+  'streak',
+  'read',
+  'days',
+  'month',
+  'year',
+];
 
 /// What a message's button can open.
 const List<String> kMessageActions = [
@@ -48,9 +78,15 @@ const List<String> kMessageActions = [
   'course',
   'courses',
   'subject',
+  'path',
+  'paths',
+  'skills',
   'library',
   'journey',
+  'invite',
   'paywall',
+  'page',
+  'tab',
   'url',
 ];
 
@@ -65,7 +101,8 @@ class MessageAction {
   /// One of [kMessageActions].
   final String open;
 
-  /// The card's, book's, course's or subject's id, where it names one.
+  /// The card's, book's, course's, subject's, path's or page's id, or the
+  /// tab's name, where it names one.
   final String? id;
 
   /// The page, for `url`: on [kMessageHost], https.
@@ -78,7 +115,13 @@ class MessageAction {
     if (open is! String || !kMessageActions.contains(open)) return null;
     final Object? id = raw['id'];
     switch (open) {
-      case 'card' || 'book' || 'course' || 'subject':
+      case 'card' ||
+          'book' ||
+          'course' ||
+          'subject' ||
+          'path' ||
+          'page' ||
+          'tab':
         if (id is! String || id.isEmpty) return null;
         return MessageAction(open, id: id);
       case 'url':
@@ -114,6 +157,10 @@ class RemoteMessage {
     this.times,
     this.everyDays = 1,
     this.dismissible = true,
+    this.later,
+    this.points = const [],
+    this.picture,
+    this.page,
   });
 
   final String id;
@@ -139,10 +186,30 @@ class RemoteMessage {
 
   /// Whether the reader can put it away for good.
   final bool dismissible;
+
+  /// A window's quiet way out, in its own words; null, the app's.
+  final String? later;
+
+  /// What a window has to say, three lines at most.
+  final List<({String title, String? line})> points;
+
+  /// A window's picture, on our own site; null, the subject's colour or the
+  /// app's own fan of subjects.
+  final Uri? picture;
+
+  /// The page of ours a `page` opens.
+  final String? page;
+
+  /// Whether it rises over the app rather than stand in a screen.
+  bool get rises => kMessageRises.contains(style);
 }
 
 /// The subjects a reader keeps, for a message's `subjects`.
 typedef SubjectsOf = Set<String> Function();
+
+/// What one of [kMessageValues] is for this reader, or null where there is
+/// none.
+typedef MessageValue = String? Function(String name);
 
 /// What a reader has seen of each message: on how many days, the last of
 /// them, and whether they put it away. Kept on the phone.
@@ -220,9 +287,15 @@ abstract final class RemoteMessages {
         .inDays;
   }
 
+  static final RegExp _named = RegExp(r'\{([a-z]+)\}');
+
   /// Reads one message for [language], or null for one this build cannot
-  /// show whole.
-  static RemoteMessage? parse(Object? raw, String language) {
+  /// show whole. [value] fills in what its words name.
+  static RemoteMessage? parse(
+    Object? raw,
+    String language, {
+    MessageValue? value,
+  }) {
     if (raw is! Map) return null;
     final Object? id = raw['id'], place = raw['place'];
     final Object? style = raw['style'] ?? 'card';
@@ -231,7 +304,20 @@ abstract final class RemoteMessages {
     }
     if (place is! String || !kMessagePlaces.contains(place)) return null;
     if (style is! String || !kMessageStyles.contains(style)) return null;
-    final String? title = remoteText(raw['title'], language, max: 90);
+    // It stands in a screen, or it rises over the app: a banner has nowhere
+    // to be as the app opens.
+    if (place == 'open' && !kMessageRises.contains(style)) return null;
+    bool whole = true;
+    String? say(Object? words, int max) => remoteText(
+      words,
+      language,
+      max: max,
+    )?.replaceAllMapped(_named, (m) {
+      final String? said = value?.call(m[1]!);
+      if (said == null) whole = false;
+      return said ?? '';
+    });
+    final String? title = say(raw['title'], 90);
     if (title == null) return null;
     MessageAction? action;
     if (raw.containsKey('action')) {
@@ -243,14 +329,33 @@ abstract final class RemoteMessages {
     final Object? priority = raw['priority'];
     final Object? times = raw['times'];
     final Object? every = raw['everyDays'];
-    return RemoteMessage(
+    final Object? page = raw['page'], points = raw['points'];
+    if (style == 'page' && (page is! String || page.isEmpty)) return null;
+    final Object? picture = raw['picture'];
+    final Uri? seen = picture is String ? Uri.tryParse(picture) : null;
+    final RemoteMessage message = RemoteMessage(
       id: id,
       place: place,
       style: style,
       title: title,
-      kicker: remoteText(raw['kicker'], language, max: 28),
-      body: remoteText(raw['body'], language, max: 240),
-      button: remoteText(raw['button'], language, max: 24),
+      kicker: say(raw['kicker'], 28),
+      body: say(raw['body'], 240),
+      button: say(raw['button'], 24),
+      later: say(raw['later'], 24),
+      points: [
+        if (points is List)
+          for (final Object? p in points.take(3))
+            if (p is Map)
+              if (say(p['title'], 60) case final String t)
+                (title: t, line: say(p['line'], 120)),
+      ],
+      picture:
+          seen != null &&
+              seen.scheme == 'https' &&
+              (seen.host == kMessageHost || seen.host == 'www.$kMessageHost')
+          ? seen
+          : null,
+      page: page is String ? page : null,
       subject: subject is String ? subject : null,
       action: action,
       priority: priority is int ? priority : 0,
@@ -258,19 +363,25 @@ abstract final class RemoteMessages {
       everyDays: every is int && every >= 1 ? every : 1,
       dismissible: raw['dismissible'] != false,
     );
+    return whole ? message : null;
   }
 
   /// The message due in [place] for the reader [at], who keeps
   /// [subjects], or null: the highest priority (the first in the list on a
   /// tie) whose audience and subjects let them in, not put away, under its
   /// cap, and not shown too lately. [known] says whether a subject, a card,
-  /// a book or a course the message names is one this phone has.
+  /// a book or a course the message names is one this phone has, and
+  /// [pageKnown] the same of a page of ours. One that rises, with [rises],
+  /// is due once a day.
   static RemoteMessage? due(
     String place,
     RemoteContext at, {
     Set<String> subjects = const {},
     bool Function(MessageAction action)? known,
     bool Function(String subject)? subjectKnown,
+    bool Function(String page)? pageKnown,
+    MessageValue? value,
+    bool rises = false,
   }) {
     final Object? part = Remote.config['messages'];
     if (part is! Map) return null;
@@ -279,9 +390,9 @@ abstract final class RemoteMessages {
     final String today = _key(at.now);
     RemoteMessage? best;
     for (final Object? raw in list) {
-      final RemoteMessage? m = parse(raw, at.language);
-      if (m == null || m.place != place) continue;
-      if (raw is! Map) continue;
+      if (raw is! Map || raw['place'] != place) continue;
+      final RemoteMessage? m = parse(raw, at.language, value: value);
+      if (m == null) continue;
       if (!Audience.allows(raw['audience'], at, salt: 'message:${m.id}')) {
         continue;
       }
@@ -291,9 +402,12 @@ abstract final class RemoteMessages {
         continue;
       }
       if (m.action != null && !(known?.call(m.action!) ?? true)) continue;
+      if (m.style == 'page' && !(pageKnown?.call(m.page!) ?? true)) continue;
       if (MessageLog.gone(m.id)) continue;
       final String? last = MessageLog.last(m.id);
-      if (last != today) {
+      if (last == today) {
+        if (rises) continue;
+      } else {
         if (m.times != null && MessageLog.days(m.id) >= m.times!) continue;
         if (last != null && _daysBetween(last, today) < m.everyDays) continue;
       }

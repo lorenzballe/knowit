@@ -10,12 +10,17 @@ import '../../../data/pills_repository.dart' show daysBetween;
 import '../../../data/topics.dart';
 import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
+import '../../../remote/remote_messages.dart' show MessageAction;
+import '../../../remote/remote_pages.dart';
 import '../../../screens/mix_screen.dart' show kMixSubjects;
 import '../../../theme.dart';
 import '../../../widgets/explore/card_tiles.dart';
 import '../../../widgets/explore/parts.dart' show FlatButton, Kicker, upper;
 import '../../../widgets/fit_text.dart';
 import '../../../widgets/subject_icon.dart';
+import '../../../widgets/press_scale.dart';
+import '../../../widgets/remote_action.dart';
+import '../../../widgets/web/page_messages.dart';
 import '../../../widgets/web/web_surface.dart' show WebSurfaces;
 import '../../../widgets/web/web_surface_view.dart' show webSurface;
 import '../../explore_block.dart';
@@ -651,6 +656,7 @@ class WebBlock extends ExploreBlock with SectionLayout {
     BuildContext context, {
     required String html,
     required double height,
+    ValueChanged<PageMessage>? onMessage,
   })?
   webSection = _drawn;
 
@@ -658,7 +664,8 @@ class WebBlock extends ExploreBlock with SectionLayout {
     BuildContext context, {
     required String html,
     required double height,
-  }) => webSurface(context, html: html, height: height);
+    ValueChanged<PageMessage>? onMessage,
+  }) => webSurface(context, html: html, height: height, onMessage: onMessage);
 
   @override
   String get name => 'web';
@@ -671,7 +678,19 @@ class WebBlock extends ExploreBlock with SectionLayout {
   ) {
     final draw = webSection;
     if (draw == null || !WebSurfaces.available) return null;
-    final String? html = _said(section, host, 'html');
+    // Written out in the section, or one of the document's pages of ours,
+    // once it is on this phone.
+    final Object? named = section.json['page'];
+    final RemotePage? page = named is String ? RemotePages.ready(named) : null;
+    final String? html = page == null
+        ? _said(section, host, 'html')
+        : RemotePages.html(page);
+    // One that opens what this phone has not got is not there to be tapped.
+    final Object? opens = section.json['action'];
+    final MessageAction? action = MessageAction.parse(opens);
+    if (opens != null && (action == null || !canRun(host.app, action))) {
+      return null;
+    }
     final Object? rawHeight = section.json['height'];
     if (html == null ||
         rawHeight is! num ||
@@ -680,19 +699,63 @@ class WebBlock extends ExploreBlock with SectionLayout {
       return null;
     }
     final double height = rawHeight.toDouble();
+    final bool wide = section.json['wide'] == true;
+    final String from = 'explore ${section.id}';
+    final Widget drawn = SizedBox(
+      key: ValueKey('web-${section.id}'),
+      height: height,
+      width: double.infinity,
+      child: draw(
+        context,
+        html: html,
+        height: height,
+        onMessage: (message) {
+          switch (message) {
+            case PageGo(action: final said):
+              final MessageAction? a = MessageAction.parse(said);
+              if (a != null) runAction(context, host.app, a, from: from);
+            case PageKeep(:final value) when page != null:
+              RemotePages.keep(page.id, value);
+            default:
+              break;
+          }
+        },
+      ),
+    );
+    final String? title = section.title(host.language);
     return SectionFrame(
-      title: section.title(host.language),
+      title: title,
       line: section.subtitle(host.language),
       child: Pad(
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: EdgeInsets.symmetric(horizontal: wide ? 0 : 20),
         child: ClipRRect(
-          borderRadius: rounded(22),
-          child: SizedBox(
-            key: ValueKey('web-${section.id}'),
-            height: height,
-            width: double.infinity,
-            child: draw(context, html: html, height: height),
-          ),
+          borderRadius: wide ? BorderRadius.zero : rounded(22),
+          child: action == null
+              ? drawn
+              : PressScale(
+                  live: true,
+                  child: Semantics(
+                    button: true,
+                    label:
+                        _said(section, host, 'label') ??
+                        page?.titleIn(host.language) ??
+                        title,
+                    child: Stack(
+                      children: [
+                        drawn,
+                        // Over the page: the whole of it is one button.
+                        Positioned.fill(
+                          child: GestureDetector(
+                            key: ValueKey('web-go-${section.id}'),
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () =>
+                                runAction(context, host.app, action, from: from),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
         ),
       ),
     );

@@ -66,7 +66,7 @@ class AstuteWindow extends StatelessWidget {
     super.key,
     required this.title,
     required this.button,
-    required this.later,
+    this.later,
     this.kicker,
     this.body,
     this.points = const [],
@@ -90,9 +90,9 @@ class AstuteWindow extends StatelessWidget {
   /// picture is the light.
   final List<Color> glow;
 
-  /// The button's words, and the way out's.
+  /// The button's words, and the way out's; none, the button is the way out.
   final String button;
-  final String later;
+  final String? later;
 
   final Key? goKey;
   final Key? laterKey;

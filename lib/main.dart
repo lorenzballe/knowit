@@ -27,6 +27,7 @@ import 'data/pill_bank.dart';
 import 'data/reader_profile.dart' show kLovesMost;
 import 'data/pills_repository.dart' show dateKey;
 import 'debug_flags.dart';
+import 'screens/remote_page_screen.dart' show StandIn;
 import 'screens/comeback_screen.dart';
 import 'screens/crafting_screen.dart';
 import 'screens/deck_viewer_screen.dart';
@@ -62,6 +63,7 @@ import 'utils/reminders.dart' show remindersSupported;
 import 'utils/upright.dart';
 import 'theme.dart';
 import 'widgets/consent_card.dart' show ConsentCard;
+import 'widgets/dress.dart' show standIn;
 import 'widgets/deeper_sheet.dart';
 import 'widgets/place_ask.dart';
 import 'widgets/launch_intro.dart' show LaunchIntro, LaunchMark;
@@ -71,7 +73,8 @@ import 'remote/build_number.dart';
 import 'remote/gate.dart';
 import 'remote/knobs.dart';
 import 'remote/remote.dart';
-import 'remote/remote_strings.dart';
+import 'remote/remote_strings.dart' hide RemoteMessage;
+import 'remote/remote_messages.dart' show RemoteMessage;
 import 'remote/style.dart';
 import 'screens/gate_screen.dart';
 import 'screens/personalize_screen.dart';
@@ -79,6 +82,7 @@ import 'state/personal_answers.dart';
 import 'widgets/news/news_ask.dart';
 import 'widgets/news/news_story_page.dart';
 import 'store_links.dart';
+import 'widgets/remote_message.dart' show messageDue, raiseMessage;
 import 'widgets/reminder_ask.dart';
 import 'widgets/notif_preprompt.dart'
     show offerNotificationSettings, showNotifPrePrompt;
@@ -314,6 +318,8 @@ class _AstutoAppState extends State<AstutoApp> {
     // And newer courses, published with the site (CourseCatalog): wherever
     // a course is listed, it is there at once.
     CourseCatalog.revision.addListener(_onChanged);
+    // A screen the server has drawn again is shown in the build's place.
+    standIn = (name, page) => StandIn(app: _app, name: name, child: page);
     _app.init();
   }
 
@@ -326,6 +332,7 @@ class _AstutoAppState extends State<AstutoApp> {
     _app.removeListener(_onChanged);
     Remote.revision.removeListener(_onChanged);
     CourseCatalog.revision.removeListener(_onChanged);
+    standIn = null;
     super.dispose();
   }
 
@@ -692,6 +699,7 @@ class _AstutoRootState extends State<AstutoRoot> {
         _placeAskedThisSitting = false;
         _updateAskedThisSitting = false;
         _updateAskTimer?.cancel();
+    _openingTimer?.cancel();
         _updateAskTimer = null;
         Experiments.sittingEnded();
         _placeAskTimer?.cancel();
@@ -868,7 +876,11 @@ class _AstutoRootState extends State<AstutoRoot> {
     // The trial goes first, so a plan that turns on with a trial is heard of
     // with the trial already known — and for the same reason it waits for
     // an answer: before one, no trial means "not asked", not "none".
-    if (store.ready) _app.applyTrial(store.trial);
+    if (store.ready) {
+      _app
+        ..applyFreeDays(store.freeDays)
+        ..applyTrial(store.trial);
+    }
     if (store.ready || store.reviewAccess) _app.applyEntitlement(store.isPlus);
   }
 
@@ -1448,6 +1460,7 @@ class _AstutoRootState extends State<AstutoRoot> {
     _accountAskTimer?.cancel();
     _weekAskTimer?.cancel();
     _updateAskTimer?.cancel();
+    _openingTimer?.cancel();
     Remote.revision.removeListener(_onRemoteChanged);
     _app.removeListener(_onAppStateChanged);
     _lifecycle?.dispose();
@@ -1646,6 +1659,7 @@ class _AstutoRootState extends State<AstutoRoot> {
     if (_updateAskBuild() == null) {
       _updateAskTimer?.cancel();
       _updateAskTimer = null;
+      _considerOpening();
       return;
     }
     if (_updateAskTimer?.isActive ?? false) return;
@@ -1690,6 +1704,45 @@ class _AstutoRootState extends State<AstutoRoot> {
     } finally {
       _askingForUpdate = false;
     }
+  }
+
+  // ── What the server wants said as the app opens ──────────────────────
+
+  bool _opening = false;
+  Timer? _openingTimer;
+
+  /// The message for the moment the app is open and at rest (`open`,
+  /// lib/remote/remote_messages.dart), or null: under the same manners as the
+  /// update's window, which goes before it, and one a sitting.
+  RemoteMessage? _openingDue() {
+    if (!_app.ready || _stage != _Stage.shell || !_onTop) return null;
+    if (_askingForPush || _askingForPlace || _askingForAccount) return null;
+    if (_askingForUpdate || _askedThisSitting || _opening) return null;
+    if (_app.todayIndex > 0 && !_app.dayClosed) return null;
+    return messageDue(_app, 'open', _language, rises: true);
+  }
+
+  void _considerOpening() {
+    if (!mounted) return;
+    if (_openingDue() == null) {
+      _openingTimer?.cancel();
+      _openingTimer = null;
+      return;
+    }
+    if (_openingTimer?.isActive ?? false) return;
+    _openingTimer = Timer(_askBeat, () async {
+      _openingTimer = null;
+      if (!mounted) return;
+      final RemoteMessage? message = _openingDue();
+      if (message == null) return;
+      _opening = true;
+      _askedThisSitting = true;
+      try {
+        await raiseMessage(context, _app, message);
+      } finally {
+        _opening = false;
+      }
+    });
   }
 
   /// A newer remote document was taken up. Its switches can put a sheet

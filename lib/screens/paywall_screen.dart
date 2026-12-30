@@ -37,6 +37,7 @@ import '../data/topics.dart' show TopicStyle, inkOn, kTopicOrder, kTopics;
 import '../data/video_cards.dart' show videoCardOf;
 import '../measure/screens.dart' show ScreenPresence;
 import '../models/pill.dart' show Pill;
+import '../models/trial.dart' show FreeDays;
 import '../state/app_state.dart';
 import '../state/debug_looks.dart';
 import '../state/first_offers.dart';

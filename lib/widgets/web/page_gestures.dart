@@ -72,4 +72,9 @@ Set<Factory<OneSequenceGestureRecognizer>> pageGestures(
     Factory<PageZoneRecognizer>(() => PageZoneRecognizer(zones: zones)),
 };
 
+/// A page that is a whole screen takes every touch on it.
+final Set<Factory<OneSequenceGestureRecognizer>> wholePageGestures = {
+  Factory<EagerGestureRecognizer>(EagerGestureRecognizer.new),
+};
+
 void _page() {}

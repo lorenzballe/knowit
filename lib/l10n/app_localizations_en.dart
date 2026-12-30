@@ -10534,4 +10534,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nudgeAnswerTitle => 'The answer is in';
+
+  @override
+  String get trialEndEyebrow => 'Your free days have ended';
 }

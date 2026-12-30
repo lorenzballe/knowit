@@ -43,6 +43,8 @@ import '../data/daily.dart' show ownCardsFor, isSunday;
 import '../data/pill_bank.dart' show PillBank;
 import '../data/pills_repository.dart' show dateKey, daysBetween, kPillsPerDay;
 import '../models/pill.dart';
+import '../models/trial.dart';
+import '../remote/knobs.dart';
 import '../sync/subscription.dart';
 import 'app_state.dart';
 
@@ -108,6 +110,25 @@ bool giftEndDue(AppState app, {Subscription? store}) {
   return app.onboarded && app.todayIndex == 0 && !app.dayClosed;
 }
 
+/// The page at the end of the store's free days, for a reader who did not
+/// stay (`trial.endPage`). On as built: until it was there, the gift's end
+/// was said and a trial's was not, and Astute+ simply went.
+const RemoteFlag kTrialEndPage = RemoteFlag('trial.endPage', fallback: true);
+
+/// Whether the end of the store's free days is to be said now: over and not
+/// paid past, within [kGiftEndLastDays], never said for these, on a morning
+/// before the five. Only once the store has answered, which is who knows.
+bool trialEndDue(AppState app, {Subscription? store}) {
+  final Subscription s = store ?? Subscription.instance;
+  final FreeDays? had = s.ready ? s.freeDays : null;
+  if (had == null || app.isPlus || s.isPlus) return false;
+  if (!kTrialEndPage.on(app.remoteHere)) return false;
+  if (had.ends.isAfter(app.remoteHere.now)) return false;
+  if (daysBetween(had.ends, app.today) >= kGiftEndLastDays) return false;
+  if (app.trialEndShownFor == dateKey(had.ends)) return false;
+  return app.onboarded && app.todayIndex == 0 && !app.dayClosed;
+}
+
 /// What the gift came to, in the reader's own numbers, and what the free
 /// plan deals in its place: what the page at its end says.
 class GiftNumbers {
@@ -160,13 +181,17 @@ class GiftNumbers {
   bool get gapMoved =>
       gapWas != null && gap != null && gapWas!.round() != gap!.round();
 
-  /// [app]'s reader's numbers, from what the app already keeps.
-  factory GiftNumbers.of(AppState app) {
-    final DateTime? from = _dayOf(app.giftFrom);
+  /// [app]'s reader's numbers, from what the app already keeps: over the
+  /// gift's days, or over the store's free days [had].
+  factory GiftNumbers.of(AppState app, {FreeDays? had}) {
+    final DateTime? from = had?.from ?? _dayOf(app.giftFrom);
+    final int many = had == null
+        ? app.giftDays
+        : math.max(1, daysBetween(had.from, had.ends));
     final List<String> days = from == null
         ? const []
         : [
-            for (int i = 0; i < app.giftDays; i++)
+            for (int i = 0; i < many; i++)
               dateKey(DateTime(from.year, from.month, from.day + i)),
           ];
     final Set<String> inGift = days.toSet();
@@ -184,7 +209,7 @@ class GiftNumbers {
     ];
     return GiftNumbers(
       days: app.completedDates.where(inGift.contains).toSet().length,
-      of: app.giftDays,
+      of: many,
       cards: read.length,
       asked: said.length,
       right: said.where((j) => j.correct).length,

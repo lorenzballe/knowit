@@ -44,6 +44,7 @@ import '../models/place.dart';
 import '../models/reminder.dart';
 import '../models/trial.dart';
 import '../remote/knobs.dart';
+import '../remote/remote_pages.dart';
 import '../remote/remote_messages.dart';
 import '../remote/remote_screens.dart';
 import '../remote/remote.dart';
@@ -151,6 +152,8 @@ class AppState extends ChangeNotifier {
   static const _kGiftDaysKept = 'knowit.giftDays';
   static const _kGiftGiven = 'knowit.giftGiven';
   static const _kGiftEndShownOn = 'knowit.giftEndShownOn';
+  static const _kTrialEndShownFor = 'knowit.trialEndShownFor';
+  static const _kHeldPlus = 'knowit.heldPlus';
 
   /// The card after the fifth (lib/state/sixth_line.dart): the day it was
   /// last dealt after the five, and what it said on the day it last spoke.
@@ -652,6 +655,41 @@ class AppState extends ChangeNotifier {
     return left <= kGiftNoticeDays ? left : null;
   }
 
+  /// The store's free days as it last told them (Subscription.freeDays),
+  /// running or over; null before it has answered, and for a reader with
+  /// none.
+  FreeDays? storeDays;
+
+  /// Hears of them: whoever draws by them is told when they change.
+  void applyFreeDays(FreeDays? next) {
+    if (next == storeDays) return;
+    storeDays = next;
+    notifyListeners();
+  }
+
+  /// The last day of what the reader has for free: the gift's, or the
+  /// store's free days'. Null with neither, and once they are over.
+  DateTime? get freeUntil {
+    if (!_paid) return onGift ? giftLastDay : null;
+    final DateTime? ends = storeDays?.ends;
+    return ends == null || !ends.isAfter(_clock())
+        ? null
+        : DateTime(ends.year, ends.month, ends.day);
+  }
+
+  /// The days left to it, today included.
+  int? get freeLeft {
+    final DateTime? until = freeUntil;
+    return until == null ? null : math.max(1, daysBetween(today, until) + 1);
+  }
+
+  /// Whether the store ever said, on this phone, that Astute+ was theirs.
+  bool _heldPlus = false;
+
+  /// The end of the store's free days last said on a page of its own
+  /// (GiftEndScreen, `trial`), as a date key; null until one has been.
+  String? trialEndShownFor;
+
   /// Whether [day]'s nudge carries the note that the gift ends in two
   /// days: the thirteenth, while it is still a gift.
   bool _giftNoteOn(DateTime day) {
@@ -897,6 +935,8 @@ class AppState extends ChangeNotifier {
     // (lib/remote/remote_screens.dart, lib/remote/remote_messages.dart).
     Remote.who = () => _here;
     MessageLog.restore(_prefs);
+    RemotePages.restore(_prefs);
+    RemotePages.watch();
     summaries.restore(_prefs);
     ResumeKept.restore(_prefs);
     sharpen.restore(_prefs);
@@ -996,6 +1036,13 @@ class AppState extends ChangeNotifier {
     daysSinceInstall: daysSinceInstall,
     now: _clock(),
     trial: onGift || (trial != null && !trial!.endsAt.isBefore(_clock())),
+    gift: onGift && !_paid,
+    freeLeft: freeLeft,
+    lapsed: !isPlus && (giftFrom != null || _heldPlus),
+    doneToday: dayClosed,
+    doneDays: completedDates.length,
+    streak: liveStreak,
+    read: seenIds.length,
   );
 
   /// The day turned while the app stayed in memory: it is dealt as a launch
@@ -1094,6 +1141,7 @@ class AppState extends ChangeNotifier {
     _giftDaysKept = giftFrom == null ? null : _prefs.getInt(_kGiftDaysKept);
     giftGiven = (_prefs.getBool(_kGiftGiven) ?? false) || giftFrom != null;
     giftEndShownOn = _prefs.getString(_kGiftEndShownOn);
+    trialEndShownFor = _prefs.getString(_kTrialEndShownFor);
     sixthDealtOn = _prefs.getString(_kSixthDealtOn);
     sixthSaid = _prefs.getString(_kSixthSaid);
     _sixthEveningKept = _prefs.getString(_kSixthEvening);
@@ -1143,6 +1191,7 @@ class AppState extends ChangeNotifier {
     notifyTime = _prefs.getString(_kNotifyHour) ?? kReminderDefault;
     name = _prefs.getString(_kName) ?? 'You';
     _paid = _prefs.getBool(_kPlus) ?? false;
+    _heldPlus = _paid || (_prefs.getBool(_kHeldPlus) ?? false);
     Trace.instance.plus = isPlus;
     themeMode = _decodeTheme(_prefs.getString(_kTheme));
     MusicSound.load(_prefs);
@@ -6196,7 +6245,7 @@ class AppState extends ChangeNotifier {
   /// Unlocks the Astute+ screens locally. No billing is wired up, so this
   /// only flips a stored flag — the paywall says as much when it calls it.
   Future<void> startPlusTrial() async {
-    _paid = true;
+    _paid = _heldPlus = true;
     Trace.instance.plus = true;
     await _prefs.setBool(_kPlus, true);
     // Said to the server now, not with the next things read: it is what
@@ -6214,6 +6263,10 @@ class AppState extends ChangeNotifier {
   Future<void> applyEntitlement(bool active) async {
     if (_paid == active) return;
     _paid = active;
+    if (!_heldPlus) {
+      _heldPlus = true;
+      unawaited(_prefs.setBool(_kHeldPlus, true));
+    }
     // Astute+ as the reader has it, which a gift still running keeps on.
     Trace.instance.plus = isPlus;
     await _prefs.setBool(_kPlus, active);
@@ -6276,6 +6329,13 @@ class AppState extends ChangeNotifier {
     await _prefs.setString(_kGiftEndShownOn, giftEndShownOn!);
   }
 
+  /// Notes that the end of the store's free days was said, for the ones that
+  /// ended on [ends].
+  Future<void> notedTrialEnd(DateTime ends) async {
+    trialEndShownFor = dateKey(ends);
+    await _prefs.setString(_kTrialEndShownFor, trialEndShownFor!);
+  }
+
   /// Wipes local state — used by "Sign out" on the profile.
   Future<void> signOut() async {
     // Said before the wipe, while there is still a streak to report losing.
@@ -6301,6 +6361,10 @@ class AppState extends ChangeNotifier {
     // And that this phone gave its gift: the gift was the reader's and goes
     // with them, but signing out and starting again is not a second one.
     if (giftGiven) await _prefs.setBool(_kGiftGiven, true);
+    // The store's free days are the phone's store account's, whoever reads.
+    final String? trialEnd = trialEndShownFor;
+    if (trialEnd != null) await _prefs.setString(_kTrialEndShownFor, trialEnd);
+    if (_heldPlus) await _prefs.setBool(_kHeldPlus, true);
     // So do the looks the developer tools are trying on this phone.
     await DebugLooks.keep(_prefs);
     // And the first run's steps this phone has counted: a reader who signs
