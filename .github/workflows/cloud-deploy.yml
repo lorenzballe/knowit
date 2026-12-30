@@ -240,6 +240,44 @@ jobs:
               } >> "$GITHUB_STEP_SUMMARY"
             fi
           ;; esac
+      # Every function a phone calls by name knocked on, as a phone with no
+      # account would (checkDoors, functions/src/doors.ts): Firebase opens a
+      # callable when it makes it and never looks again, so one made by a
+      # deploy that stopped halfway stays shut and nobody hears of it. One
+      # found shut is opened. Never fails the deploy.
+      - name: Check the doors
+        if: ${{ success() && contains(inputs.only, 'functions') }}
+        continue-on-error: true
+        env:
+          KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          printf '%s' "$KEY" > "$RUNNER_TEMP/sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          found="$(cd functions && node --input-type=module -e 'import { checkDoors } from "./lib/doors.js"; console.log(JSON.stringify(await checkDoors()));' 2>/dev/null || echo '[]')"
+          rm -f "$RUNNER_TEMP/sa.json"
+          printf '%s' "$found" | python3 -c '
+          import json, os, sys
+          doors = json.load(sys.stdin)
+          lines = ["### The doors: the functions a phone calls by name", ""]
+          if not doors:
+              print("::warning::The doors could not be checked.")
+              lines.append("Not checked.")
+          for d in doors:
+              name, was, now, said = d["name"], d["was"], d["is"], " ".join(d["said"].split())
+              if was == "shut" and now == "open":
+                  print(f"::notice::{name} was shut to every phone, and is open now.")
+                  lines.append(f"- `{name}`: was shut, open now")
+              elif now == "open":
+                  print(f"{name}: open")
+                  lines.append(f"- `{name}`: open")
+              elif now == "shut":
+                  print(f"::warning::{name} is shut: every phone that calls it is turned away before it ({said}).")
+                  lines.append(f"- `{name}`: **shut** ({said})")
+              else:
+                  print(f"::warning::{name} did not answer.")
+                  lines.append(f"- `{name}`: no answer")
+          open(os.environ["GITHUB_STEP_SUMMARY"], "a").write("\n".join(lines) + "\n")
+          '
       # Three words read by Google Cloud Text-to-Speech in the functions' own
       # voice (checkGoogle, functions/src/tts.ts), as the deploy's account in
       # the same project: whether the voice reads, or why not. Never fails

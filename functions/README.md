@@ -18,6 +18,8 @@ against the same Firestore the app writes to.
                      and the cards readers say are untrue held out of the deal
     src/daily.ts     the day's games: a play judged as the phone judges it,
                      and counted once with everybody's who played its cards
+    src/doors.ts     the functions a phone calls by name, knocked on after a
+                     deploy, and one found shut opened
     src/tts.ts       the voice: Google Cloud Text-to-Speech as the service
                      account, long texts in pieces joined into one MP3
     src/listen.ts    the day's five read aloud: what a card says, ElevenLabs,
@@ -167,6 +169,14 @@ functions answer "not configured". Listen keeps its clips in the project's
 Storage bucket: if the console's Storage page offers *Get started*, press it
 once; the Storage rules (`../storage.rules`) are deployed after the rest, and
 a project without Storage gets a warning, not a failed deploy.
+
+After the functions, *Check the doors* (`src/doors.ts`) knocks on every
+function a phone calls by name, as a phone with no account would, and opens
+one it finds shut. Firebase lets everybody reach a callable when it makes it
+and never looks again, so one made by a deploy that stopped halfway stays
+shut (HTTP 403 from Google, before the function) and no later deploy says
+so: `dealDay` and `search` were, from 27 September to 30 December 2026. The
+run's summary lists the doors.
 
 **From a machine** that is logged in (`firebase login`):
 

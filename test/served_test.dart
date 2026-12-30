@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -22,6 +25,13 @@ ServedDay _aDay(String date, {bool fromCache = false}) {
     reviews: const {},
     fromCache: fromCache,
   );
+}
+
+/// [answer] as a phone's platform hands it over: every map inside it is a
+/// `Map<Object?, Object?>`, where a document read from the store is not.
+Object? _asAnswered(Object? answer) {
+  const StandardMessageCodec codec = StandardMessageCodec();
+  return codec.decodeMessage(codec.encodeMessage(answer));
 }
 
 void main() {
@@ -138,6 +148,23 @@ void main() {
       for (final p in alone.todaysDeck) {
         expect(PillBank.byId(p.id), isNotNull, reason: 'dealt from the bank');
       }
+    },
+  );
+
+  test(
+    'a day the server is asked for is read as the platform hands it over',
+    () {
+      final ServedDay sent = _aDay('2026-12-31');
+      final Object? raw = _asAnswered(sent.toJson());
+      expect(raw, isA<Map<Object?, Object?>>());
+      expect(raw, isNot(isA<Map<String, Object?>>()));
+      final ServedDay? day = ServedDay.parse(raw);
+      expect(day?.date, '2026-12-31');
+      expect(day!.cards.map((p) => p.id), sent.cards.map((p) => p.id));
+      expect(day.own, sent.own);
+      // And kept on the phone for the morning, it is the same day.
+      final ServedDay? kept = ServedDay.parse(jsonDecode(jsonEncode(day)));
+      expect(kept?.cards.map((p) => p.id), sent.cards.map((p) => p.id));
     },
   );
 
