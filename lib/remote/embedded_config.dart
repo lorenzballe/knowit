@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "f852190b1ec380e4",
+ "hash": "6ed855362376611d",
  "app": {
   "gate": null,
   "flags": {
@@ -23503,11 +23503,10 @@ const String kEmbeddedRemote = r'''
      "tr": "Gözlerine güven",
      "zh": "相信你的眼睛？"
     },
-    "ask": "Three pictures, one question each. Say what you see.",
+    "ask": "Set three things by eye. Then we measure.",
     "page": "trust-your-eyes",
     "count": 3,
     "minutes": 1,
-    "scored": true,
     "sign": "spot",
     "says": {
      "en": "Look twice",
@@ -26193,15 +26192,14 @@ const String kEmbeddedRemote = r'''
    },
    "bar": true,
    "ground": {
-    "light": "#F5F3EE",
-    "dark": "#000000"
+    "light": "#FFB000",
+    "dark": "#FFB000"
    },
    "asks": {
-    "square": 3,
-    "line": 3,
-    "disc": 3
+    "hat": 3,
+    "earth": 3
    },
-   "page": "remote/screens/trust-your-eyes.html?v=c41cd8bc266c"
+   "page": "remote/screens/trust-your-eyes.html?v=20c8335f5508"
   }
  }
 }

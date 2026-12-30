@@ -8,8 +8,9 @@
 //   {t:'ready'}                                the first frame is drawn: the poster can go
 //   {t:'answer', choice, correct, sure}        what the reader committed to, recorded like a native answer
 //   {t:'flip'}  {t:'tap'}                      turn the card over: asked for, or a tap the page left alone
-//   {t:'done', right}                          send the card on, as a throw would; a page that is a whole screen is
-//                                              over, with how many were right where it is a step of a path
+//   {t:'done', right, foot}                    send the card on, as a throw would; a page that is a whole screen is
+//                                              over, with how many were right where it is a step of a path; foot
+//                                              false is a page that has its own way on, and calls close() for it
 //   {t:'haptic', kind}                         light, medium, heavy, selection, success, warning, error
 //   {t:'open', url}                            a link, opened outside the app
 //   {t:'zones', rects}                         where the page wants every touch, [[x, y, w, h], ...]
@@ -18,6 +19,8 @@
 // And, from a page that is a whole screen (remote/pages/, lib/screens/remote_page_screen.dart):
 //   {t:'close'}                                the way out
 //   {t:'go', open, id, url}                    another place of the app, named as a message's button names one
+//   {t:'ground', colour, ms}                   the whole screen's colour, behind the app's own bar and to its edges;
+//                                              no colour, and it is the app's own again
 //   {t:'at', at}                               how many of its things are behind the reader, for the bar over a step
 //   {t:'keep', value}                          kept on the phone, and in env.kept the next time
 //   {t:'get', n, what, ...}                    something of the app's: the reader's cards, the subjects, what others
@@ -129,10 +132,12 @@
     why: () => send({t: 'why'}),
     flip: () => send({t: 'flip'}),
     tap: () => send({t: 'tap'}),
-    done: right => send(Number.isFinite(right) ? {t: 'done', right: Math.round(right)} : {t: 'done'}),
+    done: (right, more) => send(Object.assign({}, more, Number.isFinite(right) ? {t: 'done', right: Math.round(right)} : {t: 'done'})),
     close: () => send({t: 'close'}),
     // Another place of the app: go('book', id), go('cards', [ids], {at: 2, title: 'Saved'}), go('step', 'economics/' + step.id).
     go: (open, id, more) => send(Object.assign({}, more, {t: 'go', open: String(open), id: id == null ? null : String(id)})),
+    // The colour the page stands on, edge to edge, as far as the app's own bar over it: turned in `ms`.
+    ground: (colour, ms) => send({t: 'ground', colour: colour == null ? null : String(colour), ms: Number(ms) || 0}),
     at: things => send({t: 'at', at: Number(things) || 0}),
     keep: value => { env.kept = value; send({t: 'keep', value}); },
     get,

@@ -41,8 +41,9 @@ _NAMED = (
     re.compile(r"\b_tabNames = \[(.*?)\]", re.S),
     re.compile(r"\bscreenName(?:: | = )('(?:[^'\\]|\\.)*')"),
 )
-# A page named as it is opened, for one that is not itself a NamedScreen.
-_OPENED = re.compile(r"\bscreen:\s*('(?:[^'\\]|\\.)*')")
+# A page named as it is opened, for one that is not itself a NamedScreen: by
+# one name, or by either of two.
+_OPENED = re.compile(r"\bscreen:\s*((?:[^,'()]*\?\s*'(?:[^'\\]|\\.)*'\s*:\s*)?'(?:[^'\\]|\\.)*')")
 _NUM = r"(\d+(?:\.\d+)?)"
 
 # The files a name is drawn in besides the one that says it: the tabs and the
@@ -88,7 +89,8 @@ def screens() -> dict[str, tuple[Path, ...]]:
     for path, text in _files():
         if "AstuteRoute" in text:
             for said in _OPENED.findall(text):
-                out.setdefault(_WORD.findall(said)[0], [path])
+                for name in _WORD.findall(said):
+                    out.setdefault(name, [path])
     return {k: tuple(v) for k, v in sorted(out.items())}
 
 

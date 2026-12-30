@@ -42,7 +42,9 @@
   // env.lang, env.calm (less motion, asked for), env.reader ({plus, trial, days, streak, read, subjects}), env.kept,
   // env.place (screen, step, section).
   // Astute.at(n)          n things are behind the reader (the bar over a step)
-  // Astute.done(right)    it is over, with how many were right where any can be
+  // Astute.done(right)    it is over, with how many were right where any can be; done(right, {foot: false}) where the
+  //                       page's own button is the way on, and calls close()
+  // Astute.ground('#FFB000', 140)  the whole screen in that colour, behind the app's bar and to the phone's edges
   // Astute.keep(value)    up to 4,000 letters of JSON, in env.kept the next time
   // Astute.go('card', id) another place of the app, named as a message's button names one: go('book', id),
   //                       go('cards', [ids], {at: 2, title: 'Saved'}), go('step', 'economics/' + step.id), go('tab', 'today')

@@ -16,12 +16,11 @@
   },
   "bar": true,
   "ground": {
-    "light": "#F5F3EE",
-    "dark": "#000000"
+    "light": "#FFB000",
+    "dark": "#FFB000"
   },
   "asks": {
-    "square": 3,
-    "line": 3,
-    "disc": 3
+    "hat": 3,
+    "earth": 3
   }
 }

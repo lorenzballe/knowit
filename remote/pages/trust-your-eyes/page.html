@@ -5,174 +5,254 @@
 <title>Trust your eyes</title>
 <link rel="stylesheet" href="kit/fonts.css">
 <style>
-  /* Three pictures, one question each: which is darker, longer, bigger? Two are tricks and one is not. The whole
-     screen is the page's (lib/screens/remote_page_screen.dart), or the room under the bar of a path's step
-     (lib/paths/play/page_play.dart), which then lays its own way on at the foot. */
-  :root { --bg: var(--app-surface, #000); --ink: var(--app-ink, #F2F1EC); --muted: var(--app-muted, #9E9EA6); --line: var(--app-line-strong, #303038);
-    --go: var(--app-inverse, #F2F1EC); --on: var(--app-on-inverse, #08080A); --hot: #FFE600; }
-  :root[data-theme="light"] { --hot: #2B4BFF; }
+  /* Three things to set by eye, with one finger: how tall, how big, how straight. Then they are measured, and the
+     reader sees by how much their own eyes were out. Everybody knows that in a trick picture the answer is "the
+     same"; nobody can set it. The whole screen takes each one's colour (Astute.ground), as a screen of the app
+     (lib/screens/remote_page_screen.dart) and as a step of a path (lib/paths/play/page_play.dart). */
+  :root { --ground: #FFB000; --ink: #10100C; --sunk: rgba(16, 16, 12, .16); --top: 0px; --bottom: 0px; }
   * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
   html, body { height: 100%; }
-  body { background: var(--bg); color: var(--ink); font: 400 17px/1.45 Figtree, system-ui, sans-serif; overflow: hidden;
-    -webkit-user-select: none; user-select: none; touch-action: manipulation; }
-  main { height: 100%; display: flex; flex-direction: column; padding: calc(var(--top, 0px) + 10px) 24px calc(var(--bottom, 0px) + 14px); }
-  h1 { font: 600 clamp(27px, 8.4vw, 36px)/1.1 Fraunces, serif; letter-spacing: -.02em; text-wrap: balance; }
-  .round { font-weight: 600; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
-  .art { flex: 1 1 0; min-height: 0; margin: 18px -24px; position: relative; }
-  .art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .said { font-size: 17px; }
-  .said b { font: 600 24px/1.15 Fraunces, serif; letter-spacing: -.01em; display: block; margin-bottom: 6px; }
-  .others { font-weight: 600; font-size: 15px; color: var(--muted); margin-top: 10px; min-height: 22px; opacity: 0; transition: opacity .5s ease; }
+  body { background: var(--ground); color: var(--ink); font: 400 17px/1.42 Figtree, system-ui, sans-serif; overflow: hidden;
+    -webkit-user-select: none; user-select: none; touch-action: none; transition: background-color .14s linear; }
+  .view { position: absolute; inset: 0; display: grid; grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr); justify-items: center;
+    padding: calc(var(--top) + 12px) 24px calc(var(--bottom) + 14px); transition: transform .46s cubic-bezier(.2, 0, 0, 1), opacity .2s linear; }
+  .view > * { width: 100%; max-width: 460px; }
+  .view.next { transform: translateX(100%); visibility: hidden; }
+  .view.gone { transform: translateX(-28%); opacity: 0; visibility: hidden; transition: transform .46s cubic-bezier(.2, 0, 0, 1), opacity .2s linear, visibility 0s .46s; }
+  /* What is asked, and what came of it, in one place: the room is the larger one's, so nothing under it ever moves. */
+  .swap { display: grid; }
+  .swap > * { grid-area: 1 / 1; min-width: 0; transition: opacity .3s ease, transform .45s cubic-bezier(.2, 0, 0, 1); }
+  .swap > :last-child { opacity: 0; transform: translateY(10px); pointer-events: none; }
+  .told .swap > :first-child { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+  .told .swap > :last-child { opacity: 1; transform: none; pointer-events: auto; transition-delay: .12s; }
+  h1 { font: 600 clamp(28px, 9.2vw, 38px)/1.06 Fraunces, serif; letter-spacing: -.024em; text-wrap: balance; }
+  .art { position: relative; margin: 14px 0 12px; min-height: 0; }
+  .wide .art { width: calc(100% + 48px); max-width: none; margin-left: -24px; margin-right: -24px; }
+  .art > * { position: absolute; }
+  canvas { inset: 0; width: 100%; height: 100%; display: block; }
+  .words { align-self: start; }
+  .words p { text-wrap: balance; text-wrap: pretty; }
+  .small { font-size: 14px; line-height: 1.4; margin-top: 8px; opacity: .74; }
+  .others { font-weight: 600; min-height: 1.42em; margin-top: 8px; opacity: 0; transition: opacity .5s ease; }
   .others.in { opacity: 1; }
-  .row { display: flex; gap: 10px; margin-top: 14px; }
-  button { font: 600 17px/1 Figtree, system-ui, sans-serif; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 99px;
-    height: 54px; flex: 1; padding: 0 12px; cursor: pointer; transition: transform .12s ease-out; }
+  .slide { position: relative; height: 84px; align-self: center; touch-action: none; cursor: grab; outline: none; }
+  .slide canvas { pointer-events: none; }
+  .knob { position: absolute; left: 0; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: #FFFFFF; color: #10100C;
+    display: grid; place-items: center; box-shadow: 0 1px 2px rgba(0, 0, 0, .16), 0 6px 18px rgba(0, 0, 0, .16); }
+  .slide:focus-visible .knob { outline: 3px solid var(--ink); outline-offset: 3px; }
+  button { font: 600 17px/1 Figtree, system-ui, sans-serif; height: 54px; margin-top: 14px; border: 0; border-radius: 99px; background: var(--ink); color: var(--ground);
+    cursor: pointer; transition: transform .12s ease-out, opacity .25s ease, background-color .14s linear; }
   button:active { transform: scale(.97); }
-  button.go { background: var(--go); color: var(--on); border-color: transparent; }
-  .fade { transition: opacity .45s ease; }
-  .slide { transition: transform .9s cubic-bezier(.65, 0, .2, 1), opacity .45s ease; }
-  .calm .fade, .calm .slide { transition-duration: .01s; }
-  :focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; }
+  button[aria-disabled="true"] { background: var(--sunk); color: var(--ink); opacity: .55; }
+  button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  @media (max-height: 600px) { body { font-size: 15px; line-height: 1.36; } h1 { font-size: 26px; } .art { margin: 8px 0; } .slide { height: 64px; } .small { font-size: 12.5px; } button { height: 48px; margin-top: 10px; } }
+  .calm *, .calm { transition-duration: .01s !important; }
+  /* The planets. */
+  .orb { left: 0; top: 0; border-radius: 50%; will-change: transform; transform-origin: 50% 50%; }
+  .gauge { height: 0; border-top: 2.5px solid var(--ink); opacity: 0; transition: opacity .3s ease; }
+  .gauge span { position: absolute; bottom: 9px; left: 0; font-weight: 600; font-size: 15px; line-height: 1; white-space: nowrap; }
+  .gauge + .gauge span { left: auto; right: 0; }
 </style>
-<main>
-  <p class="round" id="round"></p>
-  <h1 id="ask"></h1>
-  <div class="art" id="art" role="img"></div>
-  <div class="said" id="said" aria-live="polite"></div>
-  <p class="others" id="others" aria-live="polite"></p>
-  <div class="row" id="row"></div>
-</main>
+<main id="all"></main>
 <script>
 (() => {
-  const $ = id => document.getElementById(id), env = Astute.env, root = document.documentElement;
-  // As a step of a path the app's own bar and foot are round the page: it says no "1 of 3", and has no last button.
-  const step = !env.safe || !env.safe.top;
-
+  const env = Astute.env, root = document.documentElement, all = document.getElementById('all');
+  const step = env.place === 'step';
   function dress() {
-    root.dataset.theme = env.theme;
     root.classList.toggle('calm', !!env.calm);
-    if (step && env.colour) root.style.setProperty('--hot', env.colour);
     root.style.setProperty('--top', (env.safe ? env.safe.top : 0) + 'px');
     root.style.setProperty('--bottom', (env.safe ? env.safe.bottom : 0) + 'px');
   }
   dress();
 
-  const NS = 'http://www.w3.org/2000/svg';
-  function el(name, at, into) { const e = document.createElementNS(NS, name); for (const k in at) e.setAttribute(k, at[k]); into.appendChild(e); return e; }
-
-  // Every picture is drawn at the size there is, in points, so that nothing in it is ever stretched.
-  function stage() {
-    const box = $('art'); box.replaceChildren();
-    const w = box.clientWidth, h = box.clientHeight, svg = el('svg', {viewBox: `0 0 ${w} ${h}`, 'aria-hidden': 'true'}, box);
-    return {svg, w, h};
-  }
-
-  const GREY = '#8B8B8B';
-
-  // One grey, on a ground that runs from black to white. The proof is a bar of the same grey laid across both.
-  function grey() {
-    const {svg, w, h} = stage(), defs = el('defs', {}, svg), g = el('linearGradient', {id: 'g', x1: 0, x2: 1}, defs);
-    el('stop', {offset: '4%', 'stop-color': '#0B0B0D'}, g); el('stop', {offset: '96%', 'stop-color': '#FAFAF7'}, g);
-    const bh = Math.min(h, w * .92), y = (h - bh) / 2, s = Math.min(w * .27, bh * .42), cy = y + bh / 2;
-    el('rect', {x: 0, y, width: w, height: bh, fill: 'url(#g)'}, svg);
-    const at = [w * .24, w * .76];
-    at.forEach(x => el('rect', {x: x - s / 2, y: cy - s / 2, width: s, height: s, fill: GREY}, svg));
-    const bar = el('rect', {x: at[0], y: cy - s * .17, width: at[1] - at[0], height: s * .34, fill: GREY, class: 'slide', opacity: 0}, svg);
-    bar.style.transformOrigin = `${w / 2}px ${cy}px`; bar.style.transform = 'scaleX(0)';
-    return () => { bar.setAttribute('opacity', 1); bar.style.transform = 'none'; };
-  }
-
-  // Two lines as long as each other, one with its ends turned in and one with them out. The proof takes the ends away.
-  function lines() {
-    const {svg, w, h} = stage(), long = w * .54, x = (w - long) / 2, gap = Math.min(h * .4, w * .42), wing = w * .095, ys = [h / 2 - gap / 2, h / 2 + gap / 2];
-    const pen = {stroke: 'var(--ink)', 'stroke-width': 7, 'stroke-linecap': 'round', fill: 'none'};
-    ys.forEach((y, i) => {
-      const d = i ? -wing : wing;
-      el('path', {...pen, class: 'fade ends', d: `M${x + d} ${y - wing}L${x} ${y}L${x + d} ${y + wing}M${x + long - d} ${y - wing}L${x + long} ${y}L${x + long - d} ${y + wing}`}, svg);
-      el('path', {...pen, d: `M${x} ${y}H${x + long}`}, svg);
+  const make = (name, cls, into, text) => { const e = document.createElement(name); if (cls) e.className = cls; if (text) e.textContent = text; if (into) into.appendChild(e); return e; };
+  const picture = src => new Promise(done => { const i = new Image(); i.onload = () => done(i); i.onerror = () => done(i); i.src = src; i.decode?.().catch(() => {}); });
+  const wait = ms => new Promise(f => setTimeout(f, env.calm ? 1 : ms));
+  const smooth = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2, out = t => 1 - (1 - t) ** 3;
+  function run(ms, fn, ease = smooth) {
+    return new Promise(end => {
+      if (env.calm) { fn(1); return end(); }
+      let from = 0;
+      const tick = now => { from ||= now; const t = Math.min(1, (now - from) / ms); fn(ease(t)); t < 1 ? requestAnimationFrame(tick) : end(); };
+      requestAnimationFrame(tick);
     });
-    const rule = [x, x + long].map(v => el('path', {stroke: 'var(--hot)', 'stroke-width': 2.5, 'stroke-dasharray': '1 9', 'stroke-linecap': 'round', class: 'fade', opacity: 0,
-      d: `M${v} ${ys[0] - gap * .36}V${ys[1] + gap * .36}`}, svg));
-    return () => { svg.querySelectorAll('.ends').forEach(e => e.setAttribute('opacity', 0)); rule.forEach(r => r.setAttribute('opacity', 1)); };
+  }
+  // A canvas as sharp as the screen, drawn in points.
+  function sheet(box) {
+    const c = make('canvas', '', box), g = c.getContext('2d'), at = {g, w: 0, h: 0};
+    at.fit = () => { const k = Math.min(3, devicePixelRatio || 1); at.w = box.clientWidth; at.h = box.clientHeight; c.width = Math.round(at.w * k); c.height = Math.round(at.h * k); g.setTransform(k, 0, 0, k, 0, 0); g.imageSmoothingQuality = 'high'; };
+    at.fit(); return at;
   }
 
-  // Here one really is bigger, by a tenth, and the discs round it say otherwise. The proof lays one on the other.
-  function discs() {
-    const {svg, w, h} = stage(), r = [w * .088, w * .079], cx = [w * .27, w * .75], cy = h / 2, round = 'var(--muted)';
-    const others = el('g', {class: 'fade', fill: round}, svg);
-    for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + Math.PI / 6; el('circle', {cx: cx[0] + Math.cos(a) * w * .178, cy: cy + Math.sin(a) * w * .178, r: w * .082}, others); }
-    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; el('circle', {cx: cx[1] + Math.cos(a) * w * .112, cy: cy + Math.sin(a) * w * .112, r: w * .022}, others); }
-    const big = el('circle', {cx: cx[0], cy, r: r[0], fill: 'var(--hot)', class: 'slide'}, svg);
-    const small = el('circle', {cx: cx[1], cy, r: r[1], fill: 'var(--hot)', class: 'slide'}, svg);
-    return () => {
-      others.setAttribute('opacity', 0);
-      const to = w / 2, scale = 2.1;
-      [big, small].forEach((c, i) => { c.style.transformOrigin = `${cx[i]}px ${cy}px`; c.style.transform = `translateX(${to - cx[i]}px) scale(${scale})`; });
-      small.setAttribute('fill', 'none'); small.setAttribute('stroke', 'var(--bg)'); small.setAttribute('stroke-width', 1.6); small.setAttribute('stroke-dasharray', '3 3');
+  // How tall. The hat's photograph is drawn in five bands: its head, its hatband's edge and its brim are never
+  // stretched, only the silk and the band between them, where there is nothing that would show it.
+  const BANDS = [[0, 117, 0], [117, 377, 1], [377, 464, 0], [464, 622, 1], [622, 817, 0]], WIDE = 930, FIXED = 399, GIVES = 418;
+  function hat(box, pictures) {
+    const s = sheet(box), st = {v: 1, line: 0, swing: 0, level: 0, ghost: 0}, img = pictures.hat;
+    function lay(v, W, x, y) {
+      const k = W / WIDE, f = (v * WIDE - FIXED) / GIVES;
+      for (let i = BANDS.length - 1; i >= 0; i--) { const [a, b, gives] = BANDS[i], h = (b - a) * k * (gives ? f : 1); y -= h; s.g.drawImage(img, 0, a, WIDE, b - a, x, y, W, h + .7); }
+    }
+    function draw() {
+      const {g, w, h} = s, foot = 26, W = Math.min(w * .8, (h - foot - 4) / 1.26, 420), x = (w - W) / 2, y = h - foot;
+      g.clearRect(0, 0, w, h);
+      g.save(); g.translate(w / 2, y - W * .03); g.scale(1, .11); const dark = g.createRadialGradient(0, 0, W * .3, 0, 0, W * .6);
+      dark.addColorStop(0, 'rgba(70,30,0,.5)'); dark.addColorStop(1, 'rgba(70,30,0,0)'); g.fillStyle = dark; g.beginPath(); g.arc(0, 0, W * .6, 0, 7); g.fill(); g.restore();
+      // What is missing of it: the head it would have had, and no more of it than that.
+      if (st.ghost && st.v < 1) { g.save(); g.beginPath(); g.rect(0, 0, w, y - st.v * W + W * .06); g.clip(); g.globalAlpha = .34 * st.ghost; lay(1, W, x, y); g.restore(); }
+      lay(st.v, W, x, y);
+      if (!st.line) return;
+      // Its width, picked up from under the brim and stood on end beside it.
+      const px = x - 14 * st.swing, py = y + 13 * (1 - st.swing), long = W * st.line;
+      g.strokeStyle = g.fillStyle = '#10100C'; g.lineWidth = 3.5; g.lineCap = 'round';
+      g.save(); g.translate(px, py); g.rotate(-Math.PI / 2 * st.swing);
+      g.beginPath(); g.moveTo(0, 0); g.lineTo(long, 0); g.moveTo(0, -6); g.lineTo(0, 6); g.moveTo(long, -6); g.lineTo(long, 6); g.stroke(); g.restore();
+      if (!st.level) return;
+      const over = st.v > 1.005; g.strokeStyle = '#10100C'; g.lineWidth = 2.5; g.setLineDash([1, 7]);
+      g.beginPath(); g.moveTo(px + 10, y - W); g.lineTo(px + 10 + (W + 8) * st.level, y - W); g.stroke();
+      if (over) { g.strokeStyle = '#FFFFFF'; g.beginPath(); g.moveTo(x + W * .15, y - W); g.lineTo(x + W * .15 + W * .7 * st.level, y - W); g.stroke(); }
+      g.setLineDash([]);
+    }
+    return {
+      set(v) { st.v = v; draw(); }, again() { s.fit(); draw(); },
+      async tell() {
+        await run(420, t => { st.line = t; draw(); }, out); await wait(120);
+        await run(720, t => { st.swing = t; draw(); });
+        await run(380, t => { st.level = t; st.ghost = t; draw(); }, out);
+      }
     };
   }
 
+  // How big. One Earth among Jupiters, one among Moons: the first is the reader's to set. Then the others leave, and
+  // the two are laid half against half.
+  function earths(box, pictures) {
+    const orb = src => { const i = make('img', 'orb', box); i.src = src; i.alt = ''; i.draggable = false; return i; };
+    const jupiters = Array.from({length: 6}, () => orb(pictures.jupiter.src)), moons = Array.from({length: 8}, () => orb(pictures.moon.src));
+    const theirs = orb(pictures.earth.src), mine = orb(pictures.earth.src), marks = ['Yours', 'The other'].map(name => { const m = make('div', 'gauge', box); make('span', '', m, name); return m; });
+    const st = {v: 1, off: 0, met: 0}; let g = {};
+    function put(e, x, y, d, k = 1) { e.style.transform = `translate(${x - g.base / 2}px, ${y - g.base / 2}px) scale(${d * k / g.base})`; }
+    function draw() {
+      const {u, ox, oy, w, h} = g, E = 78 * u, c1 = [ox + 132 * u, oy + 150 * u], c2 = [ox + 298 * u, oy + 322 * u], away = 1 + st.off * 1.7;
+      jupiters.forEach((e, i) => { const a = i * Math.PI / 3; put(e, c1[0] + Math.cos(a) * 108 * u * away, c1[1] + Math.sin(a) * 108 * u * away, 110 * u); e.style.opacity = 1 - Math.max(0, st.off * 2 - 1); });
+      moons.forEach((e, i) => { const a = i * Math.PI / 4; put(e, c2[0] + Math.cos(a) * 63 * u * away, c2[1] + Math.sin(a) * 63 * u * away, 24 * u); e.style.opacity = 1 - Math.max(0, st.off * 2 - 1); });
+      const big = Math.min(h * .66, w * .66, 300), k = 1 + (big / E - 1) * st.met, m = [w / 2, h / 2], go = (c, i) => c[i] + (m[i] - c[i]) * st.met;
+      put(theirs, go(c2, 0), go(c2, 1), E, k); put(mine, go(c1, 0), go(c1, 1), E * st.v, k);
+      const cut = Math.max(0, st.met * 3 - 2) * 50; mine.style.clipPath = cut ? `inset(0 ${cut}% 0 0)` : ''; theirs.style.clipPath = cut ? `inset(0 0 0 ${cut}%)` : '';
+      [[E * st.v * k, -1], [E * k, 1]].forEach(([d, side], i) => { const len = big * .62; Object.assign(marks[i].style, {width: len + 'px', left: (side < 0 ? m[0] - len : m[0]) + 'px', top: (m[1] - d / 2 - 1.25) + 'px'}); });
+    }
+    function fit() {
+      const w = box.clientWidth, h = box.clientHeight, u = Math.min(w / 390, h / 400, 1.25); g = {w, h, u, ox: (w - 390 * u) / 2, oy: (h - 400 * u) / 2, base: 300};
+      [...jupiters, ...moons, theirs, mine].forEach(e => { e.style.width = e.style.height = g.base + 'px'; });
+    }
+    fit(); draw();
+    return {
+      set(v) { st.v = v; draw(); }, again() { fit(); draw(); },
+      async tell() {
+        run(620, t => { st.off = t; draw(); }, t => t * t); await wait(300);
+        await run(860, t => { st.met = t; draw(); }); marks.forEach(m => { m.style.opacity = 1; });
+      }
+    };
+  }
+
+  // How straight. A café wall: every other row slides under the finger, and the lines between them seem to tilt and to
+  // come straight. Then the tiles go, and there are the lines.
+  function wall(box) {
+    const s = sheet(box), st = {v: .5, off: 0}; let busy = false;
+    function draw() {
+      const {g, w, h} = s, rows = Math.max(5, Math.round(h / 46)), th = (h - 3) / rows, tw = Math.min(th * 1.38, w / 5);
+      g.clearRect(0, 0, w, h); g.fillStyle = '#10100C';
+      for (let r = 0; r < rows; r++) { const odd = r % 2, x0 = (odd ? st.v * tw : 0) + (odd ? 1 : -1) * st.off * (w + 2 * tw);
+        for (let x = x0 - 4 * tw - (w + 2 * tw) * 0; x < w + 2 * tw; x += 2 * tw) if (x > -tw && x < w) g.fillRect(x, 3 + r * th, tw, th - 3); }
+      g.fillStyle = '#00805A'; for (let r = 0; r <= rows; r++) g.fillRect(0, r * th, w, 3);
+    }
+    async function look() {
+      if (busy) return; busy = true; const from = st.v;
+      await run(760, t => { st.off = t; draw(); }, t => t * t); st.v = .5; await wait(1100);
+      await run(900, t => { st.off = 1 - t; draw(); }, out); busy = false; void from;
+    }
+    return {set(v) { st.v = v; draw(); }, again() { s.fit(); draw(); }, async tell() { box.addEventListener('click', look); box.style.cursor = 'pointer'; look(); await wait(760); }};
+  }
+
+  const near = (e, some) => Math.abs(e) < .015 ? 0 : e < 0 ? -1 : 1, points = e => Math.max(1, Math.round(Math.abs(e) * 100)) + '%';
+  const NIGHT = ' Lincoln wore this very hat to the theatre, the night he was shot.';
   const ROUNDS = [
-    {id: 'square', ask: 'Which square is darker?', draw: grey, picks: ['Left', 'Right', 'The same'], right: 2,
-     seen: 'Two grey squares, one on a black ground and one on a white one.',
-     head: 'One grey, end to end', text: 'Your eye has no scale of greys to read. It judges each square against what stands round it, and one of them stands in the dark.'},
-    {id: 'line', ask: 'Which line is longer?', draw: lines, picks: ['Top', 'Bottom', 'The same'], right: 2,
-     seen: 'Two lines, one with arrowheads at its ends and one with them turned outwards.',
-     head: 'Not a hair between them', text: 'You can know it, measure it, look again, and the lower one still looks longer. Knowing about a trick doesn’t switch it off.'},
-    {id: 'disc', ask: 'Which disc is bigger?', draw: discs, picks: ['Left', 'Right', 'The same'], right: 0,
-     seen: 'Two discs, one among large grey discs and one among small dots.',
-     head: 'This one was no trick', text: 'The left one really is bigger, by about a tenth. Two tricks in a row, and it is easy to stop looking and start guessing what you are meant to say.'}
+    {id: 'hat', ground: '#FFB000', ink: '#10100C', ask: 'Make Lincoln’s hat as tall as it is wide.', art: hat, from: .6, to: 1.26, start: .6, seen: 'Abraham Lincoln’s top hat, photographed on its own.', moves: 'How tall the hat is',
+     head: e => ['You stopped ' + points(e) + ' too soon.', 'Spot on. You’d make a good hatter.', 'You went ' + points(e) + ' too far.'][near(e) + 1],
+     text: e => (near(e) < 0 ? 'Upright things look longer than flat ones, so the eye says stop.' : 'Most eyes stop too soon: upright things look longer than flat ones.') + NIGHT, small: 'Photo: National Museum of American History',
+     others: (p, i) => [p + '% stopped too soon as well.', p + '% got this close.', p + '% went too far as well.'][i]},
+    {id: 'earth', ground: '#000000', ink: '#F2F1EC', ask: 'Make the two Earths the same size.', art: earths, wide: true, from: .6, to: 1.32, start: .6, seen: 'Two Earths, one among six Jupiters and one among eight Moons.', moves: 'How big the upper Earth is',
+     head: e => ['You made yours ' + points(e) + ' smaller.', 'The same size, to a hair.', 'You made yours ' + points(e) + ' bigger.'][near(e) + 1],
+     text: e => near(e) > 0 ? 'The eye sizes a thing by its neighbours. Beside Jupiter, the Earth looks small.' : 'Most people make theirs too big: the eye sizes a thing by its neighbours, and beside Jupiter the Earth looks small.', small: 'Not to scale. Photos: NASA, ESA',
+     others: (p, i) => [p + '% made it too small as well.', p + '% got this close.', p + '% made it too big as well.'][i]},
+    {id: 'wall', ground: '#00E5A0', ink: '#10100C', ask: 'Make the lines run straight.', art: wall, wide: true, from: 0, to: 1, start: .5, seen: 'A wall of dark and light tiles, with thin lines between the rows.', moves: 'Where every other row of tiles stands',
+     head: () => 'They were straight all along.',
+     text: () => 'You moved the tiles, never the lines. The trick is named after the wall of a café in Bristol.', small: 'Tap the wall to look again.'}
   ];
 
-  let n = 0, right = 0, prove = () => {}, told = false;
-
-  // The words take their room before they are said, the longest of them, so that the picture never moves.
-  function say(r) { const b = document.createElement('b'); b.textContent = r.head; $('said').replaceChildren(b, r.text); }
-  function room() {
-    const box = $('said'); let most = 0; box.style.minHeight = '';
-    const was = [...box.childNodes];
-    for (const r of ROUNDS) { say(r); most = Math.max(most, box.offsetHeight); }
-    box.replaceChildren(...was); box.style.minHeight = most + 'px';
+  // The app's own slider: a row of fine lines that rise round the finger, and the white round thing to hold.
+  function slider(box, label, at, moved) {
+    const e = make('div', 'slide', box), s = sheet(e), knob = make('div', 'knob', e), PAD = 26; let v = at, last = -1;
+    knob.innerHTML = '<svg width="24" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2L2 7l5 5M17 2l5 5-5 5"/></svg>';
+    e.tabIndex = 0; e.setAttribute('role', 'slider'); e.setAttribute('aria-label', label); e.setAttribute('aria-valuemin', 0); e.setAttribute('aria-valuemax', 100);
+    function draw() {
+      const {g, w, h} = s, x = PAD + v * (w - 2 * PAD), n = Math.round((w - 8) / 8); g.clearRect(0, 0, w, h); g.fillStyle = getComputedStyle(e).color;
+      for (let i = 0; i <= n; i++) { const at = 4 + i * (w - 8) / n, near = Math.exp(-(((at - x) / 48) ** 2)), t = (.17 + .6 * near) * h; g.globalAlpha = .3 + .7 * near; g.beginPath(); g.roundRect(at - 1.1, (h - t) / 2, 2.2, t, 1.1); g.fill(); }
+      g.globalAlpha = 1; knob.style.transform = `translateX(${x}px)`; e.setAttribute('aria-valuenow', Math.round(v * 100));
+    }
+    function go(to, by) { v = Math.max(0, Math.min(1, to)); draw(); moved(v, by); const tick = Math.round(v * 36); if (by && tick !== last) { last = tick; Astute.haptic('selection'); } }
+    let grip = null;
+    e.addEventListener('pointerdown', d => { const r = e.getBoundingClientRect(), x = d.clientX - r.left, at = PAD + v * (r.width - 2 * PAD); grip = {id: d.pointerId, off: Math.abs(x - at) < 40 ? x - at : 0, r}; e.setPointerCapture?.(d.pointerId); go((x - grip.off - PAD) / (r.width - 2 * PAD), true); });
+    e.addEventListener('pointermove', m => { if (grip && m.pointerId === grip.id) go((m.clientX - grip.r.left - grip.off - PAD) / (grip.r.width - 2 * PAD), true); });
+    const drop = () => { grip = null; }; e.addEventListener('pointerup', drop); e.addEventListener('pointercancel', drop);
+    e.addEventListener('keydown', k => { const by = {ArrowRight: .01, ArrowUp: .01, ArrowLeft: -.01, ArrowDown: -.01}[k.key]; if (by) { k.preventDefault(); go(v + by, true); } });
+    draw(); return {e, go, get held() { return !!grip; }, get at() { return v; }, again() { s.fit(); draw(); }};
   }
 
-  function button(label, on, go) {
-    const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (go) b.className = 'go';
-    b.addEventListener('click', on); $('row').appendChild(b); return b;
-  }
-  function ask() {
-    const r = ROUNDS[n]; told = false;
-    $('round').textContent = step ? '' : `${n + 1} of ${ROUNDS.length}`; $('round').hidden = step;
-    $('ask').textContent = r.ask; $('said').textContent = ''; $('others').classList.remove('in'); $('art').setAttribute('aria-label', r.seen);
-    $('row').replaceChildren(); r.picks.forEach((p, i) => button(p, () => answer(i)));
-    prove = r.draw();
-  }
-  function answer(i) {
-    if (told) return; told = true;
-    const r = ROUNDS[n], good = i === r.right, last = n === ROUNDS.length - 1;
-    if (good) right++;
-    Astute.haptic(good ? 'success' : 'light'); prove(); Astute.at(n + 1);
-    say(r); others(i); $('row').replaceChildren();
-    if (last) { Astute.done(right); if (!step) button('Done', () => Astute.close(), true); }
-    else button('Next', () => { n++; ask(); }, true);
-  }
-  // What everybody else said, once there are enough of them to say it of; until then, nothing.
-  const SAY = {square: i => Astute.say('square', i), line: i => Astute.say('line', i), disc: i => Astute.say('disc', i)};
-  function others(i) {
-    const at = n, box = $('others'), r = ROUNDS[at];
-    SAY[r.id](i).then(all => {
-      if (!all || !all.enough || n !== at || !told) return;
-      box.textContent = `${Math.round(all.at[i] / all.n * 100)}% ${i === r.right ? 'saw it too' : 'said the same'}.`;
-      box.classList.add('in');
+  let n = 0; const views = [];
+  function build(r, i, pictures) {
+    const view = make('section', 'view' + (i ? ' next' : '') + (r.wide ? ' wide' : ''), all), top = make('div', 'swap', view);
+    view.style.color = r.ink; view.style.setProperty('--ink', r.ink); view.style.setProperty('--ground', r.ground); if (r.ink !== '#10100C') view.style.setProperty('--sunk', 'rgba(242, 241, 236, .2)');
+    make('h1', '', top, r.ask); const head = make('h1', '', top); head.setAttribute('aria-live', 'polite');
+    const box = make('div', 'art', view); box.setAttribute('role', 'img'); box.setAttribute('aria-label', r.seen);
+    const under = make('div', 'swap', view), words = make('div', 'words'), text = make('p', '', words); if (r.small) make('p', 'small', words, r.small);
+    const others = r.others ? make('p', 'others', words) : null, go = make('button', '', view, 'That’s it'); go.type = 'button'; go.setAttribute('aria-disabled', 'true');
+    const at = v => r.from + v * (r.to - r.from), first = (r.start - r.from) / (r.to - r.from); let touched = false, told = false;
+    const hold = make('div', '', under); hold.style.cssText = 'display:grid;align-items:center'; under.appendChild(words);
+    // The longest of what may be said takes its room before anything is.
+    text.textContent = [-1, 0, 1].map(r.text).sort((a, b) => b.length - a.length)[0]; head.textContent = [-.11, 0, .11].map(r.head).sort((a, b) => b.length - a.length)[0];
+    const art = r.art(box, pictures); art.set(r.start);
+    const slide = slider(hold, r.moves, first, (v, by) => { if (told) return; if (by && !touched) { touched = true; go.setAttribute('aria-disabled', 'false'); } art.set(at(v)); });
+    go.addEventListener('click', async () => {
+      if (told) return i < ROUNDS.length - 1 ? turn(i + 1) : Astute.close();
+      if (!touched) return; told = true;
+      const v = at(slide.at), e = v - 1, mark = near(e) + 1, last = i === ROUNDS.length - 1;
+      go.style.opacity = 0; go.style.pointerEvents = 'none'; hold.style.transition = 'opacity .3s ease'; hold.style.opacity = 0; Astute.haptic('light');
+      Astute.at(i + 1); if (last) Astute.done(null, {foot: false});
+      if (r.others) said(r, mark, others);
+      await art.tell(); head.textContent = r.head(e); text.textContent = r.text(e); view.classList.add('told'); Astute.haptic(r.others && mark === 1 ? 'success' : 'medium');
+      go.textContent = !last ? 'Next' : step ? 'Continue' : 'Done'; await wait(500); go.style.opacity = ''; go.style.pointerEvents = '';
     });
+    return {view, art, slide, again() { art.again(); slide.again(); }, async hint() { await wait(900); if (touched || env.calm) return; const by = r.start === r.from ? .13 : .1;
+      await run(620, t => { if (!touched) slide.go(first + by * t); }); await run(620, t => { if (!touched) slide.go(first + by * (1 - t)); }); }};
   }
-  // Turned, or the room is another (the app's own foot comes up under a step): drawn again as it stands.
-  let was = innerWidth;
-  addEventListener('resize', () => { if (innerWidth !== was) { was = innerWidth; room(); } prove = ROUNDS[n].draw(); if (told) prove(); });
-  Astute.on(m => { if (m.t === 'env') dress(); });
-  // For the checker: the page played to its end, and every answer the right one.
-  window.play = async (rounds, wait) => { for (let i = 0; i < rounds; i++) { answer(ROUNDS[n].right); if (i < rounds - 1) { await new Promise(f => setTimeout(f, wait)); n++; ask(); } } };
-  Promise.all(['600 36px Fraunces', '400 17px Figtree', '600 17px Figtree'].map(f => document.fonts.load(f, 'Aa')))
-    .catch(() => {}).then(() => { room(); ask(); requestAnimationFrame(() => Astute.ready()); });
+  // What everybody else did, once there are enough of them to say it of; until then, nothing.
+  const SAY = {hat: i => Astute.say('hat', i), earth: i => Astute.say('earth', i)};
+  function said(r, i, box) { SAY[r.id](i).then(all => { if (!all || !all.enough) return; box.textContent = r.others(Math.round(all.at[i] / all.n * 100), i); box.classList.add('in'); }); }
+
+  function paint(i) { const r = ROUNDS[i]; root.style.setProperty('--ground', r.ground); root.style.setProperty('--ink', r.ink); Astute.ground(r.ground, 140); }
+  function turn(to) {
+    const was = views[n], now = views[to]; n = to; was.view.classList.add('gone'); now.view.classList.remove('next'); Astute.haptic('selection');
+    setTimeout(() => paint(to), env.calm ? 0 : 130); now.hint();
+  }
+  addEventListener('resize', () => views.forEach(v => v.again()));
+  Astute.on(m => { if (m.t === 'env') { dress(); views.forEach(v => v.again()); } });
+  // For the checker: the slider of the round in front of the reader, put somewhere.
+  window.setTo = v => views[n].slide.go(v, true);
+  const fonts = ['600 36px Fraunces', '400 17px Figtree', '600 17px Figtree'].map(f => document.fonts.load(f, 'Aa').catch(() => {}));
+  Promise.all([Promise.all(fonts), picture('assets/hat.webp'), picture('assets/earth.webp'), picture('assets/jupiter.webp'), picture('assets/moon.webp')]).then(([, hat, earth, jupiter, moon]) => {
+    ROUNDS.forEach((r, i) => views.push(build(r, i, {hat, earth, jupiter, moon})));
+    paint(0); requestAnimationFrame(() => { Astute.ready(); views[0].hint(); });
+  });
 })();
 </script>
 </html>

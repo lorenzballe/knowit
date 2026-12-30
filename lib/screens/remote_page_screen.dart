@@ -96,17 +96,29 @@ class _RemotePageScreenState extends State<RemotePageScreen> {
   late final String _html = RemotePages.html(widget.page) ?? '';
   late final Object? _kept = RemotePages.keptBy(widget.page.id);
 
+  /// What the page has put the whole screen in since it opened, and how long
+  /// the turn to it is.
+  PageGround? _ground;
+
   /// The room the app's own way out takes at the head of the page.
   static const double _bar = 52;
 
+  bool _left = false;
+
+  /// Once: a page that says it is over and then asks to be closed would take
+  /// the screen under it along.
   void _leave() {
-    if (mounted) unawaited(Navigator.of(context).maybePop());
+    if (_left || !mounted) return;
+    _left = true;
+    unawaited(Navigator.of(context).maybePop());
   }
 
   void _heard(PageMessage message) {
     switch (message) {
-      case PageClose() || PageDone():
+      case PageClose() || PageDone(foot: true):
         _leave();
+      case PageGround():
+        setState(() => _ground = message);
       case PageGo(:final action):
         final MessageAction? a = MessageAction.parse(action);
         if (a == null) return;
@@ -138,15 +150,22 @@ class _RemotePageScreenState extends State<RemotePageScreen> {
   Widget _built(BuildContext context) {
     final Palette p = context.p;
     final RemotePage page = widget.page;
-    final Color ground = (p.isDark ? page.dark : page.light) ?? p.surface;
+    final Color first = (p.isDark ? page.dark : page.light) ?? p.surface;
+    final Color ground = switch (_ground) {
+      null => first,
+      PageGround(:final colour) => colour ?? p.surface,
+    };
     final EdgeInsets covered = MediaQuery.paddingOf(context);
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: ground.computeLuminance() > 0.35
           ? SystemUiOverlayStyle.dark
           : SystemUiOverlayStyle.light,
-      child: Scaffold(
-        backgroundColor: ground,
-        body: Stack(
+      child: TweenAnimationBuilder<Color?>(
+        tween: ColorTween(end: ground),
+        duration: _ground?.turn ?? Duration.zero,
+        builder: (context, colour, child) =>
+            Scaffold(backgroundColor: colour, body: child),
+        child: Stack(
           children: [
             Positioned.fill(
               child: Semantics(
@@ -158,7 +177,7 @@ class _RemotePageScreenState extends State<RemotePageScreen> {
                   key: ValueKey('page-${page.id}'),
                   html: _html,
                   whole: true,
-                  ground: ground,
+                  ground: first,
                   safe: page.bar
                       ? covered.copyWith(top: covered.top + _bar)
                       : covered,

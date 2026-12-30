@@ -128,12 +128,13 @@ void main() {
         'side',
         'spot',
         'talk',
+        'page',
       });
       for (final PathAct act in read.values) {
         expect(act.title, isNotEmpty);
         expect(act.count, greaterThan(0), reason: act.id);
         expect(act.minutes, inInclusiveRange(1, 5), reason: act.id);
-        expect(kStepSigns, contains(act.kind));
+        expect(kStepSigns, contains(act.sign));
       }
     });
 

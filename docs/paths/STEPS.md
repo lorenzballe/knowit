@@ -154,9 +154,15 @@ which, and what the path has to know:
 
 A page is worth its trouble when the hand or the eye finds out something no
 sentence can say. If the same thing works as one of the eight, it is one of
-the eight. It draws no bar and no last button of its own: the step has them.
+the eight. It draws no bar of its own: the step has it. The last button is the
+step's too, and comes up at the foot when the page says `Astute.done(right)`; a
+page that fills the screen to its edges draws its own instead, says
+`Astute.done(right, {foot: false})`, and that button calls `Astute.close()`.
 The chapter's colour is `var(--app-colour)`, and means what it means in the
-others, right or done.
+others, right or done. A page in a colour of its own gives it to the whole
+screen, the step's bar included, with `Astute.ground(colour, 140)`
+(`remote/pages/trust-your-eyes/`, three things to set by eye, is the one to
+look at).
 
 ## Before it goes in
 

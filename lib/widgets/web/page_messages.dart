@@ -8,9 +8,12 @@
 library;
 
 import 'dart:convert';
-import 'package:flutter/painting.dart' show Color, EdgeInsets, Offset, Rect, Size;
+
+import 'package:flutter/painting.dart'
+    show Color, EdgeInsets, Offset, Rect, Size;
 
 import '../../models/pill.dart';
+import '../../remote/style.dart' show colourOf;
 import '../small_print.dart';
 
 /// Something the page said. A message this build does not know, or cannot
@@ -54,11 +57,21 @@ sealed class PageMessage {
       case 'tap':
         return const PageTap();
       case 'done':
-        return PageDone(right: number(raw['right'])?.round());
+        return PageDone(
+          right: number(raw['right'])?.round(),
+          foot: raw['foot'] != false,
+        );
       case 'close':
         return const PageClose();
       case 'go':
         return PageGo(raw);
+      case 'ground':
+        return PageGround(
+          colourOf(raw['colour']),
+          Duration(
+            milliseconds: (number(raw['ms']) ?? 0).round().clamp(0, 1200),
+          ),
+        );
       case 'at':
         final double? at = number(raw['at']);
         return at == null ? null : PageAt(at);
@@ -189,9 +202,23 @@ class PageTap extends PageMessage {
 /// page that is a whole screen is over, and where it is a step of a path says
 /// how many of its things were right.
 class PageDone extends PageMessage {
-  const PageDone({this.right});
+  const PageDone({this.right, this.foot = true});
 
   final int? right;
+
+  /// Whether the way on is the app's to give; a page that draws its own asks
+  /// to be left ([PageClose]) when that is pressed.
+  final bool foot;
+}
+
+/// The colour the whole screen takes from the page, behind the app's own bar
+/// and to its edges, and how long the turn to it is. Null, and it is the
+/// app's own again.
+class PageGround extends PageMessage {
+  const PageGround(this.colour, this.turn);
+
+  final Color? colour;
+  final Duration turn;
 }
 
 /// A page that is a whole screen asks to be left.

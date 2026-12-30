@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import '../analytics.dart';
 import '../books/dock_foot.dart' show DockFootless;
 import '../data/genre_names.dart' show languageOf;
+import '../data/topics.dart' show inkOn;
 import '../l10n/l10n.dart';
 import '../measure/screens.dart';
 import '../state/app_state.dart';
@@ -54,6 +55,9 @@ class ActScreen extends StatefulWidget implements NamedScreen {
 
 class _ActScreenState extends State<ActScreen> {
   final ValueNotifier<double> _wash = ValueNotifier(0);
+  final ValueNotifier<({Color colour, Duration turn})?> _ground = ValueNotifier(
+    null,
+  );
   final Stopwatch _clock = Stopwatch()..start();
   late final PathReader _reader = PathReader(widget.app);
   double _at = 0;
@@ -62,6 +66,7 @@ class _ActScreenState extends State<ActScreen> {
   @override
   void dispose() {
     _wash.dispose();
+    _ground.dispose();
     super.dispose();
   }
 
@@ -115,46 +120,68 @@ class _ActScreenState extends State<ActScreen> {
       look: look,
       language: languageOf(context.l10n),
       wash: _wash,
+      ground: _ground,
       at: _go,
       done: _finish,
       leave: _leave,
     );
     final PathAct act = widget.step.inLanguage(stage.language);
-    return ValueListenableBuilder<double>(
-      valueListenable: _wash,
-      builder: (context, wash, child) {
-        final double w = _over ? 0 : wash;
-        final Color ground = Color.lerp(p.surface, look.colour, w)!;
-        final Color ink = Color.lerp(p.ink, look.ink, w)!;
+    return ListenableBuilder(
+      listenable: Listenable.merge([_wash, _ground]),
+      builder: (context, child) {
+        // What a page of ours has put the screen in, or the screen's own
+        // colour on its way to the chapter's.
+        final ({Color colour, Duration turn})? own = _over
+            ? null
+            : _ground.value;
+        final double w = _over ? 0 : _wash.value;
+        final Color track = p.isDark ? const Color(0xFF2A2A31) : p.line;
+        _Paint mixed(Color ground, Color ink) => _Paint(
+          ground: ground,
+          ink: ink,
+          ring: ink.withValues(alpha: 0.3),
+          fill: ink,
+          track: ink.withValues(alpha: 0.2),
+        );
+        final _Paint paint = own != null
+            ? mixed(own.colour, inkOn(own.colour))
+            : _Paint.lerp(
+                _Paint(
+                  ground: p.surface,
+                  ink: p.ink,
+                  ring: p.line,
+                  fill: line,
+                  track: track,
+                ),
+                mixed(look.colour, look.ink),
+                w,
+              );
         return AnnotatedRegion<SystemUiOverlayStyle>(
-          value: ground.computeLuminance() > 0.35
+          value: paint.ground.computeLuminance() > 0.35
               ? SystemUiOverlayStyle.dark
               : SystemUiOverlayStyle.light,
-          child: Scaffold(
-            backgroundColor: ground,
-            body: SafeArea(
-              child: Column(
-                children: [
-                  _Top(
-                    ink: ink,
-                    ring: Color.lerp(
-                      p.line,
-                      look.ink.withValues(alpha: 0.3),
-                      w,
-                    )!,
-                    fill: Color.lerp(line, look.ink, w)!,
-                    track: Color.lerp(
-                      p.isDark ? const Color(0xFF2A2A31) : p.line,
-                      look.ink.withValues(alpha: 0.2),
-                      w,
-                    )!,
-                    count: act.count,
-                    at: _over ? null : _at,
-                  ),
-                  Expanded(child: child!),
-                ],
+          child: TweenAnimationBuilder<_Paint>(
+            tween: _PaintTween(end: paint),
+            duration: still ? Duration.zero : own?.turn ?? Duration.zero,
+            builder: (context, now, child) => Scaffold(
+              backgroundColor: now.ground,
+              body: SafeArea(
+                child: Column(
+                  children: [
+                    _Top(
+                      ink: now.ink,
+                      ring: now.ring,
+                      fill: now.fill,
+                      track: now.track,
+                      count: act.count,
+                      at: _over ? null : _at,
+                    ),
+                    Expanded(child: child!),
+                  ],
+                ),
               ),
             ),
+            child: child,
           ),
         );
       },
@@ -206,6 +233,47 @@ class _ActScreenState extends State<ActScreen> {
       ),
     );
   }
+}
+
+/// The colours the screen is in: its ground, and what is drawn on it.
+@immutable
+class _Paint {
+  const _Paint({
+    required this.ground,
+    required this.ink,
+    required this.ring,
+    required this.fill,
+    required this.track,
+  });
+
+  final Color ground, ink, ring, fill, track;
+
+  static _Paint lerp(_Paint a, _Paint b, double t) => _Paint(
+    ground: Color.lerp(a.ground, b.ground, t)!,
+    ink: Color.lerp(a.ink, b.ink, t)!,
+    ring: Color.lerp(a.ring, b.ring, t)!,
+    fill: Color.lerp(a.fill, b.fill, t)!,
+    track: Color.lerp(a.track, b.track, t)!,
+  );
+
+  @override
+  bool operator ==(Object other) =>
+      other is _Paint &&
+      other.ground == ground &&
+      other.ink == ink &&
+      other.ring == ring &&
+      other.fill == fill &&
+      other.track == track;
+
+  @override
+  int get hashCode => Object.hash(ground, ink, ring, fill, track);
+}
+
+class _PaintTween extends Tween<_Paint> {
+  _PaintTween({super.end});
+
+  @override
+  _Paint lerp(double t) => _Paint.lerp(begin!, end!, t);
 }
 
 /// The way out, where the deck has it, and the bar beside it.

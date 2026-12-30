@@ -124,6 +124,15 @@ def tabs() -> tuple[str, ...]:
 
 
 # The actions that open one thing, and so name it.
+def acts(path: str) -> tuple[str, ...]:
+    """The things to read and to do on [path], by their names in
+    remote/steps.json."""
+    doc = json.loads((kit.ROOT / "remote" / "paths.json").read_text(encoding="utf-8"))
+    kind, key = ("skills", path[6:]) if path.startswith("skill.") else ("subjects", path)
+    chapters = ((doc.get(kind) or {}).get(key) or {}).get("chapters", [])
+    return tuple(s[5:] for c in chapters for s in c.get("steps", []) if isinstance(s, str) and s.startswith("step:"))
+
+
 NAMED = ("card", "cards", "book", "course", "lesson", "subject", "path", "step", "person", "page", "tab")
 
 
@@ -171,6 +180,8 @@ def action(action, where: str) -> list[str]:
             problems.append(f"{where}.id: {inside!r} is not a chapter of {path} ({kit.listed(chapters(path))})")
         elif open_ == "step" and not inside:
             problems.append(f"{where}.id: names a step after its path, {path}/<the step's id>")
+        elif open_ == "step" and not re.search(r"[./]", inside) and inside.removeprefix("step:") not in acts(path):
+            problems.append(f"{where}.id: {inside!r} is not a step of {path} ({kit.listed(acts(path)) or 'it has none to read or to do'})")
     elif open_ == "tab" and cid not in tabs():
         problems.append(f"{where}.id: {cid!r} is not a tab ({kit.listed(tabs())})")
     elif open_ == "page":

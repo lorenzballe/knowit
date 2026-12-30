@@ -14,12 +14,18 @@ import 'stage.dart';
 
 /// A step that is a page of ours: the page fills the room under the bar, says
 /// how many of its things are behind the reader (`at`) and when it is over
-/// (`done`), and only then is there the way on, at the foot every step has.
+/// (`done`), and only then is there the way on, at the foot every step has,
+/// or on the page itself where it draws its own. Its colour is the whole
+/// screen's (`ground`), behind the bar and to the edges.
 class PagePlay extends StatefulWidget {
   const PagePlay({super.key, required this.act, required this.stage});
 
   final PageAct act;
   final ActStage stage;
+
+  /// The colour [page] stands on before it has said another.
+  static Color? groundOf(RemotePage? page, {required bool dark}) =>
+      dark ? page?.dark : page?.light;
 
   @override
   State<PagePlay> createState() => _PagePlayState();
@@ -27,7 +33,7 @@ class PagePlay extends StatefulWidget {
 
 class _PagePlayState extends State<PagePlay> {
   late final PageReader _reader = pageReaderOf(widget.stage.app);
-  bool _done = false;
+  bool _done = false, _foot = false, _painted = false;
 
   @override
   void initState() {
@@ -36,19 +42,46 @@ class _PagePlayState extends State<PagePlay> {
     if (RemotePages.ready(widget.act.page) == null) RemotePages.fetch();
   }
 
+  /// The screen takes the page's own colour as the page comes, not after it.
+  void _paint(RemotePage page) {
+    if (_painted) return;
+    _painted = true;
+    final Color? own = PagePlay.groundOf(page, dark: context.p.isDark);
+    if (own == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        widget.stage.ground.value ??= (colour: own, turn: Duration.zero);
+      }
+    });
+  }
+
   void _heard(PageMessage message) {
     switch (message) {
+      case PageGround(:final colour, :final turn):
+        widget.stage.ground.value = colour == null
+            ? null
+            : (colour: colour, turn: turn);
       case PageAt(:final at):
         if (!_done) widget.stage.at(at.clamp(0, widget.act.count));
-      case PageDone(:final right):
-        if (!_done) setState(() => _done = true);
+      case PageDone(:final right, :final foot):
+        if (!_done) {
+          setState(() {
+            _done = true;
+            _foot = foot;
+          });
+        }
         widget.stage.done(right?.clamp(0, widget.act.count));
       case PageClose():
         if (_done) widget.stage.leave();
       case PageGo(:final action):
         final MessageAction? a = MessageAction.parse(action);
         if (a != null) {
-          runAction(context, widget.stage.app, a, from: 'step ${widget.act.id}');
+          runAction(
+            context,
+            widget.stage.app,
+            a,
+            from: 'step ${widget.act.id}',
+          );
         }
       case PageKeep(:final value):
         RemotePages.keep(widget.act.page, value);
@@ -81,6 +114,9 @@ class _PagePlayState extends State<PagePlay> {
           ),
         );
       }
+      _paint(page);
+      final Color ground =
+          PagePlay.groundOf(page, dark: context.p.isDark) ?? context.p.surface;
       return Column(
         children: [
           Expanded(
@@ -88,7 +124,7 @@ class _PagePlayState extends State<PagePlay> {
               key: ValueKey('page-${page.id}'),
               html: RemotePages.html(page)!,
               whole: true,
-              ground: context.p.surface,
+              ground: ground,
               place: 'step',
               colour: widget.stage.look.colour,
               onColour: widget.stage.look.ink,
@@ -103,7 +139,7 @@ class _PagePlayState extends State<PagePlay> {
                 : const Duration(milliseconds: 320),
             curve: Curves.easeOutCubic,
             alignment: Alignment.topCenter,
-            child: _done
+            child: _foot
                 ? Pad(
                     padding: const EdgeInsets.symmetric(horizontal: kActPad),
                     child: ActFoot(

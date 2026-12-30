@@ -27,6 +27,7 @@ import 'data/pill_bank.dart';
 import 'data/reader_profile.dart' show kLovesMost;
 import 'data/pills_repository.dart' show dateKey;
 import 'debug_flags.dart';
+import 'remote/remote_pages.dart' show RemotePages;
 import 'screens/remote_page_screen.dart' show StandIn;
 import 'screens/comeback_screen.dart';
 import 'screens/crafting_screen.dart';
@@ -700,7 +701,7 @@ class _AstutoRootState extends State<AstutoRoot> {
         _placeAskedThisSitting = false;
         _updateAskedThisSitting = false;
         _updateAskTimer?.cancel();
-    _openingTimer?.cancel();
+        _openingTimer?.cancel();
         _updateAskTimer = null;
         Experiments.sittingEnded();
         _placeAskTimer?.cancel();
@@ -758,6 +759,8 @@ class _AstutoRootState extends State<AstutoRoot> {
     // suggest a newer build: each sheet is asked again whether this is its
     // moment.
     Remote.revision.addListener(_onRemoteChanged);
+    // What a message opens may land after the document that names it.
+    RemotePages.landed.addListener(_considerOpening);
     // A widget's tap: the one that started the app, and any that brings it
     // back, which the phone also says the moment it arrives.
     onWidgetOpened(_takeWidgetOpen);
@@ -1463,6 +1466,7 @@ class _AstutoRootState extends State<AstutoRoot> {
     _updateAskTimer?.cancel();
     _openingTimer?.cancel();
     Remote.revision.removeListener(_onRemoteChanged);
+    RemotePages.landed.removeListener(_considerOpening);
     _app.removeListener(_onAppStateChanged);
     _lifecycle?.dispose();
     Subscription.instance.removeListener(_onEntitlementChanged);

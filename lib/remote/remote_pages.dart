@@ -69,7 +69,7 @@ class RemotePage {
     if (raw is! Map) return null;
     final Object? page = raw['page'], ground = raw['ground'];
     final Object? asks = raw['asks'];
-    if (page is! String || page.isEmpty) return null;
+    if (page is! String || !_ours.hasMatch(page)) return null;
     return RemotePage(
       id: id,
       face: WebFace(page: page),
@@ -80,11 +80,15 @@ class RemotePage {
       asks: {
         if (asks is Map)
           for (final MapEntry<Object?, Object?> e in asks.entries)
-            if (e.key is String && e.value is int && (e.value! as int) > 1)
-              e.key! as String: e.value! as int,
+            if ((e.key, e.value) case (final String ask, final int answers)
+                when answers > 1 && answers <= 20)
+              ask: answers,
       },
     );
   }
+
+  /// A file beside the cards', and never an address of its own.
+  static final RegExp _ours = RegExp(r'^\w[\w/-]*\.html(\?v=\w+)?$');
 }
 
 /// The pages of the document in force.

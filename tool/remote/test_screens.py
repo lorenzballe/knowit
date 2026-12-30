@@ -334,6 +334,27 @@ class MessagesTest(unittest.TestCase):
         for wrong in ({"open": "path", "id": "astrology"}, {"open": "tab", "id": "settings"}, {"open": "page"}):
             self.assertTrue(messages.check({"messages": [self._m(action=wrong)]}), wrong)
 
+    def test_a_deck_a_lesson_a_step_and_a_person(self):
+        two = ",".join(_tf(2))
+        msgs = [self._m(id=f"d{i}", action=a) for i, a in enumerate([
+            {"open": "cards", "id": two, "at": 1, "title": "Two of them"},
+            {"open": "lesson", "id": sorted(messages.lessons())[0]},
+            {"open": "path", "id": "economics/prices"},
+            {"open": "step", "id": "human_body/bo-brain-eyes"},
+            {"open": "step", "id": "human_body/step:bo-brain-eyes"},
+            {"open": "person", "id": sorted(messages.founders())[0]},
+            {"open": "saved"}, {"open": "liked"}, {"open": "archive"}, {"open": "notes"}])]
+        self.assertEqual(messages.check({"messages": msgs}), [])
+        for wrong, words in (
+                ({"open": "cards", "id": two + ",no-such-card"}, "no-such-card"),
+                ({"open": "lesson", "id": "no-such-lesson"}, "no-such-lesson"),
+                ({"open": "path", "id": "economics/no-such"}, "is not a chapter of economics"),
+                ({"open": "step", "id": "human_body"}, "names a step after its path"),
+                ({"open": "step", "id": "human_body/no-such-step"}, "is not a step of human_body"),
+                ({"open": "person", "id": "nobody"}, "nobody")):
+            said = messages.check({"messages": [self._m(action=wrong)]})
+            self.assertTrue(_said(said, words), (wrong, said))
+
 
 if __name__ == "__main__":
     unittest.main()

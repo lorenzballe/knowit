@@ -86,7 +86,8 @@ PathStep? _step(MessageAction a) {
   if (path == null || id == null) return null;
   for (final PathChapter c in path.everyChapter) {
     for (final PathStep s in c.steps) {
-      if (s.id == id) return s;
+      // One to read or to do goes by its name in the document's `steps`.
+      if (s.id == id || s.id == 'step:$id') return s;
     }
   }
   return null;

@@ -1,10 +1,11 @@
 // Opens a whole screen of ours (remote/pages/<id>/) as the app shows it, presses what it is told to press,
 // photographs it after each, and says what is wrong with it.
 //
-//   node tool/remote/page_shots.cjs <id> <out-dir> [--press "The same;Next;Left"] [--phones small,phone,large]
+//   node tool/remote/page_shots.cjs <id> <out-dir> [--press "The same;Next;Left;0.4"] [--phones small,phone,large]
 //        [--themes dark,light] [--step] [--subject psychology] [--others 1240] [--scale 3] [--lang en]
 //
-// The bridge is in front of the page and the kit's files are served from docs/cards/kit, as on a phone; nothing
+// What is pressed is a button's own words; a number is where the slider in front of the reader is put, 0 to 1, and
+// "wait 900" waits and looks again. The bridge is in front of the page and the kit's files are served from docs/cards/kit, as on a phone; nothing
 // is asked of the network. --step shows it as a step of a path: under the app's own bar, with no room to clear, in
 // the colour of --subject. It is told the app's colours (lib/theme.dart), and what it asks the app for is answered
 // as the app would (lib/remote/page_answers.dart), for a made-up reader: a dozen real cards, the subjects, the books,
@@ -100,9 +101,11 @@ const WRONG = () => {
   const hides = e => /hidden|clip/.test(getComputedStyle(e).overflowY), more = hides(document.body) || hides(document.documentElement) ? 0 : document.scrollingElement.scrollHeight - H;
   if (more > 1 && more < 120) wrong.push(`it scrolls by ${Math.round(more)}: it all fits, or there is more of it`);
   const row = e => { for (let p = e.parentElement; p; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowX) && p.scrollWidth > p.clientWidth + 1) return true; return false; };
+  // Waiting its turn: seen through, or not there yet, itself or what it is in.
+  const unseen = e => { if (getComputedStyle(e).visibility === 'hidden') return true; for (let p = e; p && p !== document.body; p = p.parentElement) if (Number(getComputedStyle(p).opacity) < .05) return true; return false; };
   for (const e of document.querySelectorAll('body *')) {
     const s = getComputedStyle(e), r = e.getBoundingClientRect();
-    if (s.visibility === 'hidden' || s.display === 'none' || !r.width || !r.height) continue;
+    if (s.display === 'none' || !r.width || !r.height || unseen(e)) continue;
     const own = [...e.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).map(n => n.textContent.trim()).join(' ');
     if (own && !['SCRIPT', 'STYLE'].includes(e.tagName)) {
       if (parseFloat(s.fontSize) < 12) wrong.push(`“${own.slice(0, 40)}” is set at ${s.fontSize}`);
@@ -112,7 +115,7 @@ const WRONG = () => {
     if (e.tagName === 'BUTTON' && (r.height < 44 || r.width < 44)) wrong.push(`the button “${own.slice(0, 40)}” is ${Math.round(r.width)} by ${Math.round(r.height)}`);
   }
   // Two pieces of text one over the other.
-  const said = [...document.querySelectorAll('h1,h2,h3,p,button,.said')].filter(e => e.textContent.trim() && e.getClientRects().length).map(e => [e, e.getBoundingClientRect()]);
+  const said = [...document.querySelectorAll('h1,h2,h3,p,button,.said')].filter(e => e.textContent.trim() && e.getClientRects().length && !unseen(e)).map(e => [e, e.getBoundingClientRect()]);
   for (let i = 0; i < said.length; i++) for (let j = i + 1; j < said.length; j++) {
     const [a, x] = said[i], [b, y] = said[j];
     if (a.contains(b) || b.contains(a)) continue;
@@ -164,7 +167,16 @@ const WRONG = () => {
     const shot = async n => { await page.waitForTimeout(1300); wrong.push(...(await page.evaluate(WRONG)).map(x => `${n}: ${x}`)); await page.screenshot({path: path.join(out, `${name}-${n}-${phone}-${theme}${STEP ? '-step' : ''}.png`)}); };
     await shot('0');
     for (let i = 0; i < press.length; i++) {
-      const found = page.getByRole('button', {name: press[i], exact: true});
+      if (/^wait \d+$/.test(press[i])) { await page.waitForTimeout(Number(press[i].slice(5))); await shot(String(i + 1)); continue; }
+      if (/^[01]?\.?\d+$/.test(press[i])) {
+        // A finger from the slider's own knob to where it is wanted.
+        const to = Number(press[i]), at = await page.evaluate(() => { for (const s of document.querySelectorAll('[role=slider]')) { const r = s.getBoundingClientRect(); if (r.left >= 0 && r.right <= innerWidth + 1 && r.width) return [r.left, r.top + r.height / 2, r.width, Number(s.getAttribute('aria-valuenow')) / 100]; } return null; });
+        if (!at) { wrong.push(`${i + 1}: there is no slider to move`); break; }
+        const x = v => at[0] + 26 + v * (at[2] - 52);
+        await page.mouse.move(x(at[3]), at[1]); await page.mouse.down(); await page.mouse.move(x(to), at[1], {steps: 12}); await page.mouse.up();
+        await shot(String(i + 1)); continue;
+      }
+      const found = page.getByRole('button', {name: press[i], exact: true}).filter({visible: true});
       if (!await found.count()) { wrong.push(`${i + 1}: there is no “${press[i]}” to press`); break; }
       await found.first().tap();
       await shot(String(i + 1));

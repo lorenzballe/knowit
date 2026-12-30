@@ -60,6 +60,7 @@ class ActStage {
     required this.look,
     required this.language,
     required this.wash,
+    required this.ground,
     required this.at,
     required this.done,
     required this.leave,
@@ -75,6 +76,10 @@ class ActStage {
 
   /// How far the whole screen has taken the chapter's colour, 0 to 1.
   final ValueNotifier<double> wash;
+
+  /// The colour a page of ours has put the whole screen in, and how long the
+  /// turn to it is; null for the screen's own.
+  final ValueNotifier<({Color colour, Duration turn})?> ground;
 
   /// Says how many of its things are behind the reader.
   final void Function(num things) at;

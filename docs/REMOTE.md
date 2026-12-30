@@ -518,6 +518,8 @@ The knobs this build reads:
 | `widget.footEnd` | number | 1 | 0 to 2 | what that line ends on, on the medium and the large card: 0 nothing, 1 the day's five as dots, 2 the app's name | `WidgetKnobs.kFootEnd` (lib/remote/widget_knobs.dart) |
 | `widget.waiting` | number | 20 | 0 to 60 | how much of its colour a card of the five still to read is filled with on the five widget, in hundredths | `WidgetKnobs.kWaiting` (lib/remote/widget_knobs.dart) |
 | `widget.hours` | number | 3 | 1 to 24 | how many hours a card from Explore stays on a widget before the next takes its place | `WidgetKnobs.kHours` (lib/remote/widget_knobs.dart) |
+| `widget.loved` | number | 3 | 0 to 8 | how many of a day's eight cards from Explore on the widgets are of the best judged (`pick` 2); the others are good ones, and none comes back for a fortnight | `WidgetKnobs.kLoved` (lib/remote/widget_knobs.dart) |
+| `widget.cards` | list of cards | none | cards by id | the cards the widgets turn through instead, eight a day in this order; with none, the app's own | `WidgetKnobs.kCards` (lib/remote/widget_knobs.dart) |
 | `journey.sun` | number | 286 | 180 to 350 | how wide the sun of the level stands at the head of Your journey, in points | `ScoreSun.kSize` (lib/widgets/training.dart) |
 | `journey.skills` | number | 3 | 1 to 12 | how many skills stand under it at least: the reader's own, then the ones they score highest in; the rest behind See all | `TrainingChapter.kSkills` (lib/widgets/training.dart) |
 | `skills.blindAnswers` | number | 4 | 2 to 20 | the answers a move needs before it can be called the blind spot | `SkillScreen.kBlindAnswers` (lib/screens/skills_hub_screen.dart) |
@@ -1399,7 +1401,7 @@ cards' ids with a comma between; `at`, the one it opens on, from 0; `title`,
 what stands over it), `book` (`id`), `course` (`id`), `courses`, `lesson`
 (`id`), `subject` (`id`), `path` (`id`: a subject's, or `skill.money`; a
 chapter of it after a slash, `economics/prices`), `paths`, `step` (`id`: a step
-after its path, `economics/<the step's id>`), `person` (`id` of a founder),
+after its path, `human_body/bo-brain-eyes`, by its name in `steps`), `person` (`id` of a founder),
 `skills`, `saved`, `liked`, `archive`, `notes`, `library`, `journey`,
 `invite`, `paywall`, `page` (`id`: a page of ours), `tab` (`id`: `today`,
 `explore`, `profile`), `url` (`url`, https on astutetheapp.com only). A build
@@ -1940,7 +1942,7 @@ there; it works with no network after that.
 |---|---|
 | `title` | what a screen reader calls it, by language |
 | `bar` | whether the app lays its own way out over it (left out: yes). A page that draws one calls `Astute.close()` |
-| `ground` | what stands there before its first frame; left out, the app's |
+| `ground` | what stands there before its first frame, behind the app's own bar too; left out, the app's. `Astute.ground(colour)` changes it from the page |
 | `asks` | what it asks in front of everybody, each question with how many answers it has |
 
 **Where one can stand:** a step of a path (the kind `page`, above), a section of
@@ -1954,7 +1956,8 @@ docs/cards/kit/template-screen.html):
 |---|---|
 | `Astute.ready()` | its first frame is drawn |
 | `Astute.at(n)` | so many of its things are behind the reader: the bar over a step |
-| `Astute.done(right)` | it is over, with how many were right where any can be |
+| `Astute.done(right)` | it is over, with how many were right where any can be. In a step the app's own way on comes up at the foot; `Astute.done(right, {foot: false})` for a page that draws its own, whose button calls `Astute.close()` |
+| `Astute.ground('#FFB000', 140)` | the whole screen takes the colour, in so many thousandths of a second, behind the app's own bar and to the phone's edges, and what the app writes on it takes the ink that reads there; no colour, and it is the app's again |
 | `Astute.keep(value)` | up to 4,000 letters of JSON kept on the phone, in `Astute.env.kept` the next time |
 | `Astute.go('card', id)` | another place of the app, named as a message's button names one: `go('book', id)`, `go('cards', [ids], {at: 2, title: 'Saved'})` a whole deck from its third card on, `go('path', 'economics/prices')` a path at a chapter, `go('step', 'economics/' + step.id)`, `go('tab', 'today')` |
 | `Astute.close()` | the way out |
