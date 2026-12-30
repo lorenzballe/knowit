@@ -330,6 +330,8 @@
   "widget.footEnd": {"type": "count", "default": 1, "min": 0, "max": 2},
   "widget.waiting": {"type": "count", "default": 20, "min": 0, "max": 60},
   "widget.hours": {"type": "count", "default": 3, "min": 1, "max": 24},
+  "widget.loved": {"type": "count", "default": 3, "min": 0, "max": 8},
+  "widget.cards": {"type": "cards", "default": []},
   "journey.sun": {"type": "count", "default": 286, "min": 180, "max": 350},
   "journey.skills": {"type": "count", "default": 3, "min": 1, "max": 12},
   "skills.scoreSize": {"type": "count", "default": 88, "min": 48, "max": 120},

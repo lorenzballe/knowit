@@ -125,6 +125,22 @@ abstract final class WidgetKnobs {
     max: 24,
   );
 
+  /// How many of a day's eight cards from Explore on the widgets are of the
+  /// best judged; the others are good ones, and none is back for a fortnight.
+  static const RemoteNumber kLoved = RemoteNumber(
+    'widget.loved',
+    fallback: 3,
+    min: 0,
+    max: 8,
+  );
+
+  /// The cards the widgets turn through instead, by id, in this order; with
+  /// none, the app's own.
+  static const RemoteCardList kCards = RemoteCardList(
+    'widget.cards',
+    fallback: [],
+  );
+
   /// Once the five are read, the card widget turns to cards from Explore;
   /// off, it keeps the day's card and says the day is done.
   static const RemoteFlag kExplore = RemoteFlag(

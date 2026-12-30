@@ -5856,40 +5856,17 @@ class AppState extends ChangeNotifier {
   static const int kWidgetShelf = 8;
 
   /// Explore's cards of [day] as the widgets show them, the same for
-  /// everybody — the server's for today when it has
-  /// answered, and otherwise the phone's own pick, which is the server's
-  /// too, from the same bank — less what this reader has read, so the
-  /// widget always has something new to offer.
-  List<Pill> widgetShelfOn(DateTime day) {
-    final ServedExplore? served = Served.instance.lastExplore;
-    final List<Pill> picked =
-        dateKey(day) == dateKey(today) &&
-            served != null &&
-            served.today.isNotEmpty
-        ? served.today
-        : _pickedOn(day);
-    return [
-      for (final Pill p in picked)
-        if (!seenIds.contains(p.id) && !p.isAboutAPlace) p,
-    ].take(kWidgetShelf).toList();
-  }
-
-  /// The phone's pick of a day's shelf, kept for as long as the bank it was
-  /// picked from: picking sorts the whole bank, and the widgets are handed
-  /// a fortnight of shelves after every card.
-  final Map<String, List<Pill>> _picked = {};
-  BankBundle? _pickedFrom;
-
-  List<Pill> _pickedOn(DateTime day) {
-    if (!identical(_pickedFrom, PillBank.current) || _picked.length > 40) {
-      _picked.clear();
-      _pickedFrom = PillBank.current;
-    }
-    return _picked.putIfAbsent(
-      daySeed(day),
-      () => pickedPills(seed: daySeed(day), count: 60),
-    );
-  }
+  /// everybody and other ones every day of a fortnight ([wheelOn]), less what
+  /// this reader has read, so the widget always has something new to offer.
+  /// None that says where the reader lives, and none for grown-ups only: a
+  /// home screen is seen by whoever is near it.
+  List<Pill> widgetShelfOn(DateTime day) => wheelOn(
+    day,
+    many: kWidgetShelf,
+    loved: WidgetKnobs.kLoved.value,
+    named: WidgetKnobs.kCards.value,
+    left: (p) => seenIds.contains(p.id) || p.isAboutAPlace || p.mature,
+  );
 
   /// The five a later morning will deal, as far as tonight can tell
   /// ([_dayToCome]).

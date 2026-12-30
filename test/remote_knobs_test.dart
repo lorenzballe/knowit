@@ -157,6 +157,7 @@ import 'package:astuto/screens/reader_library_screen.dart'
 import 'package:astuto/screens/skills_hub_screen.dart' show SkillScreen;
 import 'package:astuto/screens/paywall_screen.dart';
 import 'package:astuto/state/app_state.dart';
+import 'package:astuto/state/gift.dart' show kTrialEndPage;
 import 'package:astuto/state/sixth_line.dart' show kSixthSellNights;
 import 'package:astuto/widgets/sixth_invite.dart'
     show kSixthInviteMost, kSixthPath;
@@ -348,6 +349,8 @@ final List<Object> _declared = [
   WidgetKnobs.kFootEnd,
   WidgetKnobs.kWaiting,
   WidgetKnobs.kHours,
+  WidgetKnobs.kLoved,
+  WidgetKnobs.kCards,
   WidgetKnobs.kExplore,
   WidgetKnobs.kHard,
   PillCard.kTitleGap,
@@ -561,6 +564,7 @@ final List<Object> _declared = [
   AppState.kConsentDayKnob,
   AppState.kGiftDayKnob,
   AppState.kGiftDaysKnob,
+  kTrialEndPage,
   CraftingScreen.kMs,
   CraftingScreen.kThick,
   CraftingScreen.kLook,

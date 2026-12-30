@@ -44,7 +44,6 @@ import 'package:astuto/state/app_state.dart';
 import 'package:astuto/state/debug_looks.dart';
 import 'package:astuto/widgets/hold_to_keep.dart';
 import 'package:astuto/sync/reader_snapshot.dart';
-import 'package:astuto/sync/served.dart';
 import 'package:astuto/sync/tally.dart';
 import 'package:astuto/utils/share_link.dart' show ShareRef, cardLink;
 import 'package:astuto/utils/widget_open.dart';
@@ -625,10 +624,7 @@ void main() {
       find.byKey(const ValueKey('top-picks'), skipOffstage: false),
       findsOneWidget,
     );
-    expect(
-      find.text('Astute’s top ten', skipOffstage: false),
-      findsOneWidget,
-    );
+    expect(find.text('Astute’s top ten', skipOffstage: false), findsOneWidget);
     // Further down, a question from every subject.
     final Finder asking = find.text(
       'A question from every subject',
@@ -1651,17 +1647,19 @@ void main() {
           orderedEquals(app.tomorrowsDeck.map((p) => p.id)),
         );
 
-        // The day's cards from Explore, the same for everybody: with no
-        // server, the phone's own pick.
+        // The day's cards from Explore, the same for everybody, whatever
+        // the server's own shelf of the day is.
         final shelf = data['shelf'] as Map<String, String>;
         expect(shelf.keys, orderedEquals((data['ahead'] as Map).keys));
         final DateTime now = DateTime.now();
-        final List<Pill> picked = pickedPills(seed: daySeed(now), count: 60);
+        List<Pill> wheel(DateTime day) =>
+            wheelOn(day, many: AppState.kWidgetShelf);
+        final List<Pill> picked = wheel(now);
         final today = cardsIn(shelf[dateKey(now)]);
         expect(today, hasLength(AppState.kWidgetShelf));
         expect(
           today.map((c) => c['id']),
-          orderedEquals(picked.take(AppState.kWidgetShelf).map((p) => p.id)),
+          orderedEquals(picked.map((p) => p.id)),
         );
         final Pill first = picked.first;
         expect(today.first, {
@@ -1679,66 +1677,34 @@ void main() {
         final DateTime later = DateTime(now.year, now.month, now.day + 5);
         expect(
           cardsIn(shelf[dateKey(later)]).map((c) => c['id']),
-          orderedEquals(
-            pickedPills(
-              seed: daySeed(later),
-              count: 60,
-            ).take(AppState.kWidgetShelf).map((p) => p.id),
-          ),
+          orderedEquals(wheel(later).map((p) => p.id)),
         );
+        // None of them twice in all that time: a widget looked at every
+        // morning has something new on it every morning.
+        final List<Object?> handed = [
+          for (final String day in shelf.keys)
+            for (final c in cardsIn(shelf[day])) c['id'],
+        ];
+        expect(handed.toSet(), hasLength(handed.length));
         // Its lines, in the reader's language.
         expect(data['shelfTitle'], 'Explore');
         expect(data['shelfFrom'], 'From Explore');
 
-        // A card of the shelf read in Explore is not offered again: the next
-        // of the day's pick takes its place.
+        // A card of the shelf read in Explore is not offered again: another
+        // takes its place, and the others stay.
         await app.markReadElsewhere(first.id);
         data = app.homeWidgetData();
         final after = cardsIn((data['shelf'] as Map)[dateKey(now)]);
         expect(after.map((c) => c['id']), isNot(contains(first.id)));
         expect(after, hasLength(AppState.kWidgetShelf));
-        expect(after.last['id'], picked[AppState.kWidgetShelf].id);
+        expect(
+          after.map((c) => c['id']).toSet().intersection({
+            for (final Pill p in picked) p.id,
+          }),
+          hasLength(AppState.kWidgetShelf - 1),
+        );
       },
     );
-
-    test("today's shelf is the server's, once it has answered", () async {
-      final List<Pill> theirs = PillBank.cards.reversed.take(10).toList();
-      final MemoryServedStore store = MemoryServedStore()
-        ..shelves = ServedExplore(
-          day: dateKey(DateTime.now()),
-          today: theirs,
-          asking: const [],
-          topWeek: const [],
-          topMonth: const [],
-          loved: const [],
-          bySubject: const {},
-        );
-      final Served served = Served(storeOverride: store, uidOverride: 'me');
-      Served.useForTest(served);
-      addTearDown(() => Served.useForTest(Served()));
-      await served.explore();
-
-      SharedPreferences.setMockInitialValues(_installed());
-      final app = AppState(pushWidget: (_) async {});
-      await app.init();
-      final shelf = app.homeWidgetData()['shelf'] as Map<String, String>;
-      final DateTime now = DateTime.now();
-      expect(
-        cardsIn(shelf[dateKey(now)]).map((c) => c['id']),
-        orderedEquals(theirs.take(AppState.kWidgetShelf).map((p) => p.id)),
-      );
-      // Tomorrow's the server has not put together yet: the phone's pick.
-      final DateTime tomorrow = DateTime(now.year, now.month, now.day + 1);
-      expect(
-        cardsIn(shelf[dateKey(tomorrow)]).map((c) => c['id']),
-        orderedEquals(
-          pickedPills(
-            seed: daySeed(tomorrow),
-            count: 60,
-          ).take(AppState.kWidgetShelf).map((p) => p.id),
-        ),
-      );
-    });
 
     test('a tap is read from what the phone hands over, old or new', () {
       final WidgetOpen open = WidgetOpen.read({
