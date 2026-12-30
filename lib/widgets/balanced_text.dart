@@ -1,5 +1,13 @@
 import 'package:flutter/material.dart';
 
+final RegExp _count = RegExp(r'\d-(?=[A-Za-zÀ-ž])');
+
+/// [text] with a number kept by what it counts: "8-inch" and "5-minute" stay
+/// whole, and no line ends in "8-". A word joiner, which nothing draws, after
+/// the hyphen.
+String countsHeld(String text) =>
+    text.replaceAllMapped(_count, (m) => '${m[0]}\u2060');
+
 /// Text whose lines are as even as the width allows.
 ///
 /// A line that wraps by one word leaves that word alone underneath, and a
@@ -24,6 +32,7 @@ class BalancedText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final String text = countsHeld(this.text);
     final Widget plain = Text(text, style: style, textAlign: textAlign);
     return LayoutBuilder(
       builder: (context, box) {

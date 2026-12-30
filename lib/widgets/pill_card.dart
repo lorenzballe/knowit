@@ -18,6 +18,7 @@ import '../state/personal_answers.dart';
 import '../sync/crowd.dart';
 import '../remote/knobs.dart';
 import '../theme.dart';
+import 'balanced_text.dart' show countsHeld;
 import 'card_edge.dart';
 import 'crowd_panel.dart';
 import 'hard_ring.dart';
@@ -897,7 +898,10 @@ class _SceneFront extends StatelessWidget {
         // card's vertical throw for itself, so less like this stops working.
         final needed =
             (TextPainter(
-              text: TextSpan(text: pill.question, style: styleFor(16)),
+              text: TextSpan(
+                text: countsHeld(pill.question),
+                style: styleFor(16),
+              ),
               textDirection: Directionality.of(context),
               textScaler: MediaQuery.textScalerOf(context),
             )..layout(maxWidth: box.maxWidth)).height +
@@ -1666,7 +1670,7 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
     double needed(double size) =>
         _measure(
           context,
-          pill.question,
+          countsHeld(pill.question),
           _questionStyle(pill, size),
           width,
           TextScaler.noScaling,

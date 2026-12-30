@@ -15,6 +15,9 @@ import 'balanced_text.dart';
 class ScaledText extends StatelessWidget {
   final String text;
 
+  /// [text] as it is drawn.
+  String get _held => countsHeld(text);
+
   /// The band the type may move in, as the reader sees it. It never goes
   /// below [min]: past that, filling the box costs more than it buys and
   /// the text scrolls instead.
@@ -64,7 +67,7 @@ class ScaledText extends StatelessWidget {
   ) {
     final TextStyle style = inherited.merge(styleFor(size));
     final painter = TextPainter(
-      text: TextSpan(text: text, style: style),
+      text: TextSpan(text: _held, style: style),
       textDirection: direction,
       textScaler: scaler,
     )..layout(maxWidth: width);
@@ -88,7 +91,7 @@ class ScaledText extends StatelessWidget {
   String _longestWord(TextDirection direction, TextStyle inherited) {
     String longest = '';
     double widest = 0;
-    for (final String w in text.split(RegExp(r'\s+'))) {
+    for (final String w in _held.split(RegExp(r'\s+'))) {
       final painter = TextPainter(
         text: TextSpan(text: w, style: inherited.merge(styleFor(max))),
         textDirection: direction,
@@ -181,7 +184,7 @@ class ScaledText extends StatelessWidget {
               alignment: alignment,
               child: even
                   ? BalancedText(text, style: styleFor(size))
-                  : Text(text, style: styleFor(size)),
+                  : Text(_held, style: styleFor(size)),
             ),
           ),
         );
