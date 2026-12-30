@@ -84,3 +84,13 @@ jobs:
       # account.
       - run: npx firebase emulators:exec --only firestore --project astuto-invite-test "node --test ../../functions/lib/invite.emulator.test.js"
         working-directory: tool/rules
+      # What everybody said on the things of the day (functions/src/says.ts):
+      # each reader once, however many say at the same moment.
+      - run: npx firebase emulators:exec --only firestore --project astuto-says-test "node --test ../../functions/lib/says.emulator.test.js"
+        working-directory: tool/rules
+      # What one account and one address may take (functions/src/meter.ts),
+      # and the first run's steps (functions/src/steps.ts).
+      - run: npx firebase emulators:exec --only firestore --project astuto-meter-test "node --test ../../functions/lib/meter.emulator.test.js"
+        working-directory: tool/rules
+      - run: npx firebase emulators:exec --only firestore --project astuto-steps-test "node --test ../../functions/lib/steps.emulator.test.js"
+        working-directory: tool/rules
