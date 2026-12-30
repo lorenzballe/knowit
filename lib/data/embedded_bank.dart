@@ -6,8 +6,8 @@
 const String kEmbeddedBank = r'''
 {
  "format": 2,
- "version": 202612291838,
- "built": "2026-12-29T18:38:31Z",
+ "version": 202612301221,
+ "built": "2026-12-30T12:21:07Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -66044,7 +66044,7 @@ const String kEmbeddedBank = r'''
    "kind": "read",
    "difficulty": "easy",
    "principle": "none",
-   "question": "Why does that shirt match indoors and clash outside?",
+   "question": "Two socks match in the bedroom and clash outside. How can daylight change their colour?",
    "answer": "Because colour vision takes only three samples of a continuous spectrum. Two objects reflecting quite different light can produce identical signals — a metameric match — under one light and separate under another. The colours did not change. The sampling did.",
    "move": "Two colours can be the same colour, until you carry them to a window.",
    "ask": "What looks like a perfect match in one setting that I should check somewhere else?",
@@ -82941,7 +82941,7 @@ const String kEmbeddedBank = r'''
    "kind": "read",
    "difficulty": "easy",
    "principle": "none",
-   "question": "Otis lost its trademark on escalator in 1950. Which of these brand names are still owned, and which went generic?",
+   "question": "Otis lost its trademark on the word escalator in 1950. How does a company lose its own name?",
    "answer": "A name survives only while it points to one maker. Once buyers, rivals and even the owner use it for the thing itself, a court can rule it generic. Owners fight with nouns after the name: Kleenex tissues, Velcro fasteners. Otis lost partly because its own patents called every moving staircase an escalator.",
    "move": "The way an owner talks about a name teaches everyone else how to use it.",
    "ask": "What do my own casual words teach others to expect from me, my work or my name?",
@@ -137267,7 +137267,7 @@ const String kEmbeddedBank = r'''
    "kind": "read",
    "difficulty": "easy",
    "principle": "none",
-   "question": "One dog year is worth seven human years, people say. Which of these animal sayings are myths, and which are true?",
+   "question": "One dog year is worth seven human years, people say. What does that rule get wrong?",
    "answer": "The dog rule fails because the ratio changes with age. Comparing chemical marks on DNA that shift with ageing in Labradors and people, Wang's team matched a one-year-old dog to a human of about 31, a four-year-old to about 53, and a twelve-year-old to about 71. Dogs race through youth, then slow down.",
    "move": "A single conversion factor hides how a rate changes over time.",
    "ask": "Which rule of thumb am I applying the same way at every stage, when the rate actually changes?",
@@ -240622,7 +240622,7 @@ const String kEmbeddedBank = r'''
    "kind": "read",
    "difficulty": "easy",
    "principle": "none",
-   "question": "Painters once won Olympic medals. Which of these have been Olympic medal events, and which never have?",
+   "question": "Painters, composers and writers once won Olympic medals. Why did the Games drop them after 1948?",
    "answer": "The art medals ended because the artists were professionals. Olympic rules then barred anyone who earned a living from their event, and painters, composers and writers lived by selling their work. After 1948 the IOC swapped the contests for exhibitions without medals, and the art medals no longer appear in national medal totals.",
    "move": "A rule written for one kind of competitor can shut out another by accident.",
    "ask": "Which rule I live by shuts out someone it was never meant to?",
@@ -259040,8 +259040,8 @@ const String kEmbeddedBank = r'''
    "kind": "read",
    "difficulty": "easy",
    "principle": "none",
-   "question": "A finger-operated touchscreen was described in 1965. Which of these came before the 1969 Moon landing, and which after?",
-   "answer": "The touchscreen was built for air traffic control, where speed mattered more than cost. At Britain's Royal Radar Establishment, E. A. Johnson described a screen that sensed a fingertip's electrical effect, so controllers could pick a flight by touching it. Versions of it served British air traffic control into the 1990s.",
+   "question": "A touchscreen you work with a finger was described in 1965, before anyone walked on the Moon. Who needed one?",
+   "answer": "Air traffic controllers, for whom speed mattered more than cost. At Britain's Royal Radar Establishment, E. A. Johnson described a screen that sensed a fingertip's electrical effect, so controllers could pick a flight by touching it. Versions of it served British air traffic control into the 1990s.",
    "move": "Ask who needed a technology first; it is rarely who uses it now.",
    "ask": "Who needed this first, and who uses it now?",
    "keywords": [
@@ -277998,7 +277998,8 @@ const String kEmbeddedBank = r'''
   "517": "thinking-c1",
   "518": "thinking-z10",
   "519": "thinking-z34",
-  "520": "thinking-h11"
+  "520": "thinking-h11",
+  "521": "thinking-z27"
  },
  "commons": {
   "1": [
@@ -283200,6 +283201,16 @@ const String kEmbeddedBank = r'''
    "maths-logarithms-3",
    "pop_culture-celebrity-5",
    "history-food-4"
+  ],
+  "521": [
+   "economics-unintended-effects-1",
+   "sport-scoring-4",
+   "technology-limits-8",
+   "medicine-chronic-4",
+   "history-daily-rome-1",
+   "pop_culture-gadgets-2",
+   "weird_facts-fastest-1",
+   "human_body-studies-on-mice-1"
   ]
  },
  "summaries": {
