@@ -45,7 +45,7 @@ index defc2356e..eaef3ee36 100644
    /// from its own row of Explore, which reads [live], not one idea at a time
    /// among the day's five.
 +  // the film's: only the cards the owner kept
-+  static final Set<String> _filmKept = {...(jsonDecode(File('kept_film.json').readAsStringSync()) as List).cast<String>()};
++  static final Set<String> _filmKept = {...(jsonDecode(File('/tmp/claude-0/s/668878419032/scratchpad/D/kept_film.json').readAsStringSync()) as List).cast<String>()};
    static List<Pill> get cards {
      _checkLayer();
      return _dealable ??= List.unmodifiable(
@@ -419,10 +419,10 @@ index 000000000..d62ec2984
 +}
 diff --git a/tool/film_pages.dart b/tool/film_pages.dart
 new file mode 100644
-index 000000000..b75af1b51
+index 000000000..e03b3d530
 --- /dev/null
 +++ b/tool/film_pages.dart
-@@ -0,0 +1,939 @@
+@@ -0,0 +1,989 @@
 +// Photographs the app for the store listings: the screens the listings
 +// show, as the device DEVICE names shows them (an Android phone, a 7- or
 +// 10-inch Android tablet, a 6.9- or 6.5-inch iPhone, a 13-inch iPad; see
@@ -1272,6 +1272,56 @@ index 000000000..b75af1b51
 +      notes['swipe'] = trail;
 +      File('$out/notes.json').writeAsStringSync(jsonEncode(notes));
 +    }, timeout: const Timeout(Duration(minutes: 20)));
++  }
++
++  // every row of Explore, to its end: the page again and again, each time with its rows a screen further on
++  if (mode == 'rows') {
++    testWidgets('the rows of explore', (tester) async {
++      final List<String> follow = [for (final String f in (Platform.environment['FOLLOW'] ?? '').split(',')) if (f.isNotEmpty) f];
++      await open(tester, {
++        ..._day(_five, read: 2),
++        for (final (String k, String e) in const [('knowit.skills', 'SKILLS'), ('knowit.topics', 'TOPICS')])
++          if ((Platform.environment[e] ?? '').isNotEmpty) k: Platform.environment[e]!.split(','),
++        if (follow.isNotEmpty)
++          'knowit.pathMarks': jsonEncode({
++            for (final (int i, String f) in follow.indexed)
++              'follow:$f': '${_now.subtract(Duration(days: 1, hours: i)).millisecondsSinceEpoch ~/ 1000}',
++          }),
++      });
++      final RemoteConfig base = _withoutFounders(Remote.config);
++      final Map<String, Object?> explore =
++          jsonDecode(jsonEncode(base.part('explore'))) as Map<String, Object?>;
++      (explore['sections']! as List<Object?>).removeWhere((o) => ((o! as Map)['id']! as String).startsWith('daily-'));
++      for (final Object? o in explore['sections']! as List<Object?>) {
++        final Map<String, Object?> one = o! as Map<String, Object?>;
++        if (one['id'] == 'going') one['limit'] = int.parse(Platform.environment['LIMIT'] ?? '14');
++      }
++      Remote.adopt(RemoteConfig(hash: 'film', schema: base.schema, parts: {...base.parts, 'explore': explore}));
++      await tester.tap(find.byKey(const ValueKey('tab-Explore')).first);
++      await _settle(tester, 24);
++      final List<ScrollableState> rows = [
++        for (final e in find.byType(Scrollable).evaluate())
++          if ((e as StatefulElement).state case final ScrollableState s when s.position.axis == Axis.horizontal && s.position.maxScrollExtent > 0 && e.size!.height < 1000) s,
++      ];
++      final List<Object> notes = [];
++      for (int k = 0; k < 26; k++) {
++        for (final s in rows) {
++          s.position.jumpTo(math.min(440.0 * k, s.position.maxScrollExtent));
++        }
++        await _settle(tester, 8);
++        await shoot(tester, 'rows-$k');
++        notes.add([
++          for (final s in rows)
++            if (s.mounted) () {
++              final RenderBox b = s.context.findRenderObject()! as RenderBox;
++              final Offset o = b.localToGlobal(Offset.zero);
++              return [o.dx, o.dy, b.size.width, b.size.height, s.position.pixels, s.position.maxScrollExtent];
++            }(),
++        ]);
++        if (rows.every((s) => 440.0 * k >= s.position.maxScrollExtent)) break;
++      }
++      File('$out/rows.json').writeAsStringSync(jsonEncode(notes));
++    }, timeout: const Timeout(Duration(minutes: 8)));
 +  }
 +
 +  if (mode == 'journey') {

@@ -1,6 +1,6 @@
 // quick look: node prev.cjs <from> <to> <out.mp4>, half size, 30 frames a second (or FPS=15)
 const {chromium}=require('playwright'),{spawn}=require('child_process');const [a,b,out]=[+process.argv[2],+process.argv[3],process.argv[4]],R=+process.env.FPS||30;
-(async()=>{const br=await chromium.launch({args:['--allow-file-access-from-files','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await br.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:.5});p.on('pageerror',e=>{console.error(e.message);process.exit(1)});
+(async()=>{const br=await chromium.launch({args:['--disable-checker-imaging','--allow-file-access-from-files','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await br.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:.5});p.on('pageerror',e=>{console.error(e.message);process.exit(1)});
 await p.goto('file://'+__dirname+'/film.html');await p.evaluate(()=>ready);const ff=spawn('ffmpeg',['-loglevel','error','-y','-f','image2pipe','-c:v','mjpeg','-framerate',''+R,'-i','-','-vf','scale=in_range=pc:out_range=tv,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','21','-threads','1',out],{stdio:['pipe','inherit','inherit']});
 for(let f=Math.round(a*R);f<Math.round(b*R);f++){await p.evaluate(t=>seek(t),f/R+1e-5);const s=await p.screenshot({type:'jpeg',quality:88});if(!ff.stdin.write(s))await new Promise(r=>ff.stdin.once('drain',r))}
 ff.stdin.end();await new Promise(r=>ff.on('close',r));await br.close()})();

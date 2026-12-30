@@ -1,6 +1,6 @@
 # The launch film
 
-78 seconds, 1920x1080, 30 fps, 120 beats a minute. Every frame is a function of time, so a render is always the same.
+74 seconds, 1920x1080, 30 fps, 120 beats a minute. Every frame is a function of time, so a render is always the same.
 
 | File | What it makes |
 | --- | --- |
@@ -9,11 +9,12 @@
 | `cards.cjs` | one card playing itself, frame by frame: `BANK=<that bank> SHORT=1 SC=3.5 PRE=h_ node cards.cjs <card id>` |
 | `faces.dart`, `faces.py` | the app's own card, both sides, tap by tap: `FILM_OUT=faces flutter test tool/film/faces.dart`, then `python faces.py` in the working folder |
 | `pages.patch` | the cameras for Explore, the twenty pages, the paths and a book's page, and the deal without delicate cards. Never commit it applied: `git worktree add ../shots && cd ../shots && git apply tool/film/pages.patch`, then `SHOTS=<working folder>/pg MODE=all R=2 H=4000 flutter test --no-pub tool/film_pages.dart --update-goldens --dart-define=SEED=b` for Explore, `MODE=subjects SUBJ=space,art,... R=0.8 H=5120` and `SEED=film` for the pages, `MODE=paths` for `paths.json`; `tool/film_book.dart` with `SHOTS=<working folder>/pg/book` for the book |
+| `rows.py` | `python rows.py <folder of the photographs>`: the rows of Explore at their full length, cut into tiles, and the page they stand on (`a/pg/row_*.jpg`, `a/pg/explore_E.jpg`, `a/pg/all_E.jpg`, and `rows.js`: the line `ROWS` of `film.js`), from `MODE=rows H=5200 FOLLOW=<paths in order> LIMIT=27` of the patched `film_pages.dart`, with `KEPT=true`. It leaves out the coins, which the owner does not like |
 | `rest.py` | those photographs, the paths and the covers made ready for the film (`a/pg/`, `a/bk/`), and `rest_data.js`: the lines `ROADS`, `CHAPTERS`, `BOOKS`, `SWAN` of `film.js` |
 | `reels.py` | the real films of the opening, fetched and cut to the shape of a phone (`r/`) |
 | `film.js`, `film.css` | the film itself: scenes, words, the wall of cards, and the picture in depth (`GL`, WebGL2 in plain Chromium) |
 | `build.py` | puts icons, sprite and scripts into `film.html` |
-| `score.py` | the music and sounds, written on the film's own cuts: `python score.py <folder of sound effects> D`, after `shot.cjs`, which writes the film's own times in `times.json` |
+| `score.py` | the music and sounds, written on the film's own cuts: `python score.py <folder of sound effects> E`, after `shot.cjs`, which writes the film's own times in `times.json` |
 | `wall.py` | the 76 pictures of the two belts (`a/xd/`, `wall.json`), in the order of the colour wheel: mostly the older cards the owner kept, 16 in the new style, never the same card twice side by side. It stops if a card he threw comes back |
 | `middle.js`, `score_middle.py` | a separate piece of 15 s, the proposal for the middle of the film (below): `sed 's/film.js/middle.js/' film.html > film-M.html`, and `python score_middle.py <folder of sound effects> M` with the page's own times in `times_M.json` |
 | `check.py` | on a finished file: jumps where the pieces join, pictures that stand still too long, sounds against their picture |
@@ -21,7 +22,7 @@
 | `near.py` | the same for the bigger faces of the falling cards (`a/near/`) |
 | `dial.py` | Caesar's dial going dark, twenty frames after the card's own 130: the way into the Sun (`clips/h_film-caesar/`) |
 | `mark.py`, `icon.cjs` | the app's A cut out of its icon, and the tile behind the last card (`a/mark-a.png`, `a/icon.jpg`) |
-| `prev.sh`, `prev.cjs` | a quick look at the whole film in about seven minutes: `bash prev.sh 78` |
+| `prev.sh`, `prev.cjs` | a quick look at the whole film in about seven minutes: `bash prev.sh 74` |
 | `shot.cjs` | single stills, to look before rendering: `node shot.cjs 4.8,51 out` |
 | `render.cjs` | a piece of the film, with motion blur: `node render.cjs <from> <to> piece.mp4` |
 
@@ -36,21 +37,26 @@ bank (`language-chinese-characters-9`), its characters are outlines of Noto Seri
 
 What the film says must stay true: every question comes from a card of the app.
 
-## The cut of 30 December 2026, evening (78 s): only what he passed
+## The cut of 30 December 2026, night (74 s): only what he passed, in his order
 
-One film with the parts the owner had already said yes to, each of them done again. The four questions, the falling
-cards and "1, 2, 3, 4" are out: nobody should have to work anything out while he watches.
+The parts the owner had said yes to, each of them done again, in the order he asked for on the evening of the 30th:
+Explore first, the score after the books. The four questions, the falling cards and "1, 2, 3, 4" are out: nobody should
+have to work anything out while he watches.
 
 | From | What happens |
 | --- | --- |
 | 0 | a light draws the phone, and in one move it becomes the wall; an hour goes by |
-| 8.1 | "Name one thing you learned." and somebody types "There was a cat." at once: Figtree, a soft grey, on a thin line, like a form (`answer`) |
+| 8.1 | "Name one thing you learned." and somebody types "There was a cat" at once, then three dots, one at a time: Figtree, a soft grey, on a thin line, like a form (`answer`) |
 | 13.5 | the fan, the ribbon, the two belts. The ribbon shows no card of the fan |
-| 27.7 | the belts part and a sun comes up: "Your journey.", the seven names, and the sun lands in the app's own page, which then runs from top to bottom (`JRN`) |
-| 41 | "Scroll this instead.": twelve seconds of the real Explore, a guess played with the finger, the ten cards of the day, courses and books (`EXPL`) |
-| 53 | the glass opens on the twenty pages, a path, the books, fifteen minutes |
-| 67 | the question of the beginning again, and somebody types "Just one?" |
-| 73 | the logo |
+| 27.5 | the belts part like a curtain, and there is the phone: "Scroll this instead." It stays whole and in the middle, never a close-up |
+| 31 | the rows of Explore come out of the glass on both sides, one on every beat: paths, top ten, courses, and then the books (`MOVE`, `ROWS`). Inside the glass and outside it is one row |
+| 35 | the glass opens on the twenty pages, "Pick a path.", Critical thinking, the books, fifteen minutes |
+| 49 | the two dots of the clock over the book run into one, fall and open: the sun of "Your journey." (`DOTS`), its seven names, the app's own page, "68% sure. 56% right.", and the phone goes dark |
+| 63 | "Fifteen minutes went by.", the question of the beginning, and somebody types "Which subject?" |
+| 69 | the logo |
+
+The blocks keep the seconds they were written in and are moved as a whole: `moved(d)` in `film.js`. The cut before this
+one (78 s, the journey before Explore, a guess played with the finger, "Just one?") is a98187a64.
 
 The pages were photographed on b2200b930 with `pages.patch` and `KEPT=true` (it reads `kept_film.json`, the ids he kept,
 from the folder it runs in) and `LIFT`, which lifts the shown score of the journey page.
@@ -61,7 +67,7 @@ Not in the app's bank yet, and they have to be before the film goes out: `langua
 
 ### For the middle, still to be decided (15 s)
 
-`middle.js`, after "One sharp mind." and before "Your journey.". The line somebody typed on at the beginning comes back,
+`middle.js`, after "One sharp mind." and before "Scroll this instead.". The owner put it on hold on the 30th. The line somebody typed on at the beginning comes back,
 sharper: five stars, "From how many?"; $200 struck out, "Was it ever $200?"; a line that shoots up, "Where does it
 start?"; one man in the light, "And the others?", and the lights come on over a hundred thousand people. Then "Get harder
 to fool." Marco and his pizza are invented, and so are the price and the growth. The people are three outlines in the
