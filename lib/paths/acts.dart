@@ -331,7 +331,8 @@ PathAct? readAct(String id, Object? raw, String language) {
   }
 
   // A row of values, as `["left", "right", "why"]`.
-  Object? at(Object? row, int i) => row is List && i < row.length ? row[i] : null;
+  Object? at(Object? row, int i) =>
+      row is List && i < row.length ? row[i] : null;
 
   switch (raw['kind']) {
     case 'read':
@@ -400,13 +401,7 @@ PathAct? readAct(String id, Object? raw, String language) {
       });
       return sides == null || sides.length != 2 || items == null
           ? null
-          : SortAct(
-              id: id,
-              title: title,
-              ask: ask,
-              sides: sides,
-              items: items,
-            );
+          : SortAct(id: id, title: title, ask: ask, sides: sides, items: items);
     case 'guess':
       final List<DailyItem>? items = _items(raw, 'estimate', language);
       return items == null
@@ -469,7 +464,11 @@ PathAct? readAct(String id, Object? raw, String language) {
   }
 }
 
-List<DailyItem>? _items(Map<Object?, Object?> raw, String kind, String language) {
+List<DailyItem>? _items(
+  Map<Object?, Object?> raw,
+  String kind,
+  String language,
+) {
   final Object? list = raw['items'];
   if (list is! List || list.isEmpty) return null;
   final List<DailyItem> out = [

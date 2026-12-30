@@ -26,10 +26,25 @@ import '../widgets/balanced_text.dart';
 import '../widgets/chunky.dart';
 import '../widgets/premium.dart';
 import '../widgets/sheet_actions.dart';
+import 'act_icon.dart';
 import 'path_order.dart';
 import 'path_road.dart' show PathCrop;
 import 'path_steps.dart';
 import 'paths.dart';
+
+/// Whether a step of a chapter has what it is drawn on its mark: cards, a
+/// page to read, a match, an order (`path.signs`). Off, its number.
+const RemoteFlag kPathSigns = RemoteFlag('path.signs', fallback: true);
+
+/// How many steps a chapter may have and still set them with room around
+/// (`path.roomy`): over it the rows stand closer, so that all of them are in
+/// sight at once.
+const RemoteNumber kPathRoomy = RemoteNumber(
+  'path.roomy',
+  fallback: 5,
+  min: 0,
+  max: 12,
+);
 
 /// How tall the picture at the head of a chapter's sheet stands at the most,
 /// in points (`path.sheetHead`); a long chapter takes from it, so that its
@@ -376,6 +391,11 @@ class ChapterSteps extends StatelessWidget {
               title: stepTitle(context, s),
               line: stepLine(context, reader, path, s),
               number: i + 1,
+              sign: kPathSigns.on(app.remoteHere)
+                  ? (ink, size) =>
+                        StepIcon(sign: stepSign(s), size: size, ink: ink)
+                  : null,
+              dense: count > kPathRoomy.value,
               color: look.colour,
               ink: look.ink,
               now: s.id == next?.id,
@@ -408,7 +428,11 @@ class ChapterSteps extends StatelessWidget {
         width: 38,
       );
     }
-    return reader.isLocked(path, step) && !reader.isWaiting(path, step)
+    // With what the step is on its mark, the padlock of one that waits for
+    // its turn is here too; a free one that only waits has none, or it would
+    // read as one to pay for.
+    return reader.isLocked(path, step) &&
+            (kPathSigns.on(app.remoteHere) || !reader.isWaiting(path, step))
         ? Icon(Icons.lock_rounded, size: 16, color: context.p.inkFaint)
         : null;
   }

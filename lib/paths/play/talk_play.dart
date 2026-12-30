@@ -96,10 +96,8 @@ class _TalkPlayState extends State<TalkPlay> {
                   child: child,
                 ),
               ),
-              layoutBuilder: (now, before) => Stack(
-                fit: StackFit.expand,
-                children: [...before, ?now],
-              ),
+              layoutBuilder: (now, before) =>
+                  Stack(fit: StackFit.expand, children: [...before, ?now]),
               child: _Turn(
                 key: ValueKey('talk-turn-$_on'),
                 who: widget.act.who,
@@ -220,10 +218,7 @@ class _Turn extends StatelessWidget {
             const Spacer(),
             for (final (int i, TalkReply reply) in turn.replies.indexed) ...[
               if (i > 0) SizedBox(height: gap),
-              SizedBox(
-                height: each,
-                child: _reply(context, i, reply),
-              ),
+              SizedBox(height: each, child: _reply(context, i, reply)),
             ],
           ],
         );

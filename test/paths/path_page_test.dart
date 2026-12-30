@@ -33,6 +33,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../explore/core_harness.dart';
+import 'plain.dart';
 
 final AppLocalizations en = lookupAppLocalizations(const Locale('en'));
 
@@ -103,14 +104,13 @@ int _docs = 0;
 /// The build's own document, but with a path's page in words, as it was
 /// before its picture and still is where there is none.
 void _inWords() {
-  final Map<String, Object?> app =
-      Remote.embedded.parts['app']! as Map<String, Object?>;
+  final Map<String, Object?> app = plain.parts['app']! as Map<String, Object?>;
   Remote.adopt(
     RemoteConfig(
       schema: 1,
       hash: 'path-words-${_docs++}',
       parts: {
-        ...Remote.embedded.parts,
+        ...plain.parts,
         'app': {
           ...app,
           'flags': {
@@ -161,7 +161,7 @@ DeckViewerScreen _deck(WidgetTester tester) =>
 void main() {
   setUpAll(loadFonts);
   setUp(() {
-    Remote.adopt(Remote.embedded);
+    Remote.adopt(plain);
     CourseProgress.instance.resetForTests();
   });
   tearDown(Remote.reset);
@@ -641,13 +641,13 @@ void main() {
         (0, null),
       ]) {
         final Map<String, Object?> said =
-            Remote.embedded.parts['app']! as Map<String, Object?>;
+            plain.parts['app']! as Map<String, Object?>;
         Remote.adopt(
           RemoteConfig(
             schema: 1,
             hash: 'shade-$much',
             parts: {
-              ...Remote.embedded.parts,
+              ...plain.parts,
               'app': {
                 ...said,
                 'tunables': {
@@ -813,7 +813,7 @@ void main() {
       final AppState app = await readyApp({'knowit.plus': true});
       final LearnPath path = _path;
       Future<void> end(List<bool> right, int pass) async {
-        final Map<String, Object?> parts = Remote.embedded.parts;
+        final Map<String, Object?> parts = plain.parts;
         final Map<String, Object?> doc = parts['app']! as Map<String, Object?>;
         Remote.adopt(
           RemoteConfig(

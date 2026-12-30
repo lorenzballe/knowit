@@ -113,6 +113,12 @@ void main() {
             }
           case CheckStep():
             await app.markPaths({'check:${s.id}': '4/5'});
+          case ActStep():
+            final int of = s.act.count;
+            await app.markPaths({
+              'done:${s.id}': '1',
+              if (s.act.scored) s.id: '${of - 1}/$of',
+            });
         }
       }
     }

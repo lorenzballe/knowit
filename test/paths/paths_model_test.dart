@@ -18,6 +18,8 @@ import 'package:astuto/sync/reader_snapshot.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'plain.dart';
+
 Future<AppState> _reader([Map<String, Object> kept = const {}]) async {
   SharedPreferences.setMockInitialValues(kept);
   final AppState app = AppState();
@@ -29,7 +31,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUp(() {
-    Remote.adopt(Remote.embedded);
+    Remote.adopt(plain);
     CourseProgress.instance.resetForTests();
   });
   tearDown(Remote.reset);
@@ -200,6 +202,8 @@ void main() {
           );
           await app.markPaths({'check:${s.id}': '4/5'});
           expect(reader.score(s), (right: 4, of: 5));
+        case ActStep():
+          fail('${s.id}: these paths have none');
       }
     }
     expect(reader.isFinished(path), isTrue);
@@ -219,6 +223,7 @@ void main() {
         jsonEncode({
           'schema': 1,
           'hash': 'x',
+          'paths': plain['paths'],
           'app': {
             // Every step of cards of its first chapter.
             'tunables': {'path.freeSteps': 4},
@@ -226,7 +231,6 @@ void main() {
         }),
       ),
     );
-    // The document says nothing of the paths: they are the build's own.
     final LearnPath again = subjectPath('economics')!;
     expect(again.chapters, hasLength(path.chapters.length));
     expect(reader.isLocked(again, again.steps.elementAt(2)), isFalse);
@@ -243,6 +247,7 @@ void main() {
       jsonEncode({
         'schema': 1,
         'hash': hash,
+        'paths': plain['paths'],
         'app': {'flags': flags, 'tunables': tunables},
       }),
     ),

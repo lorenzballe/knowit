@@ -24,6 +24,7 @@ import '../data/topics.dart';
 import '../explore/blocks/core/books_block.dart'
     show BookCover, openBookPage, weekBooks;
 import '../l10n/l10n.dart';
+import '../paths/act_icon.dart';
 import '../paths/path_rows.dart' show subjectsWanted;
 import '../paths/path_steps.dart';
 import '../paths/paths.dart';
@@ -159,7 +160,9 @@ class SixthInviteCard extends StatelessWidget {
     final PathLook look = own == null
         ? lookOf(context, path)
         : (colour: own.color, ink: own.ink);
-    final Widget mark = own == null
+    final Widget mark = step is ActStep
+        ? StepIcon(sign: stepSign(step), size: wide * 0.18, ink: look.ink)
+        : own == null
         ? PathMark(path: path, size: wide * 0.16, ink: look.ink)
         : SubjectIcon(subject: own.name, size: wide * 0.16, ink: look.ink);
     return DecoratedBox(

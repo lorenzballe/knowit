@@ -125,16 +125,23 @@ import 'package:astuto/explore/blocks/core/paths_block.dart'
 import 'package:astuto/main.dart' show kColumnWidth;
 import 'package:astuto/paths/path_cards.dart'
     show kPathCardTop, kPathPosterTall, kPathPosterTop;
-import 'package:astuto/paths/path_chapter.dart' show kPathSheetHead;
+import 'package:astuto/paths/path_chapter.dart'
+    show kPathRoomy, kPathSheetHead, kPathSigns;
 import 'package:astuto/paths/path_road.dart'
     show kPathRoad, kPathRoadRoom, kPathRoadTall, kPathRoadTitle;
 import 'package:astuto/paths/path_view.dart'
     show kPathContents, kPathContentsSize, kPathTitleSize;
+import 'package:astuto/paths/play/read_play.dart'
+    show kActRead, kActReadColour, kActReadTitle;
+import 'package:astuto/paths/play/stage.dart'
+    show kActFoot, kActTile, kActTitle, kActWhy;
+import 'package:astuto/paths/play/talk_play.dart' show kActTalk;
 import 'package:astuto/paths/path_search.dart'
     show kSearchBooks, kSearchHeld, kSearchPaths;
 import 'package:astuto/paths/paths.dart'
     show
         kPathAhead,
+        kPathFreeActs,
         kPathShade,
         kPathCardSeconds,
         kPathFreeSteps,
@@ -243,6 +250,17 @@ final List<Object> _declared = [
   kLessonAudio,
   kPathPass,
   kPathSheetHead,
+  kPathRoomy,
+  kPathSigns,
+  kPathFreeActs,
+  kActTitle,
+  kActWhy,
+  kActTile,
+  kActFoot,
+  kActRead,
+  kActReadTitle,
+  kActReadColour,
+  kActTalk,
   kSheetWhole,
   kSixthSays,
   kSixthInviteTurn,

@@ -1,7 +1,7 @@
 // What readers say on a thing of the day (Explore, Where do you stand?, Take
 // a guess and the question of the week: lib/explore/blocks/core/
-// daily_card_stance.dart, daily_card_play.dart and daily_card_poll.dart),
-// counted as they say it, so that the card shows where everybody else
+// daily_card_stance.dart, daily_card_play.dart and daily_card_poll.dart), or
+// on the same two along a path (lib/paths/play/line_play.dart), counted as they say it, so that the card shows where everybody else
 // stands the moment a reader has confirmed.
 //
 // A phone sends the thing and a place: on a line, 0 at one end and 100 at
@@ -42,10 +42,23 @@ export function sayKey(kind: SayKind, id: string): string {
 /** The things there are to say something on, by key, each with its last place: 100 on a line, the last answer of a few. */
 export type SayKeys = ReadonlyMap<string, number>;
 
+/** The same two on a path (remote/steps.json): its steps to guess and to take a side in. */
+const STEPS: Readonly<Record<string, SayKind>> = { side: 'side', guess: 'guess' };
+
 /** Everything [doc], a remote document, asks readers to answer in front of everybody. */
 export function sayKeysOf(doc: unknown): SayKeys {
   const keys = new Map<string, number>();
-  const explore = (doc as { explore?: { sections?: unknown } } | null)?.explore;
+  const { explore, steps } = (doc ?? {}) as { explore?: { sections?: unknown }; steps?: { steps?: unknown } };
+  const all = steps?.steps !== null && typeof steps?.steps === 'object' ? Object.values(steps.steps as object) : [];
+  for (const raw of all) {
+    const s = (raw ?? {}) as { kind?: unknown; items?: unknown };
+    const kind = typeof s.kind === 'string' ? STEPS[s.kind] : undefined;
+    if (!kind || !Array.isArray(s.items)) continue;
+    for (const item of s.items) {
+      const { id } = (item ?? {}) as { id?: unknown };
+      if (typeof id === 'string' && ID.test(id)) keys.set(sayKey(kind, id), LINE);
+    }
+  }
   if (!explore || !Array.isArray(explore.sections)) return keys;
   for (const raw of explore.sections) {
     const s = (raw ?? {}) as { block?: unknown; kind?: unknown; items?: unknown };

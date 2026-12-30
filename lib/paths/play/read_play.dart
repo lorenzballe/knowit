@@ -164,7 +164,11 @@ class _ReadPlayState extends State<ReadPlay> {
                   const SizedBox(width: 16),
                   ActGo(
                     label: context.l10n.pathContinue,
-                    colour: Color.lerp(stage.look.colour, stage.look.ink, wash)!,
+                    colour: Color.lerp(
+                      stage.look.colour,
+                      stage.look.ink,
+                      wash,
+                    )!,
                     ink: Color.lerp(stage.look.ink, stage.look.colour, wash)!,
                     onTap: () => _turn(1),
                   ),
@@ -179,7 +183,11 @@ class _ReadPlayState extends State<ReadPlay> {
 }
 
 class _Page extends StatelessWidget {
-  const _Page({required this.page, required this.stage, required this.coloured});
+  const _Page({
+    required this.page,
+    required this.stage,
+    required this.coloured,
+  });
 
   final ReadPage page;
   final ActStage stage;
@@ -288,10 +296,30 @@ class _Page extends StatelessWidget {
                         text: head,
                         min: 22,
                         max: switch (page) {
-                          (figure: != null, title: _, text: _, quote: _, by: _, art: _) ||
-                          (art: != null, title: _, text: _, quote: _, by: _, figure: _) =>
-                            40,
-                          (quote: != null, title: _, text: _, figure: _, by: _, art: _) =>
+                          (
+                            figure: != null,
+                            title: _,
+                            text: _,
+                            quote: _,
+                            by: _,
+                            art: _,
+                          ) ||
+                          (
+                            art: != null,
+                            title: _,
+                            text: _,
+                            quote: _,
+                            by: _,
+                            figure: _,
+                          ) => 40,
+                          (
+                            quote: != null,
+                            title: _,
+                            text: _,
+                            figure: _,
+                            by: _,
+                            art: _,
+                          ) =>
                             46,
                           _ => kActReadTitle.value.toDouble(),
                         },
@@ -315,10 +343,7 @@ class _Page extends StatelessWidget {
                     ),
                   ),
                 ),
-              if (body != null) ...[
-                SizedBox(height: low ? 10 : 20),
-                body,
-              ],
+              if (body != null) ...[SizedBox(height: low ? 10 : 20), body],
               SizedBox(height: low ? 2 : 8),
             ],
           );

@@ -46,7 +46,8 @@ class _OrderPlayState extends State<OrderPlay> {
     // As far from the end as it can be left: at most one in its place.
     do {
       _order.shuffle(dice);
-    } while (_order.indexed.where((e) => e.$1 == e.$2).length > (n > 4 ? 1 : 0));
+    } while (_order.indexed.where((e) => e.$1 == e.$2).length >
+        (n > 4 ? 1 : 0));
   }
 
   void _move(int item, int to) {
@@ -268,9 +269,8 @@ class _OrderPlayState extends State<OrderPlay> {
                   Text(
                     said.value!,
                     maxLines: 1,
-                    textScaler: MediaQuery.textScalerOf(
-                      context,
-                    ).clamp(maxScaleFactor: 1.3),
+                    textScaler: MediaQuery.textScalerOf(context)
+                        .clamp(maxScaleFactor: 1.3),
                     style: AppText.display(
                       size: tall(context) ? 24 : 20,
                       weight: FontWeight.w600,

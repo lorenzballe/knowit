@@ -185,10 +185,8 @@ class ActFoot extends StatelessWidget {
                   child: child,
                 ),
               ),
-              layoutBuilder: (now, before) => Stack(
-                fit: StackFit.expand,
-                children: [...before, ?now],
-              ),
+              layoutBuilder: (now, before) =>
+                  Stack(fit: StackFit.expand, children: [...before, ?now]),
               child: Semantics(
                 key: ValueKey('$lead $text'),
                 liveRegion: !quiet,
@@ -204,12 +202,7 @@ class ActFoot extends StatelessWidget {
           const SizedBox(width: 16),
           Stack(
             children: [
-              ActGo(
-                label: next,
-                colour: this.colour,
-                ink: ink,
-                onTap: onNext,
-              ),
+              ActGo(label: next, colour: this.colour, ink: ink, onTap: onNext),
               if (onNext == null) ?aside,
             ],
           ),

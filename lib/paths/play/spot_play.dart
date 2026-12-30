@@ -301,8 +301,7 @@ class _Paper extends StatelessWidget {
             inset: 52,
             over: 9,
           ),
-        if (head != null)
-          _Piece(head, (s) => _serif(33 * s), over: 22),
+        if (head != null) _Piece(head, (s) => _serif(33 * s), over: 22),
         for (final (int i, String line) in act.lines.indexed)
           _Piece(line, (s) => _plain(22 * s), over: i == 0 ? 20 : 13),
       ],
@@ -387,13 +386,7 @@ class _Paper extends StatelessWidget {
 
 /// The pieces of a paper at one size: where each stands.
 class _Laid {
-  _Laid(
-    this.pieces,
-    double s,
-    this.wide,
-    TextScaler scaler,
-    TextStyle base,
-  ) {
+  _Laid(this.pieces, double s, this.wide, TextScaler scaler, TextStyle base) {
     double y = 0;
     for (final _Piece piece in pieces) {
       final TextPainter painter = TextPainter(
@@ -424,10 +417,7 @@ class _Laid {
       if (from < 0) continue;
       return [
         for (final TextBox b in painters[i].getBoxesForSelection(
-          TextSelection(
-            baseOffset: from,
-            extentOffset: from + words.length,
-          ),
+          TextSelection(baseOffset: from, extentOffset: from + words.length),
         ))
           b.toRect().shift(at[i]),
       ];
@@ -603,11 +593,7 @@ class _PaperPainter extends CustomPainter {
       }
     }
     if (initial case final String letter) {
-      canvas.drawCircle(
-        const Offset(20, 20),
-        20,
-        Paint()..color = _Paper.ink,
-      );
+      canvas.drawCircle(const Offset(20, 20), 20, Paint()..color = _Paper.ink);
       final TextPainter face = TextPainter(
         text: TextSpan(
           text: letter.toUpperCase(),

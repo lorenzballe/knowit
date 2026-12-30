@@ -72,7 +72,9 @@ class _ActScreenState extends State<ActScreen> {
     _done = true;
     _reader.finish(
       widget.step,
-      score: right == null || !act.scored ? null : (right: right, of: act.count),
+      score: right == null || !act.scored
+          ? null
+          : (right: right, of: act.count),
     );
     Analytics.capture('path act done', {
       'path': widget.path.id,
@@ -166,10 +168,8 @@ class _ActScreenState extends State<ActScreen> {
             child: end ? child : FadeTransition(opacity: t, child: child),
           );
         },
-        layoutBuilder: (now, before) => Stack(
-          fit: StackFit.expand,
-          children: [...before, ?now],
-        ),
+        layoutBuilder: (now, before) =>
+            Stack(fit: StackFit.expand, children: [...before, ?now]),
         child: _over
             ? Padding(
                 key: const ValueKey('act-end'),
@@ -194,8 +194,7 @@ class _ActScreenState extends State<ActScreen> {
                   OrderAct() => OrderPlay(act: act, stage: stage),
                   SortAct() => SortPlay(act: act, stage: stage),
                   SpotAct() => SpotPlay(act: act, stage: stage),
-                  GuessAct() ||
-                  SideAct() => LinePlay(act: act, stage: stage),
+                  GuessAct() || SideAct() => LinePlay(act: act, stage: stage),
                   TalkAct() => TalkPlay(act: act, stage: stage),
                 },
               ),

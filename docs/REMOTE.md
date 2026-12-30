@@ -21,6 +21,7 @@ remote/                     the sources, reviewed like code
   notifications.json        the daily nudge's words by date, lapse messages on/off
   people.json               What founders read: people, photos, books, order (null: as built)
   paths.json                a path for every subject and every skill: promises, chapters, steps, books, search words
+  steps.json                the steps of the paths that are not cards: things to read and things to do
   examples/                 a ready example of each, to copy
   today.json                days of Today played by hand (null: every day the reader's own)
   cards/<id>/               cards published from the server: card.json, page.html, assets/
@@ -270,6 +271,8 @@ The knobs this build reads:
 | `path.contents` | switch | on | — | on a subject’s page in Explore its path is a page of contents: what it promises, the next step, and its chapters a line each, opened with a tap; off, the chapter the reader is in stands open under it, a screen and a half in all | `kPathContents` (lib/paths/path_view.dart) |
 | `path.road` | switch | on | — | a path is its picture: a road made of the subject's own thing, its chapters the stops on it, the next step at the foot; off, the same page in words (the page of contents of `path.contents`) | `kPathRoad` (lib/paths/path_road.dart) |
 | `path.inOrder` | switch | on | — | on the free plan a path opens in its order, each step once the one before it is done; Astute+ and the week given open any of them. Off, any step opens for everyone, and only what is Astute+'s asks for it | `kPathInOrder` (lib/paths/paths.dart) |
+| `path.signs` | switch | on | — | a step of a chapter has what it is drawn on its mark (cards, a page to read, a match, an order…), and its padlock at the row's end; off, its number | `kPathSigns` (lib/paths/path_chapter.dart) |
+| `act.readColour` | switch | on | — | every other page of a short read on a path takes the chapter's colour whole; off, all of them stand on the page's own ground | `kActReadColour` (lib/paths/play/read_play.dart) |
 | `sheet.whole` | switch | on | — | a sheet that holds a page, as a chapter of a path does, stands on the foot of the screen, edge to edge. Off, it floats a little above it as the small ones do | `kSheetWhole` (lib/widgets/astute_sheet.dart) |
 | `deal.goodFirst` | switch | on | — | in the day the phone deals, a good card (`"pick"` in the bank) always comes before one nobody has judged, on the reader's mix; off, how good a card is only weighs on the draw (`deal.best`, `deal.good`), as it did | `kGoodFirst` (lib/data/day_rules.dart); set `deal.serverGoodFirst` with it |
 | `explore.forYou` | switch | on | — | Explore's endless feed, and the deck that goes on past a card opened there, are chosen for the reader one card at a time (docs/explore/core.md, the feed); off, both go by the day's order, the same for everybody | `kFlowForYou` (lib/data/next_cards.dart) |
@@ -611,6 +614,15 @@ The knobs this build reads:
 | `lessonAudio` | switch | on | — | whether a lesson can be heard: the headphones at the head of its page | `kLessonAudio` (lib/courses/lesson_page.dart) |
 | `path.passPct` | number | 60 | 0 to 100 | how many of a chapter's questions, in a hundred, must be right for the way on to be the button at their end; fewer, and the button is others to try. At 0 the way on is always there. With fewer than 60 right the words over it say so and the others to try are offered in any case | `kPathPass` (lib/paths/paths.dart) |
 | `path.sheetHead` | number | 216 | 132 to 340 | how tall the picture at the head of a chapter’s sheet stands at the most, in points; a chapter with many steps takes from it, so that they stay in view whole | `kPathSheetHead` (lib/paths/path_chapter.dart) |
+| `path.roomy` | number | 5 | 0 to 12 | how many steps a chapter may have and still set them with room around; over it its rows stand closer, so that all of them are in sight | `kPathRoomy` (lib/paths/path_chapter.dart) |
+| `path.freeActs` | number | 1 | 0 to 40 | how many of a path's things to read and to do ("Steps", below), from its first, are open to everyone; the others are Astute+'s | `kPathFreeActs` (lib/paths/paths.dart) |
+| `act.title` | number | 31 | 22 to 42 | how large the question at the head of a thing to do on a path is set, in points | `kActTitle` (lib/paths/play/stage.dart) |
+| `act.why` | number | 17 | 13 to 22 | how large the words at its foot are at the most | `kActWhy` (same file) |
+| `act.tile` | number | 19 | 14 to 26 | how large the words of its tiles are at the most | `kActTile` (same file) |
+| `act.foot` | number | 96 | 64 to 160 | how tall its foot stands, in points | `kActFoot` (same file) |
+| `act.read` | number | 24 | 16 to 30 | how large the lines of a short read are at the most | `kActRead` (lib/paths/play/read_play.dart) |
+| `act.readTitle` | number | 70 | 32 to 96 | how large the headline of a page of it is at the most | `kActReadTitle` (same file) |
+| `act.talk` | number | 42 | 24 to 60 | how large what the other person says in a talk can be set | `kActTalk` (lib/paths/play/talk_play.dart) |
 | `push.firstAsk` | experiment | `cameBack` | `cameBack`, `firstDay` | whether the reminder sheet comes at the end of the very first finished day, or waits for a reader who came back | `AppState.shouldAskForPush` |
 | `intro.look` | experiment | `mix` | `orbits`, `deck`, `twenty`, `mix` | which of its four ways the welcome opens on, the first screen a new reader sees: the name over the mark in two orbits that carry the twenty subjects (`orbits`), over five real cards fanned (`deck`), over the twenty subjects fanned from the mark like a book of colour swatches, five standing out (`twenty`), or over the orbits gathering into the five cards (`mix`); the scenes after the first are the same in all four. Read once as the welcome opens; the developer tools' pick overrides it | `AppState.introLook` (lib/screens/intro_screen.dart) |
 
@@ -1674,8 +1686,9 @@ there has every one.
 
 A step is ten cards of a theme (`pricing_tricks`; `/2` and `/3` are the ten
 after them; in a skill the theme comes with its subject), a course
-(`course:<id>`), or cards named one by one with a title of their own
-(`{"id", "title", "cards"}`).
+(`course:<id>`), something to read or to do (`step:<name>`: Steps, below), or
+cards named one by one with a title of their own (`{"id", "title", "cards"}`).
+A chapter has nine steps at the most, so that all of them are seen at once.
 
 The first step of every path is of that last sort: the best of its subject,
 named by hand, since it is the one everybody reads whole (`path.freeSteps`).
@@ -1761,6 +1774,59 @@ any other word, and so is a phrase of `find` made of small words only
 ("imparare in fretta"). Where a script sets no space between the words, they
 are taken out of what was typed (睡眠を改善する方法 is about 睡眠). A search that
 answers beside the point because of a word of no weight is one to add here.
+
+## Steps: things to read and to do on a path (`remote/steps.json`)
+
+A path is not only cards. Between one ten and the next its reader has
+something short to read and things to do with the hands, written here and
+called by name from a chapter of `remote/paths.json`, `step:` before it.
+
+```json
+{"words": {"match.how": {"en": "Tap one on each side", "it": "Tocca una cosa per lato"}},
+ "steps": {
+   "prices-tricks": {
+     "kind": "match",
+     "title": {"en": "Tricks of the shop", "it": "I trucchi del negozio"},
+     "ask": "Which trick is which?",
+     "cards": ["economics-decoy-options-5"],
+     "pairs": [["Decoy", "An option nobody is meant to buy", "Next to it, the dear one looks like a bargain."]]}}}
+```
+
+| `kind` | what the reader does | what it holds |
+|---|---|---|
+| `read` | turns three to seven pages: a line that says it, a figure, a quote, a drawing | `pages` |
+| `match` | joins each thing to what goes with it | `pairs` |
+| `order` | puts four to six things in their order | `items`, `from`, `to`, `why` |
+| `sort` | throws each card to its side | `sides`, `items` |
+| `guess` | says a number on a line, sees how far off, and what the others said | `items` |
+| `side` | says how much they agree, sees the best case for each side and where the others stand | `items` |
+| `spot` | taps what gives away an advert, an email, a post, a headline, a letter | `look`, `from`, `head`, `lines`, `marks` |
+| `talk` | picks what to say, and reads what comes of it | `who`, `turns` |
+
+A step of each kind, whole, is in `remote/examples/steps-one-of-each.json`;
+how to write a good one, and how long each part may be, in
+`docs/paths/STEPS.md`; `tool/remote/parts/steps.py` checks them all. To see
+one before it goes out, and to put it in its chapters:
+
+```
+python3 tool/remote/check_steps.py my-steps.json
+OUT=/tmp/seen FILE=my-steps.json flutter test tool/act_shots.dart --update-goldens
+python3 tool/paths/put_steps.py my-steps.json
+python3 tool/remote/check.py && python3 tool/remote/bundle.py
+```
+
+To change one, change it here; to move it, move its name in `paths.json`; to
+take it away, take its name out. What a reader has done is kept by the step's
+own name, so it moves with it. A build that does not know a kind leaves that
+step out of the chapter, and goes on.
+
+`words` are what the steps say whatever is in them (`match.how`, `guess.lock`),
+by language. What is said to a `guess` or on a `side` is kept, and counted
+among everybody's, by the item's `id`: it is never given to another question.
+
+How many are open to everyone, whether a chapter's rows wear their signs, and
+the sizes of everything on these screens are switches and numbers of `app`:
+`path.freeActs`, `path.signs`, `path.roomy` and all of `act.*`, above.
 
 ## What founders read (`remote/people.json`)
 

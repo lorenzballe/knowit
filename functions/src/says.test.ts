@@ -18,12 +18,29 @@ const doc = {
       null,
     ],
   },
+  // The same two along a path; nothing is said on the other kinds of step.
+  steps: {
+    words: {},
+    steps: {
+      'prices-share': { kind: 'guess', items: [{ id: 'rent-share' }, { id: 'No' }, null] },
+      'prices-side': { kind: 'side', items: [{ id: 'tipping' }] },
+      'prices-first-number': { kind: 'read', pages: [] },
+      broken: null,
+    },
+  },
 };
 const keys = sayKeysOf(doc);
 
 test('what may be said on is what the document asks, and nothing else, each with its last place', () => {
-  assert.deepEqual([...keys], [['side~art-1', 100], ['guess~art-2', 100], ['guess~sheep', 100], ['poll~doors', 2]]);
-  for (const none of [null, {}, { explore: null }, { explore: { sections: 'x' } }]) {
+  assert.deepEqual([...keys].sort(), [
+    ['guess~art-2', 100],
+    ['guess~rent-share', 100],
+    ['guess~sheep', 100],
+    ['poll~doors', 2],
+    ['side~art-1', 100],
+    ['side~tipping', 100],
+  ]);
+  for (const none of [null, {}, { explore: null }, { explore: { sections: 'x' } }, { steps: null }, { steps: { steps: 'x' } }]) {
     assert.equal(sayKeysOf(none).size, 0);
   }
 });
