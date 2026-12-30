@@ -1653,12 +1653,31 @@ void main() {
         expect(shelf.keys, orderedEquals((data['ahead'] as Map).keys));
         final DateTime now = DateTime.now();
         // None for grown-ups only, none that says where the reader lives: a
-        // home screen is seen by whoever is near it.
-        List<Pill> wheel(DateTime day) => wheelOn(
-          day,
-          many: AppState.kWidgetShelf,
-          left: (p) => p.mature || p.isAboutAPlace,
-        );
+        // home screen is seen by whoever is near it. And none of the five on
+        // the widget beside it, nor of the evening before's.
+        final List<Set<Object?>> fives = [
+          {for (final c in five) c['id']},
+          for (final Object? raw in (data['fiveAhead'] as Map).values)
+            {for (final c in cardsIn(raw)) c['id']},
+        ];
+        List<Pill> wheel(DateTime day) {
+          final int i = shelf.keys.toList().indexOf(dateKey(day));
+          final Set<Object?> beside = {...fives[i], if (i > 0) ...fives[i - 1]};
+          return wheelOn(
+            day,
+            many: AppState.kWidgetShelf,
+            left: (p) => p.mature || p.isAboutAPlace || beside.contains(p.id),
+          );
+        }
+
+        for (final (int i, String day) in shelf.keys.indexed) {
+          expect(
+            {for (final c in cardsIn(shelf[day])) c['id']}
+                .intersection({...fives[i], if (i > 0) ...fives[i - 1]}),
+            isEmpty,
+            reason: day,
+          );
+        }
         final List<Pill> picked = wheel(now);
         final today = cardsIn(shelf[dateKey(now)]);
         expect(today, hasLength(AppState.kWidgetShelf));

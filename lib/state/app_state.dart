@@ -5766,6 +5766,7 @@ class AppState extends ChangeNotifier {
     final aheadHard = <String, String>{};
     final fiveAhead = <String, String>{};
     final shelf = <String, String>{};
+    List<Pill> before = const [];
     for (var i = 0; i <= kPlannedDays; i++) {
       final day = DateTime(today.year, today.month, today.day + i);
       final List<Pill> deck = i == 0
@@ -5789,9 +5790,15 @@ class AppState extends ChangeNotifier {
       // And by its whole five, so the five widget has each new day's cards
       // at midnight without the app.
       if (i > 0) fiveAhead[key] = jsonEncode(five(deck, 0));
+      // Explore's widget stands on the same home screen as the five's: never
+      // one of that day's five, nor of the evening before's.
+      final Set<String> beside = {
+        for (final Pill p in [...deck, ...before]) p.id,
+      };
       shelf[key] = jsonEncode([
-        for (final Pill p in widgetShelfOn(day)) drawn(p),
+        for (final Pill p in widgetShelfOn(day, beside: beside)) drawn(p),
       ]);
+      before = deck;
     }
 
     // The streak widget's week: the last seven days, oldest first, as a
@@ -5880,14 +5887,20 @@ class AppState extends ChangeNotifier {
   /// everybody and other ones every day of a fortnight ([wheelOn]), less what
   /// this reader has read, so the widget always has something new to offer.
   /// None that says where the reader lives, and none for grown-ups only: a
-  /// home screen is seen by whoever is near it.
-  List<Pill> widgetShelfOn(DateTime day) => wheelOn(
-    day,
-    many: kWidgetShelf,
-    loved: WidgetKnobs.kLoved.value,
-    named: WidgetKnobs.kCards.value,
-    left: (p) => seenIds.contains(p.id) || p.isAboutAPlace || p.mature,
-  );
+  /// home screen is seen by whoever is near it. None of those [beside] it,
+  /// on the other widgets.
+  List<Pill> widgetShelfOn(DateTime day, {Set<String> beside = const {}}) =>
+      wheelOn(
+        day,
+        many: kWidgetShelf,
+        loved: WidgetKnobs.kLoved.value,
+        named: WidgetKnobs.kCards.value,
+        left: (p) =>
+            seenIds.contains(p.id) ||
+            beside.contains(p.id) ||
+            p.isAboutAPlace ||
+            p.mature,
+      );
 
   /// The five a later morning will deal, as far as tonight can tell
   /// ([_dayToCome]).
