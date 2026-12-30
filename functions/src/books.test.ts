@@ -263,6 +263,11 @@ test('who hears what: the first part of any book and the week\'s book whole for 
   assert.equal(mayHear(false, 'x', 1, new Set(['x'])), true);
   assert.equal(mayHear(false, 'x', 1, new Set(['y'])), false);
   assert.equal(mayHear(true, 'x', 7, new Set()), true);
+  // As many as the document lets everybody read (books.freeParts).
+  assert.equal(mayHear(false, 'x', 2, new Set(), 3), true);
+  assert.equal(mayHear(false, 'x', 3, new Set(), 3), false);
+  assert.ok(heard(await hearBook(false, bank, ask(other, 1), { ...l, freeParts: 2 })));
+  assert.equal(await hearBook(false, bank, ask(other, 2), { ...l, freeParts: 2 }), 'plus');
   // No summary, or no such part: nothing to hear.
   assert.deepEqual(await hearBook(true, bankOf(['a-book'], []), ask('a-book', 0), l), { none: 'nothing' });
   assert.deepEqual(await hearBook(true, bank, ask('a-book', 6), l), { none: 'nothing' });

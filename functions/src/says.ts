@@ -1,15 +1,15 @@
 // What readers say on a thing of the day (Explore, Where do you stand?, Take
 // a guess and the question of the week: lib/explore/blocks/core/
 // daily_card_stance.dart, daily_card_play.dart and daily_card_poll.dart), or
-// on the same two along a path (lib/paths/play/line_play.dart), or to a question one of our own pages asks
-// (lib/remote/page_answers.dart), counted as they say it, so that it shows where everybody else
-// stands the moment a reader has confirmed.
+// on the same two along a path (lib/paths/play/line_play.dart), or to a
+// question one of our own pages asks (lib/remote/page_answers.dart), counted
+// as they say it, so that it shows where everybody else stands the moment a
+// reader has confirmed.
 //
 // A phone sends the thing and a place: on a line, 0 at one end and 100 at
 // the other; of a few answers, which one, from 0 (sayDaily, index.ts). The
-// things are those the remote document
-// asks about and nothing else, so nobody can have the server keep counts of
-// their own making. The counts are daily/{key}, one document a thing for as
+// things are those the remote document asks about and nothing else, so
+// nobody can have the server keep counts of their own making. The counts are daily/{key}, one document a thing for as
 // long as it is asked: how many said, and how many at each place. Nothing
 // about who. What a reader said is kept under their own record, which no
 // phone reads or writes, and is all that stops them being counted twice; on

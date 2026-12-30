@@ -289,9 +289,10 @@ export function freeBooks(bank: Bank, date: string): Set<string> {
 }
 
 /** Whether a reader may hear part [part] of [book]: with Astute+, every
- * part; otherwise the first part of any book, and the week's books whole. */
-export function mayHear(plus: boolean, book: string, part: number, free: ReadonlySet<string>): boolean {
-  return plus || part === 0 || free.has(book);
+ * part; otherwise the first [parts] of any book, as many as they read, and
+ * the week's books whole. */
+export function mayHear(plus: boolean, book: string, part: number, free: ReadonlySet<string>, parts = 1): boolean {
+  return plus || part < parts || free.has(book);
 }
 
 // ── Where the clips are kept ─────────────────────────────────────────────
@@ -673,6 +674,8 @@ export interface BookListening extends BookMaking {
   configured: boolean;
   library: Library;
   take?: () => Promise<boolean>;
+  /** How many parts of any book everybody hears (Knobs.freeParts): one when not said. */
+  freeParts?: number;
 }
 
 /**
@@ -688,7 +691,7 @@ export async function hearBook(plus: boolean, bank: Bank, ask: BookAsk, l: BookL
   if (!l.configured) return { none: 'not-configured' };
   const summary = await l.library.summaryOf(bank, ask.book);
   if (!summary || ask.part >= summary.parts.length) return { none: 'nothing' };
-  if (!mayHear(plus, ask.book, ask.part, freeBooks(bank, ask.date))) return 'plus';
+  if (!mayHear(plus, ask.book, ask.part, freeBooks(bank, ask.date), l.freeParts)) return 'plus';
   if (l.take && !(await l.take())) return 'enough';
   try {
     const { clip } = await bookClipFor(summary, ask.part, l);

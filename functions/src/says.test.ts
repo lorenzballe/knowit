@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import type { Firestore } from 'firebase-admin/firestore';
 
 import { bundledKnobs } from './knobs.js';
-import { countSay, readSay, type Say, sayCountsOf, sayKey, sayKeysOf } from './says.js';
+import { countSay, pageAskName, readSay, type Say, sayCountsOf, sayKey, sayKeysOf } from './says.js';
 
 const doc = {
   explore: {
@@ -28,6 +28,13 @@ const doc = {
       broken: null,
     },
   },
+  // What our own pages ask: each question with so many answers.
+  pages: {
+    'trust-your-eyes': { title: {}, asks: { hat: 3, earth: 2 } },
+    'no-questions': { title: {} },
+    'odd-ones': { asks: { one: 1, many: 101, half: 2.5, 'Not a name': 3, words: 'three' } },
+    broken: null,
+  },
 };
 const keys = sayKeysOf(doc);
 
@@ -37,10 +44,12 @@ test('what may be said on is what the document asks, and nothing else, each with
     ['guess~rent-share', 100],
     ['guess~sheep', 100],
     ['poll~doors', 2],
+    ['poll~page-trust-your-eyes-earth', 1],
+    ['poll~page-trust-your-eyes-hat', 2],
     ['side~art-1', 100],
     ['side~tipping', 100],
   ]);
-  for (const none of [null, {}, { explore: null }, { explore: { sections: 'x' } }, { steps: null }, { steps: { steps: 'x' } }]) {
+  for (const none of [null, {}, { explore: null }, { explore: { sections: 'x' } }, { steps: null }, { steps: { steps: 'x' } }, { pages: null }, { pages: 'x' }, { pages: { a: { asks: 'x' } } }]) {
     assert.equal(sayKeysOf(none).size, 0);
   }
 });
@@ -53,6 +62,10 @@ test('the document the deploy carries has both games', () => {
 
 test('a place is a whole number from 0 to 100, or one of the answers, on something asked', () => {
   assert.deepEqual(readSay({ kind: 'poll', id: 'doors', at: 2 }, keys), { key: 'poll~doors', kind: 'poll', at: 2 });
+  const hat = pageAskName('trust-your-eyes', 'hat');
+  assert.deepEqual(readSay({ kind: 'poll', id: hat, at: 2 }, keys), { key: `poll~${hat}`, kind: 'poll', at: 2 });
+  assert.equal(typeof readSay({ kind: 'poll', id: hat, at: 3 }, keys), 'string');
+  assert.equal(typeof readSay({ kind: 'poll', id: pageAskName('trust-your-eyes', 'moon'), at: 0 }, keys), 'string');
   assert.deepEqual(readSay({ kind: 'side', id: 'art-1', at: 80 }, keys), { key: 'side~art-1', kind: 'side', at: 80 });
   assert.deepEqual(readSay({ kind: 'guess', id: 'sheep', at: 0 }, keys), { key: 'guess~sheep', kind: 'guess', at: 0 });
   for (const bad of [

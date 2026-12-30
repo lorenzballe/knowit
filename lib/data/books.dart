@@ -23,9 +23,8 @@ const int kBookFree = 2;
 
 /// How many parts of any book's summary everybody reads
 /// (`books.freeParts`); the week's books are whole. The sentence that says so
-/// is `summaryFreeNote`, changed with it on the server. Heard, the server
-/// gives the first part alone whatever this says (mayHear,
-/// functions/src/books.ts): the player then stops on the offer after it.
+/// is `summaryFreeNote`, changed with it on the server. As many are heard:
+/// the server follows this number (Knobs.freeParts, functions/src/knobs.ts).
 const RemoteNumber kBookFreeParts = RemoteNumber(
   'books.freeParts',
   fallback: 1,

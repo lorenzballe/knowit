@@ -62,6 +62,12 @@ test('a document sets a number in its range as a whole number, and anything else
   assert.equal(Knobs.of(doc({ tunables: { 'ai.dayCents': 100_000 } })).number('ai.dayCents'), 100_000);
 });
 
+test("the parts of a book everybody hears are the app's own number of those everybody reads", () => {
+  assert.equal(Knobs.built.freeParts, 1);
+  assert.equal(Knobs.of(doc({ tunables: { 'books.freeParts': 3 } })).freeParts, 3);
+  for (const odd of [0, 9, 2.5, '3', null]) assert.equal(Knobs.of(doc({ tunables: { 'books.freeParts': odd } })).freeParts, 1, String(odd));
+});
+
 test("a server switch is true or false, or {on} with no audience: the server has no phone to aim one at", () => {
   assert.equal(Knobs.of(doc({ flags: { 'appCheck.enforce': true } })).on('appCheck.enforce'), true);
   assert.equal(Knobs.of(doc({ flags: { 'appCheck.enforce': { on: true } } })).on('appCheck.enforce'), true);

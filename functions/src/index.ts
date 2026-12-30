@@ -807,6 +807,7 @@ export const bookClip = onCall(
     let out: Awaited<ReturnType<typeof hearBook>>;
     try {
       out = await hearBook(plan !== 'free', bank, ask, {
+        freeParts: k.freeParts,
         configured: true,
         library: bookLibrary,
         shelf: bookShelf(),
