@@ -1,9 +1,15 @@
-# taglia.py: free drawings (Openclipart CC0, PhyloPic CC0) -> black outlines as path strings, a thousand tall, feet at 0, middle at 0
-import json,subprocess,sys,os
+# Free drawings (Openclipart, PhyloPic given with no condition, museums' open
+# pictures) -> black outlines as path strings, a thousand tall, feet at 0,
+# middle at 0, added to sagome.json beside this file:
+#   python3 -I tool/cards/venti/taglia.py <todo.json> [again]
+# todo.json: {"name": {"id": <Openclipart's number>} or {"file": "/path.png"}, with
+# "mode" (scuro | alfa | pieno<n>), "box", "one", "flip", "split", "turd", "opt", "cx"}
+import json,subprocess,sys,os,tempfile
 import numpy as np, cv2, potrace
 S=os.path.dirname(os.path.abspath(__file__))+'/'
+GRANDI=os.environ.get('GRANDI') or os.path.join(tempfile.gettempdir(),'grandi'); os.makedirs(GRANDI,exist_ok=True)
 def fetch(i):
-    p=f'{S}grandi/{i}.png'
+    p=f'{GRANDI}/{i}.png'
     if not os.path.exists(p) or os.path.getsize(p)<2000:
         subprocess.run(['curl','-s','-L','-m','40','-A','Mozilla/5.0 (X11; Linux x86_64) picture-search/1.0','-o',p,f'https://openclipart.org/image/2000px/{i}'])
     im=cv2.imread(p,cv2.IMREAD_UNCHANGED); 

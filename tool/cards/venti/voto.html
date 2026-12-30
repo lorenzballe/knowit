@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Astute, le carte di oggi</title>
+<meta name="claude:search" content="Le carte nuove di oggi dell’app Astute: si giocano con il dito e si votano da 1 a 10. Chi prende 8 o più entra nell’app.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+__FONTS__
+:root{color-scheme:dark;--bg:#000;--ink:#F6F4EF;--dim:#B4B1A9;--line:#3A3A3F;--l:max(16px,env(safe-area-inset-left,0px));--r:max(16px,env(safe-area-inset-right,0px));--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.42 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body.fermo{overflow:hidden}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:900;letter-spacing:-.03em;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;text-align:left}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:12px}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+main{max-width:1080px;margin:0 auto;padding-block:calc(var(--t) + 30px) calc(var(--b) + 44px);padding-left:var(--l);padding-right:var(--r)}
+h1{font-size:clamp(40px,11vw,72px);line-height:.98}
+.su{margin-top:14px;max-width:34em;color:var(--dim)}
+.ieri{margin-top:12px;max-width:34em;font-weight:700}
+#via{display:block;width:100%;max-width:420px;height:56px;margin-top:22px;border-radius:28px;background:var(--ink);color:#000;font-weight:700;font-size:18px;text-align:center}
+#stato{margin-top:14px;color:var(--dim)}
+#copia{margin-top:10px;height:44px;padding:0 20px;border-radius:22px;box-shadow:inset 0 0 0 2px var(--line);font-weight:700}
+#griglia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;margin-top:30px;align-items:start}
+@media(min-width:760px){#griglia{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 22px}}
+.pezzo{display:block;width:100%}
+.pezzo .f{display:block;aspect-ratio:366/606;border-radius:7% / 4.3%;overflow:hidden;background:var(--c)}
+.pezzo img{width:100%;height:100%;display:block;object-fit:cover}
+.pezzo h2{font-size:21px;line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-top:12px}
+.pezzo p{font-size:15px;line-height:1.35;color:var(--dim);margin-top:4px}
+.pezzo .v{display:inline-block;margin-top:8px;font-size:14px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--ink);color:#000}
+#gioca{position:fixed;inset:0;background:#000;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-top:var(--t);z-index:5;overscroll-behavior:none}
+#gioca header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--r) 8px var(--l)}
+#gioca header h2{font-size:22px;line-height:1.1}
+#gioca header p{font-size:15px;color:var(--dim);line-height:1.3}
+#chiudi,#rifai{flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:50%}
+#chiudi svg,#rifai svg{width:24px;height:24px}
+#posto{position:relative;container-type:size}
+#posto .c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(calc(100cqw - 24px),calc(100cqh * 366 / 606),394px);aspect-ratio:366/606;border-radius:22px;overflow:hidden;background:var(--c)}
+#posto iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+#voti{padding:10px var(--r) calc(var(--b) + 12px) var(--l);max-width:560px;width:100%;margin:0 auto;display:grid;gap:8px}
+#numeri{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+#numeri button,#perche button{height:46px;border-radius:23px;font-weight:700;font-size:18px;text-align:center;box-shadow:inset 0 0 0 2px var(--line);transition:background .15s,color .15s;font-variant-numeric:tabular-nums}
+#numeri button[data-dentro]{box-shadow:inset 0 0 0 2px #F6F4EF}
+#voti button[aria-pressed=true]{background:var(--ink);color:#000;box-shadow:none}
+#perche{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+/* Why not, over the card's foot: the card keeps its size. */
+#gioca.basso #voti{position:absolute;left:0;right:0;bottom:0;padding-top:16px;background:#000;border-radius:26px 26px 0 0;box-shadow:0 -1px 0 var(--line)}
+#gioca.basso{padding-bottom:calc(122px + var(--b))}
+#perche button{font-size:16px}
+#perche #avanti{grid-column:1/-1;background:var(--ink);color:#000;box-shadow:none;height:50px;border-radius:25px;font-size:17px}
+#domanda{font-size:15px;color:var(--dim);text-align:center;line-height:1.3}
+</style>
+</head>
+<body>
+<main>
+  <h1>Le carte di oggi</h1>
+  <p class="su">Le provi con il dito e dai un voto da 1 a 10. Con 8 o più la carta entra nell’app. Con 6 o 7 la rifaccio. Sotto, la butto e imparo il perché.</p>
+  __DETTO__
+  <button id="via">Comincia</button>
+  <p id="stato" role="status" hidden></p>
+  <button id="copia" hidden>Copia i voti</button>
+  <div id="griglia"></div>
+</main>
+<section id="gioca" hidden aria-label="Carta da provare">
+  <header><button id="chiudi" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div style="flex:1;text-align:center"><h2 id="nome"></h2><p id="gesto"></p></div><button id="rifai" aria-label="Ricomincia la carta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg></button></header>
+  <div id="posto"></div>
+  <div id="voti"><div id="numeri" role="group" aria-label="Il tuo voto"></div><p id="domanda" hidden>Cosa non va?</p><div id="perche" role="group" aria-label="Cosa non va" hidden></div></div>
+</section>
+__DATI__
+<script>
+{
+const $=i=>document.getElementById(i), leggi=i=>JSON.parse($(i).textContent), S=__CARTE__, IMG=leggi('foto'), KIT=leggi('kit'), CARTE=leggi('carte'), CH='__CHIAVE__', GIORNO='__GIORNO__', DENTRO=8, MOTIVI=['Il disegno','La domanda','Non si capisce','È noiosa'];
+let voti={}, sporchi=new Set(), db=null, chiesto=false, inCorso=false, ora=null;
+try{const m=JSON.parse(localStorage.getItem(CH)||'{}');voti=m.voti||{};sporchi=new Set(m.sporchi||[])}catch(e){}
+const scrivi=()=>{try{localStorage.setItem(CH,JSON.stringify({voti,sporchi:[...sporchi]}))}catch(e){}};
+async function salva(){
+  if(!db||inCorso||!sporchi.size)return; inCorso=true;
+  try{while(sporchi.size){const id=[...sporchi][0],x=voti[id];await db.doc('voti/'+id).set({v:x.v,t:x.t,p:x.p||[],g:GIORNO});if(voti[id].t===x.t)sporchi.delete(id);scrivi();segna()}}
+  catch(e){setTimeout(salva,4000+Math.random()*2000)}
+  inCorso=false; segna();
+}
+const conta=(da,a)=>S.filter(s=>voti[s.id]&&voti[s.id].v>=da&&voti[s.id].v<=a).length, fatte=()=>S.filter(s=>voti[s.id]).length;
+function segna(){
+  for(const s of S){const e=$('p-'+s.id).querySelector('.v'),v=voti[s.id];e.hidden=!v;e.textContent=v?v.v+(v.v>=DENTRO?' · nell’app':''):''}
+  if(ora){const x=voti[ora];for(const b of $('numeri').children)b.setAttribute('aria-pressed',String(x?.v)===b.dataset.v);for(const b of $('perche').children)if(b.dataset.p)b.setAttribute('aria-pressed',String((x?.p||[]).includes(b.dataset.p)))}
+  const n=fatte(), tutte=n===S.length, fermi=sporchi.size>0&&chiesto&&!db;
+  $('via').textContent=!n?'Comincia':tutte?'Rivedile':'Continua';
+  $('stato').hidden=!n;
+  $('stato').textContent=(tutte?'Votate tutte: ':'Votate '+n+' di '+S.length+': ')+conta(DENTRO,10)+' nell’app, '+conta(6,DENTRO-1)+' da rifare, '+conta(1,5)+' buttate.'+(fermi?' Da qui i voti non mi arrivano: copiali e incollali in chat.':sporchi.size?' Li sto salvando.':' Salvati.');
+  $('copia').hidden=!fermi;
+}
+/* A card is a page of its own, in a frame that holds nothing else: the kit, the bridge the app talks through, its own code. */
+function pagina(id){
+  const s=t=>'<style>'+t+'</style>', j=t=>'<scr'+'ipt>'+t+'</scr'+'ipt>', sub=(h,a,b)=>h.split(a).join(b), topic=(CARTE[id].match(/data-topic="([a-z_]+)"/)||[])[1];
+  const env={mode:'app',theme:'dark',lang:'en',calm:matchMedia('(prefers-reduced-motion:reduce)').matches,sound:true,touch:'drags',platform:'ios',shown:true,size:null,safe:{top:0,right:0,bottom:0,left:0},corner:{w:88,h:37},subject:{key:topic},foot:'line',deeper:'Go deeper',why:'Why this card',sure:false};
+  const ic='<div id="__c"><i><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12 15V4M8 7.5L12 3.5l4 4M5 12v8h14v-8"/></svg></i></div>';
+  const icst='#__c{position:fixed;right:17px;bottom:15px;width:92px;height:44px;z-index:99;pointer-events:none;display:flex;gap:4px}#__c i{flex:1;display:grid;place-items:center}#__c svg{width:22px;height:22px;stroke:var(--kc,#10100c);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}';
+  let h=CARTE[id];
+  h=sub(h,'@@FONTS@@',s(KIT.fonts));
+  h=sub(h,'@@CSS@@',s(KIT.css)+s(KIT.due_css)+s(icst)+j('window.ASTUTE_ENV=Object.assign('+JSON.stringify(env)+',{size:{w:innerWidth,h:innerHeight}});window.ASTUTE_SEND=function(){};')+j(KIT.bridge));
+  h=sub(h,'@@GSAP@@',j(KIT.gsap)+j('window.SAGOME='+JSON.stringify(Object.fromEntries(S.find(x=>x.id===id).f.map(n=>[n,KIT.sagome[n]])))+';'));
+  h=sub(h,'@@JS@@',j(KIT.js)+j(KIT.due_js));
+  return h+ic+j("document.getElementById('__c').style.setProperty('--kc',getComputedStyle(document.querySelector('.card')).getPropertyValue('--k'))");
+}
+function metti(){const n=S.findIndex(x=>x.id===ora),s=S[n],c=document.createElement('div'),f=document.createElement('iframe');c.className='c';c.style.setProperty('--c',s.c);f.title=s.n;f.setAttribute('sandbox','allow-scripts');f.allow='autoplay';f.srcdoc=pagina(ora);c.append(f);$('posto').replaceChildren(c);$('nome').textContent=s.n;$('gesto').textContent=s.g;chiedi(false);segna()}
+function apri(id){ora=id;$('gioca').hidden=false;document.body.classList.add('fermo');metti();$('chiudi').focus({preventScroll:true})}
+function chiudi(){const id=ora;ora=null;$('gioca').hidden=true;$('posto').replaceChildren();document.body.classList.remove('fermo');segna();if(fatte()===S.length)scrollTo(0,0);else $('p-'+id)?.focus({preventScroll:true})}
+for(const s of S){const b=document.createElement('button');b.className='pezzo';b.id='p-'+s.id;b.style.setProperty('--c',s.c);const f=document.createElement('span'),i=document.createElement('img'),h=document.createElement('h2'),p=document.createElement('p'),v=document.createElement('span');f.className='f';i.src=IMG[s.id];i.alt='';i.loading='lazy';f.append(i);h.textContent=s.n;p.textContent=s.d;v.className='v';v.hidden=true;b.append(f,h,p,v);b.onclick=()=>apri(s.id);$('griglia').append(b)}
+$('via').onclick=()=>apri((S.find(s=>!voti[s.id])||S[0]).id);
+$('chiudi').onclick=chiudi;$('rifai').onclick=metti;addEventListener('keydown',e=>{if(e.key==='Escape'&&ora)chiudi()});
+$('copia').onclick=async()=>{const t='Voti delle carte di oggi: '+S.filter(s=>voti[s.id]).map(s=>s.n+' '+voti[s.id].v+(voti[s.id].p?.length?' ('+voti[s.id].p.join(', ')+')':'')).join('; ')+'.';try{await navigator.clipboard.writeText(t);$('copia').textContent='Copiati'}catch(e){$('stato').textContent=t}};
+function chiedi(si){$('gioca').classList.toggle('basso',si);$('numeri').hidden=si;$('domanda').hidden=!si;$('perche').hidden=!si}
+function tieni(id,x){voti[id]={...voti[id],...x,t:Date.now()};sporchi.add(id);scrivi();salva();segna()}
+function dopo(id){if(ora!==id)return;const n=S.findIndex(x=>x.id===id),d=[...S.slice(n+1),...S.slice(0,n)].find(x=>!voti[x.id]);if(d){ora=d.id;metti()}else chiudi()}
+for(let v=1;v<=10;v++){const b=document.createElement('button');b.textContent=v;b.dataset.v=v;if(v>=DENTRO)b.dataset.dentro='';b.onclick=()=>{const id=ora;tieni(id,{v,p:v>=DENTRO?[]:voti[id]?.p||[]});setTimeout(()=>{if(ora!==id)return;if(v>=DENTRO)dopo(id);else chiedi(true)},320)};$('numeri').append(b)}
+for(const m of MOTIVI){const b=document.createElement('button');b.textContent=m;b.dataset.p=m;b.onclick=()=>{const p=new Set(voti[ora].p||[]);p.has(m)?p.delete(m):p.add(m);tieni(ora,{p:[...p]})};$('perche').append(b)}
+{const b=document.createElement('button');b.id='avanti';b.textContent='Avanti';b.onclick=()=>dopo(ora);$('perche').append(b)}
+segna();
+(async()=>{
+  try{db=await window.claude?.use?.('db')??null}catch(e){db=null}
+  chiesto=true;
+  if(!db){segna();return}
+  try{for(const d of (await db.collection('voti').where('g','==',GIORNO).limit(100).get()).docs){const x=d.data();if(S.some(s=>s.id===d.id)&&x&&typeof x.t==='number'&&(!voti[d.id]||x.t>voti[d.id].t)){voti[d.id]={v:x.v,t:x.t,p:Array.isArray(x.p)?x.p:[]};sporchi.delete(d.id)}}scrivi()}catch(e){}
+  segna();salva();
+})();
+addEventListener('online',salva);addEventListener('visibilitychange',()=>{if(!document.hidden)salva()});
+}
+</script>
+</body>
+</html>

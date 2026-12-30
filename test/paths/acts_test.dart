@@ -5,12 +5,14 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:astuto/data/topics.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/paths/act_icon.dart';
 import 'package:astuto/paths/act_screen.dart';
 import 'package:astuto/paths/acts.dart';
 import 'package:astuto/paths/path_steps.dart';
 import 'package:astuto/paths/paths.dart';
+import 'package:astuto/paths/play/spot_play.dart' show spotMarker;
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/paywall_screen.dart';
 import 'package:astuto/state/app_state.dart';
@@ -107,6 +109,18 @@ Future<void> _open(
 }
 
 void main() {
+  test('what is found on a paper can be seen on it, in every subject', () {
+    for (final t in kTopics.values) {
+      final Color marker = spotMarker(t.color);
+      expect(
+        HSVColor.fromColor(marker).saturation,
+        greaterThan(.15),
+        reason: '${t.name}: as pale as the paper it marks',
+      );
+      if (t.name != 'Thinking') expect(marker, t.color, reason: t.name);
+    }
+  });
+
   setUp(() {
     Remote.adopt(_document(_examples));
     DailyPlayed.reset();

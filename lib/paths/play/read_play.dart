@@ -12,6 +12,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../l10n/l10n.dart';
 import '../../remote/knobs.dart';
 import '../../theme.dart';
+import '../../widgets/balanced_text.dart';
 import '../../widgets/scaled_text.dart';
 import '../acts.dart';
 import 'stage.dart';
@@ -237,7 +238,7 @@ class _Page extends StatelessWidget {
                 );
           final Widget? body = text == null
               ? null
-              : Text(text, style: lines(said.size));
+              : ProseText(text, style: lines(said.size));
           final String? head = page.quote ?? page.title;
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,

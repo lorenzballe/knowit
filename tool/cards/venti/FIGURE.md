@@ -1,30 +1,4 @@
-# Twenty-one cards, one for each subject (29 December 2026)
-
-Proposals for the owner to vote on, none of them in the app. They are drawn
-in the two of the six styles of 28 December the owner said yes to
-(`../2026-12-28-stili-nuovi`): the crowd and the silhouette. One thing, huge
-and recognised at once; the subject's flat colour and black; one gesture; few
-words. Six stories come from the ideas the owner said yes to, the others were
-chosen so that every subject has its own.
-
-- `carte/<id>.js`: a card. The head (`//@ key: value`) holds its words, the
-  rest draws it.
-- `due.js`, `due.css`: what the cards share: the figures, the grip, the end.
-- `sagome.json`: the figures, 1000 units tall, feet at 0, traced from public
-  domain pictures with `taglia.py`.
-- `python3 pagina.py`: writes the pages in `pagine/` (not kept in git).
-  `node scatta.cjs <id> <out.png> [366x606] [2]` serves one beside the kit and
-  photographs it at rest, halfway and at the end.
-- `FATTI.md`: every story's facts, sources and what must not be said.
-
-Looked at on the three phones' cards (339x475, 366x606, 394x667) and with
-motion off.
-
-**When one becomes a real card**: its page carries only the figures it uses,
-goes through `card_check.cjs` and the critic, gets `simply` and `why`, and
-enters the bank with `pick` 2.
-
-## Where the figures come from
+# Where the figures come from
 
 All in the public domain or CC0: Openclipart, the PhyloPic pictures given
 with no condition, a Wellcome Collection plate.

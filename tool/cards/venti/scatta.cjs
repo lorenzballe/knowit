@@ -1,7 +1,9 @@
-// scatta.cjs <page> <out.png> [WxH=366x606] [scale=2]: the card at rest, after each of window.tappe, side by side (dev loop).
+// A card at rest, then after each of its window.tappe, side by side:
+//   NODE_PATH=$(npm root -g) node tool/cards/venti/scatta.cjs <day> <id> <out.png> [WxH=366x606] [scale=2] [states=0,1,2]
+// CALM=1: with motion off. The page is written first by pagina.py.
 const fs = require('fs'), path = require('path'), http = require('http'); const pw = require('playwright');
-const [,, name, out, size = '366x606', scale = '2', only] = process.argv; const [w, h] = size.split('x').map(Number);
-const KIT = path.join(__dirname, '../../kit'), DIR = path.join(__dirname, 'pagine');
+const [,, day, name, out, size = '366x606', scale = '2', only] = process.argv; const [w, h] = size.split('x').map(Number);
+const DOCS = path.join(__dirname, '../../../docs/cards'), KIT = path.join(DOCS, 'kit'), DIR = path.join(DOCS, 'venti', day, 'pagine');
 const T = {'.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.html': 'text/html', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.json': 'application/json', '.wasm': 'application/wasm'};
 const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]); const p = u.startsWith('/kit/') ? path.join(KIT, u.slice(5)) : path.join(DIR, u); fs.readFile(p, (e, b) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, {'content-type': T[path.extname(p)] || 'application/octet-stream'}); r.end(b); }); });
 srv.listen(0, async () => {

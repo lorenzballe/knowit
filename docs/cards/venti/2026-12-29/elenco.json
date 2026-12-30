@@ -1,0 +1,132 @@
+{
+ "giorno": "2026-12-29",
+ "chiave": "astute-ventuno-1",
+ "carte": [
+  {
+   "id": "medicine-forssmann",
+   "nome": "Il cuore di chi?",
+   "detto": "Un giovane medico infila un tubo fino a un cuore vivo.",
+   "gesto": "Spingi il tubo su per il braccio."
+  },
+  {
+   "id": "food-dom-perignon",
+   "nome": "Dom Pérignon",
+   "detto": "Cosa voleva fare davvero con le bollicine?",
+   "gesto": "Spingi giù il tappo."
+  },
+  {
+   "id": "life-tail-end",
+   "nome": "Il tempo con i tuoi",
+   "detto": "A 18 anni, quanto ne è già passato?",
+   "gesto": "Tira giù il sole."
+  },
+  {
+   "id": "history-yamaguchi",
+   "nome": "Due bombe, un uomo",
+   "detto": "Sopravvive a Hiroshima e prende il treno per casa.",
+   "gesto": "Trascina il treno."
+  },
+  {
+   "id": "economics-urv",
+   "nome": "La moneta che non c’era",
+   "detto": "Come il Brasile ha fermato i prezzi.",
+   "gesto": "Fai scorrere i mesi."
+  },
+  {
+   "id": "sport-kanakuri",
+   "nome": "La maratona più lenta",
+   "detto": "Parte nel 1912. Quando arriva?",
+   "gesto": "Gira il cronometro."
+  },
+  {
+   "id": "nature-lemmings",
+   "nome": "I lemming",
+   "detto": "Perché si buttano dalla scogliera?",
+   "gesto": "Allarga l’inquadratura."
+  },
+  {
+   "id": "maths-hilbert",
+   "nome": "L’albergo infinito",
+   "detto": "È pieno. C’è posto per un altro?",
+   "gesto": "Spingi il primo ospite."
+  },
+  {
+   "id": "science-cat",
+   "nome": "Il gatto che cade",
+   "detto": "Si gira in aria senza appoggiarsi a niente.",
+   "gesto": "Tira giù il gatto."
+  },
+  {
+   "id": "language-boa",
+   "nome": "L’ultima voce",
+   "detto": "È l’ultima a parlare una lingua. Con chi parla?",
+   "gesto": "Tira giù il sole."
+  },
+  {
+   "id": "technology-otis",
+   "nome": "L’ascensore di Otis",
+   "detto": "Si fa tagliare la corda davanti a tutti.",
+   "gesto": "Taglia la corda con il dito."
+  },
+  {
+   "id": "philosophy-diogenes",
+   "nome": "Diogene e Alessandro",
+   "detto": "Può chiedere qualsiasi cosa. Cosa chiede?",
+   "gesto": "Sposta Alessandro."
+  },
+  {
+   "id": "space-krikalev",
+   "nome": "Il cosmonauta",
+   "detto": "Parte da un paese e torna in un altro.",
+   "gesto": "Fai girare la stazione."
+  },
+  {
+   "id": "cinema-notorious",
+   "nome": "Il bacio di Hitchcock",
+   "detto": "Tre secondi al massimo, eppure dura due minuti e mezzo.",
+   "gesto": "Tieni premuto, poi lascia."
+  },
+  {
+   "id": "psychology-rope",
+   "nome": "La fune",
+   "detto": "Più siamo, meno tiriamo.",
+   "gesto": "Aggiungi persone."
+  },
+  {
+   "id": "music-koln",
+   "nome": "Il concerto di Colonia",
+   "detto": "Il pianoforte è quello sbagliato.",
+   "gesto": "Scorri il dito sui tasti."
+  },
+  {
+   "id": "weird_facts-wojtek",
+   "nome": "L’orso soldato",
+   "detto": "Come sale su una nave un orso?",
+   "gesto": "Mettigli il cappello."
+  },
+  {
+   "id": "art-daguerre",
+   "nome": "L’uomo nella foto",
+   "detto": "La strada è piena, ma se ne vede uno solo.",
+   "gesto": "Tieni premuto il pulsante bianco."
+  },
+  {
+   "id": "pop_culture-spaghetti",
+   "nome": "L’albero degli spaghetti",
+   "detto": "Il pesce d’aprile della BBC.",
+   "gesto": "Tira gli spaghetti."
+  },
+  {
+   "id": "human_body-knuckles",
+   "nome": "Scrocchiare le dita",
+   "detto": "Cinquant’anni, su una mano sola.",
+   "gesto": "Tocca le nocche."
+  },
+  {
+   "id": "thinking-chandeliers",
+   "nome": "I lampadari sovietici",
+   "detto": "Pagati a peso. Cosa fabbricano?",
+   "gesto": "Tira giù il lampadario."
+  }
+ ]
+}

@@ -200,6 +200,7 @@ class _Piece {
     this.inset = 0,
     this.align = TextAlign.left,
     this.rule = 0,
+    this.even = false,
   });
 
   final String text;
@@ -211,7 +212,18 @@ class _Piece {
 
   /// How thick a line is drawn under it, 0 for none.
   final double rule;
+
+  /// A title: its lines come out alike, never a last word on its own.
+  final bool even;
 }
+
+/// The marker is the chapter's colour, or a yellow one where that is as pale
+/// as the paper (Thinking's).
+Color spotMarker(Color colour) =>
+    HSVColor.fromColor(colour).saturation < .15 &&
+        colour.computeLuminance() > .5
+    ? const Color(0xFFFFE14A)
+    : colour;
 
 /// The paper: every piece laid out by hand, at the largest size that keeps
 /// all of it in sight, so that a finger can be told which words it is on.
@@ -232,6 +244,7 @@ class _Paper extends StatelessWidget {
 
   static const Color ink = Color(0xFF131316);
   static const Color faint = Color(0xFF5C5C62);
+  static const Color sheet = Color(0xFFFBF9F3);
 
   static TextStyle _plain(double size, {FontWeight? weight, Color? color}) =>
       AppText.body(
@@ -262,7 +275,7 @@ class _Paper extends StatelessWidget {
         if (from != null)
           _Piece(from, (s) => _plain(17 * s, weight: FontWeight.w700)),
         if (head != null)
-          _Piece(head, (s) => _serif(50 * s, height: 1), over: 14),
+          _Piece(head, (s) => _serif(50 * s, height: 1), over: 14, even: true),
         for (final (int i, String line) in act.lines.indexed)
           _Piece(
             line,
@@ -289,6 +302,7 @@ class _Paper extends StatelessWidget {
             head,
             (s) => _plain(25 * s, weight: FontWeight.w700),
             over: 22,
+            even: true,
           ),
         for (final (int i, String line) in act.lines.indexed)
           _Piece(line, (s) => _plain(18.5 * s), over: i == 0 ? 12 : 12),
@@ -301,7 +315,8 @@ class _Paper extends StatelessWidget {
             inset: 52,
             over: 9,
           ),
-        if (head != null) _Piece(head, (s) => _serif(33 * s), over: 22),
+        if (head != null)
+          _Piece(head, (s) => _serif(33 * s), over: 22, even: true),
         for (final (int i, String line) in act.lines.indexed)
           _Piece(line, (s) => _plain(22 * s), over: i == 0 ? 20 : 13),
       ],
@@ -314,7 +329,12 @@ class _Paper extends StatelessWidget {
             rule: 1.6,
           ),
         if (head != null)
-          _Piece(head, (s) => _serif(38 * s, height: 1.02), over: 24),
+          _Piece(
+            head,
+            (s) => _serif(38 * s, height: 1.02),
+            over: 24,
+            even: true,
+          ),
         for (final (int i, String line) in act.lines.indexed)
           _Piece(
             line,
@@ -327,7 +347,7 @@ class _Paper extends StatelessWidget {
           ),
       ],
       SpotLook.letter => [
-        if (head != null) _Piece(head, (s) => _serif(29 * s)),
+        if (head != null) _Piece(head, (s) => _serif(29 * s), even: true),
         for (final (int i, String line) in act.lines.indexed)
           _Piece(
             line,
@@ -395,6 +415,7 @@ class _Laid {
         textDirection: TextDirection.ltr,
         textScaler: scaler,
       )..layout(minWidth: wide - piece.inset, maxWidth: wide - piece.inset);
+      if (piece.even) _even(painter, wide - piece.inset);
       y += y == 0 && piece.inset == 0 ? 0 : piece.over * s;
       painters.add(painter);
       at.add(Offset(piece.inset, y));
@@ -402,6 +423,27 @@ class _Laid {
       if (piece.rule > 0) y += 12 * s;
     }
     height = y;
+  }
+
+  /// Lays [painter] out again at the narrowest width that keeps its count of
+  /// lines, and no narrower than its longest word: a title of two lines is
+  /// two lines alike.
+  static void _even(TextPainter painter, double wide) {
+    int linesAt(double w) {
+      painter.layout(maxWidth: w);
+      return painter.computeLineMetrics().length;
+    }
+
+    final int lines = linesAt(wide);
+    if (lines < 2) return;
+    final double word = painter.minIntrinsicWidth;
+    if (word >= wide) return;
+    double fits = wide, fails = math.max(wide / lines, word) - 1;
+    while (fits - fails > 1) {
+      final double at = (fits + fails) / 2;
+      linesAt(at) > lines ? fails = at : fits = at;
+    }
+    painter.layout(maxWidth: math.max(fits, word));
   }
 
   final List<_Piece> pieces;
@@ -561,7 +603,7 @@ class _PaperPainter extends CustomPainter {
       Offset.zero & size,
       const Radius.circular(22),
     );
-    canvas.drawRRect(sheet, Paint()..color = const Color(0xFFFBF9F3));
+    canvas.drawRRect(sheet, Paint()..color = _Paper.sheet);
     if (edge case final Color edge) {
       canvas.drawRRect(
         sheet.deflate(0.7),
@@ -588,7 +630,7 @@ class _PaperPainter extends CustomPainter {
         );
         canvas.drawRRect(
           RRect.fromRectAndRadius(line, const Radius.circular(5)),
-          Paint()..color = colour,
+          Paint()..color = spotMarker(colour),
         );
       }
     }
@@ -602,7 +644,7 @@ class _PaperPainter extends CustomPainter {
               size: 20,
               weight: FontWeight.w600,
               height: 1,
-              color: const Color(0xFFFBF9F3),
+              color: _Paper.sheet,
             ),
           ),
         ),

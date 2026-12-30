@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 final RegExp _count = RegExp(r'\d-(?=[A-Za-zÀ-ž])');
@@ -82,6 +84,72 @@ class BalancedText extends StatelessWidget {
           widthFactor: 1,
           child: SizedBox(width: fits.ceilToDouble(), child: plain),
         );
+      },
+    );
+  }
+}
+
+/// A paragraph that does not end on a word by itself: its lines run the whole
+/// width, as any text's, but where the last would be a scrap of one the width
+/// gives a little, never a line more, until more words come down to it.
+class ProseText extends StatelessWidget {
+  const ProseText(this.text, {super.key, required this.style});
+
+  final String text;
+  final TextStyle style;
+
+  /// How much of the width a last line fills at least, and how far the
+  /// others may draw in for it.
+  static const double _least = 0.3, _give = 0.14;
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget plain = Text(countsHeld(text), style: style);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final double wide = box.maxWidth;
+        if (!wide.isFinite || wide <= 0) return plain;
+        final TextPainter painter = TextPainter(
+          text: TextSpan(
+            text: countsHeld(text),
+            style: DefaultTextStyle.of(context).style.merge(style),
+          ),
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+          locale: Localizations.maybeLocaleOf(context),
+        );
+        (int, double) at(double w) {
+          painter.layout(maxWidth: w);
+          final lines = painter.computeLineMetrics();
+          return (lines.length, lines.isEmpty ? 0 : lines.last.width);
+        }
+
+        double take = wide;
+        final (int lines, double last) = at(wide);
+        if (lines > 1 && last < wide * _least) {
+          // Never so far that a word would be broken for it.
+          final double least = math.max(
+            wide * (1 - _give),
+            painter.minIntrinsicWidth,
+          );
+          for (double w = wide * 0.99; w >= least; w -= wide * .01) {
+            final (int n, double end) = at(w);
+            if (n > lines) break;
+            if (end >= wide * _least) {
+              take = w;
+              break;
+            }
+          }
+        }
+        painter.dispose();
+        return take == wide
+            ? plain
+            : Align(
+                alignment: AlignmentDirectional.topStart,
+                widthFactor: 1,
+                heightFactor: 1,
+                child: SizedBox(width: take, child: plain),
+              );
       },
     );
   }
