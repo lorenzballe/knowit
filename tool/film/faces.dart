@@ -24,21 +24,22 @@ const _scale = 4.5;
 final _out = Platform.environment['FILM_OUT'] ?? 'build/film';
 final _shot = GlobalKey();
 
-/// The five cards of the film, as the bank has them, without their page: what is left is the
-/// question, set by the app.
+/// The typographic cards of the film, set by the app from their question alone.
 const _five = {
-  'philosophy-erase-the-dream': 'philosophy',
-  'maths-stack-the-books': 'maths',
-  'history-caesar-cipher-wheel': 'history',
-  'food-cut-the-farmland': 'food',
-  'art-turn-the-ambassadors': 'art',
+  'economics-4': 'economics',
+  'thinking-b1': 'thinking',
+  'sport-bad-stats-2': 'sport',
+  'medicine-risk-explained-1': 'medicine',
+  'nature-storms-8': 'nature',
+  'philosophy-newcomb-1': 'philosophy',
+  'pop_culture-bandwagons-2': 'pop_culture',
 };
 
 Pill _bank(String id, String topic, [Map<String, Object?> patch = const {}]) {
   final Map<String, Object?> card = (jsonDecode(
     File('tool/cards/bank/$topic/$id.json').readAsStringSync(),
   ) as Map).cast<String, Object?>();
-  return cardFromJson({...card, ...patch}..remove('web'));
+  return cardFromJson({...card, ...patch}..remove('web')..removeWhere((_, v) => v == null));
 }
 
 Future<void> _fonts() async {
@@ -106,7 +107,7 @@ void main() {
   testWidgets('the question side', (tester) async {
     phone(tester);
     final List<Pill> cards = [
-      for (final e in _five.entries) _bank(e.key, e.value, {'kind': 'read'}),
+      for (final e in _five.entries) _bank(e.key, e.value, e.key == 'economics-4' ? {'kind': 'read'} : {}),
     ];
     for (final Pill pill in cards) {
       await tester.pumpWidget(
@@ -127,10 +128,18 @@ void main() {
 
   testWidgets('one card, from the question to the verdict', (tester) async {
     phone(tester);
-    final Pill pill = _bank('space-gravity-delay', 'space', {
+    final Pill pill = _bank('maths-averages-4', 'maths', {
+      'id': 'maths-dots-on-a-circle',
       'kind': 'pickOne',
-      'options': ['Right away', 'Eight minutes later', 'Weeks later'],
+      'question': '1, 2, 4, 8, 16. What comes next?',
+      'options': ['24', '31', '32'],
       'correct': 1,
+      'answer':
+          'Join every dot on a circle to every other and count the pieces: 1, 2, 4, 8, 16, then 31, then 57. Five numbers fitted a rule that was never there.',
+      'move': 'A pattern is not a proof.',
+      'source': 'Moser’s circle problem',
+      'trap': null,
+      'wrongs': null,
     });
     var n = 0;
     Future<void> film(int frames) async {
@@ -153,7 +162,7 @@ void main() {
     );
     await _rest(tester);
     await film(1);
-    for (final (String word, int frames) in [('Right away', 62), ('90%', 24)]) {
+    for (final (String word, int frames) in [('32', 62), ('90%', 24)]) {
       final TestGesture finger = await tester.startGesture(
         tester.getCenter(find.text(word)),
       );
@@ -170,7 +179,7 @@ void main() {
           key: const ValueKey('back'),
           pill: pill,
           flipped: true,
-          given: const Answer('0', confidence: 90),
+          given: const Answer('2', confidence: 90),
           onSave: () {},
           onShare: () {},
         ),

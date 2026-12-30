@@ -4,99 +4,100 @@
 import json,os
 from PIL import Image
 S='economics sport nature science maths language technology space philosophy cinema psychology music weird_facts art pop_culture human_body medicine food history life thinking'.split()
-# card, and its moment: a number is a frame of its film (clips/h_<card>/), k and a digit one of its stills (act/k_<card>/), ring the app's own picture of a hard card
-W='''economics-home-or-office 62
-economics-slot-payback ring
-economics-home-or-office 130
-economics-slot-payback k3
+# card, and its moment: a number is a frame of its film (clips/h_<card>/), k and a digit one of its stills (act/k_<card>/), ring the app's own picture of a hard card, q the question alone as the app sets it (a/q/)
+W='''economics-urv 22
+economics-home-or-office 62
+economics-4 q
+economics-urv 70
 sport-ancient-2 72
+sport-kanakuri 40
+sport-bad-stats-2 q
 sport-ancient-2 118
-nature-longest-straw 90
-nature-glass-co2-savings 84
-nature-longest-straw 150
+nature-lemmings 20
+nature-lemmings 40
+nature-lemmings 62
+nature-storms-8 q
+science-cat 21
 science-rock-restoration 77
-science-quasi-crystal-icosahedrons 60
 science-gravel-third-friction ring
-science-kepler-water-units k1
-science-quasi-crystal-icosahedrons 130
+science-cat 70
 maths-knot-tricolorability 84
-maths-sandpile-any-size 115
+maths-hilbert 14
+maths-dots 0
 maths-stack-the-books 98
-maths-two-tiles-never 90
-maths-stack-the-books 168
-new-crisis 90
+maths-sandpile-any-size 115
+language-boa 21
 new-crisis 215
-technology-induction-magnetic-field 78
-technology-louvre-blind-spots k3
-technology-rotor-sail 90
-technology-micromouse-navigation-speed 100
-technology-messina-record-span k2
-technology-induction-magnetic-field 115
+language-boa 74
+technology-otis 24
 technology-rotor-sail 112
+technology-induction-magnetic-field 78
+technology-otis 70
+space-krikalev 20
 space-gps-relativity-clocks 109
-space-graphene-space-elevator 112
 space-gravity-delay k1
-space-gps-relativity-clocks 200
-space-graphene-space-elevator 195
-philosophy-zeno-4 342
+space-krikalev 68
 philosophy-erase-the-dream 82
-philosophy-zeno-4 209
-philosophy-erase-the-dream 130
+philosophy-newcomb-1 q
+philosophy-diogenes 40
+philosophy-zeno-4 342
+cinema-notorious 12
 new-cinema 150
-new-cinema 230
+cinema-notorious 150
+psychology-rope 26
 psychology-e-on-forehead 84
-psychology-seven-percent k0
-psychology-slot-reward-loop k2
 psychology-the-open-door 120
-psychology-e-on-forehead 130
+psychology-rope 72
 psychology-midas-touch k3
-psychology-spotlight k3
-psychology-who-holds-wheel k3
-psychology-status-leverage k0
 music-piano-1 160
+music-koln 45
 music-piano-1 300
-weird_facts-air-holds-you-up 62
-weird_facts-covered-ferris-wheel 62
-weird_facts-marble-football-fields k3
+weird_facts-wojtek 45
 weird_facts-air-holds-you-up 160
+weird_facts-air-holds-you-up 62
+art-daguerre 44
 art-turn-the-ambassadors 70
+art-daguerre 112
 art-turn-the-ambassadors 128
+pop_culture-spaghetti 20
+pop_culture-bandwagons-2 q
 new-pop 120
-new-pop 215
-human_body-dream-switch 75
-human_body-egg-breaks-spell 73
+pop_culture-spaghetti 76
+human_body-knuckles 24
 human_body-radiation-breaks-dna 124
-human_body-dream-switch 104
-human_body-egg-breaks-spell 98
-medicine-eclipse-blind-spot 62
+human_body-knuckles 80
+medicine-headline-18-percent 60
+medicine-forssmann 40
+medicine-risk-explained-1 q
 medicine-headline-18-percent 150
-medicine-eclipse-blind-spot 113
+food-dom-perignon 20
 food-cut-the-farmland 78
-food-shark-fin-soup 75
+food-dom-perignon 60
 food-cut-the-farmland 113
+history-yamaguchi 20
 history-caesar-cipher-wheel 90
+history-yamaguchi 78
 history-caesar-cipher-wheel 128
-history-caesar-cipher-wheel 185
+life-tail-end 21
 life-jerks-dont-climb 62
-life-jerks-dont-climb 189
+life-tail-end 86
+thinking-chandeliers 26
+thinking-b1 q
 thinking-airport-tells 94
-thinking-confusion-helps-memory k4
-thinking-eyes-dont-tell 138
-thinking-random-end-cooperation k3
-thinking-the-blame-trap k3
-thinking-airport-tells 64'''.splitlines()
-KEPT=json.load(open('../oggi/scelte.json'))['loved'];MADE={'new-crisis':'language','new-cinema':'cinema','new-pop':'pop_culture'}   # no kept card has a drawing in these three
+thinking-eyes-dont-tell 138'''.splitlines()
+KEPT=json.load(open('../oggi/scelte.json'))['loved']+json.load(open('../oggi/scelte.json'))['kept_questions']+[l.strip() for l in open('../idee/c/nuove21.txt')]
+MADE={'new-crisis':'language','new-cinema':'cinema','new-pop':'pop_culture'}   # drawn for the film, among the 74 he passed on 29 December
 RING=dict(economics='#FFE600',science='#00E093')
 sub=lambda i:MADE.get(i) or max((s for s in S if i.startswith(s+'-')),key=len)
 R=[(sub(i),i,m) for i,m in (l.split() for l in W)]
 assert not [i for _,i,_ in R if i not in KEPT and i not in MADE],'a card he did not keep'
 assert [S.index(r[0]) for r in R]==sorted(S.index(r[0]) for r in R)
-# the one that lands last stands at number 16: seen from there the belts gather from left to right
-a=(next(n for n,r in enumerate(R) if r[1]=='philosophy-erase-the-dream')-16)%len(R);R=R[a:]+R[:a]
-f=lambda i,m:f'../oggi/ring/{i}.webp' if m=='ring' else f'act/k_{i}/f{int(m[1:]):05d}.jpg' if m[0]=='k' else f'clips/h_{i}/f{int(m):05d}.jpg'
+# the one that steps out stands at number 33: the lower belt has it in the middle when the belts part
+a=(next(n for n,r in enumerate(R) if r[1]=='maths-dots')-33)%len(R);R=R[a:]+R[:a]
+f=lambda i,m:f'../oggi/ring/{i}.webp' if m=='ring' else f'a/q/{i}.jpg' if m=='q' else f'act/k_{i}/f{int(m[1:]):05d}.jpg' if m[0]=='k' else f'clips/h_{i}/f{int(m):05d}.jpg'
 os.makedirs('a/x',exist_ok=True)
 for n,(s,i,m) in enumerate(R):Image.open(f(i,m)).convert('RGB').resize((458,758) if m=='ring' else (366,606),Image.LANCZOS).save(f'a/x/w{n:02d}.jpg',quality=93)
 json.dump([[f'w{n:02d}',RING[s] if m=='ring' else None,i] for n,(s,i,m) in enumerate(R)],open('wall.json','w'))
 C=20;o=Image.new('RGB',(C*96,-(-len(R)//C)*164))
 for n in range(len(R)):o.paste(Image.open(f'a/x/w{n:02d}.jpg').resize((92,152)),(n%C*96,n//C*164))
-o.save('wall.jpg',quality=90);print(len(R),'cards,',len({r[1] for r in R}),'different,',len({r[0] for r in R}),'subjects; the landing card is number',next(n for n,r in enumerate(R) if r[1]=='philosophy-erase-the-dream'))
+o.save('wall.jpg',quality=90);print(len(R),'cards,',len({r[1] for r in R}),'different,',len({r[0] for r in R}),'subjects; the card that steps out is number',next(n for n,r in enumerate(R) if r[1]=='maths-dots'))

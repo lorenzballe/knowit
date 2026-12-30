@@ -1,7 +1,7 @@
-# The film's score: written here, note by note, on the picture's own 120 BPM. python score.py <folder of sound effects> <letter of the cut>
+# The film's score: written here, note by note, on the picture's own 120 BPM.
 import numpy as np, subprocess, sys, json
 from scipy.signal import butter,sosfilt,fftconvolve
-SR=48000;D=102;N=SR*D;rng=np.random.default_rng(7);SFX=sys.argv[1];VAR=sys.argv[2]
+SR=48000;D=108;N=SR*D;rng=np.random.default_rng(7);SFX=sys.argv[1];VAR=sys.argv[2]
 def bus():return np.zeros((N+SR*8,2))
 dry,wet,bassb,drum,fx=bus(),bus(),bus(),bus(),bus()
 f=lambda m:440*2**((m-69)/12)
@@ -39,8 +39,9 @@ def riser(d):
     return o*((t/d)**2.4)[:,None]*.3
 K,C=kick(),clap()
 CH=[[62,66,69,73],[61,64,69,73],[59,62,66,69],[55,62,66,71],[55,59,64,71],[57,62,64,69]];BS=[38,33,35,31,40,33]   # Dmaj7  A/C#  Bm7  G  Em  A4
-# the chord of each two-second bar. four, turning, until the film leaves the ground; then where the picture goes
-WHERE={45:0,47:2,49:2,51:3,53:4,55:5,57:0,59:2,61:3,63:0,65:1,67:2,69:3,71:0,73:4,75:5,77:2,79:3,81:0,83:1,85:2,87:3,89:4,91:3,93:5,95:0,97:3,99:0,101:0}
+# the chord of each two-second bar. four, turning, until the first question; then where the picture goes
+WHERE={31:0,33:1,35:2,37:3,39:4,41:2,43:3,45:0,47:2,49:3,51:5,53:2,55:3,57:4,59:0,61:5,63:2,65:3,67:1,69:4,71:5,73:0,75:1,77:2,79:3,81:0,83:4,85:5,87:2,89:3,91:0,93:3,95:5,97:2,99:2,101:3,103:0,105:3,107:0}
+STOP={37:.45,51:1.22,95:.9}                          # bars whose chord is cut short
 def chord(n):return WHERE.get(17+2*n,n%4)
 side=np.ones(N+SR*8)
 def k(t,g=1):
@@ -59,37 +60,21 @@ OP=dict(
  arp =[(0,0),(1.5,.5),(3.4,.7),(3.5,.8),(7.4,.9),(8,.35),(12.4,.4),(16.9,1),(17,.75),(31.4,.8)],
  tune=[(0,0),(2.9,0),(3,.55),(7.4,.6),(8,.5),(15.4,.55),(15.5,.4),(17,1),(26,1.1),(31.4,1.1)])
 MID=dict(
- pad =[(31.3,.6),(33,.95),(41,1),(43,1),(44.9,1.1),(45,1.5),(46.9,1.3),(47,0),(48.9,0),(49,.45),(51,.5),(53,.75),(55,1.15),(56.9,1.2),(57,0),(58.9,0),(59,.6),(61,.95),(62.9,.9),
-   (63,.7),(65,.95),(67,1.05),(68.9,.9),(69,.85),(73,1),(75,1.2),(76.1,.8),(76.9,.7),(77,.3),(78.9,.3),(79,.45),(80.9,.5),
-   (81,.8),(84.9,.7),(85,.5),(89,.75),(91,.95),(93,1.1),(94.9,1.1)],
- cut =[(31.3,1300),(32.9,1500),(33,2300),(41,3300),(43,2700),(44.9,3000),(45,5600),(47,900),(51,1100),(53,1700),(55,3800),(57,600),(59,1300),(61,2500),(62.9,2500),
-   (63,1500),(64.9,2800),(65,4000),(67,4800),(67.5,1900),(68.9,2000),(69,2600),(73,3800),(75,5200),(76.9,3000),(77,900),(80.9,900),
-   (81,1100),(83,1000),(84.9,1000),(85,1000),(87,1400),(89,1900),(91,2800),(93,4200),(94.9,4200)],
- bass=[(31.3,.3),(32.9,.3),(33,.95),(43.9,1.05),(44,.4),(44.95,.4),(45,.6),(46.9,.6),(47,0),(48.9,0),(49,.2),(52.9,.25),(53,.45),(56.5,.6),(56.6,0),(58.9,0),(59,.4),(61,.55),
-   (63,.4),(64.9,.55),(65,1.05),(67.4,1.05),(67.5,.45),(68.9,.45),(69,.95),(75,1.05),(75.1,.5),(76.9,.5),(77,0),(78.95,0),(79,.4),(80.9,.4),
-   (81,.4),(84.9,.4),(85,.25),(88.9,.45),(89,.62),(93,1),(93.3,1),(93.36,0),(94.95,0)],
- kick=[(31.3,0),(32.95,0),(33,.8),(43.9,.95),(44,0),(52.9,0),(53,.3),(56.4,.6),(56.5,0),(60.9,0),(61,.42),(62.9,.42),
-   (63,.5),(64.9,.66),(65,1),(67.4,1),(67.5,0),(68.95,0),(69,.85),(74.9,1),(75.1,0),(80.95,0),
-   (81,.42),(84.4,.42),(84.5,0),(88.9,0),(89,.5),(90.9,.6),(91,.72),(93.2,.95),(93.32,0),(94.95,0)],
- clap=[(31.3,0),(32.95,0),(33,.55),(43.9,.75),(44,0),
-   (63,0),(64.95,0),(65,.7),(67.4,.75),(67.5,0),(68.95,0),(69,.5),(74.9,.8),(75,0),(80.95,0),
-   (90.9,0),(91,.45),(93.2,.8),(93.32,0),(94.95,0)],
- hat =[(31.3,.1),(32.95,.2),(33,.6),(43.9,.95),(44,.3),(45,.06),(46.95,.06),(47,0),(62.9,0),
-   (63,.4),(64.9,.7),(65,1),(67.4,1),(67.5,.1),(68.95,.15),(69,.6),(74.9,.95),(75.1,.08),(77,0),(80.95,0),
-   (81,.16),(84.9,.2),(85,0),(88.9,0),(89,.25),(91,.55),(93.3,1),(93.42,0),(94.95,0)],
- arp =[(31.3,.55),(33,.6),(43,.85),(45,1.25),(46.95,1.15),(47,0),(48.9,0),(49,.14),(52.4,.25),(53,.4),(56.7,1.1),(56.8,0),(60.9,0),(61,.5),
-   (63,.45),(64.9,.8),(65,1.05),(67.4,1.15),(67.6,.35),(68.9,.4),(69,.6),(74.9,.95),(75.2,.35),(76.9,.35),(77,0),(80.95,0),
-   (81,.35),(84.4,.4),(84.5,0),(90.9,0),(91,.15),(93.3,.7),(93.42,0),(94.95,0)],
- tune=[(31.3,.8),(33,.95),(41,1.05),(44,1),(45,1.15),(46.7,.9),(46.8,0),(60.9,0),(61,1),(62.9,.9),
-   (63,.45),(65,1),(67.4,1),(67.5,.5),(68.9,.5),(69,.35),(73,.45),(75,.95),(76.9,.6),(77,0),(80.95,0),
-   (81,.5),(84.4,.55),(84.5,0),(94.95,0)])
-HIT=95;TAIL=dict(pad=[(0,1),(4,.9)],cut=[(0,4200),(5,2200)],bass=[(0,1),(4,.8)],kick=[(0,1),(3.9,1),(4.1,0)],clap=[(0,.75),(3.9,.75),(4,0)],hat=[(0,.85),(3.9,.8),(4,0)],arp=[(0,.7),(4,.35),(6,0)],tune=[(0,1.05),(4,.6),(6,0)])
+ pad=[(31.3, 0.75), (33, 0.9), (35, 1.05), (37, 0.9), (38.9, 0.3), (39, 0.32), (41, 0), (42.9, 0), (43, 0.95), (45, 0.5), (47, 0.6), (49, 0.8), (51, 1.2), (52.9, 0.2), (53, 0.28), (55, 0.7), (57, 0.5), (59, 0.85), (61, 1.0), (63, 0.75), (65, 0.85), (67, 0.7), (69, 0.32), (71, 0.95), (72.9, 0.9), (73, 0.7), (75, 0.95), (77, 1.05), (78.9, 0.9), (79, 0.85), (83, 1), (85, 1.2), (86.1, 0.8), (86.9, 0.7), (87, 0.3), (88.9, 0.3), (89, 0.45), (90.9, 0.5), (91, 0.9), (93, 1.1), (95, 1.2), (96.9, 0), (100.9, 0), (101, 0.26), (102.9, 0.3)],
+ cut=[(31.3, 1900), (33, 2700), (35, 3800), (37, 2400), (39, 650), (41, 600), (43, 2700), (45, 900), (47, 1300), (49, 2500), (51, 4800), (53, 700), (55, 2500), (57, 1200), (59, 2200), (61, 3300), (63, 1200), (65, 1900), (67, 1500), (69, 700), (71, 3200), (72.9, 2400), (73, 1500), (74.9, 2800), (75, 4000), (77, 4800), (77.5, 1900), (78.9, 2000), (79, 2600), (83, 3800), (85, 5200), (86.9, 3000), (87, 900), (90.9, 900), (91, 1800), (93, 3300), (95, 5000), (97, 700), (101, 800), (102.9, 1500)],
+ bass=[(31.3, 0.5), (31.9, 0.55), (32, 0.8), (34, 1.0), (37.4, 1.05), (37.5, 0), (43.2, 0), (43.3, 0.45), (44.9, 0.45), (45, 0), (45.2, 0), (45.3, 0.8), (47.3, 0.8), (47.5, 0.65), (49.9, 0.7), (50.0, 1), (52.2, 1.1), (52.24, 0), (55.4, 0), (55.5, 0.78), (56.9, 0.82), (56.98, 0), (58.9, 0), (59, 0.4), (62.4, 0.5), (62.5, 0.75), (63.6, 0.72), (63.8, 0.3), (64.9, 0.35), (65, 0.5), (67.8, 0.5), (67.9, 0), (69.9, 0), (70, 0.62), (71.1, 0.75), (71.2, 0), (72.9, 0), (73, 0.4), (74.9, 0.55), (75, 1.05), (77.4, 1.05), (77.5, 0.45), (78.9, 0.45), (79, 0.95), (85, 1.05), (85.1, 0.5), (86.9, 0.5), (87, 0), (88.95, 0), (89, 0.4), (90.9, 0.4), (91, 0.4), (91.4, 0.4), (91.5, 0.8), (95.4, 1.05), (95.5, 0.4), (95.9, 0), (102.95, 0)],
+ kick=[(31.3, 0.55), (31.9, 0.6), (32, 0.8), (34, 0.95), (37.4, 1), (37.5, 0), (45.2, 0), (45.3, 0.55), (47.4, 0.62), (47.5, 0.45), (49.9, 0.6), (50.0, 0.9), (52.2, 1.05), (52.24, 0), (55.4, 0), (55.5, 0.7), (56.9, 0.75), (56.98, 0), (62.4, 0), (62.5, 0.6), (63.6, 0.6), (63.7, 0), (64.9, 0), (65, 0.45), (67.4, 0.6), (67.5, 0), (69.9, 0), (70, 0.7), (71.1, 0.85), (71.2, 0), (72.9, 0), (73, 0.5), (74.9, 0.66), (75, 1), (77.4, 1), (77.5, 0), (78.95, 0), (79, 0.85), (84.9, 1), (85.1, 0), (90.95, 0), (91, 0), (91.4, 0), (91.5, 0.7), (95.4, 1), (95.5, 0), (102.95, 0)],
+ clap=[(31.3, 0), (32.9, 0), (33, 0.5), (37.4, 0.85), (37.5, 0), (49.9, 0), (50.0, 0.5), (52.2, 0.9), (52.24, 0), (55.4, 0), (55.5, 0.5), (56.9, 0.6), (56.98, 0), (72.9, 0), (73, 0), (74.95, 0), (75, 0.7), (77.4, 0.75), (77.5, 0), (78.95, 0), (79, 0.5), (84.9, 0.8), (85, 0), (90.95, 0), (91, 0), (92.9, 0), (93, 0.5), (95.4, 0.85), (95.5, 0), (102.95, 0)],
+ hat=[(31.3, 0.2), (33, 0.6), (37.4, 0.95), (37.5, 0), (45.2, 0), (45.3, 0.5), (47.4, 0.6), (47.5, 0.35), (50.0, 0.7), (52.2, 1.1), (52.24, 0), (55.4, 0), (55.5, 0.6), (56.9, 0.7), (56.98, 0), (62.4, 0), (62.5, 0.35), (63.6, 0.35), (63.7, 0), (64.9, 0.05), (65, 0.3), (67.4, 0.4), (67.5, 0.05), (69.9, 0.05), (70, 0.5), (71.1, 0.85), (71.2, 0), (72.9, 0), (73, 0.4), (74.9, 0.7), (75, 1), (77.4, 1), (77.5, 0.1), (78.95, 0.15), (79, 0.6), (84.9, 0.95), (85.1, 0.08), (87, 0), (90.95, 0), (91, 0), (91.4, 0), (91.5, 0.4), (95.4, 1), (95.5, 0.1), (95.85, 0), (102.95, 0)],
+ arp=[(31.3, 0.3), (33, 0.7), (35, 0.9), (37.4, 1), (37.5, 0), (43.2, 0), (43.3, 0.5), (44.9, 0.6), (45, 0.15), (45.3, 0.5), (47.4, 0.6), (47.5, 0.4), (50.0, 0.8), (52.2, 1.25), (52.24, 0), (55.4, 0), (55.5, 0.7), (56.9, 0.8), (56.98, 0), (58.9, 0.05), (59, 0.3), (62.4, 0.4), (62.5, 0.75), (63.7, 0.5), (64, 0.08), (65, 0.4), (67.5, 0.6), (67.6, 0.15), (69.9, 0.05), (70, 0.6), (71.1, 1.05), (71.2, 0), (72.9, 0.1), (73, 0.45), (74.9, 0.8), (75, 1.05), (77.4, 1.15), (77.6, 0.35), (78.9, 0.4), (79, 0.6), (84.9, 0.95), (85.2, 0.35), (86.9, 0.35), (87, 0), (90.95, 0), (91, 0.3), (91.5, 0.5), (95.4, 1), (95.5, 0.4), (95.85, 0), (102.95, 0)],
+ tune=[(31.3, 0), (33.9, 0), (34, 0.8), (35.4, 0.9), (37.3, 1), (37.4, 0), (43.2, 0), (43.3, 1), (44.9, 1), (45, 0), (49.9, 0), (50.0, 0.5), (52, 0.8), (52.1, 0), (55.4, 0), (55.5, 0.9), (56.9, 0.9), (56.98, 0), (62.4, 0), (62.5, 1), (63.7, 0.95), (63.8, 0), (72.9, 0), (73, 0.45), (75, 1), (77.4, 1), (77.5, 0.5), (78.9, 0.5), (79, 0.35), (83, 0.45), (85, 0.95), (86.9, 0.6), (87, 0), (90.95, 0), (91, 0), (92.9, 0), (93, 0.8), (95.3, 1), (95.35, 0), (102.95, 0)])
+HIT=103;TAIL=dict(pad=[(0,1),(4,.9)],cut=[(0,4200),(5,2200)],bass=[(0,1),(4,.8)],kick=[(0,1),(3.9,1),(4.1,0)],clap=[(0,.75),(3.9,.75),(4,0)],hat=[(0,.85),(3.9,.8),(4,0)],arp=[(0,.7),(4,.35),(6,0)],tune=[(0,1.05),(4,.6),(6,0)])
 LV={k_:OP[k_]+MID[k_]+[(HIT+x_,v_) for x_,v_ in TAIL[k_]] for k_ in OP}
 MEL=[[81,78,76,78,74],[81,78,76,73,76],[78,76,74,76,71],[74,76,78,81,83],[79,76,74,71,74],[81,79,76,74,76]]
 t=-1
 while t<D:                                            # bars of two seconds: ... 15, 17, 19 ...
     n=int(round((t-17)/2));c=chord(n);u=max(t,0)
-    put(wet,pad(CH[c],min(t+2-u,D-u,.5 if t==93 else 9),at(LV['cut'],u+.02)),u,.42*at(LV['pad'],u+.02))
+    put(wet,pad(CH[c],min(t+2-u,D-u,STOP.get(t,9)),at(LV['cut'],u+.02)),u,.42*at(LV['pad'],u+.02))
     for q,m in zip((0,.375,.75,1.25,1.5),MEL[c]):
         g=at(LV['tune'],t+q+.01)
         if t+q>=0 and g>.02:put(wet,pluck(m,.9,2.4),t+q,.4*g,.15);put(wet,bell(m+12,1.3),t+q,.15*g,-.2)
@@ -106,10 +91,11 @@ while t<D:                                            # bars of two seconds: ...
     t+=2
 TM=json.load(open('times.json'))
 # breaths before the places where it opens
-for a,d in((2.4,1.1),(15.2,1.8),(29.8,1.18),(31.6,1.4),(43.1,1.9),(53.6,3),(63.7,1.25),(68.05,.9),(75.7,1.25),(90.2,3.25),(94.08,.92)):put(fx,riser(d),a,.8)
-for a in(3.5,17,26.5,33,45,HIT):put(drum,C,a,.5);put(fx,hp(rng.standard_normal((SR*2,2)),5000)*np.exp(-T(2)*2.6)[:,None]*.16,a,1)
+for a,d in((2.4,1.1),(15.2,1.8),(30.0,1.0),(49.9,2.34),(55.9,1.1),(63.0,1.0),(70.0,1.2),(73.7,1.25),(78.05,.9),(85.7,1.25),(94.2,1.3),(102.25,.75)):put(fx,riser(d),a,.8)
+for a in(3.5,17,26.5,34,50,75,HIT):put(drum,C,a,.5);put(fx,hp(rng.standard_normal((SR*2,2)),5000)*np.exp(-T(2)*2.6)[:,None]*.16,a,1)
 # the picture's own notes, always from the chord that is sounding
 def note(t,i,g=.4,pan=0):c=CH[chord(int(np.floor((t-17)/2)))];put(wet,bell(c[i%4]+12*(1+i//4),1.6),t,g,pan)
+def tone(m,t,g=.4,pan=0,d=1.6):put(wet,bell(m,d),t,g,pan);put(wet,pluck(m,.8,2.6),t,.6*g,pan)
 for i,x in enumerate((1.75,2.375,2.875,3.25)):note(x,i+1,.35)
 for i in range(20):note(15.65+i*.065,i%8,.16,(i/10-1)*.8)
 note(17.3,7,.45)
@@ -119,87 +105,112 @@ for j in range(6):note(26.7+j*.07,j+2,.24,(j-2.5)*.3)
 def turn(g=1):
     t=T(.5);n=rng.standard_normal((len(t),2));a=np.exp(-((t-.11)/.050)**2);b=np.exp(-((t-.20)/.075)**2)*.55
     x=lp(hp(n,900),3200)*a[:,None]+lp(hp(n[::-1],1800),7000)*b[:,None];l=np.where(t>.31,np.exp(-(t-.31)*70),0);return (x*.5+(np.sin(2*np.pi*170*t)*l*.5+lp(n[:,0],2600)*l*.35)[:,None])*g
-FLIPS=[(33.,.95),(35.,.85),(37.,.85),(39.,.85),(41.,.85),(52.61,1.1),(59.01,1.),(94.70,1.3)]+[(43.03+i*.075,.42) for i in range(5)]
-for x,g in FLIPS:put(fx,turn(g),x,.95)
-for i,x in enumerate((33,35,37,39,41)):[note(x+.05+j*.06,j+2+i%2,.24,(j-1)*.4) for j in range(4)]
-for j in range(8):note(43.02+j*.07,j,.22,(j/4-1)*.6)
-# the Sun: the widest moment. then somebody presses
-for i in range(30):note(45.1+1.8*(i/30),(0,2,4,7,5,3,6,8)[i%8],.10+.005*i,np.sin(i*1.7)*.9)
 def drone(ms,d,cut,a,r_):t=T(d);x=pad(ms,d,cut)[:len(t)];return x*env(len(t),a,r_)[:,None]
-put(wet,drone([38,45],5.7,420,1.0,1.6),47.25,.55)                                                       # what is left when the light goes: one low note
-note(47.6,0,.30);note(48.9,2,.18);note(49.74,5,.34);note(49.86,4,.26);note(50.2,1,.16);note(51.55,6,.30)
-# the wait: one tick a beat, then two, then four, while the light runs out
-t0=53.2
-while t0<56.55:
-    p=(t0-53.2)/3.4;x=T(.09);put(fx,np.sin(2*np.pi*(1900+500*p)*x)*np.exp(-x*85)*.5+hp(rng.standard_normal(len(x)),4000)*np.exp(-x*220)*.4,t0,.16+.20*p,.35*(-1)**int(round((t0-53.2)*8)));note(t0,(0,2,1,3,4,2,5,3)[int(round((t0-53.2)*8))%8],.05+.13*p,.5);t0+=.5 if p<.3 else .25 if p<.66 else .125
 def boom(d=3.2):t=T(d);return np.sin(2*np.pi*(31*t+3.4*(1-np.exp(-t*7))))*np.exp(-t*1.25)*np.minimum(1,t*300)
-put(bassb,boom(),57,1.15);put(wet,drone([38,45,50],2.2,520,.02,1.4),57,.42)
-note(57.2,1,.16);note(57.75,3,.13)
-for x,g in((59.06,1),(59.98,1.15)):put(bassb,boom(1.1),x,.62*g);put(drum,C,x,.35*g)
-note(59.1,2,.34);note(60.0,1,.34);note(60.06,0,.30)
-for j in range(5):note(61.05+j*.07,j+2,.26,(j-2)*.35)
 def tock(g=1,p=1):t=T(.16);return (np.sin(2*np.pi*(430*p*t+1.6*(1-np.exp(-t*60))))*np.exp(-t*42)+lp(hp(rng.standard_normal(len(t)),1200),6000)*np.exp(-t*160)*.55)*g
 def thud():t=T(.7);return np.sin(2*np.pi*(52*t+2.6*(1-np.exp(-t*26))))*np.exp(-t*6.5)+lp(rng.standard_normal(len(t)),900)*np.exp(-t*34)*.5
 def leaf(p):t=T(.11);return lp(hp(rng.standard_normal(len(t)),1300*p),7000)*np.exp(-((t-.03)/.016)**2)
-# the words do what they say, and are heard doing it. quiet: they sit under the beat
-def rub(d,r=8):t=T(d);return lp(hp(rng.standard_normal(len(t)),700),3000)*np.abs(np.sin(np.pi*r*t))**.7*np.minimum(1,np.minimum(t,d-t)*30)
-put(fx,rub(.46,9),33.36,.10,.35);put(fx,rub(.40,10),33.78,.20,-.35)
-for i in range(16):x=T(.03);put(fx,np.sin(2*np.pi*(2600+1500*rng.random())*x)*np.exp(-x*190),33.95+.55*rng.random()**1.3,.07,-.6*rng.random())
-def shove():t=T(.16);return lp(hp(rng.standard_normal(len(t)),260),1500)*np.exp(-((t-.05)/.035)**2)+.8*np.sin(2*np.pi*170*t)*np.exp(-np.maximum(0,t-.11)*60)*(t>.11)
-for i,x in enumerate((35.30,35.55,35.80,36.05)):put(fx,shove(),x,.30+.03*i,-.3+.2*i);note(x+.11,1+i,.13,-.3+.2*i)
 def tick(p=1):t=T(.05);return np.sin(2*np.pi*(1500*p*t+.5*(1-np.exp(-t*220))))*np.exp(-t*130)+lp(hp(rng.standard_normal(len(t)),2500),9000)*np.exp(-t*420)*.5
-for i in range(12):put(fx,tick(1+.05*(i%4)),36.42+.80*(i/12)**1.15,.15*(1-i/16),-.5+.05*i)                 # the letters go down the alphabet
-for i in range(20):put(fx,tick(.72),37.24+.96*(1-(1-i/20)**1.5),.17,.45)                                       # the dial
 def slice_():t=T(.26);n=rng.standard_normal(len(t));return hp(lp(n,9000),3400)*np.exp(-((t-.07)/.040)**2)+.5*hp(n,6000)*np.exp(-np.maximum(0,t-.09)*22)*(t>.09)
-put(fx,slice_(),39.31,.34,-.1);put(drum,thud(),39.40,.22)
-def glide(m,d,k):t=T(d);u=np.clip(t/d,0,1);u=u*u*(3-2*u);return np.sin(2*np.pi*np.cumsum(f(m-k*(1-u)))/SR)*np.sin(np.pi*np.clip(t/d,0,1))**1.2
-c=CH[chord(int((41-17)//2))];[put(wet,glide(c[j]+12,1.15,k),40.47,.07,p) for j,k,p in((0,9,-.5),(1,-7,.5),(2,5,0))]   # out of tune until you stand in the right place
-# twenty become one: seventy cards into one hand, round the wheel of notes, and the last one lands on the bar
-for r in range(70):
-    x=29.60+.78*(r/69)**.85+.34;put(fx,leaf(.7+.6*rng.random()),x,.34,(1 if r%2 else -1)*(1-r/70)*.7)
-    if r%5==0:note(x,r//5%9,.12+.010*r/5,.5*(-1)**(r//5))
-put(drum,thud(),30.985,.95);put(bassb,boom(1.1),30.985,.5)
+def clock(p=0):x=T(.09);return np.sin(2*np.pi*(1900+500*p)*x)*np.exp(-x*85)*.5+hp(rng.standard_normal(len(x)),4000)*np.exp(-x*220)*.4
+def glide(m0,m1,d,a=0,b=1):t=T(d);u=np.clip((t/d-a)/(b-a),0,1);u=u*u*(3-2*u);return np.sin(2*np.pi*np.cumsum(f(m0+(m1-m0)*u))/SR)*np.sin(np.pi*np.clip(t/d,0,1))**.8
+def sweep(d,lo,hi):                                                                                            # a band of air that goes up, or down
+    t=T(d);x=rng.standard_normal((len(t),2));o=np.zeros_like(x);B=24
+    for i in range(B):
+        a,b=i*len(t)//B,(i+1)*len(t)//B;c=lo*(hi/lo)**((i+.5)/B);seg=x[max(0,a-3000):b];o[a:b]=hp(lp(seg,c*1.5),c*.6)[-(b-a):]
+    return o*np.sin(np.pi*t/d)[:,None]**.7*.5
+# the belts part, one card is left, and we fall into it
+for j in range(7):note(30.42+j*.075,j+1,.13+.02*j,(j/3-1)*.6)
+put(drum,thud(),30.99,.8);put(bassb,boom(1.1),30.99,.5)
+# one, two, four, eight, sixteen: the tune goes up, and everybody knows the next note
+for x,m,g in((31,74,.42),(32,76,.46),(32.5,78,.5),(33,81,.54),(33.5,83,.6)):tone(m,x,g);tone(m-12,x,g*.4)
+for x in(32,32.5,33,33.5):put(fx,slice_(),x-.03,.42,.15);put(drum,thud(),x+.06,.32)
+put(fx,turn(1.),34.72,.95);tone(86,35.5,.62);tone(74,35.5,.3)                                              # thirty-two, of course
+for j,m in enumerate((86,83,86)):tone(m,35.74+.125*j,.24,.3,.7)
+tone(81,36.5,.4)
+# the sixth dot. the lights go down, and somebody counts: a semitone for every piece
+for q in range(5):put(fx,slice_(),37.47+.035*q,.34,.4*(q/2-1))
+tone(83,37.5,.5);put(drum,thud(),38.0,.9);put(bassb,boom(1.4),38.0,.55);put(wet,drone([38,45],3.1,380,.5,.2),38.1,.38)
+for n,x in enumerate(TM['count'],1):
+    q=n/31;put(fx,tock(1,.8+.7*q),x,.16+.22*q,.45*np.sin(n*1.3));put(wet,pluck(54+n,.5+.5*q,2.0),x,.15+.22*q,.3*np.sin(n*1.3));put(wet,bell(54+n,.5+q),x,.05+.16*q)
+tone(85,TM['count'][-1],.42,0,.9)                                                                             # one short. the next note does not come
+for x,g in((42.0,.8),(42.5,1.15)):put(bassb,boom(1.2),x,.7*g);put(drum,C,x,.3*g)
+note(42.02,2,.3);note(42.52,1,.3);note(42.58,0,.26)
+put(fx,turn(1.15),43.22,.95);[note(43.62+j*.07,j+1,.28,(j-2)*.35) for j in range(5)]
+put(drum,thud(),44.98,.55);put(fx,tock(1,.7),44.98,.4)
+# the road
+x=T(2.3);put(fx,lp(hp(rng.standard_normal((len(x),2)),180),900)*env(len(x),.5,.5)[:,None],45.3,.10)
+for i in range(14):put(fx,clock(.2*i/14),46.0+1.4*i/14,.13+.004*i,.35*(-1)**i)                                  # the hour going by
+for x,g in zip(TM['flips'],(.95,.9,.9,1.,1.)):put(fx,turn(g),x-.16,.9);put(fx,tock(1,1.3),x+.13,.3)
+note(47.62,3,.34);note(47.75,5,.24);tone(81,50.02,.42);tone(83,50.645,.46);tone(85,51.27,.5)
+put(fx,sweep(1.0,300,7000),51.24,.75);put(wet,glide(50,86,.96),51.27,.10,-.4);put(wet,glide(57,93,.96),51.27,.07,.4)
+put(bassb,boom(),52.5,1.2);put(wet,drone([38,45,50],1.9,480,.02,1.2),52.5,.42);note(52.56,1,.16)
+for i in range(15):q=i/14;put(fx,clock(.4+.6*q),53.70+1.25*q,.12+.12*q,.35*(-1)**i)
+put(drum,thud(),54.97,.6)
+for x,j in((55.54,4),(55.79,2),(55.91,3),(56.16,5),(56.41,4)):note(x,j,.36,.3*(-1)**j)
+# the flash of a speed camera
+def shutter():t=T(.5);n=rng.standard_normal((len(t),2));return (hp(n,2600)*np.exp(-t*16)[:,None]*.6+np.sin(2*np.pi*2350*t)[:,None]*np.exp(-t*9)[:,None]*.10+lp(n,1400)*(np.exp(-t*160)+np.exp(-np.abs(t-.085)*170))[:,None]*.9)
+put(fx,shutter(),56.98,1.);note(57.2,1,.2);note(57.75,3,.16)
+# where do you stand: the note goes where the hand goes
+put(wet,glide(74,66,.95),58.42,.13,-.4);put(wet,glide(62,54,.95),58.42,.08,-.2);note(59.2,0,.2);[note(59.54+j*.08,j+2,.26,(j-1.5)*.4) for j in range(4)]
+put(wet,glide(66,78,1.05),61.52,.14,.4);put(wet,glide(54,66,1.05),61.52,.09,.2);[note(62.44+j*.07,j+2,.28,(j-2)*.35) for j in range(5)]
+# a hundred thousand people
+put(bassb,boom(1.6),64.0,.6);put(fx,sweep(2.1,2600,240),64.3,.42);put(wet,drone([38,45,50],4.4,620,.8,.6),64.1,.34)
+for i in range(26):q=i/25;note(64.45+1.8*q**.8,(0,2,4,3,5,7,6,8)[i%8],.05+.10*q,np.sin(i*2.1)*.9)
+put(fx,sweep(1.15,900,5200),66.58,.62);[note(66.62+j*.045,j%10,.07+.004*j,np.sin(j*.7)*.95) for j in range(24)]
+put(fx,sweep(.95,3800,300),67.58,.55)
+for i in range(8):put(fx,tick(1+.06*i),67.92+.0725*i,.30,.6*(-1)**i)
+def ring(a=1):t=T(.55);return sum(np.sin(2*np.pi*fr*t+1.1*np.exp(-t*9)*np.sin(2*np.pi*fr*2.76*t))*np.exp(-(t-o)*np.where(t>o,9.,0))*(t>=o)*np.minimum(1,np.maximum(0,t-o)*900) for fr,o in((1318.5,0),(1108.7,.115)))*a
+for x,g in((68.5,1),(68.83,.85),(69.16,.7)):put(wet,ring(),x,.30*g);put(fx,ring(),x,.16*g)
+put(bassb,boom(1.5),68.5,.85);put(drum,thud(),69.25,.5);put(drum,thud(),69.55,.6)
+# and then all the others
+put(fx,sweep(1.3,260,4200),69.92,.55)
+for i,x in enumerate(TM['rings']):t=T(.4);fr=(1108.7,1318.5,1480,1760,2217)[i%5];put(wet,np.sin(2*np.pi*fr*t+np.exp(-t*12)*np.sin(2*np.pi*fr*2.76*t))*np.exp(-t*(9 if i<12 else 16))*np.minimum(1,t*900),x+.004*rng.random(),.14 if i<12 else .055,np.sin(i*2.4)*.95)
+put(drum,thud(),71.12,.8);tone(86,71.44,.55,.35,2.2);tone(74,71.44,.2,.35,2.2)
 # the rest of the app. the pages of all the subjects turn over, from the middle outwards
-for i in range(16):put(fx,turn(.34),66.5+i*.085,.95)
-for j in range(8):note(67.62+j*.07,j,.20,(j/4-1)*.7)
+Z=10
+for i in range(16):put(fx,turn(.34),Z+66.5+i*.085,.95)
+for j in range(8):note(Z+67.62+j*.07,j,.20,(j/4-1)*.7)
 # a path: every step is a note, and each chapter starts a little higher
-for n,i in enumerate((1,2,3, 2,3,4,5, 4,6,8)):x=69+.5*n;note(x,i,.42);note(x+.125,i+1,.14,.5);put(fx,tock(.8,1.4),x,.34)
+for n,i in enumerate((1,2,3, 2,3,4,5, 4,6,8)):x=Z+69+.5*n;note(x,i,.42);note(x+.125,i+1,.14,.5);put(fx,tock(.8,1.4),x,.34)
 # the books land on the quarters, the last one on the half
-for i in range(6):put(drum,thud(),74+.25*i,.55+.05*i);note(74.02+.25*i,1+i,.26,.6*(-1)**i)
-put(bassb,boom(1.6),75.5,.9);[note(75.52+j*.06,2+j,.28,(j-1.5)*.4) for j in range(4)]
+for i in range(6):put(drum,thud(),Z+74+.25*i,.55+.05*i);note(Z+74.02+.25*i,1+i,.26,.6*(-1)**i)
+put(bassb,boom(1.6),Z+75.5,.9);[note(Z+75.52+j*.06,2+j,.28,(j-1.5)*.4) for j in range(4)]
 # it opens: forty-four pages, and a quarter of an hour
-put(fx,turn(1.2),76.86,.95)
-for j in range(44):put(fx,leaf(.7+.7*rng.random()),77.17+1.24*(j/44)**.86,.30,.5-j/44)
-for i in range(15):x=T(.09);put(fx,np.sin(2*np.pi*(1900+40*i)*x)*np.exp(-x*85)*.5,77.16+1.54*(i+.5)/15,.22,.35*(-1)**i);note(77.16+1.54*(i+.5)/15,(0,2,1,3)[i%4]+i//5,.13,.5*(-1)**i)
-put(drum,thud(),79.0,.85);put(bassb,boom(1.6),79.0,.45);note(79.12,1,.26);note(79.62,3,.18);note(80.12,2,.16)
-# the pieces fall: the four big ones are the drum, and every card is one note higher than the last
-RUN=TM['run']
-for i,x in enumerate(RUN):
-    if i==0:continue
-    if i<5:put(drum,thud(),x,.55+.08*i);[note(x+.02,(1,3,4,6)[i-1],.42,0)]
-    else:
-        q=(i-5)/(len(RUN)-6);put(fx,tock(1,1+.5*q),x,.20+.06*q,.5*np.sin(i*.9));note(x,int(round(i%4+q*6)),.15+.12*q,.45*(-1)**i)
-put(bassb,boom(1.6),RUN[-1],.55)
-for j,g in enumerate((.42,.2,.1)):note(RUN[-1]+.01+j*.25,7,g,.3*(-1)**j)                                  # the last one only trembles
+put(fx,turn(1.2),Z+76.86,.95)
+for j in range(44):put(fx,leaf(.7+.7*rng.random()),Z+77.17+1.24*(j/44)**.86,.30,.5-j/44)
+for i in range(15):x=Z+77.16+1.54*(i+.5)/15;put(fx,clock(.05*i),x,.2,.35*(-1)**i);note(x,(0,2,1,3)[i%4]+i//5,.13,.5*(-1)**i)
+put(drum,thud(),Z+79.0,.85);put(bassb,boom(1.6),Z+79.0,.45);note(Z+79.12,1,.26);note(Z+79.62,3,.18);note(Z+80.12,2,.16)
+# your journey: a ring of light on every beat, and this time the last note is the one you were waiting for
+for i,m in enumerate((74,76,78,81,83,85,86)):x=91.5+.5*i;tone(m,x,.40+.03*i);tone(m-12,x,.2);put(fx,sweep(.5,700+250*i,2600+500*i),x,.22+.02*i);put(drum,thud(),x,.42+.04*i)
+put(fx,sweep(.5,3600,260),95.48,.6)
+# one, two, three, four. nothing else: the room is as quiet as you are
+for x,m in((96.5,74),(97,76),(97.5,78),(98,81)):tone(m,x,.40,0,1.1)
+put(wet,drone([38],2.4,240,.6,.6),98.6,.10)
+put(bassb,boom(1.8),100.98,.7);put(wet,drone([43,50,59],2.0,900,.05,.8),100.98,.30);note(101.02,2,.2)
+[note(102.3+j*.05,j+1,.26,(j-1.5)*.4) for j in range(4)]
 for j in range(8):note(HIT+.02+j*.05,j%8,.26,(j/4-1)*.7)
-note(96.07,5,.34);note(97.0,6,.34);note(98.02,4,.26);note(98.14,7,.30)
+tone(86,HIT,.5);note(104.07,5,.34);note(105.0,6,.34);note(105.82,4,.26);note(105.94,7,.30)
 # sounds on the things that move
 def load(n):
     r=subprocess.run(['ffmpeg','-loglevel','error','-i',f'{SFX}/{n}.mp3','-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True);x=np.frombuffer(r.stdout,np.float32).reshape(-1,2).astype(float);x=x/max(1e-6,abs(x).max());i=np.argmax(abs(x).max(1)>.03);return x[i:]
 S={n:load(n) for n in['whoosh','whoosh-short','whoosh-cinematic','pop','click','click-soft','key-press','impact-bass-1','impact-bass-2','sparkle']}
 def s(n,t,g):put(fx,S[n],t,g)
-for i,x in enumerate(TM['cat']+TM['typed']):s('key-press',x,.20+.06*(i%3==0))
-for i in range(38):s('key-press',12.45+(i+1)*1.65/39,.15+.05*(i%3==0))
-for x,g in((1.,.4),(3.5,.45),(17,.7),(26.5,.4),(33,.6),(41,.35),(45,.85),(57,.9),(65,.6),(69,.45),(75.5,.7),(77,.45),(79,.6),(HIT,.9)):s('impact-bass-1',x,g)
-for x,g in((15.5,.5),(19.4,.35),(26.45,.35),(42.55,.35),(44.2,.55),(53.0,.4),(29.62,.4),(62.72,.35),(65.0,.6),(66.62,.5),(73.7,.35),(95.55,.25)):s('whoosh',x,g)
-for x in(1.7,2.33,2.83,3.2,34.62,36.62,38.62,40.62,63.86,64.40,64.86):s('whoosh-short',x,.22)
-for x,g in((32.93,.55),(47.0,.8),(49.5,.6),(51.5,.6),(76.86,.6),(94.33,.6)):s('click',x,g)
-s('pop',45.97,.3);s('pop',50.02,.16);s('pop',75.88,.22);s('pop',76.0,.18);s('pop',98.02,.25);s('pop',98.14,.22)
+for i,x in enumerate(TM['cat']):s('key-press',x,.20+.06*(i%3==0))
+for i in range(38):s('key-press',12.75+(i+1)*1.6/39,.15+.05*(i%3==0))
+for x,g in((1.,.4),(3.5,.45),(17,.7),(26.5,.4),(31,.55),(34,.4),(45.35,.35),(50.0,.4),(50.625,.45),(51.25,.55),(52.5,.8),(57,.8),(64,.4),(71.42,.35),(75,.6),(79,.45),(85.5,.7),(87,.45),(89,.6),(91.5,.45),(94.5,.6),(HIT,.9)):s('impact-bass-1',x,g)
+for x,g in((15.5,.5),(19.4,.35),(26.45,.35),(29.6,.4),(30.42,.45),(36.98,.35),(43.18,.5),(44.88,.4),(47.42,.45),(56.85,.3),(64.75,.4),(67.55,.5),(69.9,.5),(72.72,.35),(75.0,.6),(76.62,.5),(83.7,.35),(95.45,.4)):s('whoosh',x,g)
+for x in(1.7,2.33,2.83,3.2,73.86,74.40,74.86):s('whoosh-short',x,.22)
+for x,g in((35.5,.6),(36.5,.6),(58.44,.5),(61.56,.5),(68.5,.6),(86.86,.6)):s('click',x,g)
+s('pop',64.05,.25);s('pop',85.88,.22);s('pop',86.0,.18);s('pop',91.02,.3);s('pop',105.82,.25);s('pop',105.94,.22)
 # room, pump, mix
 t=T(2.4);ir=rng.standard_normal((len(t),2))*np.exp(-t*2.8)[:,None];ir=hp(lp(ir,6500),260);ir/=np.sqrt((ir**2).sum(0))
 rv=np.stack([fftconvolve(wet[:,c],ir[:,c])[:len(wet)] for c in(0,1)],1)
 m=hp((wet+.42*rv)*side[:,None],110)+bassb*side[:,None]*.9+drum+.16*np.stack([fftconvolve(drum[:,c],ir[:,c])[:len(wet)] for c in(0,1)],1)*.4+fx*.7
-g=np.ones(len(m));g[int((D-1.8)*SR):N]*=np.linspace(1,0,N-int((D-1.8)*SR))**1.5;m=(m*g[:,None])[:N]
+g=np.ones(len(m));g[int((D-1.8)*SR):N]*=np.linspace(1,0,N-int((D-1.8)*SR))**1.5
+for a,b,lo in((41.62,41.97,.05),(52.24,52.47,0.),(95.96,96.45,.02)):                                       # and true silence where the picture stops
+    q=np.interp(np.arange(len(m))/SR,(a-.04 if a!=41.62 else 41.36,a,b,b+.02),(1,lo,lo,1));g*=q
+m=(m*g[:,None])[:N]
 m=np.tanh(m/np.percentile(abs(m),99.7)*.9)*.8
 m.astype(np.float32).tofile(f'score_{VAR}.f32')
 subprocess.run(f'ffmpeg -loglevel error -y -f f32le -ar 48000 -ac 2 -i score_{VAR}.f32 -af loudnorm=I=-15:TP=-1.2:LRA=14:linear=true -ar 48000 score_{VAR}.wav',shell=True,check=True)

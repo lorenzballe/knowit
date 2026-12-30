@@ -1,6 +1,6 @@
 # The launch film
 
-102 seconds, 1920x1080, 30 fps, 120 beats a minute. Every frame is a function of time, so a render is always the same.
+108 seconds, 1920x1080, 30 fps, 120 beats a minute. Every frame is a function of time, so a render is always the same.
 
 | File | What it makes |
 | --- | --- |
@@ -13,12 +13,13 @@
 | `reels.py` | the real films of the opening, fetched and cut to the shape of a phone (`r/`) |
 | `film.js`, `film.css` | the film itself: scenes, words, the wall of cards, and the picture in depth (`GL`, WebGL2 in plain Chromium) |
 | `build.py` | puts icons, sprite and scripts into `film.html` |
-| `score.py` | the music and sounds, written on the film's own cuts: `python score.py <folder of sound effects> A`, after `shot.cjs`, which writes the film's own times in `times.json` |
+| `score.py` | the music and sounds, written on the film's own cuts: `python score.py <folder of sound effects> C`, after `shot.cjs`, which writes the film's own times in `times.json` |
 | `wall.py` | the 80 pictures of the wall (53 cards, two of them hard ones with their ring): only cards whose drawing the owner kept, each at its cleanest moment, in the order of the colour wheel (`a/x/`, `wall.json`, whose order is `DB` in `film.js`). It reads his choices from `../oggi/scelte.json`, a copy of `docs/cards/scelte-owner.json`, and stops if a card he threw comes back |
+| `new_cards/page/maths-dots.js` | the card behind the first question, written for the page of the twenty-one prototypes of 29 December (`carte/` in their folder) |
 | `near.py` | the same for the bigger faces of the falling cards (`a/near/`) |
 | `dial.py` | Caesar's dial going dark, twenty frames after the card's own 130: the way into the Sun (`clips/h_film-caesar/`) |
 | `mark.py`, `icon.cjs` | the app's A cut out of its icon, and the tile behind the last card (`a/mark-a.png`, `a/icon.jpg`) |
-| `prev.sh`, `prev.cjs` | a quick look at the whole film in about six minutes: `bash prev.sh 102` |
+| `prev.sh`, `prev.cjs` | a quick look at the whole film in about six minutes: `bash prev.sh 108` |
 | `shot.cjs` | single stills, to look before rendering: `node shot.cjs 4.8,51 out` |
 | `render.cjs` | a piece of the film, with motion blur: `node render.cjs <from> <to> piece.mp4` |
 
@@ -33,9 +34,30 @@ bank (`language-chinese-characters-9`), its characters are outlines of Noto Seri
 
 What the film says must stay true: every question comes from a card of the app.
 
+## The cut of 30 December 2026 (108 s): four questions
+
+The idea: Astute is the second in which you stop and think. The questions are hard because of the reasoning, never
+because of a fact, and a circle leads from each to the next: the disc of a card, a road sign, the knob of a scale, a
+head in a crowd. The last question is as easy as they come, and you notice that you hesitate.
+
+| From | What happens | What must stay true |
+| --- | --- | --- |
+| 31 | dots on a circle joined to each other: 1, 2, 4, 8, 16 pieces, and then 31 (`DISC`, `TRAP`). The mesh stops the film if the count is ever another | Moser's circle problem; 57 with seven dots |
+| 45.2 | there at 30, how fast back to average 60? No speed is enough (`ROAD`) | the mean is 2 / (1/30 + 1/v): 45 at 90, 58 at 1,000. Einstein fell for it in a letter of 1934 to Max Wertheimer (Gigerenzer, Risk Savvy) |
+| 57 | should the same fine cost a rich driver more? The app's own scale, the best case for the other side, and a changed mind | |
+| 64 | a camera right 99 times in 100 and one wanted man among 100,000 people, all drawn (`CROWD`) | 999 false alarms and him: 1,000 |
+| 72.9 | the rest of the app, ten seconds later than before (`RE`), with Explore as it was on 29 December | |
+| 90.9 | Your journey: the app's own sun, level by level | the names and scores of the levels |
+| 96 | 1, 2, 3, 4. What comes next? | |
+
+`score.py` counts with the picture: every piece is a semitone, and the count stops one note before the one you expect.
+
+Not in the app yet, and it has to be before the film goes out: `maths-dots`, the question about the average speed, the
+twenty-one cards of 29 December. Whether Einstein's name can stand in an advertisement is still to be checked.
+
 ## The cut with the cards kept on 28 December 2026 (102 s)
 
-That day the owner went through all 1,272 cards and kept 515; 29 of the cut below were among the thrown ones. This is the
+That day the owner went through all 1,272 cards and kept 515; 29 of the cut below were among the thrown ones. Commit 327263a82. This is the
 same film, second for second, with only cards he kept. The cut below is commit 3edc77143, whole, if he wants it back.
 
 The five that turn over (`HERO`) are new, and the words beside each do what its card does: "Erase everything." is rubbed
