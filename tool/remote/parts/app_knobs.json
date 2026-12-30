@@ -242,6 +242,7 @@
   "card.waits": {"type": "count", "default": 1, "min": 0, "max": 1},
   "continue.courses": {"type": "count", "default": 1, "min": 0, "max": 3},
   "card.retryEvery": {"type": "count", "default": 4, "min": 2, "max": 60},
+  "card.patience": {"type": "count", "default": 6, "min": 3, "max": 30},
   "pages.daysAhead": {"type": "count", "default": 3, "min": 0, "max": 7},
   "skills.shelfWhole": {"type": "count", "default": 0, "min": 0, "max": 1},
   "done.wordsQuestion": {"type": "count", "default": 24, "min": 16, "max": 34, "retired": true},

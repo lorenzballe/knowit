@@ -21,6 +21,7 @@ import 'package:astuto/paths/paths.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/theme.dart';
+import 'package:astuto/widgets/ui.dart' show BackCircle;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -191,8 +192,8 @@ void main() {
     expect(shelf().first, shelfCourses(mine: app.pickedTopics).first);
   });
 
-  testWidgets('from a dozen they stand by subject, a row each; "See all" and '
-      'the subjects over them leave one alone, from its first', (tester) async {
+  testWidgets('from a dozen they stand by subject, a row each; "See all" '
+      'opens one alone, and the way back is to its row', (tester) async {
     final AppState app = courseReader = await readyApp();
     expect(kCourses.length, greaterThanOrEqualTo(kCoursesBySubject.value));
     await _pump(tester, MiniCoursesScreen(app: app));
@@ -212,9 +213,9 @@ void main() {
     await tester.ensureVisible(_key('courses-all-of-History'));
     await tester.pump();
     await tester.tap(_key('courses-all-of-History'));
-    await _wait(tester, 4);
-    expect(_key('courses-of-History'), findsNothing);
-    expect(find.byType(SubjectChips).hitTestable(), findsOneWidget);
+    await _wait(tester);
+    expect(find.byType(MiniCoursesScreen), findsOneWidget);
+    expect(find.byType(SubjectChips), findsNothing, reason: 'one subject');
     for (int n = 1; n <= 2; n++) {
       expect(_key('course-history-$n'), findsOneWidget, reason: '$n');
     }
@@ -224,38 +225,38 @@ void main() {
       scrollable: list.first,
     );
     expect(_key('course-history-4'), findsOneWidget);
+
+    // And back, to the very row it was opened from.
+    await tester.tap(find.byType(BackCircle).hitTestable());
+    await _wait(tester);
+    expect(_key('courses-all-of-History').hitTestable(), findsOneWidget);
   });
 
-  testWidgets('the subject picked from its row lights over them in sight, '
-      'though its name was past the edge', (tester) async {
+  testWidgets('a subject picked at the edge of the row comes whole into '
+      'sight, and its courses from the first', (tester) async {
     final AppState app = courseReader = await readyApp();
     await _pump(tester, MiniCoursesScreen(app: app));
-    final Finder list = find.descendant(
-      of: _key('mini-courses-all'),
-      matching: find.byType(Scrollable),
+    final double edge =
+        tester.view.physicalSize.width / tester.view.devicePixelRatio;
+    Rect at(String name) =>
+        tester.getRect(find.byKey(ValueKey('library-subject-$name')));
+    final String cut = (courseShelf(app, every: true).cast<Course>())
+        .map((c) => c.subject.name)
+        .toSet()
+        .firstWhere((name) => at(name).left > edge);
+    // Carried in until only its first letters show, and touched there.
+    await tester.drag(
+      find.byType(SubjectChips),
+      Offset(edge - 70 - at(cut).left, 0),
     );
-    // The last of the rows: its chip is the last of the chips.
-    final String last = (courseShelf(
-      app,
-      every: true,
-    ).cast<Course>()).map((c) => c.subject.name).toSet().last;
-    expect(
-      find.byKey(ValueKey('library-subject-$last')).hitTestable(),
-      findsNothing,
-    );
-    await tester.scrollUntilVisible(
-      _key('courses-all-of-$last'),
-      300,
-      scrollable: list.first,
-    );
-    await tester.ensureVisible(_key('courses-all-of-$last'));
-    await tester.pump();
-    await tester.tap(_key('courses-all-of-$last'));
-    await _wait(tester, 6);
-    expect(
-      find.byKey(ValueKey('library-subject-$last')).hitTestable(),
-      findsOneWidget,
-    );
+    await _wait(tester);
+    expect(at(cut).right, greaterThan(edge));
+    await tester.tapAt(at(cut).centerLeft + const Offset(14, 0));
+    await _wait(tester);
+    expect(at(cut).left, greaterThan(0));
+    expect(at(cut).right, lessThan(edge));
+    expect(find.byType(CourseWide), findsWidgets);
+    expect(_key('courses-of-$cut'), findsNothing);
   });
 
   testWidgets('fewer than a dozen stand one after the other, as they did', (

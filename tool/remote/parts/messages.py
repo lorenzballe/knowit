@@ -33,7 +33,7 @@ from functools import lru_cache
 from urllib.parse import urlparse
 
 from parts import kit
-from parts.app import check_audience
+from parts.app import check_audience, our_picture
 from parts.explore import bank, subjects
 
 KEYS = ("id", "place", "style", "subject", "kicker", "title", "body", "button", "action",
@@ -47,7 +47,8 @@ POINT = {"title": 60, "line": 120}
 ONLY = {"later": "window", "points": "window", "picture": "window", "page": "page"}
 # The parts of an audience a build before these cannot read, and so lets
 # nobody in by: what keeps such a build from showing the braces themselves.
-SINCE = ("gift", "lapsed", "freeLeft", "doneToday", "doneDays", "streak", "read")
+SINCE = ("gift", "lapsed", "freeLeft", "doneToday", "doneDays", "streak", "read",
+         "joinedFrom", "joinedBefore")
 _NAMED = re.compile(r"\{([^{}]*)\}")
 # A banner's room: a title and a line in two lines each.
 BANNER = {"title": 70, "body": 120}
@@ -279,9 +280,7 @@ def check(doc) -> list[str]:
                     problems += kit.words(point.get("title"), f"{w}.points[{n}].title", POINT["title"])
                     problems += kit.words(point.get("line"), f"{w}.points[{n}].line", POINT["line"], required=False)
         if "picture" in m:
-            u = urlparse(m["picture"]) if isinstance(m["picture"], str) else None
-            if u is None or u.scheme != "https" or u.netloc not in (HOST, f"www.{HOST}"):
-                problems.append(f"{w}.picture: is a picture of our own site, https://{HOST}/…")
+            problems += our_picture(m["picture"], f"{w}.picture")
         problems += _values(m, w)
         if "button" in m and "action" not in m:
             problems.append(f"{w}.button: a button needs an action to open")

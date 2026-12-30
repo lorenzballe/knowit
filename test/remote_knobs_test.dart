@@ -410,6 +410,7 @@ final List<Object> _declared = [
   kResumeDays,
   kCourseDecks,
   WebCardPage.retryEvery,
+  WebCardPage.patienceSeconds,
   WebCardPage.waits,
   kContinueCourses,
   AppState.pagesDaysAhead,

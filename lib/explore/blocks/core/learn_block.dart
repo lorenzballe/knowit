@@ -988,7 +988,8 @@ class _MiniCoursesScreenState extends State<MiniCoursesScreen> {
   }
 
   /// The courses of the subject [name] in one row, under its name: the way
-  /// to them alone beside it, where there are more than one.
+  /// to them alone beside it, where there are more than one. They open on a
+  /// page of their own, so the way back leads here, to the same row.
   Widget _row(BuildContext context, String name, List<Course> own) {
     final l = context.l10n;
     return Pad(
@@ -1001,7 +1002,7 @@ class _MiniCoursesScreenState extends State<MiniCoursesScreen> {
             : ShelfLink(
                 key: ValueKey('courses-all-of-$name'),
                 label: l.learnSeeAll,
-                onTap: () => _pick(name),
+                onTap: () => openMiniCourses(context, app, subject: name),
               ),
         child: _WideCourses(
           courses: own,

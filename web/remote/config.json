@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "hash": "6ed855362376611d",
+ "hash": "3d340fc174527f30",
  "app": {
   "gate": null,
   "flags": {
@@ -4240,7 +4240,7 @@
   ]
  },
  "messages": {
-  "_": "On Sundays, under the finished day, a reader on Astute+ with a week behind them is told that the week's note is there to ask for: it is written in Your journey, by Claude, only when asked. Take it down (null) if app.json's cardAi goes off.",
+  "_": "On Sundays, under the finished day, a reader on Astute+ with a week behind them is told that the week's note is there to ask for: it is written in Your journey, by Claude, only when asked. Take it down (null) if app.json's cardAi goes off. paths-do: what is new, said once over the app as it is opened, only to who had it before joinedBefore (put there the day after the build came out) and only by the builds that know the place `open`; take it off once a month has passed. gift-line: three days before the reader's gift ends, under the finished day, once; its last two days the app says by itself.",
   "messages": [
    {
     "id": "sunday-note",
@@ -4288,6 +4288,193 @@
      "minDays": 6
     },
     "dismissible": false
+   },
+   {
+    "id": "paths-do",
+    "place": "open",
+    "style": "window",
+    "subject": "psychology",
+    "picture": "https://astutetheapp.com/remote/pictures/paths-do.webp",
+    "kicker": {
+     "en": "New in paths",
+     "it": "Novità nei percorsi",
+     "de": "Neu auf den Wegen",
+     "es": "Nuevo en los caminos",
+     "fr": "Du nouveau sur les chemins",
+     "ja": "道のりに新しいこと",
+     "ko": "길에 새로 생긴 것",
+     "nl": "Nieuw op de paden",
+     "pl": "Nowość na ścieżkach",
+     "pt": "Novo nos caminhos",
+     "ru": "Новое на путях",
+     "tr": "Yollarda yeni",
+     "zh": "路径上新"
+    },
+    "title": {
+     "en": "Paths are not only cards any more",
+     "it": "I percorsi non sono più solo carte",
+     "de": "Wege bestehen nicht mehr nur aus Karten",
+     "es": "Los caminos ya no son solo cartas",
+     "fr": "Les chemins ne sont plus faits que de cartes",
+     "ja": "道のりは、カードだけではなくなりました",
+     "ko": "이제 길에는 카드만 있지 않아요",
+     "nl": "Paden zijn niet langer alleen kaarten",
+     "pl": "Ścieżki to już nie tylko karty",
+     "pt": "Os caminhos já não são só cartas",
+     "ru": "В путях теперь не только карточки",
+     "tr": "Yollar artık yalnızca kartlardan oluşmuyor",
+     "zh": "路径里不再只有卡片"
+    },
+    "points": [
+     {
+      "title": {
+       "en": "Short lessons",
+       "it": "Lezioni brevi",
+       "de": "Kurze Lektionen",
+       "es": "Lecciones cortas",
+       "fr": "Des leçons courtes",
+       "ja": "短いレッスン",
+       "ko": "짧은 레슨",
+       "nl": "Korte lessen",
+       "pl": "Krótkie lekcje",
+       "pt": "Lições curtas",
+       "ru": "Короткие уроки",
+       "tr": "Kısa dersler",
+       "zh": "短课"
+      },
+      "line": {
+       "en": "Five pages, two minutes, one idea you keep.",
+       "it": "Cinque pagine, due minuti, un’idea che resta.",
+       "de": "Fünf Seiten, zwei Minuten, eine Idee, die bleibt.",
+       "es": "Cinco páginas, dos minutos, una idea que se queda.",
+       "fr": "Cinq pages, deux minutes, une idée qui reste.",
+       "ja": "5ページ、2分、心に残る考えをひとつ。",
+       "ko": "다섯 쪽, 2분, 오래 남는 생각 하나.",
+       "nl": "Vijf pagina’s, twee minuten, één idee dat blijft.",
+       "pl": "Pięć stron, dwie minuty, jedna myśl, która zostaje.",
+       "pt": "Cinco páginas, dois minutos, uma ideia que fica.",
+       "ru": "Пять страниц, две минуты, одна мысль, которая останется.",
+       "tr": "Beş sayfa, iki dakika, aklında kalan tek bir fikir.",
+       "zh": "五页，两分钟，留下一个想法。"
+      }
+     },
+     {
+      "title": {
+       "en": "Things to do",
+       "it": "Cose da fare",
+       "de": "Dinge zum Mitmachen",
+       "es": "Cosas que hacer",
+       "fr": "Des choses à faire",
+       "ja": "手を動かすこと",
+       "ko": "직접 해보기",
+       "nl": "Dingen om te doen",
+       "pl": "Rzeczy do zrobienia",
+       "pt": "Coisas para fazer",
+       "ru": "Задания",
+       "tr": "Yapılacak şeyler",
+       "zh": "动手试试"
+      },
+      "line": {
+       "en": "Spot the tricks in an ad, put a story in order, say where you stand.",
+       "it": "Trova i trucchi in una pubblicità, metti in ordine una storia, di’ da che parte stai.",
+       "de": "Finde die Tricks in einer Anzeige, bring eine Geschichte in Ordnung, sag, wo du stehst.",
+       "es": "Encuentra los trucos de un anuncio, pon en orden una historia, di de qué lado estás.",
+       "fr": "Repère les ficelles d’une pub, remets une histoire dans l’ordre, dis de quel côté tu es.",
+       "ja": "広告の仕掛けを見つけ、物語を順に並べ、自分の立場を決める。",
+       "ko": "광고 속 속임수를 찾고, 이야기를 순서대로 놓고, 내 입장을 정해요.",
+       "nl": "Vind de trucs in een advertentie, zet een verhaal op volgorde, zeg waar je staat.",
+       "pl": "Znajdź sztuczki w reklamie, ułóż historię po kolei, powiedz, po której jesteś stronie.",
+       "pt": "Descobre os truques de um anúncio, põe uma história por ordem, diz de que lado estás.",
+       "ru": "Найди уловки в рекламе, расставь события по порядку, скажи, на чьей ты стороне.",
+       "tr": "Bir reklamdaki hileleri bul, bir hikâyeyi sıraya koy, hangi tarafta olduğunu söyle.",
+       "zh": "找出广告里的把戏，把故事按顺序排好，说说你站哪一边。"
+      }
+     }
+    ],
+    "button": {
+     "en": "See the paths",
+     "it": "Guarda i percorsi",
+     "de": "Wege ansehen",
+     "es": "Ver los caminos",
+     "fr": "Voir les chemins",
+     "ja": "道のりを見る",
+     "ko": "길 보기",
+     "nl": "Bekijk de paden",
+     "pl": "Zobacz ścieżki",
+     "pt": "Ver os caminhos",
+     "ru": "Смотреть пути",
+     "tr": "Yolları gör",
+     "zh": "查看路径"
+    },
+    "later": {
+     "en": "Later",
+     "it": "Dopo",
+     "de": "Später",
+     "es": "Luego",
+     "fr": "Plus tard",
+     "ja": "あとで",
+     "ko": "나중에",
+     "nl": "Later",
+     "pl": "Później",
+     "pt": "Mais tarde",
+     "ru": "Позже",
+     "tr": "Sonra",
+     "zh": "以后再说"
+    },
+    "action": {
+     "open": "paths"
+    },
+    "audience": {
+     "joinedBefore": "2027-01-10",
+     "minDays": 3
+    },
+    "times": 1,
+    "priority": 10
+   },
+   {
+    "id": "gift-line",
+    "place": "today",
+    "style": "banner",
+    "title": {
+     "en": "Everything is open until {until}",
+     "it": "Tutto aperto fino al {until}",
+     "de": "Alles offen bis zum {until}",
+     "es": "Todo abierto hasta el {until}",
+     "fr": "Tout est ouvert jusqu’au {until}",
+     "ja": "{until}まで、すべて使えます",
+     "ko": "{until}까지 모두 열려 있어요",
+     "nl": "Alles open tot en met {until}",
+     "pl": "Wszystko otwarte do {until}",
+     "pt": "Tudo aberto até {until}",
+     "ru": "Всё открыто до {until}",
+     "tr": "{until} gününe kadar her şey açık",
+     "zh": "全部开放至{until}"
+    },
+    "body": {
+     "en": "With Astute+ it stays that way.",
+     "it": "Con Astute+ resta così.",
+     "de": "Mit Astute+ bleibt es so.",
+     "es": "Con Astute+ sigue así.",
+     "fr": "Avec Astute+, ça le reste.",
+     "ja": "Astute+なら、そのあともずっと。",
+     "ko": "Astute+라면 그 뒤에도 그대로예요.",
+     "nl": "Met Astute+ blijft dat zo.",
+     "pl": "Z Astute+ tak zostanie.",
+     "pt": "Com o Astute+, continua assim.",
+     "ru": "С Astute+ так и останется.",
+     "tr": "Astute+ ile hep böyle kalır.",
+     "zh": "有了 Astute+，之后也一样。"
+    },
+    "action": {
+     "open": "paywall"
+    },
+    "audience": {
+     "gift": true,
+     "freeLeft": [
+      3,
+      3
+     ]
+    }
    }
   ]
  },

@@ -72,7 +72,7 @@ class GateTest(unittest.TestCase):
             "suggestBuild": {"ios": 9}, "again": 5, "times": 2,
             "title": {"soft": {"en": "Astute 1.1 is here"}},
             "news": [line, {"title": {"en": "Questions that settle later"}}],
-            "picture": "https://astutetheapp.com/remote/news/one.jpg",
+            "picture": "https://astutetheapp.com/remote/pictures/paths-do.webp",
         }
         self.assertEqual(problems({"gate": good}), [])
         self.assertTrue(problems({"gate": {**good, "news": [line] * 4}}), "a fourth line has no room")
@@ -184,6 +184,21 @@ class AudienceTest(unittest.TestCase):
     def test_a_rule_nobody_is_in(self):
         self.assertTrue(app.check_audience({"minBuild": 9, "maxBuild": 3}, "a"))
         self.assertTrue(app.check_audience({"from": "2026-11-02", "until": "2026-11-01"}, "a"))
+        self.assertTrue(app.check_audience({"joinedFrom": "2027-01-10", "joinedBefore": "2027-01-10"}, "a"))
+
+    def test_when_the_reader_joined(self):
+        self.assertEqual(app.check_audience({"joinedFrom": "2026-12-01", "joinedBefore": "2027-01-10"}, "a"), [])
+        self.assertTrue(app.check_audience({"joinedBefore": 20270110}, "a"))
+
+    def test_a_window_s_picture_is_on_the_site(self):
+        ours = "https://astutetheapp.com/remote/pictures/"
+        self.assertEqual(app.our_picture(ours + "paths-do.webp", "p"), [])
+        for bad in (ours + "not-there.webp", ours + "../config.json", "https://example.com/a.webp",
+                    "http://astutetheapp.com/remote/pictures/paths-do.webp", 3,
+                    # The document itself is there, but no window waits for it.
+                    "https://astutetheapp.com/remote/config.json"):
+            with self.subTest(bad=bad):
+                self.assertTrue(app.our_picture(bad, "p"))
 
     def test_nested_rules_are_read_too(self):
         said = app.check_audience({"any": [{"plus": True}, {"stars": 5}]}, "x")

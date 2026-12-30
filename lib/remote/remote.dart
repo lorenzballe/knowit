@@ -388,6 +388,9 @@ class Remote {
 /// * `trial`: true for a reader whose Astute+ is a trial or a gift, false
 ///   for everybody else
 /// * `minDays`, `maxDays`: days since the install, inclusive
+/// * `joinedFrom`, `joinedBefore`: the app first opened on this phone on that
+///   day or after, or before it: `2027-01-10`. What is new is said to who
+///   had the app before it, never to who has only just found it
 /// * `from`, `until`: date keys, `2026-10-20`, inclusive, on the phone's
 ///   calendar
 /// * `weekdays`: `[1, 7]`, Monday is 1
@@ -451,6 +454,12 @@ abstract final class Audience {
         return value is num && at.daysSinceInstall >= value;
       case 'maxDays':
         return value is num && at.daysSinceInstall <= value;
+      case 'joinedFrom':
+        final String? day = _day(value);
+        return day != null && _joined(at).compareTo(day) >= 0;
+      case 'joinedBefore':
+        final String? day = _day(value);
+        return day != null && _joined(at).compareTo(day) < 0;
       case 'from':
         final String? day = _day(value);
         return day != null && _key(at.now).compareTo(day) >= 0;
@@ -490,6 +499,11 @@ abstract final class Audience {
     [final num least, final num most] => n >= least && n <= most,
     _ => false,
   };
+
+  /// The day the app was first opened on this phone.
+  static String _joined(RemoteContext at) => _key(
+    DateTime(at.now.year, at.now.month, at.now.day - at.daysSinceInstall),
+  );
 
   static String? _day(Object? value) =>
       value is String && RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(value)

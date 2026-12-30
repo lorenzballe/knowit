@@ -95,14 +95,16 @@ know makes the rule false.
 | `doneToday` | `true`: the day's five are finished; `false`: not yet |
 | `doneDays`, `streak`, `read` | days finished in the last thirty, the streak, the cards read: at least `7`, or `[7, 14]` |
 | `minDays`, `maxDays` | days since the install are in range, inclusive |
+| `joinedFrom`, `joinedBefore` | the app was first opened on this phone on that day or after; before that day: `2027-01-10`. What is new is said to who had the app before it (`joinedBefore`: the day after the build came out), never to who has only just found it |
 | `from`, `until` | today, on the phone's calendar, is in range: `2026-10-20` |
 | `weekdays` | today is listed; Monday is 1, Sunday 7 |
 | `hours` | the hour is in `[from, to)`; `[22, 3]` runs across midnight |
 | `rollout` | the phone is in the first n% (0–100), split by `salt` or the thing's own name |
 | `all`, `any`, `not` | lists of rules, and one rule negated |
 
-The seven from `gift` on are read by builds from January 2027; an older one does
-not know them, and so leaves out what carries them.
+The seven from `gift` on, and `joinedFrom` and `joinedBefore`, are read by builds
+from January 2027; an older one does not know them, and so leaves out what
+carries them.
 
 Experiments: `Audience.variantOf(name, variants, weights)` gives each phone
 one variant, the same every time.
@@ -159,7 +161,11 @@ which no `minBuild` lets in and no gate sends to the store.
   the server's own title for a screen (`hard`, `soft`, `pause`; 60), and
   `picture` puts a picture from our own site across the top in place of the
   fan of cards (3 wide to 2 tall, about 1200 points; the window opens without
-  it when it does not come in four seconds).
+  it when it does not come in four seconds). Such a picture goes in
+  `web/remote/pictures/`, 400 KB at the most, and is named
+  `https://astutetheapp.com/remote/pictures/<name>.webp`; the checker looks
+  that it is there. A changed picture takes another name, or phones keep the
+  old one.
 - **Pause** — `{"on": true, "audience": {…}}`: a full screen, "Astute is
   taking a short break", for an emergency the app cannot ride out (a backend
   that is down, a release that does damage), with Try again, which asks the
@@ -421,6 +427,7 @@ The knobs this build reads:
 | `card.waits` | number | 1 | 0 to 1 | 1: a card whose drawing is on its way shows its shapes, and with no signal says "No connection" and asks again; 0: the question alone | `WebCardPage.waits` (lib/widgets/web/web_card_page.dart) |
 | `continue.courses` | number | 1 | 0 to 3 | courses under way shown in Continue; 0 leaves them on the Courses shelf | `kContinueCourses` (lib/explore/blocks/core/continue_block.dart) |
 | `card.retryEvery` | number | 4 | 2 to 60 | how often a card whose drawing could not be fetched looks for the signal again, in seconds | `WebCardPage.retryEvery` (lib/widgets/web/web_card_page.dart) |
+| `card.patience` | number | 6 | 3 to 30 | how long a card waits for its drawing before the app sets the question itself, to read and to turn, in seconds; a drawing that comes later still takes its place, until the card is turned | `WebCardPage.patienceSeconds` (lib/widgets/web/web_card_page.dart) |
 | `pages.daysAhead` | number | 3 | 0 to 7 | how many days after today have their cards' drawings put on the phone before they come | `AppState.pagesDaysAhead` (lib/state/app_state.dart) |
 | `skills.shelfWhole` | number | 0 | 0 to 1 | 0: a skill's shelf in Explore is its cards alone; 1: its books and courses under them too | `kSkillShelfWhole` (lib/explore/blocks/core/learn_for_block.dart) |
 | `done.sideBand` | number | 4 | 0 to 30 | on a risen card of the finished day, the widest band of empty ground (points) the tall picture may leave either side of itself; past it the card shows the picture that fills it from side to side, with the spare room at its foot. 0: always the full-width picture; 30: the tall picture as before | `lib/screens/today_done_view.dart` |

@@ -33,6 +33,7 @@ import datetime
 import json
 import re
 from pathlib import Path
+from urllib.parse import urlparse
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent.parent
@@ -64,14 +65,14 @@ TITLE_MAX = 60
 NEWS_MAX = 3
 NEWS_TITLE_MAX = 60
 NEWS_LINE_MAX = 120
-
-# The only host a picture of the gate's may come from: our own site.
-OWN_SITE = ("https://astutetheapp.com/", "https://www.astutetheapp.com/")
+# And the picture at its head, in bytes.
+PICTURE_MOST = 400_000
 
 AUDIENCE_KEYS = (
     "platforms", "minBuild", "maxBuild", "languages", "plus", "trial", "minDays", "maxDays",
     "from", "until", "weekdays", "hours", "rollout", "salt", "all", "any", "not",
     "gift", "lapsed", "doneToday", "freeLeft", "doneDays", "streak", "read",
+    "joinedFrom", "joinedBefore",
 )
 # What the app counts of its reader, and the most each can be: at least so
 # many, `3`, or from so many to so many, `[3, 7]`.
@@ -132,6 +133,24 @@ def _day(value) -> datetime.date | None:
         return None
 
 
+def our_picture(value, where: str) -> list[str]:
+    """The problems with a picture a window shows at its head: one of our own
+    site's, that is there, and small enough to come before the window does
+    (four seconds at the most, PictureScene.ready). The deploy puts web/ and
+    site/ at the site's root (.github/workflows/deploy.yml)."""
+    u = urlparse(value) if isinstance(value, str) else None
+    if u is None or u.scheme != "https" or u.netloc not in ("astutetheapp.com", "www.astutetheapp.com"):
+        return [f"{where}: is a picture of our own site, https://astutetheapp.com/…"]
+    path = u.path.lstrip("/")
+    found = [f for f in (ROOT / "web" / path, ROOT / "site" / path) if path and ".." not in path and f.is_file()]
+    if not found:
+        return [f"{where}: /{path} is not on the site; put it in web/remote/pictures/, "
+                "and name it https://astutetheapp.com/remote/pictures/…"]
+    if found[0].stat().st_size > PICTURE_MOST:
+        return [f"{where}: /{path} weighs {found[0].stat().st_size // 1000} KB, {PICTURE_MOST // 1000} at the most"]
+    return []
+
+
 def check_audience(rule, where: str) -> list[str]:
     """The problems with an audience: keys the app knows (Audience.allows in
     lib/remote/remote.dart), each holding what it asks for."""
@@ -166,7 +185,7 @@ def check_audience(rule, where: str) -> list[str]:
             ends = value if isinstance(value, list) else [value]
             if not 1 <= len(ends) <= 2 or any(not _whole(n) or not 0 <= n <= COUNTED[key] for n in ends) or ends != sorted(ends):
                 problems.append(f"{at}: is the least there are, or [the least, the most], 0 to {COUNTED[key]}")
-        elif key in ("from", "until"):
+        elif key in ("from", "until", "joinedFrom", "joinedBefore"):
             if _day(value) is None:
                 problems.append(f"{at}: is a date, like \"2026-10-20\"")
         elif key == "weekdays":
@@ -200,6 +219,9 @@ def check_audience(rule, where: str) -> list[str]:
     start, end = _day(rule.get("from")), _day(rule.get("until"))
     if start and end and start > end:
         problems.append(f"{where}: from {rule['from']} is after until {rule['until']}, so nobody is in it")
+    first, before = _day(rule.get("joinedFrom")), _day(rule.get("joinedBefore"))
+    if first and before and first >= before:
+        problems.append(f"{where}: joinedFrom {rule['joinedFrom']} is not before joinedBefore {rule['joinedBefore']}, so nobody is in it")
     return problems
 
 
@@ -298,9 +320,7 @@ def check_gate(gate) -> list[str]:
                 if "line" in point:
                     _by_language(point["line"], f"{where}.line", NEWS_LINE_MAX, problems, english=True)
     if "picture" in gate:
-        picture = gate["picture"]
-        if not isinstance(picture, str) or not picture.startswith(OWN_SITE):
-            problems.append(f"gate.picture: is a picture on our own site ({OWN_SITE[0]}…)")
+        problems += our_picture(gate["picture"], "gate.picture")
     return problems
 
 
