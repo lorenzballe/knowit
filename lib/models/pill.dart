@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import '../data/topics.dart' show DayGround;
+
+import '../data/topics.dart' show DayGround, TopicStyle, changedTopic;
+
 import 'package:intl/intl.dart' show NumberFormat;
 
 import 'diagram.dart';
@@ -822,10 +824,19 @@ class Pill {
 
   /// The card's colour and what is written on it, as the ground the app is
   /// on wants them ([DayGround]). A card drawn by its own page keeps the
-  /// colour its page is painted in.
-  Color get color => web != null ? _color : DayGround.colour(_color);
-  Color get ink => web != null ? _ink : DayGround.ink(_color, _ink);
-  final Color tint;
+  /// colour its page is painted in. Where the server says another for its
+  /// subject ([changedTopic]) that is the card's, its page's too, unless it
+  /// wears a colour of its own ([withColours]).
+  Color get color =>
+      _said?.color ?? (web != null ? _color : DayGround.colour(_color));
+  Color get ink =>
+      _said?.ink ?? (web != null ? _ink : DayGround.ink(_color, _ink));
+  Color get tint => _said?.tint ?? _tint;
+  final Color _tint;
+  TopicStyle? get _said => _own ? null : changedTopic(topic);
+
+  /// Whether its colours are its own and not its subject's.
+  final bool _own;
   final String question;
   final String answer;
   final String barMove;
@@ -1011,7 +1022,7 @@ class Pill {
     required this.topic,
     required Color color,
     required Color ink,
-    required this.tint,
+    required Color tint,
     required this.question,
     required this.answer,
     required this.barMove,
@@ -1060,7 +1071,10 @@ class Pill {
     this.expires = '',
     this.signal,
     this.score,
-  }) : _color = color,
+    bool own = false,
+  }) : _own = own,
+       _tint = tint,
+       _color = color,
        _ink = ink;
 
   /// Whether a news card's last day ([expires]) is before [day].
@@ -1080,6 +1094,7 @@ class Pill {
       Pill(
         id: id,
         topic: topic,
+        own: true,
         color: color,
         ink: ink,
         tint: tint ?? this.tint,

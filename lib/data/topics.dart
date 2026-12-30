@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../remote/style.dart';
+
 /// The ground the app is drawn on, said once by its frame (lib/main.dart):
 /// true on the day paper, false on the night black.
 ///
@@ -22,6 +24,9 @@ class TopicStyle {
   final Color _color;
   final Color _ink;
   final Color tint;
+
+  /// The colour as it is written, whatever the ground.
+  Color get written => _color;
 
   Color get color => DayGround.colour(_color);
   Color get ink => DayGround.ink(_color, _ink);
@@ -105,7 +110,47 @@ TopicStyle _topic(String name, Color colour) => TopicStyle(
   tint: tintOf(colour),
 );
 
-final Map<String, TopicStyle> kTopics = {
+/// The subjects, each in its colour: the build's, and over them whatever the
+/// server says of any (`style.subjects`, lib/remote/style.dart).
+Map<String, TopicStyle> get kTopics {
+  final AppStyle style = AppStyle.now;
+  if (!identical(style, _dressedBy)) {
+    _dressedBy = style;
+    _dressed = style.subjects.isEmpty
+        ? kBuiltTopics
+        : {
+            for (final MapEntry(:key, :value) in kBuiltTopics.entries)
+              key: switch (style.subjects[key]) {
+                SubjectStyle(:final colour, :final ink)
+                    when colour != null || ink != null =>
+                  TopicStyle(
+                    name: value.name,
+                    color: colour ?? value._color,
+                    ink: ink ?? (colour == null ? value._ink : inkOn(colour)),
+                    tint: colour == null ? value.tint : tintOf(colour),
+                  ),
+                _ => value,
+              },
+          };
+  }
+  return _dressed;
+}
+
+/// The subject named [name] as the server has changed it, or null where it is
+/// as built: what a card asks before it wears the colours it was read with.
+TopicStyle? changedTopic(String name) {
+  if (AppStyle.now.subjects.isEmpty) return null;
+  final String? key = topicKeyForName(name);
+  final TopicStyle? now = kTopics[key];
+  return identical(now, kBuiltTopics[key]) ? null : now;
+}
+
+AppStyle? _dressedBy;
+Map<String, TopicStyle> _dressed = kBuiltTopics;
+
+/// The subjects as built, whatever the server says: the colours the cards'
+/// pages have written in them (lib/widgets/web/web_card_page.dart).
+final Map<String, TopicStyle> kBuiltTopics = {
   'space': _topic('Space', kSpectrum[6]),
   'technology': _topic('Technology', kSpectrum[5]),
   'language': _topic('Language', kSpectrum[4]),
@@ -165,8 +210,15 @@ const Color kThinkingWhite = Color(0xFFF2F1EC);
 /// Thinking by day ([DayGround]).
 const Color kThinkingInk = Color(0xFF2B2B34);
 
-/// Display order used by the topic picker and the profile chips.
-const List<String> kTopicOrder = [
+/// Display order used by the topic picker and the profile chips: the
+/// server's (`style.order`), then whatever it leaves out, as built.
+List<String> get kTopicOrder {
+  final List<String> said = AppStyle.now.order;
+  if (said.isEmpty) return _order;
+  return {...said.where(_order.contains), ..._order}.toList();
+}
+
+const List<String> _order = [
   'thinking',
   'science',
   'maths',

@@ -112,7 +112,7 @@ final Map<String, List<Pill>> _pills = {};
 List<Pill> videoPills(String language) =>
     _pills[language] ??= List.unmodifiable([
       for (final VideoCard card in kVideoCards)
-        if (kTopics[card.subject] case final TopicStyle style)
+        if (kBuiltTopics[card.subject] case final TopicStyle style)
           Pill(
             id: card.id,
             topic: style.name,

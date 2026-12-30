@@ -1,3 +1,6 @@
+import '../remote/style.dart';
+import 'topics.dart' show kBuiltTopics;
+
 /// The subjects' own marks, from the design file's app screens (the
 /// corrected set that replaced artboard 56: a ringed planet that reads as one,
 /// a clapperboard with its hinge, a knife beside the fork).
@@ -11,7 +14,30 @@
 /// never drew it one — but every card now carries its mark, and a card
 /// with a hole where the mark should be reads as a fault rather than as a
 /// choice. A bulb, on the same grid and at the same weight.
-const Map<String, String> kSubjectIcons = {
+///
+/// The server may say another for any of them (`style.subjects`,
+/// lib/remote/style.dart).
+Map<String, String> get kSubjectIcons {
+  final AppStyle style = AppStyle.now;
+  if (!identical(style, _dressedBy)) {
+    _dressedBy = style;
+    _dressed = {
+      ..._built,
+      for (final MapEntry(:key, :value) in style.subjects.entries)
+        if ((kBuiltTopics[key]?.name, value.mark) case (
+          final String name,
+          final String mark,
+        ))
+          name: mark,
+    };
+  }
+  return _dressed;
+}
+
+AppStyle? _dressedBy;
+Map<String, String> _dressed = _built;
+
+const Map<String, String> _built = {
   'Thinking': 'M9 18h6 M10 21h4 M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z',
   'Economics': 'M3 17l6-6 4 4 8-8 M15 7h6v6',
   'Sport': 'M7 4h10v4a5 5 0 0 1-10 0V4z M7 5H4.42v2a3 3 0 0 0 3 3 M17 5h2.58v2a3 3 0 0 1-3 3 M12 13v4 M9 20h6l-1-3h-4z',

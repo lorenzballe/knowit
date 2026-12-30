@@ -19,7 +19,13 @@ import '../liked_mark.dart';
 
 /// The colour a free card is drawn on: its page's own ground, or its
 /// subject's.
-Color groundOf(Pill pill) => pill.web?.ground ?? pill.color;
+Color groundOf(Pill pill) {
+  final Color? own = pill.web?.ground;
+  if (own == null) return pill.color;
+  return own == kBuiltTopics[topicKeyForName(pill.topic)]?.written
+      ? pill.color
+      : own;
+}
 
 /// Answers what a page says that only the app and the page need between
 /// them — a tap of the phone, a link to open, something broken — and says
@@ -237,9 +243,10 @@ class WebCardPage extends ChangeNotifier {
   /// The page in the card's own colour. A path's cards wear a shade of their
   /// subject's (lib/paths/path_steps.dart), which the kit is told as it is
   /// told the subject's; a page that writes that colour out by hand, to paint
-  /// over what its drawing hides, has the shade there too.
+  /// over what its drawing hides, has the shade there too. So has a subject
+  /// whose colour the server changed (lib/remote/style.dart).
   String _dyed(String page) {
-    final Color? own = kTopics[topicKeyForName(pill.topic)]?.color;
+    final Color? own = kBuiltTopics[topicKeyForName(pill.topic)]?.written;
     return own == null ? page : dyed(page, own, pill.color);
   }
 
