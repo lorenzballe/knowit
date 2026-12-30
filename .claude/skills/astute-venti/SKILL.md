@@ -61,7 +61,10 @@ cards thrown for the same reason, that reason becomes a rule there.
 **Subjects**: those short of cards first (`python3 tool/cards/stock.py --days 90`), at
 most three of one subject a day. **Ideas**: `tool/cards/venti/idee.json`, those with no
 `giorno`; add new ones as the owner's votes say which kinds are loved, and mark the
-used. Never a story the app already has: search the bank first.
+used. A second well: the first rounds of cards, `docs/cards/prototipi/giro-*.html`,
+fifty ideas most of which never entered the app; `ESEMPI.md` says which the owner
+liked, and two or three a day can come back, drawn again as these are. Never a story
+the app already has: search the bank first.
 
 **Facts before drawings.** Each card's story is read at two sources, one of them
 primary where there is one, and written in `FATTI.md` under its id: true or not, what

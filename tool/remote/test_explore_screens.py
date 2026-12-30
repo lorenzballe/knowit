@@ -44,7 +44,7 @@ class ScreensBlocksTest(unittest.TestCase):
 
     def test_the_subjects_and_languages_are_the_apps(self):
         topics = (ROOT / "lib" / "data" / "topics.dart").read_text(encoding="utf-8")
-        table = topics[topics.index("final Map<String, TopicStyle> kTopics"):topics.index("const List<Color> kLateSubjects")]
+        table = topics[topics.index("final Map<String, TopicStyle> kBuiltTopics"):topics.index("const List<Color> kLateSubjects")]
         self.assertEqual(screens.SUBJECTS, set(re.findall(r"^\s+'([a-z_]+)': ", table, re.M)))
         arbs = {p.stem[len("app_"):] for p in (ROOT / "lib" / "l10n").glob("app_*.arb")}
         self.assertEqual(screens.LANGUAGES, arbs)

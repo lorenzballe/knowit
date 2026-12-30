@@ -374,10 +374,10 @@ def subject_marks():
     and its colour are the page's to give (site.css, .mark), as the app gives
     them in subjectIconSvg()."""
     dart = SUBJECT_ICONS.read_text()
-    table = dart[dart.index('kSubjectIcons'):]
+    table = dart[dart.index('const Map<String, String> _built = {'):]
     table = table[:table.index('};')]
     marks = re.findall(r"'([^']+)':\s*'([^']+)'", table)
-    assert len(marks) >= 20, 'kSubjectIcons not where it was'
+    assert len(marks) >= 20, 'the built marks are not where they were'
     return ''.join(
         f'<symbol id="subject-{name.lower().replace(" ", "-")}" viewBox="0 0 24 24"><path d="{path}"/></symbol>'
         for name, path in marks)

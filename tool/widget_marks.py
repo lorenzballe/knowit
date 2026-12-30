@@ -40,7 +40,7 @@ STROKE = '1.9'
 def subjects() -> dict[str, str]:
     """The app's drawings, by the English name the bank files them under."""
     text = SOURCE.read_text(encoding='utf-8')
-    body = text[text.index('kSubjectIcons = {'):]
+    body = text[text.index('const Map<String, String> _built = {'):]
     body = body[:body.index('\n};')]
     found = re.findall(r"^  '([^']+)':\s*\n?\s*'([^']+)',", body, re.M)
     assert len(found) >= 20, f'only {len(found)} drawings read'
