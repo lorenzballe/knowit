@@ -54,6 +54,8 @@ sealed class PageMessage {
         return reaction == null ? null : PageReact(reaction);
       case 'flip':
         return const PageFlip();
+      case 'turn':
+        return const PageTurn();
       case 'tap':
         return const PageTap();
       case 'done':
@@ -194,6 +196,10 @@ class PageFlip extends PageMessage {
 
 /// A tap the page did nothing with: on a native card it turns the card
 /// over, and so it does here.
+class PageTurn extends PageMessage {
+  const PageTurn();
+}
+
 class PageTap extends PageMessage {
   const PageTap();
 }
@@ -451,6 +457,10 @@ class PageEnv {
   /// kit's row of percentages to stand aside and hand the card no number.
   final bool sure;
 
+  /// Whether the card turns over when its page answers
+  /// (lib/widgets/web/page_turn.dart).
+  final bool turns;
+
   /// How the foot of the card is set, being tried (lib/widgets/
   /// source_foot.dart): `line`, `stack` or `pill`; and Go deeper's name in
   /// the reader's language, to lead it. A kit that has the three draws the
@@ -502,6 +512,7 @@ class PageEnv {
     this.chip,
     this.past,
     this.sure = true,
+    this.turns = false,
     this.foot,
     this.deeper,
     this.why,
@@ -531,6 +542,7 @@ class PageEnv {
     chip: chip,
     past: past,
     sure: sure,
+    turns: turns,
     foot: foot,
     deeper: deeper,
     why: why,
@@ -568,6 +580,7 @@ class PageEnv {
     'note': note,
     'chip': chip,
     'sure': sure,
+    if (turns) 'turns': true,
     // How strongly a white card's small prints are set, as on a card in
     // words (quietInk).
     'small': kCardSmallPrint.value / 100,

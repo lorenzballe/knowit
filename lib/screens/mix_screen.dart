@@ -6,9 +6,19 @@ import '../widgets/fit_text.dart';
 import 'package:flutter/services.dart';
 
 import '../data/topics.dart' show inkOn;
+import '../remote/knobs.dart';
 
 import '../widgets/subject_icon.dart';
 import '../theme.dart';
+
+/// How much of its light a level throws round itself, of a hundred
+/// (`mix.glow`). None: the first run's have none either.
+const RemoteNumber kMixGlow = RemoteNumber(
+  'mix.glow',
+  fallback: 0,
+  min: 0,
+  max: 100,
+);
 
 /// One subject on the mix grid.
 class MixSubject {
@@ -144,11 +154,14 @@ class MixTile extends StatelessWidget {
                       ? p.surfaceRaised
                       : Color.lerp(p.surface, p.surfaceRaised, 0.55),
                   borderRadius: rounded(16),
-                  boxShadow: live
+                  boxShadow: live && kMixGlow.value > 0
                       ? [
                           BoxShadow(
                             color: subject.color.withValues(
-                              alpha: p.isDark ? 0.27 : 0.14,
+                              alpha:
+                                  (p.isDark ? 0.27 : 0.14) *
+                                  kMixGlow.value /
+                                  100,
                             ),
                             blurRadius: 22,
                           ),

@@ -8,6 +8,7 @@
 //   SHOTS=/some/folder flutter test tool/book_audio_shots.dart --update-goldens
 //
 // A camera, not a check: it lives outside test/ so CI never runs it.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -110,7 +111,7 @@ void main() {
   late SilentListenAudio audio;
   final String out = Platform.environment['SHOTS'] ?? 'tool/shots/books';
   final bool paper = Platform.environment['PAPER'] == '1';
-  const Locale locale = Locale('it');
+  final Locale locale = Locale(Platform.environment['TONGUE'] ?? 'it');
   const String weekly = 'the-structure-of-scientific-revolutions';
 
   setUpAll(() async {
@@ -245,6 +246,33 @@ void main() {
     showBookPlayer(tester.element(find.byType(BookScreen)), app, player);
     await _settle(tester, 14);
     await take(tester, '3-player');
+  });
+
+  testWidgets('the book\'s page while its voice is on the way', (tester) async {
+    _phone(tester);
+    final AppState app = await readyApp({'knowit.plus': true});
+    final Completer<BookAudioReply> late = Completer();
+    BookAudioClient.call = (book, part, {required date, required tz}) =>
+        late.future;
+    final CardBook book = bookOf(app, 'the-black-swan');
+    await tester.pumpWidget(
+      frame(app, BookScreen(app: app, book: book)),
+    );
+    await _settle(tester);
+    final BookPlayer player = BookPlayer(
+      book: book,
+      summary: BookSummaries.instance.inHand(
+        PillBank.summaryOf('the-black-swan')!,
+      )!,
+      date: dateKey(DateTime.now()),
+      tz: 60,
+      whole: true,
+    );
+    unawaited(BookPlayer.play(player));
+    await _settle(tester, 6);
+    await take(tester, '6-in-arrivo');
+    late.complete(BookAudioClip(url: Uri.parse('https://clips.test/a.mp3')));
+    await _settle(tester);
   });
 
   testWidgets('the small player over Explore', (tester) async {

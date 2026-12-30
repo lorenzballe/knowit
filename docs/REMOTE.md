@@ -424,6 +424,8 @@ The knobs this build reads:
 | `firstRun.skipsMost` | number | 5 | 1 to 10 | the most subjects the first run lets a reader skip | `AppState.kSkipsMost` (lib/state/app_state.dart) |
 | `courses.object` | number | 60 | 30 to 65 | how much of the height of a course's own page cover its object takes, in hundredths | `kCoursePageObject` (lib/courses/course_page.dart) |
 | `courses.line` | number | 46 | 30 to 70 | how wide the line at the foot of a course's page head is, in hundredths of it, where the head is a picture (`head`, docs/COURSES.md): what is drawn stands at its right | `kCoursePageLine` (lib/courses/course_page.dart) |
+| `card.turnMs` | number | 360 | 0 to 900 | how long a drawn card takes to turn over when it answers, and at a tap after, in milliseconds; 0: it does not turn, the answer comes in where the question is | `kCardTurnMs` (lib/widgets/web/page_turn.dart) |
+| `mix.glow` | number | 0 | 0 to 100 | how much light each level of Tune your mix throws round itself; 0: none, as in the first run | `kMixGlow` (lib/screens/mix_screen.dart) |
 | `card.waits` | number | 1 | 0 to 1 | 1: a card whose drawing is on its way shows its shapes, and with no signal says "No connection" and asks again; 0: the question alone | `WebCardPage.waits` (lib/widgets/web/web_card_page.dart) |
 | `continue.courses` | number | 1 | 0 to 3 | courses under way shown in Continue; 0 leaves them on the Courses shelf | `kContinueCourses` (lib/explore/blocks/core/continue_block.dart) |
 | `card.retryEvery` | number | 4 | 2 to 60 | how often a card whose drawing could not be fetched looks for the signal again, in seconds | `WebCardPage.retryEvery` (lib/widgets/web/web_card_page.dart) |
@@ -646,6 +648,7 @@ The knobs this build reads:
 | `act.tile` | number | 19 | 14 to 26 | how large the words of its tiles are at the most | `kActTile` (same file) |
 | `act.foot` | number | 96 | 64 to 160 | how tall its foot stands, in points | `kActFoot` (same file) |
 | `act.read` | number | 24 | 16 to 30 | how large the lines of a short read are at the most | `kActRead` (lib/paths/play/read_play.dart) |
+| `act.readAt` | number | 42 | 0 to 100 | where the words of a page of a short read stand, headline and lines together: 0 at the top, 100 at the foot | `kActReadAt` (lib/paths/play/read_play.dart) |
 | `act.readTitle` | number | 70 | 32 to 96 | how large the headline of a page of it is at the most | `kActReadTitle` (same file) |
 | `act.talk` | number | 42 | 24 to 60 | how large what the other person says in a talk can be set | `kActTalk` (lib/paths/play/talk_play.dart) |
 | `push.firstAsk` | experiment | `cameBack` | `cameBack`, `firstDay` | whether the reminder sheet comes at the end of the very first finished day, or waits for a reader who came back | `AppState.shouldAskForPush` |

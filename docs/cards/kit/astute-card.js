@@ -16,7 +16,8 @@ const Kit = (() => {
   // frame, out of sight, and runs only if the card has not started one of its own.
   const show = id => {
     const e = $(id); if (!e.classList.contains('gone')) return; e.classList.remove('gone');
-    if (!has() || calm()) return;
+    // On a card the app turns over, what comes with the answer is there when the back is: nothing fades in on it.
+    if (!has() || calm() || (turns() && id === 'keep')) return;
     e.style.visibility = 'hidden';
     requestAnimationFrame(() => {
       e.style.visibility = '';
@@ -419,6 +420,61 @@ const Kit = (() => {
   }
   const footSoon = () => { if (footQueued) return; footQueued = true; nativeFrame(() => { footQueued = false; fitFoot(); }); };
 
+  // The turn. Most cards answer on the face they ask on: the line to keep comes out (.keep loses .gone), or the
+  // back takes the front's place (.turn.over). An app that turns a page's card (env.turns) turns it then, as it turns
+  // a card in words: what the answer changed on the page is undone before it is ever painted, the app is told to turn
+  // the card, and at its edge it says so ('half') and the answer is put in. A tap then turns it to its question and
+  // back again. Told nothing, the page puts the answer in by itself. From December 2026.
+  const turns = () => !!bridge() && env().turns === true;
+  const TURN_WAIT = 700;
+  let answerSeen = false, faces = null, atBack = false, midTurn = null, turnTimer = 0, seeing = null, pressedAt = null;
+  const tokens = v => new Set((v || '').split(/\s+/).filter(Boolean));
+  const onBack = () => !!card.querySelector('.turn.over') || [...card.querySelectorAll('.keep')].some(k => !k.classList.contains('gone') && !k.closest('.turn'));
+  const wear = (list, back) => { for (const {e, add, cut} of list) { e.classList.remove(...(back ? cut : add)); e.classList.add(...(back ? add : cut)); } seeing.takeRecords(); };
+  function edge() {
+    if (!midTurn) return;
+    clearTimeout(turnTimer);
+    const {list, back} = midTurn; midTurn = null; atBack = answerSeen = back; wear(list, back); footSoon(); zonesSoon();
+  }
+  function turnTo(list, back) {
+    midTurn = {list, back};
+    turnTimer = setTimeout(edge, TURN_WAIT);
+    bridge().send({t: 'turn'});
+  }
+  function changed(records) {
+    const now = onBack();
+    if (midTurn || now === answerSeen) return;
+    answerSeen = now;
+    // A page that starts again has its answer put away with no turn of ours to undo.
+    if (!now) { faces = null; atBack = false; return; }
+    if (!shown) return;
+    const first = new Map();
+    for (const r of records) if (!first.has(r.target)) first.set(r.target, r.oldValue);
+    const list = [];
+    for (const [e, was] of first) {
+      const a = tokens(was), b = tokens(e.getAttribute('class')), add = [...b].filter(x => !a.has(x)), cut = [...a].filter(x => !b.has(x));
+      if (add.length || cut.length) list.push({e, add, cut});
+    }
+    if (!list.length) return;
+    faces = list; wear(list, false); turnTo(list, true);
+  }
+  function watchTurn() {
+    if (!turns()) return;
+    document.documentElement.classList.add('kit-turns');
+    answerSeen = onBack();
+    seeing = new MutationObserver(changed);
+    seeing.observe(card, {subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ['class']});
+    document.addEventListener('pointerdown', e => { pressedAt = [e.clientX, e.clientY]; }, true);
+  }
+  // A tap once the card has answered: anywhere but on something to press. A drawing that is dragged is not pressed.
+  function turnTap(e) {
+    if (!faces || midTurn || !pressedAt || Math.hypot(e.clientX - pressedAt[0], e.clientY - pressedAt[1]) > 8) return false;
+    const held = e.target.closest('[data-drag],canvas');
+    if (pressable(e.target) && !(held && !e.target.closest('a,button,[data-tap],[onclick]'))) return false;
+    haptic('selection'); turnTo(faces, !atBack);
+    return true;
+  }
+
   function single() {
     card = document.querySelector('.card');
     if (!card) return;
@@ -432,9 +488,11 @@ const Kit = (() => {
       bridge().on(msg => {
         if (msg.t === 'env') { apply(); deeperFoot(); localize(); zonesSoon(); Kit.onEnv?.(env()); }
         else if (msg.t === 'show') enter();
+        else if (msg.t === 'half') edge();
         else if (msg.t === 'hide') { shown && onHide[card.id]?.(); hold(); }
       });
-      document.addEventListener('click', e => { if (!e.defaultPrevented && !pressable(e.target)) bridge().tap(); });
+      document.addEventListener('click', e => { if (e.defaultPrevented || turnTap(e)) return; if (!pressable(e.target)) bridge().tap(); });
+      watchTurn();
       // A finger on the page is the surest sign its card is in front of the reader: a page left held
       // still (a 'show' the app never got to say) starts its clock at the touch, so what a choice
       // brings on (the next row, the answer) never waits on a stopped clock, the choices looking

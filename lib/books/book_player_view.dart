@@ -275,6 +275,9 @@ class MiniBookPlayer extends StatelessWidget {
                 ? bookTitle
                 : (author.isNotEmpty ? author : l.listenEntryShort),
             playing: player.playing,
+            loading:
+                player.phase == BookPlayerPhase.preparing ||
+                player.phase == BookPlayerPhase.waiting,
             progress: player.overall,
             accent: player.book.first.color,
             onToggle: player.toggle,

@@ -132,7 +132,7 @@ import 'package:astuto/paths/path_road.dart'
 import 'package:astuto/paths/path_view.dart'
     show kPathContents, kPathContentsSize, kPathTitleSize;
 import 'package:astuto/paths/play/read_play.dart'
-    show kActRead, kActReadColour, kActReadTitle;
+    show kActRead, kActReadAt, kActReadColour, kActReadTitle;
 import 'package:astuto/paths/play/stage.dart'
     show kActFoot, kActTile, kActTitle, kActWhy;
 import 'package:astuto/paths/play/talk_play.dart' show kActTalk;
@@ -149,6 +149,8 @@ import 'package:astuto/paths/paths.dart'
         kPathPass,
         kPathQuestions;
 import 'package:astuto/remote/knobs.dart';
+import 'package:astuto/screens/mix_screen.dart' show kMixGlow;
+import 'package:astuto/widgets/web/page_turn.dart' show kCardTurnMs;
 import 'package:astuto/widgets/web/web_card_page.dart' show WebCardPage;
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/pill_list_screen.dart';
@@ -260,6 +262,9 @@ final List<Object> _declared = [
   kActFoot,
   kActRead,
   kActReadTitle,
+  kActReadAt,
+  kCardTurnMs,
+  kMixGlow,
   kActReadColour,
   kActTalk,
   kSheetWhole,

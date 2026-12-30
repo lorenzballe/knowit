@@ -216,7 +216,7 @@ html.kit-app body .card .foot.kit-foot.kit-bare>.src.kit-door>.kit-go{margin-rig
 .turn>.face{transition:opacity .22s ease,visibility 0s linear 0s!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important}
 .turn:not(.over)>.back,.turn.over>.front{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 .turn.over>.back,.turn:not(.over)>.front{visibility:visible!important;opacity:1!important}
-.kit-calm .turn>.face{transition:none!important}
+.kit-calm .turn>.face,.kit-turns .turn>.face{transition:none!important}
 
 /* Before the answer the foot holds nothing the reader can see (the source and Why this card wait for the answer, above):
    it was kept at its full height all the same, two rows of hidden words, an empty band between the card's content and the

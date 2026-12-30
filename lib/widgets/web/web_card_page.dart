@@ -223,6 +223,13 @@ class WebCardPage extends ChangeNotifier {
   /// Where the page holds the finger itself, as it last said.
   List<Rect> get zones => _zones;
 
+  /// Turns the card over, while something on the screen can
+  /// (lib/widgets/web/page_turn.dart); it says when the card is edge on.
+  VoidCallback? turner;
+
+  /// The card is edge on: the page puts its other face in.
+  void edgeOn() => surface.tell(const {'t': 'half'});
+
   /// The deck's ears, for what the page asks of the card on top.
   ValueChanged<PageMessage>? listener;
 
@@ -324,6 +331,8 @@ class WebCardPage extends ChangeNotifier {
         notifyListeners();
       case PageZones(:final rects):
         _zones = rects;
+      case PageTurn():
+        turner == null ? edgeOn() : turner!();
       default:
         if (!answerAside(message, pillId: pill.id)) listener?.call(message);
     }
@@ -403,6 +412,7 @@ class WebCardPage extends ChangeNotifier {
     _entering?.cancel();
     _again?.cancel();
     listener = null;
+    turner = null;
     surface.dispose();
     super.dispose();
   }

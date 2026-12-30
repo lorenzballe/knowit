@@ -35,6 +35,9 @@ class ScaledText extends StatelessWidget {
   /// is not a word on its own; never a line more for it.
   final bool even;
 
+  /// Whether it takes only the height its words do, and not all it is given.
+  final bool hug;
+
   const ScaledText({
     super.key,
     required this.text,
@@ -43,6 +46,7 @@ class ScaledText extends StatelessWidget {
     this.max = 46,
     this.alignment = Alignment.bottomLeft,
     this.even = false,
+    this.hug = false,
   });
 
   /// Whether [text] at [size] fits [width] by [height] as it will be drawn:
@@ -179,7 +183,9 @@ class ScaledText extends StatelessWidget {
         // too big the question stays reachable instead of being clipped.
         return SingleChildScrollView(
           child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            constraints: BoxConstraints(
+              minHeight: hug ? 0 : constraints.maxHeight,
+            ),
             child: Align(
               alignment: alignment,
               child: even

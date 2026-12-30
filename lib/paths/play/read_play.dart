@@ -1,6 +1,6 @@
 /// A few pages to read, one idea on each and each a poster: its headline as
 /// large as the page takes, or a figure across the whole of it, or somebody's
-/// own words; the lines about it stand at the foot. Every other page is the
+/// own words; the lines about it stand right under it. Every other page is the
 /// chapter's colour from edge to edge. A tap on the right goes on, one on the
 /// left goes back, and a finger drags them.
 library;
@@ -35,6 +35,16 @@ const RemoteNumber kActReadTitle = RemoteNumber(
 
 /// Whether every other page is the chapter's colour (`act.readColour`).
 const RemoteFlag kActReadColour = RemoteFlag('act.readColour', fallback: true);
+
+/// Where a page's words stand between the bar and the arrow, of a hundred: 0
+/// at the top, 100 at the foot (`act.readAt`). The headline and its lines are
+/// one block: set apart, a hole stood between them.
+const RemoteNumber kActReadAt = RemoteNumber(
+  'act.readAt',
+  fallback: 42,
+  min: 0,
+  max: 100,
+);
 
 class ReadPlay extends StatefulWidget {
   const ReadPlay({super.key, required this.act, required this.stage});
@@ -240,7 +250,9 @@ class _Page extends StatelessWidget {
               ? null
               : ProseText(text, style: lines(said.size));
           final String? head = page.quote ?? page.title;
-          return Column(
+          final bool drawn = page.art != null;
+          final Widget column = Column(
+            mainAxisSize: drawn ? MainAxisSize.max : MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (page.figure case final String figure) ...[
@@ -289,8 +301,9 @@ class _Page extends StatelessWidget {
                     color: struck,
                   ),
                 ),
-              Expanded(
+              Flexible(
                 flex: 2,
+                fit: drawn ? FlexFit.tight : FlexFit.loose,
                 child: head == null
                     ? const SizedBox.shrink()
                     : ScaledText(
@@ -326,6 +339,7 @@ class _Page extends StatelessWidget {
                         },
                         alignment: Alignment.topLeft,
                         even: true,
+                        hug: !drawn,
                         styleFor: headline,
                       ),
               ),
@@ -344,10 +358,20 @@ class _Page extends StatelessWidget {
                     ),
                   ),
                 ),
-              if (body != null) ...[Gap(low ? 10 : 20), body],
+              if (body != null) ...[Gap(low ? 14 : 24), body],
               Gap(low ? 2 : 8),
             ],
           );
+          return drawn
+              ? column
+              : SizedBox(
+                  width: wide,
+                  height: tall,
+                  child: Align(
+                    alignment: Alignment(-1, kActReadAt.value / 50 - 1),
+                    child: column,
+                  ),
+                );
         },
       ),
     );
