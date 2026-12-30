@@ -265,7 +265,7 @@
           "id": "bo-brain",
           "title": {"en": "Your brain and senses", "it": "Il cervello e i sensi", "de": "Dein Gehirn und deine Sinne", "es": "Tu cerebro y tus sentidos", "fr": "Ton cerveau et tes sens", "ja": "脳と感覚", "ko": "뇌와 감각", "nl": "Je brein en zintuigen", "pl": "Twój mózg i zmysły", "pt": "O teu cérebro e os sentidos", "ru": "Твой мозг и чувства", "tr": "Beynin ve duyuların", "zh": "你的大脑与感官"},
           "shade": "#ef2257",
-          "steps": ["the_brain", "senses"],
+          "steps": ["the_brain", "step:bo-brain-eyes", "senses"],
           "books": ["the-man-who-mistook-his-wife-for-a-hat"]
         },
         {

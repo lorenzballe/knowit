@@ -39,6 +39,7 @@ class RemotePage {
     this.bar = true,
     this.light,
     this.dark,
+    this.asks = const {},
   });
 
   final String id;
@@ -58,11 +59,16 @@ class RemotePage {
   final Color? light;
   final Color? dark;
 
+  /// What it asks readers and shows everybody's answers to, by name, with
+  /// how many answers each has (page_answers.dart).
+  final Map<String, int> asks;
+
   String? titleIn(String language) => remoteText(title, language, max: 60);
 
   static RemotePage? read(String id, Object? raw) {
     if (raw is! Map) return null;
     final Object? page = raw['page'], ground = raw['ground'];
+    final Object? asks = raw['asks'];
     if (page is! String || page.isEmpty) return null;
     return RemotePage(
       id: id,
@@ -71,6 +77,12 @@ class RemotePage {
       bar: raw['bar'] != false,
       light: colourOf(ground is Map ? ground['light'] : ground),
       dark: colourOf(ground is Map ? ground['dark'] : ground),
+      asks: {
+        if (asks is Map)
+          for (final MapEntry<Object?, Object?> e in asks.entries)
+            if (e.key is String && e.value is int && (e.value! as int) > 1)
+              e.key! as String: e.value! as int,
+      },
     );
   }
 }

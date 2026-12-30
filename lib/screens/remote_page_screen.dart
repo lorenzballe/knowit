@@ -7,8 +7,10 @@ import '../analytics.dart';
 import '../books/dock_foot.dart' show DockFootless;
 import '../data/pill_bank.dart' show PillBank;
 import '../data/topics.dart' show kTopics;
+import '../l10n/l10n.dart';
 import '../measure/screens.dart';
 import '../models/pill.dart';
+import '../remote/page_answers.dart';
 import '../remote/remote_messages.dart' show MessageAction;
 import '../remote/remote_pages.dart';
 import '../remote/style.dart';
@@ -118,6 +120,10 @@ class _RemotePageScreenState extends State<RemotePageScreen> {
         );
       case PageKeep(:final value):
         RemotePages.keep(widget.page.id, value);
+      case PageAsks():
+        unawaited(
+          answerPage(widget.app, context.l10n, message, page: widget.page),
+        );
       default:
         break;
     }

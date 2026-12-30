@@ -20,6 +20,8 @@
 //   {t:'go', open, id, url}                    another place of the app, named as a message's button names one
 //   {t:'at', at}                               how many of its things are behind the reader, for the bar over a step
 //   {t:'keep', value}                          kept on the phone, and in env.kept the next time
+//   {t:'get', n, what, ...}                    something of the app's: the reader's cards, the subjects, what others
+//                                              said (lib/remote/page_answers.dart); answered with {t:'got', n, value}
 // App to page: {t:'env', env} when something about the reader changes (theme, language, reduced
 // motion, sound, size), {t:'show'} when the card comes in front of the reader, {t:'hide'} when it goes.
 (() => {
@@ -41,12 +43,40 @@
   // In: runJavaScript on a phone, postMessage from the parent window on the web build.
   function receive(msg) {
     if (!msg || typeof msg !== 'object') return;
-    if (msg.t === 'env' && msg.env && typeof msg.env === 'object') { Object.assign(env, msg.env); media.forEach(m => m.update()); }
+    if (msg.t === 'got') { waiting.get(msg.n)?.(msg.value); return; }
+    if (msg.t === 'env' && msg.env && typeof msg.env === 'object') { Object.assign(env, msg.env); wear(); media.forEach(m => m.update()); }
     if (msg.t === 'show') env.shown = true;
     if (msg.t === 'hide') env.shown = false;
     listeners.slice().forEach(fn => { try { fn(msg); } catch (e) { report(e); } });
   }
   addEventListener('message', e => { if (e.source === window.parent && e.data && typeof e.data.astuteApp === 'string') { try { receive(JSON.parse(e.data.astuteApp)); } catch (err) { report(err); } } });
+
+  // The app's own colours, for a page to be set in as the app is this minute: var(--app-surface), --app-raised,
+  // --app-ink, --app-muted, --app-faint, --app-line, --app-line-strong, --app-inverse, --app-on-inverse, --app-link,
+  // --app-alert; --app-colour and --app-on-colour are those of where it stands (a step's chapter, or the ink); and
+  // --app-text is how large the reader has the phone's letters, 1 as designed. A card is told none of it.
+  const names = {surface: 'surface', raised: 'raised', ink: 'ink', muted: 'muted', faint: 'faint', line: 'line', lineStrong: 'line-strong',
+    inverse: 'inverse', onInverse: 'on-inverse', link: 'link', alert: 'alert'};
+  function wear() {
+    if (!env.look) return;
+    const at = document.documentElement;
+    if (!at) { document.addEventListener('DOMContentLoaded', wear, {once: true}); return; }
+    for (const name in names) if (env.look[name]) at.style.setProperty('--app-' + names[name], env.look[name]);
+    at.style.setProperty('--app-colour', env.colour || env.look.ink);
+    at.style.setProperty('--app-on-colour', env.onColour || env.look.surface);
+    at.style.setProperty('--app-text', String(env.text || 1));
+  }
+  wear();
+
+  // What the page asks of the app comes back as a promise: null for whatever this app has not got.
+  const waiting = new Map(); let asked = 0;
+  function get(what, of) {
+    return new Promise(got => {
+      const n = ++asked, end = value => { if (waiting.delete(n)) got(value === undefined ? null : value); };
+      waiting.set(n, end); setTimeout(() => end(null), 12000);
+      send(Object.assign({}, of, {t: 'get', n, what: String(what)}));
+    });
+  }
 
   // The reader's settings answer the page's own questions: a card written for a browser asks
   // matchMedia whether motion is reduced, and here the app's answer is the one it gets.
@@ -103,6 +133,9 @@
     go: (open, id) => send({t: 'go', open: String(open), id: id == null ? null : String(id)}),
     at: things => send({t: 'at', at: Number(things) || 0}),
     keep: value => { env.kept = value; send({t: 'keep', value}); },
+    get,
+    // Said on one of the page's own questions (page.json, `asks`), counted once, and what everybody else said.
+    say: (id, answer) => get('others', {id: String(id), answer: Math.round(Number(answer))}),
     haptic: kind => send({t: 'haptic', kind: String(kind || 'light')}),
     open: url => send({t: 'open', url: String(url)}),
     zones: rects => send({t: 'zones', rects}),

@@ -17,9 +17,15 @@ of one of the build's own screens (`style.screens.<name>.page`).
 
 What a page may never be is what is bought, or who the reader is: nothing of
 the paywall, of the account or of the first run is a page, and a page asks for
-no purchase, no permission and no name. What it can say back to the app is
-five things, `Astute.close`, `.go`, `.at`, `.done` and `.keep`
-(docs/cards/kit/astute-bridge.js).
+no purchase, no permission and no name. What it can say to the app, and what
+it can ask it for (the reader's cards, the subjects, what others answered), is
+in docs/cards/kit/astute-bridge.js. What it asks readers in front of everybody
+is in page.json, each question with how many answers it has:
+
+    "asks": {"square": 3}
+
+and is said with `Astute.say('square', 2)`, which comes back with everybody
+else's answers.
 """
 from __future__ import annotations
 
@@ -41,7 +47,8 @@ MOST = 24
 PAGE_MAX = 200_000
 ASSEMBLED_MAX = 600_000
 
-KEYS = ("title", "bar", "ground")
+KEYS = ("title", "bar", "ground", "asks")
+_ASK = re.compile(r"^[a-z0-9]{1,24}$")
 _HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
 _SAYS = re.compile(r"\bAstute\.(close|go|at|done|keep)\b")
 # What only the app may ask for: Apple's 3.1.1 and 5.1.1, and our own rule.
@@ -134,9 +141,23 @@ def check_page(name: str, entry: dict, where: str) -> list[str]:
         both = ground if isinstance(ground, dict) else {"light": ground, "dark": ground}
         if set(both) - {"light", "dark"} or not both or any(not isinstance(c, str) or not _HEX.match(c) for c in both.values()):
             problems.append(f"{where}.ground: is a colour, or {{\"light\": \"#…\", \"dark\": \"#…\"}}")
+    asks = entry.get("asks", {})
+    if not isinstance(asks, dict) or len(asks) > 12:
+        problems.append(f"{where}.asks: is what the page asks, by name, with how many answers each has; twelve at the most")
+        asks = {}
+    for ask, many in asks.items():
+        if not _ASK.match(ask) or len(f"page-{name}-{ask}") > 64:
+            problems.append(f"{where}.asks: {ask!r} is a short name, small letters and digits (it is counted under page-{name}-{ask})")
+        if not isinstance(many, int) or isinstance(many, bool) or not 2 <= many <= 20:
+            problems.append(f"{where}.asks.{ask}: is how many answers it has, 2 to 20")
     raw, html = entry.get("_raw"), entry.get("_html")
     if raw is None or html is None:
         return problems
+    if asks and "Astute.say(" not in raw:
+        problems.append(f"{where}.asks: the page never says an answer (Astute.say), so nobody's would be there")
+    for ask in re.findall(r"Astute\.say\(\s*['\"]([^'\"]+)['\"]", raw):
+        if ask not in asks:
+            problems.append(f"{where}.asks: the page says an answer to {ask!r}, which is not there: the server would count nothing")
     if len(raw.encode("utf-8")) > PAGE_MAX:
         problems.append(f"{where}: page.html is {len(raw.encode('utf-8')) // 1000} KB; at most {PAGE_MAX // 1000} (pictures go in assets/)")
     if len(html.encode("utf-8")) > ASSEMBLED_MAX:

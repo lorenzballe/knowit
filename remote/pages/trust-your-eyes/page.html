@@ -8,8 +8,9 @@
   /* Three pictures, one question each: which is darker, longer, bigger? Two are tricks and one is not. The whole
      screen is the page's (lib/screens/remote_page_screen.dart), or the room under the bar of a path's step
      (lib/paths/play/page_play.dart), which then lays its own way on at the foot. */
-  :root { --bg: #000; --ink: #F2F1EC; --muted: #9E9EA6; --line: #303038; --go: #F2F1EC; --on: #08080A; --hot: #FFE600; }
-  :root[data-theme="light"] { --bg: #F5F3EE; --ink: #131316; --muted: #5C5C62; --line: #D2CEC4; --go: #131316; --on: #FFF; --hot: #2B4BFF; }
+  :root { --bg: var(--app-surface, #000); --ink: var(--app-ink, #F2F1EC); --muted: var(--app-muted, #9E9EA6); --line: var(--app-line-strong, #303038);
+    --go: var(--app-inverse, #F2F1EC); --on: var(--app-on-inverse, #08080A); --hot: #FFE600; }
+  :root[data-theme="light"] { --hot: #2B4BFF; }
   * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
   html, body { height: 100%; }
   body { background: var(--bg); color: var(--ink); font: 400 17px/1.45 Figtree, system-ui, sans-serif; overflow: hidden;
@@ -21,6 +22,8 @@
   .art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .said { font-size: 17px; }
   .said b { font: 600 24px/1.15 Fraunces, serif; letter-spacing: -.01em; display: block; margin-bottom: 6px; }
+  .others { font-weight: 600; font-size: 15px; color: var(--muted); margin-top: 10px; min-height: 22px; opacity: 0; transition: opacity .5s ease; }
+  .others.in { opacity: 1; }
   .row { display: flex; gap: 10px; margin-top: 14px; }
   button { font: 600 17px/1 Figtree, system-ui, sans-serif; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 99px;
     height: 54px; flex: 1; padding: 0 12px; cursor: pointer; transition: transform .12s ease-out; }
@@ -36,6 +39,7 @@
   <h1 id="ask"></h1>
   <div class="art" id="art" role="img"></div>
   <div class="said" id="said" aria-live="polite"></div>
+  <p class="others" id="others" aria-live="polite"></p>
   <div class="row" id="row"></div>
 </main>
 <script>
@@ -47,6 +51,7 @@
   function dress() {
     root.dataset.theme = env.theme;
     root.classList.toggle('calm', !!env.calm);
+    if (step && env.colour) root.style.setProperty('--hot', env.colour);
     root.style.setProperty('--top', (env.safe ? env.safe.top : 0) + 'px');
     root.style.setProperty('--bottom', (env.safe ? env.safe.bottom : 0) + 'px');
   }
@@ -108,13 +113,13 @@
   }
 
   const ROUNDS = [
-    {ask: 'Which square is darker?', draw: grey, picks: ['Left', 'Right', 'The same'], right: 2,
+    {id: 'square', ask: 'Which square is darker?', draw: grey, picks: ['Left', 'Right', 'The same'], right: 2,
      seen: 'Two grey squares, one on a black ground and one on a white one.',
      head: 'One grey, end to end', text: 'Your eye has no scale of greys to read. It judges each square against what stands round it, and one of them stands in the dark.'},
-    {ask: 'Which line is longer?', draw: lines, picks: ['Top', 'Bottom', 'The same'], right: 2,
+    {id: 'line', ask: 'Which line is longer?', draw: lines, picks: ['Top', 'Bottom', 'The same'], right: 2,
      seen: 'Two lines, one with arrowheads at its ends and one with them turned outwards.',
      head: 'Not a hair between them', text: 'You can know it, measure it, look again, and the lower one still looks longer. Knowing about a trick doesn’t switch it off.'},
-    {ask: 'Which disc is bigger?', draw: discs, picks: ['Left', 'Right', 'The same'], right: 0,
+    {id: 'disc', ask: 'Which disc is bigger?', draw: discs, picks: ['Left', 'Right', 'The same'], right: 0,
      seen: 'Two discs, one among large grey discs and one among small dots.',
      head: 'This one was no trick', text: 'The left one really is bigger, by about a tenth. Two tricks in a row, and it is easy to stop looking and start guessing what you are meant to say.'}
   ];
@@ -137,7 +142,7 @@
   function ask() {
     const r = ROUNDS[n]; told = false;
     $('round').textContent = step ? '' : `${n + 1} of ${ROUNDS.length}`; $('round').hidden = step;
-    $('ask').textContent = r.ask; $('said').textContent = ''; $('art').setAttribute('aria-label', r.seen);
+    $('ask').textContent = r.ask; $('said').textContent = ''; $('others').classList.remove('in'); $('art').setAttribute('aria-label', r.seen);
     $('row').replaceChildren(); r.picks.forEach((p, i) => button(p, () => answer(i)));
     prove = r.draw();
   }
@@ -146,9 +151,19 @@
     const r = ROUNDS[n], good = i === r.right, last = n === ROUNDS.length - 1;
     if (good) right++;
     Astute.haptic(good ? 'success' : 'light'); prove(); Astute.at(n + 1);
-    say(r); $('row').replaceChildren();
+    say(r); others(i); $('row').replaceChildren();
     if (last) { Astute.done(right); if (!step) button('Done', () => Astute.close(), true); }
     else button('Next', () => { n++; ask(); }, true);
+  }
+  // What everybody else said, once there are enough of them to say it of; until then, nothing.
+  const SAY = {square: i => Astute.say('square', i), line: i => Astute.say('line', i), disc: i => Astute.say('disc', i)};
+  function others(i) {
+    const at = n, box = $('others'), r = ROUNDS[at];
+    SAY[r.id](i).then(all => {
+      if (!all || !all.enough || n !== at || !told) return;
+      box.textContent = `${Math.round(all.at[i] / all.n * 100)}% ${i === r.right ? 'saw it too' : 'said the same'}.`;
+      box.classList.add('in');
+    });
   }
   // Turned, or the room is another (the app's own foot comes up under a step): drawn again as it stands.
   let was = innerWidth;

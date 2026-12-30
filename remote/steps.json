@@ -9,6 +9,7 @@
     "side.kind": {"en": "Take a side", "it": "Da che parte stai", "de": "Position beziehen", "es": "Toma partido", "fr": "Prends parti", "ja": "立場を決める", "ko": "입장 정하기", "nl": "Kies een kant", "pl": "Zajmij stanowisko", "pt": "Toma uma posição", "ru": "Займи сторону", "tr": "Tarafını seç", "zh": "选个立场"},
     "spot.kind": {"en": "Spot it", "it": "Trova il trucco", "de": "Finde den Haken", "es": "Encuentra la trampa", "fr": "Trouve le piège", "ja": "見抜く", "ko": "찾아내기", "nl": "Vind de truc", "pl": "Znajdź haczyk", "pt": "Descobre o truque", "ru": "Найди подвох", "tr": "Hileyi bul", "zh": "找破绽"},
     "talk.kind": {"en": "Conversation", "it": "Conversazione", "de": "Gespräch", "es": "Conversación", "fr": "Conversation", "ja": "会話", "ko": "대화", "nl": "Gesprek", "pl": "Rozmowa", "pt": "Conversa", "ru": "Разговор", "tr": "Konuşma", "zh": "对话"},
+    "page.kind": {"en": "Try it", "it": "Prova", "de": "Probier’s aus", "es": "Pruébalo", "fr": "Essaie", "ja": "やってみる", "ko": "해 보기", "nl": "Probeer het", "pl": "Spróbuj", "pt": "Experimenta", "ru": "Попробуй", "tr": "Dene", "zh": "试一试"},
     "match.how": {"en": "Tap one on each side", "it": "Toccane uno per parte", "de": "Tippe links und rechts je eins an", "es": "Toca uno de cada lado", "fr": "Touche un élément de chaque côté", "ja": "左右から1つずつタップ", "ko": "양쪽에서 하나씩 탭하세요", "nl": "Tik links en rechts er één aan", "pl": "Dotknij po jednym z każdej strony", "pt": "Toca num de cada lado", "ru": "Выбери по одному с каждой стороны", "tr": "Her iki yandan birine dokun", "zh": "左右各点一个"},
     "order.how": {"en": "Drag each into its place", "it": "Trascina ognuno al suo posto", "de": "Zieh alles an seinen Platz", "es": "Arrastra cada uno a su sitio", "fr": "Fais glisser chacun à sa place", "ja": "ドラッグして正しい順に", "ko": "끌어서 제자리에 놓으세요", "nl": "Sleep alles naar zijn plek", "pl": "Przeciągnij każdy na swoje miejsce", "pt": "Arrasta cada um para o seu lugar", "ru": "Перетащи каждый на своё место", "tr": "Her birini yerine sürükle", "zh": "拖到各自的位置"},
     "sort.how": {"en": "Swipe it to its side", "it": "Lanciala dalla sua parte", "de": "Wisch sie auf ihre Seite", "es": "Deslízala a su lado", "fr": "Fais-la glisser du bon côté", "ja": "合うほうへスワイプ", "ko": "맞는 쪽으로 넘기세요", "nl": "Veeg hem naar de juiste kant", "pl": "Przesuń ją na właściwą stronę", "pt": "Desliza-a para o seu lado", "ru": "Смахни на нужную сторону", "tr": "Ait olduğu yana kaydır", "zh": "滑向它所属的一边"},
@@ -690,6 +691,17 @@
         {"title": "The heart feeds between beats", "text": "A squeezing heart pinches its own vessels almost shut, so most of its blood gets in while it lets go. When it races, that pause shrinks, just when it needs more. It is one reason exertion can bring chest pain."},
         {"title": "Tonight, feel your pulse breathe", "text": "Two fingers on your wrist, and slow breaths. In a healthy person at rest the beat quickens on the way in and eases on the way out, most of all if you are young and fit. Steady as a metronome sounds better, and isn’t."}
       ]
+    },
+    "bo-brain-eyes": {
+      "kind": "page",
+      "title": {"en": "Trust your eyes", "it": "Fidati dei tuoi occhi", "de": "Trau deinen Augen", "es": "Fíate de tus ojos", "fr": "Fie-toi à tes yeux", "ja": "目を信じる？", "ko": "눈을 믿어 봐", "nl": "Vertrouw je ogen", "pl": "Zaufaj swoim oczom", "pt": "Confia nos teus olhos", "ru": "Верь своим глазам", "tr": "Gözlerine güven", "zh": "相信你的眼睛？"},
+      "ask": "Three pictures, one question each. Say what you see.",
+      "page": "trust-your-eyes",
+      "count": 3,
+      "minutes": 1,
+      "scored": true,
+      "sign": "spot",
+      "says": {"en": "Look twice", "it": "Guarda due volte", "de": "Schau zweimal hin", "es": "Mira dos veces", "fr": "Regarde à deux fois", "ja": "もう一度見る", "ko": "두 번 보기", "nl": "Kijk twee keer", "pl": "Spójrz dwa razy", "pt": "Olha duas vezes", "ru": "Посмотри дважды", "tr": "İki kez bak", "zh": "再看一眼"}
     },
     "bo-works-mends": {
       "kind": "sort",

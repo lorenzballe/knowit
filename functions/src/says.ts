@@ -1,7 +1,8 @@
 // What readers say on a thing of the day (Explore, Where do you stand?, Take
 // a guess and the question of the week: lib/explore/blocks/core/
 // daily_card_stance.dart, daily_card_play.dart and daily_card_poll.dart), or
-// on the same two along a path (lib/paths/play/line_play.dart), counted as they say it, so that the card shows where everybody else
+// on the same two along a path (lib/paths/play/line_play.dart), or to a question one of our own pages asks
+// (lib/remote/page_answers.dart), counted as they say it, so that it shows where everybody else
 // stands the moment a reader has confirmed.
 //
 // A phone sends the thing and a place: on a line, 0 at one end and 100 at
@@ -45,10 +46,29 @@ export type SayKeys = ReadonlyMap<string, number>;
 /** The same two on a path (remote/steps.json): its steps to guess and to take a side in. */
 const STEPS: Readonly<Record<string, SayKind>> = { side: 'side', guess: 'guess' };
 
+/** The name a question of one of our own pages is counted under: the phone's pageAskName, letter for letter. */
+export function pageAskName(page: string, ask: string): string {
+  return `page-${page}-${ask}`;
+}
+
+/** What the document's own pages ask (remote/pages/, `asks`): each a question with so many answers. */
+function pageKeys(pages: unknown, keys: Map<string, number>): void {
+  if (pages === null || typeof pages !== 'object') return;
+  for (const [page, raw] of Object.entries(pages as object)) {
+    const { asks } = (raw ?? {}) as { asks?: unknown };
+    if (asks === null || typeof asks !== 'object') continue;
+    for (const [ask, many] of Object.entries(asks as object)) {
+      const name = pageAskName(page, ask);
+      if (ID.test(name) && Number.isInteger(many) && many > 1 && many <= LINE) keys.set(sayKey('poll', name), many - 1);
+    }
+  }
+}
+
 /** Everything [doc], a remote document, asks readers to answer in front of everybody. */
 export function sayKeysOf(doc: unknown): SayKeys {
   const keys = new Map<string, number>();
-  const { explore, steps } = (doc ?? {}) as { explore?: { sections?: unknown }; steps?: { steps?: unknown } };
+  const { explore, steps, pages } = (doc ?? {}) as { explore?: { sections?: unknown }; steps?: { steps?: unknown }; pages?: unknown };
+  pageKeys(pages, keys);
   const all = steps?.steps !== null && typeof steps?.steps === 'object' ? Object.values(steps.steps as object) : [];
   for (const raw of all) {
     const s = (raw ?? {}) as { kind?: unknown; items?: unknown };

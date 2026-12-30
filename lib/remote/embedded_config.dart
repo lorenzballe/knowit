@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "2bcc910153c1a656",
+ "hash": "f852190b1ec380e4",
  "app": {
   "gate": null,
   "flags": {
@@ -6344,6 +6344,7 @@ const String kEmbeddedRemote = r'''
       "shade": "#ef2257",
       "steps": [
        "the_brain",
+       "step:bo-brain-eyes",
        "senses"
       ],
       "books": [
@@ -20060,6 +20061,21 @@ const String kEmbeddedRemote = r'''
     "tr": "Konuşma",
     "zh": "对话"
    },
+   "page.kind": {
+    "en": "Try it",
+    "it": "Prova",
+    "de": "Probier’s aus",
+    "es": "Pruébalo",
+    "fr": "Essaie",
+    "ja": "やってみる",
+    "ko": "해 보기",
+    "nl": "Probeer het",
+    "pl": "Spróbuj",
+    "pt": "Experimenta",
+    "ru": "Попробуй",
+    "tr": "Dene",
+    "zh": "试一试"
+   },
    "match.how": {
     "en": "Tap one on each side",
     "it": "Toccane uno per parte",
@@ -23470,6 +23486,45 @@ const String kEmbeddedRemote = r'''
      }
     ]
    },
+   "bo-brain-eyes": {
+    "kind": "page",
+    "title": {
+     "en": "Trust your eyes",
+     "it": "Fidati dei tuoi occhi",
+     "de": "Trau deinen Augen",
+     "es": "Fíate de tus ojos",
+     "fr": "Fie-toi à tes yeux",
+     "ja": "目を信じる？",
+     "ko": "눈을 믿어 봐",
+     "nl": "Vertrouw je ogen",
+     "pl": "Zaufaj swoim oczom",
+     "pt": "Confia nos teus olhos",
+     "ru": "Верь своим глазам",
+     "tr": "Gözlerine güven",
+     "zh": "相信你的眼睛？"
+    },
+    "ask": "Three pictures, one question each. Say what you see.",
+    "page": "trust-your-eyes",
+    "count": 3,
+    "minutes": 1,
+    "scored": true,
+    "sign": "spot",
+    "says": {
+     "en": "Look twice",
+     "it": "Guarda due volte",
+     "de": "Schau zweimal hin",
+     "es": "Mira dos veces",
+     "fr": "Regarde à deux fois",
+     "ja": "もう一度見る",
+     "ko": "두 번 보기",
+     "nl": "Kijk twee keer",
+     "pl": "Spójrz dwa razy",
+     "pt": "Olha duas vezes",
+     "ru": "Посмотри дважды",
+     "tr": "İki kez bak",
+     "zh": "再看一眼"
+    }
+   },
    "bo-works-mends": {
     "kind": "sort",
     "title": {
@@ -26141,7 +26196,12 @@ const String kEmbeddedRemote = r'''
     "light": "#F5F3EE",
     "dark": "#000000"
    },
-   "page": "remote/screens/trust-your-eyes.html?v=42e4e68f57e9"
+   "asks": {
+    "square": 3,
+    "line": 3,
+    "disc": 3
+   },
+   "page": "remote/screens/trust-your-eyes.html?v=c41cd8bc266c"
   }
  }
 }

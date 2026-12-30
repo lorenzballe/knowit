@@ -90,6 +90,22 @@ class Palette extends ThemeExtension<Palette> {
           alert: said['alert'],
         );
 
+  /// Its colours by the names [wearing] reads them by: what a page of ours is
+  /// told, to be drawn in the same ones (lib/widgets/web/page_messages.dart).
+  Map<String, Color> get named => {
+    'surface': surface,
+    'raised': surfaceRaised,
+    'ink': ink,
+    'muted': inkMuted,
+    'faint': inkFaint,
+    'line': line,
+    'lineStrong': lineStrong,
+    'inverse': inverse,
+    'onInverse': onInverse,
+    'link': link,
+    'alert': alert,
+  };
+
   static const _light = Palette(
     surface: Color(0xFFF5F3EE),
     surfaceRaised: Color(0xFFFFFFFF),

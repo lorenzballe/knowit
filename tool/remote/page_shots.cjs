@@ -2,10 +2,12 @@
 // photographs it after each, and says what is wrong with it.
 //
 //   node tool/remote/page_shots.cjs <id> <out-dir> [--press "The same;Next;Left"] [--phones small,phone,large]
-//        [--themes dark,light] [--step] [--scale 3] [--lang en]
+//        [--themes dark,light] [--step] [--subject psychology] [--others 1240] [--scale 3] [--lang en]
 //
 // The bridge is in front of the page and the kit's files are served from docs/cards/kit, as on a phone; nothing
-// is asked of the network. --step shows it as a step of a path: under the app's own bar, with no room to clear.
+// is asked of the network. --step shows it as a step of a path: under the app's own bar, with no room to clear, in
+// the colour of --subject. It is told the app's colours (lib/theme.dart), and what it asks the app for is answered
+// with a dozen real cards, the subjects, and --others readers' answers, 0 for a phone that cannot reach the server.
 // The app's way out is drawn over it where the page leaves that to the app (page.json, "bar"). What is checked,
 // on every phone: that it says it is ready and breaks nowhere, that nothing runs off the screen or is cut, that no
 // letter is set under 12 points, that what is pressed is large enough for a thumb.
@@ -26,6 +28,31 @@ const opt = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); r
 const press = opt('press', '').split(';').map(s => s.trim()).filter(Boolean), STEP = process.argv.includes('--step');
 const phones = opt('phones', 'small,phone,large').split(','), themes = opt('themes', 'dark,light').split(','), SCALE = Number(opt('scale', '2'));
 const folder = fs.existsSync(id) && fs.statSync(id).isDirectory() ? id : path.join(ROOT, 'remote/pages', id);
+
+// The app's own colours, and the subjects', as the build has them.
+const dart = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const NAMES = {surface: 'surface', surfaceRaised: 'raised', ink: 'ink', inkMuted: 'muted', inkFaint: 'faint', line: 'line', lineStrong: 'lineStrong', inverse: 'inverse', onInverse: 'onInverse', link: 'link', alert: 'alert'};
+const LOOK = theme => Object.fromEntries([...dart('lib/theme.dart').split(`static const _${theme} = Palette(`)[1].split(');')[0].matchAll(/(\w+): Color\(0xFF([0-9A-F]{6})\)/g)].map(m => [NAMES[m[1]], '#' + m[2]]));
+const topics = dart('lib/data/topics.dart'), WHEEL = [...topics.split('kSpectrum = [')[1].split('];')[0].matchAll(/0xFF([0-9A-F]{6})/g)].map(m => '#' + m[1]);
+const lit = c => { const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+const SUBJECTS = [...topics.matchAll(/'(\w+)': _topic\('([^']+)', (?:kSpectrum\[(\d+)\]|(\w+))/g)].map(m => {
+  const own = m[3] ? WHEEL[m[3]] : '#' + ((topics.match(new RegExp(`${m[4]}[^;]*?0xFF([0-9A-F]{6})`)) || [])[1] || 'FFC49B');
+  return {id: m[1], name: m[2], colour: own, onColour: lit(own) > .34 ? '#10100C' : '#FFFFFF', mark: '', mine: true, read: 3};
+});
+const SUBJECT = SUBJECTS.find(s => s.id === opt('subject', 'psychology')) || {colour: '#9B5CFF', onColour: '#FFFFFF'};
+const CARDS = () => ['psychology', 'economics', 'space', 'history'].flatMap(t => {
+  const dir = path.join(ROOT, 'tool/cards/bank', t), own = SUBJECTS.find(s => s.id === t) || SUBJECT;
+  return fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))).filter(c => c.pick === 2 && !c.disabled).slice(0, 3)
+    .map(c => ({id: c.id, subject: t, colour: own.colour, onColour: own.onColour, question: c.question, answer: c.answer, read: true, saved: true, liked: false}));
+});
+const MANY = Number(opt('others', '1240'));
+function answered(m, told) {
+  if (m.what === 'cards') return CARDS();
+  if (m.what === 'subjects') return SUBJECTS;
+  const many = (told.asks || {})[m.id];
+  if (m.what !== 'others' || !many || !MANY) return null;
+  const at = Array.from({length: many}, (_, i) => Math.round(MANY * (i === many - 1 ? .24 : .76 / (many - 1)))); return {n: at.reduce((a, b) => a + b, 0), at, enough: MANY >= 5};
+}
 
 const WRONG = () => {
   const wrong = [], W = innerWidth, H = innerHeight;
@@ -62,11 +89,15 @@ const WRONG = () => {
     const [w, h, top, bottom] = PHONES[phone], bar = told.bar !== false && !STEP, room = STEP ? h - top - 60 - bottom : h;
     const page = await browser.newPage({viewport: {width: w, height: room}, deviceScaleFactor: SCALE, hasTouch: true, isMobile: true});
     const heard = [], wrong = [], where = `${name} ${phone} ${theme}`;
-    await page.exposeFunction('__astuteHeard', t => heard.push(JSON.parse(t)));
+    await page.exposeFunction('__astuteHeard', t => {
+      const m = JSON.parse(t); heard.push(m);
+      if (m.t === 'get') page.evaluate(got => window.Astute.receive(got), {t: 'got', n: m.n, value: answered(m, told)}).catch(() => {});
+    });
     page.on('pageerror', e => wrong.push(`broke: ${String(e).slice(0, 160)}`));
     const env = {mode: 'app', theme, lang: opt('lang', 'en'), calm: false, sound: false, touch: 'drags', platform: 'ios', shown: true, size: {w, h: room},
       safe: STEP ? {top: 0, right: 0, bottom: 0, left: 0} : {top: top + (bar ? 52 : 0), right: 0, bottom, left: 0}, corner: null,
-      reader: {plus: false, trial: false, days: 12, streak: 4, read: 58, subjects: ['economics', 'psychology', 'space']}};
+      reader: {plus: false, trial: false, days: 12, streak: 4, read: 58, subjects: {economics: 21, psychology: 25, space: 12}},
+      place: STEP ? 'step' : 'screen', look: LOOK(theme), text: Number(opt('text', '1')), ...(STEP ? {colour: SUBJECT.colour, onColour: SUBJECT.onColour} : {})};
     await page.addInitScript(([e, b]) => { window.ASTUTE_ENV = e; window.ASTUTE_SEND = t => window.__astuteHeard(t); (0, eval)(b); }, [env, bridge]);
     await page.route('**/*', r => {
       const url = r.request().url();

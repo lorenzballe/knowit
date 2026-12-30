@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/l10n.dart';
+import '../../remote/page_answers.dart';
 import '../../remote/remote_messages.dart' show MessageAction;
 import '../../remote/remote_pages.dart';
 import '../../screens/remote_page_screen.dart' show pageReaderOf;
@@ -51,6 +52,13 @@ class _PagePlayState extends State<PagePlay> {
         }
       case PageKeep(:final value):
         RemotePages.keep(widget.act.page, value);
+      case PageAsks():
+        answerPage(
+          widget.stage.app,
+          context.l10n,
+          message,
+          page: RemotePages.ready(widget.act.page),
+        );
       default:
         break;
     }
@@ -81,6 +89,9 @@ class _PagePlayState extends State<PagePlay> {
               html: RemotePages.html(page)!,
               whole: true,
               ground: context.p.surface,
+              place: 'step',
+              colour: widget.stage.look.colour,
+              onColour: widget.stage.look.ink,
               reader: _reader,
               kept: RemotePages.keptBy(page.id),
               onMessage: _heard,

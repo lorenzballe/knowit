@@ -10,9 +10,11 @@ import '../../../data/pills_repository.dart' show daysBetween;
 import '../../../data/topics.dart';
 import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
+import '../../../remote/page_answers.dart';
 import '../../../remote/remote_messages.dart' show MessageAction;
 import '../../../remote/remote_pages.dart';
 import '../../../screens/mix_screen.dart' show kMixSubjects;
+import '../../../screens/remote_page_screen.dart' show pageReaderOf;
 import '../../../theme.dart';
 import '../../../widgets/explore/card_tiles.dart';
 import '../../../widgets/explore/parts.dart' show FlatButton, Kicker, upper;
@@ -657,6 +659,8 @@ class WebBlock extends ExploreBlock with SectionLayout {
     required String html,
     required double height,
     ValueChanged<PageMessage>? onMessage,
+    PageReader? reader,
+    Object? kept,
   })?
   webSection = _drawn;
 
@@ -665,7 +669,16 @@ class WebBlock extends ExploreBlock with SectionLayout {
     required String html,
     required double height,
     ValueChanged<PageMessage>? onMessage,
-  }) => webSurface(context, html: html, height: height, onMessage: onMessage);
+    PageReader? reader,
+    Object? kept,
+  }) => webSurface(
+    context,
+    html: html,
+    height: height,
+    onMessage: onMessage,
+    reader: reader,
+    kept: kept,
+  );
 
   @override
   String get name => 'web';
@@ -709,6 +722,8 @@ class WebBlock extends ExploreBlock with SectionLayout {
         context,
         html: html,
         height: height,
+        reader: page == null ? null : pageReaderOf(host.app),
+        kept: page == null ? null : RemotePages.keptBy(page.id),
         onMessage: (message) {
           switch (message) {
             case PageGo(action: final said):
@@ -716,6 +731,8 @@ class WebBlock extends ExploreBlock with SectionLayout {
               if (a != null) runAction(context, host.app, a, from: from);
             case PageKeep(:final value) when page != null:
               RemotePages.keep(page.id, value);
+            case PageAsks():
+              answerPage(host.app, context.l10n, message, page: page);
             default:
               break;
           }

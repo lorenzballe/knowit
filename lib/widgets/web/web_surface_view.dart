@@ -27,9 +27,17 @@ Widget webSurface(
   required String html,
   required double height,
   ValueChanged<PageMessage>? onMessage,
+  PageReader? reader,
+  Object? kept,
 }) => SizedBox(
   height: height,
-  child: KitPageView(html: html, onMessage: onMessage),
+  child: KitPageView(
+    html: html,
+    onMessage: onMessage,
+    place: 'section',
+    reader: reader,
+    kept: kept,
+  ),
 );
 
 /// A kit page that fills the box it is given. See [webSurface].
@@ -42,11 +50,20 @@ class KitPageView extends StatefulWidget {
     this.safe = EdgeInsets.zero,
     this.reader,
     this.kept,
+    this.place = 'screen',
+    this.colour,
+    this.onColour,
     this.ground = const Color(0x00000000),
   });
 
   final String html;
   final ValueChanged<PageMessage>? onMessage;
+
+  /// Where it stands, `screen`, `step` or `section`, and the colour and ink
+  /// of the place, where it has its own.
+  final String place;
+  final Color? colour;
+  final Color? onColour;
 
   /// A page that is a screen of its own (lib/screens/remote_page_screen.dart):
   /// every touch on it is the page's, which scrolls by itself, and it is told
@@ -107,6 +124,11 @@ class _KitPageViewState extends State<KitPageView> {
     safe: widget.safe,
     reader: widget.reader,
     kept: widget.kept,
+    place: widget.place,
+    look: context.p.named,
+    colour: widget.colour,
+    onColour: widget.onColour,
+    text: MediaQuery.textScalerOf(context).scale(16) / 16,
   );
 
   /// Tells a page already drawn what changed about where it is shown.
@@ -144,6 +166,12 @@ class _KitPageViewState extends State<KitPageView> {
         setState(() => _ready = true);
       case PageZones(:final rects):
         _zones = rects;
+      case PageAsks(:final number):
+        widget.onMessage?.call(
+          message.answeredBy((value) {
+            if (mounted) _surface.tell({'t': 'got', 'n': number, 'value': value});
+          }),
+        );
       default:
         if (!answerAside(message)) widget.onMessage?.call(message);
     }

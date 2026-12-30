@@ -82,6 +82,7 @@ import 'state/personal_answers.dart';
 import 'widgets/news/news_ask.dart';
 import 'widgets/news/news_story_page.dart';
 import 'store_links.dart';
+import 'widgets/remote_action.dart' show TabDoor;
 import 'widgets/remote_message.dart' show messageDue, raiseMessage;
 import 'widgets/reminder_ask.dart';
 import 'widgets/notif_preprompt.dart'
@@ -2437,12 +2438,17 @@ class _AstutoShellState extends State<AstutoShell>
     super.initState();
     _pages.addListener(_followPage);
     _jump.addListener(_followJump);
+    TabDoor.open = _openTab;
     // A tap that came in before the tabs existed — on the splash, through
     // the first run — is followed as soon as they do.
     widget.widgetOpen?.addListener(_followWidget);
     _followWidget();
     widget.openTune?.addListener(_openTune);
   }
+
+  /// Where something of the server's leads to a tab: a message's button, a
+  /// section, a page of ours (lib/widgets/remote_action.dart).
+  void _openTab(String name) => _goTo(_tabNames.indexOf(name), by: 'remote');
 
   /// From the tip after the first day: Profile itself, where the tip's
   /// three things are. Profile listens to the same counter and, once the
@@ -2475,6 +2481,7 @@ class _AstutoShellState extends State<AstutoShell>
   void dispose() {
     widget.widgetOpen?.removeListener(_followWidget);
     widget.openTune?.removeListener(_openTune);
+    if (TabDoor.open == _openTab) TabDoor.open = null;
     _profileGuide.dispose();
     _pages.removeListener(_followPage);
     _pages.dispose();

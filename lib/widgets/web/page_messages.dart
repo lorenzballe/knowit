@@ -64,6 +64,9 @@ sealed class PageMessage {
         return at == null ? null : PageAt(at);
       case 'keep':
         return PageKeep(raw['value']);
+      case 'get':
+        final Object? n = raw['n'], what = raw['what'];
+        return n is int && what is String ? PageAsks(n, what, raw) : null;
       case 'haptic':
         final Object? kind = raw['kind'];
         return PageHaptic(kind is String ? kind : 'light');
@@ -216,6 +219,25 @@ class PageKeep extends PageMessage {
   const PageKeep(this.value);
 
   final Object? value;
+}
+
+/// It asks for something of the app's: the reader's cards, the subjects, what
+/// others said on it (lib/remote/page_answers.dart). Whoever has it answers
+/// through [reply], once; a page that is given none goes on without it.
+class PageAsks extends PageMessage {
+  const PageAsks(this.number, this.what, this.of, {this.reply});
+
+  /// Which of the page's questions this is, handed back with its answer.
+  final int number;
+  final String what;
+
+  /// Everything it said with it.
+  final Map<Object?, Object?> of;
+
+  final void Function(Object? value)? reply;
+
+  PageAsks answeredBy(void Function(Object? value) reply) =>
+      PageAsks(number, what, of, reply: reply);
 }
 
 /// A tap of the phone under the finger: `light`, `medium`, `heavy`,
@@ -428,6 +450,16 @@ class PageEnv {
   final PageReader? reader;
   final Object? kept;
 
+  /// For a page that is not a card: where it stands, `screen`, `step` or
+  /// `section`; the app's colours as they are now, by the names the server
+  /// gives them (lib/remote/style.dart); the colour and ink of the place, a
+  /// step's chapter's; and how large the reader has the phone's letters.
+  final String? place;
+  final Map<String, Color>? look;
+  final Color? colour;
+  final Color? onColour;
+  final double text;
+
   const PageEnv({
     this.dark = true,
     this.language = 'en',
@@ -450,6 +482,11 @@ class PageEnv {
     this.safe = EdgeInsets.zero,
     this.reader,
     this.kept,
+    this.place,
+    this.look,
+    this.colour,
+    this.onColour,
+    this.text = 1,
   });
 
   PageEnv copyWith({bool? shown, Size? size}) => PageEnv(
@@ -474,6 +511,11 @@ class PageEnv {
     safe: safe,
     reader: reader,
     kept: kept,
+    place: place,
+    look: look,
+    colour: colour,
+    onColour: onColour,
+    text: text,
   );
 
   Map<String, Object?> toJson() => {
@@ -509,6 +551,13 @@ class PageEnv {
     if (hard != null) 'hard': hard!.toJson(),
     if (reader != null) 'reader': reader!.toJson(),
     if (kept != null) 'kept': kept,
+    if (place != null) 'place': place,
+    if (look != null) ...{
+      'look': {for (final e in look!.entries) e.key: _hex(e.value)},
+      'text': (text * 100).round() / 100,
+    },
+    if (colour != null) 'colour': _hex(colour!),
+    if (onColour != null) 'onColour': _hex(onColour!),
   };
 
   /// What changed from [old] that the page should be told, or null when
