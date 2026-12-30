@@ -155,6 +155,9 @@ class _WebCardFaceState extends State<WebCardFace> {
   Widget build(BuildContext context) {
     final WebCardPage? page = widget.page;
     final bool live = page != null && !page.failed;
+    // One that is only late goes on drawing where nobody sees it, under a
+    // finger that turns the card as the app drew it, and comes over that.
+    final bool kept = live || (page != null && page.late);
     final bool drawn = live && page.ready;
     // Held, the card around it is out of sight: the page inside is at full
     // strength, so it is all there when the card comes in. (Two near-zero
@@ -184,7 +187,7 @@ class _WebCardFaceState extends State<WebCardFace> {
             level: widget.level,
             note: widget.note,
           ),
-          if (live)
+          if (kept)
             IgnorePointer(
               ignoring: !drawn || widget.onMessage == null,
               // The card under the one in front, and one whose page has not

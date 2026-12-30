@@ -592,6 +592,46 @@ void main() {
     expect(_back(), findsOneWidget);
   });
 
+  testWidgets('a page that draws late, once the card stands without it, '
+      'still takes its place', (tester) async {
+    readyOnLoad = false;
+    final List<(String, String, int?)> answers = [];
+    await tester.pumpWidget(
+      _Deck(deck: [_card('a')], answers: answers, stints: []),
+    );
+    await settle(tester);
+    await tester.pump(WebCardPage.patience);
+    await settle(tester);
+    expect(find.text('Tap to reveal'), findsOneWidget);
+    final FakeWebSurface page = FakeWebSurface.made.single;
+    expect(page.disposed, isFalse, reason: 'still drawing, out of sight');
+
+    page.say(const PageReady());
+    await settle(tester);
+    expect(find.text('Tap to reveal'), findsNothing);
+    expect(page.told, anyElement(equals({'t': 'show'})));
+    // The card is the page's again: it answers there.
+    page.say(const PageAnswer(choice: 'Salt water', correct: true, sure: 74));
+    await settle(tester);
+    expect(answers, hasLength(1));
+  });
+
+  testWidgets('and one that draws once the reader has turned the card leaves '
+      'it as it was read', (tester) async {
+    readyOnLoad = false;
+    await tester.pumpWidget(_Deck(deck: [_card('a')], answers: [], stints: []));
+    await settle(tester);
+    await tester.pump(WebCardPage.patience);
+    await settle(tester);
+    await tester.tap(find.text('Tap to reveal'));
+    await settle(tester);
+    expect(_back(), findsOneWidget);
+
+    FakeWebSurface.made.single.say(const PageReady());
+    await settle(tester);
+    expect(_back(), findsOneWidget);
+  });
+
   group('a card that names its page', () {
     late List<String> asked;
     String? Function(Uri url) answer = (url) => '<p>${url.path}</p>';

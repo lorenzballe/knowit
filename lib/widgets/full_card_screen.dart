@@ -264,13 +264,16 @@ class _FullCardScreenState extends State<FullCardScreen> {
   }
 
   /// A tap on the card turns it, as on the deck: a card that asks turns
-  /// once it is answered, never on a stray tap; a page, never.
+  /// once it is answered, never on a stray tap; a page, never. A card whose
+  /// page did not come is read, as on the deck.
   void _tap() {
-    if (_page) return;
+    final bool lost = _webPage?.failed ?? false;
+    if (_page && !lost) return;
     final bool mustAnswer =
         widget.answerFor(pill.id) == null || widget.isReview;
-    if (pill.asksSomething && mustAnswer && !_answeredHere) return;
+    if (pill.asksSomething && !lost && mustAnswer && !_answeredHere) return;
     HapticFeedback.selectionClick();
+    _webPage?.settle();
     setState(() {
       _flipped = !_flipped;
       if (_flipped) _read = true;

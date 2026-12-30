@@ -84,10 +84,18 @@ class WebCardPage extends ChangeNotifier {
   final Pill pill;
   final WebSurface surface;
 
-  /// How long a page has to draw its first frame before the card gives up
-  /// on it and is drawn natively: long past any page that works, short of
-  /// a reader wondering what is wrong.
-  static const Duration patience = Duration(seconds: 6);
+  /// How long a page has to draw its first frame before the card is drawn
+  /// natively, its question to read and its back to turn to, in seconds
+  /// (`card.patience`): long past most pages, short of a reader wondering
+  /// what is wrong. One that comes after it still takes its place ([late]):
+  /// an old phone, the whole app opening at once, needs longer than this.
+  static const RemoteNumber patienceSeconds = RemoteNumber(
+    'card.patience',
+    fallback: 6,
+    min: 3,
+    max: 30,
+  );
+  static Duration get patience => Duration(seconds: patienceSeconds.value);
 
   /// How often a card whose page could not be fetched looks for the signal
   /// again on its own, in seconds (`card.retryEvery`).
@@ -130,6 +138,7 @@ class WebCardPage extends ChangeNotifier {
   PageEnv? _built;
   bool _ready = false;
   bool _failed = false;
+  bool _late = false;
   bool _shown = false;
   bool _primed = false;
   bool _gone = false;
@@ -151,6 +160,19 @@ class WebCardPage extends ChangeNotifier {
 
   /// Whether the page could not be shown: the card is drawn natively.
   bool get failed => _failed;
+
+  /// Whether it is only late: the card is drawn natively meanwhile, and the
+  /// page, still drawing out of sight, takes its place when it is there. Not
+  /// once the reader has turned the card ([settle]).
+  bool get late => _late;
+
+  /// The reader has turned the card as the app drew it: it stays so, and a
+  /// page still on its way is let go.
+  void settle() {
+    if (!_late) return;
+    _late = false;
+    notifyListeners();
+  }
 
   /// Whether the page could not be fetched: no signal, most likely. The
   /// card says so and is looked for again ([retry]), on its own and at a
@@ -274,8 +296,10 @@ class WebCardPage extends ChangeNotifier {
     if (_gone) return;
     switch (message) {
       case PageReady():
-        if (_ready || _failed) return;
+        if (_ready || (_failed && !_late)) return;
+        final bool past = _late;
         _ready = true;
+        _failed = _late = false;
         _waiting?.cancel();
         _holding?.cancel();
         // Anything said to the page before it could hear is said again now.
@@ -294,6 +318,8 @@ class WebCardPage extends ChangeNotifier {
           // Whether the card was already standing on its poster: a page
           // that drew within the hold arrived with its card.
           'late': _heldLong,
+          // Whether it came once the card had been drawn natively.
+          'past': past,
         });
         notifyListeners();
       case PageZones(:final rects):
@@ -306,6 +332,7 @@ class WebCardPage extends ChangeNotifier {
   void _fail(String reason, [String? message, bool unfetched = false]) {
     if (_failed || _ready || _gone) return;
     _failed = true;
+    _late = reason == 'timeout' && !unfetched;
     if (unfetched) {
       _offline = true;
       _again?.cancel();

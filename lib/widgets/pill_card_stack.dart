@@ -800,8 +800,7 @@ class _PillCardStackState extends State<PillCardStack>
     // Either carried far enough or thrown hard enough. Distance alone made a
     // quick flick do nothing, which is the gesture most people actually make.
     final bool gone =
-        !back &&
-        (_drag.distance > kDeckThrow.value || thrown.distance > 620);
+        !back && (_drag.distance > kDeckThrow.value || thrown.distance > 620);
     if (gone) {
       // Straight down, and thrown rather than carried: the one heading a
       // card is never sent in by accident, so it can mean something —
@@ -1048,6 +1047,7 @@ class _PillCardStackState extends State<PillCardStack>
       return;
     }
     HapticFeedback.selectionClick();
+    _pages[top.id]?.settle();
     setState(() => _flipped = !_flipped);
     _read?.turned(toBack: _flipped);
     _hintIn(_flipped ? _hintAfterBack : _hintAfterFront);
