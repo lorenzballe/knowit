@@ -240,7 +240,7 @@ class CrowdPanel extends StatelessWidget {
     ];
     if (!shown.enough) {
       out
-        ..add(SizedBox(height: titled ? 6 : 0))
+        ..add(Gap(titled ? 6 : 0))
         ..add(
           Text(
             l.dailyItemFew,
@@ -248,7 +248,7 @@ class CrowdPanel extends StatelessWidget {
             style: _big(ink).copyWith(fontSize: 18),
           ),
         )
-        ..add(const SizedBox(height: 4))
+        ..add(const Gap(4))
         ..add(Text(w.soFar, style: _small(ink)));
       return Semantics(
         container: true,
@@ -263,15 +263,15 @@ class CrowdPanel extends StatelessWidget {
     final String? big = w.big;
     if (big != null) {
       out
-        ..add(SizedBox(height: titled ? 6 : 0))
+        ..add(Gap(titled ? 6 : 0))
         ..add(Text(big, key: const ValueKey('crowd-big'), style: _big(ink)));
     }
     out
-      ..add(const SizedBox(height: 2))
+      ..add(const Gap(2))
       ..add(Text(w.count, style: _small(ink)));
     switch (_form(shown)) {
       case _Form.bars:
-        out.add(const SizedBox(height: 12));
+        out.add(const Gap(12));
         final int? picked = shown.picked;
         final int? correct = shown.correct;
         for (final (int i, String o) in shown.options.indexed) {
@@ -291,7 +291,7 @@ class CrowdPanel extends StatelessWidget {
         }
       case _Form.histogram:
         out
-          ..add(const SizedBox(height: 12))
+          ..add(const Gap(12))
           ..add(_Histogram(shown: shown, ink: ink, words: w));
       case _Form.summary:
         break;
@@ -299,7 +299,7 @@ class CrowdPanel extends StatelessWidget {
     final String? after = w.after;
     if (after != null) {
       out
-        ..add(const SizedBox(height: 10))
+        ..add(const Gap(10))
         ..add(
           Text(after, key: const ValueKey('crowd-after'), style: _small(ink)),
         );
@@ -431,7 +431,7 @@ class _Bar extends StatelessWidget {
           minHeight: MediaQuery.textScalerOf(context).scale(CrowdPanel._rowMin),
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: rounded(12),
           child: Stack(
             children: [
               Positioned.fill(
@@ -444,13 +444,13 @@ class _Bar extends StatelessWidget {
                   child: ColoredBox(color: ink.withValues(alpha: strength)),
                 ),
               ),
-              Padding(
+              Pad(
                 padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
                 child: Row(
                   children: [
                     if (right) ...[
                       Icon(Icons.check_rounded, size: 16, color: ink),
-                      const SizedBox(width: 6),
+                      const Gap.across(6),
                     ],
                     Expanded(
                       child: Text.rich(
@@ -467,7 +467,7 @@ class _Bar extends StatelessWidget {
                         style: CrowdPanel._option(ink, strong: right || mine),
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const Gap.across(8),
                     SizedBox(
                       width: CrowdPanel._pctRoom,
                       child: Text(
@@ -582,7 +582,7 @@ class _Histogram extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               over(cols.mine, l.crowdYou),
-              const SizedBox(height: 4),
+              const Gap(4),
               SizedBox(
                 height: CrowdPanel._barsHeight,
                 child: Row(
@@ -596,7 +596,7 @@ class _Histogram extends StatelessWidget {
                         child: DecoratedBox(
                           decoration: BoxDecoration(
                             color: ink.withValues(alpha: 0.07),
-                            borderRadius: BorderRadius.circular(6),
+                            borderRadius: rounded(6),
                           ),
                           child: Align(
                             alignment: Alignment.bottomCenter,
@@ -615,7 +615,7 @@ class _Histogram extends StatelessWidget {
                                         ? 0.6
                                         : 0.34,
                                   ),
-                                  borderRadius: BorderRadius.circular(6),
+                                  borderRadius: rounded(6),
                                 ),
                               ),
                             ),
@@ -626,7 +626,7 @@ class _Histogram extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 6),
+              const Gap(6),
               SizedBox(
                 height: MediaQuery.textScalerOf(context).scale(12) * 1.2,
                 child: Stack(
@@ -657,7 +657,7 @@ class _Histogram extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Icon(Icons.check_rounded, size: 13, color: ink),
-                            const SizedBox(width: 2),
+                            const Gap.across(2),
                             Flexible(
                               child: Text(
                                 l.crowdAnswerMark,

@@ -266,7 +266,7 @@ class _GuideSpotState extends State<GuideSpot>
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       color: tint.withValues(alpha: 0.08 * a),
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: rounded(20),
                       border: Border.all(
                         color: tint.withValues(alpha: 0.45 * a),
                         width: 1.5,
@@ -440,13 +440,13 @@ class _GuideBannerState extends State<GuideBanner>
           type: MaterialType.transparency,
           child: InkWell(
             key: const ValueKey('profile-guide'),
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: rounded(18),
             onTap: _hide,
             child: Container(
               padding: const EdgeInsets.fromLTRB(16, 12, 10, 12),
               decoration: BoxDecoration(
                 color: context.p.inverse,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: rounded(18),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.22),
@@ -462,7 +462,7 @@ class _GuideBannerState extends State<GuideBanner>
                     size: 20,
                     color: context.p.onInverse,
                   ),
-                  const SizedBox(width: 12),
+                  const Gap.across(12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -477,7 +477,7 @@ class _GuideBannerState extends State<GuideBanner>
                             color: context.p.onInverse,
                           ),
                         ),
-                        const SizedBox(height: 2),
+                        const Gap(2),
                         Text(
                           l.profileGuideLine,
                           style: AppText.body(

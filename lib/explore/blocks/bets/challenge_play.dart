@@ -114,7 +114,7 @@ class FiveIntro extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Icon(icon, size: 16, color: ink.sub),
-        const SizedBox(width: 5),
+        const Gap.across(5),
         Text(
           text,
           maxLines: 1,
@@ -172,7 +172,7 @@ class FiveIntro extends StatelessWidget {
             ),
           ),
         ),
-        if (lined) const SizedBox(height: 12),
+        if (lined) const Gap(12),
         if (lined)
           Flexible(
             flex: 3,
@@ -207,7 +207,7 @@ class FiveIntro extends StatelessWidget {
                   color: ink.ink,
                 ),
               ),
-              const SizedBox(width: 10),
+              const Gap.across(10),
               // At the card's own right edge, over the end of the head.
               Expanded(
                 child: Text(
@@ -224,7 +224,7 @@ class FiveIntro extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           // The head and the line as tall as they need, set smaller rather
           // than make the card taller; the five fanned out in what is left.
           // The card is of one height in every state, so the room under a
@@ -264,7 +264,7 @@ class FiveIntro extends StatelessWidget {
               ),
             ),
           if (said.isNotEmpty) ...[
-            const SizedBox(height: 14),
+            const Gap(14),
             SizedBox(
               height: 20,
               child: FittedBox(
@@ -273,7 +273,7 @@ class FiveIntro extends StatelessWidget {
                 child: Row(
                   children: [
                     for (final (int i, Widget f) in said.indexed) ...[
-                      if (i > 0) const SizedBox(width: 16),
+                      if (i > 0) const Gap.across(16),
                       f,
                     ],
                   ],
@@ -281,7 +281,7 @@ class FiveIntro extends StatelessWidget {
               ),
             ),
           ],
-          const SizedBox(height: 16),
+          const Gap(16),
           SheetPrimary(
             key: const ValueKey('five-start'),
             label: begun
@@ -365,7 +365,7 @@ class FiveFrame extends StatelessWidget {
       data: Theme.of(context).copyWith(
         extensions: [context.p.isDark ? Palette.light : Palette.dark],
       ),
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.fromLTRB(20, 20, 20, 14),
         child: child,
       ),
@@ -377,7 +377,7 @@ class FiveFrame extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: ink.ground,
-          borderRadius: BorderRadius.circular(28),
+          borderRadius: rounded(28),
         ),
         child: Stack(
           children: [
@@ -589,7 +589,7 @@ class _HandCard extends StatelessWidget {
       height: height,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(width * 0.16),
+        borderRadius: rounded(width * 0.16),
         color: pill.color,
         boxShadow: [
           BoxShadow(
@@ -764,7 +764,7 @@ class _FiveInlineState extends State<FiveInline> {
     // The invitation opens into the taller card it is played in, the page
     // under it moving down with it, round at the foot at every height.
     return ClipRRect(
-      borderRadius: BorderRadius.circular(26),
+      borderRadius: rounded(26),
       child: AnimatedSize(
         duration: betMotion(context, 340),
         curve: Curves.easeInOutCubic,
@@ -831,18 +831,18 @@ class FiveShort extends StatelessWidget {
       excludeSemantics: true,
       child: Material(
         color: ink.ground,
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: rounded(26),
         child: InkWell(
           key: const ValueKey('five-short'),
-          borderRadius: BorderRadius.circular(26),
+          borderRadius: rounded(26),
           onTap: onOpen,
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.fromLTRB(20, 16, 14, 14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 BetKicker(l.fiveDone, color: ink.ink),
-                const SizedBox(height: 6),
+                const Gap(6),
                 Row(
                   children: [
                     Expanded(
@@ -863,7 +863,7 @@ class FiveShort extends StatelessWidget {
                                 color: ink.ink,
                               ),
                             ),
-                            const SizedBox(width: 5),
+                            const Gap.across(5),
                             Text(
                               l.dailyOf(of),
                               style: AppText.body(
@@ -877,7 +877,7 @@ class FiveShort extends StatelessWidget {
                       ),
                     ),
                     for (final (int i, Pill p) in cards.indexed)
-                      Padding(
+                      Pad(
                         padding: const EdgeInsets.only(left: 6),
                         child: _Verdict(
                           pill: p,
@@ -886,7 +886,7 @@ class FiveShort extends StatelessWidget {
                           size: 26,
                         ),
                       ),
-                    const SizedBox(width: 6),
+                    const Gap.across(6),
                     Icon(Icons.expand_more_rounded, size: 24, color: ink.ink),
                   ],
                 ),

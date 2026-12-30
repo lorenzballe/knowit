@@ -306,12 +306,12 @@ class ShapeTile extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     children: [
       CardMark(pill: pill, size: 15, ink: pill.ink),
-      if (read) ...[const SizedBox(width: 6), ReadMark(pill: pill)],
+      if (read) ...[const Gap.across(6), ReadMark(pill: pill)],
     ],
   );
 
   Widget _words(BuildContext context) {
-    final Widget head = Padding(
+    final Widget head = Pad(
       padding: EdgeInsets.only(left: look.markInset),
       child: ShapeHead(
         pill: pill,
@@ -365,7 +365,7 @@ class ShapeTile extends StatelessWidget {
                   height: 0.95,
                 ),
               ),
-              const SizedBox(height: 8),
+              const Gap(8),
             ] else
               SizedBox(height: look.gap),
             Expanded(
@@ -397,8 +397,8 @@ class ShapeTile extends StatelessWidget {
                             ),
                           ),
                   ),
-                  const SizedBox(width: 8),
-                  Padding(
+                  const Gap.across(8),
+                  Pad(
                     padding: const EdgeInsets.only(top: 2),
                     child: _centredMark(),
                   ),

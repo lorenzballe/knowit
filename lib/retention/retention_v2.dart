@@ -28,7 +28,7 @@ class Scene extends StatelessWidget {
       children: [
         ...layers,
         SafeArea(
-          child: Padding(
+          child: Pad(
             padding: pad,
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
           ),
@@ -135,7 +135,7 @@ class PathV2 extends StatelessWidget {
             ),
             ...nodes,
             SafeArea(
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -146,16 +146,16 @@ class PathV2 extends StatelessWidget {
                       GlassPill(
                         child: Row(mainAxisSize: MainAxisSize.min, children: [
                           Icon(Icons.local_fire_department_rounded, size: 16, color: hue),
-                          const SizedBox(width: 6),
+                          const Gap.across(6),
                           Text('4 giorni', style: AppText.body(size: 13, weight: FontWeight.w700, color: ink)),
                         ]),
                       ),
                     ]),
-                    const SizedBox(height: 18),
+                    const Gap(18),
                     kicker('Il tuo viaggio · Storia', legibleOn(hue, ground)),
-                    const SizedBox(height: 6),
+                    const Gap(6),
                     Text('Livello ${s.level}', style: AppText.display(size: 44, height: 1, spacing: -1, color: ink)),
-                    const SizedBox(height: 4),
+                    const Gap(4),
                     Text('${s.tier} · ${s.left} carte a Medioevo', style: AppText.body(size: 15, color: muted)),
                     const Spacer(),
                     Chunky('Continua da Roma', color: hue),
@@ -233,7 +233,7 @@ class _PathNode extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         textDirection: right ? TextDirection.ltr : TextDirection.rtl,
-        children: [node, const SizedBox(width: 12), label],
+        children: [node, const Gap.across(12), label],
       ),
     );
   }
@@ -305,20 +305,20 @@ class CardLevelV2 extends StatelessWidget {
       children: [
         Row(children: [
           Text('Oggi', style: AppText.display(size: 22, color: p.ink)),
-          const SizedBox(width: 10),
+          const Gap.across(10),
           for (int i = 0; i < 5; i++)
             Container(
               width: i == 1 ? 22 : 7,
               height: 7,
               margin: const EdgeInsets.only(right: 5),
-              decoration: BoxDecoration(color: i <= 1 ? p.ink : p.lineStrong, borderRadius: BorderRadius.circular(4)),
+              decoration: BoxDecoration(color: i <= 1 ? p.ink : p.lineStrong, borderRadius: rounded(4)),
             ),
         ]),
-        const SizedBox(height: 14),
+        const Gap(14),
         Expanded(
           child: Container(
             clipBehavior: Clip.antiAlias,
-            decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(34)),
+            decoration: BoxDecoration(color: c, borderRadius: rounded(34)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -335,7 +335,7 @@ class CardLevelV2 extends StatelessWidget {
                   ),
                 ),
                 Expanded(
-                  child: Padding(
+                  child: Pad(
                     padding: const EdgeInsets.fromLTRB(24, 20, 24, 22),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -345,7 +345,7 @@ class CardLevelV2 extends StatelessWidget {
                           Text('SCIENZA', style: AppText.label(size: 12, weight: FontWeight.w800, color: ink)),
                           Container(width: 3, height: 3, margin: const EdgeInsets.symmetric(horizontal: 8), decoration: BoxDecoration(color: ink.withValues(alpha: 0.5), shape: BoxShape.circle)),
                           Text('LIV. ${s.level}', style: AppText.label(size: 12, weight: FontWeight.w700, color: ink.withValues(alpha: 0.7))),
-                          const SizedBox(width: 8),
+                          const Gap.across(8),
                           for (int i = 0; i < 5; i++)
                             Container(
                               width: 5,
@@ -354,9 +354,9 @@ class CardLevelV2 extends StatelessWidget {
                               decoration: BoxDecoration(shape: BoxShape.circle, color: ink.withValues(alpha: i < (s.progress * 5).round() ? 0.85 : 0.22)),
                             ),
                         ]),
-                        const SizedBox(height: 12),
+                        const Gap(12),
                         Text('Perché il ghiaccio galleggia?', style: AppText.display(size: 32, height: 1.05, spacing: -0.6, color: ink)),
-                        const SizedBox(height: 10),
+                        const Gap(10),
                         Text("Gelando, l'acqua si allarga: le molecole si legano in un reticolo pieno di vuoti.", style: AppText.body(size: 16, height: 1.4, color: ink.withValues(alpha: 0.78))),
                       ],
                     ),
@@ -379,7 +379,7 @@ class CardLevelV2 extends StatelessWidget {
 
   Widget _cornerChip(String t) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-    decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.22), borderRadius: BorderRadius.circular(20)),
+    decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.22), borderRadius: rounded(20)),
     child: Text(t, style: AppText.body(size: 12, weight: FontWeight.w700, color: Colors.white)),
   );
 }
@@ -444,11 +444,11 @@ class DayEndV2 extends StatelessWidget {
         Glow(const Alignment(-0.8, -0.2), kSpace, radius: 0.6, alpha: p.isDark ? 0.14 : 0.1),
       ],
       children: [
-        const SizedBox(height: 18),
+        const Gap(18),
         Center(child: kicker('Giovedì · giornata finita', p.inkMuted)),
-        const SizedBox(height: 8),
+        const Gap(8),
         Center(child: Text('Cinque su cinque.', style: AppText.display(size: 38, spacing: -1, color: p.ink))),
-        const SizedBox(height: 22),
+        const Gap(22),
         Center(
           child: SizedBox(
             width: 236,
@@ -466,7 +466,7 @@ class DayEndV2 extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 26),
+        const Gap(26),
         for (final (s, icon) in subs) ...[
           Row(children: [
             Container(
@@ -475,7 +475,7 @@ class DayEndV2 extends StatelessWidget {
               decoration: BoxDecoration(color: s.color.withValues(alpha: 0.18), shape: BoxShape.circle),
               child: Icon(icon, size: 18, color: legibleOn(s.color, p.surface)),
             ),
-            const SizedBox(width: 12),
+            const Gap.across(12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('${s.name} · liv. ${s.level}', style: AppText.body(size: 16, weight: FontWeight.w700, color: p.ink)),
@@ -490,21 +490,21 @@ class DayEndV2 extends StatelessWidget {
               ]),
             ),
           ]),
-          const SizedBox(height: 14),
+          const Gap(14),
         ],
         const Spacer(),
         Container(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-          decoration: BoxDecoration(color: kHistory.withValues(alpha: p.isDark ? 0.16 : 0.14), borderRadius: BorderRadius.circular(18)),
+          decoration: BoxDecoration(color: kHistory.withValues(alpha: p.isDark ? 0.16 : 0.14), borderRadius: rounded(18)),
           child: Row(children: [
             Icon(Icons.auto_awesome_rounded, size: 18, color: legibleOn(kHistory, p.surface)),
-            const SizedBox(width: 10),
+            const Gap.across(10),
             Expanded(child: Text('Domani Storia sale al livello 6.', style: AppText.body(size: 15, weight: FontWeight.w600, color: p.ink))),
           ]),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         const Chunky('A domani'),
-        const SizedBox(height: 6),
+        const Gap(6),
       ],
     );
   }
@@ -532,20 +532,20 @@ class LevelUpV2 extends StatelessWidget {
         Positioned.fill(child: CustomPaint(painter: Confetti(confetti))),
       ],
       children: [
-        const SizedBox(height: 10),
+        const Gap(10),
         Center(child: kicker('Storia · nuovo titolo', legibleOn(hue, ground))),
         const Spacer(flex: 2),
         Center(child: Medal(size: 168, hues: [mix(hue, Colors.white, 0.1), mix(hue, Colors.red, 0.35)], icon: Icons.account_balance_rounded, number: '6')),
         const Spacer(flex: 2),
         Center(child: Text('Esperto', style: AppText.display(size: 64, height: 1, spacing: -2, color: ink))),
-        const SizedBox(height: 10),
+        const Gap(10),
         Center(child: Text('di Storia, al livello 6', style: AppText.display(size: 20, weight: FontWeight.w400, color: ink.withValues(alpha: 0.7)))),
-        const SizedBox(height: 26),
+        const Gap(26),
         Container(
           padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
           decoration: BoxDecoration(
             color: dark ? Colors.white.withValues(alpha: 0.08) : Colors.white.withValues(alpha: 0.75),
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: rounded(22),
           ),
           child: Column(children: [
             for (final (IconData i, String t) in const [
@@ -554,16 +554,16 @@ class LevelUpV2 extends StatelessWidget {
             ]) ...[
               Row(children: [
                 Icon(i, size: 19, color: legibleOn(hue, ground)),
-                const SizedBox(width: 12),
+                const Gap.across(12),
                 Expanded(child: Text(t, style: AppText.body(size: 15, weight: FontWeight.w600, color: ink))),
               ]),
-              if (t.startsWith('Carte')) const SizedBox(height: 12),
+              if (t.startsWith('Carte')) const Gap(12),
             ],
           ]),
         ),
         const Spacer(),
         Chunky('Avanti', color: hue),
-        const SizedBox(height: 6),
+        const Gap(6),
       ],
     );
   }
@@ -585,40 +585,40 @@ class ImprovingV2 extends StatelessWidget {
     return Scene(
       layers: [Glow(const Alignment(1, -0.8), kScience, radius: 0.8, alpha: p.isDark ? 0.2 : 0.22)],
       children: [
-        const SizedBox(height: 16),
+        const Gap(16),
         kicker('Sette giorni dopo', legibleOn(kScience, p.surface)),
-        const SizedBox(height: 10),
+        const Gap(10),
         Text('Stai\nmigliorando.', style: AppText.display(size: 46, height: 0.98, spacing: -1.4, color: p.ink)),
-        const SizedBox(height: 20),
+        const Gap(20),
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
           Text('+21%', style: AppText.display(size: 80, height: 0.9, spacing: -3, color: legibleOn(kScience, p.surface))),
-          const SizedBox(width: 12),
-          Expanded(child: Padding(padding: const EdgeInsets.only(bottom: 6), child: Text('risposte giuste rispetto al tuo primo giorno', style: AppText.body(size: 14, height: 1.3, color: p.inkMuted)))),
+          const Gap.across(12),
+          Expanded(child: Pad(padding: const EdgeInsets.only(bottom: 6), child: Text('risposte giuste rispetto al tuo primo giorno', style: AppText.body(size: 14, height: 1.3, color: p.inkMuted)))),
         ]),
-        const SizedBox(height: 24),
+        const Gap(24),
         Expanded(
           child: Container(
             padding: const EdgeInsets.fromLTRB(18, 18, 18, 12),
-            decoration: BoxDecoration(color: p.surfaceRaised, borderRadius: BorderRadius.circular(28)),
+            decoration: BoxDecoration(color: p.surfaceRaised, borderRadius: rounded(28)),
             child: Column(children: [
               Expanded(child: CustomPaint(size: Size.infinite, painter: _Lines([for (final r in rows) (r.$5, r.$2)], p))),
-              const SizedBox(height: 8),
+              const Gap(8),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 for (final d in ['L', 'M', 'M', 'G', 'V', 'S', 'D']) Text(d, style: AppText.body(size: 12, color: p.inkFaint)),
               ]),
             ]),
           ),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         Row(children: [
           for (int i = 0; i < rows.length; i++) ...[
             Expanded(
               child: Container(
                 padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
-                decoration: BoxDecoration(color: rows[i].$2.withValues(alpha: p.isDark ? 0.14 : 0.16), borderRadius: BorderRadius.circular(18)),
+                decoration: BoxDecoration(color: rows[i].$2.withValues(alpha: p.isDark ? 0.14 : 0.16), borderRadius: rounded(18)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(rows[i].$1, style: AppText.body(size: 13, weight: FontWeight.w700, color: p.ink)),
-                  const SizedBox(height: 4),
+                  const Gap(4),
                   RichText(text: TextSpan(children: [
                     TextSpan(text: '${rows[i].$3}', style: AppText.display(size: 18, color: p.inkFaint)),
                     TextSpan(text: ' → ', style: AppText.body(size: 14, color: p.inkFaint)),
@@ -627,12 +627,12 @@ class ImprovingV2 extends StatelessWidget {
                 ]),
               ),
             ),
-            if (i < rows.length - 1) const SizedBox(width: 10),
+            if (i < rows.length - 1) const Gap.across(10),
           ],
         ]),
-        const SizedBox(height: 14),
+        const Gap(14),
         const Chunky('Condividi'),
-        const SizedBox(height: 6),
+        const Gap(6),
       ],
     );
   }
@@ -689,9 +689,9 @@ class WeeklyV2 extends StatelessWidget {
         Glow(const Alignment(0, -0.45), a, radius: 0.7, alpha: p.isDark ? 0.22 : 0.16),
       ],
       children: [
-        const SizedBox(height: 10),
+        const Gap(10),
         Center(child: kicker('La tua settimana', p.inkMuted)),
-        const SizedBox(height: 22),
+        const Gap(22),
         Center(
           child: fitRing(
             250,
@@ -708,29 +708,29 @@ class WeeklyV2 extends StatelessWidget {
             ]),
           ),
         ),
-        const SizedBox(height: 22),
+        const Gap(22),
         Center(child: Text('Ancora 2 e la settimana è piena.', style: AppText.display(size: 22, color: p.ink))),
-        const SizedBox(height: 22),
+        const Gap(22),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             for (int i = 0; i < 7; i++)
               Column(children: [
                 _Pill(week[i], a, b),
-                const SizedBox(height: 8),
+                const Gap(8),
                 Text(days[i], style: AppText.body(size: 12, weight: week[i] == 3 ? FontWeight.w800 : FontWeight.w500, color: week[i] == 3 ? p.ink : p.inkMuted)),
               ]),
           ],
         ),
-        const SizedBox(height: 22),
+        const Gap(22),
         Container(
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-          decoration: BoxDecoration(color: p.surfaceRaised, borderRadius: BorderRadius.circular(22)),
+          decoration: BoxDecoration(color: p.surfaceRaised, borderRadius: rounded(22)),
           child: Row(children: [
             const IceCube(size: 46),
-            const SizedBox(width: 6),
+            const Gap.across(6),
             const IceCube(size: 46),
-            const SizedBox(width: 14),
+            const Gap.across(14),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('2 jolly', style: AppText.display(size: 20, color: p.ink)),
@@ -745,7 +745,7 @@ class WeeklyV2 extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
           decoration: BoxDecoration(
             color: p.isDark ? const Color(0xFF1C1C22) : Colors.white,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: rounded(22),
             boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: p.isDark ? 0.4 : 0.08), blurRadius: 24, offset: const Offset(0, 8))],
           ),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -753,24 +753,24 @@ class WeeklyV2 extends StatelessWidget {
               width: 38,
               height: 38,
               alignment: Alignment.center,
-              decoration: BoxDecoration(color: p.isDark ? Colors.white : Colors.black, borderRadius: BorderRadius.circular(10)),
+              decoration: BoxDecoration(color: p.isDark ? Colors.white : Colors.black, borderRadius: rounded(10)),
               child: Text('A', style: AppText.display(size: 20, color: p.isDark ? Colors.black : Colors.white)),
             ),
-            const SizedBox(width: 12),
+            const Gap.across(12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
                   Expanded(child: Text('Astute', style: AppText.body(size: 13, weight: FontWeight.w700, color: p.ink))),
                   Text('sab 20:30', style: AppText.body(size: 12, color: p.inkMuted)),
                 ]),
-                const SizedBox(height: 2),
+                const Gap(2),
                 Text('Domani si chiude la settimana', style: AppText.body(size: 15, weight: FontWeight.w600, color: p.ink)),
                 Text('Cinque carte, tre minuti, e un jolly in più.', style: AppText.body(size: 14, color: p.inkMuted)),
               ]),
             ),
           ]),
         ),
-        const SizedBox(height: 6),
+        const Gap(6),
       ],
     );
   }
@@ -791,7 +791,7 @@ class _Pill extends StatelessWidget {
           width: w,
           height: h,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: rounded(16),
             gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [b, a]),
             boxShadow: [BoxShadow(color: darker(a, 0.3), offset: const Offset(0, 4))],
           ),
@@ -803,11 +803,11 @@ class _Pill extends StatelessWidget {
         return Container(
           width: w,
           height: h,
-          decoration: BoxDecoration(borderRadius: BorderRadius.circular(16), color: a.withValues(alpha: 0.14)),
+          decoration: BoxDecoration(borderRadius: rounded(16), color: a.withValues(alpha: 0.14)),
           child: Center(child: Container(width: 10, height: 10, decoration: BoxDecoration(color: a, shape: BoxShape.circle))),
         );
       default:
-        return Container(width: w, height: h, decoration: BoxDecoration(borderRadius: BorderRadius.circular(16), color: p.isDark ? Colors.white.withValues(alpha: 0.06) : Colors.black.withValues(alpha: 0.05)));
+        return Container(width: w, height: h, decoration: BoxDecoration(borderRadius: rounded(16), color: p.isDark ? Colors.white.withValues(alpha: 0.06) : Colors.black.withValues(alpha: 0.05)));
     }
   }
 }
@@ -824,12 +824,12 @@ class IceCube extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(size * 0.28),
+        borderRadius: rounded(size * 0.28),
         gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFDCEBFF), Color(0xFF8FB2FF), Color(0xFF5C7CFF)]),
         boxShadow: [BoxShadow(color: kJolly.withValues(alpha: 0.5), blurRadius: 14, offset: const Offset(0, 5))],
       ),
       child: Stack(children: [
-        Positioned(left: size * 0.14, top: size * 0.12, child: Container(width: size * 0.32, height: size * 0.12, decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.75), borderRadius: BorderRadius.circular(size)))),
+        Positioned(left: size * 0.14, top: size * 0.12, child: Container(width: size * 0.32, height: size * 0.12, decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.75), borderRadius: rounded(size)))),
         Center(child: Icon(Icons.ac_unit_rounded, size: size * 0.46, color: Colors.white)),
       ]),
     ),
@@ -852,11 +852,11 @@ class _Card extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(34),
+        borderRadius: rounded(34),
         boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.3), blurRadius: 30, offset: const Offset(0, 16))],
       ),
       child: Stack(children: [
-        Padding(
+        Pad(
           padding: const EdgeInsets.all(26),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(subject, style: AppText.body(size: 14, weight: FontWeight.w700, color: ink)),
@@ -878,7 +878,7 @@ class LessHintV2 extends StatelessWidget {
     return Scene(
       children: [
         Text('3 di 5', style: AppText.body(size: 14, weight: FontWeight.w600, color: p.inkMuted)),
-        const SizedBox(height: 14),
+        const Gap(14),
         Expanded(
           child: Stack(clipBehavior: Clip.none, children: [
             // The next card waiting behind.
@@ -899,7 +899,7 @@ class LessHintV2 extends StatelessWidget {
                     width: 8,
                     height: 70,
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(4),
+                      borderRadius: rounded(4),
                       gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.white.withValues(alpha: 0), Colors.white.withValues(alpha: 0.9)]),
                     ),
                   ),
@@ -918,11 +918,11 @@ class LessHintV2 extends StatelessWidget {
             ),
           ]),
         ),
-        const SizedBox(height: 44),
+        const Gap(44),
         Text('Non ti interessa?', textAlign: TextAlign.center, style: AppText.display(size: 28, spacing: -0.6, color: p.ink)),
-        const SizedBox(height: 6),
+        const Gap(6),
         Text('Trascinala giù. Domani vedrai meno carte di Sport.', textAlign: TextAlign.center, style: AppText.body(size: 16, height: 1.4, color: p.inkMuted)),
-        const SizedBox(height: 10),
+        const Gap(10),
       ],
     );
   }
@@ -937,24 +937,24 @@ class LessToastV2 extends StatelessWidget {
     return Scene(
       children: [
         Text('Oggi · 4 di 5', style: AppText.body(size: 14, weight: FontWeight.w600, color: p.inkMuted)),
-        const SizedBox(height: 14),
+        const Gap(14),
         Expanded(child: _Card(kHistory, 'Storia', 'La città che ha cambiato nome sette volte in un secolo.', Icons.location_city_rounded)),
-        const SizedBox(height: 18),
+        const Gap(18),
         Container(
           padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
           decoration: BoxDecoration(
             color: p.isDark ? const Color(0xFF1E1E24) : const Color(0xFF16161A),
-            borderRadius: BorderRadius.circular(26),
+            borderRadius: rounded(26),
             boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: p.isDark ? 0.3 : 0.12), blurRadius: 20, offset: const Offset(0, 8))],
           ),
           child: Row(children: [
             Container(
               width: 44,
               height: 44,
-              decoration: BoxDecoration(color: kSport, borderRadius: BorderRadius.circular(14)),
+              decoration: BoxDecoration(color: kSport, borderRadius: rounded(14)),
               child: Icon(Icons.trending_down_rounded, color: inkOn(kSport), size: 22),
             ),
-            const SizedBox(width: 12),
+            const Gap.across(12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('Meno Sport', style: AppText.body(size: 16, weight: FontWeight.w700, color: Colors.white)),
@@ -966,14 +966,14 @@ class LessToastV2 extends StatelessWidget {
               width: 92,
               height: 44,
               child: Stack(children: [
-                Container(decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(22))),
-                FractionallySizedBox(widthFactor: 0.62, child: Container(decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(22)))),
+                Container(decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.12), borderRadius: rounded(22))),
+                FractionallySizedBox(widthFactor: 0.62, child: Container(decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.14), borderRadius: rounded(22)))),
                 Center(child: Text('Annulla', style: AppText.body(size: 15, weight: FontWeight.w700, color: Colors.white))),
               ]),
             ),
           ]),
         ),
-        const SizedBox(height: 6),
+        const Gap(6),
       ],
     );
   }
@@ -988,16 +988,16 @@ class LessUnderstoodV2 extends StatelessWidget {
     Widget tile(String name, Color c, IconData icon, double h, String tag, bool up) => Container(
       height: h,
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(26)),
+      decoration: BoxDecoration(color: c, borderRadius: rounded(26)),
       child: Stack(children: [
         Positioned(right: -24, bottom: -24, child: Icon(icon, size: h * 0.9, color: inkOn(c).withValues(alpha: 0.12))),
         Glow(const Alignment(-1, -1), Colors.white, radius: 1.2, alpha: 0.22),
-        Padding(
+        Pad(
           padding: const EdgeInsets.all(18),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               Icon(up ? Icons.north_rounded : Icons.south_rounded, size: 18, color: inkOn(c)),
-              const SizedBox(width: 4),
+              const Gap.across(4),
               Text(tag, style: AppText.label(size: 12, weight: FontWeight.w800, color: inkOn(c))),
             ]),
             const Spacer(),
@@ -1009,49 +1009,49 @@ class LessUnderstoodV2 extends StatelessWidget {
     return Scene(
       layers: [Glow(const Alignment(-0.6, 0.2), kHistory, radius: 0.8, alpha: p.isDark ? 0.18 : 0.14)],
       children: [
-        const SizedBox(height: 16),
+        const Gap(16),
         kicker('Il tuo mix, aggiornato', p.inkMuted),
-        const SizedBox(height: 10),
+        const Gap(10),
         Text('Abbiamo\ncapito.', style: AppText.display(size: 48, height: 0.98, spacing: -1.5, color: p.ink)),
-        const SizedBox(height: 12),
+        const Gap(12),
         Text('Tre carte di Sport trascinate giù. Ogni Storia letta fino in fondo.', style: AppText.body(size: 16, height: 1.4, color: p.inkMuted)),
-        const SizedBox(height: 26),
+        const Gap(26),
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
           Expanded(flex: 3, child: tile('Storia', kHistory, Icons.account_balance_rounded, 250, 'PIÙ', true)),
-          const SizedBox(width: 12),
+          const Gap.across(12),
           Expanded(flex: 2, child: tile('Sport', kSport, Icons.sports_soccer_rounded, 120, 'MENO', false)),
         ]),
-        const SizedBox(height: 22),
+        const Gap(22),
         kicker('Le tue carte, da domani', p.inkMuted),
-        const SizedBox(height: 10),
+        const Gap(10),
         ClipRRect(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: rounded(8),
           child: SizedBox(
             height: 16,
             child: Row(children: [
               for (final (Color c, int f) in [(kHistory, 34), (kScience, 22), (kPsych, 18), (kSpace, 16), (kSport, 6)]) ...[
                 Expanded(flex: f, child: Container(color: c)),
-                const SizedBox(width: 2),
+                const Gap.across(2),
               ],
             ]),
           ),
         ),
-        const SizedBox(height: 8),
+        const Gap(8),
         Row(children: [
           for (final (String n, Color c) in [('Storia', kHistory), ('Scienza', kScience), ('Psicologia', kPsych), ('Spazio', kSpace), ('Sport', kSport)]) ...[
             Container(width: 8, height: 8, decoration: BoxDecoration(color: c, shape: BoxShape.circle)),
-            const SizedBox(width: 4),
+            const Gap.across(4),
             Text(n, style: AppText.body(size: 12, color: p.inkMuted)),
-            const SizedBox(width: 10),
+            const Gap.across(10),
           ],
         ]),
-        const SizedBox(height: 16),
+        const Gap(16),
         Text('Sport non sparisce: torna ogni tanto, per non chiuderti fuori da niente.', style: AppText.body(size: 13, height: 1.4, color: p.inkMuted)),
         const Spacer(),
         const Chunky('Perfetto'),
-        const SizedBox(height: 16),
+        const Gap(16),
         Center(child: Text('Rivedi il mix', style: AppText.body(size: 15, weight: FontWeight.w700, color: p.ink))),
-        const SizedBox(height: 8),
+        const Gap(8),
       ],
     );
   }
@@ -1070,12 +1070,12 @@ class SuggestionV2 extends StatelessWidget {
     return Scene(
       children: [
         Text('Fine giornata · 6 di 6', style: AppText.body(size: 14, weight: FontWeight.w600, color: p.inkMuted)),
-        const SizedBox(height: 14),
+        const Gap(14),
         Expanded(
           child: Container(
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(34),
+              borderRadius: rounded(34),
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
@@ -1087,35 +1087,35 @@ class SuggestionV2 extends StatelessWidget {
               Glow(const Alignment(0, -0.6), hue, radius: 0.8, alpha: dark ? 0.45 : 0.4),
               // A temple at dusk: the subject, drawn.
               Positioned(left: 0, right: 0, top: 40, height: 230, child: CustomPaint(painter: _Temple(hue, dark))),
-              Padding(
+              Pad(
                 padding: const EdgeInsets.fromLTRB(26, 22, 26, 24),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Row(children: [
                     Icon(Icons.auto_awesome_rounded, size: 16, color: legibleOn(hue, dark ? kNight : Colors.white)),
-                    const SizedBox(width: 6),
+                    const Gap.across(6),
                     kicker('Una cosa su di te', legibleOn(hue, dark ? kNight : Colors.white)),
                   ]),
                   const Spacer(),
                   Text('Leggi sempre fino in fondo la storia antica.', style: AppText.display(size: 34, height: 1.05, spacing: -0.8, color: dark ? Colors.white : const Color(0xFF2A1A05))),
-                  const SizedBox(height: 12),
+                  const Gap(12),
                   Row(children: [
                     for (int i = 0; i < 6; i++)
-                      Container(width: 18, height: 6, margin: const EdgeInsets.only(right: 4), decoration: BoxDecoration(color: hue, borderRadius: BorderRadius.circular(3))),
-                    const SizedBox(width: 6),
+                      Container(width: 18, height: 6, margin: const EdgeInsets.only(right: 4), decoration: BoxDecoration(color: hue, borderRadius: rounded(3))),
+                    const Gap.across(6),
                     Text('6 su 6 questa settimana', style: AppText.body(size: 13, weight: FontWeight.w600, color: (dark ? Colors.white : Colors.black).withValues(alpha: 0.6))),
                   ]),
-                  const SizedBox(height: 22),
+                  const Gap(22),
                   Text('Ne vuoi di più?', style: AppText.display(size: 20, color: dark ? Colors.white : const Color(0xFF2A1A05))),
-                  const SizedBox(height: 12),
+                  const Gap(12),
                   Chunky('Sì, più storia antica', color: hue),
-                  const SizedBox(height: 14),
+                  const Gap(14),
                   Center(child: Text('Va bene così', style: AppText.body(size: 15, weight: FontWeight.w700, color: (dark ? Colors.white : Colors.black).withValues(alpha: 0.55)))),
                 ]),
               ),
             ]),
           ),
         ),
-        const SizedBox(height: 12),
+        const Gap(12),
         Center(child: Text('Un suggerimento a settimana, mai di più.', style: AppText.body(size: 13, color: p.inkMuted))),
       ],
     );

@@ -269,14 +269,14 @@ class CloserTile extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 8),
+            const Gap.across(8),
             BetKicker(
               l.betsStepOf(math.min(game.taken + 1, steps), steps),
               color: ink.sub,
             ),
           ],
         ),
-        const SizedBox(height: 10),
+        const Gap(10),
         // Less and more side by side, or one over the other where a word
         // and its arrow would not fit half the row.
         BetChips(
@@ -298,7 +298,7 @@ class CloserTile extends StatelessWidget {
             onTap: () => tap(i == 1),
           ),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         BetVerdict(
           message(game),
           key: ValueKey('bets-closer-said-${pill.id}'),
@@ -350,7 +350,7 @@ class CloserTile extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 7),
+          const Gap(7),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -365,7 +365,7 @@ class CloserTile extends StatelessWidget {
 
     Widget whole(Widget foot) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [track(), const SizedBox(height: 14), foot],
+      children: [track(), const Gap(14), foot],
     );
 
     return BetFrame(

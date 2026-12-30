@@ -49,7 +49,7 @@ Widget _eyebrow(BuildContext context, String text) => Text(
 
 BoxDecoration _panel(Palette p) => BoxDecoration(
   color: p.surfaceRaised,
-  borderRadius: BorderRadius.circular(22),
+  borderRadius: rounded(22),
 );
 
 /// A question answered once: its options, then the reason for the one
@@ -84,7 +84,7 @@ class SharpenQuestionView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _eyebrow(context, eyebrow),
-          const SizedBox(height: 8),
+          const Gap(8),
           Text(
             question.prompt,
             style: AppText.display(
@@ -94,9 +94,9 @@ class SharpenQuestionView extends StatelessWidget {
               color: p.ink,
             ),
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           for (int i = 0; i < question.options.length; i++)
-            Padding(
+            Pad(
               padding: const EdgeInsets.only(bottom: 8),
               child: _OptionTile(
                 key: ValueKey('sharpen-option-$i'),
@@ -112,7 +112,7 @@ class SharpenQuestionView extends StatelessWidget {
               ),
             ),
           if (chosen != null) ...[
-            const SizedBox(height: 6),
+            const Gap(6),
             Text(
               chosen.right ? l.sharpenCheckRight : l.sharpenCheckNotQuite,
               key: const ValueKey('sharpen-verdict'),
@@ -122,13 +122,13 @@ class SharpenQuestionView extends StatelessWidget {
                 color: chosen.right ? _kRight : p.alert,
               ),
             ),
-            const SizedBox(height: 4),
+            const Gap(4),
             Text(
               chosen.why,
               style: AppText.body(size: 15, height: 1.45, color: p.ink),
             ),
             if (!chosen.right && question.right >= 0) ...[
-              const SizedBox(height: 8),
+              const Gap(8),
               Text(
                 _alone(question.options[question.right].why),
                 style: AppText.body(
@@ -179,11 +179,11 @@ class _OptionTile extends StatelessWidget {
       selected: state == _Tile.right || state == _Tile.wrong,
       child: Material(
         color: bg,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: rounded(16),
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
-          child: Padding(
+          borderRadius: rounded(16),
+          child: Pad(
             padding: const EdgeInsets.fromLTRB(14, 13, 14, 13),
             child: Text(
               text,
@@ -222,7 +222,7 @@ class ChapterCheck extends StatelessWidget {
     }
     return ListenableBuilder(
       listenable: app.sharpen,
-      builder: (context, _) => Padding(
+      builder: (context, _) => Pad(
         padding: const EdgeInsets.only(bottom: 20),
         child: SharpenQuestionView(
           key: ValueKey('sharpen-check-$part'),
@@ -272,7 +272,7 @@ class ExerciseCard extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
           decoration: BoxDecoration(
             color: p.inverse,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: rounded(22),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -286,7 +286,7 @@ class ExerciseCard extends StatelessWidget {
                   color: p.onInverse.withValues(alpha: 0.6),
                 ),
               ),
-              const SizedBox(height: 8),
+              const Gap(8),
               Text(
                 ex.title,
                 style: AppText.display(
@@ -296,9 +296,9 @@ class ExerciseCard extends StatelessWidget {
                   color: p.onInverse,
                 ),
               ),
-              const SizedBox(height: 12),
+              const Gap(12),
               for (int i = 0; i < ex.steps.length; i++)
-                Padding(
+                Pad(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -327,7 +327,7 @@ class ExerciseCard extends StatelessWidget {
                     ],
                   ),
                 ),
-              const SizedBox(height: 8),
+              const Gap(8),
               if (r.exerciseDone)
                 Text(
                   l.sharpenExerciseDoneSaid,
@@ -449,12 +449,12 @@ class _TakeawayCardState extends State<TakeawayCard> {
                   color: p.ink,
                 ),
               ),
-              const SizedBox(height: 4),
+              const Gap(4),
               Text(
                 l.sharpenTakeawayLine,
                 style: AppText.body(size: 14, height: 1.4, color: p.inkMuted),
               ),
-              const SizedBox(height: 12),
+              const Gap(12),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
@@ -469,7 +469,7 @@ class _TakeawayCardState extends State<TakeawayCard> {
                         key: ValueKey('sharpen-takeaway-$i'),
                         customBorder: const StadiumBorder(),
                         onTap: () => _text.text = s.takeaways[i],
-                        child: Padding(
+                        child: Pad(
                           padding: const EdgeInsets.fromLTRB(14, 9, 14, 9),
                           child: Text(
                             s.takeaways[i],
@@ -486,7 +486,7 @@ class _TakeawayCardState extends State<TakeawayCard> {
                     ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const Gap(12),
               TextField(
                 key: const ValueKey('sharpen-takeaway-field'),
                 controller: _text,
@@ -505,12 +505,12 @@ class _TakeawayCardState extends State<TakeawayCard> {
                   filled: true,
                   fillColor: p.surface,
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: rounded(16),
                     borderSide: BorderSide.none,
                   ),
                 ),
               ),
-              const SizedBox(height: 12),
+              const Gap(12),
               Align(
                 alignment: Alignment.centerRight,
                 child: same
@@ -614,7 +614,7 @@ class TakeawaysBox extends StatelessWidget {
         final List<Takeaway> all = app.sharpen.takeaways;
         if (all.isEmpty) return const SizedBox.shrink();
         final Palette p = context.p;
-        return Padding(
+        return Pad(
           padding: const EdgeInsets.only(top: 22),
           child: Container(
             key: const ValueKey('profile-takeaways'),
@@ -624,9 +624,9 @@ class TakeawaysBox extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _eyebrow(context, context.l10n.sharpenTakeawaysProfile),
-                const SizedBox(height: 10),
+                const Gap(10),
                 for (final Takeaway t in all)
-                  Padding(
+                  Pad(
                     padding: const EdgeInsets.only(bottom: 12),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -640,7 +640,7 @@ class TakeawaysBox extends StatelessWidget {
                             color: p.ink,
                           ),
                         ),
-                        const SizedBox(height: 3),
+                        const Gap(3),
                         Text(
                           titleOf(t.book),
                           style: AppText.body(size: 13, color: p.inkMuted),

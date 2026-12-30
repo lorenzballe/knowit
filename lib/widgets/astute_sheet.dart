@@ -94,10 +94,7 @@ class AstuteSheet extends StatelessWidget {
     child: Container(
       width: 36,
       height: 5,
-      decoration: BoxDecoration(
-        color: colour,
-        borderRadius: BorderRadius.circular(3),
-      ),
+      decoration: BoxDecoration(color: colour, borderRadius: rounded(3)),
     ),
   );
 
@@ -105,7 +102,7 @@ class AstuteSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final Palette p = context.p;
     final double foot = math.max(MediaQuery.paddingOf(context).bottom, 12);
-    return Padding(
+    return Pad(
       padding: whole
           ? EdgeInsets.zero
           : EdgeInsets.fromLTRB(10, 0, 10, foot - 4),
@@ -136,7 +133,7 @@ class AstuteSheet extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const SizedBox(height: 8),
+                      const Gap(8),
                       _grabber(p.inkFaint.withValues(alpha: 0.45)),
                       Flexible(child: child),
                     ],
@@ -183,7 +180,7 @@ class AstuteSurface extends StatelessWidget {
     final (Color top, Color bottom) = _ground(p);
     final BorderRadius r = grounded
         ? BorderRadius.vertical(top: Radius.circular(radius))
-        : BorderRadius.circular(radius);
+        : rounded(radius);
     final double a = p.isDark ? 0.2 : 0.11;
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -553,7 +550,7 @@ class _AstuteEmblemState extends State<AstuteEmblem>
                     scale: 1 + 0.05 * breath,
                     child: Container(
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(mark * 0.24),
+                        borderRadius: rounded(mark * 0.24),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(
@@ -565,7 +562,7 @@ class _AstuteEmblemState extends State<AstuteEmblem>
                         ],
                       ),
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(mark * 0.24),
+                        borderRadius: rounded(mark * 0.24),
                         child: BrandMark(size: mark),
                       ),
                     ),
@@ -658,7 +655,7 @@ class PlaceGlyph extends StatelessWidget {
         width: size,
         height: size,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(size * 0.28),
+          borderRadius: rounded(size * 0.28),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: p.isDark ? 0.4 : 0.1),
@@ -668,7 +665,7 @@ class PlaceGlyph extends StatelessWidget {
           ],
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(size * 0.28),
+          borderRadius: rounded(size * 0.28),
           child: CustomPaint(
             size: Size.square(size),
             painter: _Map(dark: p.isDark),

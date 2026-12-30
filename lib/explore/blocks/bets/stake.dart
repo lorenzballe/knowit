@@ -280,12 +280,12 @@ class StakeTile extends StatelessWidget {
         ? Row(
             children: [
               stakeLabel,
-              const SizedBox(width: 9),
+              const Gap.across(9),
               for (int j = 0; j < stakeChips.length; j++) ...[
-                if (j > 0) const SizedBox(width: 6),
+                if (j > 0) const Gap.across(6),
                 stakeChips[j],
               ],
-              const SizedBox(width: 8),
+              const Gap.across(8),
               Expanded(
                 child: Align(alignment: Alignment.centerRight, child: betOrWhy),
               ),
@@ -300,7 +300,7 @@ class StakeTile extends StatelessWidget {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [stakeLabel, ...stakeChips],
               ),
-              const SizedBox(height: 8),
+              const Gap(8),
               Align(alignment: Alignment.centerRight, child: betOrWhy),
             ],
           );
@@ -344,7 +344,7 @@ class StakeTile extends StatelessWidget {
           style: AppText.body(size: 12.5, weight: FontWeight.w600),
           builder: option,
         ),
-        const SizedBox(height: 12),
+        const Gap(12),
         foot,
       ],
     );

@@ -126,7 +126,7 @@ class _NewsScaffold extends StatelessWidget {
                   floating: true,
                   onPressed: () => Navigator.of(context).maybePop(),
                 ),
-                const SizedBox(width: 12),
+                const Gap.across(12),
                 const Spacer(),
                 if (stories.isNotEmpty)
                   _ListenButton(stories: stories, label: listenLabel),
@@ -165,7 +165,7 @@ class _ListenButton extends StatelessWidget {
           padding: const EdgeInsets.only(left: 6, right: 14),
           decoration: BoxDecoration(
             color: p.surfaceRaised,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: rounded(20),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -181,7 +181,7 @@ class _ListenButton extends StatelessWidget {
                   color: p.surface,
                 ),
               ),
-              const SizedBox(width: 8),
+              const Gap.across(8),
               Flexible(
                 child: Text(
                   minutes,
@@ -214,12 +214,12 @@ class _Masthead extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.fromLTRB(_gutter, 0, _gutter, 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (eyebrow != null) ...[eyebrow!, const SizedBox(height: 8)],
+          if (eyebrow != null) ...[eyebrow!, const Gap(8)],
           Text(
             title,
             style: AppText.display(
@@ -231,7 +231,7 @@ class _Masthead extends StatelessWidget {
             ),
           ),
           if (under != null) ...[
-            const SizedBox(height: 6),
+            const Gap(6),
             Text(
               under!,
               maxLines: 1,
@@ -363,8 +363,8 @@ class _NewsTodayPageState extends State<NewsTodayPage> {
     Pill? lead,
   ) => [
     if (lead != null) ...[
-      const SizedBox(height: 18),
-      Padding(
+      const Gap(18),
+      Pad(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: SizedBox(
           height: _grown(context, 300),
@@ -387,13 +387,13 @@ class _NewsTodayPageState extends State<NewsTodayPage> {
         // (the owner's "1, 2, then the week"), and only inside News.
         if (i == _weekAfter(stories, desks, lead))
           NewsWeekSection(isRead: widget.isRead, onRead: widget.onRead),
-        const SizedBox(height: 30),
+        const Gap(30),
         _DeskHead(
           desk: desk,
           count: row.length,
           onSeeAll: () => _pick(desk, toTop: true),
         ),
-        const SizedBox(height: 12),
+        const Gap(12),
         NewsCarousel(
           name: 'news-desk-$desk',
           stories: row,
@@ -421,8 +421,8 @@ class _NewsTodayPageState extends State<NewsTodayPage> {
     final Palette p = context.p;
     final NewsDesk d = newsDeskOf(context, desk);
     return [
-      const SizedBox(height: 22),
-      Padding(
+      const Gap(22),
+      Pad(
         padding: const EdgeInsets.symmetric(horizontal: _gutter),
         child: Row(
           children: [
@@ -445,9 +445,9 @@ class _NewsTodayPageState extends State<NewsTodayPage> {
           ],
         ),
       ),
-      const SizedBox(height: 14),
+      const Gap(14),
       for (final Pill s in stories)
-        Padding(
+        Pad(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
           child: SizedBox(
             height: _grown(context, 210),
@@ -485,7 +485,7 @@ class _DeskHead extends StatelessWidget {
     final l = context.l10n;
     final Palette p = context.p;
     final NewsDesk d = newsDeskOf(context, desk);
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(left: _gutter, right: 8),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
@@ -505,7 +505,7 @@ class _DeskHead extends StatelessWidget {
                     color: p.ink,
                   ),
                 ),
-                const SizedBox(height: 3),
+                const Gap(3),
                 Text(
                   l.newsStories(count),
                   style: AppText.body(size: 13, color: p.inkMuted),
@@ -513,7 +513,7 @@ class _DeskHead extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: 8),
+          const Gap.across(8),
           Semantics(
             button: true,
             child: GestureDetector(
@@ -522,7 +522,7 @@ class _DeskHead extends StatelessWidget {
               onTap: onSeeAll,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: 44),
-                child: Padding(
+                child: Pad(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -615,9 +615,9 @@ class _NewsDeskPageState extends State<NewsDeskPage> {
             }
           },
         ),
-        const SizedBox(height: 16),
+        const Gap(16),
         for (final Pill s in stories)
-          Padding(
+          Pad(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
             child: SizedBox(
               height: _grown(context, 210),

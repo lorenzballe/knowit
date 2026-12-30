@@ -79,7 +79,7 @@ BoxDecoration cardFace(
   final Palette p = context.p;
   return BoxDecoration(
     color: colour,
-    borderRadius: BorderRadius.circular(radius),
+    borderRadius: rounded(radius),
     border: ring != null
         ? Border.all(color: ring, width: ringWidth)
         : cardHairline(colour, ground ?? p.surface),
@@ -124,7 +124,7 @@ class CardDim extends StatelessWidget {
             child: DecoratedBox(
               decoration: BoxDecoration(
                 color: ground.withValues(alpha: t),
-                borderRadius: BorderRadius.circular(radius),
+                borderRadius: rounded(radius),
               ),
             ),
           ),

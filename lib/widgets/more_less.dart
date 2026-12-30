@@ -128,7 +128,7 @@ class _MoreLessControlState extends State<MoreLessControl> {
                       ),
                       decoration: BoxDecoration(
                         color: ink,
-                        borderRadius: BorderRadius.circular(999),
+                        borderRadius: rounded(999),
                       ),
                       child: Text(
                         _picked == false

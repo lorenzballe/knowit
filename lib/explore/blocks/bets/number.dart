@@ -208,7 +208,7 @@ class NumberTile extends StatelessWidget {
             children: [
               for (int i = 0; i < steps.length; i++) ...[
                 Expanded(flex: 10, child: stepper(i)),
-                const SizedBox(width: 6),
+                const Gap.across(6),
               ],
               Expanded(flex: 13, child: lockChip),
             ],
@@ -223,7 +223,7 @@ class NumberTile extends StatelessWidget {
                 chrome: 8,
                 builder: stepper,
               ),
-              const SizedBox(height: 6),
+              const Gap(6),
               lockChip,
             ],
           );
@@ -252,14 +252,14 @@ class NumberTile extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 10),
+          const Gap(10),
           _Legend(
             ink: ink,
             from: say(0),
             to: unit.length <= 12 ? amount(top) : say(top),
             width: inner,
           ),
-          const SizedBox(height: 10),
+          const Gap(10),
           BetVerdict(
             s == null ? verdict : '$verdict ${l.elided(l.betsYouWereSure(s))}',
             key: ValueKey('bets-number-said-${pill.id}'),
@@ -323,7 +323,7 @@ class NumberTile extends StatelessWidget {
                     children: [
                       number,
                       if (unit.isNotEmpty) ...[
-                        const SizedBox(width: 7),
+                        const Gap.across(7),
                         Flexible(child: unitText),
                       ],
                     ],
@@ -332,13 +332,13 @@ class NumberTile extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(width: inner, child: number),
-                      const SizedBox(height: 4),
+                      const Gap(4),
                       unitText,
                     ],
                   ),
           ),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         foot,
       ],
     );
@@ -537,18 +537,15 @@ class _Legend extends StatelessWidget {
             border: Border.all(color: ink.sub, width: 1.5),
           ),
         ),
-        const SizedBox(width: 4),
+        const Gap.across(4),
         Text(l.betsYou, style: style),
         Text('  ·  ', style: style),
         Container(
           width: 3,
           height: 9,
-          decoration: BoxDecoration(
-            color: ink.sub,
-            borderRadius: BorderRadius.circular(1),
-          ),
+          decoration: BoxDecoration(color: ink.sub, borderRadius: rounded(1)),
         ),
-        const SizedBox(width: 4),
+        const Gap.across(4),
         Text(l.betsAnswer, style: style),
       ],
     );
@@ -570,9 +567,9 @@ class _Legend extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(from, style: style),
-          const SizedBox(width: 8),
+          const Gap.across(8),
           Expanded(child: Center(child: marks)),
-          const SizedBox(width: 8),
+          const Gap.across(8),
           Text(to, textAlign: TextAlign.right, style: style),
         ],
       );
@@ -584,13 +581,13 @@ class _Legend extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(from, style: style),
-            const SizedBox(width: 8),
+            const Gap.across(8),
             Expanded(
               child: Text(to, textAlign: TextAlign.right, style: style),
             ),
           ],
         ),
-        const SizedBox(height: 4),
+        const Gap(4),
         Center(child: marks),
       ],
     );

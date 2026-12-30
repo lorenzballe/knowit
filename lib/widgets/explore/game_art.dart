@@ -48,9 +48,9 @@ class GameEmblem extends StatelessWidget {
           ? DecoratedBox(
               decoration: BoxDecoration(
                 color: gameGroundOf(mark),
-                borderRadius: BorderRadius.circular(size * 0.24),
+                borderRadius: rounded(size * 0.24),
               ),
-              child: Padding(
+              child: Pad(
                 padding: EdgeInsets.all(size * 0.17),
                 child: CustomPaint(painter: GameScenePainter(mark)),
               ),
@@ -430,7 +430,7 @@ class _GameBigButtonState extends State<GameBigButton> {
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: ledge,
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: rounded(20),
                   ),
                 ),
               ),
@@ -445,7 +445,7 @@ class _GameBigButtonState extends State<GameBigButton> {
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: widget.colour,
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: rounded(20),
                   ),
                   child: Center(
                     child: Row(
@@ -464,7 +464,7 @@ class _GameBigButtonState extends State<GameBigButton> {
                           ),
                         ),
                         if (widget.icon != null) ...[
-                          const SizedBox(width: 8),
+                          const Gap.across(8),
                           Icon(widget.icon, size: 22, color: widget.ink),
                         ],
                       ],

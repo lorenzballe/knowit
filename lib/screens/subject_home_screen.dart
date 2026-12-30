@@ -159,7 +159,7 @@ class SubjectHomeScreen extends StatelessWidget {
     // the moment the reader goes back up ([QuickReturn]).
     final double top = MediaQuery.paddingOf(context).top;
 
-    Widget title(String text, {String? line}) => Padding(
+    Widget title(String text, {String? line}) => Pad(
       padding: const EdgeInsets.only(top: 30, bottom: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -174,7 +174,7 @@ class SubjectHomeScreen extends StatelessWidget {
             ),
           ),
           if (line != null) ...[
-            const SizedBox(height: 2),
+            const Gap(2),
             Text(line, style: AppText.body(size: 13.5, color: p.inkMuted)),
           ],
         ],
@@ -186,7 +186,7 @@ class SubjectHomeScreen extends StatelessWidget {
     final List<Widget> numbers = [
       _Stats(journey: journey, home: home, style: style),
       if (journey.due.isNotEmpty) ...[
-        const SizedBox(height: 12),
+        const Gap(12),
         _ReviewDue(
           count: journey.due.length,
           style: style,
@@ -210,14 +210,14 @@ class SubjectHomeScreen extends StatelessWidget {
 
     return QuickReturn(
       clip: false,
-      header: Padding(
+      header: Pad(
         padding: EdgeInsets.fromLTRB(20, top + 8, 20, 4),
         child: SizedBox(
           height: 44,
           child: Row(
             children: [
               BackCircle(onPressed: () => Navigator.of(context).maybePop()),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
                 child: Text(
                   l.subjectKicker.toUpperCase(),
@@ -245,7 +245,7 @@ class SubjectHomeScreen extends StatelessWidget {
             _Head(home: home, style: style, name: name),
             // What to do in it, in order: everybody's, as it is on Explore.
             if (subjectPath(topicKey) case final LearnPath path) ...[
-              const SizedBox(height: 30),
+              const Gap(30),
               PathView(
                 app: app,
                 path: path,
@@ -254,7 +254,7 @@ class SubjectHomeScreen extends StatelessWidget {
                 chapter: chapter,
               ),
             ],
-            const SizedBox(height: 34),
+            const Gap(34),
             if (!locked)
               ...numbers
             else
@@ -278,7 +278,7 @@ class SubjectHomeScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Padding(
+                  Pad(
                     padding: const EdgeInsets.only(top: 28),
                     child: _Unlock(
                       name: name,
@@ -367,10 +367,7 @@ class _Head extends StatelessWidget {
     return Container(
       key: const ValueKey('subject-head'),
       padding: const EdgeInsets.fromLTRB(22, 20, 18, 20),
-      decoration: BoxDecoration(
-        color: style.color,
-        borderRadius: BorderRadius.circular(28),
-      ),
+      decoration: BoxDecoration(color: style.color, borderRadius: rounded(28)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -384,7 +381,7 @@ class _Head extends StatelessWidget {
                     Row(
                       children: [
                         SubjectIcon(subject: style.name, size: 16, ink: ink),
-                        const SizedBox(width: 7),
+                        const Gap.across(7),
                         Flexible(
                           child: Semantics(
                             header: true,
@@ -401,7 +398,7 @@ class _Head extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 10),
+                    const Gap(10),
                     Text(
                       '${level.read}',
                       key: const ValueKey('subject-headline'),
@@ -413,7 +410,7 @@ class _Head extends StatelessWidget {
                         color: ink,
                       ),
                     ),
-                    const SizedBox(height: 4),
+                    const Gap(4),
                     Text(
                       l.sjIdeasIn(level.read, name),
                       style: AppText.display(
@@ -427,13 +424,13 @@ class _Head extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 10),
+              const Gap.across(10),
               _Ring(level: level, ink: ink),
             ],
           ),
-          const SizedBox(height: 18),
+          const Gap(18),
           ClipRRect(
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: rounded(4),
             child: LinearProgressIndicator(
               value: home.total == 0 ? 0 : level.read / home.total,
               minHeight: 6,
@@ -441,7 +438,7 @@ class _Head extends StatelessWidget {
               valueColor: AlwaysStoppedAnimation(ink),
             ),
           ),
-          const SizedBox(height: 8),
+          const Gap(8),
           Text(
             l.subjectReadOf(level.read, home.total),
             key: const ValueKey('subject-read'),
@@ -451,7 +448,7 @@ class _Head extends StatelessWidget {
               color: ink.withValues(alpha: 0.78),
             ),
           ),
-          const SizedBox(height: 2),
+          const Gap(2),
           Text(
             level.level >= 10
                 ? l.topLevel
@@ -497,7 +494,7 @@ class _Stats extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(14, 14, 10, 14),
         decoration: BoxDecoration(
           color: p.surfaceRaised,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: rounded(18),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -513,7 +510,7 @@ class _Stats extends StatelessWidget {
                 color: p.ink,
               ),
             ),
-            const SizedBox(height: 6),
+            const Gap(6),
             Text(
               label.toUpperCase(),
               maxLines: 2,
@@ -539,13 +536,13 @@ class _Stats extends StatelessWidget {
             l.sjRight,
             const ValueKey('subject-stat-right'),
           ),
-          const SizedBox(width: 8),
+          const Gap.across(8),
           tile(
             '${journey.thisWeek}',
             l.sjThisWeek,
             const ValueKey('subject-stat-week'),
           ),
-          const SizedBox(width: 8),
+          const Gap.across(8),
           tile(
             '${journey.due.length}',
             l.sjToReview,
@@ -576,11 +573,11 @@ class _ReviewDue extends StatelessWidget {
     return Material(
       key: const ValueKey('subject-review'),
       color: p.inverse,
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: rounded(20),
       child: InkWell(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: rounded(20),
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.fromLTRB(18, 14, 14, 14),
           child: Row(
             children: [
@@ -592,7 +589,7 @@ class _ReviewDue extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -641,7 +638,7 @@ class _Weeks extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
       decoration: BoxDecoration(
         color: p.surfaceRaised,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: rounded(20),
       ),
       child: most == 0
           ? Text(empty, style: AppText.body(size: 13.5, color: p.inkMuted))
@@ -651,7 +648,7 @@ class _Weeks extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   for (int i = 0; i < weeks.length; i++) ...[
-                    if (i > 0) const SizedBox(width: 8),
+                    if (i > 0) const Gap.across(8),
                     Expanded(
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.end,
@@ -667,14 +664,14 @@ class _Weeks extends StatelessWidget {
                                     : p.inkMuted,
                               ),
                             ),
-                          const SizedBox(height: 4),
+                          const Gap(4),
                           Container(
                             height: math.max(4, 70 * weeks[i] / most),
                             decoration: BoxDecoration(
                               color: i == weeks.length - 1
                                   ? style.color
                                   : p.ink.withValues(alpha: 0.14),
-                              borderRadius: BorderRadius.circular(5),
+                              borderRadius: rounded(5),
                             ),
                           ),
                         ],
@@ -706,7 +703,7 @@ class _Unlock extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(22, 22, 22, 20),
       decoration: BoxDecoration(
         color: p.inverse,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: rounded(24),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.18),
@@ -719,7 +716,7 @@ class _Unlock extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(Icons.lock_rounded, size: 18, color: style.color),
-          const SizedBox(height: 10),
+          const Gap(10),
           Text(
             l.sjLockedTitle(name),
             style: AppText.display(
@@ -730,7 +727,7 @@ class _Unlock extends StatelessWidget {
               color: p.onInverse,
             ),
           ),
-          const SizedBox(height: 8),
+          const Gap(8),
           Text(
             l.sjLockedLine(name),
             style: AppText.body(
@@ -739,7 +736,7 @@ class _Unlock extends StatelessWidget {
               color: p.onInverse.withValues(alpha: 0.75),
             ),
           ),
-          const SizedBox(height: 18),
+          const Gap(18),
           SizedBox(
             width: double.infinity,
             child: FilledButton(
@@ -749,9 +746,7 @@ class _Unlock extends StatelessWidget {
                 backgroundColor: style.color,
                 foregroundColor: style.ink,
                 padding: const EdgeInsets.symmetric(vertical: 15),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(99),
-                ),
+                shape: RoundedRectangleBorder(borderRadius: rounded(99)),
               ),
               child: Text(
                 l.sjUnlock,
@@ -788,7 +783,7 @@ class _Ring extends StatelessWidget {
         child: CustomPaint(
           painter: _RingPainter(progress: titleShare(level), ink: ink),
           child: Center(
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsets.symmetric(horizontal: 11),
               child: FittedBox(
                 fit: BoxFit.scaleDown,

@@ -363,7 +363,7 @@ class PathBars extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final BorderRadius round = BorderRadius.circular(height / 2);
+    final BorderRadius round = rounded(height / 2);
     Widget fill() => Container(
       height: height,
       decoration: BoxDecoration(color: colour, borderRadius: round),
@@ -372,7 +372,7 @@ class PathBars extends StatelessWidget {
       child: Row(
         children: [
           for (final (int i, double share) in shares.indexed) ...[
-            if (i > 0) const SizedBox(width: 5),
+            if (i > 0) const Gap.across(5),
             Expanded(
               child: ClipRRect(
                 borderRadius: round,
@@ -447,7 +447,7 @@ class _PathStepEndState extends State<PathStepEnd> {
         key: const ValueKey('path-step-end'),
         decoration: BoxDecoration(
           color: look.colour,
-          borderRadius: BorderRadius.circular(34),
+          borderRadius: rounded(34),
         ),
         padding: const EdgeInsets.fromLTRB(28, 28, 28, 16),
         child: Column(
@@ -457,7 +457,7 @@ class _PathStepEndState extends State<PathStepEnd> {
               alignment: AlignmentDirectional.centerStart,
               child: PathMark(path: path, size: 26, ink: look.ink),
             ),
-            const SizedBox(height: 16),
+            const Gap(16),
             FitText(
               whole
                   ? context.l10n.pathChapterDone
@@ -475,13 +475,13 @@ class _PathStepEndState extends State<PathStepEnd> {
               ),
             ),
             if (!chapter.isDeeper) ...[
-              const SizedBox(height: 16),
+              const Gap(16),
               PathBars(
                 shares: [for (final s in chapter.steps) _reader.share(s)],
                 colour: look.ink,
                 track: look.ink.withValues(alpha: 0.22),
               ),
-              const SizedBox(height: 10),
+              const Gap(10),
               Text(
                 chapterTitle(context, chapter),
                 maxLines: 1,
@@ -494,7 +494,7 @@ class _PathStepEndState extends State<PathStepEnd> {
                 ),
               ),
             ],
-            const SizedBox(height: 22),
+            const Gap(22),
             Expanded(
               child: next == null
                   ? const SizedBox.shrink()
@@ -513,7 +513,7 @@ class _PathStepEndState extends State<PathStepEnd> {
                       ),
                     ),
             ),
-            const SizedBox(height: 18),
+            const Gap(18),
             if (next != null)
               PathGo(
                 app: widget.app,
@@ -587,7 +587,7 @@ class PathGo extends StatelessWidget {
             color: look.ink,
           ),
         ),
-        const SizedBox(height: 2),
+        const Gap(2),
         Text(
           stepLine(context, PathReader(app), path, step),
           style: AppText.body(
@@ -596,7 +596,7 @@ class PathGo extends StatelessWidget {
             color: quieter(look.ink),
           ),
         ),
-        const SizedBox(height: 16),
+        const Gap(16),
         ChunkyButton(
           key: const ValueKey('path-next'),
           label: context.l10n.nextStep,
@@ -733,13 +733,13 @@ class PathCheckEnd extends StatelessWidget {
         body: DockFootless(
           child: Builder(
             builder: (context) => SafeArea(
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.fromLTRB(24, 20, 24, 4),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     _head(context, reader, chapter, look, good),
-                    const SizedBox(height: 14),
+                    const Gap(14),
                     Expanded(
                       child: _Answers(
                         app: app,
@@ -748,7 +748,7 @@ class PathCheckEnd extends StatelessWidget {
                         look: look,
                       ),
                     ),
-                    const SizedBox(height: 14),
+                    const Gap(14),
                     if (passed && next != null) ...[
                       PathGo(
                         app: app,
@@ -803,7 +803,7 @@ class PathCheckEnd extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         PathMark(path: path, size: 26, ink: look.ink),
-        const SizedBox(height: 14),
+        const Gap(14),
         Semantics(
           header: true,
           child: FitText(
@@ -823,7 +823,7 @@ class PathCheckEnd extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 12),
+        const Gap(12),
         Text(
           [
             // Said once: where the title is not the score already.

@@ -493,7 +493,7 @@ class DailyCardBlock extends ExploreBlock with SectionLayout {
     return _DayFrame(
       host: host,
       section: section,
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Center(
           child: ConstrainedBox(
@@ -634,7 +634,7 @@ class _DayFrame extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 child,
-                Padding(
+                Pad(
                   padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
                   child: _tomorrow(context, next),
                 ),
@@ -799,22 +799,22 @@ class DailyCard extends StatelessWidget {
             scrim: item.colour('colour', const Color(0xFF120C07)),
             children: [
               DailyTitle(item.text('question')!, size: title),
-              const SizedBox(height: 22),
+              const Gap(22),
               DailyButton(button, onTap: () => _open(context)),
             ],
           ),
           'number' => DailyFrame(
             ground: item.colour('colour', const Color(0xFF2047F5)),
-            art: Padding(
+            art: Pad(
               padding: const EdgeInsets.fromLTRB(14, 18, 14, 6),
               child: NumberArt(item: item, tag: _tag),
             ),
             artShare: .5,
             children: [
               _Figure(item.text('figure')!),
-              const SizedBox(height: 10),
+              const Gap(10),
               NumberLines(item: item),
-              const SizedBox(height: 20),
+              const Gap(20),
               DailyButton(button, onTap: () => _open(context)),
             ],
           ),
@@ -835,7 +835,7 @@ class DailyCard extends StatelessWidget {
                 align: TextAlign.center,
               ),
               if (item.text('note') case final String note) ...[
-                const SizedBox(height: 10),
+                const Gap(10),
                 Text(
                   note,
                   textAlign: TextAlign.center,
@@ -846,7 +846,7 @@ class DailyCard extends StatelessWidget {
                   ),
                 ),
               ],
-              const SizedBox(height: 22),
+              const Gap(22),
               DailyButton(button, onTap: () => _open(context)),
             ],
           ),
@@ -871,9 +871,9 @@ class DailyCard extends StatelessWidget {
           color: Color.lerp(accent, Colors.white, .3),
         ),
       ),
-      const SizedBox(height: 8),
+      const Gap(8),
       DailyTitle(item.text('line')!, size: title),
-      const SizedBox(height: 22),
+      const Gap(22),
       DailyButton(button, onTap: () => _open(context)),
     ];
     return PersonFace(
@@ -971,13 +971,10 @@ class NumberLines extends StatelessWidget {
         },
         children: [
           Text(item.text('line') ?? '', textAlign: align, style: base),
-          const SizedBox(height: 5),
+          const Gap(5),
           DecoratedBox(
-            decoration: BoxDecoration(
-              color: accent,
-              borderRadius: BorderRadius.circular(7),
-            ),
-            child: Padding(
+            decoration: BoxDecoration(color: accent, borderRadius: rounded(7)),
+            child: Pad(
               padding: const EdgeInsets.fromLTRB(marker, 2, marker, 3),
               child: Text(
                 lit,

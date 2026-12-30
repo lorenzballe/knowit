@@ -129,7 +129,7 @@ class _SavedScreenState extends State<SavedScreen> {
                 onPressed:
                     widget.onBack ?? () => Navigator.of(context).maybePop(),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
                 // One line, at whatever size one line takes: "Saved"
                 // is five letters and "Сохранённые" is eleven.
@@ -168,7 +168,7 @@ class _SavedScreenState extends State<SavedScreen> {
                         size: 16,
                         color: context.p.link,
                       ),
-                      const SizedBox(width: 5),
+                      const Gap.across(5),
                       Text(
                         context.l10n.archive,
                         style: AppText.body(
@@ -187,7 +187,7 @@ class _SavedScreenState extends State<SavedScreen> {
             final Widget head = Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 5),
+                const Gap(5),
                 Text(
                   all.isEmpty
                       ? (_liked
@@ -203,7 +203,7 @@ class _SavedScreenState extends State<SavedScreen> {
                   ),
                 ),
                 if (present.length > 1) ...[
-                  const SizedBox(height: 14),
+                  const Gap(14),
                   TopicFilterRow(
                     topics: present,
                     picked: _topic,
@@ -216,10 +216,10 @@ class _SavedScreenState extends State<SavedScreen> {
                     keyPrefix: 'saved-filter',
                   ),
                 ],
-                const SizedBox(height: 6),
+                const Gap(6),
               ],
             );
-            return Padding(
+            return Pad(
               padding: const EdgeInsets.symmetric(horizontal: 22),
               child: all.isEmpty
                   ? Column(
@@ -264,13 +264,13 @@ class _SavedScreenState extends State<SavedScreen> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
       builder: (sheet) => SafeArea(
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.fromLTRB(10, 16, 10, 8),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Padding(
+              Pad(
                 padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
                 child: Text(
                   pill.question,
@@ -332,13 +332,13 @@ class _SavedScreenState extends State<SavedScreen> {
     return CustomScrollView(
       slivers: [
         SliverToBoxAdapter(
-          child: Padding(
+          child: Pad(
             padding: EdgeInsets.only(top: top),
             child: head,
           ),
         ),
         if (topic == null)
-          const SliverToBoxAdapter(child: SizedBox(height: 10))
+          const SliverToBoxAdapter(child: Gap(10))
         else
           SliverToBoxAdapter(
             child: _BlockHead(topicKey: topic, count: shown.length),
@@ -385,7 +385,7 @@ class _BlockHead extends StatelessWidget {
     final style = kTopics[topicKey]!;
     return Semantics(
       header: true,
-      child: Padding(
+      child: Pad(
         key: ValueKey('kept-block-$topicKey'),
         padding: const EdgeInsets.fromLTRB(0, 12, 0, 12),
         child: Row(
@@ -396,7 +396,7 @@ class _BlockHead extends StatelessWidget {
               ink: style.ink,
               size: 26,
             ),
-            const SizedBox(width: 10),
+            const Gap.across(10),
             Expanded(
               child: Text(
                 context.l10n.subjectOf(style.name),
@@ -435,7 +435,7 @@ class _EmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: SingleChildScrollView(
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -453,7 +453,7 @@ class _EmptyState extends StatelessWidget {
                       right: const Color(0xFF00C48F),
                       front: const Color(0xFF2456F5),
                     ),
-              const SizedBox(height: 24),
+              const Gap(24),
               Text(
                 liked
                     ? context.l10n.whatYouLikedLandsHere
@@ -467,7 +467,7 @@ class _EmptyState extends StatelessWidget {
                   color: context.p.ink,
                 ),
               ),
-              const SizedBox(height: 9),
+              const Gap(9),
               Text(
                 liked
                     ? context.l10n.holdToLikeLandsHere
@@ -479,7 +479,7 @@ class _EmptyState extends StatelessWidget {
                   color: context.p.inkMuted,
                 ),
               ),
-              const SizedBox(height: 24),
+              const Gap(24),
               PrimaryButton(
                 label: context.l10n.backToTodaysFive,
                 height: 52,
@@ -533,7 +533,7 @@ class _KeptTile extends StatelessWidget {
             ringWidth: 1.2,
           ),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: rounded(10),
             child: pictured
                 ? CardThumb(pill: pill, side: CardSide.back, fallback: face)
                 : face,
@@ -559,13 +559,13 @@ class _MiniFace extends StatelessWidget {
     final Pill shown = ring == null ? pill : HardRing.dressed(pill, p);
     return ColoredBox(
       color: shown.color,
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.fromLTRB(9, 10, 9, 9),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             CardMark(pill: pill, size: 13, ink: ring ?? pill.ink),
-            const SizedBox(height: 8),
+            const Gap(8),
             Expanded(
               child: Text(
                 pill.question,

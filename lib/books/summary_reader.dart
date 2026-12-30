@@ -370,12 +370,12 @@ class _Bar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.fromLTRB(14, 6, 14, 8),
       child: Row(
         children: [
           BackCircle(onPressed: () => Navigator.of(context).maybePop()),
-          const SizedBox(width: 12),
+          const Gap.across(12),
           Expanded(
             child: Text(
               title,
@@ -387,7 +387,7 @@ class _Bar extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 12),
+          const Gap.across(12),
           Semantics(
             button: true,
             label: context.l10n.summaryContents,
@@ -442,7 +442,7 @@ class _Progress extends StatelessWidget {
   Widget build(BuildContext context) {
     final Palette p = context.p;
     final int n = summary.parts.length;
-    return Padding(
+    return Pad(
       key: const ValueKey('summary-line'),
       padding: const EdgeInsets.fromLTRB(20, 2, 20, 6),
       child: Row(
@@ -456,7 +456,7 @@ class _Progress extends StatelessWidget {
                   color: !whole && k >= kBookFreeParts.value
                       ? p.line.withValues(alpha: 0.5)
                       : p.line,
-                  borderRadius: BorderRadius.circular(9),
+                  borderRadius: rounded(9),
                 ),
                 alignment: Alignment.centerLeft,
                 child: FractionallySizedBox(
@@ -470,7 +470,7 @@ class _Progress extends StatelessWidget {
                   child: Container(
                     decoration: BoxDecoration(
                       color: p.ink,
-                      borderRadius: BorderRadius.circular(9),
+                      borderRadius: rounded(9),
                     ),
                   ),
                 ),
@@ -533,7 +533,7 @@ class _Eyebrow extends StatelessWidget {
                       size: 13,
                       color: p.ink.withValues(alpha: 0.7),
                     ),
-                    const SizedBox(width: 4),
+                    const Gap.across(4),
                     Text(
                       l.summaryNowPlaying.toUpperCase(),
                       style: AppText.label(
@@ -593,7 +593,7 @@ class _PartPage extends StatelessWidget {
         padding: _pagePadding(context),
         children: [
           _Eyebrow(book: book, summary: summary, part: part),
-          const SizedBox(height: 10),
+          const Gap(10),
           Semantics(
             header: true,
             child: Text(
@@ -607,7 +607,7 @@ class _PartPage extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 18),
+          const Gap(18),
           Align(
             alignment: Alignment.centerLeft,
             child: Container(
@@ -616,9 +616,9 @@ class _PartPage extends StatelessWidget {
               color: p.ink.withValues(alpha: 0.22),
             ),
           ),
-          const SizedBox(height: 20),
+          const Gap(20),
           for (final String paragraph in here.paragraphs)
-            Padding(
+            Pad(
               padding: const EdgeInsets.only(bottom: 17),
               child: Text(
                 typeset(paragraph),
@@ -629,7 +629,7 @@ class _PartPage extends StatelessWidget {
                 ),
               ),
             ),
-          const SizedBox(height: 14),
+          const Gap(14),
           // How the reader would use the part: a question, then why.
           ChapterCheck(app: app, book: book, part: part),
           _Next(summary: summary, part: part, onTap: onNext),
@@ -675,11 +675,11 @@ class _Next extends StatelessWidget {
       child: InkWell(
         key: const ValueKey('summary-next'),
         onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: rounded(18),
         child: Container(
           padding: const EdgeInsets.fromLTRB(16, 14, 14, 15),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: rounded(18),
             color: p.surfaceRaised,
           ),
           child: Row(
@@ -697,7 +697,7 @@ class _Next extends StatelessWidget {
                         color: p.ink.withValues(alpha: 0.5),
                       ),
                     ),
-                    const SizedBox(height: 5),
+                    const Gap(5),
                     Text(
                       summary.parts[part + 1].title,
                       style: AppText.display(
@@ -710,7 +710,7 @@ class _Next extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Icon(Icons.arrow_forward_rounded, size: 20, color: p.ink),
             ],
           ),
@@ -754,7 +754,7 @@ class _Gate extends StatelessWidget {
             color: p.ink.withValues(alpha: 0.5),
           ),
         ),
-        const SizedBox(height: 10),
+        const Gap(10),
         Text(
           here.title,
           style: AppText.display(
@@ -765,7 +765,7 @@ class _Gate extends StatelessWidget {
             color: p.ink,
           ),
         ),
-        const SizedBox(height: 20),
+        const Gap(20),
         // The first lines, fading into the page: what the part opens on.
         ExcludeSemantics(
           child: ShaderMask(
@@ -787,13 +787,13 @@ class _Gate extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 18),
+        const Gap(18),
         Container(
           key: const ValueKey('summary-gate'),
           padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
           decoration: BoxDecoration(
             color: p.surfaceRaised,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: rounded(22),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -807,7 +807,7 @@ class _Gate extends StatelessWidget {
                   color: p.link,
                 ),
               ),
-              const SizedBox(height: 8),
+              const Gap(8),
               Text(
                 l.summaryGateTitle,
                 style: AppText.display(
@@ -818,7 +818,7 @@ class _Gate extends StatelessWidget {
                   color: p.ink,
                 ),
               ),
-              const SizedBox(height: 7),
+              const Gap(7),
               Text(
                 l.summaryGateLine(summary.parts.length),
                 style: AppText.body(
@@ -827,7 +827,7 @@ class _Gate extends StatelessWidget {
                   color: p.ink.withValues(alpha: 0.7),
                 ),
               ),
-              const SizedBox(height: 16),
+              const Gap(16),
               ChunkyButton(
                 key: const ValueKey('summary-plus'),
                 label: plusActionOf(context),
@@ -876,7 +876,7 @@ class _End extends StatelessWidget {
             child: Icon(Icons.check_rounded, size: 28, color: p.onInverse),
           ),
         ),
-        const SizedBox(height: 22),
+        const Gap(22),
         Text(
           l.summaryDoneTitle(summary.title),
           textAlign: TextAlign.center,
@@ -888,7 +888,7 @@ class _End extends StatelessWidget {
             color: p.ink,
           ),
         ),
-        const SizedBox(height: 10),
+        const Gap(10),
         Text(
           l.summaryDoneLine,
           textAlign: TextAlign.center,
@@ -898,18 +898,18 @@ class _End extends StatelessWidget {
             color: p.ink.withValues(alpha: 0.7),
           ),
         ),
-        const SizedBox(height: 26),
+        const Gap(26),
         // What makes the book sharpen: one thing to do this week, and the
         // line to keep (lib/books/sharpen_view.dart).
         ExerciseCard(app: app, book: summary.book),
         // No gap for a card the server has taken away.
         if (kBookExercise.on(app.remoteHere) &&
             kBookTakeaway.on(app.remoteHere))
-          const SizedBox(height: 14),
+          const Gap(14),
         TakeawayCard(app: app, book: summary.book),
         if (kBookExercise.on(app.remoteHere) ||
             kBookTakeaway.on(app.remoteHere))
-          const SizedBox(height: 26),
+          const Gap(26),
         SheetActions(
           primaryKey: const ValueKey('summary-to-cards'),
           primary: l.summaryToCards,
@@ -923,7 +923,7 @@ class _End extends StatelessWidget {
           onSecondary: () => Navigator.of(context).maybePop(),
         ),
         if (edition.isNotEmpty) ...[
-          const SizedBox(height: 26),
+          const Gap(26),
           Text(
             edition,
             textAlign: TextAlign.center,
@@ -957,7 +957,7 @@ class _Waiting extends StatelessWidget {
       );
     }
     return Center(
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.all(32),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -967,7 +967,7 @@ class _Waiting extends StatelessWidget {
               textAlign: TextAlign.center,
               style: AppText.body(size: 15, height: 1.4, color: p.inkMuted),
             ),
-            const SizedBox(height: 14),
+            const Gap(14),
             TextButton(
               key: const ValueKey('summary-retry'),
               onPressed: onRetry,
@@ -1033,11 +1033,11 @@ class SummaryContents extends StatelessWidget {
                 height: 4,
                 decoration: BoxDecoration(
                   color: p.lineStrong,
-                  borderRadius: BorderRadius.circular(9),
+                  borderRadius: rounded(9),
                 ),
               ),
             ),
-            const SizedBox(height: 18),
+            const Gap(18),
             Text(
               l.summaryContents.toUpperCase(),
               style: AppText.label(
@@ -1047,7 +1047,7 @@ class SummaryContents extends StatelessWidget {
                 color: p.ink.withValues(alpha: 0.45),
               ),
             ),
-            const SizedBox(height: 4),
+            const Gap(4),
             Text(
               summary.title,
               style: AppText.display(
@@ -1057,18 +1057,18 @@ class SummaryContents extends StatelessWidget {
                 color: p.ink,
               ),
             ),
-            const SizedBox(height: 12),
+            const Gap(12),
             for (int i = 0; i < summary.parts.length; i++)
               InkWell(
                 key: ValueKey('summary-contents-$i'),
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: rounded(14),
                 onTap: () => Navigator.of(context).pop(i),
                 child: Container(
                   padding: const EdgeInsets.fromLTRB(10, 12, 10, 12),
                   decoration: i == part
                       ? BoxDecoration(
                           color: p.surfaceRaised,
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: rounded(14),
                         )
                       : null,
                   child: Row(
@@ -1096,7 +1096,7 @@ class SummaryContents extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      const Gap.across(10),
                       Icon(
                         locked(i)
                             ? Icons.lock_rounded

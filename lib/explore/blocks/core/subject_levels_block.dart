@@ -173,7 +173,7 @@ class SubjectLevelsBlock extends ExploreBlock with SectionLayout {
                 colour: topic.color,
                 on: on,
               ),
-              const SizedBox(height: 7),
+              const Gap(7),
               Text(
                 name,
                 textAlign: TextAlign.center,
@@ -207,7 +207,7 @@ class SubjectLevelsBlock extends ExploreBlock with SectionLayout {
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 16),
           itemCount: levels.length,
-          separatorBuilder: (_, _) => const SizedBox(width: 6),
+          separatorBuilder: (_, _) => const Gap.across(6),
           itemBuilder: (context, i) =>
               SizedBox(width: 76, child: cell(levels[i])),
         ),

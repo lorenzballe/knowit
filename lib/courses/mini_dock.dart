@@ -166,7 +166,7 @@ class MiniDockCapsule extends StatelessWidget {
         ? Colors.white.withValues(alpha: 0.55)
         : Colors.black.withValues(alpha: 0.50);
     // The tab bar's own corners, so the two read as one family.
-    final BorderRadius br = BorderRadius.circular(appleGlass ? h / 2 : 26);
+    final BorderRadius br = rounded(appleGlass ? h / 2 : 26);
 
     final Widget row = Row(
       children: [
@@ -183,13 +183,10 @@ class MiniDockCapsule extends StatelessWidget {
                   ExcludeSemantics(
                     child: SizedBox.square(
                       dimension: 40,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
-                        child: art,
-                      ),
+                      child: ClipRRect(borderRadius: rounded(8), child: art),
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const Gap.across(12),
                   Expanded(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -331,7 +328,7 @@ class MiniDockCapsule extends StatelessWidget {
                       ),
                       child: Stack(
                         children: [
-                          Padding(
+                          Pad(
                             padding: EdgeInsets.fromLTRB((h - 40) / 2, 0, 6, 0),
                             child: row,
                           ),
@@ -343,7 +340,7 @@ class MiniDockCapsule extends StatelessWidget {
                             bottom: 3,
                             height: 1.5,
                             child: ClipRRect(
-                              borderRadius: BorderRadius.circular(1),
+                              borderRadius: rounded(1),
                               child: Stack(
                                 fit: StackFit.expand,
                                 children: [
@@ -415,7 +412,7 @@ class MiniDockCapsule extends StatelessWidget {
           child: Row(
             children: [
               const Icon(CupertinoIcons.xmark, size: 18),
-              const SizedBox(width: 10),
+              const Gap.across(10),
               Text(l.closeLabel),
             ],
           ),

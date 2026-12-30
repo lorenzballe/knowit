@@ -41,7 +41,7 @@ class PathBlock extends ExploreBlock with SectionLayout {
     if (path == null || path.chapters.isEmpty) return null;
     // The room of a chapter under it: the shelves after it are the day's,
     // not one more step.
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(bottom: 26),
       child: PathView(
         key: ValueKey('path-of-${path.id}'),
@@ -95,7 +95,7 @@ class YourPathsBlock extends ExploreBlock with SectionLayout {
         label: context.l10n.learnSeeAll,
         onTap: () => EveryPathScreen.open(context, app, from: 'explore'),
       ),
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

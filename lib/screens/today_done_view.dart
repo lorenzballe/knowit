@@ -736,7 +736,7 @@ class _TodayDoneViewState extends State<TodayDoneView>
           ] else
             _part(app, part),
         // What the canvas leaves between the last line and the tab bar.
-        const SizedBox(height: 16),
+        const Gap(16),
       ],
     );
   }
@@ -747,13 +747,13 @@ class _TodayDoneViewState extends State<TodayDoneView>
     // Close under the dots: they count the deck, but they read as
     // belonging to whatever line they sit nearest, and that line is the
     // one about tomorrow.
-    'tomorrow' => Padding(
+    'tomorrow' => Pad(
       padding: const EdgeInsets.fromLTRB(24, 6, 24, 0),
       child: TomorrowLine(lead: _tomorrowsLead(app)),
     ),
     // The way on is the journey: where the day just went, on the ladder.
     // Beside it, the day sent as five squares.
-    'actions' => Padding(
+    'actions' => Pad(
       padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
       child: _Actions(app: app),
     ),
@@ -833,7 +833,7 @@ class _TodayDoneViewState extends State<TodayDoneView>
           spacing: -0.4,
           color: ink,
         );
-        return Padding(
+        return Pad(
           // Today's name, while the five are read, stands the deck's margin
           // and six in, under its row's top room; the day's stands there
           // too.
@@ -893,7 +893,7 @@ class _TodayDoneViewState extends State<TodayDoneView>
                                   ),
                                 ),
                         ),
-                        const SizedBox(width: 12),
+                        const Gap.across(12),
                         // "See again" as it ships (A); where it is tried
                         // away, the five again are Explore's alone.
                         if (again)
@@ -915,12 +915,12 @@ class _TodayDoneViewState extends State<TodayDoneView>
       case DoneHead.none:
         // Nothing over the shelf but, on the day there is one, the aside;
         // a little air, so the card does not meet the status bar.
-        return Padding(
+        return Pad(
           padding: const EdgeInsets.fromLTRB(24, 6, 24, 0),
           child: _Aside(text: aside, centred: true, quiet: widget.asideQuiet),
         );
       case DoneHead.masthead:
-        return Padding(
+        return Pad(
           padding: const EdgeInsets.fromLTRB(18, 3, 18, 0),
           child: Row(
             children: [
@@ -968,7 +968,7 @@ class _TodayDoneViewState extends State<TodayDoneView>
                         ],
                       ),
               ),
-              const SizedBox(width: 8),
+              const Gap.across(8),
               share,
             ],
           ),
@@ -999,7 +999,7 @@ class _TodayDoneViewState extends State<TodayDoneView>
             TodayDoneView.kSeeAgain.on(widget.app.remoteHere));
     if (!TodayDoneView.shareMarkOn) return dots;
     final AppState app = widget.app;
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 18),
       child: LayoutBuilder(
         builder: (context, box) {
@@ -1024,7 +1024,7 @@ class _TodayDoneViewState extends State<TodayDoneView>
               SizedBox(
                 width: end(compact),
                 child: again
-                    ? Padding(
+                    ? Pad(
                         padding: const EdgeInsetsDirectional.only(start: inset),
                         child: Align(
                           alignment: AlignmentDirectional.centerStart,
@@ -1463,7 +1463,7 @@ class _CardFace extends StatelessWidget {
     // 15 up from the foot, on a page 366 across, so "tap to flip" is level
     // with the save and share on every card.
     final double k = width / 366;
-    final Widget words = Padding(
+    final Widget words = Pad(
       padding: TodayDoneView.kWordsAlign.value == 1
           ? EdgeInsets.fromLTRB(
               TodayDoneView.kWordsMargin.value * s,
@@ -1512,7 +1512,7 @@ class _CardFace extends StatelessWidget {
             ? _decoration(p, s, ground)
             : _decoration(p, s, CardThumb.waitingColour(p), glowing: false),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(34 * s),
+          borderRadius: rounded(34 * s),
           child: Transform.scale(
             scale: fill * inset,
             alignment: Alignment.topCenter,
@@ -1640,7 +1640,7 @@ class _CardFace extends StatelessWidget {
     return BoxDecoration(
       color: colour,
       // The deck's corner, at the shelf's scale: one card, one shape.
-      borderRadius: BorderRadius.circular(34 * s),
+      borderRadius: rounded(34 * s),
       // Ringed, a hard card; grey, as the rest of its edge, while its
       // picture comes.
       border: ring == null || !glowing
@@ -1736,7 +1736,7 @@ class _CardFace extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: pill.wash,
-                          borderRadius: BorderRadius.circular(999),
+                          borderRadius: rounded(999),
                         ),
                         child: Text(
                           chip,
@@ -2437,7 +2437,7 @@ class _Back extends StatelessWidget {
                 ),
                 decoration: BoxDecoration(
                   color: pill.ink.withValues(alpha: 0.09),
-                  borderRadius: BorderRadius.circular(14 * s),
+                  borderRadius: rounded(14 * s),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -2698,7 +2698,7 @@ class _Dots extends StatelessWidget {
                                         faint,
                                       ),
                               ),
-                        borderRadius: BorderRadius.circular(9),
+                        borderRadius: rounded(9),
                       ),
                     ),
                   ),
@@ -2760,7 +2760,7 @@ class TomorrowLine extends StatelessWidget {
       children: [
         if (lead != null) ...[
           CardMark(pill: lead, size: 20, ink: tint),
-          const SizedBox(width: 12),
+          const Gap.across(12),
         ],
         Expanded(
           child: FitText(
@@ -2830,7 +2830,7 @@ class _JourneyButtonState extends State<_JourneyButton> {
             height: 52,
             decoration: BoxDecoration(
               color: context.p.inverse,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: rounded(18),
             ),
             alignment: Alignment.center,
             child: Row(
@@ -2848,7 +2848,7 @@ class _JourneyButtonState extends State<_JourneyButton> {
                     ),
                   ),
                 ),
-                const SizedBox(width: 9),
+                const Gap.across(9),
                 widget.locked
                     ? Icon(
                         Icons.lock_rounded,
@@ -3006,7 +3006,7 @@ class _SeeAgainButton extends StatelessWidget {
                   : const EdgeInsets.fromLTRB(9, 0, 12, 0),
               decoration: BoxDecoration(
                 color: ink.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(999),
+                borderRadius: rounded(999),
               ),
               child: compact
                   ? mark
@@ -3014,7 +3014,7 @@ class _SeeAgainButton extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         mark,
-                        const SizedBox(width: 3),
+                        const Gap.across(3),
                         Text(
                           l.todaySeeAgain,
                           maxLines: 1,

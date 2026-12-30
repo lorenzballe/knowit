@@ -283,7 +283,7 @@ class ProfileTip extends StatelessWidget {
                     child: DecoratedBox(
                       decoration: BoxDecoration(
                         color: sheet,
-                        borderRadius: BorderRadius.circular(38),
+                        borderRadius: rounded(38),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(
@@ -306,11 +306,11 @@ class ProfileTip extends StatelessWidget {
                                 height: 5,
                                 decoration: BoxDecoration(
                                   color: p.inkFaint.withValues(alpha: 0.45),
-                                  borderRadius: BorderRadius.circular(3),
+                                  borderRadius: rounded(3),
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 22),
+                            const Gap(22),
                             Text(
                               l.profileTipEyebrow.toUpperCase(),
                               textAlign: TextAlign.center,
@@ -320,7 +320,7 @@ class ProfileTip extends StatelessWidget {
                                 color: p.inkMuted,
                               ),
                             ),
-                            const SizedBox(height: 8),
+                            const Gap(8),
                             Semantics(
                               header: true,
                               child: Text(
@@ -335,7 +335,7 @@ class ProfileTip extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 8),
+                            const Gap(8),
                             Text(
                               l.profileTipShort,
                               textAlign: TextAlign.center,
@@ -345,7 +345,7 @@ class ProfileTip extends StatelessWidget {
                                 color: p.inkMuted,
                               ),
                             ),
-                            const SizedBox(height: 24),
+                            const Gap(24),
                             IntrinsicHeight(
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -363,7 +363,7 @@ class ProfileTip extends StatelessWidget {
                                       ),
                                     ),
                                   ),
-                                  const SizedBox(width: 10),
+                                  const Gap.across(10),
                                   Expanded(
                                     child: staggered(
                                       1,
@@ -377,7 +377,7 @@ class ProfileTip extends StatelessWidget {
                                       ),
                                     ),
                                   ),
-                                  const SizedBox(width: 10),
+                                  const Gap.across(10),
                                   Expanded(
                                     child: staggered(
                                       2,
@@ -393,7 +393,7 @@ class ProfileTip extends StatelessWidget {
                                 ],
                               ),
                             ),
-                            const SizedBox(height: 26),
+                            const Gap(26),
                             SheetActions(
                               primaryKey: const ValueKey('profile-tip-open'),
                               primary: l.profileTipOpen,
@@ -437,7 +437,7 @@ class _Tile extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(6, 16, 6, 13),
       decoration: BoxDecoration(
         color: _tileFill(p, ground),
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: rounded(22),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -448,7 +448,7 @@ class _Tile extends StatelessWidget {
               child: FittedBox(fit: BoxFit.scaleDown, child: child),
             ),
           ),
-          const SizedBox(height: 12),
+          const Gap(12),
           Text(
             label,
             maxLines: 1,
@@ -542,7 +542,7 @@ class _SkillRow extends StatelessWidget {
           height: _mark,
           child: DecoratedBox(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(9),
+              borderRadius: rounded(9),
               // The skill's colour, faint, laid on the row's ground so the
               // marks that overlap still cover one another.
               color: Color.alphaBlend(
@@ -578,7 +578,7 @@ class _NoSkills extends StatelessWidget {
           width: _mark,
           height: _mark,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(9),
+            borderRadius: rounded(9),
             border: Border.all(color: ink.withValues(alpha: on), width: 1.4),
           ),
           child: on > 0.5
@@ -622,7 +622,7 @@ class _ReminderChip extends StatelessWidget {
             color: Color(0xFF1A1408),
           ),
         ),
-        const SizedBox(width: 7),
+        const Gap.across(7),
         Text(
           time,
           maxLines: 1,

@@ -53,7 +53,7 @@ class _LevelsScreenState extends State<LevelsScreen> {
           header: Row(
             children: [
               BackCircle(onPressed: () => Navigator.of(context).maybePop()),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
                 child: Text(
                   l.journeyChapterLevels,
@@ -104,7 +104,7 @@ class _Level extends StatelessWidget {
     final Color hue = at == 0 ? LevelSun.disc : LevelSun.rings[at - 1];
     return Semantics(
       container: true,
-      child: Padding(
+      child: Pad(
         key: ValueKey('level-${level.id}'),
         padding: EdgeInsets.symmetric(vertical: here ? 14 : 9),
         child: Row(
@@ -136,7 +136,7 @@ class _Level extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 18),
+            const Gap.across(18),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -151,7 +151,7 @@ class _Level extends StatelessWidget {
                         color: hue,
                       ),
                     ),
-                    const SizedBox(height: 5),
+                    const Gap(5),
                   ],
                   FitText(
                     l.scoreLevel(level.id),
@@ -165,7 +165,7 @@ class _Level extends StatelessWidget {
                       color: ahead ? ink.withValues(alpha: .5) : ink,
                     ),
                   ),
-                  const SizedBox(height: 3),
+                  const Gap(3),
                   Text(
                     !here
                         ? l.journeyToGoPoints(level.from)

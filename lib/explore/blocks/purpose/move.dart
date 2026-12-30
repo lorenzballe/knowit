@@ -84,7 +84,7 @@ class MoveBlock extends ExploreBlock {
               lit: met > 0,
             ),
           ),
-          const SizedBox(height: 12),
+          const Gap(12),
           SideRow(
             height: size.height + 4,
             count: cards.length,
@@ -150,12 +150,12 @@ class MoveBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Color ink = context.p.ink;
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Container(
         padding: const EdgeInsets.fromLTRB(18, 18, 18, 17),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: rounded(22),
           color: ink.withValues(alpha: 0.06),
         ),
         child: Column(
@@ -182,7 +182,7 @@ class MoveBox extends StatelessWidget {
                 badge,
               ],
             ),
-            const SizedBox(height: 9),
+            const Gap(9),
             Text(
               name,
               style: AppText.display(
@@ -193,7 +193,7 @@ class MoveBox extends StatelessWidget {
                 color: ink,
               ),
             ),
-            const SizedBox(height: 9),
+            const Gap(9),
             Text(
               line,
               style: AppText.body(
@@ -244,7 +244,7 @@ class MoveTile extends StatelessWidget {
               trailing: read ? ReadMark(pill: p) : null,
             ),
             Expanded(
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.only(top: 10, bottom: 9),
                 child: CardQuestion(
                   text: p.question,
@@ -262,7 +262,7 @@ class MoveTile extends StatelessWidget {
               child: Row(
                 children: [
                   PurposeGlyph(Glyphs.search, size: 14, color: p.ink),
-                  const SizedBox(width: 6),
+                  const Gap.across(6),
                   Expanded(
                     child: Text(
                       hidesInLine(context.l10n, p),

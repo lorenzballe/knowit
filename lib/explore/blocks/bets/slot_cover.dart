@@ -255,7 +255,7 @@ class SlotCover extends StatelessWidget {
           ],
         ),
         if (subtitle != null) ...[
-          const SizedBox(height: 10),
+          const Gap(10),
           Text(
             subtitle,
             key: const ValueKey('slot-subtitle'),
@@ -273,7 +273,7 @@ class SlotCover extends StatelessWidget {
     Widget subject(Pill p) => Row(
       children: [
         CardMark(pill: p, size: 14, ink: ink.mark),
-        const SizedBox(width: 7),
+        const Gap.across(7),
         Flexible(
           child: Text(
             l.subjectOf(p.topic).toUpperCase(),
@@ -291,14 +291,14 @@ class SlotCover extends StatelessWidget {
 
     final Widget middle;
     if (cards.length == 1) {
-      middle = Padding(
+      middle = Pad(
         padding: const EdgeInsets.only(top: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (film != null) ...[
               ClipRRect(
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: rounded(18),
                 child: AspectRatio(
                   aspectRatio: height == SlotHeight.compact ? 2.2 : 1.5,
                   child: Stack(
@@ -328,10 +328,10 @@ class SlotCover extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
+              const Gap(16),
             ],
             subject(first),
-            const SizedBox(height: 10),
+            const Gap(10),
             LayoutBuilder(
               builder: (context, box) => Text(
                 first.question,
@@ -355,13 +355,13 @@ class SlotCover extends StatelessWidget {
     } else {
       // A few cards: one a row, each opened on its own; the button opens
       // the first.
-      middle = Padding(
+      middle = Pad(
         padding: const EdgeInsets.only(top: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (final (int i, Pill p) in cards.indexed) ...[
-              if (i > 0) const SizedBox(height: 8),
+              if (i > 0) const Gap(8),
               Semantics(
                 button: true,
                 child: GestureDetector(
@@ -382,7 +382,7 @@ class SlotCover extends StatelessWidget {
                     padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
                     decoration: BoxDecoration(
                       color: ink.fill,
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: rounded(16),
                     ),
                     child: Row(
                       children: [
@@ -391,7 +391,7 @@ class SlotCover extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               subject(p),
-                              const SizedBox(height: 4),
+                              const Gap(4),
                               Text(
                                 p.question,
                                 maxLines: 3,
@@ -404,7 +404,7 @@ class SlotCover extends StatelessWidget {
                             ],
                           ),
                         ),
-                        const SizedBox(width: 10),
+                        const Gap.across(10),
                         Icon(
                           videoCardOf(p) != null
                               ? Icons.play_arrow_rounded
@@ -423,7 +423,7 @@ class SlotCover extends StatelessWidget {
       );
     }
 
-    final Widget foot = Padding(
+    final Widget foot = Pad(
       padding: const EdgeInsets.only(top: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -449,7 +449,7 @@ class SlotCover extends StatelessWidget {
             ),
           ),
           if (line != null) ...[
-            const SizedBox(height: 8),
+            const Gap(8),
             Center(
               child: Text(
                 line,
@@ -469,7 +469,7 @@ class SlotCover extends StatelessWidget {
         key: const ValueKey('slot-cover'),
         decoration: BoxDecoration(
           color: ink.ground,
-          borderRadius: BorderRadius.circular(26),
+          borderRadius: rounded(26),
           border: ink.edge,
         ),
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),

@@ -143,7 +143,7 @@ class MixTile extends StatelessWidget {
                       : live
                       ? p.surfaceRaised
                       : Color.lerp(p.surface, p.surfaceRaised, 0.55),
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: rounded(16),
                   boxShadow: live
                       ? [
                           BoxShadow(
@@ -156,7 +156,7 @@ class MixTile extends StatelessWidget {
                       : null,
                 ),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: rounded(16),
                   child: Stack(
                     children: [
                       // The inset top highlight. It sits under the fill, the
@@ -192,7 +192,7 @@ class MixTile extends StatelessWidget {
                             decoration: BoxDecoration(
                               // Its end as round as the tile, so it reads as
                               // a bar and not as a tile cut short.
-                              borderRadius: BorderRadius.circular(16),
+                              borderRadius: rounded(16),
                               gradient: LinearGradient(
                                 begin: Alignment.topCenter,
                                 end: Alignment.bottomCenter,
@@ -252,7 +252,7 @@ class MixTile extends StatelessWidget {
   }
 
   /// The subject's own mark and its name, in [ink].
-  Widget _face(BuildContext context, Color ink, bool live) => Padding(
+  Widget _face(BuildContext context, Color ink, bool live) => Pad(
     padding: const EdgeInsets.symmetric(horizontal: 13),
     child: Row(
       children: [
@@ -261,7 +261,7 @@ class MixTile extends StatelessWidget {
           opacity: live ? 0.92 : 0.34,
           child: SubjectIcon(subject: subject.name, size: 17, ink: ink),
         ),
-        const SizedBox(width: 9),
+        const Gap.across(9),
         Expanded(
           child: FitText(
             context.l10n.subjectOf(subject.name),
@@ -375,7 +375,7 @@ class _FirstRunButtonState extends State<FirstRunButton> {
           decoration: BoxDecoration(
             // The questions' own button (personalize_screen.dart).
             color: Palette.dark.inverse,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: rounded(18),
           ),
           child: Text(
             widget.label,

@@ -238,7 +238,7 @@ class _DayFiveState extends State<DayFive> with SingleTickerProviderStateMixin {
                           child: DecoratedBox(
                             decoration: BoxDecoration(
                               color: Color.lerp(dark(i), s.color, lit),
-                              borderRadius: BorderRadius.circular(tall * 0.12),
+                              borderRadius: rounded(tall * 0.12),
                               boxShadow: const [
                                 BoxShadow(
                                   color: Color(0x73000000),

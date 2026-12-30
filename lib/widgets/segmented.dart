@@ -56,7 +56,7 @@ class AppSegmented extends StatelessWidget {
       padding: const EdgeInsets.all(_pad),
       decoration: BoxDecoration(
         color: p.ink.withValues(alpha: dark ? 0.08 : 0.055),
-        borderRadius: BorderRadius.circular(outer),
+        borderRadius: rounded(outer),
       ),
       child: Stack(
         children: [
@@ -72,7 +72,7 @@ class AppSegmented extends StatelessWidget {
                   color: dark
                       ? Color.lerp(p.surface, p.ink, 0.17)
                       : Color.lerp(p.surface, Colors.white, 0.85),
-                  borderRadius: BorderRadius.circular(inner),
+                  borderRadius: rounded(inner),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withValues(alpha: dark ? 0.32 : 0.09),
@@ -108,7 +108,7 @@ class AppSegmented extends StatelessWidget {
                               onPick!(i);
                             },
                       child: Center(
-                        child: Padding(
+                        child: Pad(
                           padding: const EdgeInsets.symmetric(horizontal: 8),
                           child: FittedBox(
                             fit: BoxFit.scaleDown,

@@ -17,6 +17,7 @@ import '../../../widgets/explore/first_shelves.dart' show ShelfFrame;
 import '../../../widgets/training.dart' show pickedSkills;
 import '../../explore_block.dart';
 import 'layout.dart';
+import '../../../widgets/dress.dart' show Gap;
 
 class SkillsRowBlock extends ExploreBlock with SectionLayout {
   const SkillsRowBlock();
@@ -65,7 +66,7 @@ class SkillsRowBlock extends ExploreBlock with SectionLayout {
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 20),
           itemCount: skills.length,
-          separatorBuilder: (_, _) => const SizedBox(width: 10),
+          separatorBuilder: (_, _) => const Gap.across(10),
           itemBuilder: (context, i) {
             final Skill skill = skills[i];
             final ValueKey<String> key = ValueKey('skills-row-${skill.name}');

@@ -135,7 +135,7 @@ class _DidYouKnowState extends State<DidYouKnow>
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
+            Pad(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -155,7 +155,7 @@ class _DidYouKnowState extends State<DidYouKnow>
                             color: ShelfAccent.of(context) ?? ink,
                           ),
                         ),
-                        const SizedBox(height: 3),
+                        const Gap(3),
                         Text(
                           widget.line ?? l.didYouKnowLine,
                           style: AppText.body(
@@ -167,7 +167,7 @@ class _DidYouKnowState extends State<DidYouKnow>
                       ],
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const Gap.across(12),
                   Text(
                     l.nOfM(
                       math.min(done + 1, widget.pills.length),
@@ -183,8 +183,8 @@ class _DidYouKnowState extends State<DidYouKnow>
                 ],
               ),
             ),
-            const SizedBox(height: 14),
-            Padding(
+            const Gap(14),
+            Pad(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: top == null
                   ? _summary(context, said)
@@ -278,7 +278,7 @@ class _DidYouKnowState extends State<DidYouKnow>
             ],
           ),
         ),
-        const SizedBox(height: 12),
+        const Gap(12),
         Row(
           children: [
             Expanded(
@@ -291,7 +291,7 @@ class _DidYouKnowState extends State<DidYouKnow>
                 onTap: () => _judge(false),
               ),
             ),
-            const SizedBox(width: 8),
+            const Gap.across(8),
             Expanded(
               child: _countButton(
                 context,
@@ -329,7 +329,7 @@ class _DidYouKnowState extends State<DidYouKnow>
       // page's, its hairline.
       decoration: BoxDecoration(
         color: p.color,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: rounded(24),
         border: cardHairline(p.color, context.p.surface),
         boxShadow: context.p.isDark
             ? const [
@@ -348,7 +348,7 @@ class _DidYouKnowState extends State<DidYouKnow>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CardHead(pill: p),
-              const SizedBox(height: 12),
+              const Gap(12),
               if (turned) ...[
                 Text(
                   p.question,
@@ -361,7 +361,7 @@ class _DidYouKnowState extends State<DidYouKnow>
                     color: p.ink.withValues(alpha: 0.7),
                   ),
                 ),
-                const SizedBox(height: 10),
+                const Gap(10),
               ],
               Expanded(
                 child: CardQuestion(
@@ -375,7 +375,7 @@ class _DidYouKnowState extends State<DidYouKnow>
                   alignment: Alignment.centerLeft,
                 ),
               ),
-              const SizedBox(height: 12),
+              const Gap(12),
               if (turned)
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -431,10 +431,7 @@ class _DidYouKnowState extends State<DidYouKnow>
     angle: angle,
     child: Container(
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(10),
-      ),
+      decoration: BoxDecoration(color: bg, borderRadius: rounded(10)),
       child: Text(
         text,
         style: AppText.label(
@@ -468,10 +465,7 @@ class _DidYouKnowState extends State<DidYouKnow>
         onTap: onTap,
         child: Container(
           height: 52,
-          decoration: BoxDecoration(
-            color: bg,
-            borderRadius: BorderRadius.circular(16),
-          ),
+          decoration: BoxDecoration(color: bg, borderRadius: rounded(16)),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -491,7 +485,7 @@ class _DidYouKnowState extends State<DidYouKnow>
               // A count of none is not shown: a 0 on a button reads as a
               // score before anything was played.
               if (count > 0) ...[
-                const SizedBox(width: 9),
+                const Gap.across(9),
                 Container(
                   constraints: const BoxConstraints(minWidth: 24),
                   height: 24,
@@ -499,7 +493,7 @@ class _DidYouKnowState extends State<DidYouKnow>
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: lit ? context.p.surface : fg.withValues(alpha: 0.14),
-                    borderRadius: BorderRadius.circular(99),
+                    borderRadius: rounded(99),
                   ),
                   child: Text(
                     '$count',
@@ -532,7 +526,7 @@ class _DidYouKnowState extends State<DidYouKnow>
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: ink.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: rounded(24),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -547,7 +541,7 @@ class _DidYouKnowState extends State<DidYouKnow>
               color: ink,
             ),
           ),
-          const SizedBox(height: 6),
+          const Gap(6),
           Text(
             l.dykKnew(knew),
             style: AppText.body(
@@ -558,7 +552,7 @@ class _DidYouKnowState extends State<DidYouKnow>
             ),
           ),
           for (final p in fresh) ...[
-            const SizedBox(height: 10),
+            const Gap(10),
             GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => widget.onOpen(fresh, p),
@@ -579,7 +573,7 @@ class _DidYouKnowState extends State<DidYouKnow>
                         shape: BoxShape.circle,
                       ),
                     ),
-                    const SizedBox(width: 10),
+                    const Gap.across(10),
                     Expanded(
                       child: Text(
                         p.question,
@@ -603,7 +597,7 @@ class _DidYouKnowState extends State<DidYouKnow>
               ),
             ),
           ],
-          const SizedBox(height: 16),
+          const Gap(16),
           FlatButton(
             key: const ValueKey('dyk-again'),
             label: l.dykAgain,

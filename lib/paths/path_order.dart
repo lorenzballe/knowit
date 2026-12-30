@@ -113,12 +113,12 @@ class _First extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 10),
+          const Gap(10),
           Text(
             l.pathFirstLine,
             style: AppText.body(size: 16, height: 1.45, color: p.inkMuted),
           ),
-          const SizedBox(height: 22),
+          const Gap(22),
           ChunkyButton(
             key: const ValueKey('path-first-go'),
             label: nextLine(context, reader, path, step),

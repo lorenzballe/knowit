@@ -105,7 +105,7 @@ class CourseCloth extends StatelessWidget {
                   )
                 : CoverPrint(front),
             if (wide > 0) CustomPaint(painter: _FoldPainter(wide)),
-            Padding(
+            Pad(
               padding: EdgeInsets.only(left: wide),
               child: child,
             ),
@@ -117,7 +117,7 @@ class CourseCloth extends StatelessWidget {
       painter: courseFlat(seed)
           ? _FlatPainter(color, wide)
           : _CoverPainter(color, seed, wide),
-      child: Padding(
+      child: Pad(
         padding: EdgeInsets.only(left: wide),
         child: child,
       ),
@@ -270,7 +270,7 @@ class CourseBox extends StatelessWidget {
       onTap: onTap,
       child: kCourseSpine.value <= 0
           ? ClipRRect(
-              borderRadius: BorderRadius.circular(24),
+              borderRadius: rounded(24),
               child: CourseCloth(color: color, seed: seed, child: _cover()),
             )
           : Stack(
@@ -371,7 +371,7 @@ class CourseBox extends StatelessWidget {
               bottom: pad,
               height: 5,
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(3),
+                borderRadius: rounded(3),
                 child: ColoredBox(
                   color: Colors.white.withValues(alpha: 0.2),
                   child: FractionallySizedBox(

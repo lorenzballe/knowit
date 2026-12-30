@@ -86,7 +86,7 @@ class _FirstPairsScreenState extends State<FirstPairsScreen> {
       child: Scaffold(
         key: const ValueKey('first-pairs'),
         backgroundColor: Colors.black,
-        body: Padding(
+        body: Pad(
           padding: EdgeInsets.fromLTRB(
             18,
             safe.top > 14 ? safe.top : 14,
@@ -105,7 +105,7 @@ class _FirstPairsScreenState extends State<FirstPairsScreen> {
                   inset: 18,
                 ),
               ),
-              const SizedBox(height: 4),
+              const Gap(4),
               Text(
                 l.firstPairsTitle,
                 style: AppText.display(
@@ -115,7 +115,7 @@ class _FirstPairsScreenState extends State<FirstPairsScreen> {
                   color: Colors.white,
                 ),
               ),
-              const SizedBox(height: 8),
+              const Gap(8),
               Text(
                 l.firstPairsBody,
                 style: AppText.body(
@@ -124,7 +124,7 @@ class _FirstPairsScreenState extends State<FirstPairsScreen> {
                   color: Colors.white.withValues(alpha: 0.62),
                 ),
               ),
-              const SizedBox(height: 16),
+              const Gap(16),
               Expanded(
                 child: AnimatedSwitcher(
                   duration: const Duration(milliseconds: 260),
@@ -134,13 +134,13 @@ class _FirstPairsScreenState extends State<FirstPairsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Expanded(child: _cover(a, 0)),
-                      const SizedBox(height: 12),
+                      const Gap(12),
                       Expanded(child: _cover(b, 1)),
                     ],
                   ),
                 ),
               ),
-              const SizedBox(height: 14),
+              const Gap(14),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -154,12 +154,12 @@ class _FirstPairsScreenState extends State<FirstPairsScreen> {
                         color: Colors.white.withValues(
                           alpha: i <= _pair ? 0.9 : 0.24,
                         ),
-                        borderRadius: BorderRadius.circular(4),
+                        borderRadius: rounded(4),
                       ),
                     ),
                 ],
               ),
-              const SizedBox(height: 6),
+              const Gap(6),
               Semantics(
                 button: true,
                 child: GestureDetector(
@@ -207,7 +207,7 @@ class _FirstPairsScreenState extends State<FirstPairsScreen> {
               clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
                 color: pill.color,
-                borderRadius: BorderRadius.circular(28),
+                borderRadius: rounded(28),
               ),
               child: Stack(
                 children: [
@@ -225,7 +225,7 @@ class _FirstPairsScreenState extends State<FirstPairsScreen> {
                       ),
                     ),
                   ),
-                  Padding(
+                  Pad(
                     padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
                     child: _coverText(pill),
                   ),
@@ -244,7 +244,7 @@ class _FirstPairsScreenState extends State<FirstPairsScreen> {
       Row(
         children: [
           SubjectIcon(subject: pill.topic, size: 16, ink: pill.ink),
-          const SizedBox(width: 7),
+          const Gap.across(7),
           Flexible(
             child: Text(
               context.l10n.subjectOf(pill.topic).toUpperCase(),
@@ -259,7 +259,7 @@ class _FirstPairsScreenState extends State<FirstPairsScreen> {
           ),
         ],
       ),
-      const SizedBox(height: 10),
+      const Gap(10),
       Expanded(
         child: Align(
           alignment: Alignment.topLeft,
@@ -336,7 +336,7 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
           builder: (context, box) => SingleChildScrollView(
             child: ConstrainedBox(
               constraints: BoxConstraints(minHeight: box.maxHeight),
-              child: Padding(
+              child: Pad(
                 padding: EdgeInsets.fromLTRB(
                   22,
                   (safe.top > 14 ? safe.top : 14) + 28,
@@ -360,7 +360,7 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
                             color: Colors.white,
                           ),
                         ),
-                        const SizedBox(height: 26),
+                        const Gap(26),
                         if (widget.loved.isEmpty)
                           _line(l.firstMirrorOpen, strong: true)
                         else
@@ -375,7 +375,7 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
                                       children: [
                                         for (final (int i, String key)
                                             in row.indexed) ...[
-                                          if (i > 0) const SizedBox(width: 8),
+                                          if (i > 0) const Gap.across(8),
                                           Expanded(
                                             child: _subject(
                                               key,
@@ -386,15 +386,15 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
                                         ],
                                       ],
                                     ),
-                                    const SizedBox(height: 8),
+                                    const Gap(8),
                                   ],
                                 ],
                               ),
                             ),
                           ),
-                        const SizedBox(height: 6),
+                        const Gap(6),
                         _line(l.firstMirrorToday),
-                        const SizedBox(height: 6),
+                        const Gap(6),
                         Align(
                           alignment: Alignment.centerLeft,
                           child: Semantics(
@@ -427,7 +427,7 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const SizedBox(height: 24),
+                        const Gap(24),
                         if (widget.askWhen) ...[
                           Text(
                             l.firstMirrorWhen,
@@ -437,11 +437,11 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
                               color: Colors.white,
                             ),
                           ),
-                          const SizedBox(height: 12),
+                          const Gap(12),
                           Row(
                             children: [
                               for (var i = 0; i < times.length; i++) ...[
-                                if (i > 0) const SizedBox(width: 8),
+                                if (i > 0) const Gap.across(8),
                                 Expanded(
                                   child: _time(times[i].$1, times[i].$2),
                                 ),
@@ -449,7 +449,7 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
                             ],
                           ),
                         ],
-                        const SizedBox(height: 22),
+                        const Gap(22),
                         FirstRunButton(
                           key: const ValueKey('first-mirror-done'),
                           label: l.startReading,
@@ -486,14 +486,11 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
     return Container(
       height: 68,
       padding: EdgeInsets.symmetric(horizontal: half ? 15 : 20),
-      decoration: BoxDecoration(
-        color: colour,
-        borderRadius: BorderRadius.circular(22),
-      ),
+      decoration: BoxDecoration(color: colour, borderRadius: rounded(22)),
       child: Row(
         children: [
           SubjectIcon(subject: s?.name ?? name, size: half ? 21 : 24, ink: ink),
-          SizedBox(width: half ? 10 : 14),
+          Gap.across(half ? 10 : 14),
           Expanded(
             child: FitText(
               name,
@@ -516,7 +513,7 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
     padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
     decoration: BoxDecoration(
       color: Colors.white.withValues(alpha: strong ? 0.14 : 0.08),
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: rounded(22),
     ),
     child: Text(
       text,
@@ -553,7 +550,7 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 6),
           decoration: BoxDecoration(
             color: on ? Colors.white : Colors.white.withValues(alpha: 0.12),
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: rounded(18),
           ),
           child: FittedBox(
             fit: BoxFit.scaleDown,

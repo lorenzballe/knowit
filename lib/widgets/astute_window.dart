@@ -117,7 +117,7 @@ class AstuteWindow extends StatelessWidget {
               ),
               child: SizedBox(height: picture, child: scene),
             ),
-            Padding(
+            Pad(
               padding: const EdgeInsets.fromLTRB(26, 14, 26, 0),
               child: WindowWords(
                 kicker: kicker,
@@ -126,7 +126,7 @@ class AstuteWindow extends StatelessWidget {
                 points: points,
               ),
             ),
-            Padding(
+            Pad(
               padding: const EdgeInsets.fromLTRB(20, 24, 20, 8),
               child: SheetActions(
                 primaryKey: goKey,
@@ -182,7 +182,7 @@ class WindowWords extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: AppText.label(size: 12, spacing: 1.2, color: p.inkMuted),
           ),
-          const SizedBox(height: 8),
+          const Gap(8),
         ],
         BalancedText(
           title,
@@ -196,7 +196,7 @@ class WindowWords extends StatelessWidget {
           ),
         ),
         if (body != null) ...[
-          const SizedBox(height: 10),
+          const Gap(10),
           BalancedText(
             body!,
             key: bodyKey,
@@ -216,7 +216,7 @@ class WindowWords extends StatelessWidget {
             ),
           ),
           if (point.line != null) ...[
-            const SizedBox(height: 2),
+            const Gap(2),
             BalancedText(
               point.line!,
               style: AppText.body(size: 15, height: 1.35, color: p.inkMuted),
@@ -389,7 +389,7 @@ class FanScene extends StatelessWidget {
           alignment: Alignment.topCenter,
           decoration: BoxDecoration(
             color: subject.color,
-            borderRadius: BorderRadius.circular(wide * .26),
+            borderRadius: rounded(wide * .26),
             border: Border.all(
               color: Colors.black.withValues(alpha: .32),
               width: .7,
@@ -419,7 +419,7 @@ class _Mark extends StatelessWidget {
     width: size,
     height: size,
     decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(size * .235),
+      borderRadius: rounded(size * .235),
       border: Border.all(color: const Color(0x24FFFFFF), width: .8),
       boxShadow: const [
         BoxShadow(

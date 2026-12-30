@@ -65,7 +65,7 @@ class CoursesBlock extends ExploreBlock with SectionLayout {
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 itemCount: shown.length,
-                separatorBuilder: (_, _) => const SizedBox(width: 12),
+                separatorBuilder: (_, _) => const Gap.across(12),
                 itemBuilder: (context, i) => SizedBox(
                   width: 300,
                   child: CourseTile(

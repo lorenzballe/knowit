@@ -152,7 +152,7 @@ class BooksBlock extends ExploreBlock with SectionLayout {
             onTap: () => openReaderLibrary(context, app, from: 'explore'),
           ),
         if (books.length > 3) ...[
-          if (library) const SizedBox(width: 14),
+          if (library) const Gap.across(14),
           ShelfLink(
             key: const ValueKey('books-see-all'),
             label: context.l10n.booksSeeAll,
@@ -215,13 +215,13 @@ class BooksBlock extends ExploreBlock with SectionLayout {
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 20),
           itemCount: (rest.length / rows).ceil(),
-          separatorBuilder: (_, _) => const SizedBox(width: 12),
+          separatorBuilder: (_, _) => const Gap.across(12),
           itemBuilder: (context, i) => Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               for (int r = 0; r < rows; r++)
                 if (i * rows + r < rest.length)
-                  Padding(
+                  Pad(
                     padding: EdgeInsets.only(top: r == 0 ? 0 : between),
                     child: SizedBox(
                       height: tall,
@@ -264,7 +264,7 @@ class BooksBlock extends ExploreBlock with SectionLayout {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 20),
               itemCount: all.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 12),
+              separatorBuilder: (_, _) => const Gap.across(12),
               itemBuilder: (context, i) => SizedBox(
                 width: width,
                 child: BookWide(
@@ -292,28 +292,28 @@ class BooksBlock extends ExploreBlock with SectionLayout {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (!beside)
-            Padding(
+            Pad(
               padding: const EdgeInsets.fromLTRB(12, 0, 20, 14),
               child: Align(alignment: Alignment.centerLeft, child: links),
             ),
           // A book finished three days or two weeks ago comes back with a
           // question (lib/books/sharpen_view.dart); nothing when none is due.
-          Padding(
+          Pad(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
             child: BookReviewCard(app: app, titleOf: bookTitleOf),
           ),
-          if (bookReviewsDue(app).isNotEmpty) const SizedBox(height: 16),
+          if (bookReviewsDue(app).isNotEmpty) const Gap(16),
           if (host.subject != null)
             wide()
           else if (wall)
             window()
           else ...[
             if (free.isNotEmpty)
-              Padding(
+              Pad(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: _weekHead(context, app, free),
               ),
-            if (free.isNotEmpty && rest.isNotEmpty) const SizedBox(height: 20),
+            if (free.isNotEmpty && rest.isNotEmpty) const Gap(20),
             if (rest.isNotEmpty) shelf(),
           ],
         ],
@@ -352,14 +352,14 @@ Widget? _week(BuildContext context, AppState app, List<CardBook> books) {
   final List<CardBook> free = weekBooks(app, books);
   final bool due = bookReviewsDue(app).isNotEmpty;
   if (free.isEmpty && !due) return null;
-  return Padding(
+  return Pad(
     padding: const EdgeInsets.symmetric(horizontal: 20),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (due) ...[
           BookReviewCard(app: app, titleOf: bookTitleOf),
-          if (free.isNotEmpty) const SizedBox(height: 16),
+          if (free.isNotEmpty) const Gap(16),
         ],
         if (free.isNotEmpty) _weekHead(context, app, free),
       ],
@@ -440,11 +440,11 @@ class WeekBook extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: rounded(24),
           child: Stack(
             children: [
               Positioned.fill(child: BookLight(book: book)),
-              Padding(
+              Pad(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
                 child: IntrinsicHeight(
                   child: Row(
@@ -469,7 +469,7 @@ class WeekBook extends StatelessWidget {
                           ],
                         ),
                       ),
-                      const SizedBox(width: 16),
+                      const Gap.across(16),
                       Expanded(
                         child: ConstrainedBox(
                           constraints: const BoxConstraints(
@@ -488,7 +488,7 @@ class WeekBook extends StatelessWidget {
                                   color: ink.withValues(alpha: 0.78),
                                 ),
                               ),
-                              const SizedBox(height: 8),
+                              const Gap(8),
                               Text(
                                 book.book.title,
                                 style: AppText.display(
@@ -499,7 +499,7 @@ class WeekBook extends StatelessWidget {
                                   color: ink,
                                 ),
                               ),
-                              const SizedBox(height: 5),
+                              const Gap(5),
                               Text(
                                 book.book.author,
                                 style: AppText.body(
@@ -510,7 +510,7 @@ class WeekBook extends StatelessWidget {
                               ),
                               const Spacer(),
                               if (book.book.badge.isNotEmpty) ...[
-                                const SizedBox(height: 10),
+                                const Gap(10),
                                 Text(
                                   book.book.badge,
                                   style: AppText.body(
@@ -520,7 +520,7 @@ class WeekBook extends StatelessWidget {
                                   ),
                                 ),
                               ],
-                              const SizedBox(height: 10),
+                              const Gap(10),
                               Wrap(
                                 spacing: 8,
                                 runSpacing: 6,
@@ -542,7 +542,7 @@ class WeekBook extends StatelessWidget {
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: 10),
+                              const Gap(10),
                               BookProgress(
                                 of: book.cards.length,
                                 read: read,
@@ -800,7 +800,7 @@ class BookCover extends StatelessWidget {
         width: width,
         height: height,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(width * 0.06),
+          borderRadius: rounded(width * 0.06),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.28),
@@ -1121,7 +1121,7 @@ class _BookTile extends StatelessWidget {
               ],
               const SizedBox(height: _underDashes),
               if (marked)
-                Padding(
+                Pad(
                   padding: const EdgeInsets.only(bottom: 2),
                   child: Text(
                     l.bookFreeThisWeek.toUpperCase(),
@@ -1186,13 +1186,13 @@ class BookProgress extends StatelessWidget {
       child: Row(
         children: [
           for (int i = 0; i < of; i++) ...[
-            if (i > 0) const SizedBox(width: 3),
+            if (i > 0) const Gap.across(3),
             Expanded(
               child: Container(
                 height: 3,
                 decoration: BoxDecoration(
                   color: ink.withValues(alpha: i < read ? 0.85 : 0.16),
-                  borderRadius: BorderRadius.circular(2),
+                  borderRadius: rounded(2),
                 ),
               ),
             ),
@@ -1213,10 +1213,7 @@ class _Chip extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-    decoration: BoxDecoration(
-      color: ground,
-      borderRadius: BorderRadius.circular(99),
-    ),
+    decoration: BoxDecoration(color: ground, borderRadius: rounded(99)),
     child: Text(
       text,
       style: AppText.body(size: 12, weight: FontWeight.w800, color: ink),
@@ -1297,7 +1294,7 @@ class BookScreen extends StatelessWidget {
                     listenMark: BookCover.canListen(app, book),
                   ),
                 ),
-                const SizedBox(height: 22),
+                const Gap(22),
                 Text(
                   book.book.title,
                   textAlign: TextAlign.center,
@@ -1309,14 +1306,14 @@ class BookScreen extends StatelessWidget {
                     color: p.ink,
                   ),
                 ),
-                const SizedBox(height: 6),
+                const Gap(6),
                 Text(
                   '${book.book.author} · ${book.book.year}',
                   textAlign: TextAlign.center,
                   style: AppText.body(size: 15, color: p.inkMuted),
                 ),
                 if (book.book.badge.isNotEmpty) ...[
-                  const SizedBox(height: 12),
+                  const Gap(12),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -1325,7 +1322,7 @@ class BookScreen extends StatelessWidget {
                         size: 17,
                         color: p.ink.withValues(alpha: 0.7),
                       ),
-                      const SizedBox(width: 6),
+                      const Gap.across(6),
                       Flexible(
                         child: Text(
                           book.book.badge,
@@ -1340,7 +1337,7 @@ class BookScreen extends StatelessWidget {
                     ],
                   ),
                 ],
-                const SizedBox(height: 14),
+                const Gap(14),
                 Wrap(
                   alignment: WrapAlignment.center,
                   crossAxisAlignment: WrapCrossAlignment.center,
@@ -1366,7 +1363,7 @@ class BookScreen extends StatelessWidget {
                       ),
                   ],
                 ),
-                const SizedBox(height: 22),
+                const Gap(22),
                 if (summary != null)
                   SummaryBlock(
                     key: const ValueKey('book-summary'),
@@ -1382,7 +1379,7 @@ class BookScreen extends StatelessWidget {
                   ),
                 if (picksOf(book.id) case final List<(Founder, BookPick)> picks
                     when picks.isNotEmpty) ...[
-                  const SizedBox(height: 28),
+                  const Gap(28),
                   Text(
                     l.bookRecommendedBy.toUpperCase(),
                     style: AppText.body(
@@ -1392,7 +1389,7 @@ class BookScreen extends StatelessWidget {
                       color: p.ink.withValues(alpha: 0.5),
                     ),
                   ),
-                  const SizedBox(height: 10),
+                  const Gap(10),
                   for (final (Founder who, BookPick pick) in picks)
                     _PickRow(
                       key: ValueKey('book-pick-${who.id}'),
@@ -1401,7 +1398,7 @@ class BookScreen extends StatelessWidget {
                     ),
                 ],
                 if (oneList) ...[
-                  const SizedBox(height: 22),
+                  const Gap(22),
                   _IdeasDoor(
                     key: const ValueKey('book-go'),
                     title: l.bookIdeas(book.cards.length),
@@ -1409,7 +1406,7 @@ class BookScreen extends StatelessWidget {
                     onTap: () => _openAt(context, next == -1 ? 0 : next),
                   ),
                 ] else ...[
-                  const SizedBox(height: 28),
+                  const Gap(28),
                   Text(
                     l.bookTheIdeas.toUpperCase(),
                     style: AppText.body(
@@ -1422,7 +1419,7 @@ class BookScreen extends StatelessWidget {
                   // Under a summary, the cards are the short way in: their
                   // minutes, and the button that plays them.
                   if (summary != null) ...[
-                    const SizedBox(height: 6),
+                    const Gap(6),
                     Text(
                       '${l.bookIdeas(book.cards.length)} · '
                       '${l.bookMinutes(bookMinutes(book))}',
@@ -1432,15 +1429,15 @@ class BookScreen extends StatelessWidget {
                         color: p.inkMuted,
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const Gap(12),
                     SheetTonal(
                       key: const ValueKey('book-go'),
                       label: go,
                       onTap: () => _openAt(context, next == -1 ? 0 : next),
                     ),
-                    const SizedBox(height: 6),
+                    const Gap(6),
                   ],
-                  const SizedBox(height: 8),
+                  const Gap(8),
                   for (int i = 0; i < book.cards.length; i++)
                     NumberedRow(
                       key: ValueKey('book-idea-$i'),
@@ -1451,7 +1448,7 @@ class BookScreen extends StatelessWidget {
                       onTap: () => _openAt(context, i),
                     ),
                 ],
-                const SizedBox(height: 18),
+                const Gap(18),
                 Text(
                   l.bookRetold(book.book.title, book.book.author),
                   style: AppText.body(
@@ -1491,11 +1488,11 @@ class _IdeasDoor extends StatelessWidget {
       button: true,
       child: Material(
         color: p.surfaceRaised,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: rounded(20),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.fromLTRB(18, 15, 14, 15),
             child: Row(
               children: [
@@ -1511,7 +1508,7 @@ class _IdeasDoor extends StatelessWidget {
                           color: p.ink,
                         ),
                       ),
-                      const SizedBox(height: 2),
+                      const Gap(2),
                       Text(
                         line,
                         style: AppText.body(size: 13.5, color: p.inkMuted),
@@ -1538,13 +1535,13 @@ class _PickRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(bottom: 10),
       child: Material(
         color: p.panel(0.045),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: rounded(16),
         child: InkWell(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: rounded(16),
           onTap: () {
             Analytics.capture('book pick source', {
               'who': founder.name,
@@ -1553,13 +1550,13 @@ class _PickRow extends StatelessWidget {
             });
             openLink(pick.url);
           },
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.fromLTRB(14, 14, 16, 13),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 FounderFace(founder: founder, size: 46),
-                const SizedBox(width: 12),
+                const Gap.across(12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1577,7 +1574,7 @@ class _PickRow extends StatelessWidget {
                         style: AppText.body(size: 13, color: p.inkMuted),
                       ),
                       if (pick.said.isNotEmpty) ...[
-                        const SizedBox(height: 9),
+                        const Gap(9),
                         Text(
                           '“${pick.said}”',
                           style: AppText.display(
@@ -1588,7 +1585,7 @@ class _PickRow extends StatelessWidget {
                           ),
                         ),
                       ],
-                      const SizedBox(height: 9),
+                      const Gap(9),
                       // The arrow held to the last word by a space that
                       // does not break, never on a line of its own.
                       Text(
@@ -1601,7 +1598,7 @@ class _PickRow extends StatelessWidget {
                       ),
                       // Who took the photo, as its licence asks.
                       if (founder.photo != null) ...[
-                        const SizedBox(height: 3),
+                        const Gap(3),
                         FounderPhotoCredit(founder: founder),
                       ],
                     ],
@@ -1639,8 +1636,8 @@ class NumberedRow extends StatelessWidget {
     final Palette p = context.p;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
-      child: Padding(
+      borderRadius: rounded(14),
+      child: Pad(
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 2),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1667,7 +1664,7 @@ class NumberedRow extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 10),
+            const Gap.across(10),
             Icon(
               locked
                   ? Icons.lock_rounded
@@ -1724,10 +1721,7 @@ class BookMore extends StatelessWidget {
     final int left = book.cards.length - kBookFree;
     return Container(
       key: const ValueKey('book-more'),
-      decoration: BoxDecoration(
-        color: first.color,
-        borderRadius: BorderRadius.circular(34),
-      ),
+      decoration: BoxDecoration(color: first.color, borderRadius: rounded(34)),
       padding: const EdgeInsets.fromLTRB(28, 28, 28, 22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1752,7 +1746,7 @@ class BookMore extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 18),
+          const Gap(18),
           Expanded(
             child: Text(
               book.cards[kBookFree].question,
@@ -1766,7 +1760,7 @@ class BookMore extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 18),
+          const Gap(18),
           Text(
             l.bookMoreTitle(left),
             style: AppText.display(
@@ -1777,7 +1771,7 @@ class BookMore extends StatelessWidget {
               color: ink,
             ),
           ),
-          const SizedBox(height: 8),
+          const Gap(8),
           Text(
             l.bookMoreLine,
             style: AppText.body(
@@ -1786,7 +1780,7 @@ class BookMore extends StatelessWidget {
               color: ink.withValues(alpha: 0.82),
             ),
           ),
-          const SizedBox(height: 20),
+          const Gap(20),
           SizedBox(
             width: double.infinity,
             height: 52,
@@ -1866,10 +1860,7 @@ class _BookDoneState extends State<BookDone> {
     final CardBook? next = _next;
     return Container(
       key: const ValueKey('book-done'),
-      decoration: BoxDecoration(
-        color: first.color,
-        borderRadius: BorderRadius.circular(34),
-      ),
+      decoration: BoxDecoration(color: first.color, borderRadius: rounded(34)),
       padding: const EdgeInsets.fromLTRB(28, 28, 28, 22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1909,7 +1900,7 @@ class _BookDoneState extends State<BookDone> {
                     color: ink,
                   ),
                 ),
-                const SizedBox(height: 10),
+                const Gap(10),
                 Text(
                   l.bookDoneLine(book.cards.length, bookMinutes(book)),
                   style: AppText.body(
@@ -1918,7 +1909,7 @@ class _BookDoneState extends State<BookDone> {
                     color: ink.withValues(alpha: 0.85),
                   ),
                 ),
-                const SizedBox(height: 16),
+                const Gap(16),
                 Text(
                   l.bookDoneCount(_finished),
                   key: const ValueKey('book-done-count'),
@@ -1941,7 +1932,7 @@ class _BookDoneState extends State<BookDone> {
                 color: ink.withValues(alpha: 0.72),
               ),
             ),
-            const SizedBox(height: 6),
+            const Gap(6),
             Text(
               '${next.book.title} · ${next.book.author}',
               style: AppText.display(
@@ -1951,7 +1942,7 @@ class _BookDoneState extends State<BookDone> {
                 color: ink,
               ),
             ),
-            const SizedBox(height: 14),
+            const Gap(14),
             SizedBox(
               width: double.infinity,
               height: 52,
@@ -2228,7 +2219,7 @@ class LibraryItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final Object item = this.item;
     if (item is String) {
-      return Padding(
+      return Pad(
         padding: EdgeInsets.only(top: first ? 6 : 20, bottom: 12),
         child: Text(
           item,
@@ -2243,7 +2234,7 @@ class LibraryItem extends StatelessWidget {
       for (final CardBook b in row)
         b.cards.where((p) => app.seenIds.contains(p.id)).length,
     ];
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(bottom: 14),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -2303,7 +2294,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
               header: Row(
                 children: [
                   BackCircle(onPressed: () => Navigator.of(context).pop()),
-                  const SizedBox(width: 12),
+                  const Gap.across(12),
                   Expanded(
                     child: Center(
                       child: Text(
@@ -2316,7 +2307,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 56),
+                  const Gap.across(56),
                 ],
               ),
               builder: (context, top) => ListView.builder(
@@ -2387,7 +2378,7 @@ class SubjectChips extends StatelessWidget {
       bool on,
       VoidCallback tap, {
       Skill? skill,
-    }) => Padding(
+    }) => Pad(
       padding: const EdgeInsetsDirectional.only(end: 8),
       child: Semantics(
         button: true,
@@ -2402,7 +2393,7 @@ class SubjectChips extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: on ? p.ink : p.ink.withValues(alpha: 0.07),
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: rounded(18),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -2421,14 +2412,14 @@ class SubjectChips extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  const Gap.across(8),
                 ] else if (colourOf(key) case final Color colour) ...[
                   SubjectIcon(
                     subject: key,
                     size: 15,
                     ink: legibleOn(colour, on ? p.ink : p.surface),
                   ),
-                  const SizedBox(width: 8),
+                  const Gap.across(8),
                 ],
                 Text(
                   label,
@@ -2444,7 +2435,7 @@ class SubjectChips extends StatelessWidget {
         ),
       ),
     );
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(bottom: 18),
       child: SizedBox(
         height: 36,

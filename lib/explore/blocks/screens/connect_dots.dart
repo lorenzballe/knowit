@@ -251,7 +251,7 @@ class _Dots extends StatelessWidget {
                   ),
               ],
             ),
-            const SizedBox(height: 16),
+            const Gap(16),
           ],
           AnimatedSwitcher(
             duration: paced(context, 240),
@@ -259,7 +259,7 @@ class _Dots extends StatelessWidget {
               key: ValueKey('dots-at-$hub'),
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Padding(
+                Pad(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -274,7 +274,7 @@ class _Dots extends StatelessWidget {
                           color: p.ink,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      const Gap(4),
                       Text(
                         l.screensDotsMeets(others.length, all.length),
                         style: AppText.body(
@@ -288,7 +288,7 @@ class _Dots extends StatelessWidget {
                   ),
                 ),
                 if (map) ...[
-                  const SizedBox(height: 18),
+                  const Gap(18),
                   _Constellation(
                     hub: hub,
                     others: others.take(kDotsSpokes).toList(),
@@ -299,17 +299,17 @@ class _Dots extends StatelessWidget {
                     canPick: hubs.contains,
                   ),
                 ],
-                const SizedBox(height: 22),
+                const Gap(22),
                 ScreenShelf(
                   title: l.screensDotsWhere,
                   line: l.screensDotsWhereLine,
-                  child: Padding(
+                  child: Pad(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         for (int i = 0; i < listed.length; i++) ...[
-                          if (i > 0) const SizedBox(height: 8),
+                          if (i > 0) const Gap(8),
                           _Meeting(
                             meeting: listed[i],
                             size: size,
@@ -354,7 +354,7 @@ class _Constellation extends StatelessWidget {
     final double height = tall ? 260 : 236;
     final double radius = tall ? 100 : 88;
     final TextScaler scaler = MediaQuery.textScalerOf(context);
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: LayoutBuilder(
         builder: (context, box) {
@@ -559,9 +559,9 @@ class _Meeting extends StatelessWidget {
                     border: Border.all(color: ink, width: 2),
                   ),
                 ),
-                const SizedBox(width: 8),
+                const Gap.across(8),
                 ScreenMark(mark: meeting.other, size: 14, ink: ink),
-                const SizedBox(width: 8),
+                const Gap.across(8),
                 Expanded(
                   child: Text(
                     pair,
@@ -576,12 +576,12 @@ class _Meeting extends StatelessWidget {
                   ),
                 ),
                 if (read) ...[
-                  const SizedBox(width: 6),
+                  const Gap.across(6),
                   ReadMark(pill: meeting.pill, color: ink, size: 14),
                 ],
               ],
             ),
-            const SizedBox(height: 10),
+            const Gap(10),
             Text(
               meeting.pill.question,
               style: AppText.display(

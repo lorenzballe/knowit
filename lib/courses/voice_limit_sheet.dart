@@ -137,13 +137,13 @@ class VoiceNoticeSheet extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Center(child: _Medallion(resting: limit == null)),
-              const SizedBox(height: 18),
+              const Gap(18),
               Text(
                 l.voiceLimitEyebrow.toUpperCase(),
                 textAlign: TextAlign.center,
                 style: AppText.label(size: 12, color: p.inkFaint),
               ),
-              const SizedBox(height: 8),
+              const Gap(8),
               Text(
                 title,
                 textAlign: TextAlign.center,
@@ -154,13 +154,13 @@ class VoiceNoticeSheet extends StatelessWidget {
                   color: p.ink,
                 ),
               ),
-              const SizedBox(height: 10),
+              const Gap(10),
               Text(
                 body,
                 textAlign: TextAlign.center,
                 style: AppText.body(size: 15, height: 1.45, color: p.inkMuted),
               ),
-              const SizedBox(height: 26),
+              const Gap(26),
               if (upsell)
                 SheetActions(
                   primaryKey: const ValueKey('voice-limit-plus-button'),

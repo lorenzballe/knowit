@@ -99,11 +99,11 @@ class _ReportSheetState extends State<ReportSheet> {
                 height: 4,
                 decoration: BoxDecoration(
                   color: p.lineStrong,
-                  borderRadius: BorderRadius.circular(9),
+                  borderRadius: rounded(9),
                 ),
               ),
             ),
-            const SizedBox(height: 20),
+            const Gap(20),
             Text(
               l.reportTitle,
               style: AppText.display(
@@ -113,12 +113,12 @@ class _ReportSheetState extends State<ReportSheet> {
                 color: p.ink,
               ),
             ),
-            const SizedBox(height: 6),
+            const Gap(6),
             Text(
               l.reportLead,
               style: AppText.body(size: 13.5, height: 1.4, color: p.inkMuted),
             ),
-            const SizedBox(height: 16),
+            const Gap(16),
             for (final ReportReason r in reasons) ...[
               _Reason(
                 key: ValueKey('report-reason-${r.wire}'),
@@ -126,9 +126,9 @@ class _ReportSheetState extends State<ReportSheet> {
                 chosen: _reason == r,
                 onTap: () => setState(() => _reason = r),
               ),
-              const SizedBox(height: 8),
+              const Gap(8),
             ],
-            const SizedBox(height: 6),
+            const Gap(6),
             TextField(
               key: const ValueKey('report-note'),
               controller: _note,
@@ -147,16 +147,16 @@ class _ReportSheetState extends State<ReportSheet> {
                   vertical: 12,
                 ),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: rounded(14),
                   borderSide: BorderSide(color: p.line),
                 ),
                 enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: rounded(14),
                   borderSide: BorderSide(color: p.line),
                 ),
               ),
             ),
-            const SizedBox(height: 16),
+            const Gap(16),
             PrimaryButton(
               key: const ValueKey('report-send'),
               label: l.reportSend,
@@ -198,7 +198,7 @@ class _Reason extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
           decoration: BoxDecoration(
             color: chosen ? p.inverse : Colors.transparent,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: rounded(14),
             border: Border.all(color: chosen ? p.inverse : p.line),
           ),
           child: Row(
@@ -222,7 +222,7 @@ class _Reason extends StatelessWidget {
                       )
                     : null,
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
                 child: Text(
                   label,

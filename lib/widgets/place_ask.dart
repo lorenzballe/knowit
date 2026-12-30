@@ -217,7 +217,7 @@ class PlaceAsk extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const Center(child: PlaceGlyph(size: 72)),
-            const SizedBox(height: 16),
+            const Gap(16),
             Text(
               l.placeAskTitle,
               textAlign: TextAlign.center,
@@ -229,15 +229,15 @@ class PlaceAsk extends StatelessWidget {
                 color: p.ink,
               ),
             ),
-            const SizedBox(height: 8),
+            const Gap(8),
             Text(
               l.placeAskLine,
               textAlign: TextAlign.center,
               style: AppText.body(size: 15, height: 1.4, color: p.inkMuted),
             ),
-            const SizedBox(height: 16),
+            const Gap(16),
             const _PlacePreview(),
-            const SizedBox(height: 16),
+            const Gap(16),
             Text(
               l.placeOnlyCity,
               key: const ValueKey('place-ask-promise'),
@@ -249,7 +249,7 @@ class PlaceAsk extends StatelessWidget {
                 color: p.ink,
               ),
             ),
-            const SizedBox(height: 18),
+            const Gap(18),
             SheetActions(
               primaryKey: const ValueKey('place-yes'),
               primary: l.placeAskYes,
@@ -280,10 +280,7 @@ class _PlacePreview extends StatelessWidget {
       key: const ValueKey('place-ask-preview'),
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 18),
-      decoration: BoxDecoration(
-        color: topic.color,
-        borderRadius: BorderRadius.circular(18),
-      ),
+      decoration: BoxDecoration(color: topic.color, borderRadius: rounded(18)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -294,7 +291,7 @@ class _PlacePreview extends StatelessWidget {
                 size: 14,
                 color: ink.withValues(alpha: 0.75),
               ),
-              const SizedBox(width: 4),
+              const Gap.across(4),
               Flexible(
                 child: Text(
                   l.placeAskPreviewLine,
@@ -307,7 +304,7 @@ class _PlacePreview extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          const Gap(10),
           Text(
             l.placeAskPreviewQuestion,
             style: AppText.display(
@@ -373,9 +370,9 @@ class PlaceOptions extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const Center(child: PlaceGlyph(size: 72)),
-            const SizedBox(height: 16),
+            const Gap(16),
             Center(child: Eyebrow(l.placeRowTitle)),
-            const SizedBox(height: 8),
+            const Gap(8),
             Text(
               where,
               textAlign: TextAlign.center,
@@ -387,19 +384,19 @@ class PlaceOptions extends StatelessWidget {
                 color: p.ink,
               ),
             ),
-            const SizedBox(height: 8),
+            const Gap(8),
             Text(
               l.placeOnlyCity,
               textAlign: TextAlign.center,
               style: AppText.body(size: 15, height: 1.4, color: p.inkMuted),
             ),
-            const SizedBox(height: 22),
+            const Gap(22),
             SheetPrimary(
               key: const ValueKey('place-use-now'),
               label: l.placeUseNow,
               onTap: () => Navigator.of(context).pop('now'),
             ),
-            const SizedBox(height: 4),
+            const Gap(4),
             Semantics(
               button: true,
               child: GestureDetector(

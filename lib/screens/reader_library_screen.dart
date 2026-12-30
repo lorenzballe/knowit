@@ -101,7 +101,7 @@ class _Page extends StatelessWidget {
         header: Row(
           children: [
             BackCircle(onPressed: () => Navigator.of(context).pop()),
-            const SizedBox(width: 12),
+            const Gap.across(12),
             Expanded(
               child: Center(
                 child: Text(
@@ -114,7 +114,7 @@ class _Page extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 56),
+            const Gap.across(56),
           ],
         ),
         builder: (context, top) => ListView(
@@ -214,7 +214,7 @@ class _ReaderLibraryScreenState extends State<ReaderLibraryScreen> {
                 onOpen: () => open(reading, 'reading'),
               ),
             if (books.isEmpty && reading == null)
-              Padding(
+              Pad(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -263,7 +263,7 @@ class _Filters extends StatelessWidget {
             (BookShelf.myList, l.libraryMyList),
             (BookShelf.finished, l.libraryFinished),
           ])
-            Padding(
+            Pad(
               padding: const EdgeInsetsDirectional.only(end: 8),
               child: Semantics(
                 button: true,
@@ -283,7 +283,7 @@ class _Filters extends StatelessWidget {
                       color: picked == s
                           ? p.ink
                           : p.ink.withValues(alpha: 0.07),
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: rounded(18),
                     ),
                     child: Text(
                       label,
@@ -342,7 +342,7 @@ class _BookRow extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
           child: Row(
             children: [
@@ -350,7 +350,7 @@ class _BookRow extends StatelessWidget {
                 book: book,
                 width: ReaderLibraryScreen.kCover.value.toDouble(),
               ),
-              const SizedBox(width: 18),
+              const Gap.across(18),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -367,23 +367,23 @@ class _BookRow extends StatelessWidget {
                         color: p.ink,
                       ),
                     ),
-                    const SizedBox(height: 4),
+                    const Gap(4),
                     Text(
                       book.book.author,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppText.body(size: 14, color: p.inkMuted),
                     ),
-                    const SizedBox(height: 12),
+                    const Gap(12),
                     if (read > 0 && !done) ...[
                       BookProgress(of: of, read: read),
-                      const SizedBox(height: 8),
+                      const Gap(8),
                     ],
                     Row(
                       children: [
                         if (mark != null) ...[
                           Icon(mark, size: 15, color: p.inkMuted),
-                          const SizedBox(width: 6),
+                          const Gap.across(6),
                         ],
                         Flexible(
                           child: Text(
@@ -424,14 +424,14 @@ List<Widget> _nothing(BuildContext context, AppState app, String line) => [
       ],
     ),
   ),
-  const SizedBox(height: 18),
+  const Gap(18),
   Text(
     line,
     key: const ValueKey('library-empty'),
     textAlign: TextAlign.center,
     style: AppText.body(size: 16, height: 1.4, color: context.p.inkMuted),
   ),
-  const SizedBox(height: 22),
+  const Gap(22),
   Center(
     child: PrimaryButton(
       key: const ValueKey('library-browse'),
@@ -455,7 +455,7 @@ class _Reading extends StatelessWidget {
     final Palette p = context.p;
     final int read = book.cards.where((c) => app.seenIds.contains(c.id)).length;
     final int next = book.cards.indexWhere((c) => !app.seenIds.contains(c.id));
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
       child: GestureDetector(
         key: const ValueKey('library-reading'),
@@ -465,7 +465,7 @@ class _Reading extends StatelessWidget {
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
             color: p.ink.withValues(alpha: 0.05),
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: rounded(24),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -475,7 +475,7 @@ class _Reading extends StatelessWidget {
                 width: 112,
                 listenMark: BookCover.canListen(app, book),
               ),
-              const SizedBox(width: 18),
+              const Gap.across(18),
               Expanded(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(minHeight: 168),
@@ -493,7 +493,7 @@ class _Reading extends StatelessWidget {
                           color: p.inkMuted,
                         ),
                       ),
-                      const SizedBox(height: 6),
+                      const Gap(6),
                       Text(
                         book.book.title,
                         maxLines: 2,
@@ -506,21 +506,21 @@ class _Reading extends StatelessWidget {
                           color: p.ink,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      const Gap(4),
                       Text(
                         book.book.author,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppText.body(size: 14, color: p.inkMuted),
                       ),
-                      const SizedBox(height: 14),
+                      const Gap(14),
                       BookProgress(of: book.cards.length, read: read),
-                      const SizedBox(height: 6),
+                      const Gap(6),
                       Text(
                         l.pathReadOf(read, book.cards.length),
                         style: AppText.body(size: 12, color: p.inkMuted),
                       ),
-                      const SizedBox(height: 10),
+                      const Gap(10),
                       GestureDetector(
                         key: const ValueKey('library-continue'),
                         onTap: () => openBook(
@@ -536,7 +536,7 @@ class _Reading extends StatelessWidget {
                           ),
                           decoration: BoxDecoration(
                             color: p.ink,
-                            borderRadius: BorderRadius.circular(99),
+                            borderRadius: rounded(99),
                           ),
                           child: Text(
                             l.bookContinue,

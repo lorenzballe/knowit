@@ -111,10 +111,10 @@ class _Why extends StatelessWidget {
                 context,
                 pill,
               ).mark(context).withValues(alpha: 0.9),
-              borderRadius: BorderRadius.circular(1),
+              borderRadius: rounded(1),
             ),
           ),
-          const SizedBox(width: 12),
+          const Gap.across(12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -128,7 +128,7 @@ class _Why extends StatelessWidget {
                     color: p.inkFaint,
                   ),
                 ),
-                const SizedBox(height: 5),
+                const Gap(5),
                 Text(
                   text,
                   style: AppText.body(
@@ -200,7 +200,7 @@ class _NewsLeadState extends State<NewsLead> with _SaysShown<NewsLead> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
+        Pad(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: _Tap(
             pill: lead,
@@ -243,13 +243,13 @@ class _LeadStory extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
       decoration: BoxDecoration(
         color: p.surfaceRaised,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: rounded(22),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           NewsEyebrow(pill: pill),
-          const SizedBox(height: 12),
+          const Gap(12),
           Text(
             s.headline,
             style: AppText.display(
@@ -260,13 +260,10 @@ class _LeadStory extends StatelessWidget {
               color: read ? p.inkMuted : p.ink,
             ),
           ),
-          if (why != null) ...[
-            const SizedBox(height: 16),
-            _Why(pill: pill, text: why),
-          ],
-          const SizedBox(height: 18),
+          if (why != null) ...[const Gap(16), _Why(pill: pill, text: why)],
+          const Gap(18),
           Container(height: 1, color: p.line),
-          const SizedBox(height: 12),
+          const Gap(12),
           NewsOutlets(scene: s, size: 12.5),
         ],
       ),
@@ -286,13 +283,13 @@ class _CompactRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final Palette p = context.p;
     final NewsScene s = pill.scene! as NewsScene;
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           NewsEyebrow(pill: pill, size: 12, outlets: true),
-          const SizedBox(height: 8),
+          const Gap(8),
           Text(
             s.headline,
             style: AppText.display(
@@ -353,7 +350,7 @@ class _NewsPagerState extends State<NewsPager> with _SaysShown<NewsPager> {
     super.dispose();
   }
 
-  Widget _card(int i, {required bool fill}) => Padding(
+  Widget _card(int i, {required bool fill}) => Pad(
     padding: const EdgeInsetsDirectional.only(start: 16),
     child: _StoryCard(
       pill: widget.stories[i],
@@ -369,7 +366,7 @@ class _NewsPagerState extends State<NewsPager> with _SaysShown<NewsPager> {
       return _Tap(
         pill: widget.stories.single,
         onTap: () => widget.onOpen(widget.stories.single),
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsetsDirectional.only(end: 16),
           child: _card(0, fill: false),
         ),
@@ -443,13 +440,13 @@ class _StoryCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
       decoration: BoxDecoration(
         color: p.surfaceRaised,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: rounded(22),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           NewsEyebrow(pill: pill),
-          const SizedBox(height: 12),
+          const Gap(12),
           Text(
             s.headline,
             style: AppText.display(
@@ -460,7 +457,7 @@ class _StoryCard extends StatelessWidget {
               color: read ? p.inkMuted : p.ink,
             ),
           ),
-          const SizedBox(height: 10),
+          const Gap(10),
           Text(
             summary,
             style: AppText.body(
@@ -470,13 +467,13 @@ class _StoryCard extends StatelessWidget {
             ),
           ),
           if (why != null) ...[
-            const SizedBox(height: 16),
+            const Gap(16),
             _Why(pill: pill, text: why, size: 14.5),
           ],
-          const SizedBox(height: 18),
+          const Gap(18),
           if (fill) const Spacer(),
           Container(height: 1, color: p.line),
-          const SizedBox(height: 12),
+          const Gap(12),
           NewsOutlets(scene: s, size: 12.5),
         ],
       ),

@@ -67,7 +67,7 @@ class ExploreSectionPage extends StatelessWidget {
                       host.app.remoteContext(host.language),
                     );
                     if (slots.isEmpty) {
-                      return Padding(
+                      return Pad(
                         padding: EdgeInsets.fromLTRB(20, top + 24, 20, 0),
                         child: Text(
                           context.l10n.exploreGameNone,

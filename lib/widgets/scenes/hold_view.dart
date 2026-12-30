@@ -200,7 +200,7 @@ class _HoldSceneViewState extends State<HoldSceneView>
                 color: ink.withValues(alpha: 0.6),
               ),
             ),
-            SizedBox(height: compact ? 2 : 4),
+            Gap(compact ? 2 : 4),
             ExcludeSemantics(
               child: ValueListenableBuilder<double>(
                 valueListenable: _t,
@@ -212,7 +212,7 @@ class _HoldSceneViewState extends State<HoldSceneView>
                 ),
               ),
             ),
-            SizedBox(height: compact ? 8 : 14),
+            Gap(compact ? 8 : 14),
             Expanded(
               child: AnimatedSwitcher(
                 duration: switchTime,
@@ -274,7 +274,7 @@ class _HoldSceneViewState extends State<HoldSceneView>
               child: AnimatedOpacity(
                 opacity: holding ? 0 : 1,
                 duration: const Duration(milliseconds: 160),
-                child: Padding(
+                child: Pad(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -284,7 +284,7 @@ class _HoldSceneViewState extends State<HoldSceneView>
                         size: 26,
                         color: widget.ink.withValues(alpha: 0.75),
                       ),
-                      const SizedBox(height: 6),
+                      const Gap(6),
                       Text(
                         context.l10n.sceneHoldHint,
                         textAlign: TextAlign.center,
@@ -353,7 +353,7 @@ class _HoldSceneViewState extends State<HoldSceneView>
             ),
           ),
         ),
-        SizedBox(height: compact ? 8 : 14),
+        Gap(compact ? 8 : 14),
         SizedBox(
           height: 44,
           child: Row(
@@ -369,7 +369,7 @@ class _HoldSceneViewState extends State<HoldSceneView>
                   onTap: _showMe,
                 ),
               ),
-              const SizedBox(width: 8),
+              const Gap.across(8),
               Flexible(
                 child: _Pill(
                   label: context.l10n.sceneTryAgain,
@@ -527,7 +527,7 @@ class _Readout extends StatelessWidget {
             ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
           ),
           if (unit.isNotEmpty) ...[
-            const SizedBox(width: 6),
+            const Gap.across(6),
             Text(
               unit,
               style: AppText.body(
@@ -740,7 +740,7 @@ class _Bars extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        const Gap.across(8),
                         Opacity(
                           opacity: arrived,
                           child: Text(
@@ -762,7 +762,7 @@ class _Bars extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const Gap(4),
                   SizedBox(
                     height: bar,
                     width: double.infinity,
@@ -790,7 +790,7 @@ class _Bars extends StatelessWidget {
             ink: ink,
             textScaler: MediaQuery.textScalerOf(context),
           ),
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.only(bottom: axis),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -986,7 +986,7 @@ class _Pill extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(14, 0, 18, 0),
             decoration: BoxDecoration(
               color: filled ? ink : Colors.transparent,
-              borderRadius: BorderRadius.circular(22),
+              borderRadius: rounded(22),
               border: filled
                   ? null
                   : Border.all(color: ink.withValues(alpha: 0.35), width: 1.5),
@@ -995,7 +995,7 @@ class _Pill extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(icon, size: 20, color: fg),
-                const SizedBox(width: 6),
+                const Gap.across(6),
                 Flexible(
                   child: Text(
                     label,

@@ -16,6 +16,7 @@ import '../../sync/daily_says.dart';
 import '../../widgets/pill_card_stack.dart' show kDeckMargin;
 import '../acts.dart';
 import 'stage.dart';
+import '../../widgets/dress.dart' show Pad;
 
 class LinePlay extends StatefulWidget {
   const LinePlay({super.key, required this.act, required this.stage})
@@ -128,7 +129,7 @@ class _LinePlayState extends State<LinePlay> {
     final int? on = _on;
     if (on == null) return const SizedBox.shrink();
     final bool still = MediaQuery.disableAnimationsOf(context);
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.fromLTRB(kDeckMargin, 12, kDeckMargin, 12),
       child: LayoutBuilder(
         builder: (context, box) {

@@ -38,7 +38,7 @@ class ShapeShelf extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (name != null) ...[
-          Padding(
+          Pad(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,7 +54,7 @@ class ShapeShelf extends StatelessWidget {
                   ),
                 ),
                 if (why != null) ...[
-                  const SizedBox(height: 3),
+                  const Gap(3),
                   BalancedText(
                     why,
                     style: AppText.body(
@@ -67,7 +67,7 @@ class ShapeShelf extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 11),
+          const Gap(11),
         ],
         child,
       ],

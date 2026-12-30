@@ -631,18 +631,18 @@ class _CornerLabel extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(7, 4.5, 8, 4.5),
       decoration: BoxDecoration(
         color: Colors.black.withValues(alpha: 0.4),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: rounded(8),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (icon != null) ...[
-            Padding(
+            Pad(
               padding: const EdgeInsets.only(top: 1),
               child: Icon(icon, size: 12, color: Colors.white),
             ),
-            const SizedBox(width: 4),
+            const Gap.across(4),
           ],
           Flexible(
             child: Column(
@@ -679,7 +679,7 @@ class CourseCover extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final BorderRadius br = BorderRadius.circular(radius ?? size * 0.12);
+    final BorderRadius br = rounded(radius ?? size * 0.12);
     final Course? course = courseById(spec.seed);
     return SizedBox(
       width: size,

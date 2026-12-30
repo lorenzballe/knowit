@@ -309,7 +309,7 @@ class _PollRowState extends State<PollRow> {
               },
             )
           : SizedBox(height: tall - 4, child: card(0, null));
-      return Padding(
+      return Pad(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Center(
           child: ConstrainedBox(
@@ -501,16 +501,13 @@ class _PollCardState extends State<PollCard>
     if (widget.onOpen != null) return _folded(stage, ground, ink, more);
     return Container(
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: ground,
-        borderRadius: BorderRadius.circular(28),
-      ),
+      decoration: BoxDecoration(color: ground, borderRadius: rounded(28)),
       padding: const EdgeInsets.all(kDailyPad),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (_back)
-            Padding(
+            Pad(
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(
                 widget.words.back,
@@ -549,7 +546,7 @@ class _PollCardState extends State<PollCard>
               color: ink,
             ),
           ),
-          const SizedBox(height: 12),
+          const Gap(12),
           for (final (int i, String label) in _item.options.indexed) ...[
             if (i > 0) const SizedBox(height: _Answer.gap),
             _Answer(
@@ -567,7 +564,7 @@ class _PollCardState extends State<PollCard>
               onTap: said ? null : () => _pick(i),
             ),
           ],
-          const SizedBox(height: 14),
+          const Gap(14),
           SizedBox(
             height: _foot * more,
             child: Stack(
@@ -694,10 +691,7 @@ class _PollCardState extends State<PollCard>
         child: Container(
           constraints: const BoxConstraints(minHeight: 104),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
-          decoration: BoxDecoration(
-            color: ground,
-            borderRadius: BorderRadius.circular(28),
-          ),
+          decoration: BoxDecoration(color: ground, borderRadius: rounded(28)),
           child: Row(
             children: [
               Expanded(
@@ -715,13 +709,13 @@ class _PollCardState extends State<PollCard>
                           color: ink,
                         ),
                       ),
-                    if (under != null) ...[const SizedBox(height: 5), under],
+                    if (under != null) ...[const Gap(5), under],
                   ],
                 ),
               ),
               // With large text its words need the whole width.
               if (_item.art case final String art when more < 1.1) ...[
-                const SizedBox(width: 14),
+                const Gap.across(14),
                 ExcludeSemantics(
                   child: SvgPicture.string(
                     art,
@@ -774,7 +768,7 @@ class _PollCardState extends State<PollCard>
         children: [
           if (enough) ...[
             LiveDot(color: ink, beat: others.n),
-            const SizedBox(width: 8),
+            const Gap.across(8),
           ],
           Text(
             enough
@@ -817,7 +811,7 @@ class _PollCardState extends State<PollCard>
             color: ink,
           ),
         if (line != null) ...[
-          const SizedBox(height: 4),
+          const Gap(4),
           Expanded(
             child: DailyHeadline(
               key: const ValueKey('poll-why'),
@@ -831,7 +825,7 @@ class _PollCardState extends State<PollCard>
             ),
           ),
         ] else if (stage != PollStage.told) ...[
-          const SizedBox(height: 6),
+          const Gap(6),
           // On a poll the line in bold has said it already while they are few.
           if (stage != PollStage.open || enough) ?_many(ink),
           const Spacer(),
@@ -854,13 +848,13 @@ class _PollCardState extends State<PollCard>
         padding: const EdgeInsets.symmetric(horizontal: 16),
         decoration: BoxDecoration(
           color: ink.withValues(alpha: .16),
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: rounded(22),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(Icons.ios_share_rounded, size: 18, color: ink),
-            const SizedBox(width: 8),
+            const Gap.across(8),
             Flexible(
               child: FittedBox(
                 fit: BoxFit.scaleDown,
@@ -958,13 +952,13 @@ class _Answer extends StatelessWidget {
       _Look.wrong => Icons.close_rounded,
       _ => null,
     };
-    Widget row(Color fg) => Padding(
+    Widget row(Color fg) => Pad(
       padding: const EdgeInsets.fromLTRB(16, 3, 16, 3),
       child: Row(
         children: [
           Expanded(child: _Words(label, color: fg)),
           if (icon != null) ...[
-            const SizedBox(width: 8),
+            const Gap.across(8),
             Icon(icon, size: 20, color: fg),
           ],
           // Once it is known whose is right, and nobody else's is, there is
@@ -1016,7 +1010,7 @@ class _Answer extends StatelessWidget {
                 : share == null && look == _Look.wrong
                 ? ink.ink.withValues(alpha: .28)
                 : ink.fill,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: rounded(16),
           ),
           child: AnimatedSwitcher(
             duration: Duration(milliseconds: still ? 0 : 420),

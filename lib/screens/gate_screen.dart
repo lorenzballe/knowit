@@ -281,7 +281,7 @@ class _GateScreenState extends State<GateScreen> {
                   child: Center(
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 480),
-                      child: Padding(
+                      child: Pad(
                         padding: const EdgeInsets.fromLTRB(28, 22, 28, 20),
                         child: Align(
                           alignment: AlignmentDirectional.centerStart,
@@ -305,7 +305,7 @@ class _GateScreenState extends State<GateScreen> {
                   heightFactor: 1,
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 480),
-                    child: Padding(
+                    child: Pad(
                       padding: const EdgeInsets.symmetric(horizontal: 24),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
@@ -325,7 +325,7 @@ class _GateScreenState extends State<GateScreen> {
                           // A line's room is kept under the pause's button, so
                           // the words above do not move when one is said there.
                           if (_updating)
-                            const SizedBox(height: 14)
+                            const Gap(14)
                           else
                             SizedBox(
                               height: 44,

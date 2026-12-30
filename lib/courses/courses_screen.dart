@@ -77,7 +77,7 @@ class _Page extends StatelessWidget {
                     key: const ValueKey('courses-back'),
                     onPressed: () => Navigator.of(context).maybePop(),
                   ),
-                  const SizedBox(width: 12),
+                  const Gap.across(12),
                   Expanded(
                     child: large
                         // The page's large title, beside the way back, as
@@ -136,7 +136,7 @@ class NoCourses extends StatelessWidget {
     final p = context.p;
     return Center(
       key: const ValueKey('no-courses'),
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.fromLTRB(36, 24, 36, 80),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -154,13 +154,13 @@ class NoCourses extends StatelessWidget {
                 color: p.inkMuted,
               ),
             ),
-            const SizedBox(height: 20),
+            const Gap(20),
             Text(
               context.l10n.coursesEmptyTitle,
               textAlign: TextAlign.center,
               style: AppText.display(size: 24, height: 1.15, color: p.ink),
             ),
-            const SizedBox(height: 10),
+            const Gap(10),
             Text(
               context.l10n.coursesEmptyLine,
               textAlign: TextAlign.center,
@@ -213,7 +213,7 @@ class _CoursesScreenState extends State<CoursesScreen> {
       return _Page(
         title: context.l10n.learnCoursesTitle,
         large: true,
-        builder: (context, top) => Padding(
+        builder: (context, top) => Pad(
           padding: EdgeInsets.only(top: top),
           child: const NoCourses(),
         ),
@@ -230,7 +230,7 @@ class _CoursesScreenState extends State<CoursesScreen> {
             SliverPadding(
               padding: EdgeInsets.fromLTRB(20, top + 2, 20, 18),
               sliver: SliverToBoxAdapter(
-                child: Padding(
+                child: Pad(
                   // Under the title, where its words start.
                   padding: const EdgeInsets.only(left: 56),
                   child: Text(
@@ -275,7 +275,7 @@ BoxDecoration _glass(BuildContext context, {Color? wash, double radius = 22}) {
   final bool dark = Theme.of(context).brightness == Brightness.dark;
   return BoxDecoration(
     color: p.surfaceRaised,
-    borderRadius: BorderRadius.circular(radius),
+    borderRadius: rounded(radius),
     gradient: wash == null
         ? null
         : LinearGradient(
@@ -328,7 +328,7 @@ class _SubjectTile extends StatelessWidget {
           ),
         ),
         child: ExcludeSemantics(
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 14),
@@ -345,7 +345,7 @@ class _SubjectTile extends StatelessWidget {
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: tile,
-                      borderRadius: BorderRadius.circular(13),
+                      borderRadius: rounded(13),
                     ),
                     child: SubjectIcon(
                       subject: subject.name,
@@ -353,7 +353,7 @@ class _SubjectTile extends StatelessWidget {
                       ink: _tone(context, subject.color),
                     ),
                   ),
-                  const SizedBox(width: 16),
+                  const Gap.across(16),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -370,7 +370,7 @@ class _SubjectTile extends StatelessWidget {
                             color: p.ink,
                           ),
                         ),
-                        const SizedBox(height: 3),
+                        const Gap(3),
                         Text(
                           done == 0
                               ? count
@@ -380,7 +380,7 @@ class _SubjectTile extends StatelessWidget {
                           style: AppText.body(size: 13, color: p.inkMuted),
                         ),
                         if (done > 0) ...[
-                          const SizedBox(height: 7),
+                          const Gap(7),
                           SizedBox(
                             width: 120,
                             child: _Bar(
@@ -431,7 +431,7 @@ class SubjectCoursesScreen extends StatelessWidget {
               child: QuickReturn(
                 clip: false,
                 edgeAtRest: false,
-                header: Padding(
+                header: Pad(
                   padding: EdgeInsets.fromLTRB(16, top + 8, 16, 4),
                   child: SizedBox(
                     height: 44,
@@ -466,7 +466,7 @@ class SubjectCoursesScreen extends StatelessWidget {
     final p = context.p;
     final List<Course> shown = coursesOf(subject.key);
     if (shown.isEmpty) {
-      return Padding(
+      return Pad(
         padding: EdgeInsets.only(top: top + 56),
         child: const NoCourses(),
       );
@@ -503,7 +503,7 @@ class SubjectCoursesScreen extends StatelessWidget {
           ),
           child: Stack(
             children: [
-              Padding(
+              Pad(
                 padding: EdgeInsets.fromLTRB(24, top + 8 + 44 + 34, 24, 12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -517,7 +517,7 @@ class SubjectCoursesScreen extends StatelessWidget {
                         color: tone,
                       ),
                     ),
-                    const SizedBox(height: 6),
+                    const Gap(6),
                     Semantics(
                       header: true,
                       child: Text(
@@ -531,7 +531,7 @@ class SubjectCoursesScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    const Gap(10),
                     Text(
                       done == 0
                           ? '$count · ${l.lessonsCount(all.length)} · '
@@ -549,9 +549,9 @@ class SubjectCoursesScreen extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         for (int i = 0; i < shown.length; i++)
-          Padding(
+          Pad(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
             child: _CourseCard(
               course: shown[i],
@@ -632,7 +632,7 @@ class _CourseCard extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: rounded(24),
             color: current ? lit : base,
           ),
           child: Column(
@@ -652,7 +652,7 @@ class _CourseCard extends StatelessWidget {
                       color: tone.withValues(alpha: current ? 1 : 0.75),
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const Gap.across(12),
                   Expanded(
                     child: Text(
                       current
@@ -671,7 +671,7 @@ class _CourseCard extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 14),
+              const Gap(14),
               Text(
                 course.title,
                 maxLines: 3,
@@ -684,7 +684,7 @@ class _CourseCard extends StatelessWidget {
                   color: p.ink,
                 ),
               ),
-              const SizedBox(height: 6),
+              const Gap(6),
               Text(
                 course.line,
                 maxLines: 3,
@@ -692,7 +692,7 @@ class _CourseCard extends StatelessWidget {
                 style: AppText.body(size: 14, height: 1.4, color: p.inkMuted),
               ),
               if (done > 0 && !finished) ...[
-                const SizedBox(height: 16),
+                const Gap(16),
                 _Bar(
                   share: done / all.length,
                   color: tone,
@@ -701,7 +701,7 @@ class _CourseCard extends StatelessWidget {
                 ),
               ],
               if (current) ...[
-                const SizedBox(height: 14),
+                const Gap(14),
                 Row(
                   children: [
                     Expanded(
@@ -716,13 +716,13 @@ class _CourseCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 10),
+                    const Gap.across(10),
                     Container(
                       key: ValueKey('course-continue-${course.id}'),
                       padding: const EdgeInsets.fromLTRB(16, 9, 12, 9),
                       decoration: BoxDecoration(
                         color: dark ? tone : legibleOn(hue, p.surfaceRaised),
-                        borderRadius: BorderRadius.circular(999),
+                        borderRadius: rounded(999),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -737,7 +737,7 @@ class _CourseCard extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const SizedBox(width: 4),
+                          const Gap.across(4),
                           Icon(
                             Icons.arrow_forward_rounded,
                             size: 16,
@@ -751,7 +751,7 @@ class _CourseCard extends StatelessWidget {
                   ],
                 ),
               ] else if (done > 0 && !finished) ...[
-                const SizedBox(height: 8),
+                const Gap(8),
                 Text(
                   meta,
                   style: AppText.body(
@@ -794,7 +794,7 @@ class CourseTile extends StatelessWidget {
           children: [
             Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: rounded(14),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: dark ? 0.35 : 0.14),
@@ -813,7 +813,7 @@ class CourseTile extends StatelessWidget {
                 radius: 14,
               ),
             ),
-            const SizedBox(width: 14),
+            const Gap.across(14),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -830,7 +830,7 @@ class CourseTile extends StatelessWidget {
                       color: p.ink,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const Gap(4),
                   Text(
                     course.line,
                     maxLines: 2,
@@ -841,7 +841,7 @@ class CourseTile extends StatelessWidget {
                       color: p.inkMuted,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const Gap(8),
                   Text(
                     done == 0
                         ? context.l10n.learnCourseDuration(
@@ -858,7 +858,7 @@ class CourseTile extends StatelessWidget {
                     ),
                   ),
                   if (done > 0) ...[
-                    const SizedBox(height: 6),
+                    const Gap(6),
                     _Bar(
                       share: done / all.length,
                       color: p.ink.withValues(alpha: 0.75),
@@ -869,7 +869,7 @@ class CourseTile extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(width: 6),
+            const Gap.across(6),
             Icon(Icons.chevron_right_rounded, size: 22, color: p.inkFaint),
           ],
         ),
@@ -892,7 +892,7 @@ class _Bar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(height),
+    borderRadius: rounded(height),
     child: SizedBox(
       height: height,
       child: Stack(
@@ -1018,7 +1018,7 @@ class LessonScreen extends StatelessWidget {
               padding: EdgeInsets.fromLTRB(20, top + 4, 20, 24),
               children: [
                 _Bar(share: n / all.length, color: course.color),
-                const SizedBox(height: 20),
+                const Gap(20),
                 Text(
                   '${context.l10n.lessonOfTotal(n, all.length)} · '
                           '${kindName(context, lesson.kind)}'
@@ -1028,12 +1028,12 @@ class LessonScreen extends StatelessWidget {
                     color: legibleOn(course.color, p.surface),
                   ),
                 ),
-                const SizedBox(height: 6),
+                const Gap(6),
                 Text(
                   lesson.title,
                   style: AppText.display(size: 28, height: 1.1, color: p.ink),
                 ),
-                const SizedBox(height: 18),
+                const Gap(18),
                 switch (lesson.kind) {
                   LessonKind.watch => LessonFilm(
                     course: course,
@@ -1050,7 +1050,7 @@ class LessonScreen extends StatelessWidget {
                     color: course.color,
                   ),
                 },
-                const SizedBox(height: 22),
+                const Gap(22),
                 for (final String para in lesson.paragraphs) ...[
                   Text(
                     para,
@@ -1062,18 +1062,18 @@ class LessonScreen extends StatelessWidget {
                           : p.inkMuted,
                     ),
                   ),
-                  const SizedBox(height: 14),
+                  const Gap(14),
                 ],
                 if (lesson.sources.isNotEmpty) ...[
-                  const SizedBox(height: 10),
+                  const Gap(10),
                   Text(
                     context.l10n.lessonSources.toUpperCase(),
                     key: const ValueKey('lesson-sources'),
                     style: AppText.label(size: 12, color: p.inkMuted),
                   ),
-                  const SizedBox(height: 6),
+                  const Gap(6),
                   for (final LessonSource src in lesson.sources)
-                    Padding(
+                    Pad(
                       padding: const EdgeInsets.only(bottom: 4),
                       child: Text(
                         src.url == null
@@ -1090,7 +1090,7 @@ class LessonScreen extends StatelessWidget {
               ],
             ),
           ),
-          Padding(
+          Pad(
             padding: EdgeInsets.fromLTRB(
               20,
               8,
@@ -1152,7 +1152,7 @@ class ListenButton extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
               decoration: BoxDecoration(
                 color: color.withValues(alpha: 0.16),
-                borderRadius: BorderRadius.circular(22),
+                borderRadius: rounded(22),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -1162,7 +1162,7 @@ class ListenButton extends StatelessWidget {
                     size: 18,
                     color: color,
                   ),
-                  const SizedBox(width: 6),
+                  const Gap.across(6),
                   Text(
                     on ? context.l10n.summaryPause : context.l10n.lessonListen,
                     style: AppText.body(
@@ -1201,7 +1201,7 @@ class LessonAudio extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(18, 20, 18, 14),
           decoration: BoxDecoration(
             color: p.surfaceRaised,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: rounded(22),
           ),
           child: Column(
             children: [
@@ -1224,7 +1224,7 @@ class LessonAudio extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 8),
+              const Gap(8),
               Row(
                 children: [
                   Text(
@@ -1240,7 +1240,7 @@ class LessonAudio extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 6),
+              const Gap(6),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -1268,7 +1268,7 @@ class LessonAudio extends StatelessWidget {
                     ),
                     onPressed: mine ? () => v.skip(-VoicePlayer.skipBy) : null,
                   ),
-                  const SizedBox(width: 6),
+                  const Gap.across(6),
                   GestureDetector(
                     key: const ValueKey('lesson-audio-play'),
                     onTap: () => v.toggleLesson(course, lesson),
@@ -1291,7 +1291,7 @@ class LessonAudio extends StatelessWidget {
                             ),
                     ),
                   ),
-                  const SizedBox(width: 6),
+                  const Gap.across(6),
                   IconButton(
                     tooltip: context.l10n.audioForward15,
                     icon: Skip15Icon(
@@ -1301,7 +1301,7 @@ class LessonAudio extends StatelessWidget {
                     ),
                     onPressed: mine ? () => v.skip(VoicePlayer.skipBy) : null,
                   ),
-                  const SizedBox(width: 52),
+                  const Gap.across(52),
                 ],
               ),
             ],
@@ -1404,7 +1404,7 @@ class _LessonFilmState extends State<LessonFilm>
           child: AspectRatio(
             aspectRatio: 16 / 10,
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: rounded(20),
               child: AnimatedBuilder(
                 animation: _c,
                 builder: (context, _) {

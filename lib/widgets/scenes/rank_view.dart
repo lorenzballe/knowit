@@ -519,14 +519,14 @@ class _Header extends StatelessWidget {
           style: AppText.label(size: 10.5, color: ink.withValues(alpha: 0.6)),
         ),
       ),
-      const SizedBox(width: 10),
+      const Gap.across(10),
       Opacity(
         opacity: trailingOpacity,
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             _Mark(moved: sign, color: ink, size: 10.5, number: false),
-            const SizedBox(width: 5),
+            const Gap.across(5),
             Text(
               trailing.toUpperCase(),
               style: AppText.label(
@@ -577,7 +577,7 @@ class _RankTile extends StatelessWidget {
 
   Widget _content(Color color, double width) {
     final pad = (rowH * 0.24).clamp(12.0, 20.0);
-    return Padding(
+    return Pad(
       padding: EdgeInsets.symmetric(horizontal: pad),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -650,7 +650,7 @@ class _RankTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular((rowH * 0.3).clamp(10.0, 20.0));
+    final radius = rounded((rowH * 0.3).clamp(10.0, 20.0));
     // The surprise turns over: the slab goes solid ink, its bar becomes a
     // lighter band of the ground colour and its words take the ground.
     // Lifted under the finger, a row turns over the same way.

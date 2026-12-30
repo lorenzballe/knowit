@@ -356,7 +356,7 @@ class _IntroScreenState extends State<IntroScreen> {
             const Positioned.fill(child: _Scrim()),
 
             SafeArea(
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.fromLTRB(0, kIntroTop, 0, 26),
                 child: LayoutBuilder(
                   builder: (context, page) => Column(
@@ -403,7 +403,7 @@ class _IntroScreenState extends State<IntroScreen> {
                                 ? 0
                                 : fits;
                             final List<Widget> words = [
-                              Padding(
+                              Pad(
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: kIntroSide,
                                 ),
@@ -442,7 +442,7 @@ class _IntroScreenState extends State<IntroScreen> {
                                         duration: const Duration(
                                           milliseconds: 350,
                                         ),
-                                        child: Padding(
+                                        child: Pad(
                                           padding: const EdgeInsets.only(
                                             top: 6,
                                           ),
@@ -525,7 +525,7 @@ class _IntroScreenState extends State<IntroScreen> {
                           maxHeight: page.maxHeight * 0.75,
                         ),
                         child: SingleChildScrollView(
-                          child: Padding(
+                          child: Pad(
                             padding: const EdgeInsets.symmetric(
                               horizontal: kIntroSide,
                             ),
@@ -679,7 +679,7 @@ class _Dots extends StatelessWidget {
         for (int i = 0; i < count; i++)
           GestureDetector(
             onTap: () => onTap(i),
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 350),
@@ -801,7 +801,7 @@ class _StartBlock extends StatelessWidget {
           label: l.startReading,
           onTap: onStart,
         ),
-        const SizedBox(height: 4),
+        const Gap(4),
         // Quiet, and the whole line is the target: a reader with an
         // account looks for it, and nobody else trips on it.
         Semantics(
@@ -814,7 +814,7 @@ class _StartBlock extends StatelessWidget {
             onTap: onSignIn,
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 44),
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.fromLTRB(0, 10, 0, 8),
                 child: Text.rich(
                   TextSpan(
@@ -875,7 +875,7 @@ class _HowLink extends StatelessWidget {
         key: const ValueKey('intro-how'),
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.only(top: 6),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -897,7 +897,7 @@ class _HowLink extends StatelessWidget {
                       ),
                 ),
               ),
-              const SizedBox(width: 2),
+              const Gap.across(2),
               Icon(Icons.chevron_right_rounded, size: 16, color: ink),
             ],
           ),
@@ -1039,7 +1039,7 @@ class _WhiteButtonState extends State<_WhiteButton> {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(15),
+                borderRadius: rounded(15),
               ),
               child: Text(
                 widget.label,

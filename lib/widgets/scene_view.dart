@@ -173,7 +173,7 @@ class _SliderSceneViewState extends State<_SliderSceneView>
             s.readout.toUpperCase(),
             style: AppText.label(size: 10.5, color: quietInk(ink, 0.6)),
           ),
-        const SizedBox(height: 2),
+        const Gap(2),
         Row(
           crossAxisAlignment: CrossAxisAlignment.baseline,
           textBaseline: TextBaseline.alphabetic,
@@ -191,7 +191,7 @@ class _SliderSceneViewState extends State<_SliderSceneView>
               ),
             ),
             if (s.readoutUnit.isNotEmpty && !_prefix(s.readoutUnit)) ...[
-              const SizedBox(width: 6),
+              const Gap.across(6),
               Flexible(
                 child: Text(
                   s.readoutUnit,
@@ -207,7 +207,7 @@ class _SliderSceneViewState extends State<_SliderSceneView>
             ],
           ],
         ),
-        const SizedBox(height: 10),
+        const Gap(10),
         Expanded(
           child: CustomPaint(
             size: Size.infinite,
@@ -219,7 +219,7 @@ class _SliderSceneViewState extends State<_SliderSceneView>
             ),
           ),
         ),
-        const SizedBox(height: 12),
+        const Gap(12),
         Row(
           children: [
             Expanded(
@@ -242,7 +242,7 @@ class _SliderSceneViewState extends State<_SliderSceneView>
             ),
           ],
         ),
-        const SizedBox(height: 4),
+        const Gap(4),
         LayoutBuilder(
           builder: (context, box) => Semantics(
             slider: true,
@@ -289,7 +289,7 @@ class _SliderSceneViewState extends State<_SliderSceneView>
             ),
           ),
         ),
-        const SizedBox(height: 8),
+        const Gap(8),
         SizedBox(
           height: 44,
           child: AnimatedSwitcher(

@@ -588,7 +588,7 @@ class _StoryPlayerState extends State<StoryPlayer>
           child: Opacity(
             opacity: opacity.clamp(0.0, 1.0),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(radius),
+              borderRadius: rounded(radius),
               child: OverflowBox(
                 alignment: Alignment.topLeft,
                 minWidth: screen.width,
@@ -756,14 +756,14 @@ class _StoryPlayerState extends State<StoryPlayer>
   /// out.
   Widget _head(BuildContext context) {
     final Pill p = _pill;
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.fromLTRB(24, 4, 10, 0),
       child: Row(
         children: [
           ExcludeSemantics(
             child: CardMark(pill: p, size: 16, ink: _ink),
           ),
-          const SizedBox(width: 8),
+          const Gap.across(8),
           Expanded(
             child: Text(
               upper(context, context.l10n.subjectOf(p.topic)),
@@ -880,7 +880,7 @@ class _StoryPlayerState extends State<StoryPlayer>
         Expanded(child: body),
         // Every hint there can be, one shown: the foot is as tall as the
         // tallest, so the words above never move when it changes.
-        Padding(
+        Pad(
           padding: const EdgeInsets.fromLTRB(24, 8, 24, 14),
           child: Stack(
             children: [
@@ -925,7 +925,7 @@ class _StoryPlayerState extends State<StoryPlayer>
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Expanded(
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsets.fromLTRB(28, 8, 28, 8),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -941,7 +941,7 @@ class _StoryPlayerState extends State<StoryPlayer>
                         color: _ink.withValues(alpha: 0.66),
                       ),
                     ),
-                    const SizedBox(height: 14),
+                    const Gap(14),
                   ],
                   if (line.isNotEmpty)
                     Flexible(
@@ -955,7 +955,7 @@ class _StoryPlayerState extends State<StoryPlayer>
                   // Whose picture it was, once the story is over.
                   if (_picture case final StoryPicture shown
                       when shown.credit.isNotEmpty) ...[
-                    const SizedBox(height: 22),
+                    const Gap(22),
                     Text(
                       shown.credit,
                       style: AppText.body(
@@ -969,7 +969,7 @@ class _StoryPlayerState extends State<StoryPlayer>
               ),
             ),
           ),
-          Padding(
+          Pad(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1014,7 +1014,7 @@ class _StoryPlayerState extends State<StoryPlayer>
                     if (!side) {
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [save, const SizedBox(height: 10), share],
+                        children: [save, const Gap(10), share],
                       );
                     }
                     return IntrinsicHeight(
@@ -1022,14 +1022,14 @@ class _StoryPlayerState extends State<StoryPlayer>
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Expanded(child: save),
-                          const SizedBox(width: 10),
+                          const Gap.across(10),
                           Expanded(child: share),
                         ],
                       ),
                     );
                   },
                 ),
-                const SizedBox(height: 10),
+                const Gap(10),
                 _Action(
                   key: const ValueKey('story-open-card'),
                   icon: Icons.arrow_forward_rounded,
@@ -1075,17 +1075,17 @@ class _Bars extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ExcludeSemantics(
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.symmetric(horizontal: 14),
         child: AnimatedBuilder(
           animation: clock,
           builder: (context, _) => Row(
             children: [
               for (int i = 0; i < count; i++) ...[
-                if (i > 0) const SizedBox(width: 4),
+                if (i > 0) const Gap.across(4),
                 Expanded(
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(2),
+                    borderRadius: rounded(2),
                     child: SizedBox(
                       height: 3,
                       child: ColoredBox(
@@ -1155,7 +1155,7 @@ class _ToldBeat extends StatelessWidget {
         CustomSemanticsAction(label: backLabel): ?onBack,
       },
       child: ExcludeSemantics(
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.fromLTRB(28, 8, 28, 8),
           child: Align(
             alignment: Alignment.centerLeft,
@@ -1341,7 +1341,7 @@ class _Action extends StatelessWidget {
                     ink.withValues(alpha: darkInk ? 0.1 : 0.18),
                     ground,
                   ),
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: rounded(18),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -1559,7 +1559,7 @@ class _StagedBeat extends StatelessWidget {
         }
         if (art < 90) art = 0;
 
-        final Widget words_ = Padding(
+        final Widget words_ = Pad(
           key: wordsKey,
           padding: const EdgeInsets.fromLTRB(_side, 0, _side, 0),
           child: Column(
@@ -1574,20 +1574,20 @@ class _StagedBeat extends StatelessWidget {
                       height: 3,
                       decoration: BoxDecoration(
                         color: ink,
-                        borderRadius: BorderRadius.circular(2),
+                        borderRadius: rounded(2),
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const Gap.across(8),
                     Expanded(child: Text(kicker, style: _kicker())),
                   ],
                 ),
-                const SizedBox(height: 10),
+                const Gap(10),
               ],
               Text(head, style: _display(size, ink)),
               if (_asks) ...[
-                const SizedBox(height: 10),
+                const Gap(10),
                 for (int i = 0; i < scene.options.length; i++)
-                  Padding(
+                  Pad(
                     padding: const EdgeInsets.only(top: 8),
                     child: _Pick(
                       key: ValueKey('story-option-$i'),
@@ -1602,7 +1602,7 @@ class _StagedBeat extends StatelessWidget {
                   ),
               ],
               if (_landed) ...[
-                const SizedBox(height: 14),
+                const Gap(14),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -1613,11 +1613,11 @@ class _StagedBeat extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: ink,
-                        borderRadius: BorderRadius.circular(99),
+                        borderRadius: rounded(99),
                       ),
                       child: Text(l.sceneYou, style: _you()),
                     ),
-                    const SizedBox(width: 10),
+                    const Gap.across(10),
                     Expanded(
                       child: Text(
                         scene.options[pick ?? scene.answer],
@@ -1632,10 +1632,10 @@ class _StagedBeat extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 10),
+                const Gap(10),
                 Text(scene.why, style: _why()),
               ],
-              const SizedBox(height: 8),
+              const Gap(8),
             ],
           ),
         );
@@ -1752,7 +1752,7 @@ class _Pick extends StatelessWidget {
             ),
             decoration: BoxDecoration(
               color: chosen ? ink : ink.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: rounded(999),
             ),
             child: Text(
               label,

@@ -148,15 +148,15 @@ class _SortPlayState extends State<SortPlay> with TickerProviderStateMixin {
     final ActStage stage = widget.stage;
     final bool low = MediaQuery.sizeOf(context).height < 640;
     final bool told = _said != null;
-    return Padding(
+    return Pad(
       padding: EdgeInsets.fromLTRB(kActPad, low ? 12 : 24, kActPad, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ActAsk(act.ask, lines: 2),
-          SizedBox(height: low ? 12 : 22),
+          Gap(low ? 12 : 22),
           Expanded(child: LayoutBuilder(builder: _deck)),
-          SizedBox(height: low ? 12 : 16),
+          Gap(low ? 12 : 16),
           SizedBox(
             height: actFoot(context),
             child: Stack(
@@ -170,7 +170,7 @@ class _SortPlayState extends State<SortPlay> with TickerProviderStateMixin {
                     child: Row(
                       children: [
                         Expanded(child: _side(context, 0)),
-                        const SizedBox(width: 10),
+                        const Gap.across(10),
                         Expanded(child: _side(context, 1)),
                       ],
                     ),
@@ -227,7 +227,7 @@ class _SortPlayState extends State<SortPlay> with TickerProviderStateMixin {
             ),
             child: Row(
               children: [
-                if (side == 0) ...[arrow, const SizedBox(width: 8)],
+                if (side == 0) ...[arrow, const Gap.across(8)],
                 Expanded(
                   child: FitText(
                     widget.act.sides[side],
@@ -243,7 +243,7 @@ class _SortPlayState extends State<SortPlay> with TickerProviderStateMixin {
                     ),
                   ),
                 ),
-                if (side == 1) ...[const SizedBox(width: 8), arrow],
+                if (side == 1) ...[const Gap.across(8), arrow],
               ],
             ),
           ),
@@ -363,7 +363,7 @@ class _SortPlayState extends State<SortPlay> with TickerProviderStateMixin {
           ),
         ),
         if (hint)
-          Padding(
+          Pad(
             padding: const EdgeInsets.only(top: 12),
             child: AnimatedOpacity(
               opacity: _drag.abs() > 12 || _said != null ? 0 : 1,
@@ -405,7 +405,7 @@ class _SortPlayState extends State<SortPlay> with TickerProviderStateMixin {
               color: ink.withValues(alpha: 0.74),
             ),
           ),
-          SizedBox(height: low ? 10 : 18),
+          Gap(low ? 10 : 18),
           Row(
             children: [
               // A tick; or the way it should have gone, since a cross beside
@@ -418,7 +418,7 @@ class _SortPlayState extends State<SortPlay> with TickerProviderStateMixin {
                     ? _Tick(ink)
                     : _Way(ink, left: _item.side == 0, stroke: low ? 3 : 4),
               ),
-              SizedBox(width: low ? 10 : 14),
+              Gap.across(low ? 10 : 14),
               Expanded(
                 child: FitText(
                   widget.act.sides[_item.side],
@@ -435,7 +435,7 @@ class _SortPlayState extends State<SortPlay> with TickerProviderStateMixin {
               ),
             ],
           ),
-          SizedBox(height: low ? 8 : 16),
+          Gap(low ? 8 : 16),
           Expanded(
             child: ScaledText(
               text: _item.why,
@@ -508,7 +508,7 @@ class _Card extends StatelessWidget {
         boxShadow: [
           BoxShadow(color: context.p.surface, spreadRadius: 3, blurRadius: 0),
         ],
-        borderRadius: BorderRadius.circular(low ? 28 : 34),
+        borderRadius: rounded(low ? 28 : 34),
         border: edge == null ? null : Border.all(color: edge!, width: 1.4),
       ),
       child: child,

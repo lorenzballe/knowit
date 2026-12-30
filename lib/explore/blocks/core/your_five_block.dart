@@ -57,7 +57,7 @@ class YourFiveBlock extends ExploreBlock with SectionLayout {
     // row is the five.
     final List<Pill> five = app.todaysDeck.take(kPillsPerDay).toList();
     if (five.isEmpty) return null;
-    return Padding(
+    return Pad(
       // Room at its foot of its own, as Continue has: the cover after it
       // sits close to what is above it.
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
@@ -181,17 +181,17 @@ class YourFiveRow extends StatelessWidget {
       excludeSemantics: true,
       child: Material(
         color: p.surfaceRaised,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: rounded(18),
         child: InkWell(
           key: const ValueKey('your-five'),
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: rounded(18),
           onTap: onTap,
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
             child: Row(
               children: [
                 _Five(five: five, edge: p.surfaceRaised),
-                const SizedBox(width: 14),
+                const Gap.across(14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -208,7 +208,7 @@ class YourFiveRow extends StatelessWidget {
                           color: p.ink,
                         ),
                       ),
-                      const SizedBox(height: 2),
+                      const Gap(2),
                       LayoutBuilder(
                         builder: (context, box) => Text(
                           own ??
@@ -221,7 +221,7 @@ class YourFiveRow extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(width: 8),
+                const Gap.across(8),
                 Icon(
                   Icons.chevron_right_rounded,
                   size: 22,
@@ -268,7 +268,7 @@ class _Five extends StatelessWidget {
                   height: _height,
                   decoration: BoxDecoration(
                     color: five[k].color,
-                    borderRadius: BorderRadius.circular(4),
+                    borderRadius: rounded(4),
                     border: Border.all(color: edge, width: 1.5),
                   ),
                 ),

@@ -106,7 +106,7 @@ class WhyTile extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.fromLTRB(17, 17, 17, 12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -116,7 +116,7 @@ class WhyTile extends StatelessWidget {
                       trailing: read ? ReadMark(pill: p) : null,
                     ),
                     Expanded(
-                      child: Padding(
+                      child: Pad(
                         padding: const EdgeInsets.only(top: 10),
                         child: CardQuestion(
                           text: p.question,
@@ -151,7 +151,7 @@ class WhyTile extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  const Gap.across(8),
                   PurposeGlyph(Glyphs.arrow, size: 16, color: p.ink),
                 ],
               ),
@@ -260,9 +260,9 @@ class ThatsMeBlock extends ExploreBlock {
                       );
                     },
                   ),
-                  const SizedBox(height: 8),
+                  const Gap(8),
                 ],
-                const SizedBox(height: 4),
+                const Gap(4),
                 MeCount(
                   count: count,
                   text: count > 0
@@ -308,7 +308,7 @@ class MeRow extends StatelessWidget {
     // the way the canvas sets it, a little smaller as it runs longer, and
     // never cut.
     final double size = base - (length > 110 ? 2 : (length > 90 ? 0.5 : 0));
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: CardTap(
         pill: p,
@@ -323,7 +323,7 @@ class MeRow extends StatelessWidget {
                 pill: p,
                 trailing: read ? ReadMark(pill: p) : null,
               ),
-              const SizedBox(height: 11),
+              const Gap(11),
               Text(
                 p.question,
                 style: AppText.display(
@@ -334,7 +334,7 @@ class MeRow extends StatelessWidget {
                   color: p.ink,
                 ),
               ),
-              const SizedBox(height: 5),
+              const Gap(5),
               _MarkButton(pill: p, marked: marked, onTap: onMark),
             ],
           ),
@@ -371,14 +371,14 @@ class _MarkButton extends StatelessWidget {
         key: ValueKey('me-${p.id}-${marked ? 'on' : 'off'}'),
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(vertical: 6),
           child: Container(
             height: 32,
             padding: const EdgeInsets.fromLTRB(11, 0, 13, 0),
             decoration: BoxDecoration(
               color: marked ? p.ink : fillOn(p),
-              borderRadius: BorderRadius.circular(99),
+              borderRadius: rounded(99),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -389,7 +389,7 @@ class _MarkButton extends StatelessWidget {
                   color: fore,
                   stroke: 2.6,
                 ),
-                const SizedBox(width: 6),
+                const Gap.across(6),
                 Flexible(
                   child: Text(
                     label,
@@ -427,7 +427,7 @@ class MeCount extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
       decoration: BoxDecoration(
         color: pal.ink.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: rounded(20),
       ),
       child: Row(
         children: [
@@ -449,7 +449,7 @@ class MeCount extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 14),
+          const Gap.across(14),
           Expanded(
             child: Text(
               text,
@@ -528,17 +528,17 @@ class AboutYouBlock extends ExploreBlock {
       PurposeShelf(
         title: section.title(lang) ?? l.purposeAboutYou,
         line: section.subtitle(lang) ?? l.purposeAboutYouLine,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               for (int i = 0; i < cards.length; i += 2) ...[
-                if (i > 0) const SizedBox(height: 10),
+                if (i > 0) const Gap(10),
                 Row(
                   children: [
                     Expanded(child: tile(cards[i])),
-                    const SizedBox(width: 10),
+                    const Gap.across(10),
                     Expanded(
                       child: i + 1 < cards.length
                           ? tile(cards[i + 1])
@@ -595,7 +595,7 @@ class AboutTile extends StatelessWidget {
                 ),
               ),
             ),
-            Padding(
+            Pad(
               padding: const EdgeInsets.all(15),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -611,14 +611,11 @@ class AboutTile extends StatelessWidget {
                           stroke: 2,
                         ),
                       ),
-                      if (read) ...[
-                        const SizedBox(width: 7),
-                        ReadMark(pill: p),
-                      ],
+                      if (read) ...[const Gap.across(7), ReadMark(pill: p)],
                     ],
                   ),
                   Expanded(
-                    child: Padding(
+                    child: Pad(
                       padding: const EdgeInsets.only(top: 10),
                       child: CardQuestion(
                         text: p.question,

@@ -52,20 +52,20 @@ class _PileFoot extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(width: 12),
+        const Gap.across(12),
         ExcludeSemantics(
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               for (int i = 0; i < count; i++) ...[
-                if (i > 0) const SizedBox(width: 4),
+                if (i > 0) const Gap.across(4),
                 AnimatedContainer(
                   duration: const Duration(milliseconds: 220),
                   width: i == at ? 16 : 6,
                   height: 6,
                   decoration: BoxDecoration(
                     color: i == at ? ink : ink.withValues(alpha: 0.22),
-                    borderRadius: BorderRadius.circular(9),
+                    borderRadius: rounded(9),
                   ),
                 ),
               ],
@@ -245,7 +245,7 @@ class _DeckState extends State<_Deck> with SingleTickerProviderStateMixin {
       );
     }
 
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: LayoutBuilder(
         builder: (context, box) {
@@ -307,7 +307,7 @@ class _DeckState extends State<_Deck> with SingleTickerProviderStateMixin {
                               },
                               child: DecoratedBox(
                                 decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(22),
+                                  borderRadius: rounded(22),
                                   boxShadow: _standing(context),
                                 ),
                                 child: ShapeTile(
@@ -344,7 +344,7 @@ class _DeckState extends State<_Deck> with SingleTickerProviderStateMixin {
                   ],
                 ),
               ),
-              const SizedBox(height: 14),
+              const Gap(14),
               _PileFoot(
                 at: _at,
                 count: _cards.length,
@@ -461,7 +461,7 @@ class _PagerState extends State<_Pager> {
             itemBuilder: (context, i) {
               final Pill p = _cards[i];
               widget.host.seen(section, p);
-              return Padding(
+              return Pad(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: CardTap(
                   pill: p,
@@ -472,8 +472,8 @@ class _PagerState extends State<_Pager> {
             },
           ),
         ),
-        const SizedBox(height: 12),
-        Padding(
+        const Gap(12),
+        Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: _PileFoot(at: _at, count: _cards.length),
         ),
@@ -514,7 +514,7 @@ class _PagerState extends State<_Pager> {
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 decoration: BoxDecoration(
                   color: mine ? p.ink : fillOn(p),
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: rounded(14),
                 ),
                 child: Text(
                   sideLabel(sides[i]),
@@ -541,7 +541,7 @@ class _PagerState extends State<_Pager> {
         ? Stack(
             alignment: Alignment.center,
             children: [
-              Row(children: [side(0), const SizedBox(width: 44), side(1)]),
+              Row(children: [side(0), const Gap.across(44), side(1)]),
               ExcludeSemantics(
                 child: Container(
                   width: 34,
@@ -553,7 +553,7 @@ class _PagerState extends State<_Pager> {
                   ),
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: Padding(
+                    child: Pad(
                       padding: const EdgeInsets.symmetric(horizontal: 4),
                       child: Text(
                         or,
@@ -571,7 +571,7 @@ class _PagerState extends State<_Pager> {
               ),
             ],
           )
-        : Row(children: [side(0), const SizedBox(width: 8), side(1)]);
+        : Row(children: [side(0), const Gap.across(8), side(1)]);
 
     return OutlinedFace(
       outline: const RoundOutline(22),
@@ -583,7 +583,7 @@ class _PagerState extends State<_Pager> {
         children: [
           ShapeHead(pill: p, named: true, read: widget.host.isRead(p)),
           Expanded(
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsets.symmetric(vertical: 12),
               child: CardQuestion(
                 text: p.question,
@@ -689,7 +689,7 @@ class _HandState extends State<_Hand> {
     final int n = _cards.length;
     final bool night = context.p.isDark;
     final bool calm = MediaQuery.disableAnimationsOf(context);
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: LayoutBuilder(
         builder: (context, box) {
@@ -740,7 +740,7 @@ class _HandState extends State<_Hand> {
                     },
                     child: DecoratedBox(
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(19),
+                        borderRadius: rounded(19),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(

@@ -214,7 +214,7 @@ class _StreakMomentScreenState extends State<StreakMomentScreen>
               final double t = _take.value;
               return Column(
                 children: [
-                  Padding(
+                  Pad(
                     padding: const EdgeInsets.fromLTRB(16, 6, 12, 0),
                     child: Align(
                       alignment: AlignmentDirectional.centerEnd,
@@ -239,7 +239,7 @@ class _StreakMomentScreenState extends State<StreakMomentScreen>
                       ].join('. '),
                       excludeSemantics: true,
                       child: Center(
-                        child: Padding(
+                        child: Pad(
                           padding: const EdgeInsets.symmetric(horizontal: 32),
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
@@ -257,7 +257,7 @@ class _StreakMomentScreenState extends State<StreakMomentScreen>
                                   ),
                                 ),
                               ),
-                              const SizedBox(height: 10),
+                              const Gap(10),
                               _Number(
                                 from: widget.days - 1,
                                 to: widget.days,
@@ -277,7 +277,7 @@ class _StreakMomentScreenState extends State<StreakMomentScreen>
                                   ),
                                 ),
                               ),
-                              const SizedBox(height: 34),
+                              const Gap(34),
                               Opacity(
                                 opacity: _Beat.line.transform(t),
                                 child: ConstrainedBox(
@@ -302,7 +302,7 @@ class _StreakMomentScreenState extends State<StreakMomentScreen>
                       ),
                     ),
                   ),
-                  const SizedBox(height: 72),
+                  const Gap(72),
                 ],
               );
             },

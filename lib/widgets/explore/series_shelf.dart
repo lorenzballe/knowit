@@ -50,7 +50,7 @@ class SeriesRow extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
         itemCount: series.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 10),
+        separatorBuilder: (_, _) => const Gap.across(10),
         itemBuilder: (context, i) {
           final Series s = series[i];
           for (final p in s.cards) {
@@ -66,7 +66,7 @@ class SeriesRow extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: ink.withValues(alpha: 0.06),
-                borderRadius: BorderRadius.circular(22),
+                borderRadius: rounded(22),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -89,7 +89,7 @@ class SeriesRow extends StatelessWidget {
                                 alignment: Alignment.topLeft,
                                 decoration: BoxDecoration(
                                   color: s.cards[k].color,
-                                  borderRadius: BorderRadius.circular(10),
+                                  borderRadius: rounded(10),
                                   boxShadow: [
                                     BoxShadow(
                                       color: Colors.black.withValues(
@@ -112,7 +112,7 @@ class SeriesRow extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const Gap(12),
                   Text(
                     title(context, s),
                     maxLines: 1,
@@ -125,7 +125,7 @@ class SeriesRow extends StatelessWidget {
                       color: ink,
                     ),
                   ),
-                  const SizedBox(height: 5),
+                  const Gap(5),
                   Text(
                     context.l10n.seriesMeta(s.cards.length, minutes),
                     style: AppText.body(
@@ -135,9 +135,9 @@ class SeriesRow extends StatelessWidget {
                       color: ink.withValues(alpha: 0.5),
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const Gap(12),
                   for (int k = 0; k < s.cards.length; k++) ...[
-                    if (k > 0) const SizedBox(height: 8),
+                    if (k > 0) const Gap(8),
                     Row(
                       children: [
                         Container(
@@ -158,7 +158,7 @@ class SeriesRow extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(width: 9),
+                        const Gap.across(9),
                         Expanded(
                           child: Text(
                             s.cards[k].question,

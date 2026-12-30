@@ -118,7 +118,7 @@ class TextBlock extends ExploreBlock with SectionLayout {
             ),
           ),
           if (_said(section, host, 'by') case final String by) ...[
-            const SizedBox(height: 12),
+            const Gap(12),
             Kicker(by, color: context.p.inkMuted),
           ],
         ],
@@ -136,7 +136,7 @@ class TextBlock extends ExploreBlock with SectionLayout {
     return SectionFrame(
       title: section.title(host.language),
       line: section.subtitle(host.language),
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         // A headline stands against a rule of its subject's colour, as
         // tall as the headline is, whatever it wraps to.
@@ -227,14 +227,14 @@ class CountdownBlock extends ExploreBlock with SectionLayout {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
+          Pad(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Container(
               key: ValueKey('countdown-${section.id}'),
               padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
               decoration: BoxDecoration(
                 color: ground,
-                borderRadius: BorderRadius.circular(24),
+                borderRadius: rounded(24),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -255,7 +255,7 @@ class CountdownBlock extends ExploreBlock with SectionLayout {
                           ),
                         ),
                         if (days > 0)
-                          Padding(
+                          Pad(
                             padding: const EdgeInsets.only(bottom: 9),
                             child: Text(
                               upper(context, l.dayWord(days)),
@@ -269,7 +269,7 @@ class CountdownBlock extends ExploreBlock with SectionLayout {
                           ),
                       ],
                     ),
-                  if (figure != null) const SizedBox(height: 8),
+                  if (figure != null) const Gap(8),
                   Text(
                     line,
                     style: AppText.display(
@@ -285,7 +285,7 @@ class CountdownBlock extends ExploreBlock with SectionLayout {
             ),
           ),
           if (cards.isNotEmpty) ...[
-            const SizedBox(height: 12),
+            const Gap(12),
             TileRow(
               size: size,
               pills: cards,
@@ -394,7 +394,7 @@ class _SubjectTile extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 13),
         decoration: BoxDecoration(
           color: on ? topic.color : context.p.ink.withValues(alpha: 0.06),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: rounded(12),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -404,7 +404,7 @@ class _SubjectTile extends StatelessWidget {
               size: 14,
               ink: on ? ink : topic.color,
             ),
-            const SizedBox(width: 8),
+            const Gap.across(8),
             Text(
               name,
               style: AppText.body(
@@ -424,7 +424,7 @@ class _SubjectTile extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(12, 11, 10, 10),
         decoration: BoxDecoration(
           color: topic.color,
-          borderRadius: BorderRadius.circular(size == 'l' ? 20 : 17),
+          borderRadius: rounded(size == 'l' ? 20 : 17),
           border: on
               ? Border.all(color: context.p.ink, width: 2.5)
               : Border.all(color: topic.color, width: 0),
@@ -505,7 +505,7 @@ class PromoBlock extends ExploreBlock with SectionLayout {
     return SectionFrame(
       title: section.title(host.language),
       line: section.subtitle(host.language),
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: GestureDetector(
           key: ValueKey('promo-${section.id}'),
@@ -513,10 +513,7 @@ class PromoBlock extends ExploreBlock with SectionLayout {
           onTap: open,
           child: Container(
             padding: const EdgeInsets.fromLTRB(22, 20, 22, 22),
-            decoration: BoxDecoration(
-              color: ground,
-              borderRadius: BorderRadius.circular(26),
-            ),
+            decoration: BoxDecoration(color: ground, borderRadius: rounded(26)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -524,7 +521,7 @@ class PromoBlock extends ExploreBlock with SectionLayout {
                   _said(section, host, 'kicker') ?? l.plusName,
                   color: ink.withValues(alpha: 0.6),
                 ),
-                const SizedBox(height: 10),
+                const Gap(10),
                 FitText(
                   _said(section, host, 'headline') ?? l.paywallOutcomeTitle,
                   maxLines: 3,
@@ -537,7 +534,7 @@ class PromoBlock extends ExploreBlock with SectionLayout {
                     color: ink,
                   ),
                 ),
-                const SizedBox(height: 10),
+                const Gap(10),
                 Text(
                   _said(section, host, 'line') ?? l.paywallOutcomeLine,
                   style: AppText.body(
@@ -546,7 +543,7 @@ class PromoBlock extends ExploreBlock with SectionLayout {
                     color: ink.withValues(alpha: 0.72),
                   ),
                 ),
-                const SizedBox(height: 18),
+                const Gap(18),
                 FlatButton(
                   label: _said(section, host, 'button') ?? l.getPlus,
                   background: ink,
@@ -608,15 +605,15 @@ class DividerBlock extends ExploreBlock with SectionLayout {
       child: Container(height: 1, color: context.p.line),
     );
     final String? label = _said(section, host, 'label');
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Row(
         children: [
           rule,
           if (label != null) ...[
-            const SizedBox(width: 12),
+            const Gap.across(12),
             Kicker(label, color: context.p.inkMuted),
-            const SizedBox(width: 12),
+            const Gap.across(12),
             rule,
           ],
         ],
@@ -677,10 +674,10 @@ class WebBlock extends ExploreBlock with SectionLayout {
     return SectionFrame(
       title: section.title(host.language),
       line: section.subtitle(host.language),
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: rounded(22),
           child: SizedBox(
             key: ValueKey('web-${section.id}'),
             height: height,

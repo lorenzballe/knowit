@@ -260,11 +260,11 @@ class YourWeekSheet extends StatelessWidget {
                 height: 4,
                 decoration: BoxDecoration(
                   color: p.lineStrong,
-                  borderRadius: BorderRadius.circular(9),
+                  borderRadius: rounded(9),
                 ),
               ),
             ),
-            const SizedBox(height: 20),
+            const Gap(20),
             Text(
               _caps(context, l.weekSheetOf(formatDay(day, week.monday))),
               key: const ValueKey('your-week-eyebrow'),
@@ -275,7 +275,7 @@ class YourWeekSheet extends StatelessWidget {
                 color: p.inkMuted,
               ),
             ),
-            const SizedBox(height: 6),
+            const Gap(6),
             Semantics(
               header: true,
               child: Text(
@@ -289,7 +289,7 @@ class YourWeekSheet extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 16),
+            const Gap(16),
             // The numbers, two to a row between hairlines; the last of an
             // odd count has its row to itself.
             for (int i = 0; i < figures.length; i += 2)
@@ -301,7 +301,7 @@ class YourWeekSheet extends StatelessWidget {
                   children: [
                     Expanded(child: _Cell(figure: figures[i])),
                     if (i + 1 < figures.length) ...[
-                      const SizedBox(width: 16),
+                      const Gap.across(16),
                       Expanded(child: _Cell(figure: figures[i + 1])),
                     ],
                   ],
@@ -326,7 +326,7 @@ class YourWeekSheet extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: kTopics[best.key]?.color ?? p.ink,
-                          borderRadius: BorderRadius.circular(2),
+                          borderRadius: rounded(2),
                         ),
                       ),
                     ),
@@ -377,7 +377,7 @@ class YourWeekSheet extends StatelessWidget {
                 onPressed: () => Navigator.of(context).pop(WeekLeft.review),
               ),
             ),
-            const SizedBox(height: 4),
+            const Gap(4),
             QuietButton(
               key: const ValueKey('your-week-close'),
               label: l.closeLabel,
@@ -421,7 +421,7 @@ class _Cell extends StatelessWidget {
             color: p.ink,
           ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
         ),
-        const SizedBox(height: 4),
+        const Gap(4),
         Text(
           _caps(context, f.label),
           style: AppText.label(
@@ -433,7 +433,7 @@ class _Cell extends StatelessWidget {
           ),
         ),
         if (f.note case final String note)
-          Padding(
+          Pad(
             padding: const EdgeInsets.only(top: 3),
             child: Text(
               note,
@@ -474,7 +474,7 @@ class _PlusRow extends StatelessWidget {
         key: const ValueKey('your-week-plus'),
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(vertical: 12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -496,7 +496,7 @@ class _PlusRow extends StatelessWidget {
                   const PlusLock(locked: true),
                 ],
               ),
-              const SizedBox(height: 8),
+              const Gap(8),
               ClipRect(
                 child: ImageFiltered(
                   imageFilter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
@@ -537,7 +537,7 @@ class _AccountLine extends StatelessWidget {
         key: const ValueKey('your-week-account'),
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(vertical: 14),
           child: Row(
             children: [
@@ -546,12 +546,12 @@ class _AccountLine extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const GoogleMark(size: 16),
-                    const SizedBox(width: 7),
+                    const Gap.across(7),
                     Icon(Icons.apple, size: 19, color: p.ink),
                   ],
                 ),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
                 child: Text(
                   context.l10n.weekSheetAccount,
@@ -563,7 +563,7 @@ class _AccountLine extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
+              const Gap.across(8),
               Icon(
                 Icons.chevron_right_rounded,
                 size: 20,

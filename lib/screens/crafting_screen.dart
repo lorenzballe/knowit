@@ -326,7 +326,7 @@ class CraftingLight extends StatelessWidget {
             frame: () => frame(at.value, paper: paper, corner: corner),
           ),
           child: Center(
-            child: Padding(
+            child: Pad(
               padding: EdgeInsets.symmetric(
                 horizontal: MediaQuery.sizeOf(context).width < 360 ? 26 : 44,
               ),
@@ -356,7 +356,7 @@ class CraftingLight extends StatelessWidget {
                           ),
                         ),
                         if (_due(subjects) case final due when due.isNotEmpty)
-                          Padding(
+                          Pad(
                             padding: const EdgeInsets.only(top: 28),
                             child: Wrap(
                               alignment: WrapAlignment.center,

@@ -229,9 +229,9 @@ class MagnitudeTile extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         BetKicker(answer.odds ? l.betsOneInLabel : answer.unit, color: ink.sub),
-        const SizedBox(height: 7),
+        const Gap(7),
         stairs(),
-        const SizedBox(height: 12),
+        const Gap(12),
         foot,
       ],
     );

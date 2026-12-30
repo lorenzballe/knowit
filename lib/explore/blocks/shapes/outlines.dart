@@ -392,7 +392,7 @@ class OutlinedFace extends StatelessWidget {
           fit: StackFit.passthrough,
           children: [
             if (behind != null) Positioned.fill(child: behind!),
-            Padding(padding: padding, child: child),
+            Pad(padding: padding, child: child),
           ],
         ),
       ),

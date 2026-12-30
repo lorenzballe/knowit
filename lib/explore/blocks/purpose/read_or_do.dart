@@ -140,13 +140,13 @@ class VerbChip extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(10, 0, 12, 0),
       decoration: BoxDecoration(
         color: doing ? pill.ink : fillOn(pill),
-        borderRadius: BorderRadius.circular(99),
+        borderRadius: rounded(99),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           PurposeGlyph(verbGlyph(verb), size: 14, color: fore),
-          const SizedBox(width: 7),
+          const Gap.across(7),
           // Set down rather than cut: a verb that needs more words in a
           // language than the chip has room for is still the whole verb.
           Flexible(
@@ -205,7 +205,7 @@ class VerbTile extends StatelessWidget {
               trailing: read ? ReadMark(pill: pill) : null,
             ),
             Expanded(
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.only(top: 10, bottom: 12),
                 child: CardQuestion(
                   text: pill.question,
@@ -417,7 +417,7 @@ class _ReadOrDoShelvesState extends State<ReadOrDoShelves> {
     final List<Widget> children = [];
     if (widget.filter) {
       children.add(
-        Padding(
+        Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Wrap(
             alignment: WrapAlignment.spaceBetween,
@@ -453,7 +453,7 @@ class _ReadOrDoShelvesState extends State<ReadOrDoShelves> {
           if (_keeps(way, p)) p,
       ];
       if (shown.isEmpty) continue;
-      if (children.isNotEmpty) children.add(const SizedBox(height: 24));
+      if (children.isNotEmpty) children.add(const Gap(24));
       children.add(
         PurposeShelf(
           key: ValueKey('read-or-do-shelf-${shelf.section.id}'),
@@ -517,11 +517,11 @@ class _Filter extends StatelessWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: context.p.ink.withValues(alpha: 0.06),
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: rounded(10),
             ),
           ),
         ),
-        Padding(
+        Pad(
           padding: const EdgeInsets.symmetric(horizontal: 2),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -552,7 +552,7 @@ class _Filter extends StatelessWidget {
                             color: i == selected
                                 ? context.p.inverse
                                 : context.p.inverse.withValues(alpha: 0),
-                            borderRadius: BorderRadius.circular(8),
+                            borderRadius: rounded(8),
                           ),
                           child: Text(
                             labels[i],

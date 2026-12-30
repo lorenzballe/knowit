@@ -138,7 +138,7 @@ class FoundersBlock extends ExploreBlock with SectionLayout {
           label: context.l10n.booksSeeAll,
           onTap: () => openLibrary(context, app),
         ),
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             children: [
@@ -344,7 +344,7 @@ class FounderPhotoCredit extends StatelessWidget {
         key: ValueKey('founder-photo-${founder.id}'),
         behavior: HitTestBehavior.opaque,
         onTap: () => openLink(photo.page),
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(vertical: 3),
           child: Text(
             '${context.l10n.founderPhoto(photo.author, photo.licence)}'
@@ -454,7 +454,7 @@ class FounderTile extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
             color: p.surfaceRaised,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: rounded(22),
           ),
           child: Stack(
             children: [
@@ -466,29 +466,29 @@ class FounderTile extends StatelessWidget {
                 child: _FounderPortrait(founder: f),
               ),
               Positioned.fill(
-                child: Padding(
+                child: Pad(
                   padding: const EdgeInsets.all(14),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Spacer(),
                       Text(f.name, style: _nameStyle(p)),
-                      const SizedBox(height: 6),
+                      const Gap(6),
                       Text(l.roleOf(f), style: _roleStyle(p)),
-                      const SizedBox(height: 12),
+                      const Gap(12),
                       // How many books, over a step for each: the count never
                       // squeezed beside the face, in any language.
                       Text(
                         l.founderBookCount(n).toUpperCase(),
                         style: _countStyle(p),
                       ),
-                      const SizedBox(height: 6),
+                      const Gap(6),
                       // A step for each of their books, the ones read whole filled.
                       ExcludeSemantics(
                         child: Row(
                           children: [
                             for (int i = 0; i < n; i++) ...[
-                              if (i > 0) const SizedBox(width: 3),
+                              if (i > 0) const Gap.across(3),
                               Expanded(
                                 child: Container(
                                   height: 4,
@@ -496,7 +496,7 @@ class FounderTile extends StatelessWidget {
                                     color: p.ink.withValues(
                                       alpha: i < read ? 0.85 : 0.16,
                                     ),
-                                    borderRadius: BorderRadius.circular(2),
+                                    borderRadius: rounded(2),
                                   ),
                                 ),
                               ),
@@ -584,7 +584,7 @@ class FounderSmall extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: rounded(20),
           child: ColoredBox(
             color: _faceGround,
             child: SizedBox(
@@ -800,7 +800,7 @@ class FounderScreen extends StatelessWidget {
             ),
             children: [
               Center(child: FounderFace(founder: f, size: 112)),
-              const SizedBox(height: 18),
+              const Gap(18),
               Semantics(
                 header: true,
                 child: Text(
@@ -815,13 +815,13 @@ class FounderScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 6),
+              const Gap(6),
               Text(
                 l.roleOf(f),
                 textAlign: TextAlign.center,
                 style: AppText.body(size: 15, height: 1.35, color: p.inkMuted),
               ),
-              const SizedBox(height: 12),
+              const Gap(12),
               // How much there is to read: the books, and their ideas.
               Text(
                 '${l.founderBookCount(shelf.books.length)} · ${l.bookIdeas(ideas)}',
@@ -833,8 +833,8 @@ class FounderScreen extends StatelessWidget {
                   color: p.ink.withValues(alpha: 0.55),
                 ),
               ),
-              const SizedBox(height: 30),
-              Padding(
+              const Gap(30),
+              Pad(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
                 child: Text(
                   l.founderTheirBooks.toUpperCase(),
@@ -846,7 +846,7 @@ class FounderScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 10),
+              const Gap(10),
               for (final (BookPick pick, CardBook book) in shelf.books)
                 FounderPickCard(
                   key: ValueKey('founder-book-${book.id}'),
@@ -856,8 +856,8 @@ class FounderScreen extends StatelessWidget {
                   who: f,
                   from: 'founder',
                 ),
-              const SizedBox(height: 10),
-              Padding(
+              const Gap(10),
+              Pad(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -873,7 +873,7 @@ class FounderScreen extends StatelessWidget {
                         color: p.inkMuted,
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    const Gap(8),
                     FounderPhotoCredit(founder: f),
                   ],
                 ),
@@ -932,7 +932,7 @@ class FounderPickCard extends StatelessWidget {
       link: true,
       child: InkWell(
         key: ValueKey('founder-source-${book.id}'),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: rounded(8),
         onTap: () {
           Analytics.capture('book pick source', {
             'who': ?said?.name,
@@ -941,7 +941,7 @@ class FounderPickCard extends StatelessWidget {
           });
           openLink(pick.url);
         },
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(vertical: 4),
           // The arrow held to the last word by a space that does not break.
           child: Text(
@@ -958,15 +958,15 @@ class FounderPickCard extends StatelessWidget {
         ),
       ),
     );
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(bottom: 10),
       child: Material(
         color: p.ink.withValues(alpha: 0.045),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: rounded(20),
         child: InkWell(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: rounded(20),
           onTap: () => openBookPage(context, app, book, from: from),
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -987,7 +987,7 @@ class FounderPickCard extends StatelessWidget {
                       ),
                   ],
                 ),
-                const SizedBox(width: 14),
+                const Gap.across(14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1001,7 +1001,7 @@ class FounderPickCard extends StatelessWidget {
                           color: p.ink,
                         ),
                       ),
-                      const SizedBox(height: 1),
+                      const Gap(1),
                       Text(
                         book.book.author,
                         style: AppText.body(
@@ -1011,7 +1011,7 @@ class FounderPickCard extends StatelessWidget {
                         ),
                       ),
                       if (pick.said.isNotEmpty) ...[
-                        const SizedBox(height: 10),
+                        const Gap(10),
                         Text(
                           '“${pick.said}”',
                           style: AppText.display(
@@ -1022,19 +1022,19 @@ class FounderPickCard extends StatelessWidget {
                           ),
                         ),
                       ],
-                      const SizedBox(height: 6),
+                      const Gap(6),
                       if (by == null)
                         source
                       else
                         Row(
                           children: [
                             FounderFace(founder: by!, size: 26),
-                            const SizedBox(width: 8),
+                            const Gap.across(8),
                             Expanded(child: source),
                           ],
                         ),
                       if (also.isNotEmpty)
-                        Padding(
+                        Pad(
                           padding: const EdgeInsets.only(top: 2),
                           child: Text(
                             l.founderAlso(
@@ -1048,7 +1048,7 @@ class FounderPickCard extends StatelessWidget {
                             ),
                           ),
                         ),
-                      const SizedBox(height: 8),
+                      const Gap(8),
                       Row(
                         children: [
                           Expanded(
@@ -1063,7 +1063,7 @@ class FounderPickCard extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const SizedBox(width: 10),
+                          const Gap.across(10),
                           SizedBox(
                             width: 64,
                             child: BookProgress(

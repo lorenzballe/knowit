@@ -44,7 +44,7 @@ class ContinueWithCourse extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             color: course.color.withValues(alpha: 0.16),
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: rounded(20),
           ),
           child: Row(
             children: [
@@ -53,7 +53,7 @@ class ContinueWithCourse extends StatelessWidget {
                 seed: course.id,
                 object: CourseObject(course: course),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -67,14 +67,14 @@ class ContinueWithCourse extends StatelessWidget {
                         color: legibleOn(course.color, context.p.surface),
                       ),
                     ),
-                    const SizedBox(height: 3),
+                    const Gap(3),
                     Text(
                       course.title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppText.display(size: 17, color: p.ink),
                     ),
-                    const SizedBox(height: 2),
+                    const Gap(2),
                     Text(
                       context.l10n.learnCourseDuration(lessons, course.minutes),
                       style: AppText.body(size: 12.5, color: p.inkMuted),

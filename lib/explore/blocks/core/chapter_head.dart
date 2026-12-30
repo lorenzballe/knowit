@@ -61,7 +61,7 @@ class ChapterHead extends StatelessWidget {
                 color: p.ink.withValues(alpha: p.isDark ? 0.16 : 0.12),
               ),
             ),
-            const SizedBox(height: 24),
+            const Gap(24),
           ],
           Semantics(
             header: true,
@@ -79,7 +79,7 @@ class ChapterHead extends StatelessWidget {
             ),
           ),
           if (under != null) ...[
-            const SizedBox(height: 7),
+            const Gap(7),
             BalancedText(
               under,
               style: AppText.body(

@@ -185,12 +185,12 @@ class CardPathScreen extends StatelessWidget {
           ),
         // The theme goes on: the next part, from here on either plan.
         if (deeper != null && (next != null || !plus)) ...[
-          const SizedBox(height: 16),
+          const Gap(16),
           _Deeper(app: app, path: deeper, style: style),
         ],
         // The theme has a real course: the way on from ten cards.
         if (course != null) ...[
-          const SizedBox(height: 16),
+          const Gap(16),
           ContinueWithCourse(course: course),
         ],
       ],
@@ -214,16 +214,16 @@ class _Deeper extends StatelessWidget {
     final Palette p = context.p;
     return Material(
       color: p.surfaceRaised,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: rounded(18),
       child: InkWell(
         key: const ValueKey('path-next-part'),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: rounded(18),
         onTap: () => Navigator.of(context).pushReplacement(
           MaterialPageRoute<void>(
             builder: (_) => CardPathScreen(app: app, path: path),
           ),
         ),
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
           child: Row(
             children: [
@@ -233,11 +233,11 @@ class _Deeper extends StatelessWidget {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: style.color,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: rounded(10),
                 ),
                 child: Icon(Icons.south_rounded, size: 18, color: style.ink),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -250,7 +250,7 @@ class _Deeper extends StatelessWidget {
                         color: p.ink,
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    const Gap(2),
                     Text(
                       l.pathDeeperLine(path.cards.length),
                       style: AppText.body(size: 12.5, color: p.inkMuted),

@@ -129,7 +129,7 @@ class _NotifPrePromptState extends State<NotifPrePrompt> {
     final double foot = math.max(MediaQuery.paddingOf(context).bottom, 12);
     final Color sheet = p.isDark ? const Color(0xFF1A1A1E) : p.surfaceRaised;
     final String time = clockTime(context, _at);
-    return Padding(
+    return Pad(
       padding: EdgeInsets.fromLTRB(10, 0, 10, foot - 4),
       child: Center(
         heightFactor: 1,
@@ -140,7 +140,7 @@ class _NotifPrePromptState extends State<NotifPrePrompt> {
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
               color: sheet,
-              borderRadius: BorderRadius.circular(38),
+              borderRadius: rounded(38),
               border: Border.all(
                 color: p.isDark
                     ? Colors.white.withValues(alpha: 0.08)
@@ -185,14 +185,14 @@ class _NotifPrePromptState extends State<NotifPrePrompt> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const SizedBox(height: 8),
+                    const Gap(8),
                     Center(
                       child: Container(
                         width: 36,
                         height: 5,
                         decoration: BoxDecoration(
                           color: p.inkFaint.withValues(alpha: 0.45),
-                          borderRadius: BorderRadius.circular(3),
+                          borderRadius: rounded(3),
                         ),
                       ),
                     ),
@@ -224,7 +224,7 @@ class _NotifPrePromptState extends State<NotifPrePrompt> {
                                     ),
                               ),
                             ),
-                            const SizedBox(height: 16),
+                            const Gap(16),
                             _DropIn(
                               child: _LockNotification(
                                 title: l.nudgeTitle,
@@ -232,7 +232,7 @@ class _NotifPrePromptState extends State<NotifPrePrompt> {
                                 now: l.notifPreNow,
                               ),
                             ),
-                            const SizedBox(height: 18),
+                            const Gap(18),
                             Center(
                               child: _TimeChip(
                                 label: l.everyDayAt(time),
@@ -240,7 +240,7 @@ class _NotifPrePromptState extends State<NotifPrePrompt> {
                                 onTap: _pickTime,
                               ),
                             ),
-                            const SizedBox(height: 22),
+                            const Gap(22),
                             Semantics(
                               header: true,
                               child: Text(
@@ -255,7 +255,7 @@ class _NotifPrePromptState extends State<NotifPrePrompt> {
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 8),
+                            const Gap(8),
                             Text(
                               l.notifPreLine,
                               textAlign: TextAlign.center,
@@ -268,7 +268,7 @@ class _NotifPrePromptState extends State<NotifPrePrompt> {
                             // Said only where it is true: a trial that will
                             // charge, with a warning still to come for it.
                             if (widget.app.warnsBeforeTrialEnds) ...[
-                              const SizedBox(height: 6),
+                              const Gap(6),
                               Text(
                                 l.reminderAskTrialLine,
                                 key: const ValueKey('reminder-ask-trial'),
@@ -285,7 +285,7 @@ class _NotifPrePromptState extends State<NotifPrePrompt> {
                         ),
                       ),
                     ),
-                    Padding(
+                    Pad(
                       padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -357,13 +357,13 @@ class _LockNotification extends StatelessWidget {
     final bool dark = p.isDark;
     final Color ink = dark ? Colors.white : const Color(0xFF111114);
     return ClipRRect(
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: rounded(24),
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
         child: Container(
           padding: const EdgeInsets.fromLTRB(12, 12, 14, 13),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: rounded(24),
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
@@ -396,11 +396,11 @@ class _LockNotification extends StatelessWidget {
             children: [
               ExcludeSemantics(
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(9),
+                  borderRadius: rounded(9),
                   child: const BrandMark(size: 38),
                 ),
               ),
-              const SizedBox(width: 11),
+              const Gap.across(11),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -421,7 +421,7 @@ class _LockNotification extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        const Gap.across(8),
                         Text(
                           now,
                           style: AppText.body(
@@ -432,7 +432,7 @@ class _LockNotification extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 1),
+                    const Gap(1),
                     Text(
                       question,
                       maxLines: 2,
@@ -481,13 +481,13 @@ class _TimeChip extends StatelessWidget {
           decoration: BoxDecoration(
             // Filled, no hairline round it.
             color: p.ink.withValues(alpha: p.isDark ? 0.1 : 0.07),
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: rounded(18),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(Icons.schedule_rounded, size: 16, color: tone),
-              const SizedBox(width: 7),
+              const Gap.across(7),
               Flexible(
                 child: Text(
                   label,
@@ -500,7 +500,7 @@ class _TimeChip extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 4),
+              const Gap.across(4),
               Icon(Icons.unfold_more_rounded, size: 16, color: p.inkMuted),
             ],
           ),

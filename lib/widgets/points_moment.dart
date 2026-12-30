@@ -453,7 +453,7 @@ class _Capsule extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               number,
-              const SizedBox(height: 4),
+              const Gap(4),
               Text(_caps(context, what), maxLines: 1, style: label),
             ],
           );
@@ -474,7 +474,7 @@ class _Capsule extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(width: 2),
+                const Gap.across(2),
                 Text(
                   scoreNumber(context, n.streak),
                   maxLines: 1,
@@ -528,7 +528,7 @@ class _Capsule extends StatelessWidget {
               key: const ValueKey('points-moment-capsule'),
               decoration: BoxDecoration(
                 color: const Color(0xFF0E0E11),
-                borderRadius: BorderRadius.circular(24),
+                borderRadius: rounded(24),
                 border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
                 boxShadow: [
                   BoxShadow(
@@ -541,7 +541,7 @@ class _Capsule extends StatelessWidget {
               // The confetti inside, never past the capsule's own edge, and
               // the words over it.
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(23),
+                borderRadius: rounded(23),
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
@@ -552,7 +552,7 @@ class _Capsule extends StatelessWidget {
                         painter: confetti,
                       ),
                     ),
-                    Padding(
+                    Pad(
                       padding: const EdgeInsets.symmetric(horizontal: 18),
                       child: Center(
                         child: FittedBox(
@@ -563,13 +563,13 @@ class _Capsule extends StatelessWidget {
                             children: [
                               streak,
                               if (points != null) ...[
-                                const SizedBox(width: 26),
+                                const Gap.across(26),
                                 Container(
                                   width: 1,
                                   height: 30,
                                   color: Colors.white.withValues(alpha: 0.12),
                                 ),
-                                const SizedBox(width: 26),
+                                const Gap.across(26),
                                 points,
                               ],
                             ],

@@ -171,7 +171,7 @@ class _ActScreenState extends State<ActScreen> {
         layoutBuilder: (now, before) =>
             Stack(fit: StackFit.expand, children: [...before, ?now]),
         child: _over
-            ? Padding(
+            ? Pad(
                 key: const ValueKey('act-end'),
                 padding: const EdgeInsets.fromLTRB(
                   kDeckMargin,
@@ -225,7 +225,7 @@ class _Top extends StatelessWidget {
     final bool still = MediaQuery.disableAnimationsOf(context);
     final String close = MaterialLocalizations.of(context).closeButtonTooltip;
     void leave() => Navigator.of(context).maybePop();
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.fromLTRB(15, 3, kActPad, 0),
       child: Row(
         children: [
@@ -258,7 +258,7 @@ class _Top extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 13),
+          const Gap.across(13),
           Expanded(
             child: AnimatedOpacity(
               opacity: at == null ? 0 : 1,

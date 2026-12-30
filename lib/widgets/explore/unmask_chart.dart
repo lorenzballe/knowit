@@ -235,7 +235,7 @@ class _ChartCardState extends State<_ChartCard>
                       ? null
                       : '${context.l10n.subjectOf(p.topic)} · ${s.outlet}',
                 ),
-                const SizedBox(height: 12),
+                const Gap(12),
                 SizedBox(
                   height: 48,
                   child: AnimatedSwitcher(
@@ -258,7 +258,7 @@ class _ChartCardState extends State<_ChartCard>
                     ),
                   ),
                 ),
-                const SizedBox(height: 4),
+                const Gap(4),
                 Text(
                   honest && s.honestLabel.isNotEmpty ? s.honestLabel : s.label,
                   maxLines: 1,
@@ -270,7 +270,7 @@ class _ChartCardState extends State<_ChartCard>
                     color: subOn(p),
                   ),
                 ),
-                const SizedBox(height: 10),
+                const Gap(10),
                 SizedBox(
                   height: 150,
                   width: double.infinity,
@@ -285,7 +285,7 @@ class _ChartCardState extends State<_ChartCard>
                     ),
                   ),
                 ),
-                const SizedBox(height: 12),
+                const Gap(12),
                 SizedBox(
                   height: 70,
                   child: honest
@@ -299,7 +299,7 @@ class _ChartCardState extends State<_ChartCard>
                               ),
                               decoration: BoxDecoration(
                                 color: p.ink,
-                                borderRadius: BorderRadius.circular(7),
+                                borderRadius: rounded(7),
                               ),
                               child: Text(
                                 upper(context, s.name),
@@ -312,7 +312,7 @@ class _ChartCardState extends State<_ChartCard>
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 7),
+                            const Gap(7),
                             Expanded(
                               child: Text(
                                 s.lesson,
@@ -338,7 +338,7 @@ class _ChartCardState extends State<_ChartCard>
                           ),
                         ),
                 ),
-                const SizedBox(height: 10),
+                const Gap(10),
                 FlatButton(
                   key: ValueKey('unmask-${p.id}'),
                   label: honest ? l.unmaskBack : _button(context, s),
@@ -444,7 +444,7 @@ class _AskCardState extends State<_AskCard>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CardHead(pill: p),
-                const SizedBox(height: 12),
+                const Gap(12),
                 // The question, and where it was, the trick said plainly.
                 SizedBox(
                   height: 64,
@@ -471,21 +471,21 @@ class _AskCardState extends State<_AskCard>
                     ),
                   ),
                 ),
-                const SizedBox(height: 12),
+                const Gap(12),
                 Expanded(
                   child: Container(
                     width: double.infinity,
                     padding: const EdgeInsets.fromLTRB(12, 11, 12, 10),
                     decoration: BoxDecoration(
                       color: _clipping,
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: rounded(16),
                     ),
                     child: _inPlace
                         ? _turned(context, e, fair)
                         : _paired(context, e),
                   ),
                 ),
-                const SizedBox(height: 14),
+                const Gap(14),
                 _controls(context),
               ],
             );
@@ -515,7 +515,7 @@ class _AskCardState extends State<_AskCard>
               color: subOn(p),
             ),
           ),
-          const SizedBox(height: 6),
+          const Gap(6),
         ],
         // Two lines' room, the headline sat on the line under it, so one
         // of a single line leaves the room above it rather than a gap.
@@ -543,7 +543,7 @@ class _AskCardState extends State<_AskCard>
             ),
           ),
         ),
-        const SizedBox(height: 3),
+        const Gap(3),
         _measure(context, fair ? s.honestLabel : s.label),
       ],
     );
@@ -587,7 +587,7 @@ class _AskCardState extends State<_AskCard>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _header(context, fair: fair),
-        const SizedBox(height: 8),
+        const Gap(8),
         Expanded(
           child: SizedBox(
             width: double.infinity,
@@ -612,7 +612,7 @@ class _AskCardState extends State<_AskCard>
             heightFactor: 1 - e,
             child: Opacity(
               opacity: 1 - e,
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: _header(context, fair: false),
               ),
@@ -729,7 +729,7 @@ class _Tag extends StatelessWidget {
           decoration: BoxDecoration(
             color: lit ? p.ink : p.ink.withValues(alpha: 0),
             border: Border.all(color: p.ink, width: 1),
-            borderRadius: BorderRadius.circular(5),
+            borderRadius: rounded(5),
           ),
           child: Text(
             upper(context, name),
@@ -743,7 +743,7 @@ class _Tag extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(width: 7),
+        const Gap.across(7),
         Expanded(
           child: Text(
             measure,
@@ -787,10 +787,7 @@ class _Switch extends StatelessWidget {
       child: Container(
         height: 36,
         padding: const EdgeInsets.all(3),
-        decoration: BoxDecoration(
-          color: fillOn(p),
-          borderRadius: BorderRadius.circular(99),
-        ),
+        decoration: BoxDecoration(color: fillOn(p), borderRadius: rounded(99)),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -811,7 +808,7 @@ class _Switch extends StatelessWidget {
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: i == selected ? p.ink : p.ink.withValues(alpha: 0),
-                      borderRadius: BorderRadius.circular(99),
+                      borderRadius: rounded(99),
                     ),
                     child: Text(
                       labels[i],

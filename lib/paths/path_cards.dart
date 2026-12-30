@@ -135,7 +135,7 @@ class PathPoster extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: rounded(22),
         child: Stack(
           fit: StackFit.expand,
           children: [
@@ -154,7 +154,7 @@ class PathPoster extends StatelessWidget {
                 ),
               ),
             ),
-            Padding(
+            Pad(
               padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.end,
@@ -175,7 +175,7 @@ class PathPoster extends StatelessWidget {
                     ),
                   ),
                   if (reader.isBegun(path)) ...[
-                    const SizedBox(height: 10),
+                    const Gap(10),
                     PathBars(
                       shares: [
                         for (final PathChapter c in path.chapters)

@@ -171,7 +171,7 @@ class _RemoteMessageSlotState extends State<RemoteMessageSlot> {
         return const SizedBox.shrink();
       }
       _seen(m);
-      return Padding(
+      return Pad(
         padding: widget.padding,
         child: m.style == 'banner'
             ? MessageBanner(
@@ -319,7 +319,7 @@ class MessageBanner extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(14, 12, onDismiss == null ? 16 : 2, 12),
           decoration: BoxDecoration(
             color: wash,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: rounded(20),
           ),
           child: Row(
             children: [
@@ -336,7 +336,7 @@ class MessageBanner extends StatelessWidget {
                         ink: inkOn(hue),
                       ),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -349,7 +349,7 @@ class MessageBanner extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: AppText.label(size: 12, color: p.inkMuted),
                       ),
-                      const SizedBox(height: 2),
+                      const Gap(2),
                     ],
                     Text(
                       message.title,
@@ -363,7 +363,7 @@ class MessageBanner extends StatelessWidget {
                       ),
                     ),
                     if (message.body != null) ...[
-                      const SizedBox(height: 3),
+                      const Gap(3),
                       Text(
                         message.body!,
                         maxLines: 2,
@@ -379,7 +379,7 @@ class MessageBanner extends StatelessWidget {
                 ),
               ),
               if (acts && onDismiss == null) ...[
-                const SizedBox(width: 8),
+                const Gap.across(8),
                 Icon(Icons.chevron_right_rounded, size: 22, color: p.inkMuted),
               ],
               if (onDismiss != null) _Dismiss(onTap: onDismiss!, ink: p.ink),
@@ -422,7 +422,7 @@ class MessageCard extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: ground,
-          borderRadius: BorderRadius.circular(26),
+          borderRadius: rounded(26),
           boxShadow: [
             BoxShadow(
               color: ground.withValues(alpha: p.isDark ? 0.0 : 0.28),
@@ -446,13 +446,13 @@ class MessageCard extends StatelessWidget {
                   stroke: 1.4,
                 ),
               ),
-            Padding(
+            Pad(
               padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Padding(
+                  Pad(
                     padding: EdgeInsets.only(right: onDismiss == null ? 0 : 30),
                     child: Text(
                       (message.kicker ??
@@ -468,7 +468,7 @@ class MessageCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 10),
+                  const Gap(10),
                   Text(
                     message.title,
                     style: AppText.display(
@@ -478,7 +478,7 @@ class MessageCard extends StatelessWidget {
                     ),
                   ),
                   if (message.body != null) ...[
-                    const SizedBox(height: 8),
+                    const Gap(8),
                     Text(
                       message.body!,
                       style: AppText.body(
@@ -489,7 +489,7 @@ class MessageCard extends StatelessWidget {
                     ),
                   ],
                   if (acts) ...[
-                    const SizedBox(height: 16),
+                    const Gap(16),
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 18,
@@ -497,7 +497,7 @@ class MessageCard extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: ink,
-                        borderRadius: BorderRadius.circular(999),
+                        borderRadius: rounded(999),
                       ),
                       child: Text(
                         message.button ?? context.l10n.messageOpen,
@@ -540,7 +540,7 @@ class MessageSheet extends StatelessWidget {
       glow: topic == null
           ? kSheetGlow
           : [topic.color, topic.color.withValues(alpha: 0.6), topic.color],
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.fromLTRB(26, 18, 26, 10),
         child: Column(
           key: ValueKey('message-${message.id}'),
@@ -564,7 +564,7 @@ class MessageSheet extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 14),
+              const Gap(14),
             ],
             if (message.kicker != null) ...[
               Text(
@@ -572,7 +572,7 @@ class MessageSheet extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: AppText.label(size: 12, color: p.inkMuted),
               ),
-              const SizedBox(height: 8),
+              const Gap(8),
             ],
             Text(
               message.title,
@@ -580,14 +580,14 @@ class MessageSheet extends StatelessWidget {
               style: AppText.display(size: 26, height: 1.12, color: p.ink),
             ),
             if (message.body != null) ...[
-              const SizedBox(height: 10),
+              const Gap(10),
               Text(
                 message.body!,
                 textAlign: TextAlign.center,
                 style: AppText.body(size: 15, height: 1.4, color: p.inkMuted),
               ),
             ],
-            const SizedBox(height: 22),
+            const Gap(22),
             if (message.action != null)
               PrimaryButton(
                 key: const ValueKey('message-go'),

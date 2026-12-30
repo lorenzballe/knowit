@@ -142,7 +142,7 @@ class _MagicCardState extends State<MagicCard>
       child: Container(
         decoration: BoxDecoration(
           color: _rim ? context.p.surface : context.p.surfaceRaised,
-          borderRadius: BorderRadius.circular(_Rim.radius),
+          borderRadius: rounded(_Rim.radius),
         ),
         padding: const EdgeInsets.fromLTRB(26, 26, 26, 22),
         child: LayoutBuilder(
@@ -158,7 +158,7 @@ class _MagicCardState extends State<MagicCard>
                 Eyebrow(_eyebrow(context, box.maxWidth)),
                 if (note)
                   if (widget.note case final (String, String) said) ...[
-                    const SizedBox(height: 12),
+                    const Gap(12),
                     Text(
                       said.$2,
                       key: ValueKey(said.$1),
@@ -172,7 +172,7 @@ class _MagicCardState extends State<MagicCard>
                     width: double.infinity,
                     child: widget.picture,
                   ),
-                  const SizedBox(height: 30),
+                  const Gap(30),
                 ],
                 // Two lines at most, in whatever size two lines take: the
                 // Italian is two words longer, the German longer again.
@@ -194,13 +194,13 @@ class _MagicCardState extends State<MagicCard>
                     ).copyWith(fontSize: shrunk),
                   ),
                 if (line) ...[
-                  const SizedBox(height: 14),
+                  const Gap(14),
                   Text(widget.line, style: _lineStyle(ink)),
                 ],
                 const Spacer(),
                 PrimaryButton(label: widget.action, onPressed: widget.onAction),
                 if (widget.skip != null && widget.onSkip != null) ...[
-                  const SizedBox(height: 4),
+                  const Gap(4),
                   Center(
                     child: QuietButton(
                       label: widget.skip!,

@@ -391,7 +391,7 @@ class DailyLock extends StatelessWidget {
             // Sunk into the card until there is a place to lock in: a veil
             // of the button's own colour took its words' contrast away.
             color: Color.lerp(ground.withValues(alpha: .16), ink, lit),
-            borderRadius: BorderRadius.circular(tall / 2),
+            borderRadius: rounded(tall / 2),
           ),
           child: Stack(
             alignment: Alignment.center,
@@ -399,7 +399,7 @@ class DailyLock extends StatelessWidget {
               if (t < .5)
                 Opacity(
                   opacity: (1 - t * 2.4).clamp(0, 1),
-                  child: Padding(
+                  child: Pad(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: FittedBox(
                       fit: BoxFit.scaleDown,

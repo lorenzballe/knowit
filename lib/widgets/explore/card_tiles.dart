@@ -478,7 +478,7 @@ class BoxTile extends StatelessWidget {
           ring: ring,
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(drawn.radius),
+          borderRadius: rounded(drawn.radius),
           child: CardThumb(
             pill: pill,
             // Only ever the front: the back would give the answer away.
@@ -491,7 +491,7 @@ class BoxTile extends StatelessWidget {
                 : BoxFit.contain,
             fallback: ColoredBox(
               color: face.color,
-              child: Padding(
+              child: Pad(
                 padding: EdgeInsets.all(drawn.padding),
                 child: TileBody(pill: face, look: drawn, read: read),
               ),
@@ -690,10 +690,10 @@ class TileBody extends StatelessWidget {
                         ),
                       ),
                       if (tick) ...[
-                        const SizedBox(width: 6),
+                        const Gap.across(6),
                         ReadTick(pill: pill, color: pill.ink, size: look.tick),
                       ],
-                      if (plays != null) ...[const SizedBox(width: 6), plays],
+                      if (plays != null) ...[const Gap.across(6), plays],
                     ]
                   : [
                       CardMark(
@@ -705,7 +705,7 @@ class TileBody extends StatelessWidget {
                       if (tick)
                         ReadTick(pill: pill, color: pill.ink, size: look.tick),
                       if (plays != null) ...[
-                        if (tick) const SizedBox(width: 6),
+                        if (tick) const Gap.across(6),
                         plays,
                       ],
                     ],
@@ -719,7 +719,7 @@ class TileBody extends StatelessWidget {
         // a short question at the bottom of its card next to a long one
         // filling its own reads as two designs on one shelf.
         Expanded(
-          child: Padding(
+          child: Pad(
             padding: look.foot
                 ? EdgeInsets.symmetric(vertical: look.questionGap)
                 : EdgeInsets.only(top: look.questionGap),
@@ -858,7 +858,7 @@ class TileRow extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
         itemCount: pills.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 10),
+        separatorBuilder: (_, _) => const Gap.across(10),
         itemBuilder: (context, i) {
           final pill = pills[i];
           onShown?.call(pill);

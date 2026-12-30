@@ -376,12 +376,12 @@ class _FirstOfferScreenState extends State<FirstOfferScreen> {
             MediaQuery.paddingOf(context).vertical <
         700;
 
-    final Widget body = Padding(
+    final Widget body = Pad(
       padding: EdgeInsets.only(bottom: short ? 12 : 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(height: short ? 0 : 6),
+          Gap(short ? 0 : 6),
           // The days read, on one panel of full colour: how many, whose, and
           // what they came to.
           ColourPanel(
@@ -405,7 +405,7 @@ class _FirstOfferScreenState extends State<FirstOfferScreen> {
                     color: Colors.white.withValues(alpha: .8),
                   ),
                 ),
-                SizedBox(height: short ? 3 : 6),
+                Gap(short ? 3 : 6),
                 // On one line as long as it can be, a size smaller where the
                 // language is long.
                 Semantics(
@@ -436,7 +436,7 @@ class _FirstOfferScreenState extends State<FirstOfferScreen> {
           // Left out on the smallest phones where the trial's days are
           // three, which would otherwise be scrolled out of sight.
           if (n.best case final Pill best when !short || !_canRemind) ...[
-            const SizedBox(height: 8),
+            const Gap(8),
             _OfferBestCard(
               card: best,
               why: n.bestWhy!,
@@ -447,7 +447,7 @@ class _FirstOfferScreenState extends State<FirstOfferScreen> {
                   : l.firstDaysBest,
             ),
           ],
-          SizedBox(height: short ? 14 : 22),
+          Gap(short ? 14 : 22),
           // Then the offer, under a line of its own: the year's free days,
           // what they open, and the days they go by.
           _Headline(
@@ -458,7 +458,7 @@ class _FirstOfferScreenState extends State<FirstOfferScreen> {
           ),
           // What the free days open, in a line, on every phone: nobody
           // starts a trial of something the page has not said.
-          Padding(
+          Pad(
             padding: EdgeInsets.only(top: short ? 2 : 4),
             child: Text(
               cardAiOn(widget.app, Localizations.localeOf(context).languageCode)
@@ -472,7 +472,7 @@ class _FirstOfferScreenState extends State<FirstOfferScreen> {
               ),
             ),
           ),
-          SizedBox(height: short ? 8 : 12),
+          Gap(short ? 8 : 12),
           _TrialDays(
             key: const ValueKey('first-offer-rail'),
             from: _opened,
@@ -486,7 +486,7 @@ class _FirstOfferScreenState extends State<FirstOfferScreen> {
     );
 
     final List<Widget> foot = [
-      SizedBox(height: short ? 8 : 12),
+      Gap(short ? 8 : 12),
       // The price on the button itself, as the paywall's says it: whatever
       // the page above has to scroll on the smallest phone, what starting
       // the trial costs is on what is pressed.
@@ -512,7 +512,7 @@ class _FirstOfferScreenState extends State<FirstOfferScreen> {
         ],
         onPressed: _buying ? null : _start,
       ),
-      SizedBox(height: short ? 8 : 10),
+      Gap(short ? 8 : 10),
       // The way out, quiet words under the button, as on every sheet, and for good:
       // the page is not put again.
       SheetSecondary(
@@ -538,7 +538,7 @@ class _FirstOfferScreenState extends State<FirstOfferScreen> {
       key: const ValueKey('first-offer'),
       backgroundColor: p.surface,
       body: SafeArea(
-        child: Padding(
+        child: Pad(
           padding: EdgeInsets.fromLTRB(24, 6, 24, homeBar > 0 ? 0 : 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -629,7 +629,7 @@ class _OfferFigures extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (int i = 0; i < figures.length; i += 2)
-          Padding(
+          Pad(
             padding: EdgeInsets.only(top: short ? 9 : 16),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -638,7 +638,7 @@ class _OfferFigures extends StatelessWidget {
                   child: _OfferFigureCell(figure: figures[i], short: short),
                 ),
                 if (i + 1 < figures.length) ...[
-                  const SizedBox(width: 16),
+                  const Gap.across(16),
                   Expanded(
                     child: _OfferFigureCell(
                       figure: figures[i + 1],
@@ -701,7 +701,7 @@ class _OfferFigureCell extends StatelessWidget {
             color: ink,
           ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
         ),
-        SizedBox(height: short ? 1 : 3),
+        Gap(short ? 1 : 3),
         Text(
           f.label,
           style: AppText.label(
@@ -713,7 +713,7 @@ class _OfferFigureCell extends StatelessWidget {
           ),
         ),
         if (f.note case final String note when !short)
-          Padding(
+          Pad(
             padding: const EdgeInsets.only(top: 1),
             child: Text(
               note,
@@ -766,7 +766,7 @@ class _OfferBestCard extends StatelessWidget {
               color: ink.withValues(alpha: .8),
             ),
           ),
-          const SizedBox(height: 5),
+          const Gap(5),
           // Whole: on three lines where it is long, a little smaller where
           // three are not enough.
           FitText(

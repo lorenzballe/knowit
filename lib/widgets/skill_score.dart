@@ -269,14 +269,14 @@ class ScoreMoveChip extends StatelessWidget {
       child: SizedBox.fromSize(
         key: const ValueKey('score-move'),
         size: size,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.only(left: before),
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: ink.withValues(alpha: 0.14),
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: rounded(999),
             ),
-            child: Padding(
+            child: Pad(
               padding: _pad,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,

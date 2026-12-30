@@ -169,7 +169,7 @@ class _GenresScreenState extends State<GenresScreen> {
                         itemCount: _subjects.length + 1,
                         itemBuilder: (context, i) {
                           if (i == 0) {
-                            return Padding(
+                            return Pad(
                               padding: const EdgeInsets.only(bottom: 18),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -186,7 +186,7 @@ class _GenresScreenState extends State<GenresScreen> {
                                       color: p.ink,
                                     ),
                                   ),
-                                  const SizedBox(height: 6),
+                                  const Gap(6),
                                   Text(
                                     l.genresLine,
                                     style: AppText.body(
@@ -200,7 +200,7 @@ class _GenresScreenState extends State<GenresScreen> {
                             );
                           }
                           final (String key, double weight) = _subjects[i - 1];
-                          return Padding(
+                          return Pad(
                             padding: EdgeInsets.only(top: i > 1 ? 20 : 0),
                             child: weight > 0
                                 ? GenreSubject(
@@ -244,7 +244,7 @@ class _GenresScreenState extends State<GenresScreen> {
                   ],
                 ),
               ),
-              Padding(
+              Pad(
                 padding: const EdgeInsets.fromLTRB(20, 10, 20, 30),
                 child: Column(
                   children: [
@@ -352,7 +352,7 @@ class GenreSubject extends StatelessWidget {
       children: [
         SizedBox(
           width: 64,
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.only(top: 2),
             child: Center(
               child: Container(
@@ -383,7 +383,7 @@ class GenreSubject extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(width: 14),
+        const Gap.across(14),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -403,7 +403,7 @@ class GenreSubject extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  const Gap.across(8),
                   Text(
                     dark
                         ? l.offInYourMix
@@ -418,7 +418,7 @@ class GenreSubject extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
+              const Gap(8),
               Wrap(
                 spacing: 6,
                 runSpacing: 6,
@@ -456,7 +456,7 @@ class GenreSubject extends StatelessWidget {
                   ),
                 )
               else if (hint == null && hintLine != null)
-                Padding(
+                Pad(
                   padding: const EdgeInsets.only(top: 10),
                   child: _HintLine(line: hintLine!, colour: style.color),
                 ),
@@ -669,7 +669,7 @@ class _HintBloom extends AnimatedWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (line case final String said)
-                Padding(
+                Pad(
                   padding: const EdgeInsets.only(top: 10),
                   child: _HintLine(line: said, colour: colour),
                 ),
@@ -697,7 +697,7 @@ class _HintLine extends StatelessWidget {
       key: const ValueKey('genre-hold-hint'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
+        Pad(
           padding: const EdgeInsets.only(top: 1),
           child: Container(
             width: 14,
@@ -714,7 +714,7 @@ class _HintLine extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(width: 8),
+        const Gap.across(8),
         Flexible(
           child: BalancedText(
             line,
@@ -780,7 +780,7 @@ class _GenreChip extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12),
           decoration: BoxDecoration(
             color: background,
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: rounded(999),
             border: Border.all(color: off ? p.lineStrong : Colors.transparent),
           ),
           // No alignment: a Container given one takes all the width it is
@@ -791,7 +791,7 @@ class _GenreChip extends StatelessWidget {
             children: [
               if (liked) ...[
                 Icon(Icons.favorite_rounded, size: 10, color: label),
-                const SizedBox(width: 5),
+                const Gap.across(5),
               ],
               // Flexible, because a genre's name is written with the content
               // and the chip is not. Most are two words; "Where things come
@@ -816,7 +816,7 @@ class _GenreChip extends StatelessWidget {
               // every genre says nothing; one that says "2" says the reader
               // has been inside this one and changed something.
               if (!off && strandsOff > 0) ...[
-                const SizedBox(width: 7),
+                const Gap.across(7),
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 5,
@@ -824,7 +824,7 @@ class _GenreChip extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: ink.withValues(alpha: 0.16),
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: rounded(999),
                   ),
                   child: Text(
                     '${genre.strands.length - strandsOff}',
@@ -866,7 +866,7 @@ class _Inside extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(top: 8, left: 2),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -874,7 +874,7 @@ class _Inside extends StatelessWidget {
           Row(
             children: [
               Container(width: 16, height: 1, color: colour),
-              const SizedBox(width: 8),
+              const Gap.across(8),
               Text(
                 '${context.l10n.insideGenre} ${context.l10n.themeOf(genre)}'
                     .toUpperCase(),
@@ -887,7 +887,7 @@ class _Inside extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 6),
+          const Gap(6),
           for (final strand in genre.strands) ...[
             _StrandRow(
               strand: strand,
@@ -897,7 +897,7 @@ class _Inside extends StatelessWidget {
               off: genreOff || strandsOff.contains(strand.id),
               onTap: genreOff ? null : () => onTapStrand(strand),
             ),
-            if (strand != genre.strands.last) const SizedBox(height: 6),
+            if (strand != genre.strands.last) const Gap(6),
           ],
         ],
       ),
@@ -934,7 +934,7 @@ class _StrandRow extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12),
           decoration: BoxDecoration(
             color: off ? Colors.transparent : colour.withValues(alpha: 0.12),
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: rounded(12),
             border: Border.all(color: off ? p.line : Colors.transparent),
           ),
           alignment: Alignment.centerLeft,
@@ -948,7 +948,7 @@ class _StrandRow extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
               ),
-              const SizedBox(width: 9),
+              const Gap.across(9),
               Expanded(
                 child: Text(
                   context.l10n.strandOf(strand),
@@ -995,7 +995,7 @@ class GenreSubjectOff extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(width: 14),
+        const Gap.across(14),
         Expanded(
           child: Text(
             '${context.l10n.subjectOf(kTopics[topicKey]!.name)} · ${context.l10n.offInYourMix}',

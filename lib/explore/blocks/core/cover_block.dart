@@ -30,6 +30,7 @@ import '../../explore_block.dart';
 import 'feed_block.dart' show filmTile;
 import 'layout.dart';
 import 'shelves.dart';
+import '../../../widgets/dress.dart' show Pad;
 
 /// The room between two tiles of the cover, across and down.
 const double kCoverSpacing = 8;
@@ -349,7 +350,7 @@ class _CoverMosaicState extends State<CoverMosaic>
   @override
   Widget build(BuildContext context) {
     final ExploreHost host = widget.host;
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: LayoutBuilder(
         builder: (context, box) {

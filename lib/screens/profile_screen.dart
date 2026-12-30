@@ -388,7 +388,7 @@ class ProfileScreen extends StatelessWidget {
     (
       'top',
       <Widget>[
-        if (_topMoved) const SizedBox(height: 26),
+        if (_topMoved) const Gap(26),
         // The record, not an identity. This screen used to open with a
         // circle of initials nobody typed, a name nobody set, and four
         // boxes reading zero; then with the streak, said twice, over a
@@ -428,7 +428,7 @@ class ProfileScreen extends StatelessWidget {
         // rather than as the loudest thing on the screen. It is also the
         // only offer on the page — a second box lower down, selling the
         // same thing in different words, was the app asking twice.
-        if (!app.isPlus) ...[const SizedBox(height: 20), _PlusCard(app: app)],
+        if (!app.isPlus) ...[const Gap(20), _PlusCard(app: app)],
       ],
     ),
     (
@@ -494,7 +494,7 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 10),
+        const Gap(10),
         // And the other shelf: not what you want to find again, but
         // what you liked — which is also what the app deals more of.
         ShelfRow(
@@ -526,7 +526,7 @@ class ProfileScreen extends StatelessWidget {
     (
       'notes',
       <Widget>[
-        const SizedBox(height: 10),
+        const Gap(10),
         ProfileBox(
           children: [
             // The archive, on either plan: a week of it on the free plan,
@@ -563,7 +563,7 @@ class ProfileScreen extends StatelessWidget {
     (
       'topics',
       <Widget>[
-        const SizedBox(height: 22),
+        const Gap(22),
         // The mix is everybody's: it is what the free day's cards are
         // dealt from, the reader's own and the ones at random, so gating
         // it would gate the one thing the free day has to show.
@@ -603,7 +603,7 @@ class ProfileScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 11),
+                  const Gap(11),
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
@@ -625,7 +625,7 @@ class ProfileScreen extends StatelessWidget {
                               color: live
                                   ? subject.color
                                   : context.p.inverse.withValues(alpha: 0.06),
-                              borderRadius: BorderRadius.circular(999),
+                              borderRadius: rounded(999),
                             ),
                             // The subject's own mark before its name, as on the
                             // mix it was chosen on: the colour says which one at
@@ -639,7 +639,7 @@ class ProfileScreen extends StatelessWidget {
                                   size: 14,
                                   ink: ink,
                                 ),
-                                const SizedBox(width: 6),
+                                const Gap.across(6),
                                 Text(
                                   context.l10n.subjectOf(subject.name),
                                   style: AppText.body(
@@ -665,7 +665,7 @@ class ProfileScreen extends StatelessWidget {
                                 color: context.p.inverse.withValues(
                                   alpha: 0.06,
                                 ),
-                                borderRadius: BorderRadius.circular(999),
+                                borderRadius: rounded(999),
                               ),
                               child: Text(
                                 '+$more',
@@ -717,13 +717,13 @@ class ProfileScreen extends StatelessWidget {
         // the four tiles used to be. Under the topics, because it is the
         // topics, read.
         if (app.calibratedAnswers > 0) ...[
-          const SizedBox(height: 22),
+          const Gap(22),
           Eyebrow(
             _title(context, 'calibration', context.l10n.howWellYouKnowYourself),
           ),
-          const SizedBox(height: 11),
+          const Gap(11),
           _Calibration(app: app),
-          const SizedBox(height: 10),
+          const Gap(10),
           _ShareRecord(app: app),
         ],
       ],
@@ -744,7 +744,7 @@ class ProfileScreen extends StatelessWidget {
         // keep missing, the week in questions, whether the gap is closing
         // — is the journey, whose way in now sits under the score at the
         // top: a second button down here said the same thing twice.
-        const SizedBox(height: 22),
+        const Gap(22),
         GuideSpot(
           guide: guide,
           order: 2,
@@ -752,7 +752,7 @@ class ProfileScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Eyebrow(_title(context, 'nudge', context.l10n.dailyNudge)),
-              const SizedBox(height: 11),
+              const Gap(11),
               PaperCard(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 18,
@@ -791,7 +791,7 @@ class ProfileScreen extends StatelessWidget {
                                     ),
                                   ),
                                   if (app.nudgeShownOn) ...[
-                                    const SizedBox(width: 2),
+                                    const Gap.across(2),
                                     Icon(
                                       Icons.expand_more_rounded,
                                       size: 18,
@@ -800,7 +800,7 @@ class ProfileScreen extends StatelessWidget {
                                   ],
                                 ],
                               ),
-                              const SizedBox(height: 4),
+                              const Gap(4),
                               // The first coffee only where the nudge comes
                               // before ten: the sheet now starts on the hour the
                               // reader reads at, and for most that is evening.
@@ -822,7 +822,7 @@ class ProfileScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 14),
+                    const Gap.across(14),
                     NudgeSwitch(
                       value: app.nudgeShownOn,
                       label: context.l10n.dailyNudge,
@@ -861,9 +861,9 @@ class ProfileScreen extends StatelessWidget {
       <Widget>[
         // How the app looks, with the other settings, under what is the
         // reader's own: their books, their cards, their subjects.
-        const SizedBox(height: 24),
+        const Gap(24),
         Eyebrow(_title(context, 'appearance', context.l10n.appearance)),
-        const SizedBox(height: 11),
+        const Gap(11),
         _ThemePicker(app: app),
       ],
     ),
@@ -872,7 +872,7 @@ class ProfileScreen extends StatelessWidget {
       <Widget>[
         // A group of its own: neither where the reader lives nor the sound
         // is how the app looks, and close under that switch they read as it.
-        const SizedBox(height: 22),
+        const Gap(22),
         ProfileBox(
           children: [
             // Where the reader lives: the city kept, or off, and the way
@@ -1031,7 +1031,7 @@ class ProfileScreen extends StatelessWidget {
       listenable: account,
       builder: (context, _) {
         if (!account.signedIn) return const SizedBox.shrink();
-        return Padding(
+        return Pad(
           padding: const EdgeInsets.only(top: 26),
           child: ProfileBox(
             children: [
@@ -1051,9 +1051,9 @@ class ProfileScreen extends StatelessWidget {
       },
     ),
     if (debugToolsOn) ...[
-      const SizedBox(height: 40),
+      const Gap(40),
       const Eyebrow('Debug'),
-      const SizedBox(height: 6),
+      const Gap(6),
       Text(
         'Temporary, and visible in release builds on purpose — these '
         'are needed on a real phone. Remove before anyone else has it.',
@@ -1063,7 +1063,7 @@ class ProfileScreen extends StatelessWidget {
           color: context.p.inkFaint,
         ),
       ),
-      const SizedBox(height: 10),
+      const Gap(10),
       // The paywall as it ships, on any plan: a phone
       // already on Astute+ has no locked door left to open it by.
       _LinkRow(
@@ -1094,7 +1094,7 @@ class ProfileScreen extends StatelessWidget {
           rootNavigator: true,
         ).push(FirstOfferScreen.route(app, FirstOffer.month, preview: true)),
       ),
-      const SizedBox(height: 14),
+      const Gap(14),
       // What the app actually knows about itself. "Nothing happens"
       // is the least useful bug report there is, so it is replaced
       // here by something that can be read off a screen.
@@ -1157,7 +1157,7 @@ class ProfileScreen extends StatelessWidget {
       ),
       _DebugLine('Analytics host', kPostHogHost),
       if (Analytics.failure != null) _DebugLine('Why', Analytics.failure!),
-      const SizedBox(height: 10),
+      const Gap(10),
       _LinkRow(
         label: 'Wipe everything and restart',
         onTap: () => _confirmReset(context),
@@ -1256,7 +1256,7 @@ class ProfileSettingsScreen extends StatelessWidget {
           header: Row(
             children: [
               BackCircle(onPressed: () => Navigator.of(context).maybePop()),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
                 child: FitText(
                   context.l10n.settingsTitle,
@@ -1736,7 +1736,7 @@ class _Calibration extends StatelessWidget {
                 color: context.p.inkMuted,
               ),
             ),
-            const SizedBox(height: 6),
+            const Gap(6),
           ],
           Text(
             early != null
@@ -1750,7 +1750,7 @@ class _Calibration extends StatelessWidget {
               color: context.p.ink,
             ),
           ),
-          const SizedBox(height: 6),
+          const Gap(6),
           Text(
             gap == null
                 ? context.l10n.journeyOffNotYet(
@@ -1763,7 +1763,7 @@ class _Calibration extends StatelessWidget {
               color: context.p.inkMuted,
             ),
           ),
-          const SizedBox(height: 16),
+          const Gap(16),
           ...buckets.map((b) => _Row(bucket: b)),
         ],
       ),
@@ -1797,7 +1797,7 @@ class _Row extends StatelessWidget {
     // is the good direction, and one answer in a bucket is noise.
     final off = bucket.count >= 3 && bucket.gap > 15;
 
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(bottom: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1812,7 +1812,7 @@ class _Row extends StatelessWidget {
                   color: context.p.ink,
                 ),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
                 child: Text(
                   context.l10n.elided(
@@ -1831,7 +1831,7 @@ class _Row extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 6),
+          const Gap(6),
           // Two bars: what you claimed, and what you managed.
           Stack(
             children: [
@@ -1839,7 +1839,7 @@ class _Row extends StatelessWidget {
                 height: 6,
                 decoration: BoxDecoration(
                   color: context.p.line,
-                  borderRadius: BorderRadius.circular(999),
+                  borderRadius: rounded(999),
                 ),
               ),
               FractionallySizedBox(
@@ -1848,7 +1848,7 @@ class _Row extends StatelessWidget {
                   height: 6,
                   decoration: BoxDecoration(
                     color: context.p.lineStrong,
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: rounded(999),
                   ),
                 ),
               ),
@@ -1858,7 +1858,7 @@ class _Row extends StatelessWidget {
                   height: 6,
                   decoration: BoxDecoration(
                     color: off ? context.p.alert : context.p.ink,
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: rounded(999),
                   ),
                 ),
               ),
@@ -1942,7 +1942,7 @@ class _PlusCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
       decoration: BoxDecoration(
         color: context.p.inverse,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: rounded(22),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1953,7 +1953,7 @@ class _PlusCard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                 decoration: BoxDecoration(
                   color: context.p.onInverse.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(999),
+                  borderRadius: rounded(999),
                 ),
                 child: Text(
                   context.l10n.plusNameCaps,
@@ -1965,7 +1965,7 @@ class _PlusCard extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               // Room for the free days whatever their length: in Russian,
               // at a larger text size on a small phone, they pushed the
               // row past the card's edge.
@@ -1985,7 +1985,7 @@ class _PlusCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const Gap(12),
           Text(
             context.l10n.plusCardHeadline,
             style: AppText.display(
@@ -1996,7 +1996,7 @@ class _PlusCard extends StatelessWidget {
               color: context.p.onInverse,
             ),
           ),
-          const SizedBox(height: 6),
+          const Gap(6),
           Text(
             context.l10n.plusCardLine,
             style: AppText.body(
@@ -2005,7 +2005,7 @@ class _PlusCard extends StatelessWidget {
               color: context.p.onInverse.withValues(alpha: 0.7),
             ),
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           ChunkyButton(
             label: context.l10n.seeThePlans,
             height: 48,
@@ -2050,7 +2050,7 @@ class _DebugLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,

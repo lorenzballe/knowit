@@ -205,7 +205,7 @@ class _ReportLineState extends State<ReportLine> {
               size: 16,
               color: colour,
             ),
-            const SizedBox(width: 7),
+            const Gap.across(7),
             Flexible(
               child: Text(
                 done ? context.l10n.reportedThanks : context.l10n.reportProblem,
@@ -242,7 +242,7 @@ class _ReportLineState extends State<ReportLine> {
                       ),
                       // The words are small; the target round them is a
                       // finger's.
-                      child: Padding(
+                      child: Pad(
                         padding: const EdgeInsets.symmetric(vertical: 11),
                         child: row,
                       ),
@@ -251,7 +251,7 @@ class _ReportLineState extends State<ReportLine> {
                 ),
         );
         return done
-            ? Padding(
+            ? Pad(
                 padding: const EdgeInsets.symmetric(vertical: 11),
                 child: line,
               )
@@ -323,7 +323,7 @@ class _ReportFlagState extends State<ReportFlag> {
                 key: ValueKey('report-flag-$id'),
                 behavior: HitTestBehavior.opaque,
                 onTap: () => reportFrom(context, widget.pill),
-                child: Padding(padding: const EdgeInsets.all(7), child: mark),
+                child: Pad(padding: const EdgeInsets.all(7), child: mark),
               ),
             ),
           ),

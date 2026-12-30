@@ -312,12 +312,12 @@ class _BookCard extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: rounded(24),
           child: Stack(
             fit: StackFit.expand,
             children: [
               ExcludeSemantics(child: BookLight(book: book)),
-              Padding(
+              Pad(
                 padding: const EdgeInsets.all(18),
                 child: LayoutBuilder(
                   builder: (context, box) => Row(
@@ -334,7 +334,7 @@ class _BookCard extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 16),
+                      const Gap.across(16),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -360,7 +360,7 @@ class _BookCard extends StatelessWidget {
                                         ),
                                       ),
                                     ),
-                                    const SizedBox(height: 5),
+                                    const Gap(5),
                                     FitText(
                                       book.book.author,
                                       maxLines: 2,
@@ -374,7 +374,7 @@ class _BookCard extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 8),
+                            const Gap(8),
                             Row(
                               children: [
                                 Expanded(
@@ -386,7 +386,7 @@ class _BookCard extends StatelessWidget {
                                     ),
                                   ),
                                 ),
-                                const SizedBox(width: 8),
+                                const Gap.across(8),
                                 PictureGo(
                                   key: ValueKey('continue-go-${book.id}'),
                                   label:
@@ -395,7 +395,7 @@ class _BookCard extends StatelessWidget {
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 13),
+                            const Gap(13),
                             PathBars(
                               shares: [read / of],
                               colour: Colors.white,

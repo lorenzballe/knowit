@@ -727,7 +727,7 @@ class _FirstDayScreenState extends State<FirstDayScreen>
                         ),
                       ),
                     ),
-                    Padding(
+                    Pad(
                       // Clear of the small player of a book read aloud, where
                       // one plays (lib/books/book_player_view.dart).
                       padding: EdgeInsets.fromLTRB(
@@ -968,7 +968,7 @@ class _FirstDayScreenState extends State<FirstDayScreen>
             first: true,
             onPressed: _done,
           ),
-        SizedBox(height: short ? 8 : 10),
+        Gap(short ? 8 : 10),
         button(
           key: const ValueKey('first-day-challenge'),
           label: l.fiveTitle,
@@ -1101,7 +1101,7 @@ class _TomorrowLabel extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) => Pad(
     padding: const EdgeInsets.symmetric(horizontal: 4),
     child: Text(
       text,
@@ -1201,7 +1201,7 @@ class TomorrowCard extends StatelessWidget {
         child: LayoutBuilder(
           builder: (context, box) {
             final bool low = box.maxHeight < 132;
-            return Padding(
+            return Pad(
               padding: low ? _low : _tall,
               child: TileBody(
                 pill: face,
@@ -1318,7 +1318,7 @@ class _DayRing extends StatelessWidget {
         // this size has room for.
         child: MediaQuery.withClampedTextScaling(
           maxScaleFactor: math.max(1, size / 130),
-          child: Padding(
+          child: Pad(
             padding: EdgeInsets.all(stroke * 1.6),
             child: FittedBox(
               fit: BoxFit.scaleDown,
@@ -1600,7 +1600,7 @@ class _Streak extends StatelessWidget {
               // its size).
               flame: MediaQuery.textScalerOf(context).scale(size * 0.8),
             ),
-            const SizedBox(width: 9),
+            const Gap.across(9),
             Text(
               unit,
               key: const ValueKey('first-day-streak-unit'),
@@ -1644,7 +1644,7 @@ class _Lit extends StatelessWidget {
         children: [
           WidgetSpan(
             alignment: PlaceholderAlignment.middle,
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsetsDirectional.only(end: 6),
               child: Icon(
                 Icons.local_fire_department_rounded,
@@ -1678,13 +1678,13 @@ class _Reminded extends StatelessWidget {
     return FittedBox(
       fit: BoxFit.scaleDown,
       alignment: AlignmentDirectional.centerStart,
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.symmetric(horizontal: 4),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(Icons.check_rounded, size: 18, color: p.ink),
-            const SizedBox(width: 7),
+            const Gap.across(7),
             Text(
               text,
               maxLines: 1,

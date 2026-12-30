@@ -51,7 +51,7 @@ class SheetActions extends StatelessWidget {
           leading: leading,
         ),
         if (secondary != null) ...[
-          const SizedBox(height: 4),
+          const Gap(4),
           SheetSecondary(
             key: secondaryKey,
             label: secondary!,
@@ -119,7 +119,7 @@ class SheetPrimary extends StatelessWidget {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: fill,
-                borderRadius: BorderRadius.circular(height / 2),
+                borderRadius: rounded(height / 2),
               ),
               child: leading == null
                   ? words
@@ -130,7 +130,7 @@ class SheetPrimary extends StatelessWidget {
                           data: IconThemeData(color: ink, size: 18),
                           child: leading!,
                         ),
-                        const SizedBox(width: 8),
+                        const Gap.across(8),
                         Flexible(child: words),
                       ],
                     ),
@@ -207,7 +207,7 @@ Future<bool?> showConfirmDialog(
     builder: (dialogContext) => AlertDialog(
       key: dialogKey,
       backgroundColor: p.surface,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+      shape: RoundedRectangleBorder(borderRadius: rounded(28)),
       titlePadding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
       contentPadding: const EdgeInsets.fromLTRB(24, 10, 24, 12),
       title: Text(title, style: AppText.display(size: 19, color: p.ink)),
@@ -220,7 +220,7 @@ Future<bool?> showConfirmDialog(
               body,
               style: AppText.body(size: 14, height: 1.45, color: p.inkMuted),
             ),
-            const SizedBox(height: 22),
+            const Gap(22),
             SheetActions(
               primaryKey: confirmKey,
               primary: confirm,
@@ -285,7 +285,7 @@ class SheetTonal extends StatelessWidget {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: p.ink.withValues(alpha: 0.09),
-                borderRadius: BorderRadius.circular(SheetPrimary.height / 2),
+                borderRadius: rounded(SheetPrimary.height / 2),
               ),
               child: leading == null
                   ? words
@@ -296,7 +296,7 @@ class SheetTonal extends StatelessWidget {
                           data: IconThemeData(color: p.ink, size: 18),
                           child: leading!,
                         ),
-                        const SizedBox(width: 8),
+                        const Gap.across(8),
                         Flexible(child: words),
                       ],
                     ),

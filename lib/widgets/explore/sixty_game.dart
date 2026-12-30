@@ -449,7 +449,7 @@ class _SixtyPlayState extends State<_SixtyPlay> with TickerProviderStateMixin {
                   onTap: () => _say(false),
                 ),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
                 child: _SayTile(
                   key: const ValueKey('sixty-true'),
@@ -501,7 +501,7 @@ class _SixtyPlayState extends State<_SixtyPlay> with TickerProviderStateMixin {
               padding: const EdgeInsets.fromLTRB(12, 8, 16, 8),
               decoration: BoxDecoration(
                 color: colour,
-                borderRadius: BorderRadius.circular(99),
+                borderRadius: rounded(99),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.22),
@@ -514,7 +514,7 @@ class _SixtyPlayState extends State<_SixtyPlay> with TickerProviderStateMixin {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   GameVerdictGlyph(right: v, colour: on, size: 13),
-                  const SizedBox(width: 8),
+                  const Gap.across(8),
                   Text(
                     v ? l.gameRight : l.gameWrong,
                     style: AppText.body(
@@ -653,7 +653,7 @@ class _SixtyClock extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 16),
+              const Gap.across(16),
               Transform.scale(
                 scale: 1 + 0.08 * beat,
                 alignment: Alignment.centerRight,
@@ -854,11 +854,11 @@ class _SayTileState extends State<_SayTile> {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: face,
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: rounded(20),
                 ),
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
-                  child: Padding(
+                  child: Pad(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -868,7 +868,7 @@ class _SayTileState extends State<_SayTile> {
                           size: 20,
                           color: k > 0 ? ink : p.ink.withValues(alpha: 0.7),
                         ),
-                        const SizedBox(width: 8),
+                        const Gap.across(8),
                         Text(
                           widget.label,
                           maxLines: 1,

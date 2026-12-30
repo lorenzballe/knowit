@@ -495,7 +495,7 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
                                 key: DeckViewerScreen.doneKey,
                                 color: context.p.inkMuted,
                               ),
-                              const SizedBox(width: 5),
+                              const Gap.across(5),
                             ],
                             Flexible(
                               child: Text(
@@ -528,7 +528,7 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
                   // handed the deck the whole window, so a re-read card came out
                   // wider than the one dealt — and, being held to a proportion,
                   // taller with it.
-                  child: Padding(
+                  child: Pad(
                     padding: const EdgeInsets.symmetric(
                       horizontal: kDeckMargin,
                     ),
@@ -605,7 +605,7 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
                   ),
                 ),
 
-                const SizedBox(height: 8),
+                const Gap(8),
                 // A card read from Explore that belongs to a path has, in place
                 // of the line about the gesture, the door to the path (A5).
                 // Either sits in one slot of one height, on one line: the card
@@ -617,7 +617,7 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
                     width: double.infinity,
                     child: Center(
                       child: _door != null
-                          ? Padding(
+                          ? Pad(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 15,
                               ),
@@ -633,7 +633,7 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
                             )
                           : AnimatedSwitcher(
                               duration: const Duration(milliseconds: 260),
-                              child: Padding(
+                              child: Pad(
                                 key: ValueKey(_hint),
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 24,
@@ -695,7 +695,7 @@ class DeckEnd extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: p.surfaceRaised,
-        borderRadius: BorderRadius.circular(34),
+        borderRadius: rounded(34),
       ),
       padding: const EdgeInsets.fromLTRB(28, 28, 28, 22),
       child: Column(
@@ -716,7 +716,7 @@ class DeckEnd extends StatelessWidget {
                       height: 30,
                       decoration: BoxDecoration(
                         color: pill.color,
-                        borderRadius: BorderRadius.circular(4),
+                        borderRadius: rounded(4),
                       ),
                     ),
                 ],
@@ -724,7 +724,7 @@ class DeckEnd extends StatelessWidget {
             ),
           Semantics(
             header: true,
-            child: Padding(
+            child: Pad(
               padding: EdgeInsets.only(top: deck.length <= marksUpTo ? 22 : 0),
               child: Text(
                 title,
@@ -739,17 +739,17 @@ class DeckEnd extends StatelessWidget {
             ),
           ),
           if (deck.length > marksUpTo) ...[
-            const SizedBox(height: 22),
+            const Gap(22),
             DeckSubjects(deck: deck),
           ],
           const Spacer(),
-          const SizedBox(height: 20),
+          const Gap(20),
           PrimaryButton(
             key: const ValueKey('deck-end-close'),
             label: MaterialLocalizations.of(context).closeButtonLabel,
             onPressed: onClose,
           ),
-          const SizedBox(height: 4),
+          const Gap(4),
           Semantics(
             button: true,
             child: QuietButton(
@@ -819,7 +819,7 @@ class DeckSubjects extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           ClipRRect(
-            borderRadius: BorderRadius.circular(5),
+            borderRadius: rounded(5),
             child: SizedBox(
               height: 10,
               child: Row(
@@ -828,14 +828,14 @@ class DeckSubjects extends StatelessWidget {
                   // The named subjects in their colours; the rest, which
                   // the line under the names counts, as one quiet stretch.
                   for (final (int i, r) in rows.take(named).indexed) ...[
-                    if (i > 0) const SizedBox(width: 2),
+                    if (i > 0) const Gap.across(2),
                     Expanded(
                       flex: r.count,
                       child: ColoredBox(color: r.color),
                     ),
                   ],
                   if (rows.length > named) ...[
-                    const SizedBox(width: 2),
+                    const Gap.across(2),
                     Expanded(
                       flex: rows.skip(named).fold(0, (int n, r) => n + r.count),
                       child: ColoredBox(color: p.lineStrong),
@@ -845,9 +845,9 @@ class DeckSubjects extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 18),
+          const Gap(18),
           for (final r in rows.take(named))
-            Padding(
+            Pad(
               padding: const EdgeInsets.only(bottom: 10),
               child: Row(
                 children: [
@@ -859,7 +859,7 @@ class DeckSubjects extends StatelessWidget {
                       shape: BoxShape.circle,
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const Gap.across(12),
                   Expanded(
                     child: Text(
                       l.subjectOf(r.topic),
@@ -868,7 +868,7 @@ class DeckSubjects extends StatelessWidget {
                       style: line,
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const Gap.across(12),
                   Text(
                     '${r.count}',
                     style: line.copyWith(

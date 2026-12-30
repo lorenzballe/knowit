@@ -129,7 +129,7 @@ class StepTile extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: ground,
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: rounded(22),
           border: Border.all(color: accent, width: 1.5),
         ),
         child: Column(
@@ -137,7 +137,7 @@ class StepTile extends StatelessWidget {
           children: [
             PurposeHead(pill: p, ink: accent, labelInk: accent),
             Expanded(
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.only(top: 10, bottom: 10),
                 child: CardQuestion(
                   text: p.question,
@@ -151,17 +151,17 @@ class StepTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 for (int k = 0; k < 4; k++) ...[
-                  if (k > 0) const SizedBox(width: 3),
+                  if (k > 0) const Gap.across(3),
                   Container(
                     width: 6,
                     height: const [6.0, 9.0, 12.0, 16.0][k],
                     decoration: BoxDecoration(
                       color: accent.withValues(alpha: k < lit ? 1 : 0.25),
-                      borderRadius: BorderRadius.circular(2),
+                      borderRadius: rounded(2),
                     ),
                   ),
                 ],
-                const SizedBox(width: 10),
+                const Gap.across(10),
                 Flexible(
                   child: Text(
                     upper(
@@ -339,7 +339,7 @@ class _ShareBar extends StatelessWidget {
         height: 5,
         decoration: BoxDecoration(
           color: context.p.ink.withValues(alpha: 0.08),
-          borderRadius: BorderRadius.circular(9),
+          borderRadius: rounded(9),
         ),
         alignment: Alignment.centerLeft,
         child: FractionallySizedBox(
@@ -348,10 +348,7 @@ class _ShareBar extends StatelessWidget {
           widthFactor: share.clamp(0.012, 1.0),
           heightFactor: 1,
           child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: colour,
-              borderRadius: BorderRadius.circular(9),
-            ),
+            decoration: BoxDecoration(color: colour, borderRadius: rounded(9)),
           ),
         ),
       ),
@@ -456,7 +453,7 @@ class OtherSideTile extends StatelessWidget {
         width: size.width,
         height: size.height,
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: rounded(22),
           child: DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
@@ -469,7 +466,7 @@ class OtherSideTile extends StatelessWidget {
                 stops: const [0, 0.5, 0.5, 1],
               ),
             ),
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -488,7 +485,7 @@ class OtherSideTile extends StatelessWidget {
                       // smaller rather than pushing the subject off.
                       constraints: BoxConstraints(maxWidth: size.width * 0.5),
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(7),
+                        borderRadius: rounded(7),
                         color: p.ink.withValues(alpha: 0.14),
                       ),
                       child: FittedBox(
@@ -509,7 +506,7 @@ class OtherSideTile extends StatelessWidget {
                     ),
                   ),
                   Expanded(
-                    child: Padding(
+                    child: Pad(
                       padding: const EdgeInsets.only(top: 10, bottom: 10),
                       child: CardQuestion(
                         text: p.question,
@@ -532,7 +529,7 @@ class OtherSideTile extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: p.ink,
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: rounded(12),
                     ),
                     child: Row(
                       children: [
@@ -547,7 +544,7 @@ class OtherSideTile extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        const Gap.across(8),
                         PurposeGlyph(Glyphs.arrow, size: 16, color: p.color),
                       ],
                     ),

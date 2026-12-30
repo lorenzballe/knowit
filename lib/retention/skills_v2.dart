@@ -29,24 +29,24 @@ class SkillsHubV2 extends StatelessWidget {
     final List<Color> hues = top.$1.hues;
     return Scene(
       children: [
-        const SizedBox(height: 10),
+        const Gap(10),
         Text('Il tuo viaggio', style: AppText.body(size: 15, weight: FontWeight.w600, color: p.inkMuted)),
-        const SizedBox(height: 6),
+        const Gap(6),
         Text('Abilità', style: AppText.display(size: 44, height: 1, spacing: -1.2, color: p.ink)),
-        const SizedBox(height: 6),
+        const Gap(6),
         Text('Non cosa sai: cosa sai fare.', style: AppText.body(size: 16, color: p.inkMuted)),
-        const SizedBox(height: 20),
+        const Gap(20),
         // The skill you train most, as a hero.
         Container(
           height: 210,
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(30),
+            borderRadius: rounded(30),
             color: top.$1.colour,
             
           ),
           child: Stack(children: [
-            Padding(
+            Pad(
               padding: const EdgeInsets.all(22),
               child: Row(children: [
                 Expanded(
@@ -54,9 +54,9 @@ class SkillsHubV2 extends StatelessWidget {
                     Text('La più allenata', style: AppText.body(size: 14, weight: FontWeight.w700, color: Colors.white.withValues(alpha: 0.85))),
                     const Spacer(),
                     Text(top.$3, style: AppText.display(size: 30, height: 1.02, spacing: -0.6, color: Colors.white)),
-                    const SizedBox(height: 6),
+                    const Gap(6),
                     Text('Liv. ${ts.level} · ${ts.tier}', style: AppText.body(size: 14, weight: FontWeight.w700, color: Colors.white.withValues(alpha: 0.85))),
-                    const SizedBox(height: 2),
+                    const Gap(2),
                     Text('+6 carte questa settimana', style: AppText.body(size: 13, color: Colors.white.withValues(alpha: 0.7))),
                   ]),
                 ),
@@ -66,7 +66,7 @@ class SkillsHubV2 extends StatelessWidget {
             ),
           ]),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         Expanded(
           child: GridView.count(
             physics: const NeverScrollableScrollPhysics(),
@@ -97,7 +97,7 @@ class _Tile extends StatelessWidget {
     final Color tone = d.$1.mark(p.isDark);
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: p.surfaceRaised, borderRadius: BorderRadius.circular(24)),
+      decoration: BoxDecoration(color: p.surfaceRaised, borderRadius: rounded(24)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Container(
@@ -111,10 +111,10 @@ class _Tile extends StatelessWidget {
         ]),
         const Spacer(),
         Text(d.$3, maxLines: 2, style: AppText.display(size: 18, height: 1.08, color: p.ink)),
-        const SizedBox(height: 4),
+        const Gap(4),
         Text('${s.tier}, ${s.left} al ${s.level + 1}', style: AppText.body(size: 13, color: p.inkMuted)),
-        const SizedBox(height: 8),
-        ClipRRect(borderRadius: BorderRadius.circular(3), child: LinearProgressIndicator(value: s.progress, minHeight: 5, color: tone, backgroundColor: tone.withValues(alpha: 0.16))),
+        const Gap(8),
+        ClipRRect(borderRadius: rounded(3), child: LinearProgressIndicator(value: s.progress, minHeight: 5, color: tone, backgroundColor: tone.withValues(alpha: 0.16))),
       ]),
     );
   }
@@ -128,12 +128,12 @@ class _AddTile extends StatelessWidget {
     final p = context.p;
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: p.isDark ? Colors.white.withValues(alpha: 0.04) : Colors.black.withValues(alpha: 0.035), borderRadius: BorderRadius.circular(24)),
+      decoration: BoxDecoration(color: p.isDark ? Colors.white.withValues(alpha: 0.04) : Colors.black.withValues(alpha: 0.035), borderRadius: rounded(24)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Container(width: 50, height: 50, decoration: BoxDecoration(color: p.surfaceRaised, shape: BoxShape.circle), child: Icon(Icons.add_rounded, color: p.ink)),
         const Spacer(),
         Text('Altre 7 abilità', style: AppText.display(size: 18, color: p.ink)),
-        const SizedBox(height: 4),
+        const Gap(4),
         Text('Ragionare coi numeri, Persuadere…', maxLines: 1, overflow: TextOverflow.ellipsis, style: AppText.body(size: 13, color: p.inkMuted)),
       ]),
     );
@@ -166,7 +166,7 @@ class SkillDetailV2 extends StatelessWidget {
       pad: const EdgeInsets.fromLTRB(20, 8, 20, 12),
       children: [
         Row(children: [roundBtn(context, Icons.arrow_back_ios_new_rounded), const Spacer(), roundBtn(context, Icons.ios_share_rounded)]),
-        const SizedBox(height: 10),
+        const Gap(10),
         Center(
           child: fitRing(150, s.progress, [sk.colour, sk.colour], 10, p.line,
               child: Container(
@@ -180,17 +180,17 @@ class SkillDetailV2 extends StatelessWidget {
                 child: const Icon(Icons.alt_route_rounded, size: 48, color: Colors.white),
               )),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         Center(child: Text(s.name, style: AppText.display(size: 32, spacing: -0.8, color: p.ink))),
-        const SizedBox(height: 4),
+        const Gap(4),
         Center(child: Text('Livello ${s.level}, ${s.tier.toLowerCase()}. Mancano ${s.left} carte al ${s.level + 1}.', style: AppText.body(size: 14, weight: FontWeight.w600, color: tone))),
-        const SizedBox(height: 20),
+        const Gap(20),
         Container(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 6),
-          decoration: BoxDecoration(color: p.surfaceRaised, borderRadius: BorderRadius.circular(24)),
+          decoration: BoxDecoration(color: p.surfaceRaised, borderRadius: rounded(24)),
           child: Column(children: [
             for (int i = 0; i < steps.length; i++)
-              Padding(
+              Pad(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: Row(children: [
                   Container(
@@ -203,31 +203,31 @@ class SkillDetailV2 extends StatelessWidget {
                     ),
                     child: Icon(steps[i].$2 == 1 ? Icons.check_rounded : steps[i].$2 == 2 ? Icons.play_arrow_rounded : Icons.lock_rounded, size: 18, color: steps[i].$2 == 0 ? p.inkFaint : Colors.white),
                   ),
-                  const SizedBox(width: 12),
+                  const Gap.across(12),
                   Expanded(child: Text(steps[i].$1, style: AppText.body(size: 15, weight: FontWeight.w600, color: steps[i].$2 == 0 ? p.inkMuted : p.ink))),
                   Text(steps[i].$2 == 1 ? 'fatto' : steps[i].$2 == 2 ? '3/7' : '8 carte', style: AppText.body(size: 13, color: p.inkMuted)),
                 ]),
               ),
           ]),
         ),
-        const SizedBox(height: 18),
+        const Gap(18),
         Row(children: [
           Text('Libri per allenarla', style: AppText.display(size: 20, color: p.ink)),
           const Spacer(),
           Text('Vedi tutti', style: AppText.body(size: 13, weight: FontWeight.w700, color: p.ink)),
         ]),
-        const SizedBox(height: 12),
+        const Gap(12),
         Expanded(
           child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
             for (int i = 0; i < books.length; i++) ...[
               Expanded(child: _Book(books[i].$1, books[i].$2, books[i].$3, i == 0)),
-              if (i < books.length - 1) const SizedBox(width: 12),
+              if (i < books.length - 1) const Gap.across(12),
             ],
           ]),
         ),
-        const SizedBox(height: 16),
+        const Gap(16),
         Chunky('Allena 5 minuti', color: sk.colour),
-        const SizedBox(height: 6),
+        const Gap(6),
       ],
     );
   }
@@ -254,14 +254,14 @@ class _Book extends StatelessWidget {
         // The spine's fold.
         Positioned(left: 6, top: 0, bottom: 0, child: Container(width: 2, color: Colors.black.withValues(alpha: 0.18))),
         Positioned(left: 0, top: 0, bottom: 0, child: Container(width: 6, color: Colors.white.withValues(alpha: 0.12))),
-        Padding(
+        Pad(
           padding: const EdgeInsets.fromLTRB(14, 12, 10, 10),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             if (pick)
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 margin: const EdgeInsets.only(bottom: 6),
-                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(6)),
+                decoration: BoxDecoration(color: Colors.white, borderRadius: rounded(6)),
                 child: Text('Inizia qui', style: AppText.body(size: 12, weight: FontWeight.w800, color: hues.last)),
               ),
             Text(title, style: AppText.display(size: 15, height: 1.08, color: Colors.white)),

@@ -302,18 +302,18 @@ class _TrialOfferScreenState extends State<TrialOfferScreen> {
       remind: _canRemind,
       dense: dense,
     );
-    final Widget plain = Padding(
+    final Widget plain = Pad(
       padding: const EdgeInsets.only(bottom: 22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(height: short ? 8 : 14),
+          Gap(short ? 8 : 14),
           headline,
-          SizedBox(height: short ? 6 : 8),
+          Gap(short ? 6 : 8),
           line(short ? 13.5 : 14.5),
-          SizedBox(height: short ? 16 : 22),
+          Gap(short ? 16 : 22),
           _FeatureList(features: perks),
-          SizedBox(height: short ? 16 : 22),
+          Gap(short ? 16 : 22),
           freeDays(dense: false),
         ],
       ),
@@ -327,7 +327,7 @@ class _TrialOfferScreenState extends State<TrialOfferScreen> {
       if (!shows) return _FitDown(height: room, child: plain);
       return _FitDown(
         height: room,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.only(top: 8, bottom: 10),
           child: _FirstFold(
             height: math.max(0, room - 18),
@@ -344,10 +344,10 @@ class _TrialOfferScreenState extends State<TrialOfferScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 headline,
-                SizedBox(height: short ? 6 : 10),
+                Gap(short ? 6 : 10),
                 line(short ? 14.5 : 15.5),
                 if (!tiny) ...[
-                  SizedBox(height: short ? 9 : 15),
+                  Gap(short ? 9 : 15),
                   _ShowPoints(
                     key: const ValueKey('trial-offer-points'),
                     points: perks,
@@ -364,7 +364,7 @@ class _TrialOfferScreenState extends State<TrialOfferScreen> {
     }
 
     final List<Widget> foot = [
-      SizedBox(height: short ? 8 : 12),
+      Gap(short ? 8 : 12),
       ChunkyButton(
         key: const ValueKey('trial-offer-start'),
         label: _buying ? l.oneMoment : l.trialOfferStart,
@@ -385,7 +385,7 @@ class _TrialOfferScreenState extends State<TrialOfferScreen> {
         ],
         onPressed: _buying ? null : _start,
       ),
-      SizedBox(height: short ? 8 : 10),
+      Gap(short ? 8 : 10),
       // The way out, quiet words under the button, as on every sheet.
       SheetSecondary(
         key: const ValueKey('trial-offer-free'),
@@ -420,7 +420,7 @@ class _TrialOfferScreenState extends State<TrialOfferScreen> {
             child: _Lights(),
           ),
           SafeArea(
-            child: Padding(
+            child: Pad(
               padding: EdgeInsets.fromLTRB(22, 6, 22, homeBar > 0 ? 0 : 16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -528,7 +528,7 @@ class _TrialDays extends StatelessWidget {
           : const EdgeInsets.fromLTRB(16, 16, 18, 16),
       decoration: BoxDecoration(
         color: p.surfaceRaised,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: rounded(24),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -616,7 +616,7 @@ class _TrialStepRow extends StatelessWidget {
             ),
           ),
         ),
-        Padding(
+        Pad(
           padding: EdgeInsetsDirectional.only(
             start: 26,
             bottom: last ? 0 : (dense ? 10 : 16),
@@ -629,7 +629,7 @@ class _TrialStepRow extends StatelessWidget {
                 textBaseline: TextBaseline.alphabetic,
                 children: [
                   Expanded(child: Text(step.name, style: name)),
-                  const SizedBox(width: 10),
+                  const Gap.across(10),
                   Text(
                     step.date,
                     style:
@@ -645,7 +645,7 @@ class _TrialStepRow extends StatelessWidget {
                 ],
               ),
               if (step.price case final String price)
-                Padding(
+                Pad(
                   padding: const EdgeInsets.only(top: 6),
                   child: Row(
                     key: const ValueKey('trial-offer-price'),
@@ -666,7 +666,7 @@ class _TrialStepRow extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 4),
+                      const Gap.across(4),
                       Text(
                         l.perYearShort,
                         style: AppText.body(
@@ -679,7 +679,7 @@ class _TrialStepRow extends StatelessWidget {
                     ],
                   ),
                 ),
-              Padding(
+              Pad(
                 padding: EdgeInsets.only(
                   top: step.price == null ? 3 : (dense ? 5 : 7),
                 ),

@@ -5,6 +5,8 @@ library;
 
 import 'package:flutter/material.dart';
 
+import 'dress.dart' show rounded;
+
 class Fanned extends StatelessWidget {
   const Fanned({super.key, required this.cards, this.width = 104});
 
@@ -26,10 +28,7 @@ class Fanned extends StatelessWidget {
     Widget card(Color c, [Widget? child]) => AspectRatio(
       aspectRatio: .78,
       child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: c,
-          borderRadius: BorderRadius.circular(20),
-        ),
+        decoration: BoxDecoration(color: c, borderRadius: rounded(20)),
         child: child,
       ),
     );

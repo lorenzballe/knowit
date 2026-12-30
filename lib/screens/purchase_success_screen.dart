@@ -406,7 +406,7 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 22),
+                            const Gap(22),
                             Stack(
                               alignment: Alignment.topCenter,
                               children: [
@@ -429,7 +429,7 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 12),
+                            const Gap(12),
                             _rise(
                               t,
                               _closes + .2,
@@ -457,7 +457,7 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
                             ),
                             SizedBox(height: room * .66),
                             _rise(t, _closes + .55, .9, 26, _up, _plan(l)),
-                            const SizedBox(height: 14),
+                            const Gap(14),
                             // Not to be pressed before it is there: while the
                             // answer is awaited it comes up only for a long
                             // wait.
@@ -476,7 +476,7 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
                               opacity: _easeOut.transform(
                                 _prog(t, _closes + .95, .7),
                               ),
-                              child: Padding(
+                              child: Pad(
                                 padding: const EdgeInsets.only(top: 16),
                                 child: Text(
                                   widget.foot,
@@ -576,7 +576,7 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
       decoration: BoxDecoration(
         color: p.isDark ? const Color(0xFF141416) : p.surfaceRaised,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: rounded(22),
       ),
       child: Row(
         children: [
@@ -593,7 +593,7 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
                     color: p.isDark ? Colors.white : p.ink,
                   ),
                 ),
-                const SizedBox(height: 5),
+                const Gap(5),
                 Text(
                   widget.planLine,
                   style: AppText.body(
@@ -606,7 +606,7 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
             ),
           ),
           if (widget.onReceipt != null) ...[
-            const SizedBox(width: 12),
+            const Gap.across(12),
             GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: widget.onReceipt,
@@ -641,7 +641,7 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
           transform: Matrix4.translationValues(0, _pressed ? 3 : 0, 0),
           decoration: BoxDecoration(
             color: dark ? const Color(0xFFF1EFEA) : const Color(0xFF131316),
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: rounded(22),
             boxShadow: [
               BoxShadow(
                 color: dark ? const Color(0xFFA8A59D) : const Color(0xFF4A4A52),

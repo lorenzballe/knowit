@@ -69,7 +69,7 @@ class YourDayBlock extends ExploreBlock with SectionLayout {
     return SectionFrame(
       title: section.title(host.language),
       line: section.subtitle(host.language),
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: DayPanel(
           read: read,
@@ -144,7 +144,7 @@ class DayPanel extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 15, 16, 14),
           decoration: BoxDecoration(
             color: context.p.surfaceRaised,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: rounded(22),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -176,7 +176,7 @@ class DayPanel extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 6),
+                  const Gap.across(6),
                   if (seeAgain)
                     Container(
                       key: const ValueKey('your-day-see-again'),
@@ -184,13 +184,13 @@ class DayPanel extends StatelessWidget {
                       padding: const EdgeInsets.fromLTRB(8, 0, 11, 0),
                       decoration: BoxDecoration(
                         color: ink.withValues(alpha: 0.08),
-                        borderRadius: BorderRadius.circular(999),
+                        borderRadius: rounded(999),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(Icons.play_arrow_rounded, size: 16, color: ink),
-                          const SizedBox(width: 2),
+                          const Gap.across(2),
                           Text(
                             l.todaySeeAgain,
                             style: AppText.body(
@@ -210,11 +210,11 @@ class DayPanel extends StatelessWidget {
                     ),
                 ],
               ),
-              const SizedBox(height: 13),
+              const Gap(13),
               Row(
                 children: [
                   for (int i = 0; i < of; i++) ...[
-                    if (i > 0) const SizedBox(width: 5),
+                    if (i > 0) const Gap.across(5),
                     Expanded(
                       child: Container(
                         key: ValueKey(
@@ -223,14 +223,14 @@ class DayPanel extends StatelessWidget {
                         height: 6,
                         decoration: BoxDecoration(
                           color: i < read ? ink : ink.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(9),
+                          borderRadius: rounded(9),
                         ),
                       ),
                     ),
                   ],
                 ],
               ),
-              const SizedBox(height: 15),
+              const Gap(15),
               // The week, and the streak it adds up to at its end: the
               // count above keeps the whole width for its words.
               Row(
@@ -240,7 +240,7 @@ class DayPanel extends StatelessWidget {
                     child: _Week(week: week, today: today),
                   ),
                   if (streak > 0) ...[
-                    const SizedBox(width: 10),
+                    const Gap.across(10),
                     StreakChip(
                       streak: streak,
                       key: const ValueKey('your-day-streak'),
@@ -308,7 +308,7 @@ class _Week extends StatelessWidget {
                             )
                           : null,
                     ),
-                    const SizedBox(height: 5),
+                    const Gap(5),
                     Text(
                       letter.format(day),
                       maxLines: 1,
@@ -346,7 +346,7 @@ class StreakChip extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(8, 4, 11, 4),
       decoration: BoxDecoration(
         color: context.p.ink.withValues(alpha: 0.07),
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: rounded(999),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -356,7 +356,7 @@ class StreakChip extends StatelessWidget {
             size: 16,
             color: kStreakOrange,
           ),
-          const SizedBox(width: 4),
+          const Gap.across(4),
           Text(
             context.l10n.streakDays(streak),
             maxLines: 1,

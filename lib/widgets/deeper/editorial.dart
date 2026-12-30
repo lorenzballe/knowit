@@ -264,7 +264,7 @@ class EdSection extends StatelessWidget {
     );
     final List<Widget> under = [
       if (lead case final String said) ...[
-        const SizedBox(height: 7),
+        const Gap(7),
         Text(
           said,
           style: AppText.body(size: 14.5, height: 1.48, color: ed.muted),
@@ -278,7 +278,7 @@ class EdSection extends StatelessWidget {
         : Row(
             children: [
               Flexible(child: head),
-              const SizedBox(width: 10),
+              const Gap.across(10),
               badge!,
             ],
           );
@@ -286,7 +286,7 @@ class EdSection extends StatelessWidget {
       case DeeperStyle.panels:
         return DecoratedBox(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: rounded(20),
             border: Border.all(color: ed.panelEdge),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
@@ -295,7 +295,7 @@ class EdSection extends StatelessWidget {
               stops: const [0, 0.55],
             ),
           ),
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.fromLTRB(22, 22, 22, 24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -309,10 +309,10 @@ class EdSection extends StatelessWidget {
                         ),
                         child: name,
                       ),
-                      const SizedBox(width: 14),
+                      const Gap.across(14),
                       Expanded(child: EdRule(colour: ed.rule)),
                       if (badge case final Widget b) ...[
-                        const SizedBox(width: 10),
+                        const Gap.across(10),
                         b,
                       ],
                     ],
@@ -324,7 +324,7 @@ class EdSection extends StatelessWidget {
           ),
         );
       case DeeperStyle.magazine:
-        return Padding(
+        return Pad(
           padding: const EdgeInsets.symmetric(horizontal: 6),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -347,7 +347,7 @@ class EdSection extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 14),
+              const Gap(14),
               withBadge(name),
               ...under,
             ],
@@ -356,16 +356,16 @@ class EdSection extends StatelessWidget {
       case DeeperStyle.column:
       case DeeperStyle.playful:
       case DeeperStyle.app:
-        return Padding(
+        return Pad(
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (!EdFirst.of(context)) ...[
                 EdRule(colour: ed.rule),
-                const SizedBox(height: 18),
+                const Gap(18),
               ] else
-                const SizedBox(height: 6),
+                const Gap(6),
               withBadge(name),
               ...under,
             ],
@@ -401,7 +401,7 @@ class _EdView extends StatelessWidget {
         ExcludeSemantics(
           child: Text(side.toUpperCase(), style: edLabel(ed.accent, size: 10)),
         ),
-        const SizedBox(height: 8),
+        const Gap(8),
       ],
       Semantics(
         header: true,
@@ -424,7 +424,7 @@ class _EdView extends StatelessWidget {
                 ),
         ),
       ),
-      SizedBox(height: compact ? 9 : 8),
+      Gap(compact ? 9 : 8),
       Text(
         text,
         style: AppText.body(
@@ -476,11 +476,8 @@ class EdVersus extends StatelessWidget {
     switch (deeperStyle) {
       case DeeperStyle.panels:
         Widget ground(Color c, Widget child) => DecoratedBox(
-          decoration: BoxDecoration(
-            color: c,
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: Padding(
+          decoration: BoxDecoration(color: c, borderRadius: rounded(14)),
+          child: Pad(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 18),
             child: child,
           ),
@@ -489,7 +486,7 @@ class EdVersus extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             ground(ed.sideA, first),
-            const SizedBox(height: 8),
+            const Gap(8),
             ground(ed.sideB, second),
           ],
         );
@@ -513,7 +510,7 @@ class EdVersus extends StatelessWidget {
                       compact: true,
                     ),
                   ),
-                  Padding(
+                  Pad(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Container(width: 1, color: ed.rule),
                   ),
@@ -542,12 +539,12 @@ class EdVersus extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       first,
-      const SizedBox(height: 20),
+      const Gap(20),
       Align(
         alignment: AlignmentDirectional.centerStart,
         child: Container(width: 36, height: 1, color: ed.ruleStrong),
       ),
-      const SizedBox(height: 20),
+      const Gap(20),
       second,
     ],
   );
@@ -605,7 +602,7 @@ class _EdAskButtonState extends State<EdAskButton> {
       children: [
         if (widget.locked) ...[
           Icon(Icons.lock_outline_rounded, size: 14, color: ed.muted),
-          const SizedBox(width: 8),
+          const Gap.across(8),
         ],
         Flexible(
           child: AnimatedSwitcher(
@@ -626,7 +623,7 @@ class _EdAskButtonState extends State<EdAskButton> {
         AnimatedOpacity(
           duration: still ? Duration.zero : const Duration(milliseconds: 200),
           opacity: busy ? 0 : 1,
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsetsDirectional.only(start: 14),
             child: ExcludeSemantics(
               child: Text(
@@ -646,15 +643,12 @@ class _EdAskButtonState extends State<EdAskButton> {
       duration: const Duration(milliseconds: 140),
       decoration: BoxDecoration(
         color: _down && on ? ed.ink.withValues(alpha: 0.06) : null,
-        borderRadius: BorderRadius.circular(2),
+        borderRadius: rounded(2),
         border: Border.all(color: on ? ed.ruleStrong : ed.rule),
       ),
       child: Stack(
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(18, 12, 16, 12),
-            child: words,
-          ),
+          Pad(padding: const EdgeInsets.fromLTRB(18, 12, 16, 12), child: words),
           if (busy)
             Positioned(
               left: 0,
@@ -801,7 +795,7 @@ class EdSource extends StatelessWidget {
       l.deeperSource,
       if (kind case final String k) k,
     ].join('  ·  ').toUpperCase();
-    return Padding(
+    return Pad(
       padding: EdgeInsets.symmetric(
         horizontal: deeperStyle == DeeperStyle.panels ? 0 : 2,
       ),
@@ -813,9 +807,9 @@ class EdSource extends StatelessWidget {
                 ? ed.ruleStrong
                 : ed.rule,
           ),
-          const SizedBox(height: 18),
+          const Gap(18),
           Text(eyebrow, style: edLabel(ed.muted, size: 10.5)),
-          const SizedBox(height: 10),
+          const Gap(10),
           Text(
             source,
             style: deeperStyle == DeeperStyle.magazine
@@ -834,7 +828,7 @@ class EdSource extends StatelessWidget {
                   ),
           ),
           if (open case final VoidCallback go) ...[
-            const SizedBox(height: 14),
+            const Gap(14),
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: Semantics(
@@ -847,7 +841,7 @@ class EdSource extends StatelessWidget {
                     HapticFeedback.selectionClick();
                     go();
                   },
-                  child: Padding(
+                  child: Pad(
                     padding: const EdgeInsets.symmetric(vertical: 6),
                     child: Text(
                       '${l.deeperOpenSource}  ↗',
@@ -883,7 +877,7 @@ class EdPlusBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: rounded(4),
         border: Border.all(color: p.inkFaint),
       ),
       child: Text('ASTUTE+', style: edLabel(p.inkMuted, size: 9.5)),

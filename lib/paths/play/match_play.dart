@@ -117,15 +117,15 @@ class _MatchPlayState extends State<MatchPlay> {
       final int i => act.pairs[i],
       null => null,
     };
-    return Padding(
+    return Pad(
       padding: EdgeInsets.fromLTRB(kActPad, low ? 14 : 26, kActPad, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ActAsk(act.ask, lines: 2),
-          SizedBox(height: low ? 12 : 24),
+          Gap(low ? 12 : 24),
           Expanded(child: LayoutBuilder(builder: _board)),
-          SizedBox(height: low ? 6 : 14),
+          Gap(low ? 6 : 14),
           ActFoot(
             text: told?.why ?? stage.say('match.how', 'Tap one on each side'),
             lead: told?.why == null ? null : told!.left,

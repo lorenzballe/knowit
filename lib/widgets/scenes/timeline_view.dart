@@ -253,7 +253,7 @@ class _TimelineSceneViewState extends State<TimelineSceneView>
                 ),
               ),
             ),
-            const SizedBox(height: 6),
+            const Gap(6),
             SizedBox(height: footH, child: _foot(l10n)),
           ],
         );
@@ -388,7 +388,7 @@ class _TimelineSceneViewState extends State<TimelineSceneView>
                           ),
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      const Gap.across(10),
                       AnimatedSwitcher(
                         duration: Duration(milliseconds: still ? 0 : 260),
                         transitionBuilder: (child, a) => FadeTransition(
@@ -450,7 +450,7 @@ class _TimelineSceneViewState extends State<TimelineSceneView>
           ),
         ),
         if (_s.unit.isNotEmpty && text != '?') ...[
-          const SizedBox(width: 4),
+          const Gap.across(4),
           Text(
             _s.unit,
             style: AppText.body(
@@ -511,7 +511,7 @@ class _TimelineSceneViewState extends State<TimelineSceneView>
                           color: ink.withValues(alpha: 0.3 + 0.7 * on),
                           width: 1.5,
                         ),
-                        borderRadius: BorderRadius.circular(999),
+                        borderRadius: rounded(999),
                       ),
                       child: Text(
                         l10n.sceneLockIn,
@@ -573,7 +573,7 @@ class _TimelineSceneViewState extends State<TimelineSceneView>
               ),
             ),
           ),
-          const SizedBox(width: 10),
+          const Gap.across(10),
           Semantics(
             button: true,
             label: l10n.sceneTryAgain,

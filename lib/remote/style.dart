@@ -16,6 +16,7 @@
 /// `SizedBox` or a raw colour is out of the server's reach.
 library;
 
+import 'dart:convert';
 import 'dart:ui' show Color;
 
 import 'package:flutter/foundation.dart' show immutable, mapEquals;
@@ -80,6 +81,13 @@ class Sizes {
 @immutable
 class LettersOf extends TextScaler {
   const LettersOf(this.reader, this.sizes);
+
+  /// [scaler] with [sizes] under it. A screen that stands in another has its
+  /// own sizes, not the other's as well.
+  static TextScaler on(TextScaler scaler, Sizes sizes) {
+    final TextScaler reader = scaler is LettersOf ? scaler.reader : scaler;
+    return sizes.isSame ? reader : LettersOf(reader, sizes);
+  }
 
   final TextScaler reader;
   final Sizes sizes;
@@ -215,14 +223,22 @@ class AppStyle {
   ScreenStyle screen(String name) => screens[name] ?? ScreenStyle.asBuilt;
 
   static RemoteConfig? _of;
+  static String _said = '{}';
   static AppStyle _now = asBuilt;
 
-  /// The one in force. Read once for each document.
+  /// The one in force. Read once for each document, and the same one for as
+  /// long as the documents say the same: what is drawn from it is drawn again
+  /// when it changes, and only then.
   static AppStyle get now {
     final RemoteConfig config = Remote.config;
     if (!identical(config, _of)) {
       _of = config;
-      _now = read(config.part('style'));
+      final Map<String, Object?> raw = config.part('style');
+      final String said = jsonEncode(raw);
+      if (said != _said) {
+        _said = said;
+        _now = read(raw);
+      }
     }
     return _now;
   }

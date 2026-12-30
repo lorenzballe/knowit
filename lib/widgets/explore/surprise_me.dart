@@ -59,15 +59,12 @@ class _SurpriseMeState extends State<SurpriseMe> {
       child: Transform.rotate(
         angle: angle,
         child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: c,
-            borderRadius: BorderRadius.circular(22),
-          ),
+          decoration: BoxDecoration(color: c, borderRadius: rounded(22)),
         ),
       ),
     );
 
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: SizedBox(
         height: 264,
@@ -95,7 +92,7 @@ class _SurpriseMeState extends State<SurpriseMe> {
                           color: context.p.isDark
                               ? const Color(0xFF0E0E10)
                               : context.p.surfaceRaised,
-                          borderRadius: BorderRadius.circular(22),
+                          borderRadius: rounded(22),
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -113,7 +110,7 @@ class _SurpriseMeState extends State<SurpriseMe> {
                                 color: ink,
                               ),
                             ),
-                            const SizedBox(height: 18),
+                            const Gap(18),
                             FlatButton(
                               key: const ValueKey('surprise-me'),
                               label: l.surpriseMe,
@@ -137,7 +134,7 @@ class _SurpriseMeState extends State<SurpriseMe> {
                         padding: const EdgeInsets.all(18),
                         decoration: BoxDecoration(
                           color: card.color,
-                          borderRadius: BorderRadius.circular(22),
+                          borderRadius: rounded(22),
                           border: cardHairline(card.color, context.p.surface),
                           boxShadow: context.p.isDark
                               ? const [
@@ -154,7 +151,7 @@ class _SurpriseMeState extends State<SurpriseMe> {
                           children: [
                             CardHead(pill: card),
                             Expanded(
-                              child: Padding(
+                              child: Pad(
                                 padding: const EdgeInsets.only(
                                   top: 12,
                                   bottom: 12,
@@ -183,7 +180,7 @@ class _SurpriseMeState extends State<SurpriseMe> {
                                   ),
                                   onTap: () => widget.onOpen([card], card),
                                 ),
-                                const SizedBox(width: 8),
+                                const Gap.across(8),
                                 FlatButton(
                                   key: const ValueKey('surprise-again'),
                                   label: l.anotherOne,

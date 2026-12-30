@@ -2,14 +2,22 @@
 /// the scope a screen is under, and the pieces every screen is spaced with.
 library;
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 
 import '../remote/style.dart';
 
-/// What is said of the screen this is in, for whatever is drawn on it.
+/// What is said of the app and of the screen this is in, for whatever is
+/// drawn on it. One stands at the app's root, so that a document that changes
+/// the whole app's look reaches everything already on the screen.
 class Dress extends InheritedWidget {
-  const Dress({super.key, required this.style, required super.child});
+  const Dress({
+    super.key,
+    required this.app,
+    required this.style,
+    required super.child,
+  });
 
+  final AppStyle app;
   final ScreenStyle style;
 
   /// The style of the screen [context] is in; as built outside of one.
@@ -18,7 +26,8 @@ class Dress extends InheritedWidget {
       ScreenStyle.asBuilt;
 
   @override
-  bool updateShouldNotify(Dress old) => !identical(old.style, style);
+  bool updateShouldNotify(Dress old) =>
+      !identical(old.app, app) || !identical(old.style, style);
 }
 
 /// A screen, or a sheet, dressed by its [name]. `ScreenView` puts one round
@@ -34,16 +43,18 @@ class Dressed extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ScreenStyle style = AppStyle.now.screen(name);
+    // Told by the one above when the document changes.
+    context.dependOnInheritedWidgetOfExactType<Dress>();
+    final AppStyle app = AppStyle.now;
+    final ScreenStyle style = app.screen(name);
     final MediaQueryData media = MediaQuery.of(context);
     return Dress(
+      app: app,
       style: style,
       child: MediaQuery(
-        data: style.letters.isSame
-            ? media
-            : media.copyWith(
-                textScaler: LettersOf(media.textScaler, style.letters),
-              ),
+        data: media.copyWith(
+          textScaler: LettersOf.on(media.textScaler, style.letters),
+        ),
         child: child,
       ),
     );
@@ -114,3 +125,66 @@ class Pad extends StatelessWidget {
 /// Corners [size] round, as the server has them.
 BorderRadius rounded(double size) =>
     BorderRadius.circular(AppStyle.now.corners(size));
+
+/// A page that says which screen it is, by the name the server calls it
+/// (`style.screens`, docs/REMOTE.md): the name it is measured by too.
+abstract interface class NamedScreen {
+  String get screenName;
+}
+
+/// [page] dressed by its own name, all of it: what it reads of the palette
+/// and of its margins before it draws a thing included. Every page the app
+/// opens goes through here ([AstuteRoute], [AstuteRouteBuilder]).
+Widget dressedPage(Widget page) => page is NamedScreen
+    ? Dressed(name: (page as NamedScreen).screenName, child: page)
+    : page;
+
+/// [builder]'s sheet, or window, dressed by [name].
+WidgetBuilder dressed(String name, WidgetBuilder builder) =>
+    (context) => Dressed(
+      name: name,
+      child: Builder(builder: builder),
+    );
+
+/// The way every page is opened: the phone's own, with the page dressed.
+class AstuteRoute<T> extends MaterialPageRoute<T> {
+  AstuteRoute({
+    required super.builder,
+    super.settings,
+    super.requestFocus,
+    super.maintainState,
+    super.fullscreenDialog,
+    super.allowSnapshotting,
+    super.barrierDismissible,
+  });
+
+  @override
+  Widget buildContent(BuildContext context) =>
+      dressedPage(super.buildContent(context));
+}
+
+/// The same for a page that comes in its own way.
+class AstuteRouteBuilder<T> extends PageRouteBuilder<T> {
+  AstuteRouteBuilder({
+    required super.pageBuilder,
+    super.settings,
+    super.requestFocus,
+    super.transitionsBuilder,
+    super.transitionDuration,
+    super.reverseTransitionDuration,
+    super.opaque,
+    super.barrierDismissible,
+    super.barrierColor,
+    super.barrierLabel,
+    super.maintainState,
+    super.fullscreenDialog,
+    super.allowSnapshotting,
+  });
+
+  @override
+  Widget buildPage(
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+  ) => dressedPage(super.buildPage(context, animation, secondaryAnimation));
+}

@@ -84,7 +84,7 @@ class WeekBooks extends StatelessWidget {
     return DecoratedBox(
       key: const ValueKey('week-books'),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: rounded(24),
         // Lit from over its top edge, as the roads are from their sky.
         gradient: RadialGradient(
           center: const Alignment(0, -1.4),
@@ -93,7 +93,7 @@ class WeekBooks extends StatelessWidget {
           stops: const [0, 0.52, 1],
         ),
       ),
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.fromLTRB(_side, 17, _side, 17),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -122,7 +122,7 @@ class WeekBooks extends StatelessWidget {
                     wholeWords: true,
                   ),
                 ),
-                Padding(
+                Pad(
                   padding: const EdgeInsets.only(bottom: 2),
                   child: Text(
                     l.booksNewMonday,
@@ -135,7 +135,7 @@ class WeekBooks extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 15),
+            const Gap(15),
             LayoutBuilder(
               builder: (context, box) {
                 final double width =
@@ -229,7 +229,7 @@ class _Free extends StatelessWidget {
                     ),
                 ],
               ),
-              const SizedBox(height: 10),
+              const Gap(10),
               // The bars in the place of the minutes, at their height: the
               // panel is as tall whatever has been read.
               if (read > 0 && read < of)

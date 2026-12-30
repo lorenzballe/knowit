@@ -86,7 +86,7 @@ class NewsBlock extends ExploreBlock with SectionLayout {
               mainAxisSize: MainAxisSize.min,
               children: [
                 date,
-                const SizedBox(width: 6),
+                const Gap.across(6),
                 ShelfLink(
                   key: const ValueKey('news-all-of-today'),
                   label: context.l10n.newsSeeAll,

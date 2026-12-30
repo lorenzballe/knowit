@@ -5,6 +5,8 @@ library;
 
 import 'package:flutter/material.dart';
 
+import 'dress.dart' show Pad, rounded;
+
 class ColourPanel extends StatelessWidget {
   const ColourPanel({
     super.key,
@@ -28,10 +30,10 @@ class ColourPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(radius),
+    borderRadius: rounded(radius),
     child: CustomPaint(
       painter: _RingsPainter(colour, light, reach),
-      child: Padding(padding: padding, child: child),
+      child: Pad(padding: padding, child: child),
     ),
   );
 }

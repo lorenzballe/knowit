@@ -413,7 +413,7 @@ class BackHeaderPage extends StatelessWidget {
     return QuickReturn(
       clip: false,
       edgeAtRest: edgeAtRest,
-      header: Padding(
+      header: Pad(
         padding: EdgeInsets.fromLTRB(side, top + gap, side, 0),
         child: SizedBox(height: height, child: header),
       ),

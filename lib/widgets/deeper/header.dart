@@ -66,7 +66,7 @@ class DeeperHeader extends StatelessWidget {
     final double size = (width / 13.2).clamp(25.0, 32.0);
     final String subject = l.subjectOf(pill.topic);
 
-    final Widget words = Padding(
+    final Widget words = Pad(
       padding: EdgeInsets.fromLTRB(24, 12, 24, 34 + overlap),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -77,11 +77,11 @@ class DeeperHeader extends StatelessWidget {
               height: 5,
               decoration: BoxDecoration(
                 color: ink.withValues(alpha: 0.28),
-                borderRadius: BorderRadius.circular(9),
+                borderRadius: rounded(9),
               ),
             ),
           ),
-          const SizedBox(height: 22),
+          const Gap(22),
           _Rise(
             animation: entrance,
             from: 0.02,
@@ -96,7 +96,7 @@ class DeeperHeader extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     CardMark(pill: pill, size: 18, ink: ink),
-                    const SizedBox(width: 9),
+                    const Gap.across(9),
                     Flexible(
                       child: Text(
                         subject.toUpperCase(),
@@ -127,7 +127,7 @@ class DeeperHeader extends StatelessWidget {
                           ),
                           decoration: BoxDecoration(
                             color: ink,
-                            borderRadius: BorderRadius.circular(99),
+                            borderRadius: rounded(99),
                           ),
                           child: Text(
                             l.deeperTitle.toUpperCase(),
@@ -144,7 +144,7 @@ class DeeperHeader extends StatelessWidget {
                       ),
                     ),
                     if (sourceFoot == SourceFoot.pill) ...[
-                      const SizedBox(width: 1),
+                      const Gap.across(1),
                       ReportFlag(
                         key: const ValueKey('deeper-report-flag'),
                         pill: pill,
@@ -156,7 +156,7 @@ class DeeperHeader extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 18),
+          const Gap(18),
           _Rise(
             animation: entrance,
             from: 0.06,

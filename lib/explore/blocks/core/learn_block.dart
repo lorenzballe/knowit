@@ -104,7 +104,7 @@ class LearnBlock extends ExploreBlock with SectionLayout {
 
     final List<Widget> rows = [];
     void gap() {
-      if (rows.isNotEmpty) rows.add(const SizedBox(height: 26));
+      if (rows.isNotEmpty) rows.add(const Gap(26));
     }
 
     final bool wide =
@@ -304,7 +304,7 @@ class _CourseAlone extends StatelessWidget {
   static const double _least = 100;
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) => Pad(
     padding: const EdgeInsets.symmetric(horizontal: 20),
     child: LayoutBuilder(
       builder: (context, room) =>
@@ -353,7 +353,7 @@ class _CourseAlone extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    const Gap(10),
                     Text(
                       context.l10n.learnCourseDuration(
                         course.lessons.length,
@@ -487,7 +487,7 @@ class _FormatHead extends StatelessWidget {
     // Set as every shelf's head (ShelfFrame): the name, the way to all of
     // them level with it, the line under both. How long a book takes is
     // in its line and on each cover, so the head carries no chip of its own.
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -510,12 +510,12 @@ class _FormatHead extends StatelessWidget {
                 ),
               ),
               if (onAll != null) ...[
-                const SizedBox(width: 12),
+                const Gap.across(12),
                 ShelfLink(label: context.l10n.learnSeeAll, onTap: onAll!),
               ],
             ],
           ),
-          const SizedBox(height: 4),
+          const Gap(4),
           Text(
             line,
             style: AppText.body(
@@ -550,13 +550,13 @@ class GlassChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(99),
+      borderRadius: rounded(99),
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(99),
+            borderRadius: rounded(99),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
@@ -577,7 +577,7 @@ class GlassChip extends StatelessWidget {
             children: [
               if (icon != null) ...[
                 Icon(icon, size: 11, color: ink.withValues(alpha: 0.85)),
-                const SizedBox(width: 4),
+                const Gap.across(4),
               ],
               Flexible(
                 child: Text(
@@ -848,7 +848,7 @@ class LearnBookCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               BookCover(book: book, width: width, listenMark: heard),
-              const SizedBox(height: 8),
+              const Gap(8),
               ExcludeSemantics(
                 child: Text(
                   book.book.title,
@@ -862,7 +862,7 @@ class LearnBookCard extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 2),
+              const Gap(2),
               ExcludeSemantics(
                 child: Text(
                   book.book.author,
@@ -873,7 +873,7 @@ class LearnBookCard extends StatelessWidget {
               ),
               // Under it, never over the cover's own words.
               if (summary) ...[
-                const SizedBox(height: 3),
+                const Gap(3),
                 ExcludeSemantics(
                   child: Row(
                     children: [
@@ -989,7 +989,7 @@ class _MiniCoursesScreenState extends State<MiniCoursesScreen> {
                     color: p.ink,
                   ),
                 ),
-                const SizedBox(height: 14),
+                const Gap(14),
                 if (subjects.length > 1 &&
                     every.length >= kCoursesFilters.value)
                   SubjectChips(
@@ -1016,7 +1016,7 @@ class _MiniCoursesScreenState extends State<MiniCoursesScreen> {
                   itemBuilder: (context, at) {
                     if (at < head.length) return head[at];
                     final int first = (at - head.length) * across;
-                    return Padding(
+                    return Pad(
                       padding: EdgeInsets.only(bottom: wide ? gap : gap + 6),
                       child: SizedBox(
                         height: wide

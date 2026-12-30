@@ -78,7 +78,7 @@ class _PillListScreenState extends State<PillListScreen> {
         })) {
       tall += 14;
     }
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(bottom: _gap),
       child: Row(
         children: [
@@ -133,7 +133,7 @@ class _PillListScreenState extends State<PillListScreen> {
               itemCount: (_pills.length + 1) ~/ 2 + 1,
               itemBuilder: (context, i) {
                 if (i == 0) {
-                  return Padding(
+                  return Pad(
                     padding: const EdgeInsets.only(bottom: 20),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -152,7 +152,7 @@ class _PillListScreenState extends State<PillListScreen> {
                           ),
                         ),
                         if (widget.line case final String line) ...[
-                          const SizedBox(height: 8),
+                          const Gap(8),
                           Text(
                             line,
                             style: AppText.body(

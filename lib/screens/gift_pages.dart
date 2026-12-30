@@ -99,7 +99,7 @@ class _GiftScreenState extends State<GiftScreen> {
           // With no list under it, the room is the headline's.
           size: short ? 32 : (hand ? 41 : 36),
         ),
-        Padding(
+        Pad(
           padding: EdgeInsets.only(top: short ? 6 : (hand ? 10 : 8)),
           child: Text(
             l.giftLine,
@@ -124,7 +124,7 @@ class _GiftScreenState extends State<GiftScreen> {
             _ShowPoints(points: perks, short: true)
           else
             _FeatureList(features: perks),
-          SizedBox(height: short ? 16 : 22),
+          Gap(short ? 16 : 22),
         ],
         _GiftDays(
           key: const ValueKey('gift-days'),
@@ -134,16 +134,11 @@ class _GiftScreenState extends State<GiftScreen> {
         ),
       ],
     );
-    final Widget plain = Padding(
+    final Widget plain = Pad(
       padding: const EdgeInsets.only(bottom: 22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SizedBox(height: short ? 8 : 14),
-          words,
-          SizedBox(height: short ? 16 : 22),
-          given,
-        ],
+        children: [Gap(short ? 8 : 14), words, Gap(short ? 16 : 22), given],
       ),
     );
     final double across = MediaQuery.sizeOf(context).width;
@@ -157,7 +152,7 @@ class _GiftScreenState extends State<GiftScreen> {
         height: room,
         child: shows
             // Air over the hand and over the button.
-            ? Padding(
+            ? Pad(
                 padding: const EdgeInsets.only(top: 8, bottom: 18),
                 child: _FirstFold(
                   height: math.max(0, room - 26),
@@ -201,7 +196,7 @@ class _GiftScreenState extends State<GiftScreen> {
             child: _Lights(),
           ),
           SafeArea(
-            child: Padding(
+            child: Pad(
               padding: EdgeInsets.fromLTRB(22, 6, 22, homeBar > 0 ? 0 : 16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -219,7 +214,7 @@ class _GiftScreenState extends State<GiftScreen> {
                       ),
                     ),
                   ),
-                  SizedBox(height: short ? 8 : 12),
+                  Gap(short ? 8 : 12),
                   ChunkyButton(
                     key: const ValueKey('gift-start'),
                     label: l.giftStart,
@@ -242,7 +237,7 @@ class _GiftScreenState extends State<GiftScreen> {
                     ],
                     onPressed: _leave,
                   ),
-                  SizedBox(height: short ? 10 : 14),
+                  Gap(short ? 10 : 14),
                 ],
               ),
             ),
@@ -394,7 +389,7 @@ class _GiftHandState extends State<_GiftHand>
             key: ValueKey('gift-day-$i'),
             decoration: BoxDecoration(
               color: hue,
-              borderRadius: BorderRadius.circular(tall * 0.098),
+              borderRadius: rounded(tall * 0.098),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.26),
@@ -487,7 +482,7 @@ class _PlusBadge extends StatelessWidget {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: p.inverse,
-        borderRadius: BorderRadius.circular(99),
+        borderRadius: rounded(99),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: dark ? 0.4 : 0.12),
@@ -568,7 +563,7 @@ class _GiftDays extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 16, 18, 16),
       decoration: BoxDecoration(
         color: p.surfaceRaised,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: rounded(24),
         border: Border.all(color: p.ink.withValues(alpha: 0.09), width: 1.5),
       ),
       child: Column(
@@ -794,7 +789,7 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
       ai ? l.giftLossAsk : l.giftLossMisses,
     ];
 
-    final Widget body = Padding(
+    final Widget body = Pad(
       padding: EdgeInsets.only(bottom: short ? 12 : 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -816,7 +811,7 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
               color: p.inkMuted,
             ),
           ),
-          SizedBox(height: short ? 4 : 8),
+          Gap(short ? 4 : 8),
           Semantics(
             header: true,
             child: FitText(
@@ -863,9 +858,9 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
               color: p.inkMuted,
             ),
           ),
-          SizedBox(height: short ? 8 : 12),
+          Gap(short ? 8 : 12),
           for (final (int i, String line) in lost.indexed)
-            Padding(
+            Pad(
               padding: EdgeInsets.only(
                 top: i == 0
                     ? 0
@@ -907,7 +902,7 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
     );
 
     final List<Widget> foot = [
-      SizedBox(height: short ? 8 : 12),
+      Gap(short ? 8 : 12),
       ChunkyButton(
         key: const ValueKey('gift-end-keep'),
         label: l.giftKeep,
@@ -928,14 +923,14 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
         ],
         onPressed: _keep,
       ),
-      SizedBox(height: short ? 8 : 10),
+      Gap(short ? 8 : 10),
       // The free plan, quiet words under the button, as on every sheet.
       SheetSecondary(
         key: const ValueKey('gift-end-free'),
         label: l.trialOfferFree,
         onTap: () => _leave('free'),
       ),
-      SizedBox(height: short ? 10 : 14),
+      Gap(short ? 10 : 14),
     ];
 
     return ScreenView(
@@ -944,7 +939,7 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
         key: const ValueKey('gift-end'),
         backgroundColor: p.surface,
         body: SafeArea(
-          child: Padding(
+          child: Pad(
             padding: EdgeInsets.fromLTRB(24, 6, 24, homeBar > 0 ? 0 : 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1067,7 +1062,7 @@ class _GiftFigures extends StatelessWidget {
                     ),
                   ),
                   if (i + 1 < figures.length) ...[
-                    const SizedBox(width: 16),
+                    const Gap.across(16),
                     Expanded(
                       child: _OfferFigureCell(
                         figure: figures[i + 1],

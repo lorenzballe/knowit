@@ -275,7 +275,7 @@ class _HeadTileState extends State<HeadTile> {
       box = Row(
         children: [
           Container(width: 2, height: 20, color: p.ink),
-          const SizedBox(width: 8),
+          const Gap.across(8),
           Flexible(
             child: FittedBox(
               fit: BoxFit.scaleDown,
@@ -287,7 +287,7 @@ class _HeadTileState extends State<HeadTile> {
               ),
             ),
           ),
-          const SizedBox(width: 8),
+          const Gap.across(8),
           Expanded(
             child: Align(
               alignment: Alignment.centerRight,
@@ -327,7 +327,7 @@ class _HeadTileState extends State<HeadTile> {
               trailing: widget.read ? ReadMark(pill: p) : null,
             ),
             Expanded(
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.only(top: 10, bottom: 10),
                 child: CardQuestion(
                   text: p.question,
@@ -338,7 +338,7 @@ class _HeadTileState extends State<HeadTile> {
               ),
             ),
             if (answer != null)
-              Padding(
+              Pad(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Text(
                   p.challenge.accepts(answer)
@@ -366,7 +366,7 @@ class _HeadTileState extends State<HeadTile> {
                   alignment: Alignment.centerLeft,
                   decoration: BoxDecoration(
                     color: answer != null ? fillOn(p) : null,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: rounded(12),
                     border: Border.all(
                       color: answer != null ? Colors.transparent : edge,
                       width: 2,
@@ -557,7 +557,7 @@ class SeenBlock extends ExploreBlock {
                 trailing: host.isRead(p) ? ReadMark(pill: p) : null,
               ),
               Expanded(
-                child: Padding(
+                child: Pad(
                   padding: const EdgeInsets.only(top: 10, bottom: 10),
                   child: CardQuestion(
                     text: p.question,
@@ -727,7 +727,7 @@ class MechanismBlock extends ExploreBlock {
           clipBehavior: Clip.antiAlias,
           child: CustomPaint(
             painter: _GraphPaper(shade(p.color, 0.86)),
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -737,7 +737,7 @@ class MechanismBlock extends ExploreBlock {
                     trailing: host.isRead(p) ? ReadMark(pill: p) : null,
                   ),
                   Expanded(
-                    child: Padding(
+                    child: Pad(
                       padding: const EdgeInsets.only(top: 10, bottom: 10),
                       child: CardQuestion(
                         text: p.question,
@@ -755,7 +755,7 @@ class MechanismBlock extends ExploreBlock {
                         color: p.ink,
                         stroke: 2,
                       ),
-                      const SizedBox(width: 7),
+                      const Gap.across(7),
                       Flexible(
                         child: Text(
                           upper(context, l.purposeMechanism),
@@ -857,12 +857,12 @@ class CuriousBlock extends ExploreBlock {
                 children: [
                   CardMark(pill: p, size: 15, ink: p.ink),
                   if (host.isRead(p)) ...[
-                    const SizedBox(width: 6),
+                    const Gap.across(6),
                     ReadMark(pill: p),
                   ],
                 ],
               ),
-              const SizedBox(height: 9),
+              const Gap(9),
               Expanded(
                 // A circle's lines are centred, so the question is set to
                 // the space with its lines centred too.
@@ -962,7 +962,7 @@ class MovingBlock extends ExploreBlock {
                 trailing: host.isRead(p) ? ReadMark(pill: p) : null,
               ),
               Expanded(
-                child: Padding(
+                child: Pad(
                   padding: const EdgeInsets.only(top: 10),
                   child: CardQuestion(
                     text: p.question,
@@ -975,7 +975,7 @@ class MovingBlock extends ExploreBlock {
               // When it was last brought up to date, or how soon it may
               // change: said once, quietly, at the foot, as a card says
               // where it is from. The shelf's name already says the rest.
-              Padding(
+              Pad(
                 padding: const EdgeInsets.only(top: 8),
                 child: Row(
                   children: [
@@ -984,7 +984,7 @@ class MovingBlock extends ExploreBlock {
                       size: 14,
                       color: p.ink.withValues(alpha: 0.72),
                     ),
-                    const SizedBox(width: 6),
+                    const Gap.across(6),
                     Expanded(
                       child: Text(
                         band(p),

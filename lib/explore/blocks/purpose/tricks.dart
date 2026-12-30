@@ -165,7 +165,7 @@ class HeadlineTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Container(height: 2, color: p.ink),
-                  const SizedBox(height: 3),
+                  const Gap(3),
                   Container(height: 1, color: p.ink),
                 ],
               ),
@@ -182,10 +182,10 @@ class HeadlineTile extends StatelessWidget {
                     style: label,
                   ),
                   if (read) ...[
-                    const SizedBox(width: 6),
+                    const Gap.across(6),
                     ReadMark(pill: p, size: 11),
                   ],
-                  const SizedBox(width: 8),
+                  const Gap.across(8),
                   Expanded(
                     child: Text(
                       upper(context, context.l10n.subjectOf(p.topic)),
@@ -199,7 +199,7 @@ class HeadlineTile extends StatelessWidget {
               ),
             ),
             Expanded(
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.only(top: 12),
                 child: CardQuestion(
                   text: p.question,
@@ -332,16 +332,13 @@ class FigureTile extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
-                Padding(
+                const Gap.across(8),
+                Pad(
                   padding: const EdgeInsets.only(top: 2),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      if (read) ...[
-                        ReadMark(pill: p),
-                        const SizedBox(width: 5),
-                      ],
+                      if (read) ...[ReadMark(pill: p), const Gap.across(5)],
                       Semantics(
                         label: context.l10n.subjectOf(p.topic),
                         child: SubjectIcon(
@@ -356,7 +353,7 @@ class FigureTile extends StatelessWidget {
                 ),
               ],
             ),
-            Padding(
+            Pad(
               padding: const EdgeInsets.only(top: 9),
               child: Text(
                 upper(context, context.l10n.purposeOutOfWhat),
@@ -370,7 +367,7 @@ class FigureTile extends StatelessWidget {
               ),
             ),
             Expanded(
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.only(top: 14),
                 child: CardQuestion(
                   text: p.question,
@@ -513,7 +510,7 @@ class TagTile extends StatelessWidget {
                   ),
                 ),
               ),
-              Padding(
+              Pad(
                 padding: const EdgeInsets.fromLTRB(46, 16, 18, 16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -523,7 +520,7 @@ class TagTile extends StatelessWidget {
                       trailing: read ? ReadMark(pill: p) : null,
                     ),
                     Expanded(
-                      child: Padding(
+                      child: Pad(
                         padding: const EdgeInsets.only(top: 10),
                         child: CardQuestion(
                           text: p.question,
@@ -678,7 +675,7 @@ class BubbleTile extends StatelessWidget {
           colour: p.color,
           ground: context.p.surface,
         ),
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.only(bottom: ArgumentBlock.tail),
           child: Container(
             width: size.width,
@@ -692,7 +689,7 @@ class BubbleTile extends StatelessWidget {
                   trailing: read ? ReadMark(pill: p) : null,
                 ),
                 Expanded(
-                  child: Padding(
+                  child: Pad(
                     padding: const EdgeInsets.only(top: 10),
                     child: CardQuestion(
                       text: p.question,
@@ -809,7 +806,7 @@ class KeepBox extends StatelessWidget {
           Row(
             children: [
               PurposeGlyph(Glyphs.bulb, size: 15, color: ink, stroke: 2),
-              const SizedBox(width: 7),
+              const Gap.across(7),
               Expanded(
                 child: Text(
                   upper(context, context.l10n.barMoveCaps),
@@ -824,7 +821,7 @@ class KeepBox extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           Text(
             heading,
             style: AppText.display(
@@ -835,7 +832,7 @@ class KeepBox extends StatelessWidget {
               color: ink,
             ),
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           for (int i = 0; i < items.length; i++)
             Container(
               padding: EdgeInsets.only(
@@ -870,7 +867,7 @@ class KeepBox extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const Gap.across(12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -886,7 +883,7 @@ class KeepBox extends StatelessWidget {
                           ),
                         ),
                         if (items[i].$2.isNotEmpty) ...[
-                          const SizedBox(height: 4),
+                          const Gap(4),
                           Text(
                             items[i].$2,
                             style: AppText.body(

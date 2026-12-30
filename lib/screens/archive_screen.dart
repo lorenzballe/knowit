@@ -183,7 +183,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
+              Pad(
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -206,7 +206,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                       },
                       onChanged: (v) => setState(() => _query = v),
                     ),
-                    const SizedBox(height: 5),
+                    const Gap(5),
                     Text(
                       asking
                           ? context.l10n.results(results.length)
@@ -217,7 +217,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                         color: context.p.ink.withValues(alpha: 0.42),
                       ),
                     ),
-                    const SizedBox(height: 14),
+                    const Gap(14),
                     // Only the subjects of cards the reader has seen: a
                     // chip that opens nothing is a chip to be let down by.
                     TopicFilterRow(
@@ -234,7 +234,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                       },
                       keyPrefix: 'archive-filter',
                     ),
-                    const SizedBox(height: 14),
+                    const Gap(14),
                   ],
                 ),
               ),
@@ -277,7 +277,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                           padding: const EdgeInsets.fromLTRB(20, 10, 20, 28),
                           children: [
                             for (final day in _days)
-                              Padding(
+                              Pad(
                                 padding: const EdgeInsets.only(bottom: 8),
                                 child: _Day(
                                   day: day,
@@ -356,7 +356,7 @@ class _Head extends StatelessWidget {
     return Row(
       children: [
         BackCircle(onPressed: onBack),
-        const SizedBox(width: 12),
+        const Gap.across(12),
         if (searching) ...[
           Expanded(
             child: Container(
@@ -364,7 +364,7 @@ class _Head extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 13),
               decoration: BoxDecoration(
                 color: context.p.ink.withValues(alpha: 0.07),
-                borderRadius: BorderRadius.circular(13),
+                borderRadius: rounded(13),
               ),
               child: Row(
                 children: [
@@ -373,7 +373,7 @@ class _Head extends StatelessWidget {
                     size: 16,
                     color: context.p.ink.withValues(alpha: 0.6),
                   ),
-                  const SizedBox(width: 9),
+                  const Gap.across(9),
                   Expanded(
                     child: TextField(
                       controller: controller,
@@ -402,7 +402,7 @@ class _Head extends StatelessWidget {
           GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: onCloseSearch,
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsets.only(left: 12),
               child: Text(
                 context.l10n.cancel,
@@ -441,7 +441,7 @@ class _Head extends StatelessWidget {
                 height: 38,
                 decoration: BoxDecoration(
                   color: context.p.ink.withValues(alpha: 0.07),
-                  borderRadius: BorderRadius.circular(13),
+                  borderRadius: rounded(13),
                 ),
                 alignment: Alignment.center,
                 child: Icon(
@@ -496,7 +496,7 @@ class _Day extends StatelessWidget {
         color: open
             ? context.p.ink.withValues(alpha: 0.06)
             : Colors.transparent,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: rounded(18),
       ),
       child: Column(
         children: [
@@ -506,7 +506,7 @@ class _Day extends StatelessWidget {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: onToggle,
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.fromLTRB(15, 14, 15, 14),
                 child: Row(
                   children: [
@@ -528,7 +528,7 @@ class _Day extends StatelessWidget {
                     // glance: five marks on their colours, in the order the
                     // cards came.
                     for (final pill in cards.take(5))
-                      Padding(
+                      Pad(
                         padding: const EdgeInsets.only(left: 3),
                         child: SubjectBadge(
                           subject: pill.topic,
@@ -556,12 +556,12 @@ class _Day extends StatelessWidget {
             ),
           ),
           if (open)
-            Padding(
+            Pad(
               padding: const EdgeInsets.fromLTRB(15, 0, 15, 14),
               child: Column(
                 children: [
                   for (final pill in cards)
-                    Padding(
+                    Pad(
                       padding: EdgeInsets.only(
                         bottom: pill == cards.last ? 0 : 7,
                       ),
@@ -597,14 +597,14 @@ class _DayCard extends StatelessWidget {
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
           color: context.p.panel(0.05),
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: rounded(14),
         ),
         child: Row(
           children: [
             // As tall as the question's two lines and its subject: a day
             // opened is no longer than it was when its cards were bars.
             _Small(pill: pill, height: 54),
-            const SizedBox(width: 12),
+            const Gap.across(12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -622,7 +622,7 @@ class _DayCard extends StatelessWidget {
                       color: context.p.ink.withValues(alpha: 0.92),
                     ),
                   ),
-                  const SizedBox(height: 5),
+                  const Gap(5),
                   Text(
                     context.l10n.subjectOf(pill.topic),
                     style: AppText.body(
@@ -679,7 +679,7 @@ class _Small extends StatelessWidget {
           ringWidth: 1,
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(7),
+          borderRadius: rounded(7),
           child: pictured
               ? CardThumb(pill: pill, side: CardSide.back, fallback: plain)
               : plain,
@@ -713,7 +713,7 @@ class _ResultRow extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _Small(pill: pill, height: 58),
-            const SizedBox(width: 13),
+            const Gap.across(13),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -727,7 +727,7 @@ class _ResultRow extends StatelessWidget {
                       color: context.p.ink,
                     ),
                   ),
-                  const SizedBox(height: 6),
+                  const Gap(6),
                   Text(
                     // As the card's back says it: a video by its channel,
                     // not a title that runs to a sentence.
@@ -738,7 +738,7 @@ class _ResultRow extends StatelessWidget {
               ),
             ),
             if (saved)
-              Padding(
+              Pad(
                 padding: const EdgeInsets.only(left: 10, top: 3),
                 child: Icon(
                   Icons.favorite_rounded,
@@ -760,7 +760,7 @@ class _NoResults extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.symmetric(horizontal: 40),
         child: Text(
           query.isEmpty
@@ -796,12 +796,12 @@ class _LockedDays extends StatelessWidget {
           // Filled like the day above it rather than outlined.
           decoration: BoxDecoration(
             color: context.p.surfaceRaised,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: rounded(18),
           ),
           child: Row(
             children: [
               Icon(Icons.lock_rounded, size: 15, color: context.p.inkFaint),
-              const SizedBox(width: 10),
+              const Gap.across(10),
               Expanded(
                 child: Text(
                   context.l10n.archiveBeforeThisWeek,

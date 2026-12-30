@@ -117,7 +117,7 @@ class NewsStoryPage extends StatelessWidget {
           Positioned.fill(
             child: QuickReturn(
               clip: false,
-              header: Padding(
+              header: Pad(
                 padding: EdgeInsets.fromLTRB(14, safe.top + 6, 14, 0),
                 child: Row(
                   children: [
@@ -143,7 +143,7 @@ class NewsStoryPage extends StatelessWidget {
                   child: Center(
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 620),
-                      child: Padding(
+                      child: Pad(
                         padding: const EdgeInsets.symmetric(horizontal: 22),
                         child: _Story(
                           pill: pill,
@@ -223,7 +223,7 @@ class _Bar extends StatelessWidget {
                     color: dark
                         ? Color.lerp(p.surface, p.ink, 0.16)
                         : Color.lerp(p.surface, Colors.white, 0.85),
-                    borderRadius: BorderRadius.circular(25),
+                    borderRadius: rounded(25),
                     boxShadow: lift(0.1),
                   ),
                   child: Icon(
@@ -235,9 +235,9 @@ class _Bar extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 10),
+          const Gap.across(10),
         ] else
-          const SizedBox(width: 66),
+          const Gap.across(66),
         Flexible(
           child: Semantics(
             button: true,
@@ -255,14 +255,14 @@ class _Bar extends StatelessWidget {
                   padding: const EdgeInsets.fromLTRB(18, 0, 22, 0),
                   decoration: BoxDecoration(
                     color: p.inverse,
-                    borderRadius: BorderRadius.circular(25),
+                    borderRadius: rounded(25),
                     boxShadow: lift(0.14),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       NewsListenMark(id: pill.id, size: 22, color: p.onInverse),
-                      const SizedBox(width: 6),
+                      const Gap.across(6),
                       Flexible(
                         child: Text(
                           '${l.newsListen}  ·  ${l.newsMinutes(newsMinutes([pill]))}',
@@ -283,7 +283,7 @@ class _Bar extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(width: 10),
+        const Gap.across(10),
         Semantics(
           button: true,
           label: l.share,
@@ -310,7 +310,7 @@ class _Bar extends StatelessWidget {
                   color: dark
                       ? Color.lerp(p.surface, p.ink, 0.16)
                       : Color.lerp(p.surface, Colors.white, 0.85),
-                  borderRadius: BorderRadius.circular(25),
+                  borderRadius: rounded(25),
                   boxShadow: lift(0.1),
                 ),
                 child: Icon(Icons.ios_share_rounded, size: 20, color: p.ink),
@@ -368,7 +368,7 @@ class _StoryState extends State<_Story> {
       children: [
         NewsStoryPicture(pill: pill),
         NewsEyebrow(pill: pill, size: 12, outlets: true),
-        const SizedBox(height: 14),
+        const Gap(14),
         Text(
           s.headline,
           style: AppText.display(
@@ -379,7 +379,7 @@ class _StoryState extends State<_Story> {
             color: p.ink,
           ),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         Text(
           summary,
           style: AppText.body(
@@ -388,9 +388,9 @@ class _StoryState extends State<_Story> {
             color: p.ink.withValues(alpha: 0.74),
           ),
         ),
-        const SizedBox(height: 22),
+        const Gap(22),
         _Segments(tabs: tabs, at: tab, onPick: (t) => setState(() => _tab = t)),
-        const SizedBox(height: 8),
+        const Gap(8),
         AnimatedSize(
           duration: const Duration(milliseconds: 220),
           curve: Curves.easeOutCubic,
@@ -408,7 +408,7 @@ class _StoryState extends State<_Story> {
         if (s.context.isNotEmpty) ...[
           const _Gap(),
           _Label(l.newsHowWeGotHere),
-          const SizedBox(height: 14),
+          const Gap(14),
           _Timeline(steps: s.context, color: desk.mark(context)),
         ],
         const _Gap(),
@@ -433,7 +433,7 @@ class _StoryState extends State<_Story> {
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const Gap(12),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -449,13 +449,13 @@ class _StoryState extends State<_Story> {
             ],
           ),
         ],
-        const SizedBox(height: 18),
+        const Gap(18),
         Text(
           l.newsMadeFrom,
           style: AppText.body(size: 12.5, height: 1.45, color: p.inkFaint),
         ),
         if (widget.onMoreLess case final ValueChanged<bool> answer) ...[
-          const SizedBox(height: 26),
+          const Gap(26),
           _MoreLess(onPick: answer),
         ],
       ],
@@ -514,19 +514,19 @@ class _Overview extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (figure) ...[
-          const SizedBox(height: 18),
+          const Gap(18),
           _Figure(panel: lead, color: desk.mark(context)),
         ],
         if (s.points.isNotEmpty) ...[
           const _Gap(),
           _Label(l.newsKeyPoints),
-          const SizedBox(height: 12),
+          const Gap(12),
           for (final String point in s.points)
             _Point(text: point, color: desk.mark(context), style: body),
         ],
         const _Gap(),
         _Label(l.newsBehind),
-        const SizedBox(height: 12),
+        const Gap(12),
         Text(
           pill.question,
           style: AppText.display(
@@ -537,14 +537,14 @@ class _Overview extends StatelessWidget {
             color: p.ink,
           ),
         ),
-        const SizedBox(height: 12),
+        const Gap(12),
         Text(pill.answer, style: body),
         // The step's name is the page's own, in the reader's language like
         // every other on it: the story's words name it in English.
         if (s.then case final NewsThen then) ...[
           const _Gap(),
           _Label(l.newsHappenedBefore),
-          const SizedBox(height: 12),
+          const Gap(12),
           _Then(then: then, color: desk.mark(context)),
         ] else if (meaning != null) ...[
           const _Gap(),
@@ -553,7 +553,7 @@ class _Overview extends StatelessWidget {
                 ? l.newsMeansForYou
                 : l.newsMeans,
           ),
-          const SizedBox(height: 10),
+          const Gap(10),
           Text(meaning.text, style: body),
         ],
       ],
@@ -572,7 +572,7 @@ class _Simply extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final NewsScene s = pill.scene! as NewsScene;
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(top: 26),
       child: Text(
         s.simply.isNotEmpty ? s.simply : pill.answer,
@@ -601,7 +601,7 @@ class _Sides extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
       decoration: BoxDecoration(
         color: p.surfaceRaised,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: rounded(16),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -615,7 +615,7 @@ class _Sides extends StatelessWidget {
               color: p.ink,
             ),
           ),
-          const SizedBox(height: 6),
+          const Gap(6),
           Text(
             side.view,
             style: AppText.body(
@@ -627,14 +627,14 @@ class _Sides extends StatelessWidget {
         ],
       ),
     );
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(top: 22),
       child: IntrinsicHeight(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(child: side(sides[0])),
-            const SizedBox(width: 10),
+            const Gap.across(10),
             Expanded(child: side(sides[1])),
           ],
         ),
@@ -690,7 +690,7 @@ class _Timeline extends StatelessWidget {
                           height: 8,
                           child: Container(width: 1, color: p.lineStrong),
                         ),
-                      Padding(
+                      Pad(
                         padding: const EdgeInsets.only(top: 4),
                         child: Container(
                           width: 9,
@@ -705,9 +705,9 @@ class _Timeline extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(width: 8),
+                const Gap.across(8),
                 Expanded(
-                  child: Padding(
+                  child: Pad(
                     padding: const EdgeInsets.only(bottom: 16),
                     child: Text(
                       step.text,
@@ -749,7 +749,7 @@ class _SourceChip extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           decoration: BoxDecoration(
             color: p.surfaceRaised,
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: rounded(10),
             border: Border.all(color: p.line),
           ),
           child: Text(
@@ -800,7 +800,7 @@ class _MoreLessState extends State<_MoreLess> {
           height: 34,
           padding: const EdgeInsets.symmetric(horizontal: 14),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(17),
+            borderRadius: rounded(17),
             border: Border.all(color: _picked == more ? p.inkMuted : p.line),
           ),
           child: Row(
@@ -811,7 +811,7 @@ class _MoreLessState extends State<_MoreLess> {
                 size: 15,
                 color: p.inkMuted,
               ),
-              const SizedBox(width: 5),
+              const Gap.across(5),
               Flexible(
                 child: Text(
                   more ? l.moreLikeThis : l.lessLikeThis,
@@ -831,12 +831,12 @@ class _MoreLessState extends State<_MoreLess> {
           l.newsMoreLikeThis,
           style: AppText.body(size: 12.5, color: p.inkFaint),
         ),
-        const SizedBox(height: 10),
+        const Gap(10),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Flexible(child: button(false)),
-            const SizedBox(width: 10),
+            const Gap.across(10),
             Flexible(child: button(true)),
           ],
         ),
@@ -850,7 +850,7 @@ class _Gap extends StatelessWidget {
   const _Gap();
 
   @override
-  Widget build(BuildContext context) => const SizedBox(height: 34);
+  Widget build(BuildContext context) => const Gap(34);
 }
 
 /// A part's name, in small capitals.
@@ -899,7 +899,7 @@ class _Figure extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 10),
+        const Gap(10),
         Text(
           what,
           style: AppText.body(
@@ -924,7 +924,7 @@ class _Point extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final double line = (style.fontSize ?? 16) * (style.height ?? 1.5);
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -971,7 +971,7 @@ class _Then extends StatelessWidget {
             color: color,
           ),
         ),
-        const SizedBox(width: 16),
+        const Gap.across(16),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -985,7 +985,7 @@ class _Then extends StatelessWidget {
                   color: p.ink,
                 ),
               ),
-              const SizedBox(height: 6),
+              const Gap(6),
               Text(
                 then.line,
                 style: AppText.body(
@@ -1032,7 +1032,7 @@ class _Keep extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           label(l.barMoveCaps),
-          const SizedBox(height: 10),
+          const Gap(10),
           Text(
             move,
             style: AppText.display(
@@ -1044,9 +1044,9 @@ class _Keep extends StatelessWidget {
             ),
           ),
           if (ask.isNotEmpty) ...[
-            const SizedBox(height: 26),
+            const Gap(26),
             label(l.askYourselfCaps),
-            const SizedBox(height: 8),
+            const Gap(8),
             Text(
               ask,
               style: AppText.body(

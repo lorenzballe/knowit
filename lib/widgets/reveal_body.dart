@@ -89,7 +89,7 @@ class _RevealBodyState extends State<RevealBody> {
     switch (name) {
       case 'simply' when pill.hasSimply:
         return [
-          const SizedBox(height: 14),
+          const Gap(14),
           if (_simplyOpen)
             _Panel(
               label: context.l10n.putSimplyCaps,
@@ -107,7 +107,7 @@ class _RevealBodyState extends State<RevealBody> {
         ];
       case 'other' when pill.hasCounterpoint:
         return [
-          const SizedBox(height: 14),
+          const Gap(14),
           if (_counterOpen)
             _Panel(
               label: context.l10n.whatTheOtherSideSaysCaps,
@@ -125,7 +125,7 @@ class _RevealBodyState extends State<RevealBody> {
         ];
       case 'trap' when pill.asksSomething && pill.trap.isNotEmpty:
         return [
-          const SizedBox(height: 12),
+          const Gap(12),
           Text(
             context.l10n.theTrap(pill.trap),
             style: AppText.body(
@@ -141,7 +141,7 @@ class _RevealBodyState extends State<RevealBody> {
       // for both. Two panels of take-aways read as homework.
       case 'keep' when move:
         return [
-          const SizedBox(height: 20),
+          const Gap(20),
           _Panel(
             label: context.l10n.barMoveCaps,
             body: pill.barMove,
@@ -151,7 +151,7 @@ class _RevealBodyState extends State<RevealBody> {
         ];
       case 'ask' when pill.showsAsk:
         return [
-          SizedBox(height: move ? 10 : 20),
+          Gap(move ? 10 : 20),
           _Panel(
             label: context.l10n.askYourselfCaps,
             body: pill.ask,
@@ -192,11 +192,11 @@ class _RevealBodyState extends State<RevealBody> {
         // The picture comes right after the words it illustrates, and is
         // drawn while they are being read.
         if (pill.diagram != null) ...[
-          const SizedBox(height: 18),
+          const Gap(18),
           DiagramView(diagram: pill.diagram!, ink: widget.ink),
         ],
         for (final String part in parts) ..._part(pill, parts, part),
-        const SizedBox(height: 13),
+        const Gap(13),
         _SourceTap(
           pill: pill,
           child: Text(
@@ -209,7 +209,7 @@ class _RevealBodyState extends State<RevealBody> {
                 ),
           ),
         ),
-        const SizedBox(height: 16),
+        const Gap(16),
         _ReportLine(pill: pill, ink: widget.ink),
       ],
     );
@@ -836,14 +836,14 @@ class _Foot extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: row),
         child: Align(
           alignment: AlignmentDirectional.bottomStart,
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.only(bottom: rowLift),
             child: words,
           ),
         ),
       ),
     );
-    return Padding(
+    return Pad(
       padding: EdgeInsetsDirectional.only(end: corner),
       child: label == null
           ? ExcludeSemantics(child: box)
@@ -866,7 +866,7 @@ class _Foot extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.only(bottom: cornerRow),
           child: words,
         ),
@@ -879,7 +879,7 @@ class _Foot extends StatelessWidget {
   /// the pill is the size [heightFor] counts.
   Widget _pill(InlineSpan words, {required bool filled}) {
     final Color ink = pill.ink;
-    final BorderRadius round = BorderRadius.circular(99);
+    final BorderRadius round = rounded(99);
     return Container(
       padding: pillPad,
       decoration: filled
@@ -902,13 +902,13 @@ class _Foot extends StatelessWidget {
   /// included; a tap anywhere on it that is not a door of its own is Go
   /// deeper's. Each door is read out on its own, so the foot round them is
   /// not.
-  Widget _beside(Widget words) => Padding(
+  Widget _beside(Widget words) => Pad(
     padding: EdgeInsetsDirectional.only(end: corner),
     child: GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       excludeFromSemantics: true,
-      child: Padding(
+      child: Pad(
         padding: EdgeInsets.only(top: above),
         child: Align(alignment: AlignmentDirectional.centerStart, child: words),
       ),
@@ -1013,7 +1013,7 @@ class _Foot extends StatelessWidget {
           _press(
             deeper,
             onTap,
-            Padding(
+            Pad(
               padding: EdgeInsets.only(top: above),
               child: Text.rich(lineSpan(l, ink, size, origin, tight: tight)),
             ),
@@ -1031,7 +1031,7 @@ class _Foot extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Padding(
+          Pad(
             padding: EdgeInsets.only(top: above),
             child: Wrap(
               spacing: pillGap,
@@ -1072,7 +1072,7 @@ class _Foot extends StatelessWidget {
               _press(
                 deeper,
                 onTap,
-                Padding(
+                Pad(
                   padding: EdgeInsetsDirectional.only(
                     top: above,
                     end: linksGap,
@@ -1085,7 +1085,7 @@ class _Foot extends StatelessWidget {
                 onWhy,
                 KeyedSubtree(
                   key: whyKey,
-                  child: Padding(
+                  child: Pad(
                     // Under Go deeper, as close as a line of its own.
                     padding: EdgeInsets.only(
                       top:
@@ -1136,7 +1136,7 @@ class _Foot extends StatelessWidget {
       ),
     };
     // Beside the save and share; set across, with their row under it.
-    return Padding(
+    return Pad(
       padding: EdgeInsetsDirectional.only(
         end: across ? 0 : corner,
         bottom: across ? cornerRow : 0,
@@ -1144,7 +1144,7 @@ class _Foot extends StatelessWidget {
       child: _press(
         deeper,
         onTap,
-        Padding(
+        Pad(
           padding: EdgeInsets.only(top: above),
           child: Align(
             alignment: AlignmentDirectional.centerStart,
@@ -1247,7 +1247,7 @@ class _ReportLineState extends State<_ReportLine> {
               size: 16,
               color: quietInk(widget.ink, 0.5),
             ),
-            const SizedBox(width: 7),
+            const Gap.across(7),
             Flexible(
               child: Text(
                 context.l10n.reportedThanks,
@@ -1380,9 +1380,9 @@ class _StepsState extends State<_Steps> {
                       ],
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  const Gap.across(8),
                   Expanded(
-                    child: Padding(
+                    child: Pad(
                       padding: EdgeInsets.only(
                         top: 1,
                         bottom: i == _shown - 1 ? 0 : widget.gap,
@@ -1395,7 +1395,7 @@ class _StepsState extends State<_Steps> {
             ),
           ),
         if (!all) ...[
-          const SizedBox(height: 14),
+          const Gap(14),
           Wrap(
             spacing: 14,
             runSpacing: 8,
@@ -1414,7 +1414,7 @@ class _StepsState extends State<_Steps> {
                     ),
                     decoration: BoxDecoration(
                       color: ink,
-                      borderRadius: BorderRadius.circular(999),
+                      borderRadius: rounded(999),
                     ),
                     child: Text(
                       '${context.l10n.nextStep}  ${_shown + 1}/${steps.length}',
@@ -1495,10 +1495,7 @@ class _Panel extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: _padding(tight),
-      decoration: BoxDecoration(
-        color: wash,
-        borderRadius: BorderRadius.circular(14),
-      ),
+      decoration: BoxDecoration(color: wash, borderRadius: rounded(14)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1548,14 +1545,14 @@ class _TextAction extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(vertical: _pad),
           child: Row(
             children: [
               ExcludeSemantics(
                 child: Icon(icon, size: 16, color: quietInk(ink, 0.65)),
               ),
-              const SizedBox(width: 7),
+              const Gap.across(7),
               Flexible(child: Text(label, style: _Type.action(ink, size))),
             ],
           ),
@@ -2211,7 +2208,7 @@ class _CardRevealState extends State<CardReveal> {
                 key: const ValueKey('card-useful'),
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Padding(
+                  Pad(
                     padding: const EdgeInsets.only(top: 1),
                     child: Icon(
                       goalIcon(area),
@@ -2219,7 +2216,7 @@ class _CardRevealState extends State<CardReveal> {
                       color: quietInk(ink, 0.7),
                     ),
                   ),
-                  const SizedBox(width: 6),
+                  const Gap.across(6),
                   Expanded(child: Text(use, style: style)),
                 ],
               ),
@@ -2669,7 +2666,7 @@ class _CardRevealState extends State<CardReveal> {
               return false;
             },
             child: SingleChildScrollView(
-              child: Padding(
+              child: Pad(
                 // Room to scroll the last line clear of the buttons in the
                 // corner.
                 padding: const EdgeInsets.only(bottom: 40),

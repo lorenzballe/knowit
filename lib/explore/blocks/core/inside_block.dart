@@ -206,7 +206,7 @@ class InsideBlock extends ExploreBlock with SectionLayout {
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 20),
           itemCount: themes.length,
-          separatorBuilder: (_, _) => const SizedBox(width: 10),
+          separatorBuilder: (_, _) => const Gap.across(10),
           itemBuilder: (context, i) {
             final t = themes[i];
             final TopicStyle style = kTopics[t.topic]!;
@@ -237,7 +237,7 @@ class InsideBlock extends ExploreBlock with SectionLayout {
                   width: w,
                   padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(22),
+                    borderRadius: rounded(22),
                     gradient: _shade(style.color, t.genre.id),
                   ),
                   child: Column(
@@ -253,7 +253,7 @@ class InsideBlock extends ExploreBlock with SectionLayout {
                           // On all of Explore the tile says whose theme it
                           // is; narrowed to a subject, the shelf has said.
                           if (subject == null) ...[
-                            const SizedBox(width: 6),
+                            const Gap.across(6),
                             Expanded(
                               child: Text(
                                 l.subjectOf(style.name).toUpperCase(),
@@ -281,7 +281,7 @@ class InsideBlock extends ExploreBlock with SectionLayout {
                           color: style.ink,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      const Gap(4),
                       Text(
                         l.nCards(left == 0 ? t.cards.length : left),
                         style: AppText.body(

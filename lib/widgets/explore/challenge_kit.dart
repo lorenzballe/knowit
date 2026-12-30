@@ -212,10 +212,7 @@ class SubjectCard extends StatelessWidget {
                 small: small,
                 plain: plain,
               ),
-              if (!small)
-                const SizedBox(height: 20)
-              else
-                const SizedBox(height: 8),
+              if (!small) const Gap(20) else const Gap(8),
               Expanded(child: words),
             ],
           );
@@ -223,7 +220,7 @@ class SubjectCard extends StatelessWidget {
         ? Container(
             decoration: BoxDecoration(
               color: p.surfaceRaised,
-              borderRadius: BorderRadius.circular(r),
+              borderRadius: rounded(r),
               boxShadow: cardLift(p),
             ),
             padding: inset,
@@ -259,7 +256,7 @@ class SubjectCard extends StatelessWidget {
               ],
             ),
             foregroundDecoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(r),
+              borderRadius: rounded(r),
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.center,
@@ -316,7 +313,7 @@ class SubjectHead extends StatelessWidget {
           size: small ? 14 : 16,
           ink: plain ? pill.color : pill.ink,
         ),
-        SizedBox(width: small ? 7 : 8),
+        Gap.across(small ? 7 : 8),
         Expanded(
           child: Text(
             upper(context, context.l10n.subjectOf(pill.topic)),
@@ -331,7 +328,7 @@ class SubjectHead extends StatelessWidget {
             ),
           ),
         ),
-        if (end != null) ...[const SizedBox(width: 8), end],
+        if (end != null) ...[const Gap.across(8), end],
       ],
     );
   }
@@ -535,14 +532,14 @@ class SubjectTold extends StatelessWidget {
                   textScaler: scaler,
                   style: asked,
                 ),
-                const SizedBox(height: 10),
+                const Gap(10),
                 Container(height: 1, color: ink.withValues(alpha: 0.22)),
-                const SizedBox(height: 10),
+                const Gap(10),
                 Semantics(
                   liveRegion: true,
                   child: Text(verdict, textScaler: scaler, style: said),
                 ),
-                const SizedBox(height: 8),
+                const Gap(8),
                 Text(
                   why.trim(),
                   textScaler: scaler,
@@ -567,14 +564,14 @@ class SubjectTold extends StatelessWidget {
               textScaler: scaler,
               style: asked,
             ),
-            const SizedBox(height: 12),
+            const Gap(12),
             Container(height: 1, color: ink.withValues(alpha: 0.22)),
-            const SizedBox(height: 12),
+            const Gap(12),
             Semantics(
               liveRegion: true,
               child: Text(verdict, textScaler: scaler, style: said),
             ),
-            const SizedBox(height: 10),
+            const Gap(10),
             Expanded(
               child: _WhyFit(
                 text: why.trim(),
@@ -587,13 +584,13 @@ class SubjectTold extends StatelessWidget {
               ),
             ),
             if (keeps) ...[
-              const SizedBox(height: 12),
+              const Gap(12),
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.fromLTRB(15, 12, 15, 13),
                 decoration: BoxDecoration(
                   color: pill.wash,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: rounded(14),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -603,7 +600,7 @@ class SubjectTold extends StatelessWidget {
                       textScaler: scaler,
                       style: keptLabel,
                     ),
-                    const SizedBox(height: 6),
+                    const Gap(6),
                     Text(
                       keep,
                       maxLines: 4,
@@ -979,7 +976,7 @@ class _GameButtonState extends State<GameButton> {
               ),
               decoration: BoxDecoration(
                 color: face,
-                borderRadius: BorderRadius.circular(GameKitLook.buttonRadius),
+                borderRadius: rounded(GameKitLook.buttonRadius),
                 boxShadow: gameLift(ledge, dy: rise),
               ),
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -991,7 +988,7 @@ class _GameButtonState extends State<GameButton> {
                   children: [
                     if (widget.icon != null) ...[
                       Icon(widget.icon, size: widget.size + 2, color: ink),
-                      const SizedBox(width: 8),
+                      const Gap.across(8),
                     ],
                     Text(
                       widget.label,
@@ -1116,7 +1113,7 @@ class _GameOptionState extends State<GameOption> {
               height: widget.height,
               decoration: BoxDecoration(
                 color: face,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: rounded(14),
                 boxShadow: gameLift(ledge, dy: rise),
               ),
               padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -1127,7 +1124,7 @@ class _GameOptionState extends State<GameOption> {
                   // mark goes to the corner, not beside the figure.
                   final bool narrow = box.maxWidth < 64;
                   final bool corner = v != null && narrow;
-                  final Widget label = Padding(
+                  final Widget label = Pad(
                     padding: EdgeInsets.symmetric(horizontal: narrow ? 2 : 6),
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
@@ -1136,7 +1133,7 @@ class _GameOptionState extends State<GameOption> {
                         children: [
                           if (v != null && !corner) ...[
                             GameVerdictGlyph(right: v, colour: ink, size: 13),
-                            const SizedBox(width: 6),
+                            const Gap.across(6),
                           ],
                           Text(
                             widget.label,
@@ -1206,7 +1203,7 @@ class GameStatus extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (v != null) ...[
-          Padding(
+          Pad(
             padding: EdgeInsets.only(top: scaler.scale(4)),
             child: GameVerdictGlyph(
               right: v,
@@ -1214,7 +1211,7 @@ class GameStatus extends StatelessWidget {
               size: scaler.scale(15),
             ),
           ),
-          const SizedBox(width: 9),
+          const Gap.across(9),
         ],
         Expanded(
           child: Text(
@@ -1255,7 +1252,7 @@ class GameStatus extends StatelessWidget {
                   color: (v ? challengeRight(p) : challengeWrong(p)).withValues(
                     alpha: p.isDark ? 0.14 : 0.1,
                   ),
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: rounded(16),
                 ),
                 child: line,
               ),
@@ -1307,13 +1304,13 @@ class GameFigureRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         for (int i = 0; i < figures.length; i++) ...[
-          if (i > 0) const SizedBox(width: 14),
+          if (i > 0) const Gap.across(14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 GameLabel(figures[i].label),
-                const SizedBox(height: 4),
+                const Gap(4),
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: AlignmentDirectional.centerStart,
@@ -1378,7 +1375,7 @@ class ChallengePanel extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         color: p.isDark ? p.surfaceRaised : p.ink.withValues(alpha: 0.04),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: rounded(20),
       ),
       child: name == null
           ? child
@@ -1387,7 +1384,7 @@ class ChallengePanel extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 GameLabel(name),
-                const SizedBox(height: 10),
+                const Gap(10),
                 Flexible(child: child),
               ],
             ),
@@ -1412,7 +1409,7 @@ class ChallengeFigures extends StatelessWidget {
       children: [
         for (int i = 0; i < rows.length; i++) ...[
           if (i > 0 || bare) Container(height: 1, color: p.line),
-          Padding(
+          Pad(
             padding: const EdgeInsets.symmetric(vertical: 11),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -1430,7 +1427,7 @@ class ChallengeFigures extends StatelessWidget {
                   ),
                 ),
                 if (rows[i].value.isNotEmpty) ...[
-                  const SizedBox(width: 16),
+                  const Gap.across(16),
                   Text(
                     rows[i].value,
                     style:
@@ -1545,7 +1542,7 @@ class ChallengeDeck extends StatelessWidget {
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: pill.color,
-                      borderRadius: BorderRadius.circular(tile > 20 ? 8 : 3.5),
+                      borderRadius: rounded(tile > 20 ? 8 : 3.5),
                       border: cardHairline(pill.color, p.surface),
                     ),
                     child: tile > 20
@@ -1556,9 +1553,9 @@ class ChallengeDeck extends StatelessWidget {
                           )
                         : null,
                   ),
-                  const SizedBox(width: 6),
+                  const Gap.across(6),
                 ],
-                const SizedBox(width: 6),
+                const Gap.across(6),
                 Expanded(
                   child: Text(
                     [for (final Pill pill in rounds[i]) l.subjectOf(pill.topic)]
@@ -1575,7 +1572,7 @@ class ChallengeDeck extends StatelessWidget {
                   ),
                 ),
                 if (i < marks.length && marks[i] != null) ...[
-                  const SizedBox(width: 8),
+                  const Gap.across(8),
                   GameVerdictGlyph(
                     right: marks[i],
                     colour: marks[i]! ? challengeRight(p) : challengeWrong(p),
@@ -1648,7 +1645,7 @@ class GameSegments extends StatelessWidget {
                           ? p.ink
                           : p.ink.withValues(alpha: p.isDark ? 0.14 : 0.1),
                   },
-                  borderRadius: BorderRadius.circular(4),
+                  borderRadius: rounded(4),
                 ),
               ),
             ),
@@ -1731,7 +1728,7 @@ class _GameSquaresState extends State<GameSquares>
                       false => challengeWrong(p).withValues(alpha: 0.7),
                       null => p.ink.withValues(alpha: 0.12),
                     },
-                    borderRadius: BorderRadius.circular(3),
+                    borderRadius: rounded(3),
                   ),
                 ),
               ),
@@ -1888,11 +1885,11 @@ class GameNextCard extends StatelessWidget {
                           colour: p.inkMuted,
                           size: 14,
                         ),
-                        const SizedBox(width: 7),
+                        const Gap.across(7),
                         Expanded(child: GameLabel(look.skill)),
                       ],
                     ),
-                    const SizedBox(height: 10),
+                    const Gap(10),
                     Text(
                       look.title,
                       textScaler: scaler,
@@ -1904,7 +1901,7 @@ class GameNextCard extends StatelessWidget {
                         color: p.ink,
                       ),
                     ),
-                    const SizedBox(height: 4),
+                    const Gap(4),
                     Text(
                       look.line,
                       textScaler: scaler,
@@ -1918,7 +1915,7 @@ class GameNextCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Icon(Icons.arrow_forward_rounded, size: 20, color: p.inkMuted),
             ],
           ),
@@ -1992,7 +1989,7 @@ class GameReview extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (name != null) ...[GameLabel(name), const SizedBox(height: 8)],
+          if (name != null) ...[GameLabel(name), const Gap(8)],
           // Each card of the round on its own soft tile: no rules between.
           for (final GameReviewItem item in items)
             Container(
@@ -2000,7 +1997,7 @@ class GameReview extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 14),
               decoration: BoxDecoration(
                 color: p.ink.withValues(alpha: p.isDark ? 0.05 : 0.035),
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: rounded(18),
               ),
               child: _row(context, p, item),
             ),
@@ -2060,12 +2057,12 @@ class GameReview extends StatelessWidget {
         key: item.key,
         behavior: HitTestBehavior.opaque,
         onTap: item.onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(vertical: 16),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
+              Pad(
                 padding: const EdgeInsets.only(top: 3),
                 child: GameVerdictGlyph(
                   right: right,
@@ -2077,7 +2074,7 @@ class GameReview extends StatelessWidget {
                   size: 13,
                 ),
               ),
-              const SizedBox(width: 16),
+              const Gap.across(16),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -2094,11 +2091,11 @@ class GameReview extends StatelessWidget {
                       ),
                     ),
                     if (under) ...[
-                      const SizedBox(height: 6),
+                      const Gap(6),
                       _tag(context, p, said, item.tagDark),
                     ],
                     if (item.detail case final String detail) ...[
-                      const SizedBox(height: 4),
+                      const Gap(4),
                       Text(
                         detail,
                         style: AppText.body(
@@ -2113,7 +2110,7 @@ class GameReview extends StatelessWidget {
                 ),
               ),
               if (tag != null) ...[
-                const SizedBox(width: 16),
+                const Gap.across(16),
                 _tag(context, p, tag, item.tagDark),
               ],
             ],
@@ -2153,12 +2150,12 @@ class GameSure extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         GameStatus(l.howSureAreYou),
-        const SizedBox(height: 10),
+        const Gap(10),
         if (scale <= 1.3)
           Row(
             children: [
               for (int i = 0; i < kConfidenceLevels.length; i++) ...[
-                if (i > 0) const SizedBox(width: 6),
+                if (i > 0) const Gap.across(6),
                 Expanded(child: level(kConfidenceLevels[i])),
               ],
             ],

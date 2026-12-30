@@ -246,26 +246,26 @@ class ShapeHead extends StatelessWidget {
       children: [
         CardMark(pill: pill, size: size, ink: mark),
         if (named) ...[
-          const SizedBox(width: 7),
+          const Gap.across(7),
           Flexible(
             child: FitLabel(
               subjectLabel(context, pill),
               style: _label(pill, ink),
             ),
           ),
-          if (read) ...[const SizedBox(width: 6), tick],
+          if (read) ...[const Gap.across(6), tick],
           if (trailing != null) ...[
             const Spacer(),
-            const SizedBox(width: 8),
+            const Gap.across(8),
             trailing!,
           ],
         ] else if (tickBeside) ...[
-          if (read) ...[const SizedBox(width: 6), tick],
+          if (read) ...[const Gap.across(6), tick],
           const Spacer(),
           ?trailing,
         ] else ...[
           const Spacer(),
-          if (read) ...[tick, if (trailing != null) const SizedBox(width: 8)],
+          if (read) ...[tick, if (trailing != null) const Gap.across(8)],
           ?trailing,
         ],
       ],

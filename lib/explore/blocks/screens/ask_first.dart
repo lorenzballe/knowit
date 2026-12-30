@@ -249,7 +249,7 @@ class _AskState extends State<_Ask> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
+        Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -265,17 +265,17 @@ class _AskState extends State<_Ask> {
                     color: p.ink,
                   ),
                 ),
-                const SizedBox(height: 12),
+                const Gap(12),
               ],
               _input(context, typed, section.text('hint', language)),
               if (widget.tries.isNotEmpty) ...[
-                const SizedBox(height: 12),
+                const Gap(12),
                 Wrap(
                   spacing: 6,
                   runSpacing: 6,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    Padding(
+                    Pad(
                       padding: const EdgeInsets.only(right: 2),
                       child: Kicker(l.screensAskTry),
                     ),
@@ -324,7 +324,7 @@ class _AskState extends State<_Ask> {
       padding: const EdgeInsets.fromLTRB(14, 0, 8, 0),
       decoration: BoxDecoration(
         color: p.ink.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: rounded(16),
       ),
       child: Row(
         children: [
@@ -333,7 +333,7 @@ class _AskState extends State<_Ask> {
             size: 18,
             color: p.ink.withValues(alpha: 0.6),
           ),
-          const SizedBox(width: 10),
+          const Gap.across(10),
           Expanded(
             child: TextField(
               key: ValueKey('ask-field-${widget.section.id}'),
@@ -386,7 +386,7 @@ class _AskState extends State<_Ask> {
                       height: 34,
                       decoration: BoxDecoration(
                         color: p.ink.withValues(alpha: 0.08),
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: rounded(10),
                       ),
                       child: Icon(
                         Icons.close_rounded,
@@ -399,7 +399,7 @@ class _AskState extends State<_Ask> {
               ),
             )
           else
-            const SizedBox(width: 6),
+            const Gap.across(6),
         ],
       ),
     );
@@ -407,7 +407,7 @@ class _AskState extends State<_Ask> {
 
   Widget _answers(BuildContext context, ScreenSize size) {
     final l = context.l10n;
-    return Padding(
+    return Pad(
       key: const ValueKey('ask-answers'),
       padding: const EdgeInsets.fromLTRB(20, 22, 20, 0),
       child: Column(
@@ -423,7 +423,7 @@ class _AskState extends State<_Ask> {
             ),
           ),
           for (final Pill pill in _found) ...[
-            const SizedBox(height: 10),
+            const Gap(10),
             _Answer(
               pill: pill,
               size: size,
@@ -439,7 +439,7 @@ class _AskState extends State<_Ask> {
   Widget _nothing(BuildContext context) {
     final l = context.l10n;
     final Palette p = context.p;
-    return Padding(
+    return Pad(
       key: const ValueKey('ask-nothing'),
       padding: const EdgeInsets.only(top: 22),
       child: ScreenPanel(
@@ -458,7 +458,7 @@ class _AskState extends State<_Ask> {
                 color: p.ink,
               ),
             ),
-            const SizedBox(height: 10),
+            const Gap(10),
             Text(
               l.screensAskNoneLine,
               style: AppText.body(
@@ -468,7 +468,7 @@ class _AskState extends State<_Ask> {
                 color: p.ink.withValues(alpha: 0.6),
               ),
             ),
-            const SizedBox(height: 12),
+            const Gap(12),
             PillButton(
               key: ValueKey('ask-keep-${widget.section.id}'),
               label: _kept ? l.screensAskKept : l.screensAskKeep,
@@ -504,7 +504,7 @@ class _TryChip extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
           decoration: BoxDecoration(
             color: p.ink.withValues(alpha: 0.06),
-            borderRadius: BorderRadius.circular(99),
+            borderRadius: rounded(99),
           ),
           child: Text(
             word,
@@ -551,7 +551,7 @@ class _Answer extends StatelessWidget {
               pill: pill,
               trailing: read ? ReadMark(pill: pill, size: 13) : null,
             ),
-            const SizedBox(height: 9),
+            const Gap(9),
             Text(
               pill.question,
               style: AppText.display(
@@ -652,13 +652,13 @@ class _Asked extends StatelessWidget {
       title: title,
       line: line,
       gap: 12,
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (int i = 0; i < shown.length; i++) ...[
-              if (i > 0) const SizedBox(height: 16),
+              if (i > 0) const Gap(16),
               _Exchange(
                 key: ValueKey('asked-$i-${shown[i].question.hashCode}'),
                 question: shown[i].question,
@@ -677,7 +677,7 @@ class _Asked extends StatelessWidget {
     );
     return top == 0
         ? list
-        : Padding(
+        : Pad(
             padding: EdgeInsets.only(top: top),
             child: list,
           );
@@ -772,7 +772,7 @@ class _Exchange extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 8),
+            const Gap(8),
             Align(
               alignment: Alignment.centerLeft,
               child: ConstrainedBox(
@@ -830,7 +830,7 @@ class _Exchange extends StatelessWidget {
                                     ? ReadMark(pill: answer!, size: 13)
                                     : null,
                               ),
-                              const SizedBox(height: 8),
+                              const Gap(8),
                               Text(
                                 answer!.question,
                                 style: AppText.display(

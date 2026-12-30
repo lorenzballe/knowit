@@ -274,7 +274,7 @@ class _Time extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
+          Pad(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -300,7 +300,7 @@ class _Time extends StatelessWidget {
                             color: p.ink.withValues(alpha: 0.5),
                           ),
                         ),
-                        const SizedBox(height: 7),
+                        const Gap(7),
                         BalancedText(
                           stop.when,
                           style: AppText.display(
@@ -315,7 +315,7 @@ class _Time extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 6),
+                const Gap.across(6),
                 RoundButton(
                   key: const ValueKey('time-back'),
                   icon: Icons.chevron_left_rounded,
@@ -333,15 +333,15 @@ class _Time extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           _Ruler(
             stops: [for (final s in stops) s.$1],
             at: at,
             onGo: (to) => _go(memory, at, to),
           ),
           if (styleOn(section, 'caption')) ...[
-            const SizedBox(height: 8),
-            Padding(
+            const Gap(8),
+            Pad(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Text(
                 l.screensTimeCaption,
@@ -354,8 +354,8 @@ class _Time extends StatelessWidget {
               ),
             ),
           ],
-          const SizedBox(height: 18),
-          Padding(
+          const Gap(18),
+          Pad(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: AnimatedSwitcher(
               duration: paced(context, 260),
@@ -376,7 +376,7 @@ class _Time extends StatelessWidget {
                     : Row(
                         children: [
                           for (int i = 0; i < 2 && i < cards.length; i++) ...[
-                            if (i > 0) const SizedBox(width: 10),
+                            if (i > 0) const Gap.across(10),
                             Expanded(
                               child: ColourTile(
                                 pill: cards[i],
@@ -447,7 +447,7 @@ class _Ruler extends StatelessWidget {
       color: p.ink.withValues(alpha: 0.42),
     );
 
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: LayoutBuilder(
         builder: (context, box) {
@@ -511,7 +511,7 @@ class _Ruler extends StatelessWidget {
                             height: 4,
                             decoration: BoxDecoration(
                               color: p.ink.withValues(alpha: 0.12),
-                              borderRadius: BorderRadius.circular(9),
+                              borderRadius: rounded(9),
                             ),
                           ),
                         ),
@@ -525,7 +525,7 @@ class _Ruler extends StatelessWidget {
                             height: 4,
                             decoration: BoxDecoration(
                               color: p.ink,
-                              borderRadius: BorderRadius.circular(9),
+                              borderRadius: rounded(9),
                             ),
                           ),
                         ),
@@ -564,7 +564,7 @@ class _Ruler extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 8),
+              const Gap(8),
               ExcludeSemantics(
                 child: SizedBox(
                   height: MediaQuery.textScalerOf(context).scale(10) + 4,

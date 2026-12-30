@@ -171,7 +171,7 @@ class _Dotted extends StatelessWidget {
           height: 8,
           decoration: BoxDecoration(color: pill.color, shape: BoxShape.circle),
         ),
-        const SizedBox(width: 6),
+        const Gap.across(6),
         Flexible(
           child: Text(
             upper(context, label ?? context.l10n.subjectOf(pill.topic)),
@@ -214,7 +214,7 @@ class MastheadBlock extends ExploreBlock {
     final TextStyle caps = _caps(p.ink.withValues(alpha: 0.5));
     return host.watch(
       section,
-      Padding(
+      Pad(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -224,7 +224,7 @@ class MastheadBlock extends ExploreBlock {
               textAlign: TextAlign.center,
               style: caps,
             ),
-            const SizedBox(height: 10),
+            const Gap(10),
             Text(
               section.title(language) ?? l.screensFrontName,
               key: const ValueKey('masthead-name'),
@@ -237,16 +237,16 @@ class MastheadBlock extends ExploreBlock {
                 color: p.ink,
               ),
             ),
-            const SizedBox(height: 10),
+            const Gap(10),
             Container(height: 2, color: p.ink),
-            const SizedBox(height: 3),
+            const Gap(3),
             Container(height: 1, color: p.ink),
-            const SizedBox(height: 10),
+            const Gap(10),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(child: Text(upper(context, left), style: caps)),
-                const SizedBox(width: 10),
+                const Gap.across(10),
                 Expanded(
                   child: Text(
                     upper(context, right),
@@ -301,7 +301,7 @@ class FrontLeadBlock extends ExploreBlock {
             : _kindLine(l, lead));
     return host.watch(
       section,
-      Padding(
+      Pad(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: CardTap(
           pill: lead,
@@ -315,7 +315,7 @@ class FrontLeadBlock extends ExploreBlock {
                   clipBehavior: Clip.antiAlias,
                   decoration: BoxDecoration(
                     color: lead.color,
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: rounded(18),
                   ),
                   child: Stack(
                     children: [
@@ -344,13 +344,13 @@ class FrontLeadBlock extends ExploreBlock {
                     ],
                   ),
                 ),
-                const SizedBox(height: 12),
+                const Gap(12),
               ] else ...[
                 _Dotted(
                   pill: lead,
                   label: '${l.subjectOf(lead.topic)} · ${l.screensFrontLead}',
                 ),
-                const SizedBox(height: 8),
+                const Gap(8),
               ],
               Text(
                 headline,
@@ -363,7 +363,7 @@ class FrontLeadBlock extends ExploreBlock {
                 ),
               ),
               if (deck.isNotEmpty) ...[
-                const SizedBox(height: 12),
+                const Gap(12),
                 Text(
                   deck,
                   style: AppText.body(
@@ -442,7 +442,7 @@ class FrontColumnsBlock extends ExploreBlock {
                 ReadMark(pill: pill, color: p.ink, size: 12),
             ],
           ),
-          const SizedBox(height: 8),
+          const Gap(8),
           Text(
             pill.question,
             style: AppText.display(
@@ -469,9 +469,9 @@ class FrontColumnsBlock extends ExploreBlock {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(child: column(cards[0])),
-              const SizedBox(width: 14),
+              const Gap.across(14),
               Container(width: 1, color: p.ink.withValues(alpha: 0.14)),
-              const SizedBox(width: 14),
+              const Gap.across(14),
               Expanded(child: column(cards[1])),
             ],
           ),
@@ -530,12 +530,12 @@ class FrontNumbersBlock extends ExploreBlock {
               ),
               style: _caps(p.ink.withValues(alpha: 0.5)),
             ),
-            const SizedBox(height: 12),
+            const Gap(12),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 for (int i = 0; i < cards.length; i++) ...[
-                  if (i > 0) const SizedBox(width: 12),
+                  if (i > 0) const Gap.across(12),
                   Expanded(
                     child: CardTap(
                       pill: cards[i],
@@ -547,10 +547,10 @@ class FrontNumbersBlock extends ExploreBlock {
                             height: 3,
                             decoration: BoxDecoration(
                               color: cards[i].color,
-                              borderRadius: BorderRadius.circular(2),
+                              borderRadius: rounded(2),
                             ),
                           ),
-                          const SizedBox(height: 7),
+                          const Gap(7),
                           Text(
                             shelfFigure(cards[i])!,
                             maxLines: 1,
@@ -564,7 +564,7 @@ class FrontNumbersBlock extends ExploreBlock {
                               color: p.ink,
                             ),
                           ),
-                          const SizedBox(height: 7),
+                          const Gap(7),
                           Text(
                             cards[i].question,
                             maxLines: 5,
@@ -619,7 +619,7 @@ class FrontCorrectionBlock extends ExploreBlock {
     final double type = bySize(size, s: 15.5, m: 17, l: 19);
     return host.watch(
       section,
-      Padding(
+      Pad(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: CardTap(
           pill: fix,
@@ -627,7 +627,7 @@ class FrontCorrectionBlock extends ExploreBlock {
           child: Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: rounded(18),
               color: p.ink.withValues(alpha: 0.06),
             ),
             child: Column(
@@ -643,7 +643,7 @@ class FrontCorrectionBlock extends ExploreBlock {
                         shape: BoxShape.circle,
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const Gap.across(8),
                     Expanded(
                       child: Text(
                         upper(
@@ -658,7 +658,7 @@ class FrontCorrectionBlock extends ExploreBlock {
                       ReadMark(pill: fix, color: p.ink, size: 13),
                   ],
                 ),
-                const SizedBox(height: 8),
+                const Gap(8),
                 Text(
                   section.subtitle(host.language) ?? l.themeMythsLine,
                   style: AppText.body(
@@ -668,7 +668,7 @@ class FrontCorrectionBlock extends ExploreBlock {
                     color: p.ink.withValues(alpha: 0.55),
                   ),
                 ),
-                const SizedBox(height: 8),
+                const Gap(8),
                 Text(
                   fix.question,
                   style: AppText.display(
@@ -720,10 +720,7 @@ class FrontPuzzleBlock extends ExploreBlock {
       Container(
         margin: const EdgeInsets.symmetric(horizontal: 20),
         padding: const EdgeInsets.all(18),
-        decoration: BoxDecoration(
-          color: p.inverse,
-          borderRadius: BorderRadius.circular(20),
-        ),
+        decoration: BoxDecoration(color: p.inverse, borderRadius: rounded(20)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -742,7 +739,7 @@ class FrontPuzzleBlock extends ExploreBlock {
                   ReadMark(pill: puzzle, color: p.onInverse, size: 13),
               ],
             ),
-            const SizedBox(height: 10),
+            const Gap(10),
             BalancedText(
               puzzle.question,
               style: AppText.display(
@@ -753,7 +750,7 @@ class FrontPuzzleBlock extends ExploreBlock {
                 color: p.onInverse,
               ),
             ),
-            const SizedBox(height: 10),
+            const Gap(10),
             PillButton(
               key: ValueKey('front-puzzle-${puzzle.id}'),
               label: section.text('button', host.language) ?? l.themeWorkItOut,
@@ -791,7 +788,7 @@ class EditionEndBlock extends ExploreBlock {
         section.subtitle(host.language) ?? l.screensFrontTomorrow;
     return host.watch(
       section,
-      Padding(
+      Pad(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Column(
           children: [
@@ -807,7 +804,7 @@ class EditionEndBlock extends ExploreBlock {
               ),
             ),
             if (line.isNotEmpty) ...[
-              const SizedBox(height: 5),
+              const Gap(5),
               Text(
                 line,
                 textAlign: TextAlign.center,

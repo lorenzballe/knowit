@@ -105,24 +105,24 @@ class _SpotTheFalseBlockState extends State<SpotTheFalseBlock> {
     final Color ink = context.p.ink;
     final l = context.l10n;
 
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Container(
         key: const ValueKey('mix-spot-false'),
         padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
         decoration: BoxDecoration(
           color: ink.withValues(alpha: 0.06),
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: rounded(24),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
+            Pad(
               padding: const EdgeInsets.symmetric(horizontal: 2),
               child: Kicker(l.spotTitle),
             ),
-            const SizedBox(height: 7),
-            Padding(
+            const Gap(7),
+            Pad(
               padding: const EdgeInsets.symmetric(horizontal: 2),
               child: Text(
                 l.spotLine,
@@ -135,12 +135,12 @@ class _SpotTheFalseBlockState extends State<SpotTheFalseBlock> {
                 ),
               ),
             ),
-            const SizedBox(height: 14),
+            const Gap(14),
             for (int i = 0; i < cards.length; i++) ...[
-              if (i > 0) const SizedBox(height: 6),
+              if (i > 0) const Gap(6),
               _claim(context, i, picked),
             ],
-            const SizedBox(height: 14),
+            const Gap(14),
             AnimatedSize(
               duration: const Duration(milliseconds: 240),
               curve: Curves.easeOutCubic,
@@ -148,7 +148,7 @@ class _SpotTheFalseBlockState extends State<SpotTheFalseBlock> {
               child: done
                   ? _said(context, picked)
                   : _chosen == null
-                  ? Padding(
+                  ? Pad(
                       padding: const EdgeInsets.symmetric(horizontal: 2),
                       child: Text(
                         l.spotPrompt,
@@ -246,7 +246,7 @@ class _SpotTheFalseBlockState extends State<SpotTheFalseBlock> {
             color: chosen || mine
                 ? ink.withValues(alpha: 0.06)
                 : ink.withValues(alpha: 0),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: rounded(16),
             border: Border.all(
               color: ink.withValues(alpha: chosen || mine ? 0.7 : 0),
               width: 1.5,
@@ -263,7 +263,7 @@ class _SpotTheFalseBlockState extends State<SpotTheFalseBlock> {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: lit ? context.p.inverse : p.color,
-                  borderRadius: BorderRadius.circular(11),
+                  borderRadius: rounded(11),
                 ),
                 child: AnimatedSwitcher(
                   duration: const Duration(milliseconds: 260),
@@ -272,7 +272,7 @@ class _SpotTheFalseBlockState extends State<SpotTheFalseBlock> {
                   child: mark,
                 ),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -283,7 +283,7 @@ class _SpotTheFalseBlockState extends State<SpotTheFalseBlock> {
                       style: claim,
                       child: Text(claimOf(p)),
                     ),
-                    const SizedBox(height: 5),
+                    const Gap(5),
                     if (done)
                       RiseIn.staggered(
                         i,
@@ -338,7 +338,7 @@ class _SpotTheFalseBlockState extends State<SpotTheFalseBlock> {
     final l = context.l10n;
     final Color ink = context.p.ink;
     final bool found = picked == widget.spot.falseOne.id;
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 2),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -356,7 +356,7 @@ class _SpotTheFalseBlockState extends State<SpotTheFalseBlock> {
               ),
             ),
           ),
-          const SizedBox(height: 4),
+          const Gap(4),
           Text(
             l.spotWhy,
             style: AppText.body(

@@ -315,7 +315,7 @@ class OthersLine extends StatelessWidget {
               ExcludeSemantics(
                 child: LiveDot(color: ink.ink, beat: others.wrong),
               ),
-              const SizedBox(width: 8),
+              const Gap.across(8),
             ],
             said,
           ],

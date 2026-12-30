@@ -649,7 +649,7 @@ class ExploreScreenState extends State<ExploreScreen>
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SizedBox(height: top),
-          Padding(
+          Pad(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
             child: _Head(
               field: _field,
@@ -773,7 +773,7 @@ class ExploreScreenState extends State<ExploreScreen>
           child: ColoredBox(
             key: const ValueKey('explore-head'),
             color: context.p.surface,
-            child: Padding(
+            child: Pad(
               padding: EdgeInsets.only(top: top),
               child: SizedBox(height: _headRow, child: head),
             ),
@@ -951,7 +951,7 @@ class ExploreScreenState extends State<ExploreScreen>
         if (i < over) return firsts[i];
         if (i == over) {
           if (rows.isEmpty) return const SizedBox.shrink();
-          return Padding(
+          return Pad(
             padding: const EdgeInsets.only(top: 4, bottom: 10),
             child: Text(
               context.l10n.kindCards(rows.length),
@@ -960,7 +960,7 @@ class ExploreScreenState extends State<ExploreScreen>
           );
         }
         final Pill pill = rows[i - head];
-        return Padding(
+        return Pad(
           padding: const EdgeInsets.only(bottom: 7),
           child: CardRow(pill: pill, onTap: () => _open(rows, pill)),
         );
@@ -1157,7 +1157,7 @@ class ExploreScreenState extends State<ExploreScreen>
             ),
           ],
         ),
-        Padding(
+        Pad(
           padding: const EdgeInsets.only(bottom: 10),
           child: Text(
             l.kindCards(rows.length),
@@ -1165,7 +1165,7 @@ class ExploreScreenState extends State<ExploreScreen>
           ),
         ),
         for (final Pill pill in rows)
-          Padding(
+          Pad(
             padding: const EdgeInsets.only(bottom: 7),
             child: CardRow(
               pill: pill,
@@ -1342,7 +1342,7 @@ class _Head extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 13),
             decoration: BoxDecoration(
               color: context.p.ink.withValues(alpha: 0.07),
-              borderRadius: BorderRadius.circular(19),
+              borderRadius: rounded(19),
             ),
             child: Row(
               children: [
@@ -1351,7 +1351,7 @@ class _Head extends StatelessWidget {
                   size: 16,
                   color: context.p.ink.withValues(alpha: 0.6),
                 ),
-                const SizedBox(width: 9),
+                const Gap.across(9),
                 Expanded(
                   child: TextField(
                     controller: field,
@@ -1378,7 +1378,7 @@ class _Head extends StatelessWidget {
         GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onCloseSearch,
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.only(left: 12),
             child: Text(
               context.l10n.cancel,
@@ -1540,7 +1540,7 @@ class _SubjectRowState extends State<_SubjectRow> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             for (final (int i, Widget chip) in chips.indexed) ...[
-              if (i > 0) const SizedBox(width: 7),
+              if (i > 0) const Gap.across(7),
               chip,
             ],
           ],
@@ -1624,14 +1624,14 @@ class _Chip extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 13),
               decoration: BoxDecoration(
                 color: on ? colour : p.ink.withValues(alpha: 0.06),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: rounded(12),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (mark case final Widget Function(Color) draw) ...[
                     draw(said),
-                    const SizedBox(width: 8),
+                    const Gap.across(8),
                   ],
                   Text(
                     label,
@@ -1675,7 +1675,7 @@ class _Lens extends StatelessWidget {
             height: 36,
             decoration: BoxDecoration(
               color: context.p.ink.withValues(alpha: 0.06),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: rounded(12),
             ),
             alignment: Alignment.center,
             child: Icon(

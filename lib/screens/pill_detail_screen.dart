@@ -188,7 +188,7 @@ class _PillDetailScreenState extends State<PillDetailScreen> {
                       if (mounted) setState(() {});
                     },
                   ),
-                  const SizedBox(width: 8),
+                  const Gap.across(8),
                   _RoundAction(
                     label: saved
                         ? context.l10n.removeFromSaved
@@ -202,7 +202,7 @@ class _PillDetailScreenState extends State<PillDetailScreen> {
                       if (mounted) setState(() {});
                     },
                   ),
-                  const SizedBox(width: 8),
+                  const Gap.across(8),
                   _RoundAction(
                     label: context.l10n.shareThisPill,
                     icon: Icons.ios_share_rounded,
@@ -215,16 +215,16 @@ class _PillDetailScreenState extends State<PillDetailScreen> {
                 padding: EdgeInsets.fromLTRB(22, top + 20, 22, 28),
                 children: [
                   _CardHead(pill: pill, onOpen: () => _openCard(context, pill)),
-                  const SizedBox(height: 22),
+                  const Gap(22),
                   if (answered != null) ...[
                     _AnsweredLine(pill: pill, given: answered),
-                    const SizedBox(height: 16),
+                    const Gap(16),
                   ],
                   // The same reveal the card shows. This used to print
                   // pill.answer alone, which on a worked problem is the last
                   // line of the solution and on a debate is one side of it.
                   RevealBody.onPage(pill, context.p),
-                  const SizedBox(height: 24),
+                  const Gap(24),
                   CardNoteSection(app: widget.app, pill: pill),
                 ],
               ),
@@ -302,7 +302,7 @@ class _CardHead extends StatelessWidget {
               child: _ringed(
                 context,
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(30),
+                  borderRadius: rounded(30),
                   child: AspectRatio(
                     // The picture's own shape: the card whole.
                     aspectRatio: 458 / 758,
@@ -338,7 +338,7 @@ class _CardHead extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         _Play(pill: pill, label: l.playTheCard, onTap: onOpen),
       ],
     );
@@ -405,11 +405,11 @@ class _Words extends StatelessWidget {
             Row(
               children: [
                 Flexible(child: subject),
-                const SizedBox(width: 9),
+                const Gap.across(9),
                 HardTag(accent: ring, ground: shown.color),
               ],
             ),
-          const SizedBox(height: 18),
+          const Gap(18),
           Text(
             pill.question,
             style: AppText.display(
@@ -420,7 +420,7 @@ class _Words extends StatelessWidget {
               color: onCard,
             ),
           ),
-          if (foot != null) ...[const SizedBox(height: 18), foot!],
+          if (foot != null) ...[const Gap(18), foot!],
         ],
       ),
     );
@@ -443,13 +443,13 @@ class _Open extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(11, 0, 14, 0),
       decoration: BoxDecoration(
         color: ink.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: rounded(999),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(Icons.open_in_full_rounded, size: 16, color: ink),
-          const SizedBox(width: 7),
+          const Gap.across(7),
           // Smaller rather than cut or spilling: at a large text size the
           // words are wider than the card.
           Flexible(
@@ -507,7 +507,7 @@ class _Play extends StatelessWidget {
           height: 52,
           decoration: BoxDecoration(
             color: ground,
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: rounded(999),
             border: ring == null
                 ? null
                 : Border.all(color: ring, width: HardRing.width),
@@ -516,7 +516,7 @@ class _Play extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(Icons.play_arrow_rounded, size: 24, color: ink),
-              const SizedBox(width: 6),
+              const Gap.across(6),
               Text(
                 label,
                 style: AppText.body(
@@ -611,7 +611,7 @@ class _AnsweredLine extends StatelessWidget {
           size: 16,
           color: right ? context.p.ink : context.p.alert,
         ),
-        const SizedBox(width: 8),
+        const Gap.across(8),
         Flexible(
           child: Text(
             right

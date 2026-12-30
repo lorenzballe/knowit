@@ -370,11 +370,11 @@ class _Body extends StatelessWidget {
               height: 5,
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: 0.32),
-                borderRadius: BorderRadius.circular(3),
+                borderRadius: rounded(3),
               ),
             ),
           ),
-          const SizedBox(height: 8),
+          const Gap(8),
           Row(
             children: [
               PlayerPress(
@@ -383,7 +383,7 @@ class _Body extends StatelessWidget {
                 onTap: () => Navigator.of(context).maybePop(),
                 child: const PlayerGlassDot(icon: CupertinoIcons.chevron_down),
               ),
-              const SizedBox(width: 14),
+              const Gap.across(14),
               Expanded(
                 child: Column(
                   children: [
@@ -397,7 +397,7 @@ class _Body extends StatelessWidget {
                         color: Colors.white.withValues(alpha: 0.55),
                       ),
                     ),
-                    const SizedBox(height: 3),
+                    const Gap(3),
                     Text(
                       l.summaryPartOf(at + 1, n),
                       maxLines: 1,
@@ -411,14 +411,14 @@ class _Body extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 14),
+              const Gap.across(14),
               // The close's twin, so the words sit in the middle.
-              const SizedBox(width: 38),
+              const Gap.across(38),
             ],
           ),
-          const SizedBox(height: 12),
+          const Gap(12),
           _Line(player: player),
-          SizedBox(height: short ? 18 : 30),
+          Gap(short ? 18 : 30),
           Center(
             child: ExcludeSemantics(
               child: AnimatedScale(
@@ -431,7 +431,7 @@ class _Body extends StatelessWidget {
                     : Curves.easeOutCubic,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(6),
+                    borderRadius: rounded(6),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withValues(alpha: 0.45),
@@ -450,7 +450,7 @@ class _Body extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(height: short ? 18 : 28),
+          Gap(short ? 18 : 28),
           Semantics(
             header: true,
             child: Text(
@@ -466,7 +466,7 @@ class _Body extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 4),
+          const Gap(4),
           Row(
             children: [
               Expanded(
@@ -492,13 +492,13 @@ class _Body extends StatelessWidget {
                 ),
             ],
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           _Scrubber(player: player),
-          const SizedBox(height: 10),
+          const Gap(10),
           _Foot(app: app, player: player),
-          const SizedBox(height: 26),
+          const Gap(26),
           for (int k = 0; k < n; k++) _PartRow(app: app, player: player, k: k),
-          const SizedBox(height: 10),
+          const Gap(10),
           Center(
             child: TextButton(
               key: const ValueKey('book-player-stop'),
@@ -543,7 +543,7 @@ class _Line extends StatelessWidget {
                 margin: EdgeInsets.only(right: k == n - 1 ? 0 : 4),
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: 0.18),
-                  borderRadius: BorderRadius.circular(9),
+                  borderRadius: rounded(9),
                 ),
                 alignment: Alignment.centerLeft,
                 child: FractionallySizedBox(
@@ -551,7 +551,7 @@ class _Line extends StatelessWidget {
                   child: Container(
                     decoration: BoxDecoration(
                       color: Colors.white.withValues(alpha: 0.9),
-                      borderRadius: BorderRadius.circular(9),
+                      borderRadius: rounded(9),
                     ),
                   ),
                 ),
@@ -643,7 +643,7 @@ class _ScrubberState extends State<_Scrubber> {
                         height: h,
                         decoration: BoxDecoration(
                           color: Colors.white.withValues(alpha: 0.2),
-                          borderRadius: BorderRadius.circular(6),
+                          borderRadius: rounded(6),
                         ),
                       ),
                       AnimatedContainer(
@@ -652,7 +652,7 @@ class _ScrubberState extends State<_Scrubber> {
                         width: (w * share).clamp(h, w),
                         decoration: BoxDecoration(
                           color: Colors.white.withValues(alpha: on ? 1 : 0.88),
-                          borderRadius: BorderRadius.circular(6),
+                          borderRadius: rounded(6),
                         ),
                       ),
                     ],
@@ -721,7 +721,7 @@ class _PartRow extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(14, 12, 14, 13),
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.10),
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: rounded(18),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -733,7 +733,7 @@ class _PartRow extends StatelessWidget {
                     size: 14,
                     color: p.ink.withValues(alpha: 0.7),
                   ),
-                  const SizedBox(width: 6),
+                  const Gap.across(6),
                   Expanded(
                     child: Text(
                       l.summaryNowPlaying.toUpperCase(),
@@ -759,7 +759,7 @@ class _PartRow extends StatelessWidget {
                     ),
                 ],
               ),
-              const SizedBox(height: 7),
+              const Gap(7),
               Text(
                 '${k + 1}. ${part.title}',
                 style: AppText.display(
@@ -782,7 +782,7 @@ class _PartRow extends StatelessWidget {
         key: ValueKey('book-part-$k'),
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.fromLTRB(14, 9, 14, 9),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -809,7 +809,7 @@ class _PartRow extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
+              const Gap.across(8),
               if (locked)
                 Icon(
                   Icons.lock_rounded,
@@ -878,10 +878,10 @@ class _Foot extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: 20),
-        const SizedBox(height: 6),
+        const Gap(20),
+        const Gap(6),
         Center(
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.all(8),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -896,7 +896,7 @@ class _Foot extends StatelessWidget {
                     color: Colors.white,
                   ),
                 ),
-                const SizedBox(width: 28),
+                const Gap.across(28),
                 _Control(
                   key: const ValueKey('book-player-play'),
                   label: waiting
@@ -923,7 +923,7 @@ class _Foot extends StatelessWidget {
                           ),
                           transitionBuilder: (c, a) =>
                               ScaleTransition(scale: a, child: c),
-                          child: Padding(
+                          child: Pad(
                             key: ValueKey(player.playing),
                             padding: EdgeInsets.only(
                               left: player.playing ? 0 : 4,
@@ -944,7 +944,7 @@ class _Foot extends StatelessWidget {
                           ),
                         ),
                 ),
-                const SizedBox(width: 28),
+                const Gap.across(28),
                 _Control(
                   key: const ValueKey('book-player-next'),
                   label: l.summaryNextPart,
@@ -967,10 +967,10 @@ class _Foot extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 12),
+        const Gap(12),
         _Tools(player: player),
         if (!player.whole) ...[
-          const SizedBox(height: 14),
+          const Gap(14),
           Text(
             l.summaryFreeNote,
             key: const ValueKey('book-player-free-note'),
@@ -1018,7 +1018,7 @@ class _Tools extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             lead,
-            const SizedBox(width: 7),
+            const Gap.across(7),
             ExcludeSemantics(
               child: Text(
                 label,
@@ -1050,7 +1050,7 @@ class _Tools extends StatelessWidget {
             ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
           ),
         ),
-        const SizedBox(width: 10),
+        const Gap.across(10),
         chip(
           key: const ValueKey('book-player-sleep'),
           label: player.sleepAtEnd
@@ -1091,7 +1091,7 @@ class _Offer extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
       decoration: BoxDecoration(
         color: p.surfaceRaised,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: rounded(22),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1105,7 +1105,7 @@ class _Offer extends StatelessWidget {
               color: p.link,
             ),
           ),
-          const SizedBox(height: 8),
+          const Gap(8),
           Text(
             l.bookAudioOfferTitle,
             style: AppText.display(
@@ -1116,7 +1116,7 @@ class _Offer extends StatelessWidget {
               color: p.ink,
             ),
           ),
-          const SizedBox(height: 6),
+          const Gap(6),
           Text(
             l.bookAudioOfferLine,
             style: AppText.body(
@@ -1125,7 +1125,7 @@ class _Offer extends StatelessWidget {
               color: p.ink.withValues(alpha: 0.7),
             ),
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           ChunkyButton(
             key: const ValueKey('book-player-plus'),
             label: plusActionOf(context),
@@ -1169,7 +1169,7 @@ class _Said extends StatelessWidget {
           ),
         ),
         if (action != null && onAction != null) ...[
-          const SizedBox(height: 12),
+          const Gap(12),
           Center(
             child: Semantics(
               button: true,
@@ -1183,7 +1183,7 @@ class _Said extends StatelessWidget {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: ink.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: rounded(999),
                   ),
                   child: Text(
                     action,

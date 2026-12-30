@@ -134,9 +134,9 @@ class _CoursePageState extends State<CoursePage> {
                       padding: const EdgeInsets.only(bottom: 20),
                       children: [
                         SizedBox(height: head, child: _head(under)),
-                        const SizedBox(height: 24),
+                        const Gap(24),
                         for (final Widget row in widget.rows)
-                          Padding(
+                          Pad(
                             padding: const EdgeInsets.symmetric(horizontal: 20),
                             child: row,
                           ),
@@ -168,14 +168,14 @@ class _CoursePageState extends State<CoursePage> {
               ),
             ),
           ),
-          Padding(
+          Pad(
             padding: EdgeInsets.fromLTRB(20, 8, 20, media.padding.bottom + 12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 widget.action,
                 if (widget.note case final String note?) ...[
-                  const SizedBox(height: 8),
+                  const Gap(8),
                   Text(
                     note,
                     textAlign: TextAlign.center,
@@ -265,14 +265,14 @@ class _CoursePageState extends State<CoursePage> {
                   child: Row(
                     children: [
                       for (int i = 0; i < widget.of; i++) ...[
-                        if (i > 0) const SizedBox(width: 4),
+                        if (i > 0) const Gap.across(4),
                         Expanded(
                           child: DecoratedBox(
                             decoration: BoxDecoration(
                               color: i < widget.done
                                   ? ink
                                   : ink.withValues(alpha: 0.2),
-                              borderRadius: BorderRadius.circular(3),
+                              borderRadius: rounded(3),
                             ),
                             child: const SizedBox.expand(),
                           ),
@@ -435,7 +435,7 @@ class CourseStep extends StatelessWidget {
               bottom: 0,
               child: rail(!last, done ? color : rest),
             ),
-            Padding(
+            Pad(
               padding: EdgeInsets.symmetric(vertical: air),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -450,7 +450,7 @@ class CourseStep extends StatelessWidget {
                     ),
                     child: mark,
                   ),
-                  const SizedBox(width: 16),
+                  const Gap.across(16),
                   Expanded(
                     child: ConstrainedBox(
                       constraints: BoxConstraints(minHeight: disc),
@@ -484,7 +484,7 @@ class CourseStep extends StatelessWidget {
                               ),
                             ),
                           if (line case final String line?) ...[
-                            SizedBox(height: dense ? 1 : 3),
+                            Gap(dense ? 1 : 3),
                             Text(
                               line,
                               style: AppText.body(
@@ -499,7 +499,7 @@ class CourseStep extends StatelessWidget {
                     ),
                   ),
                   if (trailing case final Widget end?)
-                    Padding(
+                    Pad(
                       padding: const EdgeInsetsDirectional.only(start: 12),
                       child: ConstrainedBox(
                         constraints: BoxConstraints(minHeight: disc),

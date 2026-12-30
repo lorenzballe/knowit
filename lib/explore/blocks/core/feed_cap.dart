@@ -41,14 +41,14 @@ class FeedCapCard extends StatelessWidget {
         'cap': AppState.kExploreFreeCardsKnob.value,
       });
     }
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
       child: Container(
         key: const ValueKey('explore-cap'),
         padding: const EdgeInsets.fromLTRB(22, 22, 22, 14),
         decoration: BoxDecoration(
           color: p.surfaceRaised,
-          borderRadius: BorderRadius.circular(26),
+          borderRadius: rounded(26),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -62,7 +62,7 @@ class FeedCapCard extends StatelessWidget {
                 color: p.inkMuted,
               ),
             ),
-            const SizedBox(height: 10),
+            const Gap(10),
             Text(
               l.exploreCapTitle,
               key: const ValueKey('explore-cap-title'),
@@ -74,7 +74,7 @@ class FeedCapCard extends StatelessWidget {
                 color: p.ink,
               ),
             ),
-            const SizedBox(height: 8),
+            const Gap(8),
             Text(
               l.exploreCapLine(read),
               style: AppText.body(
@@ -83,9 +83,9 @@ class FeedCapCard extends StatelessWidget {
                 color: p.ink.withValues(alpha: 0.62),
               ),
             ),
-            const SizedBox(height: 16),
+            const Gap(16),
             Container(height: 1, color: p.line),
-            const SizedBox(height: 14),
+            const Gap(14),
             Text(
               l.exploreCapPlus,
               style: AppText.body(
@@ -103,7 +103,7 @@ class FeedCapCard extends StatelessWidget {
                 behavior: HitTestBehavior.opaque,
                 onTap: () =>
                     requirePlus(context, app, () {}, source: 'explore end'),
-                child: Padding(
+                child: Pad(
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   child: Text(
                     '${plusActionOf(context)}  ›',

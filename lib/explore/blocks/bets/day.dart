@@ -257,7 +257,7 @@ class DayTile extends StatelessWidget {
             ),
           ),
           if (s != null) ...[
-            const SizedBox(height: 6),
+            const Gap(6),
             Text(
               l.elided(l.betsYouWereSure(s)),
               style: AppText.body(
@@ -270,7 +270,7 @@ class DayTile extends StatelessWidget {
           ],
           BetWhy(pill, ink: ink),
           if (first) ...[
-            const SizedBox(height: 12),
+            const Gap(12),
             Align(
               alignment: Alignment.centerLeft,
               child: BetButton(
@@ -327,7 +327,7 @@ class DayTile extends StatelessWidget {
             color: ink.ink,
           ),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         BetTrack(
           key: ValueKey('bets-day-track-${pill.id}'),
           ink: ink,
@@ -338,7 +338,7 @@ class DayTile extends StatelessWidget {
           answer: laid ? (answer.value, answer.value) : null,
           onChanged: open ? (v) => day.keepDraft(key, {'g': v}) : null,
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         foot,
       ],
     );
@@ -349,7 +349,7 @@ class DayTile extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
               color: ink.ink,
-              borderRadius: BorderRadius.circular(99),
+              borderRadius: rounded(99),
             ),
             child: BetKicker(
               shelf.flag('same', false) ? l.betsDayTagSame : l.betsDayTag,

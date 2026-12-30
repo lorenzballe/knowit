@@ -314,7 +314,7 @@ class _FullCardScreenState extends State<FullCardScreen> {
           child: SafeArea(
             child: Column(
               children: [
-                Padding(
+                Pad(
                   padding: const EdgeInsets.fromLTRB(20, 4, 12, 0),
                   child: SizedBox(
                     height: 44,
@@ -359,7 +359,7 @@ class _FullCardScreenState extends State<FullCardScreen> {
                   ),
                 ),
                 Expanded(
-                  child: Padding(
+                  child: Pad(
                     padding: const EdgeInsets.fromLTRB(10, 6, 10, 0),
                     child: GestureDetector(
                       key: const ValueKey('full-card-face'),
@@ -418,7 +418,7 @@ class _FullCardScreenState extends State<FullCardScreen> {
                 AnimatedSwitcher(
                   duration: const Duration(milliseconds: 240),
                   child: _read
-                      ? Padding(
+                      ? Pad(
                           key: const ValueKey('full-card-on'),
                           padding: const EdgeInsets.fromLTRB(20, 14, 20, 10),
                           child: SizedBox(
@@ -440,7 +440,7 @@ class _FullCardScreenState extends State<FullCardScreen> {
                             ),
                           ),
                         )
-                      : const SizedBox(height: 14),
+                      : const Gap(14),
                 ),
               ],
             ),

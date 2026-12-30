@@ -250,7 +250,7 @@ class ChallengeGround extends StatelessWidget {
                 ],
               )
             : null,
-        borderRadius: BorderRadius.circular(radius),
+        borderRadius: rounded(radius),
         border: line == null || line.a == 0
             ? null
             : Border.all(color: line, width: 1),
@@ -258,7 +258,7 @@ class ChallengeGround extends StatelessWidget {
       child: words == null || foregroundOpacity <= 0
           ? const SizedBox.expand()
           : ClipRRect(
-              borderRadius: BorderRadius.circular(radius),
+              borderRadius: rounded(radius),
               child: Opacity(
                 opacity: foregroundOpacity.clamp(0.0, 1.0),
                 child: at == null
@@ -437,7 +437,7 @@ class _ChallengePagerState extends State<ChallengePager> {
                   )
                 : null,
           );
-          return Padding(
+          return Pad(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(
               children: [
@@ -537,7 +537,7 @@ class ChallengeDots extends StatelessWidget {
                     key: ValueKey('$name-dot-$i'),
                     behavior: HitTestBehavior.opaque,
                     onTap: () => onPick(i),
-                    child: Padding(
+                    child: Pad(
                       // Room to tap above the dot, none under it: the
                       // next section's own gap is the room below.
                       padding: const EdgeInsets.fromLTRB(3, 8, 3, 0),
@@ -554,7 +554,7 @@ class ChallengeDots extends StatelessWidget {
                               color: ink.withValues(
                                 alpha: lerpDouble(0.2, 0.9, near),
                               ),
-                              borderRadius: BorderRadius.circular(2.5),
+                              borderRadius: rounded(2.5),
                             ),
                           );
                         },
@@ -910,7 +910,7 @@ class _ChallengeTileState extends State<ChallengeTile> {
                   replay: _replay,
                 ),
               ),
-            Padding(
+            Pad(
               padding: ChallengeTile.pad,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -923,7 +923,7 @@ class _ChallengeTileState extends State<ChallengeTile> {
                     textScaler: scaler,
                     style: ChallengeTile.skillStyle(kicker, skill),
                   ),
-                  const SizedBox(height: 8),
+                  const Gap(8),
                   Expanded(
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.end,
@@ -1011,9 +1011,7 @@ class _ChallengeTileState extends State<ChallengeTile> {
               : Duration(milliseconds: _down ? 90 : 320),
           curve: _down ? Curves.easeOut : Curves.easeOutBack,
           child: DecoratedBox(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(kChallengeCorner),
-            ),
+            decoration: BoxDecoration(borderRadius: rounded(kChallengeCorner)),
             child: spec.heroTag == null
                 ? ground
                 : Hero(

@@ -27,6 +27,7 @@ import '../../explore/blocks/core/own_explore.dart';
 import '../../explore/catalogue.dart';
 import '../../explore/explore_block.dart';
 import '../../remote/remote.dart';
+import '../dress.dart' show Pad;
 
 /// The sections of [config]'s `explore` part, in order, or the build's own
 /// when the part is missing, null, or has no list of sections. A section
@@ -461,7 +462,7 @@ class _SlotState extends State<_Slot> with SingleTickerProviderStateMixin {
           : drawn;
       body = slot.gap <= 0
           ? watched
-          : Padding(
+          : Pad(
               padding: EdgeInsets.only(top: slot.gap),
               child: watched,
             );

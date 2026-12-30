@@ -240,7 +240,7 @@ class _SixtySecondsState extends State<SixtySeconds>
     for (final p in widget.pills) {
       widget.onShown?.call(p);
     }
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: AnimatedSize(
         duration: const Duration(milliseconds: 260),
@@ -264,7 +264,7 @@ class _SixtySecondsState extends State<SixtySeconds>
     padding: EdgeInsets.all(pad),
     decoration: BoxDecoration(
       color: context.p.ink.withValues(alpha: 0.06),
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: rounded(24),
     ),
     child: child,
   );
@@ -289,9 +289,9 @@ class _SixtySecondsState extends State<SixtySeconds>
                   color: ink,
                 ),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
-                child: Padding(
+                child: Pad(
                   padding: const EdgeInsets.only(bottom: 4),
                   child: Text(
                     context.l10n.sixtySecondsFor,
@@ -306,24 +306,24 @@ class _SixtySecondsState extends State<SixtySeconds>
               ),
             ],
           ),
-          const SizedBox(height: 18),
+          const Gap(18),
           Row(
             children: [
               for (int i = 0; i < widget.pills.length; i++) ...[
-                if (i > 0) const SizedBox(width: 4),
+                if (i > 0) const Gap.across(4),
                 Expanded(
                   child: Container(
                     height: 8,
                     decoration: BoxDecoration(
                       color: widget.pills[i].color,
-                      borderRadius: BorderRadius.circular(9),
+                      borderRadius: rounded(9),
                     ),
                   ),
                 ),
               ],
             ],
           ),
-          const SizedBox(height: 18),
+          const Gap(18),
           FlatButton(
             key: const ValueKey('sixty-start'),
             label: context.l10n.sixtyStart,
@@ -376,7 +376,7 @@ class _SixtySecondsState extends State<SixtySeconds>
                   ),
                   Expanded(
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(9),
+                      borderRadius: rounded(9),
                       child: SizedBox(
                         height: 6,
                         child: Stack(
@@ -396,7 +396,7 @@ class _SixtySecondsState extends State<SixtySeconds>
                       ),
                     ),
                   ),
-                  const SizedBox(width: 10),
+                  const Gap.across(10),
                   Text(
                     l.nOfM(at + 1, widget.pills.length),
                     style: AppText.body(
@@ -410,9 +410,9 @@ class _SixtySecondsState extends State<SixtySeconds>
               );
             },
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           CardHead(pill: p),
-          const SizedBox(height: 12),
+          const Gap(12),
           SizedBox(
             height: 132,
             child: CardQuestion(
@@ -426,7 +426,7 @@ class _SixtySecondsState extends State<SixtySeconds>
               alignment: Alignment.centerLeft,
             ),
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           Row(
             children: [
               Expanded(
@@ -442,7 +442,7 @@ class _SixtySecondsState extends State<SixtySeconds>
                   onTap: () => _answer(false),
                 ),
               ),
-              const SizedBox(width: 8),
+              const Gap.across(8),
               Expanded(
                 child: FlatButton(
                   key: const ValueKey('sixty-true'),
@@ -458,7 +458,7 @@ class _SixtySecondsState extends State<SixtySeconds>
               ),
             ],
           ),
-          const SizedBox(height: 14),
+          const Gap(14),
           Text(
             l.sixtyScore(_right),
             style: AppText.body(
@@ -507,7 +507,7 @@ class _SixtySecondsState extends State<SixtySeconds>
                   color: ink,
                 ),
               ),
-              Padding(
+              Pad(
                 padding: const EdgeInsets.only(bottom: 6),
                 child: Text(
                   allAnswered ? l.sixtyIn((_took ?? 0).round()) : l.sixtyTimeUp,
@@ -522,7 +522,7 @@ class _SixtySecondsState extends State<SixtySeconds>
             ],
           ),
           if (misses.isEmpty) ...[
-            const SizedBox(height: 12),
+            const Gap(12),
             Text(
               l.sixtyPerfect,
               style: AppText.body(
@@ -534,10 +534,10 @@ class _SixtySecondsState extends State<SixtySeconds>
             ),
           ],
           for (final int i in misses) ...[
-            const SizedBox(height: 12),
+            const Gap(12),
             _miss(context, widget.pills[i]),
           ],
-          const SizedBox(height: 16),
+          const Gap(16),
           FlatButton(
             key: const ValueKey('sixty-again'),
             label: l.sixtyAgain,
@@ -587,7 +587,7 @@ class _SixtySecondsState extends State<SixtySeconds>
                 ),
               ),
             ),
-            const SizedBox(width: 10),
+            const Gap.across(10),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -603,7 +603,7 @@ class _SixtySecondsState extends State<SixtySeconds>
                       color: ink,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const Gap(4),
                   Text(
                     firstLines(
                       p.answer.replaceFirst(

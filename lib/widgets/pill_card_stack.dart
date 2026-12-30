@@ -665,7 +665,7 @@ class _PillCardStackState extends State<PillCardStack>
           content: Row(
             children: [
               Icon(Icons.groups_rounded, size: 18, color: context.p.onInverse),
-              const SizedBox(width: 10),
+              const Gap.across(10),
               Expanded(child: Text(line)),
             ],
           ),
@@ -1178,7 +1178,7 @@ class _PillCardStackState extends State<PillCardStack>
         // At the top of its room, under the row over it, rather than in
         // its middle: where a tall phone leaves more than a card's tallest
         // proportion, the black left over goes under the deck.
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.only(top: _airTop),
           child: Align(
             alignment: Alignment.topCenter,
@@ -1520,7 +1520,7 @@ class _DeckSkeletonState extends State<DeckSkeleton>
       height: tall,
       decoration: BoxDecoration(
         color: shape,
-        borderRadius: BorderRadius.circular(radius ?? tall / 2),
+        borderRadius: rounded(radius ?? tall / 2),
       ),
     );
     Widget round(double size) => Container(
@@ -1529,7 +1529,7 @@ class _DeckSkeletonState extends State<DeckSkeleton>
       decoration: BoxDecoration(color: shape, shape: BoxShape.circle),
     );
 
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(top: _PillCardStackState._airTop),
       child: Align(
         alignment: Alignment.topCenter,
@@ -1546,7 +1546,7 @@ class _DeckSkeletonState extends State<DeckSkeleton>
             // The question's lines at the size a card sets its question.
             final double q = math.max(height * 0.034, 18) * 0.92;
             final double inner = box.maxWidth - 52;
-            final Widget shapes = Padding(
+            final Widget shapes = Pad(
               padding: const EdgeInsets.fromLTRB(26, 26, 26, 22),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -1555,7 +1555,7 @@ class _DeckSkeletonState extends State<DeckSkeleton>
                   Row(
                     children: [
                       round(14),
-                      const SizedBox(width: 9),
+                      const Gap.across(9),
                       bar(inner * 0.22, 10),
                       const Spacer(),
                       bar(inner * 0.3, 22),
@@ -1574,7 +1574,7 @@ class _DeckSkeletonState extends State<DeckSkeleton>
                     child: Container(
                       decoration: BoxDecoration(
                         color: shape.withValues(alpha: shape.a * 0.7),
-                        borderRadius: BorderRadius.circular(22),
+                        borderRadius: rounded(22),
                       ),
                     ),
                   ),
@@ -1585,7 +1585,7 @@ class _DeckSkeletonState extends State<DeckSkeleton>
                       bar(inner * 0.36, 10),
                       const Spacer(),
                       round(34),
-                      const SizedBox(width: 10),
+                      const Gap.across(10),
                       round(34),
                     ],
                   ),
@@ -1609,7 +1609,7 @@ class _DeckSkeletonState extends State<DeckSkeleton>
                       child: DecoratedBox(
                         decoration: BoxDecoration(
                           color: behind,
-                          borderRadius: BorderRadius.circular(34),
+                          borderRadius: rounded(34),
                         ),
                       ),
                     ),
@@ -1618,7 +1618,7 @@ class _DeckSkeletonState extends State<DeckSkeleton>
                     child: DecoratedBox(
                       decoration: BoxDecoration(
                         color: card,
-                        borderRadius: BorderRadius.circular(34),
+                        borderRadius: rounded(34),
                       ),
                       // The light lights the shapes alone, never the card's
                       // ground between them.

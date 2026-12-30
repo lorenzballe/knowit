@@ -2258,7 +2258,7 @@ class _SplashState extends State<_Splash> {
             bottom: false,
             minimum: const EdgeInsets.only(top: 12),
             child: Builder(
-              builder: (context) => Padding(
+              builder: (context) => Pad(
                 padding: EdgeInsets.only(
                   bottom: MediaQuery.paddingOf(context).bottom,
                 ),
@@ -2831,7 +2831,7 @@ class _AstutoShellState extends State<AstutoShell>
                             // and the profile scroll on under a glass bar,
                             // and pad their own foot so the last row can
                             // still be lifted clear of it.
-                            builder: (context) => Padding(
+                            builder: (context) => Pad(
                               padding: EdgeInsets.only(
                                 bottom: i == 0 || !barGlass
                                     ? MediaQuery.paddingOf(context).bottom
@@ -3055,7 +3055,7 @@ class _AstutoTabBar extends StatelessWidget {
     if (!appleGlass) return _solidBar(context);
     final double foot = MediaQuery.paddingOf(context).bottom;
     final Widget bar = _appleBar(context);
-    return Padding(
+    return Pad(
       padding: EdgeInsets.fromLTRB(22, 4, 22, MiniDock.appleBarFoot(foot)),
       child: small == null
           ? bar
@@ -3078,7 +3078,7 @@ class _AstutoTabBar extends StatelessWidget {
   /// photographs the app. A solid floating bar; the lit tab a pill of the
   /// inverse colour, its name unfurling in it as the reader arrives.
   Widget _solidBar(BuildContext context) {
-    return Padding(
+    return Pad(
       padding: EdgeInsets.fromLTRB(
         18,
         4,
@@ -3091,7 +3091,7 @@ class _AstutoTabBar extends StatelessWidget {
           color: context.p.surfaceRaised,
           // A little less round than a pill: 26 on the bar and 16 on the lit
           // tab, the pair chosen on the tab-bar sheet (107b).
-          borderRadius: BorderRadius.circular(26),
+          borderRadius: rounded(26),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(
@@ -3131,7 +3131,7 @@ class _AstutoTabBar extends StatelessWidget {
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => onChanged(i),
-                    child: Padding(
+                    child: Pad(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 4,
                         vertical: 5,
@@ -3139,7 +3139,7 @@ class _AstutoTabBar extends StatelessWidget {
                       child: DecoratedBox(
                         decoration: BoxDecoration(
                           color: context.p.ink.withValues(alpha: 0.09 * on),
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: rounded(20),
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -3149,7 +3149,7 @@ class _AstutoTabBar extends StatelessWidget {
                               size: 22,
                               color: lit2,
                             ),
-                            const SizedBox(height: 2),
+                            const Gap(2),
                             Text(
                               label,
                               maxLines: 1,

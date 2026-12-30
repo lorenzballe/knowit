@@ -248,14 +248,14 @@ class _WeekCard extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: rounded(24),
           child: SizedBox(
             width: width,
             child: Stack(
               fit: StackFit.expand,
               children: [
                 BookLight(book: book),
-                Padding(
+                Pad(
                   padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
                   child: Column(
                     children: [
@@ -273,13 +273,13 @@ class _WeekCard extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 14),
+                      const Gap(14),
                       DecoratedBox(
                         decoration: BoxDecoration(
                           color: _ink,
-                          borderRadius: BorderRadius.circular(99),
+                          borderRadius: rounded(99),
                         ),
-                        child: Padding(
+                        child: Pad(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 12,
                             vertical: 6,
@@ -298,7 +298,7 @@ class _WeekCard extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      const Gap(8),
                       Text(
                         read > 0 && read < of
                             ? l.pathReadOf(read, of)
@@ -381,17 +381,17 @@ class BookWide extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: rounded(24),
           child: Stack(
             fit: StackFit.expand,
             children: [
               BookLight(book: book),
-              Padding(
+              Pad(
                 padding: const EdgeInsets.all(16),
                 child: Row(
                   children: [
                     BookCover(book: book, width: _cover, listenMark: heard),
-                    const SizedBox(width: 16),
+                    const Gap.across(16),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -410,7 +410,7 @@ class BookWide extends StatelessWidget {
                               color: _ink,
                             ),
                           ),
-                          const SizedBox(height: 6),
+                          const Gap(6),
                           Expanded(
                             child: Text(
                               about ?? book.book.author,
@@ -423,7 +423,7 @@ class BookWide extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const SizedBox(height: 6),
+                          const Gap(6),
                           Text(
                             [?badge, last].join(' · '),
                             maxLines: 1,
@@ -436,7 +436,7 @@ class BookWide extends StatelessWidget {
                             ),
                           ),
                           if (begun) ...[
-                            const SizedBox(height: 8),
+                            const Gap(8),
                             PathBars(
                               shares: [read / of],
                               colour: _ink,

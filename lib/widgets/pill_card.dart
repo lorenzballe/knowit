@@ -276,7 +276,7 @@ class PillCard extends StatelessWidget {
                       onSave!.call();
                     },
                   ),
-                  const SizedBox(width: 4),
+                  const Gap.across(4),
                   _CardControl(
                     label: context.l10n.shareThisPill,
                     icon: Icons.ios_share_rounded,
@@ -430,7 +430,7 @@ class PillCard extends StatelessWidget {
       return Container(
         decoration: cardFace(context, groundOf(pill), radius: 34, lift: 1),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(34),
+          borderRadius: rounded(34),
           // One shape liked or not, so the page keeps its element.
           child: Stack(
             fit: StackFit.expand,
@@ -503,7 +503,7 @@ class PillCard extends StatelessWidget {
                       // own height, so the head keeps the mark's sixteen
                       // and the back under it keeps the room it measured.
                       CardMark(pill: pill, size: 16, ink: _accent ?? pill.ink),
-                      const SizedBox(width: 9),
+                      const Gap.across(9),
                       Text(
                         context.l10n.subjectOf(pill.topic).toUpperCase(),
                         style: AppText.label(
@@ -535,7 +535,7 @@ class PillCard extends StatelessWidget {
                         ),
                       ],
                       if (_accent case final Color accent) ...[
-                        const SizedBox(width: 9),
+                        const Gap.across(9),
                         HardTag(accent: accent, ground: pill.color),
                       ],
                       // A card about where the reader lives says so in a
@@ -545,7 +545,7 @@ class PillCard extends StatelessWidget {
                       if (!flipped)
                         if (placePillOf(context, pill.place, home)
                             case final String near) ...[
-                          const SizedBox(width: 9),
+                          const Gap.across(9),
                           PlacePill(
                             key: const ValueKey('place-line'),
                             text: near,
@@ -557,7 +557,7 @@ class PillCard extends StatelessWidget {
                           ),
                         ],
                       if (isReview || isOwn) ...[
-                        const SizedBox(width: 9),
+                        const Gap.across(9),
                         Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 10,
@@ -565,7 +565,7 @@ class PillCard extends StatelessWidget {
                           ),
                           decoration: BoxDecoration(
                             color: pill.wash,
-                            borderRadius: BorderRadius.circular(999),
+                            borderRadius: rounded(999),
                           ),
                           child: Text(
                             isReview
@@ -588,7 +588,7 @@ class PillCard extends StatelessWidget {
                 Row(
                   children: [
                     if (liked) LikedMark(ink: pill.ink),
-                    if (liked && indexLabel != null) const SizedBox(width: 8),
+                    if (liked && indexLabel != null) const Gap.across(8),
                     if (indexLabel != null)
                       Text(
                         indexLabel!,
@@ -725,7 +725,7 @@ class PlacePill extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(7, 4, 10, 4),
       decoration: BoxDecoration(
         color: wash,
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: rounded(999),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -733,7 +733,7 @@ class PlacePill extends StatelessWidget {
           ExcludeSemantics(
             child: Icon(Icons.near_me_rounded, size: 12, color: muted),
           ),
-          const SizedBox(width: 4),
+          const Gap.across(4),
           Text(
             text,
             maxLines: 1,
@@ -773,16 +773,16 @@ class _WhyLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Color muted = quietInk(ink, 0.66);
-    final Widget line = Padding(
+    final Widget line = Pad(
       padding: const EdgeInsets.only(top: 8),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
+          Pad(
             padding: const EdgeInsets.only(top: 1.5),
             child: ExcludeSemantics(child: Icon(icon, size: 14, color: muted)),
           ),
-          const SizedBox(width: 5),
+          const Gap.across(5),
           Flexible(
             child: Text.rich(
               TextSpan(
@@ -861,7 +861,7 @@ class _FrontFace extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 18),
+        const Gap(18),
         Text(
           context.l10n.tapToReveal,
           style: AppText.body(
@@ -909,7 +909,7 @@ class _SceneFront extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(height: 12),
+            const Gap(12),
             SizedBox(
               height: room,
               child: ScaledText(
@@ -920,7 +920,7 @@ class _SceneFront extends StatelessWidget {
                 styleFor: styleFor,
               ),
             ),
-            const SizedBox(height: 14),
+            const Gap(14),
             Expanded(
               child: SceneView(
                 scene: pill.scene!,
@@ -928,7 +928,7 @@ class _SceneFront extends StatelessWidget {
                 ground: pill.color,
               ),
             ),
-            const SizedBox(height: 10),
+            const Gap(10),
             Text(
               context.l10n.tapToReveal,
               style: AppText.body(
@@ -1009,7 +1009,7 @@ class _BackFace extends StatelessWidget {
         children: [
           PopIn(delay: const Duration(milliseconds: 260), child: verdict),
           if (estimate != null) ...[
-            const SizedBox(height: 6),
+            const Gap(6),
             PlaceItReveal(
               pill: pill,
               estimate: estimate,
@@ -1310,7 +1310,7 @@ class _Verdict extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // The words say right or wrong; the mark repeats it in shape.
-          Padding(
+          Pad(
             padding: const EdgeInsets.only(top: 3),
             child: ExcludeSemantics(
               child: Icon(
@@ -1721,19 +1721,19 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
           liveRegion: true,
           // A quiet pill of the card's own ink: read before the question,
           // never louder than it.
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.only(top: 6),
             child: Container(
               padding: const EdgeInsets.fromLTRB(8, 5, 12, 5),
               decoration: BoxDecoration(
                 color: ink.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(99),
+                borderRadius: rounded(99),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(head.icon, size: 15, color: ink),
-                  const SizedBox(width: 6),
+                  const Gap.across(6),
                   Flexible(
                     child: Text(
                       head.text,
@@ -1752,7 +1752,7 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
             ),
           ),
         ),
-        const SizedBox(height: 12),
+        const Gap(12),
         Expanded(child: _face(context)),
       ],
     );
@@ -1828,7 +1828,7 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
                     styleFor: (size) => _questionStyle(pill, size),
                   ),
                 ),
-                const SizedBox(height: 22),
+                const Gap(22),
                 if (options != null)
                   _PickGroup(
                     pill: pill,
@@ -1889,7 +1889,7 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
                 SizedBox(height: _footGapFor(promptHeight)),
                 // Kept clear of the corner where the card's save and share
                 // sit, so the line wraps rather than running under them.
-                Padding(
+                Pad(
                   padding: EdgeInsets.only(
                     right: widget.corner ? _CardControl.room : 0,
                   ),
@@ -1916,7 +1916,7 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 13),
             decoration: BoxDecoration(
               color: pill.wash,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: rounded(14),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1929,7 +1929,7 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
                     color: quietInk(pill.ink, 0.6),
                   ),
                 ),
-                const SizedBox(height: 5),
+                const Gap(5),
                 Text(
                   pill.hint,
                   style: AppText.body(
@@ -1969,7 +1969,7 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
                         color: quietInk(pill.ink, 0.65),
                       ),
                     ),
-                    const SizedBox(width: 7),
+                    const Gap.across(7),
                     Flexible(
                       child: Text(
                         context.l10n.giveMeANudge,
@@ -2014,7 +2014,7 @@ class _InputGroup extends StatelessWidget {
             child!,
             if (step case final Widget step when f > 0)
               _PickGroup._part(
-                Padding(
+                Pad(
                   padding: const EdgeInsets.only(top: _PickGroup.stepGap),
                   child: step,
                 ),
@@ -2237,7 +2237,7 @@ class _PickGroup extends StatelessWidget {
           // The gap under it goes with it; under the one kept, it goes as
           // the step comes, which brings its own.
           final double gap = last ? 0 : (i == kept ? _gap * (1 - f) : _gap);
-          row = Padding(
+          row = Pad(
             padding: EdgeInsets.only(bottom: gap),
             child: row,
           );
@@ -2246,7 +2246,7 @@ class _PickGroup extends StatelessWidget {
         if (step case final Widget step when f > 0) {
           rows.add(
             _part(
-              Padding(
+              Pad(
                 padding: const EdgeInsets.only(top: stepGap),
                 child: step,
               ),
@@ -2423,7 +2423,7 @@ class _NumberInputState extends State<_NumberInput> {
                 // Filled, never outlined: a touch deeper than the panels'
                 // wash, which leaned on a hairline to stand off the card.
                 color: taken ? pill.ink : pill.ink.withValues(alpha: 0.13),
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: rounded(14),
                 border: Border.all(color: Colors.transparent),
               ),
               child: Row(
@@ -2493,7 +2493,7 @@ class _NumberInputState extends State<_NumberInput> {
             ),
           ),
         ),
-        const SizedBox(width: 10),
+        const Gap.across(10),
         Semantics(
           button: !taken,
           selected: taken,
@@ -2510,7 +2510,7 @@ class _NumberInputState extends State<_NumberInput> {
                 height: 54,
                 decoration: BoxDecoration(
                   color: pill.ink,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: rounded(14),
                 ),
                 alignment: Alignment.center,
                 child: taken
@@ -2658,7 +2658,7 @@ class _ChoiceButton extends StatelessWidget {
             // edge keeps its width, clear, so nothing inside moves.
             decoration: BoxDecoration(
               color: filled ? ink : ink.withValues(alpha: taken ? 0.24 : 0.13),
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: rounded(16),
               border: Border.all(
                 color: Colors.transparent,
                 width: taken ? takenEdgeWidth : edgeWidth,
@@ -2832,7 +2832,7 @@ class _ConfidenceStep extends StatelessWidget {
             decoration: BoxDecoration(
               // Filled, never outlined (see _ChoiceButton).
               color: on ? pill.ink : pill.ink.withValues(alpha: 0.13),
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: rounded(999),
               border: Border.all(color: Colors.transparent),
             ),
             child: Text(
@@ -2869,7 +2869,7 @@ class _ConfidenceStep extends StatelessWidget {
                 color: pill.ink,
               ),
             ),
-            const SizedBox(height: 14),
+            const Gap(14),
             if (row)
               Row(
                 children: [
@@ -2958,12 +2958,12 @@ class _ReasonStepState extends State<_ReasonStep> {
             color: quietInk(ink, 0.85),
           ),
         ),
-        const SizedBox(height: 10),
+        const Gap(10),
         Container(
           padding: const EdgeInsets.fromLTRB(14, 4, 14, 4),
           decoration: BoxDecoration(
             color: pill.wash,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: rounded(14),
           ),
           child: TextField(
             controller: _controller,
@@ -2983,7 +2983,7 @@ class _ReasonStepState extends State<_ReasonStep> {
             ),
           ),
         ),
-        const SizedBox(height: 10),
+        const Gap(10),
         GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () => widget.onSubmit(_controller.text.trim()),
@@ -2992,7 +2992,7 @@ class _ReasonStepState extends State<_ReasonStep> {
             width: double.infinity,
             decoration: BoxDecoration(
               color: ink,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: rounded(14),
             ),
             alignment: Alignment.center,
             child: Text(
@@ -3126,7 +3126,7 @@ class _YourLine extends StatelessWidget {
             ),
           ),
           if (given.hasReason && !short) ...[
-            const SizedBox(height: 6),
+            const Gap(6),
             Text('"${given.reason!.trim()}"', style: _reason(ink)),
           ],
         ],

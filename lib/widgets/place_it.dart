@@ -191,7 +191,7 @@ class _PlaceItInputState extends State<PlaceItInput> {
               ),
             ),
             if (unit.isNotEmpty) ...[
-              const SizedBox(width: 8),
+              const Gap.across(8),
               Flexible(
                 child: Text(
                   unit,
@@ -207,7 +207,7 @@ class _PlaceItInputState extends State<PlaceItInput> {
             ],
             // Taken: ticked at once, as a pick's option is.
             if (taken) ...[
-              const SizedBox(width: 10),
+              const Gap.across(10),
               Icon(Icons.check_rounded, size: 22, color: pill.ink),
             ],
           ],
@@ -239,7 +239,7 @@ class _PlaceItInputState extends State<PlaceItInput> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: 12),
+        const Gap(12),
         LayoutBuilder(
           builder: (context, box) => Semantics(
             slider: true,
@@ -298,7 +298,7 @@ class _PlaceItInputState extends State<PlaceItInput> {
             ),
           ),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         Row(
           children: [
             Expanded(
@@ -331,7 +331,7 @@ class _PlaceItInputState extends State<PlaceItInput> {
                     ),
                     decoration: BoxDecoration(
                       color: pill.ink,
-                      borderRadius: BorderRadius.circular(999),
+                      borderRadius: rounded(999),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -346,7 +346,7 @@ class _PlaceItInputState extends State<PlaceItInput> {
                           ),
                         ),
                         if (taken) ...[
-                          const SizedBox(width: 6),
+                          const Gap.across(6),
                           Icon(
                             Icons.check_rounded,
                             size: 15,

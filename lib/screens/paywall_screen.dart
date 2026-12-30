@@ -925,10 +925,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
         height: 34,
         padding: const EdgeInsets.symmetric(horizontal: 16),
         alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: p.inverse,
-          borderRadius: BorderRadius.circular(99),
-        ),
+        decoration: BoxDecoration(color: p.inverse, borderRadius: rounded(99)),
         child: Text(
           l.plusNameCaps,
           style: AppText.label(
@@ -1112,7 +1109,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
     final List<Widget> opener = show
         ? const []
         : [
-            SizedBox(height: short ? 4 : 10),
+            Gap(short ? 4 : 10),
             _Headline(
               key: const ValueKey('paywall-headline'),
               text: l.paywallHeroTitle(month),
@@ -1123,7 +1120,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   ? 46
                   : 42,
             ),
-            Padding(
+            Pad(
               padding: EdgeInsets.only(top: short ? 8 : 12),
               child: FitText(
                 subjects == null
@@ -1140,7 +1137,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                 ),
               ),
             ),
-            Padding(
+            Pad(
               padding: EdgeInsets.only(top: short ? 14 : 20),
               child: Align(
                 alignment: AlignmentDirectional.centerStart,
@@ -1182,7 +1179,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
           after: i == 0 ? null : under[i - 1],
           days: trialDays,
         ),
-      const SizedBox(height: 28),
+      const Gap(28),
     ];
 
     final List<Widget> foot = [
@@ -1199,7 +1196,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   )
                 : l.cancelAnyTime,
           ),
-        SizedBox(height: short ? 8 : 12),
+        Gap(short ? 8 : 12),
         _buyButton(context, short: short),
         if (widget.app.paidPlus)
           _manageLink(context)
@@ -1264,7 +1261,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                                     )
                                   else ...[
                                     ...opener,
-                                    SizedBox(height: short ? 12 : 18),
+                                    Gap(short ? 12 : 18),
                                     plans,
                                     _MoreBelow(short: short),
                                   ],
@@ -1280,7 +1277,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                 ),
                 // Pinned: the promise, the button and the links never
                 // scroll away.
-                Padding(
+                Pad(
                   padding: EdgeInsets.fromLTRB(
                     22 + safe.left,
                     6,
@@ -1456,7 +1453,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                 ? 40
                 : 36,
           ),
-          SizedBox(height: short ? 6 : 10),
+          Gap(short ? 6 : 10),
           _DoorLine(
             // The door's own, and never the plan made of the reader's
             // subjects: that one says what is given and not what is added.
@@ -1470,7 +1467,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
             ),
           ),
           if (points.isNotEmpty) ...[
-            SizedBox(height: short ? 9 : 15),
+            Gap(short ? 9 : 15),
             _ShowPoints(
               key: const ValueKey('paywall-points'),
               points: points,
@@ -1528,7 +1525,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
             ...sale.where((x) => x == Plan.year),
             ...sale.where((x) => x != Plan.year),
           ].indexed) ...[
-            if (i > 0) SizedBox(height: short ? 8 : 10),
+            if (i > 0) Gap(short ? 8 : 10),
             if (plan == Plan.year)
               _PlanRow(
                 lined: lined,
@@ -1674,7 +1671,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
       });
       Subscription.instance.presentCustomerCenter();
     },
-    child: Padding(
+    child: Pad(
       padding: const EdgeInsets.only(top: 10),
       child: Text(
         context.l10n.manageSubscription,
@@ -1762,8 +1759,8 @@ class _PaywallScreenState extends State<PaywallScreen> {
 
     const EdgeInsets side = EdgeInsets.symmetric(horizontal: 22);
     final List<Widget> above = [
-      SizedBox(height: short ? 2 : 6),
-      Padding(
+      Gap(short ? 2 : 6),
+      Pad(
         padding: side,
         child: _Headline(
           key: const ValueKey('paywall-headline'),
@@ -1772,7 +1769,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
           size: short ? 31 : 35,
         ),
       ),
-      Padding(
+      Pad(
         padding: side.copyWith(top: short ? 6 : 8),
         child: FitText(
           opening.line,
@@ -1787,7 +1784,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
         ),
       ),
       if (twoSteps)
-        Padding(
+        Pad(
           padding: EdgeInsets.symmetric(vertical: short ? 16 : 24),
           child: _CardStrip(
             key: const ValueKey('paywall-cards'),
@@ -1796,8 +1793,8 @@ class _PaywallScreenState extends State<PaywallScreen> {
           ),
         )
       else
-        SizedBox(height: short ? 12 : 16),
-      Padding(
+        Gap(short ? 12 : 16),
+      Pad(
         padding: side,
         child: _PlainFeatures(
           key: const ValueKey('paywall-features'),
@@ -1808,14 +1805,14 @@ class _PaywallScreenState extends State<PaywallScreen> {
       ),
       // Why any of it should work, only as far as the evidence holds up,
       // and where the line comes from.
-      Padding(
+      Pad(
         padding: side.copyWith(top: short ? 10 : 14),
         child: const _ScienceLine(key: ValueKey('paywall-science')),
       ),
     ];
 
     final List<Widget> foot = [
-      SizedBox(height: short ? 8 : 12),
+      Gap(short ? 8 : 12),
       if (twoSteps)
         ..._firstStep(context, short: short)
       else
@@ -1828,7 +1825,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
       _links(context, short: short),
     ];
 
-    final Widget top = Padding(
+    final Widget top = Pad(
       padding: side.copyWith(top: 6),
       child: _topRow(context),
     );
@@ -1846,7 +1843,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                       child: _FitDown(
                         height: room.maxHeight,
                         fill: true,
-                        child: Padding(
+                        child: Pad(
                           padding: const EdgeInsets.only(bottom: 18),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1858,7 +1855,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   ),
                 ),
               ),
-              Padding(
+              Pad(
                 padding: side.copyWith(bottom: bottom),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1879,8 +1876,8 @@ class _PaywallScreenState extends State<PaywallScreen> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         ...above,
-                        const SizedBox(height: 6),
-                        Padding(
+                        const Gap(6),
+                        Pad(
                           padding: side,
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1967,7 +1964,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
       if (widget.app.paidPlus)
         _manageLink(context)
       else
-        Padding(
+        Pad(
           padding: EdgeInsets.only(top: short ? 8 : 10),
           child: _CheckLine(l.cancelAnyTime),
         ),
@@ -2028,7 +2025,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (final (int i, Widget tile) in tiles.indexed) ...[
-                if (i > 0) const SizedBox(height: 14),
+                if (i > 0) const Gap(14),
                 tile,
               ],
             ],
@@ -2037,7 +2034,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(child: tiles[0]),
-              const SizedBox(width: 10),
+              const Gap.across(10),
               Expanded(child: tiles[1]),
             ],
           );
@@ -2049,7 +2046,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
       alignment: Alignment.topCenter,
       child: timeline == null
           ? const SizedBox(width: double.infinity)
-          : Padding(
+          : Pad(
               padding: inSheet
                   ? const EdgeInsets.only(bottom: 26)
                   : EdgeInsets.only(top: short ? 10 : 14),
@@ -2058,7 +2055,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
     );
     final Widget under = plus
         ? _manageLink(context)
-        : Padding(
+        : Pad(
             padding: EdgeInsets.only(top: short ? 8 : 10),
             // A plan that starts with free days, to a reader the app can
             // notify: that the app warns two days before the first charge
@@ -2078,14 +2075,14 @@ class _PaywallScreenState extends State<PaywallScreen> {
         ? [
             slot,
             plans,
-            SizedBox(height: short ? 14 : 18),
+            Gap(short ? 14 : 18),
             _buyButton(context, short: short),
             under,
           ]
         : [
             plans,
             slot,
-            SizedBox(height: short ? 10 : 14),
+            Gap(short ? 10 : 14),
             _buyButton(context, short: short),
             under,
           ];
@@ -2147,7 +2144,7 @@ class _StorePanel extends StatelessWidget {
               color: p.ink.withValues(alpha: 0.5),
             ),
           ),
-          const SizedBox(width: 12),
+          const Gap.across(12),
           Flexible(
             child: Text(
               l.storeAsking(storeName),
@@ -2182,13 +2179,13 @@ class _StorePanel extends StatelessWidget {
               color: p.ink,
             ),
           ),
-          const SizedBox(height: 6),
+          const Gap(6),
           Text(
             l.storeUnreachableLine,
             textAlign: TextAlign.center,
             style: line,
           ),
-          const SizedBox(height: 16),
+          const Gap(16),
           ChunkyButton(
             key: const ValueKey('paywall-try-again'),
             label: l.tryAgain,
@@ -2205,7 +2202,7 @@ class _StorePanel extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
       decoration: BoxDecoration(
         color: p.surfaceRaised,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: rounded(24),
       ),
       child: Semantics(liveRegion: true, child: body),
     );
@@ -2300,14 +2297,14 @@ class _FootLinks extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: EdgeInsets.fromLTRB(8, short ? 6 : 8, 8, 6),
           child: Text(word, style: style),
         ),
       ),
     );
     final Widget dot = ExcludeSemantics(
-      child: Padding(
+      child: Pad(
         padding: EdgeInsets.fromLTRB(0, short ? 6 : 8, 0, 6),
         child: Text('·', style: style),
       ),
@@ -2362,7 +2359,7 @@ class _RenewalTerms extends StatelessWidget {
     final l = context.l10n;
     final TextStyle style = _smallPrintStyle(context)
         .copyWith(fontSize: 12, color: context.p.ink.withValues(alpha: 0.62));
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(top: 8),
       child: Text(
         [?renew, shortLine(l)].join('\n'),
@@ -2507,10 +2504,7 @@ class _Light extends StatelessWidget {
       width: width,
       height: height,
       child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: colour,
-          borderRadius: BorderRadius.circular(99),
-        ),
+        decoration: BoxDecoration(color: colour, borderRadius: rounded(99)),
       ),
     );
   }
@@ -2983,7 +2977,7 @@ class _FeatureList extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       for (final (int i, _Feature f) in features.indexed)
-        Padding(
+        Pad(
           padding: EdgeInsets.only(top: i == 0 ? 0 : 14),
           child: RiseIn.staggered(
             i,
@@ -3009,22 +3003,19 @@ class _FeatureList extends StatelessWidget {
         Container(
           width: 36,
           height: 36,
-          decoration: BoxDecoration(
-            color: tile,
-            borderRadius: BorderRadius.circular(10),
-          ),
+          decoration: BoxDecoration(color: tile, borderRadius: rounded(10)),
           alignment: Alignment.center,
           child: CustomPaint(
             size: const Size.square(22),
             painter: _GlyphPainter(f.glyph, hue, tile),
           ),
         ),
-        const SizedBox(width: 14),
+        const Gap.across(14),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
+              Pad(
                 padding: const EdgeInsets.only(top: 1),
                 child: Text(
                   f.title,
@@ -3036,7 +3027,7 @@ class _FeatureList extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 2),
+              const Gap(2),
               Text(
                 f.sub,
                 style: AppText.body(
@@ -3272,7 +3263,7 @@ class _PlanTile extends StatelessWidget {
                 color: selected
                     ? p.inverse
                     : p.ink.withValues(alpha: dark ? 0.08 : 0.05),
-                borderRadius: BorderRadius.circular(22),
+                borderRadius: rounded(22),
                 boxShadow: selected && dark
                     ? [
                         BoxShadow(
@@ -3292,7 +3283,7 @@ class _PlanTile extends StatelessWidget {
                   Row(
                     children: [
                       _Radio(on: selected),
-                      const SizedBox(width: 10),
+                      const Gap.across(10),
                       Expanded(
                         child: FitText(
                           label,
@@ -3308,7 +3299,7 @@ class _PlanTile extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 9),
+                  const Gap(9),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.baseline,
                     textBaseline: TextBaseline.alphabetic,
@@ -3327,7 +3318,7 @@ class _PlanTile extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 4),
+                      const Gap.across(4),
                       Text(
                         per,
                         style: AppText.body(
@@ -3339,7 +3330,7 @@ class _PlanTile extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 9),
+                  const Gap(9),
                   FitText(
                     note,
                     maxLines: 1,
@@ -3373,7 +3364,7 @@ class _PlanTile extends StatelessWidget {
                           p.ink.withValues(alpha: dark ? 0.16 : 0.09),
                           p.surface,
                         ),
-                        borderRadius: BorderRadius.circular(99),
+                        borderRadius: rounded(99),
                       ),
                       child: Text(
                         badge!,
@@ -3428,7 +3419,7 @@ class _Sheen extends StatelessWidget {
           child: IgnorePointer(
             child: ExcludeSemantics(
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(radius),
+                borderRadius: rounded(radius),
                 child: RepaintBoundary(
                   child: AmbientLoop(
                     period: const Duration(milliseconds: 6500),
@@ -3550,7 +3541,7 @@ class _SectionTitle extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) => Pad(
     padding: const EdgeInsets.only(top: 36, bottom: 16),
     child: Text(
       text,
@@ -3566,7 +3557,7 @@ class _MoreBelow extends StatelessWidget {
   final bool short;
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) => Pad(
     padding: EdgeInsets.only(top: short ? 2 : 6),
     child: ExcludeSemantics(
       child: Icon(
@@ -3598,7 +3589,7 @@ class _FaqState extends State<_Faq> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final (int i, (String q, String a)) in widget.items.indexed)
-          Padding(
+          Pad(
             padding: const EdgeInsets.only(bottom: 8),
             child: Semantics(
               button: true,
@@ -3617,7 +3608,7 @@ class _FaqState extends State<_Faq> {
                           ? (p.isDark ? 0.1 : 0.07)
                           : (p.isDark ? 0.06 : 0.04),
                     ),
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: rounded(20),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -3636,7 +3627,7 @@ class _FaqState extends State<_Faq> {
                               ),
                             ),
                           ),
-                          const SizedBox(width: 10),
+                          const Gap.across(10),
                           AnimatedRotation(
                             turns: _open == i ? 0.125 : 0,
                             duration: const Duration(milliseconds: 220),
@@ -3654,7 +3645,7 @@ class _FaqState extends State<_Faq> {
                         curve: Curves.ease,
                         alignment: Alignment.topCenter,
                         child: _open == i
-                            ? Padding(
+                            ? Pad(
                                 padding: const EdgeInsets.only(
                                   top: 8,
                                   right: 20,
@@ -3707,7 +3698,7 @@ class _Reviews extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
                 decoration: BoxDecoration(
                   color: p.ink.withValues(alpha: p.isDark ? 0.07 : 0.045),
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: rounded(20),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -3729,7 +3720,7 @@ class _Reviews extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    const Gap(10),
                     Text(
                       '\u201C${r.quote}\u201D',
                       style: AppText.display(
@@ -3740,7 +3731,7 @@ class _Reviews extends StatelessWidget {
                       ),
                     ),
                     const Spacer(),
-                    const SizedBox(height: 12),
+                    const Gap(12),
                     Text(
                       r.name,
                       style: AppText.body(
@@ -3832,7 +3823,7 @@ class _FoldTimeline extends StatelessWidget {
                             width: 3,
                             margin: const EdgeInsets.symmetric(vertical: 3),
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(2),
+                              borderRadius: rounded(2),
                               color: p.ink.withValues(alpha: 0.1),
                             ),
                           ),
@@ -3840,9 +3831,9 @@ class _FoldTimeline extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(width: 12),
+                const Gap.across(12),
                 Expanded(
-                  child: Padding(
+                  child: Pad(
                     padding: EdgeInsets.only(
                       bottom: i < steps.length - 1 ? 16 : 0,
                     ),
@@ -3858,7 +3849,7 @@ class _FoldTimeline extends StatelessWidget {
                             color: p.ink,
                           ),
                         ),
-                        const SizedBox(height: 2),
+                        const Gap(2),
                         Text(
                           what,
                           style: AppText.body(
@@ -3939,10 +3930,7 @@ class _PlanRow extends StatelessWidget {
     final Color accent = _accent(p);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
-      decoration: BoxDecoration(
-        color: accent,
-        borderRadius: BorderRadius.circular(6),
-      ),
+      decoration: BoxDecoration(color: accent, borderRadius: rounded(6)),
       child: Text(
         chip!,
         style: AppText.label(
@@ -3995,7 +3983,7 @@ class _PlanRow extends StatelessWidget {
                         : selected
                         ? accent.withValues(alpha: dark ? 0.17 : 0.12)
                         : p.ink.withValues(alpha: dark ? 0.07 : 0.045),
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: rounded(20),
                   ),
                   child: Row(
                     children: [
@@ -4016,7 +4004,7 @@ class _PlanRow extends StatelessWidget {
                                 ),
                               ),
                       ),
-                      const SizedBox(width: 12),
+                      const Gap.across(12),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -4040,7 +4028,7 @@ class _PlanRow extends StatelessWidget {
                                 if (chip != null && !lined) _chip(p),
                               ],
                             ),
-                            const SizedBox(height: 3),
+                            const Gap(3),
                             FitText(
                               sub,
                               maxLines: 1,
@@ -4063,7 +4051,7 @@ class _PlanRow extends StatelessWidget {
                           ],
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      const Gap.across(10),
                       Text(
                         price,
                         maxLines: 1,
@@ -4103,13 +4091,13 @@ class _FinishPill extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(12, 9, 16, 9),
       decoration: BoxDecoration(
         color: accent.withValues(alpha: p.isDark ? 0.14 : 0.1),
-        borderRadius: BorderRadius.circular(99),
+        borderRadius: rounded(99),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(Icons.flag_rounded, size: 17, color: accent),
-          const SizedBox(width: 8),
+          const Gap.across(8),
           Flexible(
             child: Text(
               text,
@@ -4140,7 +4128,7 @@ class _TrustLine extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         const ExcludeSemantics(child: _AccentCheck(size: 17)),
-        const SizedBox(width: 8),
+        const Gap.across(8),
         Flexible(
           child: FitText(
             text,
@@ -4184,17 +4172,17 @@ class _Compare extends StatelessWidget {
       height: 1.2,
       color: p.ink.withValues(alpha: 0.5),
     );
-    Widget row(int i, IconData icon, String name, bool free) => Padding(
+    Widget row(int i, IconData icon, String name, bool free) => Pad(
       padding: EdgeInsets.only(top: i == 0 ? 0 : 2),
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 48),
         child: Row(
           children: [
-            const SizedBox(width: 14),
+            const Gap.across(14),
             Icon(icon, size: 19, color: p.ink.withValues(alpha: 0.55)),
-            const SizedBox(width: 12),
+            const Gap.across(12),
             Expanded(
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: Text(
                   name,
@@ -4221,7 +4209,7 @@ class _Compare extends StatelessWidget {
                         height: 2.5,
                         decoration: BoxDecoration(
                           color: p.ink.withValues(alpha: 0.22),
-                          borderRadius: BorderRadius.circular(2),
+                          borderRadius: rounded(2),
                         ),
                       ),
               ),
@@ -4237,7 +4225,7 @@ class _Compare extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: p.ink.withValues(alpha: p.isDark ? 0.05 : 0.035),
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: rounded(22),
       ),
       clipBehavior: Clip.antiAlias,
       child: Stack(
@@ -4251,7 +4239,7 @@ class _Compare extends StatelessWidget {
               color: accent.withValues(alpha: p.isDark ? 0.14 : 0.1),
             ),
           ),
-          Padding(
+          Pad(
             padding: const EdgeInsets.only(bottom: 8),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -4263,7 +4251,7 @@ class _Compare extends StatelessWidget {
                       const Spacer(),
                       SizedBox(
                         width: _free,
-                        child: Padding(
+                        child: Pad(
                           padding: const EdgeInsets.symmetric(horizontal: 2),
                           child: FitText(
                             l.paywallCompareFree.toUpperCase(),

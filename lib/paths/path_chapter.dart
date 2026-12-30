@@ -163,7 +163,7 @@ class _ChapterSheet extends StatelessWidget {
           ].join(' · '),
           title: chapterTitle(context, c),
         ),
-        body: Padding(
+        body: Pad(
           padding: const EdgeInsets.fromLTRB(22, 10, 22, 0),
           child: ChapterSteps(
             app: app,
@@ -253,7 +253,7 @@ class _Foot extends StatelessWidget {
             height: SheetPrimary.height,
             onPressed: () => openStep(context, app, path, step),
           );
-    return Padding(
+    return Pad(
       padding: EdgeInsets.fromLTRB(
         22,
         button == null ? 0 : 10,
@@ -276,7 +276,7 @@ class _Foot extends StatelessWidget {
                       color: p.inkMuted,
                     ),
                   ),
-                  const SizedBox(height: 10),
+                  const Gap(10),
                 ],
                 button,
               ],
@@ -299,7 +299,7 @@ class _Head extends StatelessWidget {
     alignment: AlignmentDirectional.bottomStart,
     children: [
       Positioned.fill(child: PathCrop(path, top: 0.165)),
-      Padding(
+      Pad(
         // Clear of the sheet's handle, and of what is brightest up there.
         padding: const EdgeInsets.only(top: 20),
         child: DecoratedBox(
@@ -313,7 +313,7 @@ class _Head extends StatelessWidget {
               colors: [Color(0x00000000), Color(0x94000000), Color(0xCC000000)],
             ),
           ),
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.fromLTRB(22, 38, 22, 16),
             child: SizedBox(
               width: double.infinity,
@@ -330,7 +330,7 @@ class _Head extends StatelessWidget {
                       color: const Color(0xE6FFFFFF),
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const Gap(4),
                   Semantics(
                     header: true,
                     child: BalancedText(
@@ -380,7 +380,7 @@ class ChapterSteps extends StatelessWidget {
   Widget build(BuildContext context) {
     final PathLook look = lookOf(context, path, chapter);
     final int count = chapter.steps.length;
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(bottom: 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -456,12 +456,12 @@ class _BookRow extends StatelessWidget {
         key: ValueKey('path-book-${book.id}'),
         behavior: HitTestBehavior.opaque,
         onTap: () => openBookPage(context, app, book, from: 'path'),
-        child: Padding(
+        child: Pad(
           padding: EdgeInsets.only(top: first ? 14 : 8, bottom: 8),
           child: Row(
             children: [
               BookCover(book: book, width: 44),
-              const SizedBox(width: 16),
+              const Gap.across(16),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -478,7 +478,7 @@ class _BookRow extends StatelessWidget {
                         color: p.ink,
                       ),
                     ),
-                    const SizedBox(height: 3),
+                    const Gap(3),
                     Text(
                       '${book.book.author} · '
                       '${context.l10n.bookIdeas(book.cards.length)}',
@@ -541,7 +541,7 @@ class PathFreeNote extends StatelessWidget {
         ),
       );
     }
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.only(top: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -551,7 +551,7 @@ class PathFreeNote extends StatelessWidget {
             textAlign: TextAlign.center,
             style: AppText.body(size: 14.5, height: 1.4, color: p.inkMuted),
           ),
-          const SizedBox(height: 12),
+          const Gap(12),
           SheetPrimary(
             key: const ValueKey('path-open-all'),
             label: context.l10n.pathOpenAll,

@@ -141,7 +141,7 @@ class _DiagramViewState extends State<DiagramView>
                   child: CustomPaint(painter: painter),
                 ),
                 if (d.caption.isNotEmpty) ...[
-                  const SizedBox(height: 8),
+                  const Gap(8),
                   FadeTransition(
                     opacity: CurvedAnimation(
                       parent: _t,

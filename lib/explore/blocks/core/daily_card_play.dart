@@ -221,7 +221,7 @@ class _GuessCardState extends State<GuessCard>
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: ground,
-        borderRadius: BorderRadius.circular(big > 1 ? 34 : 28),
+        borderRadius: rounded(big > 1 ? 34 : 28),
       ),
       child: TweenAnimationBuilder<double>(
         // Under the finger it follows at once; the answer takes its time.
@@ -240,7 +240,7 @@ class _GuessCardState extends State<GuessCard>
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(
-                  child: Padding(
+                  child: Pad(
                     padding: EdgeInsets.fromLTRB(pad, 22 * _bit, pad, 0),
                     child: DailyHeadline(
                       text: _item.text('question')!,
@@ -253,7 +253,7 @@ class _GuessCardState extends State<GuessCard>
                   ),
                 ),
                 SizedBox(height: 4 + air * .45),
-                Padding(
+                Pad(
                   padding: EdgeInsets.symmetric(horizontal: pad),
                   child: _number(
                     value,
@@ -263,7 +263,7 @@ class _GuessCardState extends State<GuessCard>
                   ),
                 ),
                 SizedBox(height: 6 * big + air * .55),
-                Padding(
+                Pad(
                   padding: EdgeInsets.symmetric(horizontal: pad),
                   child: _Bar(
                     part: _part(value),
@@ -279,11 +279,11 @@ class _GuessCardState extends State<GuessCard>
                     tall: _Bar.least * _bit,
                   ),
                 ),
-                Padding(
+                Pad(
                   padding: EdgeInsets.fromLTRB(pad, 7 * _bit, pad, 0),
                   child: _under(said, ink, more * _bit),
                 ),
-                Padding(
+                Pad(
                   padding: EdgeInsets.fromLTRB(pad, 9 * big, pad, pad),
                   child: SizedBox(
                     height: (_lockRoom + (told - _lockRoom) * t) * more,
@@ -371,7 +371,7 @@ class _GuessCardState extends State<GuessCard>
                 children: [
                   Text(_word ? _count(_low) : _say(_low), style: _small(ink)),
                   Expanded(
-                    child: Padding(
+                    child: Pad(
                       padding: const EdgeInsets.symmetric(horizontal: 10),
                       child: AnimatedOpacity(
                         opacity: _at == null ? 1 : 0,
@@ -435,7 +435,7 @@ class _GuessCardState extends State<GuessCard>
               ),
             ),
           ),
-          const SizedBox(height: 3),
+          const Gap(3),
         ],
         Expanded(
           child: DailyHeadline(

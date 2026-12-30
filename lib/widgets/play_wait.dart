@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+import 'dress.dart' show Pad;
+
 /// Play while the voice is on its way: the play mark, with a fine ring
 /// turning round it, in place of a line that says to wait (the owner, 21
 /// December 2026: what turns is on its way, a sentence reads as broken).
@@ -26,7 +28,7 @@ class PlayWait extends StatelessWidget {
             backgroundColor: color.withValues(alpha: 0.18),
           ),
         ),
-        Padding(
+        Pad(
           padding: EdgeInsets.only(left: size * 0.05),
           child: Icon(
             CupertinoIcons.play_fill,

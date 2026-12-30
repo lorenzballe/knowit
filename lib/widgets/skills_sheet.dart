@@ -238,7 +238,7 @@ class SkillsSheet extends StatelessWidget {
                     ),
                   ),
                   if (lined) ...[
-                    const SizedBox(height: 10),
+                    const Gap(10),
                     Text(
                       on == null
                           ? l.trainingEmpty
@@ -252,7 +252,7 @@ class SkillsSheet extends StatelessWidget {
                       ),
                     ),
                   ],
-                  SizedBox(height: lined ? 24 : 20),
+                  Gap(lined ? 24 : 20),
                   ListenableBuilder(
                     listenable: app,
                     builder: (context, _) => SkillRows(
@@ -359,7 +359,7 @@ class _Count extends StatelessWidget {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: p.onInverse.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(11),
+        borderRadius: rounded(11),
       ),
       child: Text(
         '$n',
@@ -397,7 +397,7 @@ class SkillsReading extends StatelessWidget {
       child: Row(
         children: [
           SkillBadge(skill: t.skill, size: 40),
-          const SizedBox(width: 13),
+          const Gap.across(13),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -411,7 +411,7 @@ class SkillsReading extends StatelessWidget {
                     color: p.inkMuted,
                   ),
                 ),
-                const SizedBox(height: 3),
+                const Gap(3),
                 Text(
                   l.skillName(t.skill.name),
                   style: AppText.display(
@@ -421,7 +421,7 @@ class SkillsReading extends StatelessWidget {
                     color: p.ink,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const Gap(2),
                 Text(
                   l.answersRightOf(t.right, t.answers),
                   style: AppText.body(size: 13, color: p.inkMuted),
@@ -445,7 +445,7 @@ class SkillsReading extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 16, 10, 16),
       decoration: BoxDecoration(
         color: p.ink.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: rounded(22),
       ),
       child: b == null
           ? Text(
@@ -457,7 +457,7 @@ class SkillsReading extends StatelessWidget {
               children: [
                 row(l.strengthsBest, b),
                 if (blind case final SkillTally w) ...[
-                  Padding(
+                  Pad(
                     padding: const EdgeInsets.fromLTRB(0, 14, 6, 14),
                     child: Container(
                       height: 1,
@@ -807,7 +807,7 @@ class SkillRow extends StatelessWidget {
               stops: const [0, 0.45, 1],
               colors: colours,
             ),
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: rounded(20),
             border: Border.all(
               color: full.withValues(alpha: lit ? 1 : 0),
               width: 1.6,
@@ -827,16 +827,16 @@ class SkillRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Row(children: [badge, const Spacer(), ring]),
-                    const SizedBox(height: 10),
+                    const Gap(10),
                     words,
                   ],
                 )
               : Row(
                   children: [
                     badge,
-                    const SizedBox(width: 14),
+                    const Gap.across(14),
                     Expanded(child: words),
-                    const SizedBox(width: 12),
+                    const Gap.across(12),
                     ring,
                   ],
                 ),

@@ -238,7 +238,7 @@ class _WhysState extends State<_Whys> {
           trailing: styleOn(section, 'meter')
               ? _Meter(steps: chain.steps.length, open: depth + 1)
               : null,
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -256,7 +256,7 @@ class _WhysState extends State<_Whys> {
                     arriving: i == depth && i > 0,
                   ),
                 ],
-                const SizedBox(height: 14),
+                const Gap(14),
                 if (!bottom)
                   Align(
                     alignment: Alignment.centerLeft,
@@ -284,19 +284,19 @@ class _WhysState extends State<_Whys> {
           ),
         ),
         if (deeper.isNotEmpty) ...[
-          const SizedBox(height: 18),
-          Padding(
+          const Gap(18),
+          Pad(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Kicker(l.screensWhyDeeper),
           ),
-          const SizedBox(height: 10),
+          const Gap(10),
           SizedBox(
             height: 160,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
               itemCount: deeper.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 10),
+              separatorBuilder: (_, _) => const Gap.across(10),
               itemBuilder: (context, i) => ColourTile(
                 pill: deeper[i],
                 width: 158,
@@ -313,16 +313,16 @@ class _WhysState extends State<_Whys> {
           ),
         ],
         if (holes.isNotEmpty && styleOn(section, 'holes')) ...[
-          const SizedBox(height: 24),
+          const Gap(24),
           ScreenShelf(
             title: l.screensWhyHoles,
             line: l.screensWhyHolesLine,
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Column(
                 children: [
                   for (int i = 0; i < holes.length; i++) ...[
-                    if (i > 0) const SizedBox(height: 7),
+                    if (i > 0) const Gap(7),
                     _Hole(
                       key: ValueKey('why-hole-${holes[i].id}'),
                       chain: holes[i],
@@ -353,21 +353,21 @@ class _Meter extends StatelessWidget {
     return Semantics(
       label: context.l10n.screensWhyDepth(open, steps),
       child: ExcludeSemantics(
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.only(bottom: 2),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               for (int i = 0; i < steps; i++) ...[
-                if (i > 0) const SizedBox(width: 4),
+                if (i > 0) const Gap.across(4),
                 AnimatedContainer(
                   duration: paced(context, 300),
                   width: 7,
                   height: 10 + i * (steps <= 4 ? 4.0 : 12 / (steps - 1)),
                   decoration: BoxDecoration(
                     color: i < open ? ink : ink.withValues(alpha: 0.16),
-                    borderRadius: BorderRadius.circular(4),
+                    borderRadius: rounded(4),
                   ),
                 ),
               ],
@@ -392,17 +392,17 @@ class _Join extends StatelessWidget {
       height: 44,
       child: Row(
         children: [
-          const SizedBox(width: 24),
+          const Gap.across(24),
           CustomPaint(
             size: const Size(2, 44),
             painter: _Dashes(ink.withValues(alpha: 0.3)),
           ),
-          const SizedBox(width: 10),
+          const Gap.across(10),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             decoration: BoxDecoration(
               color: ink.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(99),
+              borderRadius: rounded(99),
             ),
             child: Text(
               label,
@@ -473,7 +473,7 @@ class _Step extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: face,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: rounded(22),
         border: cardHairline(face, context.p.surface),
       ),
       child: Column(
@@ -482,7 +482,7 @@ class _Step extends StatelessWidget {
           Row(
             children: [
               ScreenMark(mark: subject, size: 15, ink: ink),
-              const SizedBox(width: 7),
+              const Gap.across(7),
               Flexible(
                 child: Text(
                   upper(context, subjectNameOf(context, subject)),
@@ -498,7 +498,7 @@ class _Step extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const Gap(12),
           Text(
             question,
             style: AppText.display(
@@ -509,7 +509,7 @@ class _Step extends StatelessWidget {
               color: ink,
             ),
           ),
-          const SizedBox(height: 12),
+          const Gap(12),
           Text(
             answer,
             style: AppText.body(
@@ -562,7 +562,7 @@ class _Bottom extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(18, 14, 14, 14),
       decoration: BoxDecoration(
         color: p.ink.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: rounded(20),
       ),
       child: Row(
         children: [
@@ -579,7 +579,7 @@ class _Bottom extends StatelessWidget {
                     color: p.ink.withValues(alpha: 0.8),
                   ),
                 ),
-                const SizedBox(height: 4),
+                const Gap(4),
                 Text(
                   l.screensWhySource(source),
                   style: AppText.body(
@@ -592,7 +592,7 @@ class _Bottom extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: 12),
+          const Gap.across(12),
           PillButton(
             key: againKey,
             label: l.screensWhyAgain,
@@ -630,7 +630,7 @@ class _Hole extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(10, 10, 14, 10),
           decoration: BoxDecoration(
             color: p.ink.withValues(alpha: 0.05),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: rounded(16),
           ),
           child: Row(
             children: [
@@ -640,7 +640,7 @@ class _Hole extends StatelessWidget {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: colour.color,
-                  borderRadius: BorderRadius.circular(11),
+                  borderRadius: rounded(11),
                 ),
                 child: ScreenMark(
                   mark: chain.subject,
@@ -648,7 +648,7 @@ class _Hole extends StatelessWidget {
                   ink: colour.ink,
                 ),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
                 child: Text(
                   chain.steps.first.$1,
@@ -660,7 +660,7 @@ class _Hole extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Text(
                 context.l10n.screensWhyCount(chain.steps.length),
                 style: AppText.body(

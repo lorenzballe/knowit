@@ -21,7 +21,7 @@ class WhereYouLiveAsk extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final Palette p = context.p;
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: AstuteSurface(
         key: const ValueKey('where-you-live-ask'),
@@ -29,7 +29,7 @@ class WhereYouLiveAsk extends StatelessWidget {
         glowHeight: 220,
         rim: false,
         glow: const [Color(0xFF00D451), Color(0xFF00A6FF), Color(0xFFFF2D5F)],
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -38,7 +38,7 @@ class WhereYouLiveAsk extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   const PlaceGlyph(size: 62),
-                  const SizedBox(width: 14),
+                  const Gap.across(14),
                   Expanded(
                     child: Text(
                       l.whereYouLiveAsk,
@@ -52,7 +52,7 @@ class WhereYouLiveAsk extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 14),
+              const Gap(14),
               SheetPrimary(
                 key: const ValueKey('where-you-live-switch-on'),
                 label: l.whereYouLiveSwitchOn,

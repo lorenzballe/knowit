@@ -118,13 +118,13 @@ class _SpotPlayState extends State<SpotPlay> with TickerProviderStateMixin {
       final int i when i >= 0 => act.marks[i],
       _ => null,
     };
-    return Padding(
+    return Pad(
       padding: EdgeInsets.fromLTRB(kActPad, low ? 12 : 24, kActPad, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ActAsk(act.ask, lines: 2),
-          SizedBox(height: low ? 12 : 22),
+          Gap(low ? 12 : 22),
           Expanded(
             child: _Paper(
               act: act,
@@ -133,7 +133,7 @@ class _SpotPlayState extends State<SpotPlay> with TickerProviderStateMixin {
               onTap: _tap,
             ),
           ),
-          SizedBox(height: low ? 6 : 14),
+          Gap(low ? 6 : 14),
           ActFoot(
             text:
                 told?.why ??

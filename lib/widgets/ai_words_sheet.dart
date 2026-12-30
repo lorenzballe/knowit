@@ -59,13 +59,13 @@ class AiWordsSheet extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 10),
+            const Gap(10),
             Text(
               l.aiWordsBody,
               textAlign: TextAlign.center,
               style: AppText.body(size: 15, height: 1.45, color: p.inkMuted),
             ),
-            const SizedBox(height: 6),
+            const Gap(6),
             Center(
               child: Semantics(
                 link: true,
@@ -92,7 +92,7 @@ class AiWordsSheet extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 14),
+            const Gap(14),
             SheetActions(
               primaryKey: const ValueKey('ai-words-yes'),
               primary: l.aiWordsYes,

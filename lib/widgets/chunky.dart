@@ -98,7 +98,7 @@ class _ChunkyButtonState extends State<ChunkyButton> {
             height: widget.height,
             decoration: BoxDecoration(
               color: fill,
-              borderRadius: BorderRadius.circular(radius),
+              borderRadius: rounded(radius),
               boxShadow: _enabled ? widget.shadow : null,
             ),
             alignment: Alignment.center,
@@ -110,7 +110,7 @@ class _ChunkyButtonState extends State<ChunkyButton> {
               children: [
                 if (widget.leading != null) ...[
                   widget.leading!,
-                  const SizedBox(width: 9),
+                  const Gap.across(9),
                 ],
                 // A label that would not fit shrinks rather than ends in
                 // dots: "Fünf weitere freischalten" is a button too, and a
@@ -131,7 +131,7 @@ class _ChunkyButtonState extends State<ChunkyButton> {
                   ),
                 ),
                 if (widget.trailing != null) ...[
-                  const SizedBox(width: 9),
+                  const Gap.across(9),
                   widget.trailing!,
                 ],
               ],
@@ -217,10 +217,7 @@ class _ChunkyOptionState extends State<ChunkyOption> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 70),
           margin: const EdgeInsets.only(bottom: 11),
-          decoration: BoxDecoration(
-            color: line,
-            borderRadius: BorderRadius.circular(15),
-          ),
+          decoration: BoxDecoration(color: line, borderRadius: rounded(15)),
           padding: EdgeInsets.only(
             top: pressed ? kChunkDepth : 0,
             bottom: pressed ? 0 : kChunkDepth,
@@ -230,7 +227,7 @@ class _ChunkyOptionState extends State<ChunkyOption> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
             decoration: BoxDecoration(
               color: face,
-              borderRadius: BorderRadius.circular(15),
+              borderRadius: rounded(15),
               border: Border.all(color: line, width: 1.6),
             ),
             child: Text(

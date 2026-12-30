@@ -208,15 +208,15 @@ class SkillMarkSheet extends StatelessWidget {
                 height: 4,
                 decoration: BoxDecoration(
                   color: p.lineStrong,
-                  borderRadius: BorderRadius.circular(9),
+                  borderRadius: rounded(9),
                 ),
               ),
             ),
-            const SizedBox(height: 22),
+            const Gap(22),
             Row(
               children: [
                 SkillBadge(skill: skill, size: 52),
-                const SizedBox(width: 14),
+                const Gap.across(14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -229,7 +229,7 @@ class SkillMarkSheet extends StatelessWidget {
                           color: p.ink.withValues(alpha: 0.55),
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      const Gap(4),
                       Semantics(
                         header: true,
                         child: Text(
@@ -248,7 +248,7 @@ class SkillMarkSheet extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            const Gap(16),
             Text(
               l.skillMarkBody,
               style: AppText.body(
@@ -257,7 +257,7 @@ class SkillMarkSheet extends StatelessWidget {
                 color: p.ink.withValues(alpha: 0.72),
               ),
             ),
-            const SizedBox(height: 20),
+            const Gap(20),
             Row(
               key: const ValueKey('skill-mark-level'),
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -271,9 +271,9 @@ class SkillMarkSheet extends StatelessWidget {
                     color: p.ink,
                   ),
                 ),
-                const SizedBox(width: 12),
+                const Gap.across(12),
                 Expanded(
-                  child: Padding(
+                  child: Pad(
                     padding: const EdgeInsets.only(bottom: 3),
                     child: score.answers == 0
                         ? ScoreWeek(score: score, size: 13.5)
@@ -305,14 +305,14 @@ class SkillMarkSheet extends StatelessWidget {
               ],
             ),
             if (score.answers > 0) ...[
-              const SizedBox(height: 12),
+              const Gap(12),
               ScoreSpark(
                 values: score.days,
                 colour: skill.mark(p.isDark),
                 height: 34,
               ),
             ],
-            const SizedBox(height: 24),
+            const Gap(24),
             ChunkyButton(
               key: const ValueKey('skill-mark-open'),
               label: l.skillMarkOpen,

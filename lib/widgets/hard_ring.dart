@@ -149,7 +149,7 @@ class HardRingEdge extends StatelessWidget {
             child: DecoratedBox(
               key: const ValueKey('hard-ring'),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(radius),
+                borderRadius: rounded(radius),
                 border: Border.all(color: colour, width: HardRing.width),
               ),
             ),
@@ -183,7 +183,7 @@ class HardTag extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 8 * scale, vertical: 5 * scale),
       decoration: BoxDecoration(
         color: accent,
-        borderRadius: BorderRadius.circular(6 * scale),
+        borderRadius: rounded(6 * scale),
       ),
       child: Text(
         HardRing.upperIn(context, context.l10n.hardBadge),

@@ -67,7 +67,7 @@ class _NewsFrontState extends State<NewsFront> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
+        Pad(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: _Lead(
             pill: widget.stories.first,
@@ -120,13 +120,13 @@ class _Lead extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
           decoration: BoxDecoration(
             color: p.surfaceRaised,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: rounded(22),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               NewsEyebrow(pill: pill),
-              const SizedBox(height: 12),
+              const Gap(12),
               Text(
                 s.headline,
                 maxLines: 4,
@@ -139,7 +139,7 @@ class _Lead extends StatelessWidget {
                   color: read ? p.inkMuted : p.ink,
                 ),
               ),
-              const SizedBox(height: 10),
+              const Gap(10),
               Text(
                 _summaryOf(s),
                 maxLines: 3,
@@ -150,9 +150,9 @@ class _Lead extends StatelessWidget {
                   color: p.ink.withValues(alpha: 0.7),
                 ),
               ),
-              const SizedBox(height: 16),
+              const Gap(16),
               Container(height: 1, color: p.line),
-              const SizedBox(height: 12),
+              const Gap(12),
               NewsOutlets(scene: s, size: 12.5),
             ],
           ),
@@ -180,13 +180,13 @@ class _Row extends StatelessWidget {
         key: ValueKey('explore-${pill.id}'),
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               NewsEyebrow(pill: pill, size: 12),
-              const SizedBox(height: 9),
+              const Gap(9),
               Text(
                 s.headline,
                 maxLines: 3,
@@ -199,7 +199,7 @@ class _Row extends StatelessWidget {
                   color: read ? p.inkMuted : p.ink,
                 ),
               ),
-              const SizedBox(height: 7),
+              const Gap(7),
               Text(
                 _summaryOf(s),
                 maxLines: 2,
@@ -210,7 +210,7 @@ class _Row extends StatelessWidget {
                   color: p.ink.withValues(alpha: 0.62),
                 ),
               ),
-              const SizedBox(height: 10),
+              const Gap(10),
               NewsOutlets(scene: s),
             ],
           ),

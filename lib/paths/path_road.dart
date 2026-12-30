@@ -343,7 +343,7 @@ class _PathSceneState extends State<PathScene>
         return SizedBox.fromSize(
           size: size,
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: rounded(28),
             child: _scene(context, size),
           ),
         );
@@ -840,7 +840,7 @@ class _Onward extends StatelessWidget {
       padding: _pad,
       decoration: BoxDecoration(
         color: kRoadPaper,
-        borderRadius: BorderRadius.circular(19),
+        borderRadius: rounded(19),
         boxShadow: const [
           BoxShadow(
             color: Color(0x59000000),
@@ -863,7 +863,7 @@ class _Onward extends StatelessWidget {
                   style: _line,
                 ),
                 if (title != null) ...[
-                  const SizedBox(height: 3),
+                  const Gap(3),
                   Text(
                     title!,
                     maxLines: 2,

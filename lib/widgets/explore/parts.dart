@@ -71,7 +71,7 @@ class CardHead extends StatelessWidget {
     return Row(
       children: [
         CardMark(pill: pill, size: 15, ink: ink ?? pill.ink),
-        const SizedBox(width: 7),
+        const Gap.across(7),
         Flexible(
           child: Text(
             // The subject in the reader's language: the card files it under
@@ -87,7 +87,7 @@ class CardHead extends StatelessWidget {
             ),
           ),
         ),
-        if (trailing != null) ...[const SizedBox(width: 6), trailing!],
+        if (trailing != null) ...[const Gap.across(6), trailing!],
       ],
     );
   }
@@ -282,13 +282,13 @@ class _FlatButtonState extends State<FlatButton> {
             padding: padding,
             decoration: BoxDecoration(
               color: background,
-              borderRadius: BorderRadius.circular(radius),
+              borderRadius: rounded(radius),
             ),
             child: Row(
               mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                if (icon != null) ...[icon, const SizedBox(width: 7)],
+                if (icon != null) ...[icon, const Gap.across(7)],
                 // Flexible either way: a button that keeps to its words still
                 // gives way, with an ellipsis, when its words are wider than
                 // the room it was given (a long label in a narrow card).

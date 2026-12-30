@@ -213,7 +213,7 @@ class ShareDay extends StatelessWidget {
           // Filled, frosted, without an edge: a hairline round a word read
           // as a form's field, not as a thing to press.
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: rounded(18),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
@@ -229,7 +229,7 @@ class ShareDay extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(Icons.ios_share_rounded, size: 15, color: context.p.ink),
-              const SizedBox(width: 7),
+              const Gap.across(7),
               Text(
                 context.l10n.shareMyDay,
                 style: AppText.body(
@@ -396,7 +396,7 @@ class _ShareDaySheetState extends State<_ShareDaySheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(height: 8),
+            const Gap(8),
             Row(
               children: [
                 Expanded(
@@ -413,7 +413,7 @@ class _ShareDaySheetState extends State<_ShareDaySheet> {
                 _Close(onTap: () => Navigator.of(context).maybePop()),
               ],
             ),
-            const SizedBox(height: 12),
+            const Gap(12),
             // The three ways the day goes out: one card large over the
             // other four, the five in a list, and a story's tall shape.
             // Where the three are wider than the sheet — a long word on a
@@ -426,7 +426,7 @@ class _ShareDaySheetState extends State<_ShareDaySheet> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   for (final DayLayout layout in DayLayout.values) ...[
-                    if (layout.index > 0) const SizedBox(width: 8),
+                    if (layout.index > 0) const Gap.across(8),
                     _Shape(
                       key: ValueKey('share-day-${layout.name}'),
                       label: _nameOf(l, layout),
@@ -438,7 +438,7 @@ class _ShareDaySheetState extends State<_ShareDaySheet> {
                 ],
               ),
             ),
-            const SizedBox(height: 14),
+            const Gap(14),
             // The picture is laid out at one size on every phone, so it is
             // the same picture wherever it is made, and shown shrunk to the
             // room there is.
@@ -449,7 +449,7 @@ class _ShareDaySheetState extends State<_ShareDaySheet> {
                 layout: _layout,
               ),
             ),
-            const SizedBox(height: 18),
+            const Gap(18),
             ShareTargets(
               message: ShareDay.text(context, app),
               link: ShareRef.day.link,
@@ -463,7 +463,7 @@ class _ShareDaySheetState extends State<_ShareDaySheet> {
             // A second way out, quieter than the day's picture: today's
             // five, the same for everyone, as a challenge for a friend.
             if (app.shareChallengeOn) ...[
-              const SizedBox(height: 10),
+              const Gap(10),
               _ChallengeButton(
                 key: const ValueKey('share-day-challenge'),
                 label: l.challengeFriend,
@@ -514,13 +514,13 @@ class _ChallengeButton extends StatelessWidget {
           // Filled, never outlined: the page's ink let down over it.
           decoration: BoxDecoration(
             color: p.ink.withValues(alpha: p.isDark ? 0.1 : 0.06),
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: rounded(18),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(Icons.compare_arrows_rounded, size: 18, color: p.ink),
-              const SizedBox(width: 8),
+              const Gap.across(8),
               Flexible(
                 child: Text(
                   label,
@@ -578,7 +578,7 @@ class DayPicturePreview extends StatelessWidget {
             // never on the picture.
             foregroundDecoration: context.p.isDark
                 ? BoxDecoration(
-                    borderRadius: BorderRadius.circular(radius),
+                    borderRadius: rounded(radius),
                     border: Border.all(color: context.p.line),
                   )
                 : null,
@@ -586,7 +586,7 @@ class DayPicturePreview extends StatelessWidget {
             // chat rounds a picture itself, and corners cut out of the
             // picture showed as the chat's own white round a black card.
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(radius),
+              borderRadius: rounded(radius),
               child: FittedBox(
                 child: SizedBox(
                   width: w,
@@ -642,7 +642,7 @@ class _Note extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
           color: p.inverse,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: rounded(16),
         ),
         child: Text(
           message,
@@ -855,7 +855,7 @@ class DayPicture extends StatelessWidget {
             letterSpacing: 0,
             decoration: TextDecoration.none,
           ),
-          child: Padding(
+          child: Pad(
             // A story leaves its top to the name and the bars a story app
             // lays over it.
             padding: tall
@@ -865,9 +865,9 @@ class DayPicture extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 head,
-                SizedBox(height: tall ? 22 : 14),
+                Gap(tall ? 22 : 14),
                 Expanded(child: body),
-                SizedBox(height: tall ? 22 : 14),
+                Gap(tall ? 22 : 14),
                 foot,
               ],
             ),
@@ -896,7 +896,7 @@ class _Head extends StatelessWidget {
       children: [
         if (tall) ...[
           const Row(children: [_Brand(size: 16)]),
-          const SizedBox(height: 18),
+          const Gap(18),
         ],
         Row(
           children: [
@@ -912,10 +912,10 @@ class _Head extends StatelessWidget {
                 ),
               ),
             ),
-            if (!tall) ...[const SizedBox(width: 12), const _Brand(size: 14)],
+            if (!tall) ...[const Gap.across(12), const _Brand(size: 14)],
           ],
         ),
-        SizedBox(height: tall ? 6 : 4),
+        Gap(tall ? 6 : 4),
         _OneLine(
           '$date  ·  #$edition',
           style: AppText.body(
@@ -995,7 +995,7 @@ class _Foot extends StatelessWidget {
                 size: tall ? 16 : 14,
                 color: DayPicture._flame,
               ),
-              const SizedBox(width: 3),
+              const Gap.across(3),
               Text(
                 l.streakDays(streak),
                 style: AppText.body(
@@ -1023,11 +1023,11 @@ class _Foot extends StatelessWidget {
               color: DayPicture._ink,
             ),
           ),
-          const SizedBox(height: 8),
+          const Gap(8),
           Row(
             children: [
               Expanded(child: address),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               days,
             ],
           ),
@@ -1051,12 +1051,12 @@ class _Foot extends StatelessWidget {
                   color: DayPicture._ink.withValues(alpha: 0.92),
                 ),
               ),
-              const SizedBox(height: 1),
+              const Gap(1),
               address,
             ],
           ),
         ),
-        const SizedBox(width: 12),
+        const Gap.across(12),
         days,
       ],
     );
@@ -1517,7 +1517,7 @@ class _CoverBody extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(subject, style: label),
-                          const SizedBox(height: 6),
+                          const Gap(6),
                           BalancedText(
                             hero.question,
                             style: _questionStyle(size),
@@ -1597,7 +1597,7 @@ class _Tile extends StatelessWidget {
   Widget build(BuildContext context) {
     final String? ref = CardThumb.refOf(pill, CardSide.front, own: true);
     final Color colour = ref == null ? pill.color : groundOf(pill);
-    final BorderRadius round = BorderRadius.circular(size * 0.14);
+    final BorderRadius round = rounded(size * 0.14);
     // The card in words: its colour and mark. Under a drawing too, until the
     // drawing comes, and in its place where it will not.
     final Widget plain = ColoredBox(
@@ -1679,7 +1679,7 @@ class _Shape extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(11, 0, 14, 0),
           decoration: BoxDecoration(
             color: on ? p.inverse : p.ink.withValues(alpha: p.isDark ? 0.1 : 0.06),
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: rounded(999),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -1691,7 +1691,7 @@ class _Shape extends StatelessWidget {
                 size: Size(layout == DayLayout.story ? 9 : 12.8, 16),
                 painter: _ShapeMark(layout: layout, ink: ink),
               ),
-              const SizedBox(width: 8),
+              const Gap.across(8),
               Text(
                 label,
                 maxLines: 1,

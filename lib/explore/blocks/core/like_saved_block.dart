@@ -143,7 +143,7 @@ class LikeSavedBlock extends ExploreBlock with SectionLayout {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
+          Pad(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
             child: Align(
               alignment: Alignment.centerLeft,
@@ -181,13 +181,13 @@ class _Because extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(9, 6, 12, 6),
       decoration: BoxDecoration(
         color: context.p.ink.withValues(alpha: 0.07),
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: rounded(999),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(Icons.bookmark_rounded, size: 14, color: colour),
-          const SizedBox(width: 6),
+          const Gap.across(6),
           Flexible(
             child: Text(
               text,

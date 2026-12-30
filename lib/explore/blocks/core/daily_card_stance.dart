@@ -311,7 +311,7 @@ class _StanceTileState extends State<StanceTile>
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: const Color(0xFF0C0C10),
-          borderRadius: BorderRadius.circular(big > 1 ? 34 : 28),
+          borderRadius: rounded(big > 1 ? 34 : 28),
         ),
         child: CustomPaint(
           painter: _TwoLights(at ?? 0, no, yes),
@@ -321,7 +321,7 @@ class _StanceTileState extends State<StanceTile>
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(
-                  child: Padding(
+                  child: Pad(
                     padding: EdgeInsets.fromLTRB(pad, 22 * bit, pad, 8),
                     child: DailyHeadline(
                       text: widget.item.text('question')!,
@@ -332,7 +332,7 @@ class _StanceTileState extends State<StanceTile>
                     ),
                   ),
                 ),
-                Padding(
+                Pad(
                   padding: EdgeInsets.symmetric(horizontal: pad),
                   child: _Standing(
                     at: at,
@@ -344,7 +344,7 @@ class _StanceTileState extends State<StanceTile>
                     yes: yes,
                   ),
                 ),
-                Padding(
+                Pad(
                   padding: EdgeInsets.symmetric(horizontal: pad),
                   child: said == null
                       ? _Scale(
@@ -388,7 +388,7 @@ class _StanceTileState extends State<StanceTile>
                           ),
                         ),
                 ),
-                Padding(
+                Pad(
                   padding: EdgeInsets.symmetric(horizontal: pad),
                   child: Row(
                     children: [
@@ -397,7 +397,7 @@ class _StanceTileState extends State<StanceTile>
                     ],
                   ),
                 ),
-                Padding(
+                Pad(
                   padding: EdgeInsets.fromLTRB(pad, 12 * big, pad, pad),
                   child: SizedBox(
                     height: DailyLock.tall,
@@ -1159,13 +1159,13 @@ class _StanceWholeState extends State<_StanceWhole> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
+        Pad(
           padding: const EdgeInsets.symmetric(horizontal: _side),
           child: DailyTitle(claim, size: set.claim),
         ),
         SizedBox(height: set.gap * .6),
         place,
-        Padding(
+        Pad(
           padding: const EdgeInsets.symmetric(horizontal: _side),
           child: Column(children: [scale(set.scale), ends]),
         ),
@@ -1191,10 +1191,10 @@ class _StanceWholeState extends State<_StanceWhole> {
             ],
           ),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         _VoiceDots(pages: _pages, count: voices.length, on: _page),
-        const SizedBox(height: 16),
-        Padding(
+        const Gap(16),
+        Pad(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: DailyButton(
             next,
@@ -1253,7 +1253,7 @@ class _VoicePage extends StatelessWidget {
   );
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) => Pad(
     padding: const EdgeInsets.symmetric(horizontal: _StanceWholeState._side),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1317,7 +1317,7 @@ class _VoiceDots extends StatelessWidget {
                     const Color(0xFFF2F1EC),
                     (1 - (page - i).abs()).clamp(0, 1),
                   ),
-                  borderRadius: BorderRadius.circular(3),
+                  borderRadius: rounded(3),
                 ),
               ),
           ],

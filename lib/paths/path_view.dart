@@ -115,7 +115,7 @@ class _PathViewState extends State<PathView> {
       if (mounted) _reader.settle(path);
     });
     if (hasRoad(context, widget.app, path)) {
-      return Padding(
+      return Pad(
         padding: EdgeInsets.symmetric(horizontal: widget.side),
         child: PathScene(
           key: ValueKey('path-road-${path.id}'),
@@ -137,7 +137,7 @@ class _PathViewState extends State<PathView> {
         ? null
         : now.id;
     final bool free = !widget.app.isPlus;
-    return Padding(
+    return Pad(
       padding: EdgeInsets.symmetric(horizontal: widget.side),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -157,11 +157,11 @@ class _PathViewState extends State<PathView> {
                 ),
               ),
             ),
-            const SizedBox(height: 20),
+            const Gap(20),
           ],
           _Where(path: path, reader: _reader, now: now),
           if (next != null) ...[
-            const SizedBox(height: 18),
+            const Gap(18),
             _NextStep(
               path: path,
               reader: _reader,
@@ -169,7 +169,7 @@ class _PathViewState extends State<PathView> {
               onTap: () => openStep(context, widget.app, path, next),
             ),
           ],
-          const SizedBox(height: 10),
+          const Gap(10),
           for (final PathChapter c in path.everyChapter)
             _Chapter(
               key: ValueKey('path-chapter-${c.id}'),
@@ -213,7 +213,7 @@ class _Where extends StatelessWidget {
           colour: pathLine(context, path),
           track: p.ink.withValues(alpha: p.isDark ? 0.16 : 0.12),
         ),
-        const SizedBox(height: 11),
+        const Gap(11),
         Text(
           at < 0 || reader.isFinished(path)
               ? l.pathWalked
@@ -260,7 +260,7 @@ class _NextStep extends StatelessWidget {
           padding: const EdgeInsetsDirectional.fromSTEB(20, 14, 16, 15),
           decoration: BoxDecoration(
             color: look.colour,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: rounded(20),
           ),
           child: Row(
             children: [
@@ -278,7 +278,7 @@ class _NextStep extends StatelessWidget {
                         color: quieter(look.ink),
                       ),
                     ),
-                    const SizedBox(height: 4),
+                    const Gap(4),
                     Text(
                       stepTitle(context, step),
                       style: AppText.display(
@@ -292,7 +292,7 @@ class _NextStep extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Icon(Icons.arrow_forward_rounded, size: 26, color: look.ink),
             ],
           ),
@@ -350,7 +350,7 @@ class _Chapter extends StatelessWidget {
       children: [
         if (whole) ...[
           Icon(Icons.check_rounded, size: 17, color: pathLine(context, path)),
-          const SizedBox(width: 5),
+          const Gap.across(5),
         ] else if (reader.isShut(path, chapter)) ...[
           Icon(
             Icons.lock_rounded,
@@ -358,7 +358,7 @@ class _Chapter extends StatelessWidget {
             color: p.inkMuted,
             semanticLabel: context.l10n.lessonLockedA11y,
           ),
-          const SizedBox(width: 6),
+          const Gap.across(6),
         ],
         Flexible(
           child: Text(
@@ -382,22 +382,22 @@ class _Chapter extends StatelessWidget {
             key: ValueKey('path-open-${chapter.id}'),
             behavior: HitTestBehavior.opaque,
             onTap: onToggle,
-            child: Padding(
+            child: Pad(
               padding: EdgeInsets.symmetric(vertical: slim ? 13 : 18),
               child: Row(
                 children: [
                   if (slim) ...[
                     Expanded(child: name),
-                    const SizedBox(width: 14),
+                    const Gap.across(14),
                     line,
                   ] else
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [name, const SizedBox(height: 4), line],
+                        children: [name, const Gap(4), line],
                       ),
                     ),
-                  SizedBox(width: slim ? 6 : 12),
+                  Gap.across(slim ? 6 : 12),
                   AnimatedRotation(
                     turns: open ? 0.5 : 0,
                     duration: Duration(milliseconds: still ? 0 : 220),
@@ -426,7 +426,7 @@ class _Chapter extends StatelessWidget {
                 )
               : const SizedBox(width: double.infinity),
         ),
-        ColoredBox(color: p.line, child: const SizedBox(height: 1)),
+        ColoredBox(color: p.line, child: const Gap(1)),
       ],
     );
   }

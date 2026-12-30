@@ -137,7 +137,7 @@ class _ReadPlayState extends State<ReadPlay> {
             ),
           ),
         ),
-        Padding(
+        Pad(
           padding: const EdgeInsets.symmetric(horizontal: kActPad),
           child: ValueListenableBuilder<double>(
             valueListenable: stage.wash,
@@ -161,7 +161,7 @@ class _ReadPlayState extends State<ReadPlay> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 16),
+                  const Gap.across(16),
                   ActGo(
                     label: context.l10n.pathContinue,
                     colour: Color.lerp(
@@ -218,7 +218,7 @@ class _Page extends StatelessWidget {
       spacing: -0.032 * size,
       color: ink,
     );
-    return Padding(
+    return Pad(
       padding: EdgeInsets.fromLTRB(kActPad, low ? 14 : 28, kActPad, 0),
       child: LayoutBuilder(
         builder: (context, box) {
@@ -266,7 +266,7 @@ class _Page extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(height: low ? 10 : 22),
+                Gap(low ? 10 : 22),
               ],
               if (page.art case final String art) ...[
                 Expanded(
@@ -275,7 +275,7 @@ class _Page extends StatelessWidget {
                     child: SvgPicture.string(art, fit: BoxFit.contain),
                   ),
                 ),
-                SizedBox(height: low ? 12 : 24),
+                Gap(low ? 12 : 24),
               ],
               if (page.quote != null)
                 Text(
@@ -329,7 +329,7 @@ class _Page extends StatelessWidget {
                       ),
               ),
               if (page.by case final String by)
-                Padding(
+                Pad(
                   padding: const EdgeInsets.only(top: 10, bottom: 6),
                   child: Text(
                     by,
@@ -343,8 +343,8 @@ class _Page extends StatelessWidget {
                     ),
                   ),
                 ),
-              if (body != null) ...[SizedBox(height: low ? 10 : 20), body],
-              SizedBox(height: low ? 2 : 8),
+              if (body != null) ...[Gap(low ? 10 : 20), body],
+              Gap(low ? 2 : 8),
             ],
           );
         },

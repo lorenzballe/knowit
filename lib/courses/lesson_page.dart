@@ -239,19 +239,19 @@ class LessonRow extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.only(bottom: 16),
           child: Row(
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: rounded(20),
                 child: SizedBox(
                   width: kLessonRow.value.toDouble(),
                   height: kLessonRow.value.toDouble(),
                   child: LessonArt(course: course, lesson: lesson),
                 ),
               ),
-              const SizedBox(width: 16),
+              const Gap.across(16),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -266,7 +266,7 @@ class LessonRow extends StatelessWidget {
                         color: p.ink,
                       ),
                     ),
-                    const SizedBox(height: 5),
+                    const Gap(5),
                     Text(
                       line ?? context.l10n.minutesLabel(lesson.minutes),
                       style: AppText.body(
@@ -279,7 +279,7 @@ class LessonRow extends StatelessWidget {
                 ),
               ),
               if (line == null && (done || !open)) ...[
-                const SizedBox(width: 12),
+                const Gap.across(12),
                 done
                     ? Container(
                         width: 28,
@@ -370,7 +370,7 @@ class _ReadingPageState extends State<ReadingPage> {
   List<Widget> _stops(int n) => [
     for (final (int at, LessonStop s) in lesson.stops.indexed)
       if (s.after == n || (n == lesson.paragraphs.length && s.after > n)) ...[
-        const SizedBox(height: 14),
+        const Gap(14),
         StopView(
           key: ValueKey('${lesson.id}-stop-$at'),
           course: course,
@@ -378,7 +378,7 @@ class _ReadingPageState extends State<ReadingPage> {
           stop: s,
           at: at,
         ),
-        const SizedBox(height: 32),
+        const Gap(32),
       ],
   ];
 
@@ -439,7 +439,7 @@ class _ReadingPageState extends State<ReadingPage> {
                     course: course,
                     lesson: lesson,
                   ),
-                  Padding(
+                  Pad(
                     padding: const EdgeInsets.fromLTRB(24, 26, 24, 0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -452,7 +452,7 @@ class _ReadingPageState extends State<ReadingPage> {
                             color: p.inkMuted,
                           ),
                         ),
-                        const SizedBox(height: 8),
+                        const Gap(8),
                         Semantics(
                           header: true,
                           child: Text(
@@ -466,12 +466,12 @@ class _ReadingPageState extends State<ReadingPage> {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 22),
+                        const Gap(22),
                         ..._stops(0),
                         for (final (int i, String said)
                             in lesson.paragraphs.indexed) ...[
                           if (lesson.heads[i] case final String head) ...[
-                            const SizedBox(height: 22),
+                            const Gap(22),
                             Semantics(
                               header: true,
                               child: Text(
@@ -485,7 +485,7 @@ class _ReadingPageState extends State<ReadingPage> {
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 12),
+                            const Gap(12),
                           ],
                           Text(
                             said,
@@ -500,23 +500,23 @@ class _ReadingPageState extends State<ReadingPage> {
                                   )
                                 : prose,
                           ),
-                          const SizedBox(height: 18),
+                          const Gap(18),
                           ..._stops(i + 1),
                         ],
                       ],
                     ),
                   ),
                   if (lesson.rule case final String rule) ...[
-                    const SizedBox(height: 26),
+                    const Gap(26),
                     _Rule(course: course, rule: rule),
                   ],
-                  const SizedBox(height: 30),
-                  Padding(
+                  const Gap(30),
+                  Pad(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: _next(context),
                   ),
                   if (lesson.sources.isNotEmpty)
-                    Padding(
+                    Pad(
                       padding: const EdgeInsets.fromLTRB(24, 30, 24, 0),
                       child: Column(
                         key: const ValueKey('lesson-sources'),
@@ -530,7 +530,7 @@ class _ReadingPageState extends State<ReadingPage> {
                               color: p.inkMuted,
                             ),
                           ),
-                          const SizedBox(height: 2),
+                          const Gap(2),
                           for (final LessonSource s in lesson.sources)
                             _SourceLine(source: s),
                         ],
@@ -574,14 +574,14 @@ class _ReadingPageState extends State<ReadingPage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(30),
+                borderRadius: rounded(30),
                 child: SizedBox(
                   height: kLessonNext.value.toDouble(),
                   child: LessonArt(course: course, lesson: next),
                 ),
               ),
-              const SizedBox(height: 18),
-              Padding(
+              const Gap(18),
+              Pad(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
                 child: Row(
                   children: [
@@ -597,7 +597,7 @@ class _ReadingPageState extends State<ReadingPage> {
                               color: p.inkMuted,
                             ),
                           ),
-                          const SizedBox(height: 5),
+                          const Gap(5),
                           Text(
                             next.title,
                             style: AppText.display(
@@ -609,7 +609,7 @@ class _ReadingPageState extends State<ReadingPage> {
                             ),
                           ),
                           if (next.hook case final String hook) ...[
-                            const SizedBox(height: 8),
+                            const Gap(8),
                             Text(
                               hook,
                               key: const ValueKey('lesson-hook'),
@@ -623,7 +623,7 @@ class _ReadingPageState extends State<ReadingPage> {
                         ],
                       ),
                     ),
-                    const SizedBox(width: 16),
+                    const Gap.across(16),
                     Container(
                       width: 52,
                       height: 52,
@@ -665,7 +665,7 @@ class _SourceLine extends StatelessWidget {
       height: 1.4,
       color: p.inkMuted,
     );
-    final Widget line = Padding(
+    final Widget line = Pad(
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: url == null
           ? Text(source.title, style: style)
@@ -673,8 +673,8 @@ class _SourceLine extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(child: Text(source.title, style: style)),
-                const SizedBox(width: 12),
-                Padding(
+                const Gap.across(12),
+                Pad(
                   padding: const EdgeInsets.only(top: 1),
                   child: Icon(
                     Icons.north_east_rounded,
@@ -840,7 +840,7 @@ class _Rule extends StatelessWidget {
   final String rule;
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) => Pad(
     padding: const EdgeInsets.symmetric(horizontal: 24),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -850,10 +850,10 @@ class _Rule extends StatelessWidget {
           height: 5,
           decoration: BoxDecoration(
             color: course.color,
-            borderRadius: BorderRadius.circular(3),
+            borderRadius: rounded(3),
           ),
         ),
-        const SizedBox(height: 18),
+        const Gap(18),
         Text(
           rule,
           key: const ValueKey('lesson-rule'),
@@ -907,7 +907,7 @@ class CourseEndPage extends StatelessWidget {
                       color: p.ink,
                     ),
                   ),
-                  const SizedBox(height: 34),
+                  const Gap(34),
                   for (int i = 0; i < course.lessons.length; i++)
                     if (course.lessons[i].rule case final String rule)
                       _EndRow(
@@ -918,7 +918,7 @@ class CourseEndPage extends StatelessWidget {
                 ],
               ),
             ),
-            Padding(
+            Pad(
               padding: EdgeInsets.fromLTRB(
                 20,
                 8,
@@ -961,18 +961,18 @@ class _EndRow extends StatelessWidget {
   final String rule;
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) => Pad(
     padding: const EdgeInsets.only(bottom: 14),
     child: Row(
       children: [
         ClipRRect(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: rounded(20),
           child: SizedBox.square(
             dimension: 92,
             child: LessonArt(course: course, lesson: lesson),
           ),
         ),
-        const SizedBox(width: 16),
+        const Gap.across(16),
         Expanded(
           child: Text(
             rule,

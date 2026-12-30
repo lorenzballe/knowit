@@ -91,23 +91,23 @@ class HomeCardFace extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: card.color,
-        borderRadius: BorderRadius.circular(_corner),
+        borderRadius: rounded(_corner),
       ),
       child: Stack(
         children: [
           if (hard)
             Positioned.fill(
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.all(2),
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: _hard,
-                    borderRadius: BorderRadius.circular(_corner - 2),
+                    borderRadius: rounded(_corner - 2),
                   ),
                 ),
               ),
             ),
-          Padding(
+          Pad(
             padding: EdgeInsets.all(step.edge),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -176,10 +176,7 @@ class HomeStreakFace extends StatelessWidget {
       width: size.width,
       height: size.height,
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: _night,
-        borderRadius: BorderRadius.circular(_corner),
-      ),
+      decoration: BoxDecoration(color: _night, borderRadius: rounded(_corner)),
       child: Stack(
         children: [
           // Two of the paywall's lights: teal beside the corner, violet
@@ -199,7 +196,7 @@ class HomeStreakFace extends StatelessWidget {
                 ),
               ),
             ),
-          Padding(
+          Pad(
             padding: const EdgeInsets.all(_margin),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -255,7 +252,7 @@ class HomeStreakFace extends StatelessWidget {
                                     : 0.4,
                               ),
                             ),
-                            const SizedBox(height: 4),
+                            const Gap(4),
                             SizedBox(
                               height: 13,
                               child: OverflowBox(
@@ -319,7 +316,7 @@ class _Head extends StatelessWidget {
         // The drawings keep a little air at their left: taken off, the mark
         // stands over the question's first letter.
         Transform.translate(offset: const Offset(-1.5, 0), child: mark),
-        const SizedBox(width: 4.5),
+        const Gap.across(4.5),
         Flexible(
           child: FittedBox(
             fit: BoxFit.scaleDown,
@@ -367,7 +364,7 @@ class _Foot extends StatelessWidget {
               color: color,
             ),
           ),
-          const SizedBox(width: 2.5),
+          const Gap.across(2.5),
           Expanded(
             child: FittedBox(
               fit: BoxFit.scaleDown,
@@ -387,7 +384,7 @@ class _Foot extends StatelessWidget {
           ),
           if (end == 1)
             for (final bool read in dots) ...[
-              const SizedBox(width: 5),
+              const Gap.across(5),
               _Dot(size: 8, full: read, stroke: 1.4, color: color),
             ]
           else if (end == 2)

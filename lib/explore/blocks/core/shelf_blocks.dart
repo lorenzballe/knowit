@@ -187,7 +187,7 @@ class NothingHereBlock extends ExploreBlock with SectionLayout {
     ExploreSection section,
   ) {
     if (ExploreShelves.of(host).only(PillBank.cards).isNotEmpty) return null;
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.fromLTRB(20, 40, 20, 0),
       child: Text(
         context.l10n.nothingInYet(host.subject ?? context.l10n.here),
@@ -218,7 +218,7 @@ class OfflineBlock extends ExploreBlock with SectionLayout {
     ExploreSection section,
   ) {
     if (!ExploreShelves.of(host).offline) return null;
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 14),
       child: Text(
         context.l10n.exploreOffline,
@@ -1032,7 +1032,7 @@ class TrueFalseBlock extends ExploreBlock with SectionLayout {
           // played as a set.
           if (withSpot)
             if (mix.spot case final SpotTheFalse spot) ...[
-              const SizedBox(height: 16),
+              const Gap(16),
               _spot(host, section, spot),
             ],
         ],

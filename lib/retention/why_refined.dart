@@ -39,7 +39,7 @@ class WhyRefined extends StatelessWidget {
                 margin: const EdgeInsets.only(right: 6),
                 decoration: BoxDecoration(
                   color: i == 0 ? p.ink : p.lineStrong,
-                  borderRadius: BorderRadius.circular(3),
+                  borderRadius: rounded(3),
                 ),
               ),
             const Spacer(),
@@ -48,14 +48,14 @@ class WhyRefined extends StatelessWidget {
                     color: p.inkMuted)),
           ],
         ),
-        const SizedBox(height: 26),
+        const Gap(26),
         Text('Perché vuoi imparare?',
             style: AppText.display(size: 34, height: 1.05, spacing: -0.8,
                 color: p.ink)),
-        const SizedBox(height: 8),
+        const Gap(8),
         Text('Scegline uno. Le tue carte prenderanno forma da qui.',
             style: AppText.body(size: 16, height: 1.4, color: p.inkMuted)),
-        const SizedBox(height: 24),
+        const Gap(24),
         for (int i = 0; i < rows.length; i++) ...[
           Expanded(
             child: _Card(
@@ -67,9 +67,9 @@ class WhyRefined extends StatelessWidget {
               dimmed: picked >= 0 && picked != i,
             ),
           ),
-          if (i < rows.length - 1) const SizedBox(height: 14),
+          if (i < rows.length - 1) const Gap(14),
         ],
-        const SizedBox(height: 8),
+        const Gap(8),
       ],
     );
     // The page's own glow, as today: the three hues, very faint.
@@ -128,7 +128,7 @@ class _Card extends StatelessWidget {
         child: Container(
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(26),
+            borderRadius: rounded(26),
             color: s.color,
             boxShadow: [
               // The lip, Brilliant's press: hard, a shade deeper.
@@ -170,7 +170,7 @@ class _Card extends StatelessWidget {
                   child: SubjectIcon(subject: s.name, size: 120, ink: ink),
                 ),
               ),
-              Padding(
+              Pad(
                 padding: const EdgeInsets.fromLTRB(20, 18, 18, 18),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -179,7 +179,7 @@ class _Card extends StatelessWidget {
                     Row(
                       children: [
                         SubjectIcon(subject: s.name, size: 16, ink: ink),
-                        const SizedBox(width: 8),
+                        const Gap.across(8),
                         Expanded(
                           child: Text(eyebrowText,
                               style: AppText.label(size: 12,
@@ -209,7 +209,7 @@ class _Card extends StatelessWidget {
                         Text(title,
                             style: AppText.display(size: 27, height: 1.08,
                                 spacing: -0.6, color: ink)),
-                        const SizedBox(height: 4),
+                        const Gap(4),
                         Text(line,
                             maxLines: 2,
                             style: AppText.body(size: 15, height: 1.35,

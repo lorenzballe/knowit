@@ -71,7 +71,7 @@ class SkillsHub extends StatelessWidget {
       return Row(
         children: [
           Opacity(opacity: dim ? 0.5 : 1, child: SkillBadge(d.$1.hues, d.$2)),
-          const SizedBox(width: 14),
+          const Gap.across(14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -98,10 +98,10 @@ class SkillsHub extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 3),
+                const Gap(3),
                 Text(dim ? d.$6 : '${s.tier} · ${d.$6}', style: AppText.body(size: 13, color: p.inkMuted)),
                 if (!dim) ...[
-                  const SizedBox(height: 9),
+                  const Gap(9),
                   LevelBar(value: s.progress, color: d.$1.colour),
                 ],
               ],
@@ -113,35 +113,35 @@ class SkillsHub extends StatelessWidget {
 
     return Frame(
       children: [
-        const SizedBox(height: 16),
+        const Gap(16),
         eyebrow(context, 'Il tuo viaggio'),
-        const SizedBox(height: 8),
+        const Gap(8),
         Text('Abilità', style: AppText.display(size: 40, height: 1, color: p.ink)),
-        const SizedBox(height: 10),
+        const Gap(10),
         Text(
           'Non cosa sai: cosa sai fare. Ogni carta che le allena le fa salire.',
           style: AppText.body(size: 16, height: 1.4, color: p.inkMuted),
         ),
-        const SizedBox(height: 22),
+        const Gap(22),
         Pane(
           child: Column(
             children: [
               for (final d in kMySkills) ...[
                 row(d),
-                if (d != kMySkills.last) const SizedBox(height: 22),
+                if (d != kMySkills.last) const Gap(22),
               ],
             ],
           ),
         ),
-        const SizedBox(height: 22),
+        const Gap(22),
         eyebrow(context, 'Le altre'),
-        const SizedBox(height: 10),
+        const Gap(10),
         Pane(
           child: Column(
             children: [
               for (final d in kOtherSkills) ...[
                 row(d, dim: true),
-                if (d != kOtherSkills.last) const SizedBox(height: 20),
+                if (d != kOtherSkills.last) const Gap(20),
               ],
             ],
           ),
@@ -153,7 +153,7 @@ class SkillsHub extends StatelessWidget {
             style: AppText.body(size: 13, weight: FontWeight.w600, color: p.inkMuted),
           ),
         ),
-        const SizedBox(height: 6),
+        const Gap(6),
       ],
     );
   }
@@ -176,7 +176,7 @@ class BookCover extends StatelessWidget {
     height: width * 1.45,
     padding: const EdgeInsets.fromLTRB(10, 12, 10, 10),
     decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: rounded(8),
       gradient: LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
@@ -223,18 +223,18 @@ class SkillDetail extends StatelessWidget {
     return Frame(
       children: [
         backRow(context, 'Abilità'),
-        const SizedBox(height: 18),
+        const Gap(18),
         Row(
           children: [
             SkillBadge(sk.hues, Icons.alt_route_rounded, size: 56),
-            const SizedBox(width: 16),
+            const Gap.across(16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(s.name,
                       style: AppText.display(size: 28, height: 1.05, color: p.ink)),
-                  const SizedBox(height: 4),
+                  const Gap(4),
                   Text('Livello ${s.level} · ${s.tier}',
                       style: AppText.body(
                           size: 14, weight: FontWeight.w700, color: c)),
@@ -255,7 +255,7 @@ class SkillDetail extends StatelessWidget {
           ),
         ),
         eyebrow(context, 'La allenano'),
-        const SizedBox(height: 10),
+        const Gap(10),
         Wrap(
           spacing: 8,
           runSpacing: 8,
@@ -270,7 +270,7 @@ class SkillDetail extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                 decoration: BoxDecoration(
                   color: p.surfaceRaised,
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: rounded(20),
                 ),
                 child: Text(t,
                     style: AppText.body(
@@ -278,20 +278,20 @@ class SkillDetail extends StatelessWidget {
               ),
           ],
         ),
-        const SizedBox(height: 22),
+        const Gap(22),
         eyebrow(context, 'I libri per questa abilità'),
-        const SizedBox(height: 12),
+        const Gap(12),
         Row(
           children: [
             for (int i = 0; i < books.length; i++) ...[
               BookCover(books[i].$1, books[i].$2, books[i].$3),
-              if (i < books.length - 1) const SizedBox(width: 14),
+              if (i < books.length - 1) const Gap.across(14),
             ],
           ],
         ),
-        const SizedBox(height: 22),
+        const Gap(22),
         Chunky('Allena Decidere meglio', color: sk.colour),
-        const SizedBox(height: 6),
+        const Gap(6),
       ],
     );
   }
@@ -325,35 +325,35 @@ class UsefulForRedesign extends StatelessWidget {
             padding: EdgeInsets.fromLTRB(20, top + 4, 20, 20),
             children: [
               backRow(context, ''),
-              const SizedBox(height: 18),
+              const Gap(18),
               Row(children: [
                 SkillBadge([hue, hue], Icons.alt_route_rounded, size: 56),
-                const SizedBox(width: 14),
+                const Gap.across(14),
                 Text('Utile per', style: AppText.body(size: 15, weight: FontWeight.w600, color: tone)),
               ]),
-              const SizedBox(height: 8),
+              const Gap(8),
               Text('Decidere meglio',
                   style: AppText.display(
                       size: 38, height: 1.02, spacing: -0.8, color: p.ink)),
-              const SizedBox(height: 10),
+              const Gap(10),
               Text(
                 'Scegliere quando conta: lavoro, soldi, salute. Senza farsi fregare dal proprio cervello.',
                 style: AppText.body(size: 16, height: 1.45, color: p.inkMuted),
               ),
-              const SizedBox(height: 18),
+              const Gap(18),
               Pane(
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 6),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('Cosa saprai fare', style: AppText.display(size: 18, color: p.ink)),
-                    const SizedBox(height: 12),
+                    const Gap(12),
                     for (final t in const [
                       'Accorgerti quando un numero ti sta ancorando',
                       'Lasciare un progetto che non va, senza rimpianti',
                       'Stimare i rischi meglio di chi tira a indovinare',
                     ])
-                      Padding(
+                      Pad(
                         padding: const EdgeInsets.only(bottom: 10),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -370,7 +370,7 @@ class UsefulForRedesign extends StatelessWidget {
                                   size: 14,
                                   color: legibleOn(hue, p.surfaceRaised)),
                             ),
-                            const SizedBox(width: 12),
+                            const Gap.across(12),
                             Expanded(
                               child: Text(t,
                                   style: AppText.body(
@@ -382,21 +382,21 @@ class UsefulForRedesign extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 12),
+              const Gap(12),
               Pane(
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 6),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('Tre tappe', style: AppText.display(size: 18, color: p.ink)),
-                    const SizedBox(height: 14),
+                    const Gap(14),
                     for (int i = 0; i < steps.length; i++)
                       _Step(steps[i].$1, steps[i].$2, hue,
                           last: i == steps.length - 1, caption: steps[i].$3),
                   ],
                 ),
               ),
-              const SizedBox(height: 110),
+              const Gap(110),
             ],
           ),
           // The way on stays put; the page passes under it into a fade.
@@ -474,16 +474,16 @@ class _Step extends StatelessWidget {
                       margin: const EdgeInsets.symmetric(vertical: 7),
                       decoration: BoxDecoration(
                         color: state == 1 ? hue.withValues(alpha: 0.5) : p.line,
-                        borderRadius: BorderRadius.circular(3),
+                        borderRadius: rounded(3),
                       ),
                     ),
                   ),
               ],
             ),
           ),
-          const SizedBox(width: 14),
+          const Gap.across(14),
           Expanded(
-            child: Padding(
+            child: Pad(
               padding: EdgeInsets.only(top: 2, bottom: last ? 8 : 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -493,7 +493,7 @@ class _Step extends StatelessWidget {
                           size: 16,
                           weight: FontWeight.w600,
                           color: state == 0 ? p.inkMuted : p.ink)),
-                  const SizedBox(height: 2),
+                  const Gap(2),
                   Text(caption, style: AppText.body(size: 13, color: p.inkMuted)),
                 ],
               ),

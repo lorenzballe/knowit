@@ -102,7 +102,7 @@ class ShelfFrame extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               mark!,
-              const SizedBox(width: 9),
+              const Gap.across(9),
               Flexible(child: text),
             ],
           );
@@ -113,7 +113,7 @@ class ShelfFrame extends StatelessWidget {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: onTitle,
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.symmetric(vertical: 6),
                 child: words,
               ),
@@ -122,7 +122,7 @@ class ShelfFrame extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
+        Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -135,7 +135,7 @@ class ShelfFrame extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(child: name),
-                    const SizedBox(width: 12),
+                    const Gap.across(12),
                     trailing!,
                   ],
                 ),
@@ -153,7 +153,7 @@ class ShelfFrame extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 12),
+        const Gap(12),
         child,
       ],
     );
@@ -188,12 +188,12 @@ class RowList extends StatelessWidget {
     for (final pill in pills) {
       onShown?.call(pill);
     }
-    return Padding(
+    return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         children: [
           for (final pill in pills)
-            Padding(
+            Pad(
               padding: EdgeInsets.only(bottom: pill == pills.last ? 0 : 7),
               child: CardRow(
                 pill: pill,
@@ -233,7 +233,7 @@ class CardRow extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: rounded(15),
         child: ColoredBox(
           color: context.p.panel(0.05),
           child: IntrinsicHeight(
@@ -251,7 +251,7 @@ class CardRow extends StatelessWidget {
                   ),
                 ),
                 Expanded(
-                  child: Padding(
+                  child: Pad(
                     padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -268,7 +268,7 @@ class CardRow extends StatelessWidget {
                             color: context.p.ink.withValues(alpha: 0.93),
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        const Gap(4),
                         Row(
                           children: [
                             Flexible(
@@ -286,7 +286,7 @@ class CardRow extends StatelessWidget {
                               ),
                             ),
                             if (read) ...[
-                              const SizedBox(width: 5),
+                              const Gap.across(5),
                               ReadTick(
                                 pill: pill,
                                 color: context.p.ink.withValues(alpha: 0.5),
@@ -397,7 +397,7 @@ class WindowSwitch extends StatelessWidget {
                   color: on
                       ? context.p.inverse
                       : context.p.inverse.withValues(alpha: 0),
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: rounded(8),
                 ),
                 child: Text(
                   label,
@@ -426,11 +426,11 @@ class WindowSwitch extends StatelessWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: context.p.ink.withValues(alpha: 0.06),
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: rounded(10),
             ),
           ),
         ),
-        Padding(
+        Pad(
           padding: const EdgeInsets.symmetric(horizontal: 2.5),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -514,7 +514,7 @@ class TopRow extends StatelessWidget {
         itemCount: pills.length,
         // With no number between them the cards keep the gap of every other
         // row of cards: this and the ring on each side make ten.
-        separatorBuilder: (_, _) => const SizedBox(width: 4),
+        separatorBuilder: (_, _) => const Gap.across(4),
         itemBuilder: (context, i) {
           onShown?.call(pills[i]);
           return TopPlaced(
@@ -569,7 +569,7 @@ class TopPlace extends StatelessWidget {
       padding: const EdgeInsets.all(_ring),
       decoration: BoxDecoration(
         color: context.p.surface,
-        borderRadius: BorderRadius.circular(radius + _ring),
+        borderRadius: rounded(radius + _ring),
       ),
       child: card,
     );
@@ -608,7 +608,7 @@ class TopPlace extends StatelessWidget {
                 end: Alignment.bottomCenter,
                 colors: [ink, ink.withValues(alpha: 0.42)],
               ).createShader(rect.deflate(_bleed)),
-              child: Padding(
+              child: Pad(
                 padding: const EdgeInsets.all(_bleed),
                 child: Text(
                   '$rank',
@@ -707,7 +707,7 @@ class TopPlaced extends StatelessWidget {
                 children: [
                   CardMark(pill: pill, size: named ? 14 : 16, ink: pill.ink),
                   if (named) ...[
-                    const SizedBox(width: 6),
+                    const Gap.across(6),
                     Flexible(
                       child: Text(
                         context.l10n.subjectOf(pill.topic).toUpperCase(),
@@ -723,7 +723,7 @@ class TopPlaced extends StatelessWidget {
                     ),
                   ],
                   if (read) ...[
-                    const SizedBox(width: 6),
+                    const Gap.across(6),
                     Semantics(
                       label: context.l10n.readMark,
                       child: Icon(
@@ -737,7 +737,7 @@ class TopPlaced extends StatelessWidget {
                 ],
               ),
               Expanded(
-                child: Padding(
+                child: Pad(
                   padding: const EdgeInsets.only(top: 10, bottom: 8),
                   child: ScaledText(
                     text: pill.question,
@@ -798,7 +798,7 @@ class ShelfLink extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.only(left: 8),
           child: Row(
             mainAxisSize: MainAxisSize.min,

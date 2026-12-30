@@ -489,7 +489,7 @@ class _TrickSceneViewState extends State<TrickSceneView>
               color: ink,
             ),
           ),
-          SizedBox(height: tight ? 3 : 5),
+          Gap(tight ? 3 : 5),
           Text(
             s.lesson,
             maxLines: 3,
@@ -508,11 +508,11 @@ class _TrickSceneViewState extends State<TrickSceneView>
       child = Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
+          Pad(
             padding: const EdgeInsets.only(top: 3),
             child: _TrickBadge(ink: ink, ground: widget.ground, right: true),
           ),
-          const SizedBox(width: 10),
+          const Gap.across(10),
           Expanded(
             child: Text(
               s.found,
@@ -534,11 +534,11 @@ class _TrickSceneViewState extends State<TrickSceneView>
       child = Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
+          Pad(
             padding: const EdgeInsets.only(top: 2),
             child: _TrickBadge(ink: ink, ground: widget.ground, right: false),
           ),
-          const SizedBox(width: 10),
+          const Gap.across(10),
           Expanded(
             child: Text(
               s.missFor(_last!),
@@ -552,7 +552,7 @@ class _TrickSceneViewState extends State<TrickSceneView>
               ),
             ),
           ),
-          const SizedBox(width: 10),
+          const Gap.across(10),
           _ShowMe(
             label: l10n.sceneShowMe,
             ink: ink,
@@ -570,7 +570,7 @@ class _TrickSceneViewState extends State<TrickSceneView>
             dimension: 24,
             child: CustomPaint(painter: _TapMarkPainter(ink)),
           ),
-          const SizedBox(width: 10),
+          const Gap.across(10),
           Expanded(
             // What there is to find, and in one line under it how: tap the
             // part of the chart that misleads, among the parts lit on the
@@ -591,7 +591,7 @@ class _TrickSceneViewState extends State<TrickSceneView>
                     color: ink,
                   ),
                 ),
-                const SizedBox(height: 3),
+                const Gap(3),
                 Text(
                   l10n.sceneTrickHint,
                   maxLines: 1,
@@ -2081,7 +2081,7 @@ class _ShowMe extends StatelessWidget {
           highlightColor: ground.withValues(alpha: 0.1),
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
-            child: Padding(
+            child: Pad(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Center(
                 widthFactor: 1,

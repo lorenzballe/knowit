@@ -108,7 +108,7 @@ class _ConsentCardState extends State<ConsentCard> {
       curve: Curves.easeOutCubic,
       alignment: Alignment.topCenter,
       child: shown
-          ? Padding(padding: widget.padding, child: _card(context))
+          ? Pad(padding: widget.padding, child: _card(context))
           : const SizedBox(width: double.infinity),
     );
   }
@@ -122,7 +122,7 @@ class _ConsentCardState extends State<ConsentCard> {
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
       decoration: BoxDecoration(
         color: p.surfaceRaised,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: rounded(20),
         border: Border.all(color: p.line),
       ),
       // The words grow with the reader's text size up to half as large
@@ -143,12 +143,12 @@ class _ConsentCardState extends State<ConsentCard> {
                 color: p.ink,
               ),
             ),
-            const SizedBox(height: 4),
+            const Gap(4),
             Text(
               l.consentCardLine,
               style: AppText.body(size: 13.5, height: 1.4, color: p.inkMuted),
             ),
-            const SizedBox(height: 12),
+            const Gap(12),
             ConsentAnswers(onAnswer: _answer, onDark: false),
           ],
         ),

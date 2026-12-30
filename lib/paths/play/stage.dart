@@ -199,7 +199,7 @@ class ActFoot extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 16),
+          const Gap.across(16),
           Stack(
             children: [
               ActGo(label: next, colour: this.colour, ink: ink, onTap: onNext),
@@ -266,7 +266,7 @@ class ActWords extends StatelessWidget {
             color: context.p.inkMuted,
           ),
         ),
-        const SizedBox(height: 2),
+        const Gap(2),
         Expanded(child: words),
       ],
     );

@@ -289,7 +289,7 @@ class _LevelUpScreenState extends State<LevelUpScreen>
               SafeArea(
                 child: Column(
                   children: [
-                    Padding(
+                    Pad(
                       padding: const EdgeInsets.fromLTRB(16, 6, 12, 0),
                       child: Align(
                         alignment: AlignmentDirectional.centerEnd,
@@ -309,7 +309,7 @@ class _LevelUpScreenState extends State<LevelUpScreen>
                         ),
                       ),
                     ),
-                    Padding(
+                    Pad(
                       padding: const EdgeInsets.fromLTRB(28, 0, 28, 22),
                       child: Column(
                         children: [
@@ -317,7 +317,7 @@ class _LevelUpScreenState extends State<LevelUpScreen>
                             opacity: _Beat.line.transform(t),
                             child: _GainLine(moment: widget.moment),
                           ),
-                          const SizedBox(height: 28),
+                          const Gap(28),
                           Opacity(
                             opacity: _Beat.foot.transform(t),
                             child: IgnorePointer(
@@ -392,7 +392,7 @@ class _LevelUpScreenState extends State<LevelUpScreen>
                             fontFeatures: const [FontFeature.tabularFigures()],
                           ),
                     ),
-                    const SizedBox(height: 3),
+                    const Gap(3),
                     Text(
                       l.scoreTitle,
                       style: AppText.body(
@@ -406,7 +406,7 @@ class _LevelUpScreenState extends State<LevelUpScreen>
               ),
             ),
           ),
-          const SizedBox(height: 34),
+          const Gap(34),
           Opacity(
             opacity: _Beat.eyebrow.transform(t),
             child: Text(
@@ -420,7 +420,7 @@ class _LevelUpScreenState extends State<LevelUpScreen>
               ),
             ),
           ),
-          const SizedBox(height: 10),
+          const Gap(10),
           Opacity(
             opacity: nameIn,
             child: Transform.translate(
@@ -436,7 +436,7 @@ class _LevelUpScreenState extends State<LevelUpScreen>
                     // White on black; by day the ring's own light.
                     p.isDark ? Colors.white : ring,
                   ),
-                  child: Padding(
+                  child: Pad(
                     // Room for the tail of a g: the light cuts at its box.
                     padding: const EdgeInsets.only(bottom: 12),
                     child: Text(
@@ -515,7 +515,7 @@ class LevelSteps extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: ink.withValues(alpha: 0.16),
-          borderRadius: BorderRadius.circular(height),
+          borderRadius: rounded(height),
         ),
         child: FractionallySizedBox(
           alignment: AlignmentDirectional.centerStart,
@@ -523,7 +523,7 @@ class LevelSteps extends StatelessWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: ink.withValues(alpha: 0.92),
-              borderRadius: BorderRadius.circular(height),
+              borderRadius: rounded(height),
             ),
           ),
         ),
@@ -769,14 +769,14 @@ class _LevelLineState extends State<LevelLine> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         label,
-                        const SizedBox(height: 5),
+                        const Gap(5),
                         Text(name, maxLines: 1, style: nameStyle),
                       ],
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const Gap.across(12),
                   Flexible(
-                    child: Padding(
+                    child: Pad(
                       padding: const EdgeInsets.only(bottom: 2),
                       child: Text(
                         toGo,
@@ -788,7 +788,7 @@ class _LevelLineState extends State<LevelLine> {
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const Gap(12),
               steps,
             ],
           );
@@ -797,11 +797,11 @@ class _LevelLineState extends State<LevelLine> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             label,
-            const SizedBox(height: 5),
+            const Gap(5),
             FitText(name, maxLines: 1, minSize: 15, style: nameStyle),
-            const SizedBox(height: 4),
+            const Gap(4),
             Text(toGo, style: toGoStyle),
-            const SizedBox(height: 12),
+            const Gap(12),
             steps,
           ],
         );
@@ -819,7 +819,7 @@ class _LevelLineState extends State<LevelLine> {
         decoration: widget.framed
             ? BoxDecoration(
                 color: p.ink.withValues(alpha: 0.06),
-                borderRadius: BorderRadius.circular(22),
+                borderRadius: rounded(22),
               )
             : null,
         child: inside,
@@ -948,11 +948,11 @@ class _LevelShareSheetState extends State<LevelShareSheet> {
                 height: 4,
                 decoration: BoxDecoration(
                   color: p.lineStrong,
-                  borderRadius: BorderRadius.circular(9),
+                  borderRadius: rounded(9),
                 ),
               ),
             ),
-            const SizedBox(height: 12),
+            const Gap(12),
             Row(
               children: [
                 Expanded(
@@ -969,7 +969,7 @@ class _LevelShareSheetState extends State<LevelShareSheet> {
                 _Close(onTap: () => Navigator.of(context).maybePop()),
               ],
             ),
-            const SizedBox(height: 14),
+            const Gap(14),
             // Laid out at one size on every phone, so it is the same picture
             // wherever it is made, and shown shrunk to the room there is.
             Flexible(
@@ -989,7 +989,7 @@ class _LevelShareSheetState extends State<LevelShareSheet> {
                       width: w * fit,
                       height: h * fit,
                       foregroundDecoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(26 * fit),
+                        borderRadius: rounded(26 * fit),
                         border: Border.all(color: p.lineStrong),
                       ),
                       child: FittedBox(
@@ -1016,7 +1016,7 @@ class _LevelShareSheetState extends State<LevelShareSheet> {
                 },
               ),
             ),
-            const SizedBox(height: 20),
+            const Gap(20),
             Row(
               children: [
                 Expanded(
@@ -1027,7 +1027,7 @@ class _LevelShareSheetState extends State<LevelShareSheet> {
                     onPressed: _busy ? null : _send,
                   ),
                 ),
-                const SizedBox(width: 10),
+                const Gap.across(10),
                 Semantics(
                   button: true,
                   label: l.shareCopyLink,
@@ -1088,7 +1088,7 @@ class LevelPicture extends StatelessWidget {
     return AspectRatio(
       aspectRatio: 4 / 5,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: rounded(26),
         child: DecoratedBox(
           decoration: BoxDecoration(
             // The glow already laid on the black: a decoration with a
@@ -1101,7 +1101,7 @@ class LevelPicture extends StatelessWidget {
               colors: [const Color(0xFF1B0B2B), _ground],
             ),
           ),
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.fromLTRB(24, 20, 24, 18),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1121,7 +1121,7 @@ class LevelPicture extends StatelessWidget {
                     Text(_caps(context, date), style: faint),
                   ],
                 ),
-                const SizedBox(height: 14),
+                const Gap(14),
                 Expanded(
                   child: Center(
                     child: LevelSun(
@@ -1139,14 +1139,14 @@ class LevelPicture extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 14),
+                const Gap(14),
                 Text(
                   _caps(context, l.levelUpTitle),
                   style: faint.copyWith(
                     color: LevelSun.rings[(moment.level - 1).clamp(0, 5)],
                   ),
                 ),
-                const SizedBox(height: 4),
+                const Gap(4),
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: AlignmentDirectional.centerStart,
@@ -1162,9 +1162,9 @@ class LevelPicture extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 14),
+                const Gap(14),
                 Container(height: 1, color: _ink.withValues(alpha: 0.14)),
-                const SizedBox(height: 12),
+                const Gap(12),
                 Row(
                   children: [
                     Expanded(
@@ -1179,7 +1179,7 @@ class LevelPicture extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const Gap.across(8),
                     Text(
                       kSiteHost,
                       style: AppText.label(

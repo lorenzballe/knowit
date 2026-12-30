@@ -177,11 +177,11 @@ class WidgetAsk extends StatelessWidget {
                 height: 4,
                 decoration: BoxDecoration(
                   color: p.lineStrong,
-                  borderRadius: BorderRadius.circular(9),
+                  borderRadius: rounded(9),
                 ),
               ),
             ),
-            const SizedBox(height: 18),
+            const Gap(18),
             Text(
               l.widgetAskTitle,
               style: AppText.display(
@@ -192,12 +192,12 @@ class WidgetAsk extends StatelessWidget {
                 color: p.ink,
               ),
             ),
-            const SizedBox(height: 6),
+            const Gap(6),
             Text(
               l.widgetAskLine,
               style: AppText.body(size: 15, height: 1.4, color: p.inkMuted),
             ),
-            const SizedBox(height: 18),
+            const Gap(18),
           ],
         ),
         picture: _WidgetPreview(
@@ -209,10 +209,10 @@ class WidgetAsk extends StatelessWidget {
         below: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(height: 8),
+            const Gap(8),
             if (!canPin) ...[
               for (int i = 0; i < steps.length; i++) ...[
-                if (i > 0) const SizedBox(height: 12),
+                if (i > 0) const Gap(12),
                 _Step(
                   number: i + 1,
                   text: steps[i],
@@ -221,7 +221,7 @@ class WidgetAsk extends StatelessWidget {
                 ),
               ],
               if (apple) ...[
-                const SizedBox(height: 14),
+                const Gap(14),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -233,7 +233,7 @@ class WidgetAsk extends StatelessWidget {
                         color: p.inkMuted,
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    const Gap.across(12),
                     Expanded(
                       child: Text(
                         l.widgetAskLockScreen,
@@ -248,7 +248,7 @@ class WidgetAsk extends StatelessWidget {
                   ],
                 ),
               ],
-              const SizedBox(height: 18),
+              const Gap(18),
             ],
             SheetActions(
               primaryKey: const ValueKey('widget-yes'),
@@ -308,9 +308,9 @@ class _Step extends StatelessWidget {
           style: AppText.body(size: 14, weight: FontWeight.w800, color: ink),
         ),
       ),
-      const SizedBox(width: 12),
+      const Gap.across(12),
       Expanded(
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.only(top: 4),
           child: Text(
             text,
@@ -420,7 +420,7 @@ class _WidgetPreview extends StatelessWidget {
     padding: const EdgeInsets.all(2.5),
     // The metal's edge, then the glass, then the screen.
     decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(50),
+      borderRadius: rounded(50),
       gradient: const LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
@@ -437,10 +437,10 @@ class _WidgetPreview extends StatelessWidget {
       padding: const EdgeInsets.all(6),
       decoration: BoxDecoration(
         color: Colors.black,
-        borderRadius: BorderRadius.circular(47.5),
+        borderRadius: rounded(47.5),
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(41.5),
+        borderRadius: rounded(41.5),
         child: Stack(
           fit: StackFit.expand,
           children: [
@@ -461,14 +461,10 @@ class _WidgetPreview extends StatelessWidget {
                   ),
                 ),
               ),
-            Padding(
+            Pad(
               padding: const EdgeInsets.fromLTRB(14, 11, 14, 0),
               child: Column(
-                children: [
-                  _status(),
-                  const SizedBox(height: 16),
-                  _homeScreen(context),
-                ],
+                children: [_status(), const Gap(16), _homeScreen(context)],
               ),
             ),
           ],
@@ -500,7 +496,7 @@ class _WidgetPreview extends StatelessWidget {
             height: 23,
             decoration: BoxDecoration(
               color: Colors.black,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: rounded(12),
             ),
           ),
           const Expanded(
@@ -508,9 +504,9 @@ class _WidgetPreview extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(Icons.signal_cellular_alt_rounded, size: 13, color: ink),
-                SizedBox(width: 3),
+                Gap.across(3),
                 Icon(Icons.wifi_rounded, size: 13, color: ink),
-                SizedBox(width: 3),
+                Gap.across(3),
                 RotatedBox(
                   quarterTurns: 1,
                   child: Icon(Icons.battery_full_rounded, size: 15, color: ink),
@@ -579,16 +575,16 @@ class _WidgetPreview extends StatelessWidget {
   Widget _apps() => Column(
     children: [
       for (int r = 0; r < 2; r++) ...[
-        if (r > 0) const SizedBox(height: 20),
+        if (r > 0) const Gap(20),
         Expanded(
           child: Row(
             children: [
               for (int c = 0; c < 2; c++) ...[
-                if (c > 0) const SizedBox(width: 20),
+                if (c > 0) const Gap.across(20),
                 Expanded(
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: rounded(16),
                       gradient: const LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,

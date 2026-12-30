@@ -352,7 +352,7 @@ class _ShowCard extends StatelessWidget {
         ),
       ],
     ),
-    child: Padding(
+    child: Pad(
       padding: dense
           ? const EdgeInsets.fromLTRB(12, 13, 6, 12)
           : const EdgeInsets.fromLTRB(15, 17, 12, 15),
@@ -365,7 +365,7 @@ class _ShowCard extends StatelessWidget {
             ink: pill.ink,
             stroke: 2.1,
           ),
-          SizedBox(height: dense ? 4 : 8),
+          Gap(dense ? 4 : 8),
           Expanded(
             child: Align(
               alignment: AlignmentDirectional.bottomStart,
@@ -406,7 +406,7 @@ class _ShowPoints extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final (int i, _Feature f) in points.indexed)
-          Padding(
+          Pad(
             padding: EdgeInsets.only(top: i == 0 ? 0 : (short ? 4 : 8)),
             child: Row(
               children: [
@@ -415,7 +415,7 @@ class _ShowPoints extends StatelessWidget {
                   size: short ? 18 : 20,
                   color: hues[i % hues.length],
                 ),
-                const SizedBox(width: 10),
+                const Gap.across(10),
                 Expanded(
                   child: FitText(
                     f.title,

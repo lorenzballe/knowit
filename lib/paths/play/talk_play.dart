@@ -76,7 +76,7 @@ class _TalkPlayState extends State<TalkPlay> {
     final bool low = MediaQuery.sizeOf(context).height < 640;
     final bool still = MediaQuery.disableAnimationsOf(context);
     final TalkTurn turn = widget.act.turns[_on];
-    return Padding(
+    return Pad(
       padding: EdgeInsets.fromLTRB(kActPad, low ? 12 : 24, kActPad, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -109,7 +109,7 @@ class _TalkPlayState extends State<TalkPlay> {
               ),
             ),
           ),
-          SizedBox(height: low ? 6 : 14),
+          Gap(low ? 6 : 14),
           ActFoot(
             text: _told == null
                 ? stage.say('talk.how', 'What do you say?')
@@ -200,13 +200,13 @@ class _Turn extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 8),
+            const Gap(8),
             Semantics(
               container: true,
               liveRegion: true,
               child: CustomPaint(
                 painter: _Bubble(stage.look.colour, tail: tail),
-                child: Padding(
+                child: Pad(
                   padding: EdgeInsets.fromLTRB(pad, pad, pad, pad + tail),
                   child: SizedBox(
                     width: wide,
@@ -264,7 +264,7 @@ class _Turn extends StatelessWidget {
                 color: lit || held ? ground : actLine(context),
                 width: 1.4,
               ),
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: rounded(18),
             ),
             child: TweenAnimationBuilder<Color?>(
               tween: ColorTween(end: ink),

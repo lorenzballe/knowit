@@ -44,10 +44,7 @@ class SubjectTile extends StatelessWidget {
       width: size,
       height: size,
       alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: c,
-        borderRadius: BorderRadius.circular(size * 0.3),
-      ),
+      decoration: BoxDecoration(color: c, borderRadius: rounded(size * 0.3)),
       child: SubjectIcon(
         subject: kTopics[subject]?.name ?? subject,
         size: size * 0.56,
@@ -158,12 +155,12 @@ class _LessHintState extends State<LessHint>
     final l = context.l10n;
     return Align(
       alignment: Alignment.bottomCenter,
-      child: Padding(
+      child: Pad(
         padding: const EdgeInsets.fromLTRB(12, 0, 12, 14),
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: p.surfaceRaised,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: rounded(24),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.16),
@@ -174,16 +171,16 @@ class _LessHintState extends State<LessHint>
           ),
           child: Row(
             children: [
-              const SizedBox(width: 16),
+              const Gap.across(16),
               ExcludeSemantics(
                 child: CustomPaint(
                   size: const Size(36, 56),
                   painter: _Gesture(_c, p.ink, p.surfaceRaised),
                 ),
               ),
-              const SizedBox(width: 14),
+              const Gap.across(14),
               Expanded(
-                child: Padding(
+                child: Pad(
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -197,7 +194,7 @@ class _LessHintState extends State<LessHint>
                           color: p.ink,
                         ),
                       ),
-                      const SizedBox(height: 3),
+                      const Gap(3),
                       Text(
                         l.lessHintBody(_subjectName(context, widget.subject)),
                         style: AppText.body(
@@ -316,7 +313,7 @@ class LessToast extends StatelessWidget {
     final Palette p = context.p;
     final l = context.l10n;
     final bool dark = p.isDark;
-    final BorderRadius round = BorderRadius.circular(20);
+    final BorderRadius round = rounded(20);
     final Color ground = dark
         ? const Color(0xFF2A2A2C).withValues(alpha: 0.78)
         : Colors.white.withValues(alpha: 0.82);
@@ -346,7 +343,7 @@ class LessToast extends StatelessWidget {
             child: Row(
               children: [
                 SubjectTile(subject: subject, size: 34),
-                const SizedBox(width: 12),
+                const Gap.across(12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -378,7 +375,7 @@ class LessToast extends StatelessWidget {
                       HapticFeedback.selectionClick();
                       onUndo();
                     },
-                    child: Padding(
+                    child: Pad(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 14,
                         vertical: 12,
@@ -500,8 +497,8 @@ class UnderstoodScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(height: 12),
-            Padding(
+            const Gap(12),
+            Pad(
               padding: side,
               child: Align(
                 alignment: Alignment.centerLeft,
@@ -510,8 +507,8 @@ class UnderstoodScreen extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 26),
-            Padding(
+            const Gap(26),
+            Pad(
               padding: side,
               child: Text(
                 l.understoodLess(_subjectName(context, less)),
@@ -524,8 +521,8 @@ class UnderstoodScreen extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 12),
-            Padding(
+            const Gap(12),
+            Pad(
               padding: side,
               child: Text(
                 l.understoodMonth(after, before),
@@ -537,7 +534,7 @@ class UnderstoodScreen extends StatelessWidget {
                 child: _LessFan(less: less, wheel: wheel),
               ),
             ),
-            Padding(
+            Pad(
               padding: side,
               child: PrimaryButton(
                 key: const ValueKey('understood-ok'),
@@ -545,14 +542,14 @@ class UnderstoodScreen extends StatelessWidget {
                 onPressed: () => Navigator.of(context).pop(true),
               ),
             ),
-            const SizedBox(height: 6),
+            const Gap(6),
             Semantics(
               button: true,
               child: GestureDetector(
                 key: const ValueKey('understood-mix'),
                 behavior: HitTestBehavior.opaque,
                 onTap: () => Navigator.of(context).pop(false),
-                child: Padding(
+                child: Pad(
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   child: Text(
                     l.understoodChange,
@@ -566,7 +563,7 @@ class UnderstoodScreen extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 12),
+            const Gap(12),
           ],
         ),
       ),
@@ -687,7 +684,7 @@ class _LessFanState extends State<_LessFan>
           padding: EdgeInsets.all(size.width * .11),
           decoration: BoxDecoration(
             color: paper,
-            borderRadius: BorderRadius.circular(size.width * .13),
+            borderRadius: rounded(size.width * .13),
             border: Border.all(
               color: p.ink.withValues(alpha: .1 * out),
               width: 1,
@@ -759,7 +756,7 @@ class _WeeklySuggestionState extends State<WeeklySuggestion> {
             key: const ValueKey('suggest-done'),
             children: [
               SubjectTile(subject: subject, size: 30),
-              const SizedBox(width: 12),
+              const Gap.across(12),
               Expanded(
                 child: Text(
                   l.suggestDone(name),
@@ -791,7 +788,7 @@ class _WeeklySuggestionState extends State<WeeklySuggestion> {
                             color: tone,
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        const Gap(4),
                         Text(
                           l.suggestLine(pick.n, name),
                           style: AppText.display(
@@ -803,11 +800,11 @@ class _WeeklySuggestionState extends State<WeeklySuggestion> {
                       ],
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const Gap.across(12),
                   SubjectTile(subject: subject, size: 40),
                 ],
               ),
-              const SizedBox(height: 14),
+              const Gap(14),
               Row(
                 children: [
                   Expanded(
@@ -819,7 +816,7 @@ class _WeeklySuggestionState extends State<WeeklySuggestion> {
                       onTap: () => _answer(true),
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  const Gap.across(8),
                   _Pill(
                     key: const ValueKey('suggest-no'),
                     label: l.suggestNo,
@@ -831,7 +828,7 @@ class _WeeklySuggestionState extends State<WeeklySuggestion> {
               ),
             ],
           );
-    return Padding(
+    return Pad(
       padding: widget.padding ?? EdgeInsets.zero,
       child: AnimatedSize(
         duration: const Duration(milliseconds: 280),
@@ -840,7 +837,7 @@ class _WeeklySuggestionState extends State<WeeklySuggestion> {
           padding: const EdgeInsets.fromLTRB(18, 16, 16, 16),
           decoration: BoxDecoration(
             color: p.surfaceRaised,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: rounded(22),
           ),
           child: AnimatedSwitcher(
             duration: const Duration(milliseconds: 220),
@@ -876,10 +873,7 @@ class _Pill extends StatelessWidget {
         height: 42,
         padding: const EdgeInsets.symmetric(horizontal: 16),
         alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: fill,
-          borderRadius: BorderRadius.circular(13),
-        ),
+        decoration: BoxDecoration(color: fill, borderRadius: rounded(13)),
         child: Text(
           label,
           maxLines: 1,

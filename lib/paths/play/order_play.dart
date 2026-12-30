@@ -82,19 +82,19 @@ class _OrderPlayState extends State<OrderPlay> {
     final ActStage stage = widget.stage;
     final bool low = MediaQuery.sizeOf(context).height < 640;
     final bool locked = _right != null;
-    return Padding(
+    return Pad(
       padding: EdgeInsets.fromLTRB(kActPad, low ? 14 : 26, kActPad, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ActAsk(act.ask, lines: 3),
-          SizedBox(height: low ? 8 : 18),
+          Gap(low ? 8 : 18),
           _End(act.from),
-          SizedBox(height: low ? 5 : 9),
+          Gap(low ? 5 : 9),
           Expanded(child: LayoutBuilder(builder: _board)),
-          SizedBox(height: low ? 5 : 9),
+          Gap(low ? 5 : 9),
           _End(act.to),
-          SizedBox(height: low ? 4 : 10),
+          Gap(low ? 4 : 10),
           SizedBox(
             height: actFoot(context),
             child: AnimatedSwitcher(
@@ -241,7 +241,7 @@ class _OrderPlayState extends State<OrderPlay> {
               color: right || held ? ground : actLine(context),
               width: 1.4,
             ),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: rounded(16),
           ),
           child: TweenAnimationBuilder<Color?>(
             tween: ColorTween(end: ink),
@@ -264,7 +264,7 @@ class _OrderPlayState extends State<OrderPlay> {
                     ),
                   ),
                 ),
-                const SizedBox(width: 12),
+                const Gap.across(12),
                 if (locked && said.value != null)
                   Text(
                     said.value!,

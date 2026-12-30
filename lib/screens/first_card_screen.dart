@@ -78,7 +78,7 @@ class _FirstCardScreenState extends State<FirstCardScreen> {
     return Scaffold(
       backgroundColor: p.surface,
       body: SafeArea(
-        child: Padding(
+        child: Pad(
           // Today's own margins, so the card stands where the day's will.
           padding: const EdgeInsets.fromLTRB(
             kDeckMargin,
@@ -89,7 +89,7 @@ class _FirstCardScreenState extends State<FirstCardScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
+              Pad(
                 padding: const EdgeInsets.symmetric(horizontal: 6),
                 child: Row(
                   children: [
@@ -118,7 +118,7 @@ class _FirstCardScreenState extends State<FirstCardScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    const Gap.across(12),
                     // How the card is sent on, said once, quietly, at the
                     // far end of the row, as Today says it on a first card.
                     Expanded(
@@ -151,7 +151,7 @@ class _FirstCardScreenState extends State<FirstCardScreen> {
                   ],
                 ),
               ),
-              const SizedBox(height: 8),
+              const Gap(8),
               Expanded(
                 child: PillCardStack(
                   key: const ValueKey('first-card-deck'),

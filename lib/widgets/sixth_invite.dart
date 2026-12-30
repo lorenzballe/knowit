@@ -168,9 +168,9 @@ class SixthInviteCard extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: Color.lerp(look.colour, const Color(0xFF000000), behind * 0.16),
-        borderRadius: BorderRadius.circular(wide * 0.12),
+        borderRadius: rounded(wide * 0.12),
       ),
-      child: Padding(
+      child: Pad(
         padding: EdgeInsets.all(wide * 0.1),
         child: Column(
           crossAxisAlignment: behind == 2
@@ -405,7 +405,7 @@ class _Fan extends StatelessWidget {
                 child: side == 0
                     ? DecoratedBox(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(w * 0.1),
+                          borderRadius: rounded(w * 0.1),
                           boxShadow: const [
                             BoxShadow(
                               color: Color(0x66000000),

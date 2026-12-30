@@ -149,8 +149,8 @@ class BiggerBlock extends BetBlock {
             stacked: stacked,
           ),
         ),
-        const SizedBox(height: 12),
-        Padding(
+        const Gap(12),
+        Pad(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Text(
             picked.isEmpty
@@ -304,9 +304,9 @@ class BiggerPair extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           IntrinsicHeight(child: half(0, a)),
-          const SizedBox(height: 4),
+          const Gap(4),
           Center(child: or),
-          const SizedBox(height: 4),
+          const Gap(4),
           IntrinsicHeight(child: half(1, b)),
         ],
       );
@@ -319,7 +319,7 @@ class BiggerPair extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(child: half(0, a)),
-              const SizedBox(width: 8),
+              const Gap.across(8),
               Expanded(child: half(1, b)),
             ],
           ),
@@ -418,7 +418,7 @@ class _Figure extends StatelessWidget {
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               color: ground,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: rounded(18),
               border: page ? null : base.edge,
             ),
             child: Column(
@@ -434,7 +434,7 @@ class _Figure extends StatelessWidget {
                     color: ink,
                   ),
                 ),
-                const SizedBox(height: 8),
+                const Gap(8),
                 Text(
                   labelOf(context, shelf, pill),
                   style: AppText.body(
@@ -445,7 +445,7 @@ class _Figure extends StatelessWidget {
                   ),
                 ),
                 const Spacer(),
-                const SizedBox(height: 8),
+                const Gap(8),
                 // One line of one height, ticked or not, so the pick
                 // changes nothing of the tile's size.
                 SizedBox(
@@ -454,7 +454,7 @@ class _Figure extends StatelessWidget {
                     children: [
                       if (big && !page) ...[
                         Icon(Icons.check_rounded, size: 14, color: ink),
-                        const SizedBox(width: 4),
+                        const Gap.across(4),
                       ],
                       Flexible(
                         child: Text(

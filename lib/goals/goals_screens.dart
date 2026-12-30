@@ -500,7 +500,7 @@ class GoalDoneScreen extends StatelessWidget {
       child: Scaffold(
         backgroundColor: goal.color,
         body: SafeArea(
-          child: Padding(
+          child: Pad(
             padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -531,7 +531,7 @@ class GoalDoneScreen extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            Padding(
+                            Pad(
                               padding: const EdgeInsets.symmetric(vertical: 26),
                               child: Column(
                                 children: [
@@ -551,7 +551,7 @@ class GoalDoneScreen extends StatelessWidget {
                                     ],
                                   ),
                                   for (int i = 0; i < goal.steps.length; i++)
-                                    Padding(
+                                    Pad(
                                       padding: const EdgeInsets.only(top: 20),
                                       child: Row(
                                         children: [
@@ -604,7 +604,7 @@ class GoalDoneScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 22),
+                const Gap(22),
                 ChunkyButton(
                   key: const ValueKey('goal-done-go'),
                   label: reached ? l.goalNext : l.goalAgain,

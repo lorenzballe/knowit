@@ -51,7 +51,7 @@ class _StoryCoverState extends State<StoryCover> {
       hint: l.storyCardPlay,
       excludeSemantics: true,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(34),
+        borderRadius: rounded(34),
         child: ColoredBox(
           color: ground,
           child: LayoutBuilder(
@@ -60,12 +60,12 @@ class _StoryCoverState extends State<StoryCover> {
               final Widget face = Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Padding(
+                  Pad(
                     padding: const EdgeInsets.fromLTRB(22, 20, 22, 0),
                     child: Row(
                       children: [
                         CardMark(pill: p, size: 16, ink: ink),
-                        const SizedBox(width: 8),
+                        const Gap.across(8),
                         Expanded(
                           child: Text(
                             upper(context, l.subjectOf(p.topic)),
@@ -94,7 +94,7 @@ class _StoryCoverState extends State<StoryCover> {
                   ),
                   Expanded(
                     flex: 4,
-                    child: Padding(
+                    child: Pad(
                       padding: const EdgeInsets.fromLTRB(22, 14, 22, 18),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -107,7 +107,7 @@ class _StoryCoverState extends State<StoryCover> {
                             ),
                             decoration: BoxDecoration(
                               color: ink,
-                              borderRadius: BorderRadius.circular(99),
+                              borderRadius: rounded(99),
                             ),
                             child: Text(
                               upper(context, l.storyCardKind(frames)),
@@ -119,7 +119,7 @@ class _StoryCoverState extends State<StoryCover> {
                               ),
                             ),
                           ),
-                          const SizedBox(height: 12),
+                          const Gap(12),
                           Expanded(
                             child: Align(
                               alignment: Alignment.topLeft,
@@ -141,7 +141,7 @@ class _StoryCoverState extends State<StoryCover> {
                               ),
                             ),
                           ),
-                          const SizedBox(height: 10),
+                          const Gap(10),
                           Row(
                             children: [
                               Container(
@@ -157,7 +157,7 @@ class _StoryCoverState extends State<StoryCover> {
                                   color: ink,
                                 ),
                               ),
-                              const SizedBox(width: 10),
+                              const Gap.across(10),
                               Expanded(
                                 child: Text(
                                   l.storyCardPlay,

@@ -566,7 +566,7 @@ class _PollSceneViewState extends State<PollSceneView>
                     style: _lineStyle(to.lineSize),
                   ),
                   if (to.why) ...[
-                    const SizedBox(height: 6),
+                    const Gap(6),
                     Text(
                       s.why,
                       maxLines: 4,
@@ -691,7 +691,7 @@ class _PollRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular((height * 0.28).clamp(10.0, 22.0));
+    final radius = rounded((height * 0.28).clamp(10.0, 22.0));
     final slab = Color.lerp(ink.withValues(alpha: 0.08), ink, solid)!;
     final barColor = Color.lerp(
       ink.withValues(alpha: 0.16),
@@ -718,7 +718,7 @@ class _PollRow extends StatelessWidget {
                   child: ColoredBox(color: barColor),
                 ),
               ),
-            Padding(
+            Pad(
               padding: EdgeInsets.symmetric(horizontal: pad),
               child: Row(
                 children: [
@@ -740,7 +740,7 @@ class _PollRow extends StatelessWidget {
                           ),
                         ),
                         if (you > 0) ...[
-                          const SizedBox(width: 8),
+                          const Gap.across(8),
                           Opacity(
                             opacity: you,
                             child: _YouTag(
@@ -753,7 +753,7 @@ class _PollRow extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const SizedBox(width: 10),
+                  const Gap.across(10),
                   SizedBox(
                     width: percent == null ? ringSize : null,
                     child: Stack(
@@ -816,7 +816,7 @@ class _YouTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: ShapeDecoration(color: ground, shape: const StadiumBorder()),
-    child: Padding(
+    child: Pad(
       padding: const EdgeInsets.fromLTRB(7, 3, 7, 3),
       child: Text(
         label,

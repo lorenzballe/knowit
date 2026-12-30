@@ -90,7 +90,7 @@ class YourPathRow extends StatelessWidget {
         key: ValueKey('your-path-${path.id}'),
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Padding(
+        child: Pad(
           padding: const EdgeInsets.symmetric(vertical: 17),
           child: Row(
             children: [
@@ -101,7 +101,7 @@ class YourPathRow extends StatelessWidget {
                     Row(
                       children: [
                         PathMark(path: path, size: 16, ink: mark),
-                        const SizedBox(width: 8),
+                        const Gap.across(8),
                         Flexible(
                           child: Text(
                             pathName(context, path),
@@ -117,7 +117,7 @@ class YourPathRow extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 5),
+                    const Gap(5),
                     Text(
                       stepTitle(context, next),
                       maxLines: 2,
@@ -130,7 +130,7 @@ class YourPathRow extends StatelessWidget {
                         color: p.ink,
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const Gap(12),
                     PathBars(
                       shares: [
                         for (final c in path.chapters) reader.shareOf(c),
@@ -142,7 +142,7 @@ class YourPathRow extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 18),
+              const Gap.across(18),
               Semantics(
                 button: true,
                 label: context.l10n.nextStep,
@@ -279,7 +279,7 @@ class _EveryPathScreenState extends State<EveryPathScreen> {
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 18),
+                            const Gap(18),
                             AppSegmented(
                               labels: [l.skillsHubTitle, l.profileTipSubjects],
                               selected: _side,

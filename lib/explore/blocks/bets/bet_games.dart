@@ -539,7 +539,7 @@ class _Half extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (big) SubjectTag(pill: pill, text: l.betsBigger),
-                    if (big && mine) const SizedBox(width: 10),
+                    if (big && mine) const Gap.across(10),
                     if (mine) GameVerdictBadge(right: big),
                   ],
                 )
@@ -557,7 +557,7 @@ class _Half extends StatelessWidget {
                 ),
               ),
               if (done) ...[
-                const SizedBox(height: 8),
+                const Gap(8),
                 Text(
                   figure,
                   maxLines: 1,
@@ -692,7 +692,7 @@ class CloserChallenge extends BetChallenge {
         Expanded(
           child: card(context, i, told: done ? _message(context, i, g) : null),
         ),
-        const SizedBox(height: 16),
+        const Gap(16),
         _Halving(
           lo: g.lo,
           hi: g.hi,
@@ -703,12 +703,12 @@ class CloserChallenge extends BetChallenge {
         if (!done) ...[
           // The step just taken, told — then the one to take, asked.
           if (last != null) ...[
-            const SizedBox(height: 12),
+            const Gap(12),
             Row(
               key: ValueKey('closer-said-${cards[i].pill.id}'),
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Padding(
+                Pad(
                   padding: EdgeInsets.only(top: scaler.scale(3)),
                   child: GameVerdictGlyph(
                     right: last.$1 == last.$2,
@@ -718,7 +718,7 @@ class CloserChallenge extends BetChallenge {
                     size: scaler.scale(13),
                   ),
                 ),
-                const SizedBox(width: 8),
+                const Gap.across(8),
                 Expanded(
                   child: Semantics(
                     liveRegion: true,
@@ -737,7 +737,7 @@ class CloserChallenge extends BetChallenge {
               ],
             ),
           ],
-          const SizedBox(height: 10),
+          const Gap(10),
           Row(
             crossAxisAlignment: CrossAxisAlignment.baseline,
             textBaseline: TextBaseline.alphabetic,
@@ -756,7 +756,7 @@ class CloserChallenge extends BetChallenge {
                   ),
                 ),
               ),
-              const SizedBox(width: 10),
+              const Gap.across(10),
               GameLabel(l.betsStepOf(math.min(g.taken + 1, steps), steps)),
             ],
           ),
@@ -800,7 +800,7 @@ class CloserChallenge extends BetChallenge {
             onTap: () => step(false),
           ),
         ),
-        const SizedBox(width: 12),
+        const Gap.across(12),
         Expanded(
           child: GameButton.plain(
             key: ValueKey('closer-more-${cards[i].pill.id}'),
@@ -868,7 +868,7 @@ class _Halving extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 6),
+          const Gap(6),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [for (final String s in labels) Text(s, style: tick)],
@@ -1031,13 +1031,13 @@ class MagnitudeChallenge extends BetChallenge {
                 : null,
           ),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         GameLabel(answer.odds ? l.betsOneInLabel : answer.unit),
-        const SizedBox(height: 8),
+        const Gap(8),
         Row(
           children: [
             for (int j = 0; j < count; j++) ...[
-              if (j > 0) const SizedBox(width: 6),
+              if (j > 0) const Gap.across(6),
               Expanded(
                 child: GameOption(
                   key: ValueKey('magnitude-${answer.pill.id}-$j'),
@@ -1064,7 +1064,7 @@ class MagnitudeChallenge extends BetChallenge {
           ],
         ),
         if (pending) ...[
-          const SizedBox(height: 16),
+          const Gap(16),
           GameSure(id: 'magnitude', onPick: (s) => lay(picked, s)),
         ],
       ],
@@ -1191,7 +1191,7 @@ class RangeChallenge extends BetChallenge {
                 : null,
           ),
         ),
-        const SizedBox(height: 24),
+        const Gap(24),
         Row(
           crossAxisAlignment: CrossAxisAlignment.baseline,
           textBaseline: TextBaseline.alphabetic,
@@ -1208,7 +1208,7 @@ class RangeChallenge extends BetChallenge {
                 color: kit.ink,
               ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
             ),
-            const SizedBox(width: 16),
+            const Gap.across(16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -1224,7 +1224,7 @@ class RangeChallenge extends BetChallenge {
                       color: kit.palette.inkMuted,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const Gap(4),
                   Text(
                     n.range(lo, hi),
                     textAlign: TextAlign.right,
@@ -1244,7 +1244,7 @@ class RangeChallenge extends BetChallenge {
             ),
           ],
         ),
-        const SizedBox(height: 8),
+        const Gap(8),
         ShareTrack(
           key: ValueKey('range-track-${cards[i].pill.id}'),
           value: guess,
@@ -1254,7 +1254,7 @@ class RangeChallenge extends BetChallenge {
           answer: laid ? cards[i].value : null,
           onChanged: open ? (v) => _keep(i, g: v) : null,
         ),
-        const SizedBox(height: 16),
+        const Gap(16),
         // The widths as the app's one segmented control: the width and what
         // it pays on each segment, the chosen one lifted off a quiet track.
         AppSegmented(
@@ -1605,9 +1605,9 @@ class StakeChallenge extends BetChallenge {
                 : null,
           ),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         for (int j = 0; j < options.length; j++) ...[
-          if (j > 0) const SizedBox(height: 8),
+          if (j > 0) const Gap(8),
           GameOption(
             key: ValueKey('stake-${answer.pill.id}-o$j'),
             label: options[j],
@@ -1630,16 +1630,16 @@ class StakeChallenge extends BetChallenge {
                 : null,
           ),
         ],
-        const SizedBox(height: 16),
+        const Gap(16),
         if (_pending(i))
           GameSure(id: 'stake', onPick: (s) => _lay(context, kit, i, s))
         else if (!laid)
           Row(
             children: [
               GameLabel(l.betsStakeLabel),
-              const SizedBox(width: 14),
+              const Gap.across(14),
               for (int j = 0; j < stakes.length; j++) ...[
-                if (j > 0) const SizedBox(width: 8),
+                if (j > 0) const Gap.across(8),
                 Expanded(
                   child: GameOption(
                     key: ValueKey('stake-${answer.pill.id}-k$j'),
@@ -1804,7 +1804,7 @@ class NumberChallenge extends BetChallenge {
                 : null,
           ),
         ),
-        const SizedBox(height: 14),
+        const Gap(14),
         if (laid)
           // Told: the number set against the answer, side by side.
           GameFigureRow(
@@ -1858,7 +1858,7 @@ class NumberChallenge extends BetChallenge {
                   ),
                 ),
                 if (answer.unit.isNotEmpty) ...[
-                  const SizedBox(width: 10),
+                  const Gap.across(10),
                   Flexible(
                     child: Text(
                       answer.unit,
@@ -1875,14 +1875,14 @@ class NumberChallenge extends BetChallenge {
               ],
             ),
           ),
-        const SizedBox(height: 14),
+        const Gap(14),
         if (_pending(i))
           GameSure(id: 'number', onPick: (s) => _lay(context, kit, i, s))
         else if (!laid)
           Row(
             children: [
               for (int j = 0; j < steps.length; j++) ...[
-                if (j > 0) const SizedBox(width: 8),
+                if (j > 0) const Gap.across(8),
                 Expanded(
                   child: GameOption(
                     key: ValueKey('number-${answer.pill.id}-${steps[j]}'),

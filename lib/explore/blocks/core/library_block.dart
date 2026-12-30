@@ -13,6 +13,7 @@ import '../../explore_block.dart';
 import 'books_block.dart';
 import 'chapter_head.dart';
 import 'layout.dart';
+import '../../../widgets/dress.dart' show Pad;
 
 class LibraryBlock extends ExploreBlock
     with SectionLayout
@@ -79,7 +80,7 @@ class _Aside extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) => Pad(
     padding: const EdgeInsets.symmetric(horizontal: LibraryShelves.side),
     child: child,
   );
@@ -98,7 +99,7 @@ class _Head extends StatelessWidget {
         section.title(host.language) ?? context.l10n.booksLibraryTitle;
     final String? line = section.subtitle(host.language);
     return opensChapter(section)
-        ? Padding(
+        ? Pad(
             padding: const EdgeInsets.only(bottom: 20),
             child: ChapterHead(title: title, line: line, rule: ruled(section)),
           )

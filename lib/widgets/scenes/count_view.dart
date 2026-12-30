@@ -232,7 +232,7 @@ class _CountSceneViewState extends State<CountSceneView>
                       ? giantStyle
                       : giantStyle.copyWith(fontSize: giantMax * 1.1),
                 ),
-                SizedBox(height: short ? 4 : 8),
+                Gap(short ? 4 : 8),
                 Text(
                   s.unit.toUpperCase(),
                   maxLines: short ? 1 : 2,
@@ -246,7 +246,7 @@ class _CountSceneViewState extends State<CountSceneView>
                   ),
                 ),
                 if (s.compare.isNotEmpty && h >= 400) ...[
-                  const SizedBox(height: 6),
+                  const Gap(6),
                   Opacity(
                     opacity: noteT,
                     child: Text(
@@ -265,7 +265,7 @@ class _CountSceneViewState extends State<CountSceneView>
             ),
           ),
         ),
-        SizedBox(height: short ? 8 : 14),
+        Gap(short ? 8 : 14),
         Expanded(
           child: LayoutBuilder(
             builder: (context, area) {
@@ -319,7 +319,7 @@ class _CountSceneViewState extends State<CountSceneView>
                                         shape: BoxShape.circle,
                                       ),
                                     ),
-                                    const SizedBox(width: 8),
+                                    const Gap.across(8),
                                     Expanded(
                                       child: Text(
                                         s.eachLabel.toUpperCase(),
@@ -368,7 +368,7 @@ class _CountSceneViewState extends State<CountSceneView>
             },
           ),
         ),
-        const SizedBox(height: 10),
+        const Gap(10),
         // The line that lands: how far off the bet was.
         SizedBox(
           height: noteH,
@@ -389,7 +389,7 @@ class _CountSceneViewState extends State<CountSceneView>
                           ),
                         ),
                       ),
-                      const SizedBox(width: 9),
+                      const Gap.across(9),
                       Expanded(
                         child: Text(
                           context.l10n.sceneTapToPick,
@@ -719,7 +719,7 @@ class _Bets extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: ink,
-            borderRadius: BorderRadius.circular(11),
+            borderRadius: rounded(11),
           ),
           child: Text(truthLabel, maxLines: 1, style: style),
         ),
@@ -803,7 +803,7 @@ class _Bets extends StatelessWidget {
           ),
           decoration: BoxDecoration(
             color: fill,
-            borderRadius: BorderRadius.circular(18 - 2 * settle),
+            borderRadius: rounded(18 - 2 * settle),
           ),
           child: Stack(
             fit: StackFit.expand,
