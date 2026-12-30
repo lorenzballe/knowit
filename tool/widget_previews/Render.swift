@@ -210,11 +210,13 @@ struct HomeSheet: View {
 struct LockScreen: View {
   let reader: Reader
   let phone: Phone
+  var day = "Tue 29"
+  var corner: CGFloat = 30
 
   var body: some View {
     VStack(spacing: 6) {
       HStack(spacing: 6) {
-        Text("Tue 29")
+        Text(verbatim: day)
         StreakView(data: reader.streak.data, size: .inline)
       }
       .font(.system(size: 16, weight: .semibold))
@@ -235,10 +237,34 @@ struct LockScreen: View {
     .padding(.vertical, 18)
     .frame(width: phone.medium.width)
     .background(
-      RoundedRectangle(cornerRadius: 30).fill(
+      RoundedRectangle(cornerRadius: corner).fill(
         LinearGradient(
           colors: [Color(red: 0.16, green: 0.20, blue: 0.34), .black], startPoint: .top,
           endPoint: .bottom)))
+  }
+}
+
+/// The site's Home Screen (site/assets/widgets-home.webp): one card, the
+/// streak, the five of the day and two of Explore, each of them whole.
+struct SiteHome: View {
+  let reader: Reader
+  let phone: Phone
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 20) {
+      HStack(spacing: phone.medium.width - 2 * phone.small.width) {
+        CardTile(entry: reader.card, size: .small, box: phone.small)
+        StreakTile(entry: reader.streak, box: phone.small)
+      }
+      FiveTile(entry: reader.five, box: phone.medium)
+      ExploreTile(entry: reader.explore, box: phone.medium)
+    }
+    .padding(26)
+    .frame(width: 390, height: 650, alignment: .top)
+    .background(
+      LinearGradient(
+        colors: [Color(red: 0.17, green: 0.19, blue: 0.36), Color(red: 0.27, green: 0.16, blue: 0.33)],
+        startPoint: .topLeading, endPoint: .bottomTrailing))
   }
 }
 
@@ -526,6 +552,26 @@ struct Render {
         HomeSheet(reader: Reader(long), phone: Phone.all[1], dark: true))
     }
     draw("unknown", UnknownSheet(phone: .usual))
+    // The site's, in its two languages, of the reader the gallery shows.
+    let shown = URL(fileURLWithPath: args[2]).deletingLastPathComponent()
+      .appendingPathComponent("gallery.json")
+    if let data = FileManager.default.contents(atPath: shown.path),
+      let gallery = try? JSONSerialization.jsonObject(with: data) as? [String: [String: Any]]
+    {
+      for language in ["en", "it"] {
+        guard let sample = gallery[language] else { continue }
+        let reader = Reader(sample)
+        let said = DateFormatter()
+        said.locale = Locale(identifier: language)
+        said.dateFormat = "EEE d"
+        let day = said.string(from: reader.now).capitalized
+        draw("site-home-\(language)", scale: 3, SiteHome(reader: reader, phone: .usual))
+        draw(
+          "site-lock-\(language)", scale: 3,
+          LockScreen(reader: reader, phone: .usual, day: day, corner: 0)
+            .frame(width: 338, height: 210))
+      }
+    }
     draw("marks", MarksSheet())
     print(String(format: "drawn in %.1f s, %d failed", Date().timeIntervalSince(started), failed))
     exit(failed == 0 ? 0 : 1)

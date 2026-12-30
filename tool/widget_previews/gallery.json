@@ -1,6 +1,6 @@
 {
  "de": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "cardId": "space-gravity-delay",
   "question": "If the Sun vanished, when would Earth stop feeling its pull?",
   "topic": "Weltraum",
@@ -9,7 +9,7 @@
   "ink": "#FFFFFF",
   "hard": false,
   "streak": 12,
-  "streakUntil": "2026-12-30",
+  "streakUntil": "2026-12-31",
   "done": false,
   "footPlain": "Fünf Karten, zwei Minuten.",
   "footStreak": "12 Tage in Serie",
@@ -18,7 +18,7 @@
   "streakText": "12 Tage",
   "streakStart": "Lies die fünf von heute, um eine Serie zu starten.",
   "weekDone": "1101110",
-  "weekLabels": "[\"M\",\"D\",\"F\",\"S\",\"S\",\"M\",\"D\"]",
+  "weekLabels": "[\"D\",\"F\",\"S\",\"S\",\"M\",\"D\",\"M\"]",
   "fiveJson": "[{\"id\":\"weird_facts-4\",\"topic\":\"Wirtschaft\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Why did container ships get slower?\",\"read\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"Natur\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\",\"read\":true},{\"id\":\"space-gravity-delay\",\"topic\":\"Weltraum\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"If the Sun vanished, when would Earth stop feeling its pull?\",\"read\":false},{\"id\":\"language-irregular-verbs-8\",\"topic\":\"Sprache\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Why does English say molten lava but melted butter?\",\"read\":false},{\"id\":\"thinking-eyes-dont-tell\",\"topic\":\"Denken\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"Do eyes that glance up and to the right give a liar away?\",\"read\":false}]",
   "fiveRead": 2,
   "fiveTitle": "Die fünf von heute",
@@ -27,13 +27,13 @@
   "fiveWaiting": "Fünf neue Karten warten",
   "shelfTitle": "Entdecken",
   "shelfFrom": "Aus Entdecken",
-  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}",
   "shelf": {
-   "2026-12-29": "[{\"id\":\"nature-2\",\"topic\":\"Natur\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"Essen\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"Weltraum\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"Musik\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
+   "2026-12-30": "[{\"id\":\"nature-2\",\"topic\":\"Natur\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"Essen\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"Weltraum\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"Musik\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
   }
  },
  "en": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "cardId": "space-gravity-delay",
   "question": "If the Sun vanished, when would Earth stop feeling its pull?",
   "topic": "Space",
@@ -42,7 +42,7 @@
   "ink": "#FFFFFF",
   "hard": false,
   "streak": 12,
-  "streakUntil": "2026-12-30",
+  "streakUntil": "2026-12-31",
   "done": false,
   "footPlain": "Five cards, two minutes.",
   "footStreak": "12-day streak",
@@ -51,7 +51,7 @@
   "streakText": "12 days",
   "streakStart": "Read today's five to start a streak.",
   "weekDone": "1101110",
-  "weekLabels": "[\"W\",\"T\",\"F\",\"S\",\"S\",\"M\",\"T\"]",
+  "weekLabels": "[\"T\",\"F\",\"S\",\"S\",\"M\",\"T\",\"W\"]",
   "fiveJson": "[{\"id\":\"weird_facts-4\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Why did container ships get slower?\",\"read\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"Nature\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\",\"read\":true},{\"id\":\"space-gravity-delay\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"If the Sun vanished, when would Earth stop feeling its pull?\",\"read\":false},{\"id\":\"language-irregular-verbs-8\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Why does English say molten lava but melted butter?\",\"read\":false},{\"id\":\"thinking-eyes-dont-tell\",\"topic\":\"Thinking\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"Do eyes that glance up and to the right give a liar away?\",\"read\":false}]",
   "fiveRead": 2,
   "fiveTitle": "Today’s five",
@@ -60,13 +60,13 @@
   "fiveWaiting": "A new five is waiting",
   "shelfTitle": "Explore",
   "shelfFrom": "From Explore",
-  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}",
   "shelf": {
-   "2026-12-29": "[{\"id\":\"nature-2\",\"topic\":\"Nature\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
+   "2026-12-30": "[{\"id\":\"nature-2\",\"topic\":\"Nature\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
   }
  },
  "es": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "cardId": "space-gravity-delay",
   "question": "If the Sun vanished, when would Earth stop feeling its pull?",
   "topic": "Espacio",
@@ -75,7 +75,7 @@
   "ink": "#FFFFFF",
   "hard": false,
   "streak": 12,
-  "streakUntil": "2026-12-30",
+  "streakUntil": "2026-12-31",
   "done": false,
   "footPlain": "Cinco cartas, dos minutos.",
   "footStreak": "Racha de 12 días",
@@ -84,7 +84,7 @@
   "streakText": "12 días",
   "streakStart": "Lee las cinco de hoy para empezar una racha.",
   "weekDone": "1101110",
-  "weekLabels": "[\"X\",\"J\",\"V\",\"S\",\"D\",\"L\",\"M\"]",
+  "weekLabels": "[\"J\",\"V\",\"S\",\"D\",\"L\",\"M\",\"X\"]",
   "fiveJson": "[{\"id\":\"weird_facts-4\",\"topic\":\"Economía\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Why did container ships get slower?\",\"read\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"Naturaleza\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\",\"read\":true},{\"id\":\"space-gravity-delay\",\"topic\":\"Espacio\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"If the Sun vanished, when would Earth stop feeling its pull?\",\"read\":false},{\"id\":\"language-irregular-verbs-8\",\"topic\":\"Lenguaje\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Why does English say molten lava but melted butter?\",\"read\":false},{\"id\":\"thinking-eyes-dont-tell\",\"topic\":\"Pensamiento\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"Do eyes that glance up and to the right give a liar away?\",\"read\":false}]",
   "fiveRead": 2,
   "fiveTitle": "Las cinco de hoy",
@@ -93,13 +93,13 @@
   "fiveWaiting": "Te esperan cinco cartas nuevas",
   "shelfTitle": "Explorar",
   "shelfFrom": "De Explorar",
-  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}",
   "shelf": {
-   "2026-12-29": "[{\"id\":\"nature-2\",\"topic\":\"Naturaleza\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"Comida\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"Espacio\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"Música\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
+   "2026-12-30": "[{\"id\":\"nature-2\",\"topic\":\"Naturaleza\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"Comida\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"Espacio\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"Música\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
   }
  },
  "fr": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "cardId": "space-gravity-delay",
   "question": "If the Sun vanished, when would Earth stop feeling its pull?",
   "topic": "Espace",
@@ -108,7 +108,7 @@
   "ink": "#FFFFFF",
   "hard": false,
   "streak": 12,
-  "streakUntil": "2026-12-30",
+  "streakUntil": "2026-12-31",
   "done": false,
   "footPlain": "Cinq cartes, deux minutes.",
   "footStreak": "Série de 12 jours",
@@ -117,7 +117,7 @@
   "streakText": "12 jours",
   "streakStart": "Lis les cinq du jour pour lancer une série.",
   "weekDone": "1101110",
-  "weekLabels": "[\"M\",\"J\",\"V\",\"S\",\"D\",\"L\",\"M\"]",
+  "weekLabels": "[\"J\",\"V\",\"S\",\"D\",\"L\",\"M\",\"M\"]",
   "fiveJson": "[{\"id\":\"weird_facts-4\",\"topic\":\"Économie\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Why did container ships get slower?\",\"read\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"Nature\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\",\"read\":true},{\"id\":\"space-gravity-delay\",\"topic\":\"Espace\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"If the Sun vanished, when would Earth stop feeling its pull?\",\"read\":false},{\"id\":\"language-irregular-verbs-8\",\"topic\":\"Langage\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Why does English say molten lava but melted butter?\",\"read\":false},{\"id\":\"thinking-eyes-dont-tell\",\"topic\":\"Réflexion\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"Do eyes that glance up and to the right give a liar away?\",\"read\":false}]",
   "fiveRead": 2,
   "fiveTitle": "Les cinq du jour",
@@ -126,13 +126,13 @@
   "fiveWaiting": "Cinq nouvelles cartes t'attendent",
   "shelfTitle": "Explorer",
   "shelfFrom": "Depuis Explorer",
-  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}",
   "shelf": {
-   "2026-12-29": "[{\"id\":\"nature-2\",\"topic\":\"Nature\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"Cuisine\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"Espace\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"Musique\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
+   "2026-12-30": "[{\"id\":\"nature-2\",\"topic\":\"Nature\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"Cuisine\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"Espace\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"Musique\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
   }
  },
  "it": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "cardId": "space-gravity-delay",
   "question": "If the Sun vanished, when would Earth stop feeling its pull?",
   "topic": "Spazio",
@@ -141,7 +141,7 @@
   "ink": "#FFFFFF",
   "hard": false,
   "streak": 12,
-  "streakUntil": "2026-12-30",
+  "streakUntil": "2026-12-31",
   "done": false,
   "footPlain": "Cinque carte, due minuti.",
   "footStreak": "Serie di 12 giorni",
@@ -150,7 +150,7 @@
   "streakText": "12 giorni",
   "streakStart": "Leggi le cinque di oggi per iniziare una serie.",
   "weekDone": "1101110",
-  "weekLabels": "[\"M\",\"G\",\"V\",\"S\",\"D\",\"L\",\"M\"]",
+  "weekLabels": "[\"G\",\"V\",\"S\",\"D\",\"L\",\"M\",\"M\"]",
   "fiveJson": "[{\"id\":\"weird_facts-4\",\"topic\":\"Economia\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Why did container ships get slower?\",\"read\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"Natura\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\",\"read\":true},{\"id\":\"space-gravity-delay\",\"topic\":\"Spazio\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"If the Sun vanished, when would Earth stop feeling its pull?\",\"read\":false},{\"id\":\"language-irregular-verbs-8\",\"topic\":\"Lingua\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Why does English say molten lava but melted butter?\",\"read\":false},{\"id\":\"thinking-eyes-dont-tell\",\"topic\":\"Pensiero\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"Do eyes that glance up and to the right give a liar away?\",\"read\":false}]",
   "fiveRead": 2,
   "fiveTitle": "Le cinque di oggi",
@@ -159,13 +159,13 @@
   "fiveWaiting": "Ti aspettano cinque carte nuove",
   "shelfTitle": "Esplora",
   "shelfFrom": "Da Esplora",
-  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}",
   "shelf": {
-   "2026-12-29": "[{\"id\":\"nature-2\",\"topic\":\"Natura\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"Cibo\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"Spazio\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"Musica\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
+   "2026-12-30": "[{\"id\":\"nature-2\",\"topic\":\"Natura\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"Cibo\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"Spazio\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"Musica\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
   }
  },
  "ja": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "cardId": "space-gravity-delay",
   "question": "If the Sun vanished, when would Earth stop feeling its pull?",
   "topic": "宇宙",
@@ -174,7 +174,7 @@
   "ink": "#FFFFFF",
   "hard": false,
   "streak": 12,
-  "streakUntil": "2026-12-30",
+  "streakUntil": "2026-12-31",
   "done": false,
   "footPlain": "5枚のカード、2分。",
   "footStreak": "12日連続",
@@ -183,7 +183,7 @@
   "streakText": "12日",
   "streakStart": "今日の5枚を読んで連続記録を始めよう。",
   "weekDone": "1101110",
-  "weekLabels": "[\"水\",\"木\",\"金\",\"土\",\"日\",\"月\",\"火\"]",
+  "weekLabels": "[\"木\",\"金\",\"土\",\"日\",\"月\",\"火\",\"水\"]",
   "fiveJson": "[{\"id\":\"weird_facts-4\",\"topic\":\"経済\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Why did container ships get slower?\",\"read\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"自然\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\",\"read\":true},{\"id\":\"space-gravity-delay\",\"topic\":\"宇宙\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"If the Sun vanished, when would Earth stop feeling its pull?\",\"read\":false},{\"id\":\"language-irregular-verbs-8\",\"topic\":\"言語\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Why does English say molten lava but melted butter?\",\"read\":false},{\"id\":\"thinking-eyes-dont-tell\",\"topic\":\"思考\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"Do eyes that glance up and to the right give a liar away?\",\"read\":false}]",
   "fiveRead": 2,
   "fiveTitle": "今日の5枚",
@@ -192,13 +192,13 @@
   "fiveWaiting": "新しい5枚が待っています",
   "shelfTitle": "探す",
   "shelfFrom": "「探す」から",
-  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}",
   "shelf": {
-   "2026-12-29": "[{\"id\":\"nature-2\",\"topic\":\"自然\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"食\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"宇宙\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"音楽\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
+   "2026-12-30": "[{\"id\":\"nature-2\",\"topic\":\"自然\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"食\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"宇宙\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"音楽\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
   }
  },
  "ko": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "cardId": "space-gravity-delay",
   "question": "If the Sun vanished, when would Earth stop feeling its pull?",
   "topic": "우주",
@@ -207,7 +207,7 @@
   "ink": "#FFFFFF",
   "hard": false,
   "streak": 12,
-  "streakUntil": "2026-12-30",
+  "streakUntil": "2026-12-31",
   "done": false,
   "footPlain": "카드 다섯 장, 2분.",
   "footStreak": "12일 연속",
@@ -216,7 +216,7 @@
   "streakText": "12일",
   "streakStart": "오늘의 다섯 장을 읽고 연속 기록을 시작하세요.",
   "weekDone": "1101110",
-  "weekLabels": "[\"수\",\"목\",\"금\",\"토\",\"일\",\"월\",\"화\"]",
+  "weekLabels": "[\"목\",\"금\",\"토\",\"일\",\"월\",\"화\",\"수\"]",
   "fiveJson": "[{\"id\":\"weird_facts-4\",\"topic\":\"경제\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Why did container ships get slower?\",\"read\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"자연\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\",\"read\":true},{\"id\":\"space-gravity-delay\",\"topic\":\"우주\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"If the Sun vanished, when would Earth stop feeling its pull?\",\"read\":false},{\"id\":\"language-irregular-verbs-8\",\"topic\":\"언어\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Why does English say molten lava but melted butter?\",\"read\":false},{\"id\":\"thinking-eyes-dont-tell\",\"topic\":\"생각\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"Do eyes that glance up and to the right give a liar away?\",\"read\":false}]",
   "fiveRead": 2,
   "fiveTitle": "오늘의 다섯 장",
@@ -225,13 +225,13 @@
   "fiveWaiting": "새로운 다섯 장이 기다려요",
   "shelfTitle": "탐색",
   "shelfFrom": "탐색에서",
-  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}",
   "shelf": {
-   "2026-12-29": "[{\"id\":\"nature-2\",\"topic\":\"자연\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"음식\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"우주\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"음악\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
+   "2026-12-30": "[{\"id\":\"nature-2\",\"topic\":\"자연\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"음식\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"우주\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"음악\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
   }
  },
  "nl": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "cardId": "space-gravity-delay",
   "question": "If the Sun vanished, when would Earth stop feeling its pull?",
   "topic": "Ruimte",
@@ -240,7 +240,7 @@
   "ink": "#FFFFFF",
   "hard": false,
   "streak": 12,
-  "streakUntil": "2026-12-30",
+  "streakUntil": "2026-12-31",
   "done": false,
   "footPlain": "Vijf kaarten, twee minuten.",
   "footStreak": "12 dagen op rij",
@@ -249,7 +249,7 @@
   "streakText": "12 dagen",
   "streakStart": "Lees de vijf van vandaag om een reeks te starten.",
   "weekDone": "1101110",
-  "weekLabels": "[\"W\",\"D\",\"V\",\"Z\",\"Z\",\"M\",\"D\"]",
+  "weekLabels": "[\"D\",\"V\",\"Z\",\"Z\",\"M\",\"D\",\"W\"]",
   "fiveJson": "[{\"id\":\"weird_facts-4\",\"topic\":\"Economie\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Why did container ships get slower?\",\"read\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"Natuur\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\",\"read\":true},{\"id\":\"space-gravity-delay\",\"topic\":\"Ruimte\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"If the Sun vanished, when would Earth stop feeling its pull?\",\"read\":false},{\"id\":\"language-irregular-verbs-8\",\"topic\":\"Taal\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Why does English say molten lava but melted butter?\",\"read\":false},{\"id\":\"thinking-eyes-dont-tell\",\"topic\":\"Denken\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"Do eyes that glance up and to the right give a liar away?\",\"read\":false}]",
   "fiveRead": 2,
   "fiveTitle": "De vijf van vandaag",
@@ -258,13 +258,13 @@
   "fiveWaiting": "Er wachten vijf nieuwe kaarten",
   "shelfTitle": "Ontdek",
   "shelfFrom": "Uit Ontdek",
-  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}",
   "shelf": {
-   "2026-12-29": "[{\"id\":\"nature-2\",\"topic\":\"Natuur\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"Eten\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"Ruimte\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"Muziek\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
+   "2026-12-30": "[{\"id\":\"nature-2\",\"topic\":\"Natuur\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"Eten\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"Ruimte\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"Muziek\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
   }
  },
  "pl": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "cardId": "space-gravity-delay",
   "question": "If the Sun vanished, when would Earth stop feeling its pull?",
   "topic": "Kosmos",
@@ -273,7 +273,7 @@
   "ink": "#FFFFFF",
   "hard": false,
   "streak": 12,
-  "streakUntil": "2026-12-30",
+  "streakUntil": "2026-12-31",
   "done": false,
   "footPlain": "Pięć kart, dwie minuty.",
   "footStreak": "Seria: 12 dni",
@@ -282,7 +282,7 @@
   "streakText": "12 dni",
   "streakStart": "Przeczytaj dzisiejszą piątkę, by zacząć serię.",
   "weekDone": "1101110",
-  "weekLabels": "[\"ś\",\"c\",\"p\",\"s\",\"n\",\"p\",\"w\"]",
+  "weekLabels": "[\"c\",\"p\",\"s\",\"n\",\"p\",\"w\",\"ś\"]",
   "fiveJson": "[{\"id\":\"weird_facts-4\",\"topic\":\"Ekonomia\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Why did container ships get slower?\",\"read\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"Przyroda\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\",\"read\":true},{\"id\":\"space-gravity-delay\",\"topic\":\"Kosmos\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"If the Sun vanished, when would Earth stop feeling its pull?\",\"read\":false},{\"id\":\"language-irregular-verbs-8\",\"topic\":\"Język\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Why does English say molten lava but melted butter?\",\"read\":false},{\"id\":\"thinking-eyes-dont-tell\",\"topic\":\"Myślenie\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"Do eyes that glance up and to the right give a liar away?\",\"read\":false}]",
   "fiveRead": 2,
   "fiveTitle": "Dzisiejsza piątka",
@@ -291,13 +291,13 @@
   "fiveWaiting": "Czeka nowa piątka",
   "shelfTitle": "Odkrywaj",
   "shelfFrom": "Z sekcji Odkrywaj",
-  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}",
   "shelf": {
-   "2026-12-29": "[{\"id\":\"nature-2\",\"topic\":\"Przyroda\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"Jedzenie\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"Kosmos\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"Muzyka\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
+   "2026-12-30": "[{\"id\":\"nature-2\",\"topic\":\"Przyroda\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"Jedzenie\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"Kosmos\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"Muzyka\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
   }
  },
  "pt": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "cardId": "space-gravity-delay",
   "question": "If the Sun vanished, when would Earth stop feeling its pull?",
   "topic": "Espaço",
@@ -306,7 +306,7 @@
   "ink": "#FFFFFF",
   "hard": false,
   "streak": 12,
-  "streakUntil": "2026-12-30",
+  "streakUntil": "2026-12-31",
   "done": false,
   "footPlain": "Cinco cartas, dois minutos.",
   "footStreak": "12 dias seguidos",
@@ -315,7 +315,7 @@
   "streakText": "12 dias",
   "streakStart": "Lê as cinco de hoje para começar uma sequência.",
   "weekDone": "1101110",
-  "weekLabels": "[\"Q\",\"Q\",\"S\",\"S\",\"D\",\"S\",\"T\"]",
+  "weekLabels": "[\"Q\",\"S\",\"S\",\"D\",\"S\",\"T\",\"Q\"]",
   "fiveJson": "[{\"id\":\"weird_facts-4\",\"topic\":\"Economia\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Why did container ships get slower?\",\"read\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"Natureza\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\",\"read\":true},{\"id\":\"space-gravity-delay\",\"topic\":\"Espaço\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"If the Sun vanished, when would Earth stop feeling its pull?\",\"read\":false},{\"id\":\"language-irregular-verbs-8\",\"topic\":\"Linguagem\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Why does English say molten lava but melted butter?\",\"read\":false},{\"id\":\"thinking-eyes-dont-tell\",\"topic\":\"Pensamento\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"Do eyes that glance up and to the right give a liar away?\",\"read\":false}]",
   "fiveRead": 2,
   "fiveTitle": "As cinco de hoje",
@@ -324,13 +324,13 @@
   "fiveWaiting": "Esperam-te cinco cartas novas",
   "shelfTitle": "Explorar",
   "shelfFrom": "De Explorar",
-  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}",
   "shelf": {
-   "2026-12-29": "[{\"id\":\"nature-2\",\"topic\":\"Natureza\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"Comida\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"Espaço\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"Música\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
+   "2026-12-30": "[{\"id\":\"nature-2\",\"topic\":\"Natureza\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"Comida\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"Espaço\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"Música\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
   }
  },
  "ru": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "cardId": "space-gravity-delay",
   "question": "If the Sun vanished, when would Earth stop feeling its pull?",
   "topic": "Космос",
@@ -339,7 +339,7 @@
   "ink": "#FFFFFF",
   "hard": false,
   "streak": 12,
-  "streakUntil": "2026-12-30",
+  "streakUntil": "2026-12-31",
   "done": false,
   "footPlain": "Пять карточек, две минуты.",
   "footStreak": "12 дней подряд",
@@ -348,7 +348,7 @@
   "streakText": "12 дней",
   "streakStart": "Прочитай сегодняшние пять, чтобы начать серию.",
   "weekDone": "1101110",
-  "weekLabels": "[\"С\",\"Ч\",\"П\",\"С\",\"В\",\"П\",\"В\"]",
+  "weekLabels": "[\"Ч\",\"П\",\"С\",\"В\",\"П\",\"В\",\"С\"]",
   "fiveJson": "[{\"id\":\"weird_facts-4\",\"topic\":\"Экономика\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Why did container ships get slower?\",\"read\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"Природа\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\",\"read\":true},{\"id\":\"space-gravity-delay\",\"topic\":\"Космос\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"If the Sun vanished, when would Earth stop feeling its pull?\",\"read\":false},{\"id\":\"language-irregular-verbs-8\",\"topic\":\"Язык\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Why does English say molten lava but melted butter?\",\"read\":false},{\"id\":\"thinking-eyes-dont-tell\",\"topic\":\"Мышление\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"Do eyes that glance up and to the right give a liar away?\",\"read\":false}]",
   "fiveRead": 2,
   "fiveTitle": "Пять на сегодня",
@@ -357,13 +357,13 @@
   "fiveWaiting": "Ждут пять новых карточек",
   "shelfTitle": "Обзор",
   "shelfFrom": "Из «Обзора»",
-  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}",
   "shelf": {
-   "2026-12-29": "[{\"id\":\"nature-2\",\"topic\":\"Природа\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"Еда\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"Космос\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"Музыка\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
+   "2026-12-30": "[{\"id\":\"nature-2\",\"topic\":\"Природа\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"Еда\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"Космос\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"Музыка\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
   }
  },
  "tr": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "cardId": "space-gravity-delay",
   "question": "If the Sun vanished, when would Earth stop feeling its pull?",
   "topic": "Uzay",
@@ -372,7 +372,7 @@
   "ink": "#FFFFFF",
   "hard": false,
   "streak": 12,
-  "streakUntil": "2026-12-30",
+  "streakUntil": "2026-12-31",
   "done": false,
   "footPlain": "Beş kart, iki dakika.",
   "footStreak": "12 günlük seri",
@@ -381,7 +381,7 @@
   "streakText": "12 gün",
   "streakStart": "Seri başlatmak için bugünün beşini oku.",
   "weekDone": "1101110",
-  "weekLabels": "[\"Ç\",\"P\",\"C\",\"C\",\"P\",\"P\",\"S\"]",
+  "weekLabels": "[\"P\",\"C\",\"C\",\"P\",\"P\",\"S\",\"Ç\"]",
   "fiveJson": "[{\"id\":\"weird_facts-4\",\"topic\":\"Ekonomi\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Why did container ships get slower?\",\"read\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"Doğa\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\",\"read\":true},{\"id\":\"space-gravity-delay\",\"topic\":\"Uzay\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"If the Sun vanished, when would Earth stop feeling its pull?\",\"read\":false},{\"id\":\"language-irregular-verbs-8\",\"topic\":\"Dil\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Why does English say molten lava but melted butter?\",\"read\":false},{\"id\":\"thinking-eyes-dont-tell\",\"topic\":\"Düşünme\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"Do eyes that glance up and to the right give a liar away?\",\"read\":false}]",
   "fiveRead": 2,
   "fiveTitle": "Bugünün beşi",
@@ -390,13 +390,13 @@
   "fiveWaiting": "Yeni beş kart seni bekliyor",
   "shelfTitle": "Keşfet",
   "shelfFrom": "Keşfet’ten",
-  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}",
   "shelf": {
-   "2026-12-29": "[{\"id\":\"nature-2\",\"topic\":\"Doğa\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"Yemek\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"Uzay\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"Müzik\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
+   "2026-12-30": "[{\"id\":\"nature-2\",\"topic\":\"Doğa\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"Yemek\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"Uzay\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"Müzik\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
   }
  },
  "zh": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "cardId": "space-gravity-delay",
   "question": "If the Sun vanished, when would Earth stop feeling its pull?",
   "topic": "太空",
@@ -405,7 +405,7 @@
   "ink": "#FFFFFF",
   "hard": false,
   "streak": 12,
-  "streakUntil": "2026-12-30",
+  "streakUntil": "2026-12-31",
   "done": false,
   "footPlain": "五张卡片，两分钟。",
   "footStreak": "连续 12 天",
@@ -414,7 +414,7 @@
   "streakText": "12 天",
   "streakStart": "读完今天的五张，开始连续记录。",
   "weekDone": "1101110",
-  "weekLabels": "[\"三\",\"四\",\"五\",\"六\",\"日\",\"一\",\"二\"]",
+  "weekLabels": "[\"四\",\"五\",\"六\",\"日\",\"一\",\"二\",\"三\"]",
   "fiveJson": "[{\"id\":\"weird_facts-4\",\"topic\":\"经济\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Why did container ships get slower?\",\"read\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"自然\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\",\"read\":true},{\"id\":\"space-gravity-delay\",\"topic\":\"太空\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"If the Sun vanished, when would Earth stop feeling its pull?\",\"read\":false},{\"id\":\"language-irregular-verbs-8\",\"topic\":\"语言\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Why does English say molten lava but melted butter?\",\"read\":false},{\"id\":\"thinking-eyes-dont-tell\",\"topic\":\"思维\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"Do eyes that glance up and to the right give a liar away?\",\"read\":false}]",
   "fiveRead": 2,
   "fiveTitle": "今天的五张",
@@ -423,9 +423,9 @@
   "fiveWaiting": "新的五张在等你",
   "shelfTitle": "探索",
   "shelfFrom": "来自“探索”",
-  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1}",
   "shelf": {
-   "2026-12-29": "[{\"id\":\"nature-2\",\"topic\":\"自然\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"美食\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"太空\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"音乐\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
+   "2026-12-30": "[{\"id\":\"nature-2\",\"topic\":\"自然\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why is the world running out of sand?\",\"read\":false},{\"id\":\"food-yeast-2\",\"topic\":\"美食\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"What keeps a loaf rising in a hot oven after its yeast has died?\",\"read\":false},{\"id\":\"space-3\",\"topic\":\"太空\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Where does the atmosphere end?\",\"read\":false},{\"id\":\"music-piano-1\",\"topic\":\"音乐\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false}]"
   }
  }
 }
