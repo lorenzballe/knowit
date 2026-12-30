@@ -240,7 +240,7 @@ class _LeadStory extends StatelessWidget {
     final NewsScene s = pill.scene! as NewsScene;
     final String? why = newsWhy(s);
     return Container(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
+      padding: margins(context, const EdgeInsets.fromLTRB(20, 20, 20, 18)),
       decoration: BoxDecoration(
         color: p.surfaceRaised,
         borderRadius: rounded(22),
@@ -437,7 +437,7 @@ class _StoryCard extends StatelessWidget {
         ? s.summary
         : s.panels.first.text;
     return Container(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
+      padding: margins(context, const EdgeInsets.fromLTRB(20, 20, 20, 18)),
       decoration: BoxDecoration(
         color: p.surfaceRaised,
         borderRadius: rounded(22),

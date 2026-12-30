@@ -22,7 +22,7 @@ Future<bool> mayAskClaude(BuildContext context, {required String from}) async {
   FocusManager.instance.primaryFocus?.unfocus();
   final bool? yes = await showAstuteSheet<bool>(
     context,
-    builder: (_) => const AiWordsSheet(),
+    builder: dressed('sheet ai words', (_) => const AiWordsSheet()),
   );
   if (yes == null) return false;
   unawaited(AiWords.set(yes, from: from));
@@ -41,7 +41,7 @@ class AiWordsSheet extends StatelessWidget {
     return AstuteSheet(
       key: const ValueKey('ai-words-sheet'),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(26, 26, 26, 18),
+        padding: margins(context, const EdgeInsets.fromLTRB(26, 26, 26, 18)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,

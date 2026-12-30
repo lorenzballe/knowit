@@ -682,7 +682,7 @@ class _StorySceneViewState extends State<StorySceneView>
           child: AnimatedContainer(
             duration: calm ? Duration.zero : const Duration(milliseconds: 200),
             curve: Curves.easeOutCubic,
-            padding: const EdgeInsets.symmetric(horizontal: 18),
+            padding: margins(context, const EdgeInsets.symmetric(horizontal: 18)),
             decoration: BoxDecoration(
               color: mine
                   ? ink
@@ -740,7 +740,7 @@ class _StorySceneViewState extends State<StorySceneView>
       children: [
         Container(
           height: _scaler.scale(22),
-          padding: const EdgeInsets.symmetric(horizontal: 9),
+          padding: margins(context, const EdgeInsets.symmetric(horizontal: 9)),
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: ink,

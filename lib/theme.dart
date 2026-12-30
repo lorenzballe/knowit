@@ -4,9 +4,19 @@ import 'books/dock_foot.dart' show DockedPageTransitionsBuilder;
 import 'remote/style.dart';
 import 'widgets/dress.dart' show Dress;
 
-// What every screen is spaced and rounded with, handed on to whatever is
-// drawn in this theme.
-export 'widgets/dress.dart' show Gap, Pad, margins, rounded;
+// What every page is opened, spaced and rounded with, handed on to whatever
+// is drawn in this theme.
+export 'widgets/dress.dart'
+    show
+        AstuteRoute,
+        AstuteRouteBuilder,
+        Dressed,
+        Gap,
+        NamedScreen,
+        Pad,
+        dressed,
+        margins,
+        rounded;
 
 /// Every colour the chrome uses, named for its job rather than its value.
 ///

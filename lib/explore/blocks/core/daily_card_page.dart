@@ -13,7 +13,7 @@ import '../../../widgets/ui.dart' show BackCircle;
 import 'daily_card_art.dart';
 import 'daily_card_block.dart';
 
-class DailyCardPage extends StatelessWidget {
+class DailyCardPage extends StatelessWidget implements NamedScreen {
   const DailyCardPage({
     super.key,
     required this.item,
@@ -34,7 +34,7 @@ class DailyCardPage extends StatelessWidget {
     required String takeTitle,
     required String sourceWord,
     required String photoWord,
-  }) => PageRouteBuilder<void>(
+  }) => AstuteRouteBuilder<void>(
     transitionDuration: const Duration(milliseconds: 460),
     reverseTransitionDuration: const Duration(milliseconds: 320),
     pageBuilder: (_, _, _) => DailyCardPage(
@@ -55,6 +55,9 @@ class DailyCardPage extends StatelessWidget {
       child: child,
     ),
   );
+
+  @override
+  String get screenName => 'daily card';
 
   @override
   Widget build(BuildContext context) {
@@ -82,7 +85,10 @@ class DailyCardPage extends StatelessWidget {
             children: [
               ListView(
                 key: const ValueKey('daily-page'),
-                padding: EdgeInsets.only(bottom: safe.bottom + 40),
+                padding: margins(
+                  context,
+                  EdgeInsets.only(bottom: safe.bottom + 40),
+                ),
                 children: [
                   _head(context, person, accent, safe.top),
                   _middle(
@@ -151,7 +157,7 @@ class DailyCardPage extends StatelessWidget {
             bottom: Radius.circular(34),
           ),
         ),
-        padding: EdgeInsets.fromLTRB(24, top + 56, 24, 28),
+        padding: margins(context, EdgeInsets.fromLTRB(24, top + 56, 24, 28)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -274,7 +280,7 @@ class _Take extends StatelessWidget {
         : Colors.white;
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(22, 22, 22, 24),
+      padding: margins(context, const EdgeInsets.fromLTRB(22, 22, 22, 24)),
       decoration: BoxDecoration(color: colour, borderRadius: rounded(26)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

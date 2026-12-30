@@ -96,7 +96,7 @@ class _Tile extends StatelessWidget {
     final SubjectLevel s = SubjectLevel(d.$3, d.$1.colour, d.$4, d.$5);
     final Color tone = d.$1.mark(p.isDark);
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: margins(context, const EdgeInsets.all(16)),
       decoration: BoxDecoration(color: p.surfaceRaised, borderRadius: rounded(24)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
@@ -127,7 +127,7 @@ class _AddTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.p;
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: margins(context, const EdgeInsets.all(16)),
       decoration: BoxDecoration(color: p.isDark ? Colors.white.withValues(alpha: 0.04) : Colors.black.withValues(alpha: 0.035), borderRadius: rounded(24)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Container(width: 50, height: 50, decoration: BoxDecoration(color: p.surfaceRaised, shape: BoxShape.circle), child: Icon(Icons.add_rounded, color: p.ink)),
@@ -186,7 +186,7 @@ class SkillDetailV2 extends StatelessWidget {
         Center(child: Text('Livello ${s.level}, ${s.tier.toLowerCase()}. Mancano ${s.left} carte al ${s.level + 1}.', style: AppText.body(size: 14, weight: FontWeight.w600, color: tone))),
         const Gap(20),
         Container(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 6),
+          padding: margins(context, const EdgeInsets.fromLTRB(16, 16, 16, 6)),
           decoration: BoxDecoration(color: p.surfaceRaised, borderRadius: rounded(24)),
           child: Column(children: [
             for (int i = 0; i < steps.length; i++)
@@ -259,7 +259,7 @@ class _Book extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             if (pick)
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                padding: margins(context, const EdgeInsets.symmetric(horizontal: 6, vertical: 2)),
                 margin: const EdgeInsets.only(bottom: 6),
                 decoration: BoxDecoration(color: Colors.white, borderRadius: rounded(6)),
                 child: Text('Inizia qui', style: AppText.body(size: 12, weight: FontWeight.w800, color: hues.last)),

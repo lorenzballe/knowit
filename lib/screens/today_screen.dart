@@ -1066,7 +1066,10 @@ class _ReadingHeader extends StatelessWidget {
     final Widget? badge = streak <= 0
         ? null
         : Container(
-            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+            ),
             decoration: BoxDecoration(
               color: frozen
                   ? context.p.link.withValues(alpha: 0.22)
@@ -1385,7 +1388,10 @@ class _GlassNote extends StatelessWidget {
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 22, sigmaY: 22),
           child: Container(
-            padding: const EdgeInsetsDirectional.fromSTEB(18, 4, 6, 4),
+            padding: margins(
+              context,
+              const EdgeInsetsDirectional.fromSTEB(18, 4, 6, 4),
+            ),
             decoration: BoxDecoration(
               borderRadius: round,
               color: dark
@@ -1419,7 +1425,10 @@ class _GlassNote extends StatelessWidget {
                       child: Container(
                         constraints: const BoxConstraints(minHeight: 44),
                         alignment: Alignment.center,
-                        padding: const EdgeInsets.symmetric(horizontal: 14),
+                        padding: margins(
+                          context,
+                          const EdgeInsets.symmetric(horizontal: 14),
+                        ),
                         margin: const EdgeInsets.symmetric(vertical: 4),
                         decoration: BoxDecoration(
                           color: p.ink.withValues(alpha: 0.08),
@@ -1484,7 +1493,10 @@ class TodayDockRoom extends StatelessWidget {
           (MiniDock.voiceShown.value ? 1 : 0) +
           (BookPlayer.current.value == null ? 0 : 1);
       return AnimatedPadding(
-        padding: EdgeInsets.only(bottom: roomFor(context, capsules: capsules)),
+        padding: margins(
+          context,
+          EdgeInsets.only(bottom: roomFor(context, capsules: capsules)),
+        ),
         duration: Duration(
           milliseconds: MediaQuery.disableAnimationsOf(context) ? 0 : 320,
         ),

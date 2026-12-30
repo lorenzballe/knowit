@@ -787,7 +787,7 @@ class _TwoLights extends CustomPainter {
 /// they stand on the scale. The scale can be moved at any moment, and who
 /// moves sees where they began. Heard to the end, it closes on the row it
 /// came from, true for the next claim to come in.
-class StancePage extends StatefulWidget {
+class StancePage extends StatefulWidget implements NamedScreen {
   const StancePage({
     super.key,
     required this.item,
@@ -813,7 +813,7 @@ class StancePage extends StatefulWidget {
     required Stance Function() of,
     required ValueChanged<double> onSettle,
     required bool last,
-  }) => PageRouteBuilder<bool>(
+  }) => AstuteRouteBuilder<bool>(
     transitionDuration: const Duration(milliseconds: 460),
     reverseTransitionDuration: const Duration(milliseconds: 320),
     pageBuilder: (_, _, _) => StancePage(
@@ -828,6 +828,9 @@ class StancePage extends StatefulWidget {
       child: child,
     ),
   );
+
+  @override
+  String get screenName => 'stance';
 
   @override
   State<StancePage> createState() => _StancePageState();
@@ -1061,7 +1064,10 @@ class _StanceWholeState extends State<_StanceWhole> {
               child: SingleChildScrollView(
                 key: const ValueKey('stance-page'),
                 physics: const ClampingScrollPhysics(),
-                padding: EdgeInsets.only(bottom: safe.bottom + _foot),
+                padding: margins(
+                  context,
+                  EdgeInsets.only(bottom: safe.bottom + _foot),
+                ),
                 child: Center(
                   child: SizedBox(
                     width: wide,

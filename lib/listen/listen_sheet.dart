@@ -60,7 +60,10 @@ Future<void> showListenSheet(
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       barrierColor: const Color(0x8C141416),
-      builder: (_) => ListenSheet(app: app, session: session),
+      builder: dressed(
+        'sheet listen',
+        (_) => ListenSheet(app: app, session: session),
+      ),
     );
   } finally {
     await session.close();
@@ -191,11 +194,14 @@ class ListenSheet extends StatelessWidget {
         color: p.surface,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
       ),
-      padding: EdgeInsets.fromLTRB(
-        22,
-        14,
-        22,
-        MediaQuery.paddingOf(context).bottom + 16,
+      padding: margins(
+        context,
+        EdgeInsets.fromLTRB(
+          22,
+          14,
+          22,
+          MediaQuery.paddingOf(context).bottom + 16,
+        ),
       ),
       child: ListenableBuilder(
         listenable: session,
@@ -393,7 +399,7 @@ class _Row extends StatelessWidget {
       return Container(
         key: ValueKey('listen-row-$k-lit'),
         margin: const EdgeInsets.only(bottom: 6),
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+        padding: margins(context, const EdgeInsets.fromLTRB(14, 12, 14, 14)),
         decoration: BoxDecoration(
           color: p.surfaceRaised,
           borderRadius: rounded(18),
@@ -598,7 +604,7 @@ class _Offer extends StatelessWidget {
     final l = context.l10n;
     return Container(
       key: const ValueKey('listen-offer'),
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+      padding: margins(context, const EdgeInsets.fromLTRB(18, 16, 18, 16)),
       decoration: BoxDecoration(
         color: p.surfaceRaised,
         borderRadius: rounded(22),
@@ -707,7 +713,7 @@ class _Pill extends StatelessWidget {
         onTap: () => onTap(),
         child: Container(
           height: 36,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: margins(context, const EdgeInsets.symmetric(horizontal: 16)),
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: ink.withValues(alpha: 0.08),

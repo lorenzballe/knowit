@@ -117,7 +117,7 @@ class _Lead extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+          padding: margins(context, const EdgeInsets.fromLTRB(20, 18, 20, 18)),
           decoration: BoxDecoration(
             color: p.surfaceRaised,
             borderRadius: rounded(22),

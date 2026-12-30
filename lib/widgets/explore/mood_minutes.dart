@@ -55,7 +55,7 @@ class MoodMinutes extends StatelessWidget {
           children: [
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 20),
-              padding: const EdgeInsets.all(18),
+              padding: margins(context, const EdgeInsets.all(18)),
               decoration: BoxDecoration(
                 color: ink.withValues(alpha: 0.06),
                 borderRadius: rounded(24),
@@ -219,7 +219,7 @@ class _Grid extends StatelessWidget {
       pill: p,
       onTap: () => onOpen(cards, p),
       child: Container(
-        padding: EdgeInsets.all(hero ? 18 : 15),
+        padding: margins(context, EdgeInsets.all(hero ? 18 : 15)),
         decoration: cardFace(context, p.color, radius: hero ? 22 : 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

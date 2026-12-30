@@ -60,7 +60,7 @@ Future<bool> showStreakMomentIfDue(BuildContext context, AppState app) async {
 final ThemeData _night = buildAstutoTheme(Brightness.dark);
 
 /// The screen.
-class StreakMomentScreen extends StatefulWidget {
+class StreakMomentScreen extends StatefulWidget implements NamedScreen {
   const StreakMomentScreen({
     super.key,
     required this.days,
@@ -85,7 +85,7 @@ class StreakMomentScreen extends StatefulWidget {
     required int days,
     required int freezes,
     required bool plus,
-  }) => PageRouteBuilder<void>(
+  }) => AstuteRouteBuilder<void>(
     fullscreenDialog: true,
     transitionDuration: const Duration(milliseconds: 600),
     reverseTransitionDuration: const Duration(milliseconds: 280),
@@ -123,6 +123,9 @@ class StreakMomentScreen extends StatefulWidget {
     if (freezes > 0) return l.freezeCoversLine(freezes);
     return l.streakMomentNext(days + 1);
   }
+
+  @override
+  String get screenName => 'streak';
 
   @override
   State<StreakMomentScreen> createState() => _StreakMomentScreenState();

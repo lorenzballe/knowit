@@ -813,7 +813,7 @@ class _DayTile extends StatelessWidget {
         : Colors.white.withValues(alpha: marked ? 0.55 : 0.28);
     final Widget tile = Container(
       height: height,
-      padding: const EdgeInsets.fromLTRB(4.3, 3.4, 4.3, 3.4),
+      padding: margins(context, const EdgeInsets.fromLTRB(4.3, 3.4, 4.3, 3.4)),
       decoration: BoxDecoration(
         // The lit day is solid: a glow is drawn under the whole box, and
         // through a see-through one it greyed the day it was meant to ring.
@@ -1180,7 +1180,7 @@ class IntroTwentyChips extends StatelessWidget {
     final Color ink = pale ? const Color(0xFF2B2400) : Colors.white;
     return Container(
       height: 31,
-      padding: const EdgeInsets.fromLTRB(10, 0, 12, 0),
+      padding: margins(context, const EdgeInsets.fromLTRB(10, 0, 12, 0)),
       decoration: BoxDecoration(
         color: s.color,
         borderRadius: rounded(999),

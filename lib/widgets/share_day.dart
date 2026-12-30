@@ -194,7 +194,7 @@ class ShareDay extends StatelessWidget {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       barrierColor: const Color(0x8C141416),
-      builder: (_) => _ShareDaySheet(app: app, from: from),
+      builder: dressed('sheet share day', (_) => _ShareDaySheet(app: app, from: from)),
     );
   }
 
@@ -209,7 +209,7 @@ class ShareDay extends StatelessWidget {
         onTap: () => send(context, app, from: from),
         child: Container(
           height: 36,
-          padding: const EdgeInsets.symmetric(horizontal: 14),
+          padding: margins(context, const EdgeInsets.symmetric(horizontal: 14)),
           // Filled, frosted, without an edge: a hairline round a word read
           // as a form's field, not as a thing to press.
           decoration: BoxDecoration(
@@ -510,7 +510,7 @@ class _ChallengeButton extends StatelessWidget {
               MediaQuery.textScalerOf(context).scale(14.5) * 1.3 + 24,
             ),
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          padding: margins(context, const EdgeInsets.symmetric(horizontal: 16, vertical: 10)),
           // Filled, never outlined: the page's ink let down over it.
           decoration: BoxDecoration(
             color: p.ink.withValues(alpha: p.isDark ? 0.1 : 0.06),
@@ -639,7 +639,7 @@ class _Note extends StatelessWidget {
       type: MaterialType.transparency,
       child: Container(
         key: const ValueKey('share-day-note'),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        padding: margins(context, const EdgeInsets.symmetric(horizontal: 16, vertical: 12)),
         decoration: BoxDecoration(
           color: p.inverse,
           borderRadius: rounded(16),
@@ -1676,7 +1676,7 @@ class _Shape extends StatelessWidget {
         onTap: onTap,
         child: Container(
           height: 36,
-          padding: const EdgeInsets.fromLTRB(11, 0, 14, 0),
+          padding: margins(context, const EdgeInsets.fromLTRB(11, 0, 14, 0)),
           decoration: BoxDecoration(
             color: on ? p.inverse : p.ink.withValues(alpha: p.isDark ? 0.1 : 0.06),
             borderRadius: rounded(999),

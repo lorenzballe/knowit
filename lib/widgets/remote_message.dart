@@ -116,7 +116,7 @@ Future<void> runMessageAction(
     case 'paywall':
       if (app.paidPlus) return;
       await Navigator.of(context).push(
-        MaterialPageRoute<void>(
+        AstuteRoute<void>(
           builder: (_) =>
               PaywallScreen(app: app, source: 'message ${message.id}'),
         ),
@@ -226,7 +226,7 @@ class _RemoteMessageSlotState extends State<RemoteMessageSlot> {
       _seen(m);
       final bool? go = await showAstuteSheet<bool>(
         context,
-        builder: (_) => MessageSheet(message: m),
+        builder: dressed('sheet message', (_) => MessageSheet(message: m)),
       );
       if (!mounted) return;
       if (go ?? false) {
@@ -316,7 +316,7 @@ class MessageBanner extends StatelessWidget {
           onTap: acts ? onTap : null,
           child: Container(
           key: ValueKey('message-${message.id}'),
-          padding: EdgeInsets.fromLTRB(14, 12, onDismiss == null ? 16 : 2, 12),
+          padding: margins(context, EdgeInsets.fromLTRB(14, 12, onDismiss == null ? 16 : 2, 12)),
           decoration: BoxDecoration(
             color: wash,
             borderRadius: rounded(20),
@@ -491,10 +491,10 @@ class MessageCard extends StatelessWidget {
                   if (acts) ...[
                     const Gap(16),
                     Container(
-                      padding: const EdgeInsets.symmetric(
+                      padding: margins(context, const EdgeInsets.symmetric(
                         horizontal: 18,
                         vertical: 11,
-                      ),
+                      )),
                       decoration: BoxDecoration(
                         color: ink,
                         borderRadius: rounded(999),

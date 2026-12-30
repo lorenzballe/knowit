@@ -49,7 +49,7 @@ Future<T?> _sheet<T>(BuildContext context, WidgetBuilder builder) =>
       useRootNavigator: true,
       backgroundColor: Colors.transparent,
       barrierColor: const Color(0x8C141416),
-      builder: builder,
+      builder: dressed('sheet invite', builder),
     );
 
 /// The sheet's own ground: the page's colour, rounded at the top, with the
@@ -676,7 +676,7 @@ Future<void> showInviteSuccess(
   };
   unawaited(PurchaseSuccessScreen.precache());
   await Navigator.of(context, rootNavigator: true).push(
-    PageRouteBuilder<void>(
+    AstuteRouteBuilder<void>(
       transitionDuration: const Duration(milliseconds: 150),
       reverseTransitionDuration: const Duration(milliseconds: 150),
       pageBuilder: (context, _, _) => PurchaseSuccessScreen(

@@ -641,7 +641,7 @@ class _MiniCard extends StatelessWidget {
       key: ValueKey('fan-card-${pill.id}'),
       width: CardFan.cardWidth,
       height: CardFan.cardHeight,
-      padding: const EdgeInsets.all(CardFan.cardWidth * 0.11),
+      padding: margins(context, const EdgeInsets.all(CardFan.cardWidth * 0.11)),
       alignment: AlignmentDirectional.topStart,
       decoration: _miniFace(context, pill.color, marked),
       child: marked

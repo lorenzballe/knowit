@@ -204,7 +204,7 @@ class InsideBlock extends ExploreBlock with SectionLayout {
         height: h,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: margins(context, const EdgeInsets.symmetric(horizontal: 20)),
           itemCount: themes.length,
           separatorBuilder: (_, _) => const Gap.across(10),
           itemBuilder: (context, i) {
@@ -235,7 +235,10 @@ class InsideBlock extends ExploreBlock with SectionLayout {
                 },
                 child: Container(
                   width: w,
-                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                  padding: margins(
+                    context,
+                    const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                  ),
                   decoration: BoxDecoration(
                     borderRadius: rounded(22),
                     gradient: _shade(style.color, t.genre.id),
@@ -325,7 +328,7 @@ void _openTheme(
     return;
   }
   Navigator.of(context).push(
-    MaterialPageRoute<void>(
+    AstuteRoute<void>(
       builder: (_) => DeckViewerScreen(
         app: app,
         deck: [

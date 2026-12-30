@@ -71,16 +71,19 @@ class ProfileAim extends StatelessWidget {
     useSafeArea: true,
     backgroundColor: Colors.transparent,
     barrierColor: const Color(0x8C141416),
-    builder: (sheet) => AimSheet(
-      app: app,
-      onPick: (g) async {
-        await _pick(g);
-        if (sheet.mounted) Navigator.of(sheet).pop();
-      },
-      onOpenPage: (g) {
-        Navigator.of(sheet).pop();
-        openAimPage(context, app, g);
-      },
+    builder: dressed(
+      'sheet aim picker',
+      (sheet) => AimSheet(
+        app: app,
+        onPick: (g) async {
+          await _pick(g);
+          if (sheet.mounted) Navigator.of(sheet).pop();
+        },
+        onOpenPage: (g) {
+          Navigator.of(sheet).pop();
+          openAimPage(context, app, g);
+        },
+      ),
     ),
   );
 
@@ -130,7 +133,10 @@ class AimSummary extends StatelessWidget {
           onTap: onTap,
           borderRadius: rounded(20),
           child: Ink(
-            padding: const EdgeInsets.fromLTRB(13, 13, 10, 13),
+            padding: margins(
+              context,
+              const EdgeInsets.fromLTRB(13, 13, 10, 13),
+            ),
             decoration: BoxDecoration(
               // Filled, never outlined: once there is an aim, a faint wash
               // of its colour says so.
@@ -243,11 +249,14 @@ class AimSheet extends StatelessWidget {
         color: p.surface,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
       ),
-      padding: EdgeInsets.fromLTRB(
-        18,
-        12,
-        18,
-        MediaQuery.paddingOf(context).bottom + 18,
+      padding: margins(
+        context,
+        EdgeInsets.fromLTRB(
+          18,
+          12,
+          18,
+          MediaQuery.paddingOf(context).bottom + 18,
+        ),
       ),
       child: SafeArea(
         top: false,
@@ -372,7 +381,7 @@ class AimHero extends StatelessWidget {
           ),
         ],
       ),
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+      padding: margins(context, const EdgeInsets.fromLTRB(20, 18, 20, 18)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -503,9 +512,9 @@ class AimPlusLine extends StatelessWidget {
               Pad(
                 padding: const EdgeInsets.only(top: 1),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 7,
-                    vertical: 3,
+                  padding: margins(
+                    context,
+                    const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
                   ),
                   decoration: BoxDecoration(
                     color: p.link.withValues(alpha: 0.13),
@@ -799,7 +808,7 @@ class AimRow extends StatelessWidget {
         onTap: onTap,
         child: AnimatedContainer(
           duration: _turn,
-          padding: const EdgeInsets.all(_inset),
+          padding: margins(context, const EdgeInsets.all(_inset)),
           decoration: BoxDecoration(
             // Picked, the row takes a wash of its colour, faint enough for
             // the words on it to stay the page's own.
@@ -1045,7 +1054,7 @@ class AimTile extends StatelessWidget {
         onTap: onTap,
         child: AnimatedContainer(
           duration: _turn,
-          padding: EdgeInsets.all(inset - edge),
+          padding: margins(context, EdgeInsets.all(inset - edge)),
           decoration: BoxDecoration(
             color: p.surfaceRaised,
             borderRadius: rounded(20),

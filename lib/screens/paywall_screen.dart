@@ -425,7 +425,7 @@ Future<void> showPurchaseSuccess(
   // debug tools, the site — and already done when the paywall opened it.
   unawaited(PurchaseSuccessScreen.precache());
   await Navigator.of(context).push(
-    PageRouteBuilder<void>(
+    AstuteRouteBuilder<void>(
       // A short fade: the take starts as the store's sheet goes.
       transitionDuration: const Duration(milliseconds: 150),
       reverseTransitionDuration: const Duration(milliseconds: 150),
@@ -471,7 +471,7 @@ Future<void> showPurchaseSuccess(
 /// Profile, a locked feature — and never part of the first run: a new
 /// reader goes from the subjects to their first cards with nothing in
 /// between.
-class PaywallScreen extends StatefulWidget {
+class PaywallScreen extends StatefulWidget implements NamedScreen {
   final AppState app;
 
   /// What the reader reached for to end up here. Required, and a plain word
@@ -490,6 +490,9 @@ class PaywallScreen extends StatefulWidget {
 
   /// Whether this is the web's paywall, which sells nothing.
   static bool get _web => kIsWeb || webForShots;
+
+  @override
+  String get screenName => 'paywall';
 
   @override
   State<PaywallScreen> createState() => _PaywallScreenState();
@@ -848,7 +851,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
   Future<void> _askReviewCode() async {
     final String? code = await showDialog<String>(
       context: context,
-      builder: (context) => const _ReviewCodeDialog(),
+      builder: dressed('sheet code', (context) => const _ReviewCodeDialog()),
     );
     if (code == null || code.trim().isEmpty || !mounted) return;
     final bool open = await _store.redeemReviewCode(code);
@@ -923,7 +926,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
       onLongPress: reviewCodeOffered ? _askReviewCode : null,
       child: Container(
         height: 34,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: margins(context, const EdgeInsets.symmetric(horizontal: 16)),
         alignment: Alignment.center,
         decoration: BoxDecoration(color: p.inverse, borderRadius: rounded(99)),
         child: Text(
@@ -1241,11 +1244,14 @@ class _PaywallScreenState extends State<PaywallScreen> {
                           child: LayoutBuilder(
                             builder: (context, view) => SingleChildScrollView(
                               key: const ValueKey('paywall-scroll'),
-                              padding: EdgeInsets.fromLTRB(
-                                22 + safe.left,
-                                headFoot,
-                                22 + safe.right,
-                                0,
+                              padding: margins(
+                                context,
+                                EdgeInsets.fromLTRB(
+                                  22 + safe.left,
+                                  headFoot,
+                                  22 + safe.right,
+                                  0,
+                                ),
                               ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1871,7 +1877,10 @@ class _PaywallScreenState extends State<PaywallScreen> {
               Expanded(
                 child: _FadeFoot(
                   child: SingleChildScrollView(
-                    padding: EdgeInsets.only(bottom: bottom + 16),
+                    padding: margins(
+                      context,
+                      EdgeInsets.only(bottom: bottom + 16),
+                    ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -2199,7 +2208,7 @@ class _StorePanel extends StatelessWidget {
       ),
     };
     return Container(
-      padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
+      padding: margins(context, const EdgeInsets.fromLTRB(18, 18, 18, 18)),
       decoration: BoxDecoration(
         color: p.surfaceRaised,
         borderRadius: rounded(24),
@@ -3258,7 +3267,10 @@ class _PlanTile extends StatelessWidget {
             AnimatedContainer(
               duration: const Duration(milliseconds: 220),
               curve: Curves.ease,
-              padding: const EdgeInsets.fromLTRB(16, 15, 14, 14),
+              padding: margins(
+                context,
+                const EdgeInsets.fromLTRB(16, 15, 14, 14),
+              ),
               decoration: BoxDecoration(
                 color: selected
                     ? p.inverse
@@ -3355,9 +3367,9 @@ class _PlanTile extends StatelessWidget {
                   label: badge,
                   child: ExcludeSemantics(
                     child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 6,
+                      padding: margins(
+                        context,
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                       ),
                       decoration: BoxDecoration(
                         color: Color.alphaBlend(
@@ -3601,7 +3613,10 @@ class _FaqState extends State<_Faq> {
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 220),
                   curve: Curves.ease,
-                  padding: const EdgeInsets.fromLTRB(18, 15, 14, 15),
+                  padding: margins(
+                    context,
+                    const EdgeInsets.fromLTRB(18, 15, 14, 15),
+                  ),
                   decoration: BoxDecoration(
                     color: p.ink.withValues(
                       alpha: _open == i
@@ -3695,7 +3710,10 @@ class _Reviews extends StatelessWidget {
               Container(
                 width: 250,
                 margin: EdgeInsets.only(left: i == 0 ? 0 : 10),
-                padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+                padding: margins(
+                  context,
+                  const EdgeInsets.fromLTRB(18, 16, 18, 16),
+                ),
                 decoration: BoxDecoration(
                   color: p.ink.withValues(alpha: p.isDark ? 0.07 : 0.045),
                   borderRadius: rounded(20),
@@ -3971,11 +3989,14 @@ class _PlanRow extends StatelessWidget {
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
                   curve: Curves.easeOut,
-                  padding: EdgeInsets.fromLTRB(
-                    14,
-                    short ? 10 : 13,
-                    16,
-                    short ? 10 : 13,
+                  padding: margins(
+                    context,
+                    EdgeInsets.fromLTRB(
+                      14,
+                      short ? 10 : 13,
+                      16,
+                      short ? 10 : 13,
+                    ),
                   ),
                   decoration: BoxDecoration(
                     color: lined
@@ -4088,7 +4109,7 @@ class _FinishPill extends StatelessWidget {
     final p = context.p;
     final Color accent = _accent(p);
     return Container(
-      padding: const EdgeInsets.fromLTRB(12, 9, 16, 9),
+      padding: margins(context, const EdgeInsets.fromLTRB(12, 9, 16, 9)),
       decoration: BoxDecoration(
         color: accent.withValues(alpha: p.isDark ? 0.14 : 0.1),
         borderRadius: rounded(99),

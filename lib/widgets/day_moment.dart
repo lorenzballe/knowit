@@ -121,7 +121,7 @@ String _caps(BuildContext context, String text) =>
     : text.toUpperCase();
 
 /// C: the day closed on a screen of its own. See the library's own words.
-class DayMoment extends StatefulWidget {
+class DayMoment extends StatefulWidget implements NamedScreen {
   const DayMoment({super.key, required this.app, this.preview = false});
 
   final AppState app;
@@ -133,7 +133,7 @@ class DayMoment extends StatefulWidget {
   /// The moment as it rises: a fade from the shelf; for a reader who asked
   /// for less motion, there at once.
   static Route<void> route(AppState app, {bool preview = false}) =>
-      PageRouteBuilder<void>(
+      AstuteRouteBuilder<void>(
         fullscreenDialog: true,
         transitionDuration: const Duration(milliseconds: 600),
         reverseTransitionDuration: const Duration(milliseconds: 280),
@@ -150,6 +150,9 @@ class DayMoment extends StatefulWidget {
                 child: child,
               ),
       );
+
+  @override
+  String get screenName => 'day moment';
 
   @override
   State<DayMoment> createState() => _DayMomentState();
@@ -366,7 +369,10 @@ class _DayCardState extends State<DayCard> {
         border: Border.all(color: p.line),
         boxShadow: cardLift(p),
       ),
-      padding: EdgeInsets.fromLTRB(22 * s, 22 * s, 22 * s, 18 * s),
+      padding: margins(
+        context,
+        EdgeInsets.fromLTRB(22 * s, 22 * s, 22 * s, 18 * s),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

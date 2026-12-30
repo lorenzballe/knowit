@@ -98,11 +98,14 @@ Future<void> showYourWeek(
         useSafeArea: true,
         backgroundColor: Colors.transparent,
         barrierColor: const Color(0x8C141416),
-        builder: (_) => YourWeekSheet(
-          app: app,
-          week: week,
-          plus: plus,
-          account: offerAccount,
+        builder: dressed(
+          'sheet your week',
+          (_) => YourWeekSheet(
+            app: app,
+            week: week,
+            plus: plus,
+            account: offerAccount,
+          ),
         ),
       ) ??
       WeekLeft.close;
@@ -124,7 +127,7 @@ Future<void> showYourWeek(
           : cards.take(kWeekReviewFree).toList();
       if (deck.isEmpty) return;
       await Navigator.of(context).push(
-        MaterialPageRoute<void>(
+        AstuteRoute<void>(
           builder: (_) => DeckViewerScreen(
             app: app,
             deck: deck,
@@ -242,11 +245,14 @@ class YourWeekSheet extends StatelessWidget {
         color: p.surface,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
       ),
-      padding: EdgeInsets.fromLTRB(
-        22,
-        14,
-        22,
-        MediaQuery.paddingOf(context).bottom + 14,
+      padding: margins(
+        context,
+        EdgeInsets.fromLTRB(
+          22,
+          14,
+          22,
+          MediaQuery.paddingOf(context).bottom + 14,
+        ),
       ),
       child: SingleChildScrollView(
         key: const ValueKey('your-week-scroll'),
@@ -370,7 +376,7 @@ class YourWeekSheet extends StatelessWidget {
               ),
             Container(
               decoration: BoxDecoration(border: Border(top: rule)),
-              padding: const EdgeInsets.only(top: 16),
+              padding: margins(context, const EdgeInsets.only(top: 16)),
               child: PrimaryButton(
                 key: const ValueKey('your-week-review'),
                 label: l.weekReviewTitle,

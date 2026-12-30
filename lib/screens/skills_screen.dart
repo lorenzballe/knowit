@@ -27,10 +27,13 @@ import '../widgets/ui.dart' show BackCircle, ScreenView;
 /// (lib/widgets/skill_mark.dart). All twelve are on the screen at once, the
 /// rows sharing the height the phone has; only a text too large for that lets
 /// the grid scroll.
-class SkillsScreen extends StatefulWidget {
+class SkillsScreen extends StatefulWidget implements NamedScreen {
   const SkillsScreen({super.key, required this.app});
 
   final AppState app;
+
+  @override
+  String get screenName => 'skills';
 
   @override
   State<SkillsScreen> createState() => _SkillsScreenState();
@@ -367,7 +370,7 @@ class _TileState extends State<_Tile> {
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 220),
                   curve: Curves.easeOut,
-                  padding: EdgeInsets.all(on ? 2 : 1),
+                  padding: margins(context, EdgeInsets.all(on ? 2 : 1)),
                   decoration: BoxDecoration(
                     gradient: on ? _hues : null,
                     color: on ? null : p.line,
@@ -424,7 +427,7 @@ class _TileState extends State<_Tile> {
   /// "In focus", in small capitals on the skill's hues.
   Widget _focus(String text) => Container(
     key: ValueKey('skill-focus-${widget.skill.name}'),
-    padding: const EdgeInsets.fromLTRB(8, 3, 8, 3),
+    padding: margins(context, const EdgeInsets.fromLTRB(8, 3, 8, 3)),
     decoration: BoxDecoration(
       gradient: _hues,
       borderRadius: rounded(99),

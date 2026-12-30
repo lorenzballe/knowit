@@ -1020,7 +1020,10 @@ class _GrowButtonState extends State<_GrowButton> {
             duration: const Duration(milliseconds: 200),
             height: 46,
             alignment: Alignment.center,
-            padding: const EdgeInsets.symmetric(horizontal: 18),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 18),
+            ),
             decoration: BoxDecoration(
               color: widget.filled ? ink : Colors.transparent,
               borderRadius: rounded(23),

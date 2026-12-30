@@ -296,7 +296,10 @@ class TrainingChapter extends StatelessWidget {
               // Lit in its own colour: what the reader is getting better at
               // stands out from the others (owner, 22 December 2026).
               child: Container(
-                padding: const EdgeInsetsDirectional.fromSTEB(16, 13, 10, 13),
+                padding: margins(
+                  context,
+                  const EdgeInsetsDirectional.fromSTEB(16, 13, 10, 13),
+                ),
                 decoration: skillGround(context, s, radius: 22),
                 child: _SkillRow(skill: s, score: book.of(s)),
               ),
@@ -609,7 +612,10 @@ class ProfileTraining extends StatelessWidget {
             // The profile's own card, as Your journey's under it.
             Container(
               key: const ValueKey('profile-training'),
-              padding: const EdgeInsets.fromLTRB(16, 14, 10, 14),
+              padding: margins(
+                context,
+                const EdgeInsets.fromLTRB(16, 14, 10, 14),
+              ),
               decoration: BoxDecoration(
                 color: p.surfaceRaised,
                 borderRadius: rounded(18),

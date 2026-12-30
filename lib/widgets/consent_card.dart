@@ -119,7 +119,7 @@ class _ConsentCardState extends State<ConsentCard> {
     return Container(
       key: const ValueKey('consent-card'),
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+      padding: margins(context, const EdgeInsets.fromLTRB(16, 14, 16, 12)),
       decoration: BoxDecoration(
         color: p.surfaceRaised,
         borderRadius: rounded(20),

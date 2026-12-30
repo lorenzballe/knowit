@@ -45,7 +45,7 @@ class FeedCapCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
       child: Container(
         key: const ValueKey('explore-cap'),
-        padding: const EdgeInsets.fromLTRB(22, 22, 22, 14),
+        padding: margins(context, const EdgeInsets.fromLTRB(22, 22, 22, 14)),
         decoration: BoxDecoration(
           color: p.surfaceRaised,
           borderRadius: rounded(26),

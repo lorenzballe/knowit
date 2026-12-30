@@ -294,7 +294,10 @@ class _WhysState extends State<_Whys> {
             height: 160,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+              ),
               itemCount: deeper.length,
               separatorBuilder: (_, _) => const Gap.across(10),
               itemBuilder: (context, i) => ColourTile(
@@ -399,7 +402,10 @@ class _Join extends StatelessWidget {
           ),
           const Gap.across(10),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            ),
             decoration: BoxDecoration(
               color: ink.withValues(alpha: 0.1),
               borderRadius: rounded(99),
@@ -470,7 +476,7 @@ class _Step extends StatelessWidget {
   Widget build(BuildContext context) {
     final double type = bySize(size, s: 20, m: 24, l: 27);
     final Widget step = Container(
-      padding: const EdgeInsets.all(18),
+      padding: margins(context, const EdgeInsets.all(18)),
       decoration: BoxDecoration(
         color: face,
         borderRadius: rounded(22),
@@ -559,7 +565,7 @@ class _Bottom extends StatelessWidget {
     final l = context.l10n;
     final Palette p = context.p;
     return Container(
-      padding: const EdgeInsets.fromLTRB(18, 14, 14, 14),
+      padding: margins(context, const EdgeInsets.fromLTRB(18, 14, 14, 14)),
       decoration: BoxDecoration(
         color: p.ink.withValues(alpha: 0.06),
         borderRadius: rounded(20),
@@ -627,7 +633,7 @@ class _Hole extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.fromLTRB(10, 10, 14, 10),
+          padding: margins(context, const EdgeInsets.fromLTRB(10, 10, 14, 10)),
           decoration: BoxDecoration(
             color: p.ink.withValues(alpha: 0.05),
             borderRadius: rounded(16),

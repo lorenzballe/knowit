@@ -122,9 +122,9 @@ class _MoreLessControlState extends State<MoreLessControl> {
                   child: Center(
                     child: Container(
                       key: const ValueKey('more-less-said'),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 5,
+                      padding: margins(
+                        context,
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                       ),
                       decoration: BoxDecoration(
                         color: ink,

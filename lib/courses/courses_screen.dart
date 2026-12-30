@@ -25,15 +25,13 @@ import 'voice.dart';
 import 'voice_player_view.dart';
 
 void openCourses(BuildContext context, {String? subject}) {
-  Navigator.of(context).push(
-    MaterialPageRoute<void>(builder: (_) => CoursesScreen(subject: subject)),
-  );
+  Navigator.of(context)
+      .push(AstuteRoute<void>(builder: (_) => CoursesScreen(subject: subject)));
 }
 
 void openCourse(BuildContext context, Course course) {
-  Navigator.of(
-    context,
-  ).push(MaterialPageRoute<void>(builder: (_) => CourseScreen(course: course)));
+  Navigator.of(context)
+      .push(AstuteRoute<void>(builder: (_) => CourseScreen(course: course)));
 }
 
 IconData kindIcon(LessonKind k) => switch (k) {
@@ -177,9 +175,12 @@ class NoCourses extends StatelessWidget {
 
 /// Every subject as a glass tile under a large title: its mark, its name,
 /// and how many courses and lessons it holds, or, once begun, how far.
-class CoursesScreen extends StatefulWidget {
+class CoursesScreen extends StatefulWidget implements NamedScreen {
   const CoursesScreen({super.key, this.subject});
   final String? subject;
+
+  @override
+  String get screenName => 'courses';
 
   @override
   State<CoursesScreen> createState() => _CoursesScreenState();
@@ -228,7 +229,10 @@ class _CoursesScreenState extends State<CoursesScreen> {
           key: const ValueKey('courses-list'),
           slivers: [
             SliverPadding(
-              padding: EdgeInsets.fromLTRB(20, top + 2, 20, 18),
+              padding: margins(
+                context,
+                EdgeInsets.fromLTRB(20, top + 2, 20, 18),
+              ),
               sliver: SliverToBoxAdapter(
                 child: Pad(
                   // Under the title, where its words start.
@@ -246,11 +250,14 @@ class _CoursesScreenState extends State<CoursesScreen> {
             ),
             SliverPadding(
               // The last row clear of the home bar.
-              padding: EdgeInsets.fromLTRB(
-                12,
-                0,
-                12,
-                32 + MediaQuery.paddingOf(context).bottom,
+              padding: margins(
+                context,
+                EdgeInsets.fromLTRB(
+                  12,
+                  0,
+                  12,
+                  32 + MediaQuery.paddingOf(context).bottom,
+                ),
               ),
               sliver: SliverList.builder(
                 itemCount: shown.length,
@@ -323,7 +330,7 @@ class _SubjectTile extends StatelessWidget {
         key: ValueKey('paths-${subject.key}'),
         behavior: HitTestBehavior.opaque,
         onTap: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
+          AstuteRoute<void>(
             builder: (_) => SubjectCoursesScreen(subject: subject),
           ),
         ),
@@ -331,7 +338,10 @@ class _SubjectTile extends StatelessWidget {
           child: Pad(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Container(
-              padding: const EdgeInsets.symmetric(vertical: 14),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(vertical: 14),
+              ),
               decoration: BoxDecoration(
                 border: last
                     ? null
@@ -413,9 +423,12 @@ class _SubjectTile extends StatelessWidget {
 /// light from the very top (under the status bar), its mark faint in it,
 /// its name large, and each course a numbered card of its own, the one the
 /// reader is in the middle of lifted and offering to go on.
-class SubjectCoursesScreen extends StatelessWidget {
+class SubjectCoursesScreen extends StatelessWidget implements NamedScreen {
   const SubjectCoursesScreen({super.key, required this.subject});
   final MixSubject subject;
+
+  @override
+  String get screenName => 'subject courses';
 
   @override
   Widget build(BuildContext context) {
@@ -486,8 +499,9 @@ class SubjectCoursesScreen extends StatelessWidget {
     final String count = l.coursesCount(shown.length);
     return ListView(
       key: const ValueKey('subject-courses'),
-      padding: EdgeInsets.only(
-        bottom: 40 + MediaQuery.paddingOf(context).bottom,
+      padding: margins(
+        context,
+        EdgeInsets.only(bottom: 40 + MediaQuery.paddingOf(context).bottom),
       ),
       children: [
         DecoratedBox(
@@ -630,7 +644,7 @@ class _CourseCard extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
+          padding: margins(context, const EdgeInsets.fromLTRB(20, 18, 20, 20)),
           decoration: BoxDecoration(
             borderRadius: rounded(24),
             color: current ? lit : base,
@@ -719,7 +733,10 @@ class _CourseCard extends StatelessWidget {
                     const Gap.across(10),
                     Container(
                       key: ValueKey('course-continue-${course.id}'),
-                      padding: const EdgeInsets.fromLTRB(16, 9, 12, 9),
+                      padding: margins(
+                        context,
+                        const EdgeInsets.fromLTRB(16, 9, 12, 9),
+                      ),
                       decoration: BoxDecoration(
                         color: dark ? tone : legibleOn(hue, p.surfaceRaised),
                         borderRadius: rounded(999),
@@ -788,7 +805,7 @@ class CourseTile extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(12, 12, 14, 12),
+        padding: margins(context, const EdgeInsets.fromLTRB(12, 12, 14, 12)),
         decoration: _glass(context, radius: 20),
         child: Row(
           children: [
@@ -914,9 +931,12 @@ class _Bar extends StatelessWidget {
 
 /// A course's own page: its cover, what it gives, its lessons, and the way
 /// on.
-class CourseScreen extends StatelessWidget {
+class CourseScreen extends StatelessWidget implements NamedScreen {
   const CourseScreen({super.key, required this.course});
   final Course course;
+
+  @override
+  String get screenName => 'course';
 
   @override
   Widget build(BuildContext context) => ScreenView(
@@ -976,7 +996,7 @@ class CourseScreen extends StatelessWidget {
   }
 }
 
-class LessonScreen extends StatelessWidget {
+class LessonScreen extends StatelessWidget implements NamedScreen {
   const LessonScreen({super.key, required this.course, required this.lesson});
   final Course course;
   final Lesson lesson;
@@ -996,12 +1016,15 @@ class LessonScreen extends StatelessWidget {
       nav.pop();
     } else {
       nav.pushReplacement(
-        MaterialPageRoute<void>(
+        AstuteRoute<void>(
           builder: (_) => LessonScreen(course: course, lesson: next),
         ),
       );
     }
   }
+
+  @override
+  String get screenName => 'lesson';
 
   @override
   Widget build(BuildContext context) {
@@ -1015,7 +1038,10 @@ class LessonScreen extends StatelessWidget {
           Expanded(
             child: ListView(
               key: const ValueKey('lesson-body'),
-              padding: EdgeInsets.fromLTRB(20, top + 4, 20, 24),
+              padding: margins(
+                context,
+                EdgeInsets.fromLTRB(20, top + 4, 20, 24),
+              ),
               children: [
                 _Bar(share: n / all.length, color: course.color),
                 const Gap(20),
@@ -1149,7 +1175,10 @@ class ListenButton extends StatelessWidget {
             key: ValueKey('listen-$id'),
             onTap: () => v.toggle(id, text, title: title),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+              ),
               decoration: BoxDecoration(
                 color: color.withValues(alpha: 0.16),
                 borderRadius: rounded(22),
@@ -1198,7 +1227,7 @@ class LessonAudio extends StatelessWidget {
         final bool on = mine && v.playing;
         final double share = mine ? v.progress : 0;
         return Container(
-          padding: const EdgeInsets.fromLTRB(18, 20, 18, 14),
+          padding: margins(context, const EdgeInsets.fromLTRB(18, 20, 18, 14)),
           decoration: BoxDecoration(
             color: p.surfaceRaised,
             borderRadius: rounded(22),

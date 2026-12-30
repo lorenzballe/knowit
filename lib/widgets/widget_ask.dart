@@ -53,13 +53,16 @@ Future<bool> offerWidget(BuildContext context, AppState app) async {
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     barrierColor: const Color(0x8C141416),
-    builder: (_) => WidgetAsk(
-      card: card,
-      hard: card != null && app.hardOnWidget(card),
-      canPin: canPin,
-      apple: apple,
-      streak: math.max(1, app.liveStreak),
-      read: _lastDays(app),
+    builder: dressed(
+      'sheet widget offer',
+      (_) => WidgetAsk(
+        card: card,
+        hard: card != null && app.hardOnWidget(card),
+        canPin: canPin,
+        apple: apple,
+        streak: math.max(1, app.liveStreak),
+        read: _lastDays(app),
+      ),
     ),
   );
   bool pinned = false;
@@ -163,7 +166,7 @@ class WidgetAsk extends StatelessWidget {
         borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
       ),
       clipBehavior: Clip.antiAlias,
-      padding: EdgeInsets.fromLTRB(22, 14, 22, foot),
+      padding: margins(context, EdgeInsets.fromLTRB(22, 14, 22, foot)),
       child: GiveColumn(
         height: room,
         least: math.min(116, kPhone.value.toDouble()),
@@ -417,7 +420,7 @@ class _WidgetPreview extends StatelessWidget {
   Widget _phoneOf(BuildContext context, Color glow) => Container(
     width: _phone,
     height: 600,
-    padding: const EdgeInsets.all(2.5),
+    padding: margins(context, const EdgeInsets.all(2.5)),
     // The metal's edge, then the glass, then the screen.
     decoration: BoxDecoration(
       borderRadius: rounded(50),
@@ -434,7 +437,7 @@ class _WidgetPreview extends StatelessWidget {
       ),
     ),
     child: Container(
-      padding: const EdgeInsets.all(6),
+      padding: margins(context, const EdgeInsets.all(6)),
       decoration: BoxDecoration(
         color: Colors.black,
         borderRadius: rounded(47.5),

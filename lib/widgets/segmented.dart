@@ -53,7 +53,7 @@ class AppSegmented extends StatelessWidget {
     final double inner = outer - _pad;
     return Container(
       height: height,
-      padding: const EdgeInsets.all(_pad),
+      padding: margins(context, const EdgeInsets.all(_pad)),
       decoration: BoxDecoration(
         color: p.ink.withValues(alpha: dark ? 0.08 : 0.055),
         borderRadius: rounded(outer),

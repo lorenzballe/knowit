@@ -138,7 +138,7 @@ class SearchStart extends StatelessWidget {
     final bool bySkill = skills.isNotEmpty && onSkill != null;
     return ListView(
       key: const ValueKey('search-start'),
-      padding: const EdgeInsets.fromLTRB(20, 6, 20, 120),
+      padding: margins(context, const EdgeInsets.fromLTRB(20, 6, 20, 120)),
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       children: [
         if (nothing case final String said)

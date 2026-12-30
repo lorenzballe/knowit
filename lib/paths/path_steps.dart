@@ -224,7 +224,7 @@ Future<void> openStep(
       Future<void> play() async {
         reader.follow(path);
         await Navigator.of(context).push(
-          MaterialPageRoute<void>(
+          AstuteRoute<void>(
             builder: (_) =>
                 ActScreen(app: app, path: path, step: step, home: atHome),
           ),
@@ -250,7 +250,7 @@ Future<void> openStep(
         step.path.part,
       );
       await Navigator.of(context).push(
-        MaterialPageRoute<void>(
+        AstuteRoute<void>(
           builder: (context) => DeckViewerScreen(
             app: app,
             deck: deck,
@@ -303,7 +303,7 @@ Future<void> _ask(
   );
   final Map<String, bool> said = {};
   return Navigator.of(context).push(
-    MaterialPageRoute<void>(
+    AstuteRoute<void>(
       builder: (context) => DeckViewerScreen(
         app: app,
         deck: asked,
@@ -327,7 +327,7 @@ Future<void> _ask(
             'is_plus': app.isPlus,
           });
           Navigator.of(context).pushReplacement(
-            MaterialPageRoute<void>(
+            AstuteRoute<void>(
               builder: (_) => PathCheckEnd(
                 app: app,
                 path: path,
@@ -449,7 +449,7 @@ class _PathStepEndState extends State<PathStepEnd> {
           color: look.colour,
           borderRadius: rounded(34),
         ),
-        padding: const EdgeInsets.fromLTRB(28, 28, 28, 16),
+        padding: margins(context, const EdgeInsets.fromLTRB(28, 28, 28, 16)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -689,7 +689,7 @@ class _Quiet extends StatelessWidget {
 
 /// A chapter's questions, answered: how many were right, which, and the way
 /// on.
-class PathCheckEnd extends StatelessWidget {
+class PathCheckEnd extends StatelessWidget implements NamedScreen {
   const PathCheckEnd({
     super.key,
     required this.app,
@@ -710,6 +710,9 @@ class PathCheckEnd extends StatelessWidget {
   /// The questions, in order, and whether each was right.
   final List<Pill> asked;
   final List<bool> right;
+
+  @override
+  String get screenName => 'path check done';
 
   @override
   Widget build(BuildContext context) {
@@ -990,7 +993,7 @@ class _Answered extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
+          AstuteRoute<void>(
             builder: (context) => DeckViewerScreen(
               app: app,
               deck: [pill],
@@ -1000,7 +1003,7 @@ class _Answered extends StatelessWidget {
           ),
         ),
         child: Container(
-          padding: EdgeInsets.symmetric(vertical: room),
+          padding: margins(context, EdgeInsets.symmetric(vertical: room)),
           decoration: BoxDecoration(
             border: last
                 ? null

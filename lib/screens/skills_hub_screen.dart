@@ -160,7 +160,7 @@ List<BoxShadow> cardShadow(Palette p) => p.isDark
 /// what it trains — each move a tile with a question of its own — a book and
 /// a course to go deeper, and all its cards last. Where each part stands,
 /// and how much it shows, is the server's to change.
-class SkillScreen extends StatefulWidget {
+class SkillScreen extends StatefulWidget implements NamedScreen {
   const SkillScreen({
     super.key,
     required this.app,
@@ -238,7 +238,7 @@ class SkillScreen extends StatefulWidget {
     HapticFeedback.selectionClick();
     Analytics.capture('skill page opened', {'skill': skill.name, 'from': from});
     return Navigator.of(context).push(
-      MaterialPageRoute<void>(
+      AstuteRoute<void>(
         builder: (_) => SkillScreen(
           app: app,
           skill: skill,
@@ -354,6 +354,9 @@ class SkillScreen extends StatefulWidget {
     min: 0,
     max: 9,
   );
+
+  @override
+  String get screenName => 'skill';
 
   @override
   State<SkillScreen> createState() => _SkillScreenState();
@@ -474,7 +477,7 @@ class _SkillScreenState extends State<SkillScreen> {
   }
 
   void _push(Widget page) =>
-      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+      Navigator.of(context).push(AstuteRoute<void>(builder: (_) => page));
 
   void _train(List<Pill> deck, int at) {
     Analytics.capture('skill trained', {'skill': skill.name});
@@ -881,7 +884,7 @@ class _SkillScreenState extends State<SkillScreen> {
 
   Widget _shelf(List<Widget> all) => SingleChildScrollView(
     scrollDirection: Axis.horizontal,
-    padding: const EdgeInsets.symmetric(horizontal: 20),
+    padding: margins(context, const EdgeInsets.symmetric(horizontal: 20)),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1023,7 +1026,10 @@ class _SkillScreenState extends State<SkillScreen> {
                     ),
                   ),
                   ListView(
-                    padding: EdgeInsets.fromLTRB(0, 0, 0, safe.bottom + 40),
+                    padding: margins(
+                      context,
+                      EdgeInsets.fromLTRB(0, 0, 0, safe.bottom + 40),
+                    ),
                     children: _inset([
                       if (head)
                         _Bleed(
@@ -1183,7 +1189,10 @@ class _SkillHead extends StatelessWidget {
         Container(
           key: const ValueKey('skill-head'),
           width: double.infinity,
-          padding: EdgeInsets.fromLTRB(20, top + 14, 20, flat ? 24 : 0),
+          padding: margins(
+            context,
+            EdgeInsets.fromLTRB(20, top + 14, 20, flat ? 24 : 0),
+          ),
           decoration: BoxDecoration(
             color: ground,
             borderRadius: const BorderRadius.vertical(
@@ -1333,7 +1342,10 @@ class _PageDoor extends StatelessWidget {
         onTap: onTap,
         child: Container(
           constraints: const BoxConstraints(minHeight: 92),
-          padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 16, 16),
+          padding: margins(
+            context,
+            const EdgeInsetsDirectional.fromSTEB(20, 16, 16, 16),
+          ),
           decoration: BoxDecoration(
             color: p.ink.withValues(alpha: 0.08),
             borderRadius: rounded(26),
@@ -2159,7 +2171,7 @@ class SkillTile extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.all(16),
+          padding: margins(context, const EdgeInsets.all(16)),
           decoration: BoxDecoration(
             color: lined ? null : flat,
             gradient: lined ? skillLight(skill) : null,

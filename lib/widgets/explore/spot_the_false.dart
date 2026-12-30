@@ -109,7 +109,7 @@ class _SpotTheFalseBlockState extends State<SpotTheFalseBlock> {
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Container(
         key: const ValueKey('mix-spot-false'),
-        padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
+        padding: margins(context, const EdgeInsets.fromLTRB(16, 18, 16, 16)),
         decoration: BoxDecoration(
           color: ink.withValues(alpha: 0.06),
           borderRadius: rounded(24),
@@ -241,7 +241,7 @@ class _SpotTheFalseBlockState extends State<SpotTheFalseBlock> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 220),
           curve: Curves.easeOutCubic,
-          padding: const EdgeInsets.fromLTRB(8, 9, 10, 10),
+          padding: margins(context, const EdgeInsets.fromLTRB(8, 9, 10, 10)),
           decoration: BoxDecoration(
             color: chosen || mine
                 ? ink.withValues(alpha: 0.06)

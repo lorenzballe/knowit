@@ -463,7 +463,10 @@ class _PlainFeatures extends StatelessWidget {
     }
     return Container(
       key: ValueKey('paywall-feature-${f.glyph.name}'),
-      padding: const EdgeInsetsDirectional.only(start: 13, top: 1, bottom: 1),
+      padding: margins(
+        context,
+        const EdgeInsetsDirectional.only(start: 13, top: 1, bottom: 1),
+      ),
       decoration: BoxDecoration(
         border: BorderDirectional(start: BorderSide(color: hue, width: 2)),
       ),
@@ -923,11 +926,14 @@ class _PlansSheetState extends State<_PlansSheet> {
                           ],
                         ),
                         child: SingleChildScrollView(
-                          padding: EdgeInsets.fromLTRB(
-                            22,
-                            10,
-                            22,
-                            homeBar > 0 ? homeBar : 16,
+                          padding: margins(
+                            context,
+                            EdgeInsets.fromLTRB(
+                              22,
+                              10,
+                              22,
+                              homeBar > 0 ? homeBar : 16,
+                            ),
                           ),
                           child: Column(
                             mainAxisSize: MainAxisSize.min,

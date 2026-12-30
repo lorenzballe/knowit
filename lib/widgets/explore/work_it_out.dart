@@ -176,7 +176,7 @@ class WorkWallet extends StatelessWidget {
       builder: (context, _) => Container(
         key: const ValueKey('work-wallet'),
         height: 26,
-        padding: const EdgeInsets.fromLTRB(7, 0, 10, 0),
+        padding: margins(context, const EdgeInsets.fromLTRB(7, 0, 10, 0)),
         decoration: BoxDecoration(
           color: context.p.inverse,
           borderRadius: rounded(99),
@@ -248,7 +248,10 @@ class _Head extends StatelessWidget {
           constraints: const BoxConstraints(maxWidth: 196),
           child: Container(
             key: ValueKey('work-game-${pill.id}'),
-            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+            ),
             decoration: BoxDecoration(
               color: pill.ink,
               borderRadius: rounded(6),
@@ -299,7 +302,7 @@ class _Frame extends StatelessWidget {
       child: Container(
         width: kWorkCardWidth,
         height: kWorkCardHeight,
-        padding: const EdgeInsets.all(18),
+        padding: margins(context, const EdgeInsets.all(18)),
         decoration: cardFace(context, pill.color, radius: 22),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1326,7 +1329,7 @@ class _StakeCard extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 220),
           height: 46,
-          padding: const EdgeInsets.symmetric(horizontal: 6),
+          padding: margins(context, const EdgeInsets.symmetric(horizontal: 6)),
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: on ? p.ink : (done ? p.ink.withValues(alpha: 0) : fillOn(p)),

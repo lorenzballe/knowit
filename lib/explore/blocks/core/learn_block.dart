@@ -439,7 +439,7 @@ class LearnRow extends StatelessWidget {
     if (height == null) {
       return SingleChildScrollView(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: margins(context, const EdgeInsets.symmetric(horizontal: 20)),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -455,7 +455,7 @@ class LearnRow extends StatelessWidget {
       height: height,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: margins(context, const EdgeInsets.symmetric(horizontal: 20)),
         itemCount: count,
         separatorBuilder: (_, _) => SizedBox(width: gap),
         itemBuilder: builder,
@@ -554,7 +554,10 @@ class GlassChip extends StatelessWidget {
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
+          padding: margins(
+            context,
+            const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
+          ),
           decoration: BoxDecoration(
             borderRadius: rounded(99),
             gradient: LinearGradient(
@@ -897,7 +900,7 @@ class LearnBookCard extends StatelessWidget {
 /// all" opens where there is no course to go to.
 void openMiniCourses(BuildContext context, AppState app, {String? subject}) {
   Navigator.of(context).push(
-    MaterialPageRoute<void>(
+    AstuteRoute<void>(
       builder: (_) => MiniCoursesScreen(app: app, subject: subject),
     ),
   );
@@ -907,11 +910,14 @@ void openMiniCourses(BuildContext context, AppState app, {String? subject}) {
 /// the courses under them, wide, one to a row (two on a tablet). Where the
 /// wide ones are off, or themes stand with the courses ([kCourseDecks]),
 /// their covers two across, as they were.
-class MiniCoursesScreen extends StatefulWidget {
+class MiniCoursesScreen extends StatefulWidget implements NamedScreen {
   const MiniCoursesScreen({super.key, required this.app, this.subject});
 
   final AppState app;
   final String? subject;
+
+  @override
+  String get screenName => 'mini courses';
 
   @override
   State<MiniCoursesScreen> createState() => _MiniCoursesScreenState();
@@ -1006,11 +1012,14 @@ class _MiniCoursesScreenState extends State<MiniCoursesScreen> {
                 ),
                 builder: (context, top) => ListView.builder(
                   key: const ValueKey('mini-courses-all'),
-                  padding: EdgeInsets.fromLTRB(
-                    side,
-                    top + 14,
-                    side,
-                    MediaQuery.paddingOf(context).bottom + 24,
+                  padding: margins(
+                    context,
+                    EdgeInsets.fromLTRB(
+                      side,
+                      top + 14,
+                      side,
+                      MediaQuery.paddingOf(context).bottom + 24,
+                    ),
                   ),
                   itemCount: rows + head.length,
                   itemBuilder: (context, at) {

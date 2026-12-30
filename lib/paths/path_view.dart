@@ -257,7 +257,10 @@ class _NextStep extends StatelessWidget {
         onTap: onTap,
         child: Container(
           constraints: const BoxConstraints(minHeight: 84),
-          padding: const EdgeInsetsDirectional.fromSTEB(20, 14, 16, 15),
+          padding: margins(
+            context,
+            const EdgeInsetsDirectional.fromSTEB(20, 14, 16, 15),
+          ),
           decoration: BoxDecoration(
             color: look.colour,
             borderRadius: rounded(20),

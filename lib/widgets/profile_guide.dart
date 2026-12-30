@@ -443,7 +443,10 @@ class _GuideBannerState extends State<GuideBanner>
             borderRadius: rounded(18),
             onTap: _hide,
             child: Container(
-              padding: const EdgeInsets.fromLTRB(16, 12, 10, 12),
+              padding: margins(
+                context,
+                const EdgeInsets.fromLTRB(16, 12, 10, 12),
+              ),
               decoration: BoxDecoration(
                 color: context.p.inverse,
                 borderRadius: rounded(18),

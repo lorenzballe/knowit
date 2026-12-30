@@ -498,7 +498,10 @@ class _SixtyPlayState extends State<_SixtyPlay> with TickerProviderStateMixin {
             scale: 0.85 + 0.15 * pop,
             child: Container(
               key: ValueKey('sixty-told-${v ? 'right' : 'wrong'}'),
-              padding: const EdgeInsets.fromLTRB(12, 8, 16, 8),
+              padding: margins(
+                context,
+                const EdgeInsets.fromLTRB(12, 8, 16, 8),
+              ),
               decoration: BoxDecoration(
                 color: colour,
                 borderRadius: rounded(99),

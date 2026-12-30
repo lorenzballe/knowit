@@ -605,7 +605,7 @@ class ExploreScreenState extends State<ExploreScreen>
       'block': section.block,
     });
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
+      AstuteRoute<void>(
         builder: (_) => ExploreSectionPage(host: this, section: section),
       ),
     );
@@ -791,12 +791,15 @@ class ExploreScreenState extends State<ExploreScreen>
           ),
         SliverPadding(
           // The foot also clears the small player while a book plays.
-          padding: EdgeInsets.only(
-            bottom:
-                30 +
-                (barGlass ? MediaQuery.paddingOf(context).bottom : 0) +
-                bookPlayerRoom(context) +
-                resumeDockRoom(context, widget.app),
+          padding: margins(
+            context,
+            EdgeInsets.only(
+              bottom:
+                  30 +
+                  (barGlass ? MediaQuery.paddingOf(context).bottom : 0) +
+                  bookPlayerRoom(context) +
+                  resumeDockRoom(context, widget.app),
+            ),
           ),
           sliver: ExploreSliver(host: this, slots: slots, moves: true),
         ),
@@ -883,7 +886,7 @@ class ExploreScreenState extends State<ExploreScreen>
   /// the finished day.
   void _openDue(List<Pill> shelf, Pill pill) {
     Navigator.of(context).push(
-      MaterialPageRoute(
+      AstuteRoute(
         builder: (_) => DeckViewerScreen(
           app: widget.app,
           deck: shelf,
@@ -944,7 +947,7 @@ class ExploreScreenState extends State<ExploreScreen>
     final int over = firsts.length, head = over + 1;
     return ListView.builder(
       key: const ValueKey('search-found'),
-      padding: const EdgeInsets.fromLTRB(20, 4, 20, 120),
+      padding: margins(context, const EdgeInsets.fromLTRB(20, 4, 20, 120)),
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       itemCount: head + rows.length,
       itemBuilder: (context, i) {
@@ -1133,7 +1136,7 @@ class ExploreScreenState extends State<ExploreScreen>
     );
     return ListView(
       key: ValueKey('search-kind-list-${kind.name}'),
-      padding: const EdgeInsets.fromLTRB(20, 2, 20, 120),
+      padding: margins(context, const EdgeInsets.fromLTRB(20, 2, 20, 120)),
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       children: [
         Row(
@@ -1198,7 +1201,7 @@ class ExploreScreenState extends State<ExploreScreen>
             onSave: () => app.toggleSaved(pill.id),
             onShare: () => showShareSheet(context, pill),
             onOpenCard: () => Navigator.of(context).pushReplacement(
-              MaterialPageRoute<void>(
+              AstuteRoute<void>(
                 builder: (_) => DeckViewerScreen(
                   app: app,
                   deck: [pill],
@@ -1339,7 +1342,10 @@ class _Head extends StatelessWidget {
         Expanded(
           child: Container(
             height: 38,
-            padding: const EdgeInsets.symmetric(horizontal: 13),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 13),
+            ),
             decoration: BoxDecoration(
               color: context.p.ink.withValues(alpha: 0.07),
               borderRadius: rounded(19),
@@ -1535,7 +1541,7 @@ class _SubjectRowState extends State<_SubjectRow> {
       child: SingleChildScrollView(
         key: const ValueKey('explore-chips'),
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: margins(context, const EdgeInsets.symmetric(horizontal: 20)),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -1621,7 +1627,10 @@ class _Chip extends StatelessWidget {
               duration: const Duration(milliseconds: 250),
               height: 36,
               constraints: const BoxConstraints(minWidth: 44),
-              padding: const EdgeInsets.symmetric(horizontal: 13),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 13),
+              ),
               decoration: BoxDecoration(
                 color: on ? colour : p.ink.withValues(alpha: 0.06),
                 borderRadius: rounded(12),

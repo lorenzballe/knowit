@@ -101,9 +101,12 @@ class _StoryCoverState extends State<StoryCover> {
                         children: [
                           // The kind, as a filled chip: no outline.
                           Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 5,
+                            padding: margins(
+                              context,
+                              const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 5,
+                              ),
                             ),
                             decoration: BoxDecoration(
                               color: ink,

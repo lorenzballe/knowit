@@ -133,7 +133,7 @@ Future<String?> showReminderAsk(BuildContext context, AppState app) {
     useSafeArea: true,
     backgroundColor: Colors.transparent,
     barrierColor: const Color(0x8C141416),
-    builder: (_) => ReminderAsk(app: app),
+    builder: dressed('sheet reminder ask', (_) => ReminderAsk(app: app)),
   );
 }
 
@@ -267,9 +267,12 @@ class _ReminderAskState extends State<ReminderAsk> {
         color: p.surface,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
       ),
-      padding: EdgeInsets.only(
-        top: 12,
-        bottom: MediaQuery.paddingOf(context).bottom + 14,
+      padding: margins(
+        context,
+        EdgeInsets.only(
+          top: 12,
+          bottom: MediaQuery.paddingOf(context).bottom + 14,
+        ),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -295,7 +298,10 @@ class _ReminderAskState extends State<ReminderAsk> {
                 SingleChildScrollView(
                   // The sides inside the scrolling, so that the light under
                   // the ground and under a tile is not cut at the gutter.
-                  padding: const EdgeInsets.fromLTRB(18, 4, 18, 20),
+                  padding: margins(
+                    context,
+                    const EdgeInsets.fromLTRB(18, 4, 18, 20),
+                  ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -448,7 +454,7 @@ class ReminderPreview extends StatelessWidget {
           key: const ValueKey('reminder-preview'),
           duration: _turn,
           curve: Curves.easeOutCubic,
-          padding: const EdgeInsets.fromLTRB(12, 15, 12, 12),
+          padding: margins(context, const EdgeInsets.fromLTRB(12, 15, 12, 12)),
           decoration: BoxDecoration(
             borderRadius: rounded(28),
             gradient: LinearGradient(
@@ -533,7 +539,7 @@ class _AppleNotification extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(12, 11, 14, 12),
+      padding: margins(context, const EdgeInsets.fromLTRB(12, 11, 14, 12)),
       decoration: BoxDecoration(
         borderRadius: rounded(20),
         // Glass: the ground shows through, faintly, under a milk that is
@@ -593,7 +599,7 @@ class _AndroidNotification extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(14, 13, 16, 14),
+      padding: margins(context, const EdgeInsets.fromLTRB(14, 13, 16, 14)),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.95),
         borderRadius: rounded(24),
@@ -1009,7 +1015,7 @@ class ReminderTile extends StatelessWidget {
         onTap: c.onTap,
         child: AnimatedContainer(
           duration: _turn,
-          padding: EdgeInsets.all(inset - edge),
+          padding: margins(context, EdgeInsets.all(inset - edge)),
           decoration: BoxDecoration(
             color: p.surfaceRaised,
             borderRadius: rounded(20),

@@ -32,7 +32,7 @@ Future<bool> showFirstOfferIfDue(BuildContext context, AppState app) async {
       final NavigatorState nav = Navigator.of(context, rootNavigator: true);
       unawaited(
         nav.push(
-          MaterialPageRoute<void>(
+          AstuteRoute<void>(
             fullscreenDialog: true,
             builder: (c) =>
                 GiftScreen(app: app, onDone: () => Navigator.of(c).maybePop()),
@@ -82,7 +82,7 @@ String _firstUp(BuildContext context, String text) => text.isEmpty
 /// The page: "Your first days" ("Your first week" where the server brings it
 /// on the seventh) or "Your first month", the reader's numbers, the year's
 /// free days, "Start the free trial" and "Not now".
-class FirstOfferScreen extends StatefulWidget {
+class FirstOfferScreen extends StatefulWidget implements NamedScreen {
   const FirstOfferScreen({
     super.key,
     required this.app,
@@ -108,7 +108,7 @@ class FirstOfferScreen extends StatefulWidget {
     AppState app,
     FirstOffer which, {
     bool preview = false,
-  }) => PageRouteBuilder<void>(
+  }) => AstuteRouteBuilder<void>(
     fullscreenDialog: true,
     transitionDuration: const Duration(milliseconds: 600),
     reverseTransitionDuration: const Duration(milliseconds: 280),
@@ -130,6 +130,9 @@ class FirstOfferScreen extends StatefulWidget {
             child: child,
           ),
   );
+
+  @override
+  String get screenName => 'first offer';
 
   @override
   State<FirstOfferScreen> createState() => _FirstOfferScreenState();

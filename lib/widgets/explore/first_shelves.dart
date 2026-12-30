@@ -391,7 +391,10 @@ class WindowSwitch extends StatelessWidget {
                 curve: Curves.easeOutCubic,
                 height: 24,
                 constraints: const BoxConstraints(minWidth: 44),
-                padding: const EdgeInsets.symmetric(horizontal: 10),
+                padding: margins(
+                  context,
+                  const EdgeInsets.symmetric(horizontal: 10),
+                ),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: on
@@ -510,7 +513,7 @@ class TopRow extends StatelessWidget {
                 4,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.fromLTRB(20, 2, 20, 2),
+        padding: margins(context, const EdgeInsets.fromLTRB(20, 2, 20, 2)),
         itemCount: pills.length,
         // With no number between them the cards keep the gap of every other
         // row of cards: this and the ring on each side make ten.
@@ -566,7 +569,7 @@ class TopPlace extends StatelessWidget {
   Widget build(BuildContext context) {
     final int? rank = this.rank;
     final Widget ringed = Container(
-      padding: const EdgeInsets.all(_ring),
+      padding: margins(context, const EdgeInsets.all(_ring)),
       decoration: BoxDecoration(
         color: context.p.surface,
         borderRadius: rounded(radius + _ring),
@@ -698,7 +701,7 @@ class TopPlaced extends StatelessWidget {
         rank: rank,
         width: poster ?? TopPlace._card,
         card: Container(
-          padding: const EdgeInsets.fromLTRB(14, 14, 14, 13),
+          padding: margins(context, const EdgeInsets.fromLTRB(14, 14, 14, 13)),
           decoration: cardFace(context, pill.color, radius: 19),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

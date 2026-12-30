@@ -215,7 +215,10 @@ class _SortPlayState extends State<SortPlay> with TickerProviderStateMixin {
           onTap: () => _say(side),
           child: Container(
             height: 60,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 16),
+            ),
             decoration: ShapeDecoration(
               color: Color.lerp(p.surface, p.ink, lit),
               shape: StadiumBorder(
@@ -494,11 +497,14 @@ class _Card extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool low = MediaQuery.sizeOf(context).height < 640;
     return Container(
-      padding: EdgeInsets.fromLTRB(
-        low ? 18 : 24,
-        low ? 18 : 24,
-        low ? 18 : 24,
-        low ? 16 : 22,
+      padding: margins(
+        context,
+        EdgeInsets.fromLTRB(
+          low ? 18 : 24,
+          low ? 18 : 24,
+          low ? 18 : 24,
+          low ? 16 : 22,
+        ),
       ),
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(

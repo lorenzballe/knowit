@@ -141,7 +141,7 @@ class DayPanel extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.fromLTRB(16, 15, 16, 14),
+          padding: margins(context, const EdgeInsets.fromLTRB(16, 15, 16, 14)),
           decoration: BoxDecoration(
             color: context.p.surfaceRaised,
             borderRadius: rounded(22),
@@ -181,7 +181,10 @@ class DayPanel extends StatelessWidget {
                     Container(
                       key: const ValueKey('your-day-see-again'),
                       height: 28,
-                      padding: const EdgeInsets.fromLTRB(8, 0, 11, 0),
+                      padding: margins(
+                        context,
+                        const EdgeInsets.fromLTRB(8, 0, 11, 0),
+                      ),
                       decoration: BoxDecoration(
                         color: ink.withValues(alpha: 0.08),
                         borderRadius: rounded(999),
@@ -343,7 +346,7 @@ class StreakChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       constraints: BoxConstraints(minHeight: height),
-      padding: const EdgeInsets.fromLTRB(8, 4, 11, 4),
+      padding: margins(context, const EdgeInsets.fromLTRB(8, 4, 11, 4)),
       decoration: BoxDecoration(
         color: context.p.ink.withValues(alpha: 0.07),
         borderRadius: rounded(999),

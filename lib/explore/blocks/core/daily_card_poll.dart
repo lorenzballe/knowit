@@ -502,7 +502,7 @@ class _PollCardState extends State<PollCard>
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(color: ground, borderRadius: rounded(28)),
-      padding: const EdgeInsets.all(kDailyPad),
+      padding: margins(context, const EdgeInsets.all(kDailyPad)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -690,7 +690,10 @@ class _PollCardState extends State<PollCard>
         onTap: widget.onOpen,
         child: Container(
           constraints: const BoxConstraints(minHeight: 104),
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+          padding: margins(
+            context,
+            const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+          ),
           decoration: BoxDecoration(color: ground, borderRadius: rounded(28)),
           child: Row(
             children: [
@@ -845,7 +848,7 @@ class _PollCardState extends State<PollCard>
       onTap: _ask,
       child: Container(
         height: 44,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: margins(context, const EdgeInsets.symmetric(horizontal: 16)),
         decoration: BoxDecoration(
           color: ink.withValues(alpha: .16),
           borderRadius: rounded(22),

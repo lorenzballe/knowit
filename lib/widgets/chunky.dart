@@ -104,7 +104,10 @@ class _ChunkyButtonState extends State<ChunkyButton> {
             alignment: Alignment.center,
             // Room at the ends, so a label shrunk to fit still stops short
             // of the round ends instead of running into them.
-            padding: const EdgeInsets.symmetric(horizontal: 22),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 22),
+            ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -218,13 +221,19 @@ class _ChunkyOptionState extends State<ChunkyOption> {
           duration: const Duration(milliseconds: 70),
           margin: const EdgeInsets.only(bottom: 11),
           decoration: BoxDecoration(color: line, borderRadius: rounded(15)),
-          padding: EdgeInsets.only(
-            top: pressed ? kChunkDepth : 0,
-            bottom: pressed ? 0 : kChunkDepth,
+          padding: margins(
+            context,
+            EdgeInsets.only(
+              top: pressed ? kChunkDepth : 0,
+              bottom: pressed ? 0 : kChunkDepth,
+            ),
           ),
           child: Container(
             width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+            ),
             decoration: BoxDecoration(
               color: face,
               borderRadius: rounded(15),

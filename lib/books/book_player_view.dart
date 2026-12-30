@@ -106,7 +106,10 @@ Future<void> showBookPlayer(
   isScrollControlled: true,
   backgroundColor: Colors.transparent,
   barrierColor: Colors.black.withValues(alpha: 0.55),
-  builder: (_) => BookPlayerSheet(app: app, player: player),
+  builder: dressed(
+    'sheet book player',
+    (_) => BookPlayerSheet(app: app, player: player),
+  ),
 );
 
 /// The paywall, from the player: with Astute+ taken there, the rest of the
@@ -359,7 +362,10 @@ class _Body extends StatelessWidget {
     final double cover = (mq.size.width * 0.5).clamp(120.0, 220.0);
     final bool short = mq.size.height < 700;
     return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(24, 7, 24, mq.padding.bottom + 12),
+      padding: margins(
+        context,
+        EdgeInsets.fromLTRB(24, 7, 24, mq.padding.bottom + 12),
+      ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -718,7 +724,7 @@ class _PartRow extends StatelessWidget {
         child: Container(
           key: ValueKey('book-part-$k-lit'),
           margin: const EdgeInsets.only(bottom: 6),
-          padding: const EdgeInsets.fromLTRB(14, 12, 14, 13),
+          padding: margins(context, const EdgeInsets.fromLTRB(14, 12, 14, 13)),
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.10),
             borderRadius: rounded(18),
@@ -1013,7 +1019,7 @@ class _Tools extends StatelessWidget {
       onTap: onTap,
       child: Container(
         constraints: const BoxConstraints(minHeight: 40),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
+        padding: margins(context, const EdgeInsets.symmetric(horizontal: 12)),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -1088,7 +1094,7 @@ class _Offer extends StatelessWidget {
     final l = context.l10n;
     return Container(
       key: const ValueKey('book-player-offer'),
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+      padding: margins(context, const EdgeInsets.fromLTRB(18, 16, 18, 16)),
       decoration: BoxDecoration(
         color: p.surfaceRaised,
         borderRadius: rounded(22),
@@ -1179,7 +1185,10 @@ class _Said extends StatelessWidget {
                 onTap: () => onAction(),
                 child: Container(
                   height: 36,
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  padding: margins(
+                    context,
+                    const EdgeInsets.symmetric(horizontal: 16),
+                  ),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: ink.withValues(alpha: 0.08),

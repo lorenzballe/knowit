@@ -405,7 +405,7 @@ class PathsBlock extends ExploreBlock with SectionLayout {
         height: _PathTile.height,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: margins(context, const EdgeInsets.symmetric(horizontal: 20)),
           itemCount: paths.length,
           separatorBuilder: (_, _) => const Gap.across(10),
           itemBuilder: (context, i) => _PathTile(
@@ -441,7 +441,7 @@ Future<void> openPath(
     ..followPath(path.topicKey);
   final bool whole = app.isPlus;
   return Navigator.of(context).push(
-    MaterialPageRoute(
+    AstuteRoute(
       builder: (_) => DeckViewerScreen(
         app: app,
         deck: whole ? path.cards : path.cards.take(kPathFree).toList(),
@@ -499,7 +499,7 @@ class PathMore extends StatelessWidget {
         color: shade ?? style.color,
         borderRadius: rounded(34),
       ),
-      padding: const EdgeInsets.fromLTRB(28, 28, 28, 22),
+      padding: margins(context, const EdgeInsets.fromLTRB(28, 28, 28, 22)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -700,7 +700,7 @@ class _PathTile extends StatelessWidget {
         child: Container(
           width: width,
           height: height,
-          padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+          padding: margins(context, const EdgeInsets.fromLTRB(14, 14, 14, 14)),
           decoration: BoxDecoration(
             color: style.color,
             borderRadius: rounded(22),
@@ -714,9 +714,9 @@ class _PathTile extends StatelessWidget {
                   const Spacer(),
                   if (locked) ...[
                     Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 7,
-                        vertical: 3,
+                      padding: margins(
+                        context,
+                        const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
                       ),
                       decoration: BoxDecoration(
                         color: ink.withValues(alpha: 0.12),

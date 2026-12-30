@@ -1477,7 +1477,7 @@ class _Pill extends StatelessWidget {
           duration: const Duration(milliseconds: 160),
           child: Container(
             height: 44,
-            padding: const EdgeInsets.fromLTRB(12, 0, 16, 0),
+            padding: margins(context, const EdgeInsets.fromLTRB(12, 0, 16, 0)),
             decoration: BoxDecoration(
               color: filled ? ink : Colors.transparent,
               borderRadius: rounded(22),
@@ -1963,7 +1963,7 @@ class _Chip extends StatelessWidget {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 160),
       height: height,
-      padding: const EdgeInsets.symmetric(horizontal: 9),
+      padding: margins(context, const EdgeInsets.symmetric(horizontal: 9)),
       decoration: BoxDecoration(
         color: on ? ink : Colors.transparent,
         borderRadius: rounded(height / 2),

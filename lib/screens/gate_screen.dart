@@ -426,10 +426,13 @@ Future<bool> showUpdateSheet(
   if (!context.mounted) return false;
   final bool? update = await showAstuteSheet<bool>(
     context,
-    builder: (_) => UpdateSheet(
-      platform: platform,
-      message: message,
-      picture: here ? picture : null,
+    builder: dressed(
+      'sheet update',
+      (_) => UpdateSheet(
+        platform: platform,
+        message: message,
+        picture: here ? picture : null,
+      ),
     ),
   );
   return update ?? false;

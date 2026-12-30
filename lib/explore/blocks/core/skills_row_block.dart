@@ -17,7 +17,7 @@ import '../../../widgets/explore/first_shelves.dart' show ShelfFrame;
 import '../../../widgets/training.dart' show pickedSkills;
 import '../../explore_block.dart';
 import 'layout.dart';
-import '../../../widgets/dress.dart' show Gap;
+import '../../../widgets/dress.dart' show Gap, margins;
 
 class SkillsRowBlock extends ExploreBlock with SectionLayout {
   const SkillsRowBlock();
@@ -64,7 +64,7 @@ class SkillsRowBlock extends ExploreBlock with SectionLayout {
         child: ListView.separated(
           key: const ValueKey('skills-row'),
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: margins(context, const EdgeInsets.symmetric(horizontal: 20)),
           itemCount: skills.length,
           separatorBuilder: (_, _) => const Gap.across(10),
           itemBuilder: (context, i) {

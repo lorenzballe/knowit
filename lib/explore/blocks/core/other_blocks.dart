@@ -143,7 +143,7 @@ class TextBlock extends ExploreBlock with SectionLayout {
         child: section.json['kind'] == 'headline' && !centred
             ? Container(
                 width: double.infinity,
-                padding: const EdgeInsets.only(left: 14),
+                padding: margins(context, const EdgeInsets.only(left: 14)),
                 decoration: BoxDecoration(
                   border: Border(left: BorderSide(color: accent, width: 4)),
                 ),
@@ -231,7 +231,10 @@ class CountdownBlock extends ExploreBlock with SectionLayout {
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Container(
               key: ValueKey('countdown-${section.id}'),
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
+              padding: margins(
+                context,
+                const EdgeInsets.fromLTRB(20, 18, 20, 20),
+              ),
               decoration: BoxDecoration(
                 color: ground,
                 borderRadius: rounded(24),
@@ -344,7 +347,10 @@ class SubjectsBlock extends ExploreBlock with SectionLayout {
         height: height + 4,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+          padding: margins(
+            context,
+            const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+          ),
           itemCount: keys.length,
           separatorBuilder: (_, _) => SizedBox(width: size == 's' ? 7 : 8),
           itemBuilder: (context, i) {
@@ -391,7 +397,7 @@ class _SubjectTile extends StatelessWidget {
         duration: const Duration(milliseconds: 250),
         height: 36,
         constraints: const BoxConstraints(minWidth: 44),
-        padding: const EdgeInsets.symmetric(horizontal: 13),
+        padding: margins(context, const EdgeInsets.symmetric(horizontal: 13)),
         decoration: BoxDecoration(
           color: on ? topic.color : context.p.ink.withValues(alpha: 0.06),
           borderRadius: rounded(12),
@@ -421,7 +427,7 @@ class _SubjectTile extends StatelessWidget {
       face = Container(
         width: box.width,
         height: box.height,
-        padding: const EdgeInsets.fromLTRB(12, 11, 10, 10),
+        padding: margins(context, const EdgeInsets.fromLTRB(12, 11, 10, 10)),
         decoration: BoxDecoration(
           color: topic.color,
           borderRadius: rounded(size == 'l' ? 20 : 17),
@@ -512,7 +518,10 @@ class PromoBlock extends ExploreBlock with SectionLayout {
           behavior: HitTestBehavior.opaque,
           onTap: open,
           child: Container(
-            padding: const EdgeInsets.fromLTRB(22, 20, 22, 22),
+            padding: margins(
+              context,
+              const EdgeInsets.fromLTRB(22, 20, 22, 22),
+            ),
             decoration: BoxDecoration(color: ground, borderRadius: rounded(26)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

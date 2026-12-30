@@ -169,7 +169,10 @@ Future<void> showSkillMarkSheet(
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     barrierColor: const Color(0x8C141416),
-    builder: (_) => SkillMarkSheet(app: app, skill: skill),
+    builder: dressed(
+      'sheet skill mark',
+      (_) => SkillMarkSheet(app: app, skill: skill),
+    ),
   );
 }
 
@@ -191,11 +194,14 @@ class SkillMarkSheet extends StatelessWidget {
         color: p.surface,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
       ),
-      padding: EdgeInsets.fromLTRB(
-        22,
-        14,
-        22,
-        MediaQuery.paddingOf(context).bottom + 16,
+      padding: margins(
+        context,
+        EdgeInsets.fromLTRB(
+          22,
+          14,
+          22,
+          MediaQuery.paddingOf(context).bottom + 16,
+        ),
       ),
       child: SingleChildScrollView(
         child: Column(

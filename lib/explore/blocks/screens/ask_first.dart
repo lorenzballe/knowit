@@ -321,7 +321,7 @@ class _AskState extends State<_Ask> {
     final Palette p = context.p;
     return Container(
       constraints: const BoxConstraints(minHeight: 52),
-      padding: const EdgeInsets.fromLTRB(14, 0, 8, 0),
+      padding: margins(context, const EdgeInsets.fromLTRB(14, 0, 8, 0)),
       decoration: BoxDecoration(
         color: p.ink.withValues(alpha: 0.08),
         borderRadius: rounded(16),
@@ -501,7 +501,10 @@ class _TryChip extends StatelessWidget {
         onTap: onTap,
         child: Container(
           constraints: const BoxConstraints(minHeight: 30),
-          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+          padding: margins(
+            context,
+            const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+          ),
           decoration: BoxDecoration(
             color: p.ink.withValues(alpha: 0.06),
             borderRadius: rounded(99),
@@ -542,7 +545,7 @@ class _Answer extends StatelessWidget {
       pill: pill,
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(16, 15, 16, 15),
+        padding: margins(context, const EdgeInsets.fromLTRB(16, 15, 16, 15)),
         decoration: cardFace(context, pill.color, radius: 18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -749,7 +752,10 @@ class _Exchange extends StatelessWidget {
                   onLongPress: onForget,
                   child: Container(
                     constraints: BoxConstraints(maxWidth: wide * 0.78),
-                    padding: const EdgeInsets.fromLTRB(14, 11, 14, 11),
+                    padding: margins(
+                      context,
+                      const EdgeInsets.fromLTRB(14, 11, 14, 11),
+                    ),
                     decoration: BoxDecoration(
                       color: p.inverse,
                       borderRadius: const BorderRadius.only(
@@ -779,7 +785,7 @@ class _Exchange extends StatelessWidget {
                 constraints: BoxConstraints(maxWidth: wide * 0.86),
                 child: answer == null
                     ? Container(
-                        padding: const EdgeInsets.all(14),
+                        padding: margins(context, const EdgeInsets.all(14)),
                         decoration: BoxDecoration(
                           borderRadius: const BorderRadius.only(
                             topLeft: Radius.circular(18),
@@ -805,7 +811,7 @@ class _Exchange extends StatelessWidget {
                         pill: answer!,
                         onTap: onOpen!,
                         child: Container(
-                          padding: const EdgeInsets.all(14),
+                          padding: margins(context, const EdgeInsets.all(14)),
                           decoration:
                               cardFace(
                                 context,

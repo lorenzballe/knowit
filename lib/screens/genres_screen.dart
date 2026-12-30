@@ -38,7 +38,7 @@ import '../widgets/quick_return.dart' show BackHeaderPage;
 /// for more is drawn larger — the screen is a reading of the mix rather than
 /// a second, unrelated list. A subject left out of the mix keeps a line at
 /// the foot of the list, dimmed, so it is quiet rather than gone.
-class GenresScreen extends StatefulWidget {
+class GenresScreen extends StatefulWidget implements NamedScreen {
   final AppState app;
 
   /// The genres and strands turned off, handed over once at the end. A chip
@@ -54,6 +54,9 @@ class GenresScreen extends StatefulWidget {
     required this.onDone,
     required this.onBack,
   });
+
+  @override
+  String get screenName => 'genres';
 
   @override
   State<GenresScreen> createState() => _GenresScreenState();
@@ -165,7 +168,10 @@ class _GenresScreenState extends State<GenresScreen> {
                         child: BackCircle(onPressed: widget.onBack),
                       ),
                       builder: (context, top) => ListView.builder(
-                        padding: EdgeInsets.fromLTRB(20, top + 8, 20, 24),
+                        padding: margins(
+                          context,
+                          EdgeInsets.fromLTRB(20, top + 8, 20, 24),
+                        ),
                         itemCount: _subjects.length + 1,
                         itemBuilder: (context, i) {
                           if (i == 0) {
@@ -777,7 +783,7 @@ class _GenreChip extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           height: 30,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          padding: margins(context, const EdgeInsets.symmetric(horizontal: 12)),
           decoration: BoxDecoration(
             color: background,
             borderRadius: rounded(999),
@@ -818,9 +824,9 @@ class _GenreChip extends StatelessWidget {
               if (!off && strandsOff > 0) ...[
                 const Gap.across(7),
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 5,
-                    vertical: 2,
+                  padding: margins(
+                    context,
+                    const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
                   ),
                   decoration: BoxDecoration(
                     color: ink.withValues(alpha: 0.16),
@@ -931,7 +937,7 @@ class _StrandRow extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           height: 38,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          padding: margins(context, const EdgeInsets.symmetric(horizontal: 12)),
           decoration: BoxDecoration(
             color: off ? Colors.transparent : colour.withValues(alpha: 0.12),
             borderRadius: rounded(12),

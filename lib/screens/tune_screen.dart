@@ -42,7 +42,7 @@ import 'mix_screen.dart';
 /// parts of the subjects come to rest on screen, the first of them shows
 /// what holding one does: pressed, it opens what is inside under it, says
 /// so in a line, and folds again.
-class TuneScreen extends StatefulWidget {
+class TuneScreen extends StatefulWidget implements NamedScreen {
   const TuneScreen({super.key, required this.app, required this.picked});
 
   final AppState app;
@@ -51,6 +51,9 @@ class TuneScreen extends StatefulWidget {
   /// chips the reader toggled included: the page starts from what they are
   /// looking at, not from what was last saved.
   final Set<String> picked;
+
+  @override
+  String get screenName => 'tune';
 
   @override
   State<TuneScreen> createState() => _TuneScreenState();
@@ -357,11 +360,9 @@ class _TuneScreenState extends State<TuneScreen>
                           key: const ValueKey('tune-page'),
                           // At the foot, room for the last of it to come
                           // clear of where the page fades into the button.
-                          padding: EdgeInsets.fromLTRB(
-                            18,
-                            safe.top + 8,
-                            18,
-                            28,
+                          padding: margins(
+                            context,
+                            EdgeInsets.fromLTRB(18, safe.top + 8, 18, 28),
                           ),
                           children: [
                             // The title beside the way back, as every screen

@@ -717,7 +717,7 @@ class _SortSceneViewState extends State<SortSceneView>
                       child: Container(
                         height: 44,
                         alignment: Alignment.center,
-                        padding: const EdgeInsets.symmetric(horizontal: 18),
+                        padding: margins(context, const EdgeInsets.symmetric(horizontal: 18)),
                         decoration: BoxDecoration(
                           borderRadius: rounded(99),
                           color: ink,
@@ -910,7 +910,7 @@ class _Paper extends StatelessWidget {
               ]
             : null,
       ),
-      padding: const EdgeInsets.only(bottom: 5),
+      padding: margins(context, const EdgeInsets.only(bottom: 5)),
       child: Container(
         decoration: BoxDecoration(color: face, borderRadius: r),
         child: ClipRRect(borderRadius: r, child: child),
@@ -1184,7 +1184,7 @@ class _Stamp extends StatelessWidget {
           child: Transform.scale(
             scale: scale,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              padding: margins(context, const EdgeInsets.symmetric(horizontal: 14, vertical: 8)),
               decoration: BoxDecoration(
                 color: ink,
                 borderRadius: rounded(12),
@@ -1298,7 +1298,7 @@ class _Tray extends StatelessWidget {
               color: fill,
               borderRadius: rounded(18),
             ),
-            padding: const EdgeInsets.symmetric(horizontal: 14),
+            padding: margins(context, const EdgeInsets.symmetric(horizontal: 14)),
             child: Row(
               children: left
                   ? [
@@ -1353,7 +1353,7 @@ class _Mini extends StatelessWidget {
         color: Color.alphaBlend(ink.withValues(alpha: 0.3), ground),
         borderRadius: r,
       ),
-      padding: const EdgeInsets.only(bottom: 3),
+      padding: margins(context, const EdgeInsets.only(bottom: 3)),
       child: Container(
         decoration: BoxDecoration(
           color: Color.alphaBlend(ink.withValues(alpha: 0.1), ground),
@@ -1413,7 +1413,7 @@ class _Mini extends StatelessWidget {
                   width: (textSize * 0.8 + 14) * mark.clamp(0.0, 1.2),
                   color: ink,
                   alignment: centred ? Alignment.center : Alignment.topCenter,
-                  padding: EdgeInsets.only(top: centred ? 0 : textSize * 0.4),
+                  padding: margins(context, EdgeInsets.only(top: centred ? 0 : textSize * 0.4)),
                   child: mark > 0.4
                       ? Transform.scale(
                           scale: mark,

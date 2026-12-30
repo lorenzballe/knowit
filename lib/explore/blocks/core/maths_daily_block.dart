@@ -181,7 +181,7 @@ class _Problem extends StatelessWidget {
                 host.review(section, [pill], pill);
               },
         child: Container(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+          padding: margins(context, const EdgeInsets.fromLTRB(20, 18, 20, 18)),
           decoration: BoxDecoration(
             borderRadius: rounded(22),
             gradient: LinearGradient(
@@ -324,7 +324,10 @@ class _Pillish extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+    padding: margins(
+      context,
+      const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+    ),
     decoration: BoxDecoration(color: Colors.white, borderRadius: rounded(99)),
     child: Row(
       mainAxisSize: MainAxisSize.min,

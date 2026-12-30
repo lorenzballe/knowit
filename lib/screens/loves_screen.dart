@@ -439,7 +439,7 @@ class _LoveGrid extends StatelessWidget {
           ).createShader(rect),
           child: SingleChildScrollView(
             key: const ValueKey('loves-grid-scrolls'),
-            padding: const EdgeInsets.only(bottom: 18),
+            padding: margins(context, const EdgeInsets.only(bottom: 18)),
             child: Column(
               children: [
                 for (int r = 0; r < rows; r++) ...[
@@ -511,7 +511,10 @@ class _LoveTile extends StatelessWidget {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             curve: Curves.easeOutCubic,
-            padding: const EdgeInsets.symmetric(horizontal: 13),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 13),
+            ),
             decoration: BoxDecoration(
               color: ground,
               // No edge: the colour alone sets it apart.

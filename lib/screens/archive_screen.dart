@@ -63,11 +63,14 @@ int _daysBefore(DateTime today, DateTime day) => DateTime.utc(
 /// On the free plan the days stop a week back, and the row after them
 /// names what is behind the lock rather than pretending the archive ends
 /// there.
-class ArchiveScreen extends StatefulWidget {
+class ArchiveScreen extends StatefulWidget implements NamedScreen {
   final AppState app;
   final VoidCallback onBack;
 
   const ArchiveScreen({super.key, required this.app, required this.onBack});
+
+  @override
+  String get screenName => 'archive';
 
   @override
   State<ArchiveScreen> createState() => _ArchiveScreenState();
@@ -246,11 +249,9 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                               child: ListView.builder(
                                 keyboardDismissBehavior:
                                     ScrollViewKeyboardDismissBehavior.onDrag,
-                                padding: const EdgeInsets.fromLTRB(
-                                  22,
-                                  6,
-                                  22,
-                                  24,
+                                padding: margins(
+                                  context,
+                                  const EdgeInsets.fromLTRB(22, 6, 22, 24),
                                 ),
                                 itemCount: results.length,
                                 itemBuilder: (context, i) => RiseIn.staggered(
@@ -260,7 +261,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                                     pill: results[i],
                                     saved: widget.app.isSaved(results[i].id),
                                     onTap: () => Navigator.of(context).push(
-                                      MaterialPageRoute(
+                                      AstuteRoute(
                                         builder: (_) => PillDetailScreen(
                                           pill: results[i],
                                           app: widget.app,
@@ -274,7 +275,10 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                             ))
                     : SoftTop(
                         child: ListView(
-                          padding: const EdgeInsets.fromLTRB(20, 10, 20, 28),
+                          padding: margins(
+                            context,
+                            const EdgeInsets.fromLTRB(20, 10, 20, 28),
+                          ),
                           children: [
                             for (final day in _days)
                               Pad(
@@ -293,7 +297,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                                         : dateKey(day);
                                   }),
                                   onOpen: (pill) => Navigator.of(context).push(
-                                    MaterialPageRoute(
+                                    AstuteRoute(
                                       builder: (_) => PillDetailScreen(
                                         pill: pill,
                                         app: widget.app,
@@ -361,7 +365,10 @@ class _Head extends StatelessWidget {
           Expanded(
             child: Container(
               height: 38,
-              padding: const EdgeInsets.symmetric(horizontal: 13),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 13),
+              ),
               decoration: BoxDecoration(
                 color: context.p.ink.withValues(alpha: 0.07),
                 borderRadius: rounded(13),
@@ -594,7 +601,7 @@ class _DayCard extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(8),
+        padding: margins(context, const EdgeInsets.all(8)),
         decoration: BoxDecoration(
           color: context.p.panel(0.05),
           borderRadius: rounded(14),
@@ -705,7 +712,7 @@ class _ResultRow extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 16),
+        padding: margins(context, const EdgeInsets.symmetric(vertical: 16)),
         decoration: BoxDecoration(
           border: Border(bottom: BorderSide(color: context.p.line)),
         ),
@@ -792,7 +799,7 @@ class _LockedDays extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.fromLTRB(15, 14, 15, 14),
+          padding: margins(context, const EdgeInsets.fromLTRB(15, 14, 15, 14)),
           // Filled like the day above it rather than outlined.
           decoration: BoxDecoration(
             color: context.p.surfaceRaised,

@@ -93,7 +93,7 @@ SubjectHome subjectHomeOf(AppState app, String key) {
   );
 }
 
-class SubjectHomeScreen extends StatelessWidget {
+class SubjectHomeScreen extends StatelessWidget implements NamedScreen {
   const SubjectHomeScreen({
     super.key,
     required this.app,
@@ -120,12 +120,15 @@ class SubjectHomeScreen extends StatelessWidget {
       'is_plus': app.isPlus,
     });
     return Navigator.of(context).push(
-      MaterialPageRoute<void>(
+      AstuteRoute<void>(
         builder: (_) =>
             SubjectHomeScreen(app: app, topicKey: key, chapter: chapter),
       ),
     );
   }
+
+  @override
+  String get screenName => 'subject home';
 
   @override
   Widget build(BuildContext context) {
@@ -191,7 +194,7 @@ class SubjectHomeScreen extends StatelessWidget {
           count: journey.due.length,
           style: style,
           onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
+            AstuteRoute<void>(
               builder: (_) => DeckViewerScreen(
                 app: app,
                 deck: journey.due,
@@ -240,7 +243,10 @@ class SubjectHomeScreen extends StatelessWidget {
         removeTop: true,
         child: ListView(
           physics: locked ? const ClampingScrollPhysics() : null,
-          padding: EdgeInsets.fromLTRB(20, top + 8 + 44 + 4 + 12, 20, 32),
+          padding: margins(
+            context,
+            EdgeInsets.fromLTRB(20, top + 8 + 44 + 4 + 12, 20, 32),
+          ),
           children: [
             _Head(home: home, style: style, name: name),
             // What to do in it, in order: everybody's, as it is on Explore.
@@ -366,7 +372,7 @@ class _Head extends StatelessWidget {
     final int toNext = home.rightToNext;
     return Container(
       key: const ValueKey('subject-head'),
-      padding: const EdgeInsets.fromLTRB(22, 20, 18, 20),
+      padding: margins(context, const EdgeInsets.fromLTRB(22, 20, 18, 20)),
       decoration: BoxDecoration(color: style.color, borderRadius: rounded(28)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -491,7 +497,7 @@ class _Stats extends StatelessWidget {
     Widget tile(String value, String label, Key key) => Expanded(
       child: Container(
         key: key,
-        padding: const EdgeInsets.fromLTRB(14, 14, 10, 14),
+        padding: margins(context, const EdgeInsets.fromLTRB(14, 14, 10, 14)),
         decoration: BoxDecoration(
           color: p.surfaceRaised,
           borderRadius: rounded(18),
@@ -635,7 +641,7 @@ class _Weeks extends StatelessWidget {
     final int most = weeks.fold(0, math.max);
     return Container(
       key: const ValueKey('subject-weeks'),
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
+      padding: margins(context, const EdgeInsets.fromLTRB(16, 16, 16, 14)),
       decoration: BoxDecoration(
         color: p.surfaceRaised,
         borderRadius: rounded(20),
@@ -700,7 +706,7 @@ class _Unlock extends StatelessWidget {
     final p = context.p;
     return Container(
       key: const ValueKey('subject-unlock'),
-      padding: const EdgeInsets.fromLTRB(22, 22, 22, 20),
+      padding: margins(context, const EdgeInsets.fromLTRB(22, 22, 22, 20)),
       decoration: BoxDecoration(
         color: p.inverse,
         borderRadius: rounded(24),

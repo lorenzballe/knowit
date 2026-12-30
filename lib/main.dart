@@ -7,6 +7,7 @@ import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:in_app_review/in_app_review.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollDirection;
+import 'package:flutter/scheduler.dart' show timeDilation;
 import 'package:native_liquid_glass/native_liquid_glass.dart'
     show LiquidGlassTabBar, LiquidGlassTabItem, NativeLiquidGlassIcon;
 import 'package:flutter/services.dart';
@@ -353,18 +354,25 @@ class _AstutoAppState extends State<AstutoApp> {
       // document brings new ones.
       builder: (context, child) {
         DayGround.on = !context.p.isDark;
+        // How fast what moves moves, for the whole app (`style.pace`).
+        timeDilation = 100 / AppStyle.now.pace;
         return PhoneFrame(
-          child: RemoteWordsScope(
-            child: GateKeeper(
-              app: _app,
-              // A book read aloud keeps a small player over every screen.
-              child: BookPlayerHost(
+          // And how everything is dressed (lib/remote/style.dart): each screen
+          // has its own over this one, by its name.
+          child: Dressed(
+            name: 'app',
+            child: RemoteWordsScope(
+              child: GateKeeper(
                 app: _app,
-                // And a lesson heard keeps its own, just above the tab bar on
-                // every tab, a tap from "Now playing" (lib/courses/).
-                child: VoicePlayerHost(
+                // A book read aloud keeps a small player over every screen.
+                child: BookPlayerHost(
                   app: _app,
-                  child: child ?? const SizedBox.shrink(),
+                  // And a lesson heard keeps its own, just above the tab bar on
+                  // every tab, a tap from "Now playing" (lib/courses/).
+                  child: VoicePlayerHost(
+                    app: _app,
+                    child: child ?? const SizedBox.shrink(),
+                  ),
                 ),
               ),
             ),
@@ -1085,15 +1093,12 @@ class _AstutoRootState extends State<AstutoRoot> {
     if (_reminderAskTimer?.isActive ?? false) return;
     final bool laterDay =
         _reminderAskReason() == 'day done' && _app.completedDates.length > 1;
-    _reminderAskTimer = Timer(
-      laterDay ? _askLaterBeat : _askBeat,
-      () {
-        _reminderAskTimer = null;
-        if (!mounted || _askingForPush) return;
-        final String? reason = _reminderAskReason();
-        if (reason != null) _offerReminder(reason);
-      },
-    );
+    _reminderAskTimer = Timer(laterDay ? _askLaterBeat : _askBeat, () {
+      _reminderAskTimer = null;
+      if (!mounted || _askingForPush) return;
+      final String? reason = _reminderAskReason();
+      if (reason != null) _offerReminder(reason);
+    });
   }
 
   /// Whether the evening is free for its last word: on Today, a day's five
@@ -1828,9 +1833,7 @@ class _AstutoRootState extends State<AstutoRoot> {
   Future<void> _endOnboardingAsked() async {
     if (learnAsksAim) {
       await Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => AimScreen(app: _app, firstRun: true),
-        ),
+        AstuteRoute<void>(builder: (_) => AimScreen(app: _app, firstRun: true)),
       );
       if (!mounted) return;
     }
@@ -2486,7 +2489,7 @@ class _AstutoShellState extends State<AstutoShell>
           : PillBank.byId(id);
       if (card == null) return;
       Navigator.of(context).push(
-        MaterialPageRoute(
+        AstuteRoute(
           builder: (_) => DeckViewerScreen(
             app: app,
             deck: [card],
@@ -2524,7 +2527,7 @@ class _AstutoShellState extends State<AstutoShell>
         : PillBank.byId(id);
     if (at < 0 && other == null) return;
     Navigator.of(context).push(
-      MaterialPageRoute(
+      AstuteRoute(
         builder: (_) => DeckViewerScreen(
           app: app,
           deck: other != null

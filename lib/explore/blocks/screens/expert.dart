@@ -460,7 +460,10 @@ class _Row extends StatelessWidget {
       height: height + 4,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+        padding: margins(
+          context,
+          const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+        ),
         itemCount: pills.length,
         separatorBuilder: (_, _) => const Gap.across(10),
         itemBuilder: (context, i) {

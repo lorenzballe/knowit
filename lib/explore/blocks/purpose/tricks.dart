@@ -155,7 +155,7 @@ class HeadlineTile extends StatelessWidget {
       child: Container(
         width: size.width,
         height: size.height,
-        padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+        padding: margins(context, const EdgeInsets.fromLTRB(18, 16, 18, 18)),
         decoration: cardFace(context, p.color, radius: 22),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -171,7 +171,10 @@ class HeadlineTile extends StatelessWidget {
               ),
             ),
             Container(
-              padding: const EdgeInsets.symmetric(vertical: 8),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(vertical: 8),
+              ),
               decoration: BoxDecoration(
                 border: Border(bottom: BorderSide(color: hairOn(p))),
               ),
@@ -308,7 +311,7 @@ class FigureTile extends StatelessWidget {
       child: Container(
         width: size.width,
         height: size.height,
-        padding: const EdgeInsets.all(16),
+        padding: margins(context, const EdgeInsets.all(16)),
         decoration: cardFace(context, p.color, radius: 22),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -680,7 +683,7 @@ class BubbleTile extends StatelessWidget {
           child: Container(
             width: size.width,
             height: size.height,
-            padding: const EdgeInsets.all(18),
+            padding: margins(context, const EdgeInsets.all(18)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -798,7 +801,7 @@ class KeepBox extends StatelessWidget {
     final Color ink = thinking.ink;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
-      padding: const EdgeInsets.all(18),
+      padding: margins(context, const EdgeInsets.all(18)),
       decoration: cardFace(context, thinking.color, radius: 22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -835,9 +838,12 @@ class KeepBox extends StatelessWidget {
           const Gap(14),
           for (int i = 0; i < items.length; i++)
             Container(
-              padding: EdgeInsets.only(
-                top: 12,
-                bottom: i == items.length - 1 ? 0 : 12,
+              padding: margins(
+                context,
+                EdgeInsets.only(
+                  top: 12,
+                  bottom: i == items.length - 1 ? 0 : 12,
+                ),
               ),
               decoration: BoxDecoration(
                 border: Border(

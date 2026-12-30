@@ -55,7 +55,10 @@ class WindowPoint {
 /// Raises [window] on the app's own sheet: true when its button was
 /// pressed, false or null when it was put away.
 Future<bool?> showAstuteWindow(BuildContext context, AstuteWindow window) =>
-    showAstuteSheet<bool>(context, builder: (_) => window);
+    showAstuteSheet<bool>(
+      context,
+      builder: dressed('sheet window', (_) => window),
+    );
 
 /// The window itself, on the app's sheet.
 class AstuteWindow extends StatelessWidget {

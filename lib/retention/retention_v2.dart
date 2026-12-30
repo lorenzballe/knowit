@@ -494,7 +494,7 @@ class DayEndV2 extends StatelessWidget {
         ],
         const Spacer(),
         Container(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          padding: margins(context, const EdgeInsets.fromLTRB(16, 12, 16, 12)),
           decoration: BoxDecoration(color: kHistory.withValues(alpha: p.isDark ? 0.16 : 0.14), borderRadius: rounded(18)),
           child: Row(children: [
             Icon(Icons.auto_awesome_rounded, size: 18, color: legibleOn(kHistory, p.surface)),
@@ -542,7 +542,7 @@ class LevelUpV2 extends StatelessWidget {
         Center(child: Text('di Storia, al livello 6', style: AppText.display(size: 20, weight: FontWeight.w400, color: ink.withValues(alpha: 0.7)))),
         const Gap(26),
         Container(
-          padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+          padding: margins(context, const EdgeInsets.fromLTRB(18, 16, 18, 16)),
           decoration: BoxDecoration(
             color: dark ? Colors.white.withValues(alpha: 0.08) : Colors.white.withValues(alpha: 0.75),
             borderRadius: rounded(22),
@@ -598,7 +598,7 @@ class ImprovingV2 extends StatelessWidget {
         const Gap(24),
         Expanded(
           child: Container(
-            padding: const EdgeInsets.fromLTRB(18, 18, 18, 12),
+            padding: margins(context, const EdgeInsets.fromLTRB(18, 18, 18, 12)),
             decoration: BoxDecoration(color: p.surfaceRaised, borderRadius: rounded(28)),
             child: Column(children: [
               Expanded(child: CustomPaint(size: Size.infinite, painter: _Lines([for (final r in rows) (r.$5, r.$2)], p))),
@@ -614,7 +614,7 @@ class ImprovingV2 extends StatelessWidget {
           for (int i = 0; i < rows.length; i++) ...[
             Expanded(
               child: Container(
-                padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+                padding: margins(context, const EdgeInsets.fromLTRB(14, 12, 12, 12)),
                 decoration: BoxDecoration(color: rows[i].$2.withValues(alpha: p.isDark ? 0.14 : 0.16), borderRadius: rounded(18)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(rows[i].$1, style: AppText.body(size: 13, weight: FontWeight.w700, color: p.ink)),
@@ -724,7 +724,7 @@ class WeeklyV2 extends StatelessWidget {
         ),
         const Gap(22),
         Container(
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+          padding: margins(context, const EdgeInsets.fromLTRB(16, 14, 16, 14)),
           decoration: BoxDecoration(color: p.surfaceRaised, borderRadius: rounded(22)),
           child: Row(children: [
             const IceCube(size: 46),
@@ -742,7 +742,7 @@ class WeeklyV2 extends StatelessWidget {
         const Spacer(),
         // The notification the evening before, as the lock screen shows it.
         Container(
-          padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+          padding: margins(context, const EdgeInsets.fromLTRB(14, 12, 14, 12)),
           decoration: BoxDecoration(
             color: p.isDark ? const Color(0xFF1C1C22) : Colors.white,
             borderRadius: rounded(22),
@@ -941,7 +941,7 @@ class LessToastV2 extends StatelessWidget {
         Expanded(child: _Card(kHistory, 'Storia', 'La città che ha cambiato nome sette volte in un secolo.', Icons.location_city_rounded)),
         const Gap(18),
         Container(
-          padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+          padding: margins(context, const EdgeInsets.fromLTRB(8, 8, 8, 8)),
           decoration: BoxDecoration(
             color: p.isDark ? const Color(0xFF1E1E24) : const Color(0xFF16161A),
             borderRadius: rounded(26),

@@ -983,7 +983,7 @@ class _Pill extends StatelessWidget {
           duration: const Duration(milliseconds: 160),
           child: Container(
             height: 44,
-            padding: const EdgeInsets.fromLTRB(14, 0, 18, 0),
+            padding: margins(context, const EdgeInsets.fromLTRB(14, 0, 18, 0)),
             decoration: BoxDecoration(
               color: filled ? ink : Colors.transparent,
               borderRadius: rounded(22),

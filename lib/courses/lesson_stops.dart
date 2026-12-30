@@ -166,7 +166,7 @@ class _Panel extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color ink = courseInk(course);
     return Container(
-      padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
+      padding: margins(context, const EdgeInsets.fromLTRB(20, 24, 20, 20)),
       decoration: BoxDecoration(color: course.color, borderRadius: rounded(30)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -256,7 +256,10 @@ class _AskStopState extends State<AskStop> {
           child: AnimatedContainer(
             duration: _time(context),
             constraints: const BoxConstraints(minHeight: 58),
-            padding: const EdgeInsets.fromLTRB(18, 13, 14, 13),
+            padding: margins(
+              context,
+              const EdgeInsets.fromLTRB(18, 13, 14, 13),
+            ),
             decoration: BoxDecoration(
               color: rest || wrong ? ink.withValues(alpha: 0.12) : ground,
               borderRadius: rounded(20),
@@ -688,7 +691,10 @@ class _Card extends StatelessWidget {
           live: true,
           child: Container(
             constraints: const BoxConstraints(minHeight: 190),
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
+            padding: margins(
+              context,
+              const EdgeInsets.fromLTRB(20, 20, 20, 20),
+            ),
             decoration: BoxDecoration(
               color: pill.color,
               borderRadius: rounded(30),

@@ -379,7 +379,7 @@ class LessToastV4 extends StatelessWidget {
         child: Stack(children: [
           Positioned.fill(
             child: Container(
-              padding: const EdgeInsets.all(26),
+              padding: margins(context, const EdgeInsets.all(26)),
               decoration: BoxDecoration(color: kHistory, borderRadius: rounded(32)),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('Storia', style: AppText.body(size: 14, weight: FontWeight.w700, color: ink)),
@@ -398,7 +398,7 @@ class LessToastV4 extends StatelessWidget {
             right: 14,
             bottom: 14,
             child: Container(
-              padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+              padding: margins(context, const EdgeInsets.fromLTRB(16, 8, 8, 8)),
               decoration: BoxDecoration(
                 color: const Color(0xFF1B1B1F).withValues(alpha: 0.92),
                 borderRadius: rounded(20),
@@ -506,7 +506,7 @@ class SuggestionV4 extends StatelessWidget {
               child: Container(
                 decoration: BoxDecoration(color: c, borderRadius: rounded(10)),
                 alignment: Alignment.bottomLeft,
-                padding: const EdgeInsets.all(8),
+                padding: margins(context, const EdgeInsets.all(8)),
                 child: Icon(ok ? Icons.check_rounded : Icons.close_rounded, size: 18, color: inkOn(c)),
               ),
             ),
@@ -516,7 +516,7 @@ class SuggestionV4 extends StatelessWidget {
       ]),
       const Spacer(),
       Container(
-        padding: const EdgeInsets.fromLTRB(20, 18, 16, 16),
+        padding: margins(context, const EdgeInsets.fromLTRB(20, 18, 16, 16)),
         decoration: BoxDecoration(color: p.surfaceRaised, borderRadius: rounded(24)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -543,7 +543,7 @@ class SuggestionV4 extends StatelessWidget {
             const Gap.across(8),
             Container(
               height: 44,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: margins(context, const EdgeInsets.symmetric(horizontal: 16)),
               alignment: Alignment.center,
               decoration: BoxDecoration(color: p.line, borderRadius: rounded(14)),
               child: Text('No, grazie', style: AppText.body(size: 15, weight: FontWeight.w600, color: p.ink)),

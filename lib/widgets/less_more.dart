@@ -338,7 +338,10 @@ class LessToast extends StatelessWidget {
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 22, sigmaY: 22),
           child: Container(
-            padding: const EdgeInsetsDirectional.fromSTEB(10, 9, 6, 9),
+            padding: margins(
+              context,
+              const EdgeInsetsDirectional.fromSTEB(10, 9, 6, 9),
+            ),
             color: ground,
             child: Row(
               children: [
@@ -434,7 +437,7 @@ Future<void> showUnderstood(BuildContext context, AppState app) async {
     // A later drag's note would lie over the page's buttons.
     ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
     kept = await Navigator.of(context).push<bool>(
-      PageRouteBuilder<bool>(
+      AstuteRouteBuilder<bool>(
         opaque: true,
         transitionDuration: const Duration(milliseconds: 420),
         reverseTransitionDuration: const Duration(milliseconds: 260),
@@ -456,7 +459,7 @@ Future<void> showUnderstood(BuildContext context, AppState app) async {
   }
   if (kept == false && context.mounted) {
     await Navigator.of(context).push(
-      MaterialPageRoute<void>(
+      AstuteRoute<void>(
         builder: (_) => TuneScreen(app: app, picked: app.pickedTopics),
       ),
     );
@@ -467,7 +470,7 @@ Future<void> showUnderstood(BuildContext context, AppState app) async {
 /// the one thrown down in the middle: it sinks out of the row and goes dark
 /// while the others stay lit. Under the title, the one fact: how many a
 /// month from tomorrow, and how many until now.
-class UnderstoodScreen extends StatelessWidget {
+class UnderstoodScreen extends StatelessWidget implements NamedScreen {
   const UnderstoodScreen({
     super.key,
     required this.less,
@@ -485,6 +488,9 @@ class UnderstoodScreen extends StatelessWidget {
 
   /// The subjects on the reader's wheel, by topic key.
   final List<String> wheel;
+
+  @override
+  String get screenName => 'understood';
 
   @override
   Widget build(BuildContext context) {
@@ -681,7 +687,7 @@ class _LessFanState extends State<_LessFan>
         child: Container(
           key: ValueKey('understood-card-$key'),
           alignment: Alignment.topLeft,
-          padding: EdgeInsets.all(size.width * .11),
+          padding: margins(context, EdgeInsets.all(size.width * .11)),
           decoration: BoxDecoration(
             color: paper,
             borderRadius: rounded(size.width * .13),
@@ -834,7 +840,7 @@ class _WeeklySuggestionState extends State<WeeklySuggestion> {
         duration: const Duration(milliseconds: 280),
         curve: Curves.easeOutCubic,
         child: Container(
-          padding: const EdgeInsets.fromLTRB(18, 16, 16, 16),
+          padding: margins(context, const EdgeInsets.fromLTRB(18, 16, 16, 16)),
           decoration: BoxDecoration(
             color: p.surfaceRaised,
             borderRadius: rounded(22),
@@ -871,7 +877,7 @@ class _Pill extends StatelessWidget {
       onTap: onTap,
       child: Container(
         height: 42,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: margins(context, const EdgeInsets.symmetric(horizontal: 16)),
         alignment: Alignment.center,
         decoration: BoxDecoration(color: fill, borderRadius: rounded(13)),
         child: Text(

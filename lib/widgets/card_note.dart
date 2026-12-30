@@ -124,7 +124,7 @@ Future<void> showCardNoteSheet(BuildContext context, AppState app, Pill pill) {
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
-    builder: (_) => _NoteSheet(app: app, pill: pill),
+    builder: dressed('sheet note', (_) => _NoteSheet(app: app, pill: pill)),
   );
 }
 
@@ -163,7 +163,7 @@ class _NoteSheetState extends State<_NoteSheet> {
     return Pad(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+        padding: margins(context, const EdgeInsets.fromLTRB(20, 0, 20, 20)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,

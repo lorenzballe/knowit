@@ -543,7 +543,7 @@ class _Meeting extends StatelessWidget {
       pill: meeting.pill,
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(16),
+        padding: margins(context, const EdgeInsets.all(16)),
         decoration: cardFace(context, other.color, radius: 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

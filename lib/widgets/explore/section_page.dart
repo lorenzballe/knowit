@@ -18,7 +18,7 @@ import '../quick_return.dart' show BackHeaderPage;
 import '../ui.dart' show BackCircle;
 import 'explore_engine.dart';
 
-class ExploreSectionPage extends StatelessWidget {
+class ExploreSectionPage extends StatelessWidget implements NamedScreen {
   const ExploreSectionPage({
     super.key,
     required this.host,
@@ -30,6 +30,9 @@ class ExploreSectionPage extends StatelessWidget {
 
   /// The section shown.
   final ExploreSection section;
+
+  @override
+  String get screenName => 'section';
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +87,10 @@ class ExploreSectionPage extends StatelessWidget {
                       slivers: [
                         SliverToBoxAdapter(child: SizedBox(height: top)),
                         SliverPadding(
-                          padding: const EdgeInsets.only(bottom: 40),
+                          padding: margins(
+                            context,
+                            const EdgeInsets.only(bottom: 40),
+                          ),
                           sliver: ExploreSliver(host: host, slots: slots),
                         ),
                       ],

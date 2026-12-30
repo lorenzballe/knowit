@@ -16,7 +16,7 @@ import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart' show BackCircle, ScreenView;
 import 'deck_viewer_screen.dart';
 
-class PillListScreen extends StatefulWidget {
+class PillListScreen extends StatefulWidget implements NamedScreen {
   const PillListScreen({
     super.key,
     required this.app,
@@ -41,6 +41,9 @@ class PillListScreen extends StatefulWidget {
     min: 150,
     max: 280,
   );
+
+  @override
+  String get screenName => source;
 
   @override
   State<PillListScreen> createState() => _PillListScreenState();
@@ -124,11 +127,14 @@ class _PillListScreenState extends State<PillListScreen> {
           builder: (context, top) => ListenableBuilder(
             listenable: widget.app,
             builder: (context, _) => ListView.builder(
-              padding: EdgeInsets.fromLTRB(
-                20,
-                top + 18,
-                20,
-                MediaQuery.paddingOf(context).bottom + 30,
+              padding: margins(
+                context,
+                EdgeInsets.fromLTRB(
+                  20,
+                  top + 18,
+                  20,
+                  MediaQuery.paddingOf(context).bottom + 30,
+                ),
               ),
               itemCount: (_pills.length + 1) ~/ 2 + 1,
               itemBuilder: (context, i) {

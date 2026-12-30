@@ -318,7 +318,7 @@ String _caps(BuildContext context, String text) =>
     : text.toUpperCase();
 
 /// The screen.
-class FirstDayScreen extends StatefulWidget {
+class FirstDayScreen extends StatefulWidget implements NamedScreen {
   const FirstDayScreen({
     super.key,
     required this.app,
@@ -355,7 +355,7 @@ class FirstDayScreen extends StatefulWidget {
     FirstDayHost host = FirstDayHost.none,
     FirstDayNumbers? numbers,
     bool preview = false,
-  }) => PageRouteBuilder<void>(
+  }) => AstuteRouteBuilder<void>(
     fullscreenDialog: true,
     transitionDuration: const Duration(milliseconds: 360),
     reverseTransitionDuration: const Duration(milliseconds: 280),
@@ -377,6 +377,9 @@ class FirstDayScreen extends StatefulWidget {
             child: child,
           ),
   );
+
+  @override
+  String get screenName => 'first day';
 
   @override
   State<FirstDayScreen> createState() => _FirstDayScreenState();
@@ -719,8 +722,9 @@ class _FirstDayScreenState extends State<FirstDayScreen>
                           over: short ? _Space.s : 18,
                           child: SingleChildScrollView(
                             key: const ValueKey('first-day-scroll'),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: _side,
+                            padding: margins(
+                              context,
+                              const EdgeInsets.symmetric(horizontal: _side),
                             ),
                             child: _body(context, n, short, room),
                           ),

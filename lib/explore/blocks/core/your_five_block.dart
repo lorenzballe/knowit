@@ -102,7 +102,7 @@ void openTodaysFive(
     return;
   }
   Navigator.of(context).push(
-    MaterialPageRoute(
+    AstuteRoute(
       builder: (_) => DeckViewerScreen(
         app: app,
         deck: five,

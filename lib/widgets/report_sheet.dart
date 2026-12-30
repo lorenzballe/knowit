@@ -15,7 +15,7 @@ Future<bool?> showReportSheet(BuildContext context, Pill pill) {
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     barrierColor: const Color(0x8C141416),
-    builder: (_) => ReportSheet(pill: pill),
+    builder: dressed('sheet report', (_) => ReportSheet(pill: pill)),
   );
 }
 
@@ -80,13 +80,16 @@ class _ReportSheetState extends State<ReportSheet> {
         color: p.surface,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
       ),
-      padding: EdgeInsets.fromLTRB(
-        22,
-        14,
-        22,
-        MediaQuery.paddingOf(context).bottom +
-            MediaQuery.viewInsetsOf(context).bottom +
-            22,
+      padding: margins(
+        context,
+        EdgeInsets.fromLTRB(
+          22,
+          14,
+          22,
+          MediaQuery.paddingOf(context).bottom +
+              MediaQuery.viewInsetsOf(context).bottom +
+              22,
+        ),
       ),
       child: SingleChildScrollView(
         child: Column(
@@ -195,7 +198,7 @@ class _Reason extends StatelessWidget {
         onTap: onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
-          padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+          padding: margins(context, const EdgeInsets.fromLTRB(14, 12, 14, 12)),
           decoration: BoxDecoration(
             color: chosen ? p.inverse : Colors.transparent,
             borderRadius: rounded(14),

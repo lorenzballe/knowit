@@ -178,7 +178,7 @@ class _Because extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       key: const ValueKey('like-saved-because'),
-      padding: const EdgeInsets.fromLTRB(9, 6, 12, 6),
+      padding: margins(context, const EdgeInsets.fromLTRB(9, 6, 12, 6)),
       decoration: BoxDecoration(
         color: context.p.ink.withValues(alpha: 0.07),
         borderRadius: rounded(999),

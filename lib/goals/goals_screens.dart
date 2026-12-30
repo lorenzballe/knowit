@@ -155,7 +155,7 @@ class _ArtPainter extends CustomPainter {
 }
 
 /// One path: what it gives, its steps, and the way on.
-class GoalScreen extends StatelessWidget {
+class GoalScreen extends StatelessWidget implements NamedScreen {
   const GoalScreen({super.key, required this.app, required this.goal});
 
   final AppState app;
@@ -174,7 +174,7 @@ class GoalScreen extends StatelessWidget {
       'is_plus': app.isPlus,
     });
     return Navigator.of(context).push(
-      MaterialPageRoute<void>(
+      AstuteRoute<void>(
         builder: (_) => GoalScreen(app: app, goal: goal),
       ),
     );
@@ -280,9 +280,8 @@ class GoalScreen extends StatelessWidget {
     await _marks(nav);
   }
 
-  Future<void> _marks(NavigatorState nav) => nav.push(
-    MaterialPageRoute<void>(builder: (_) => GoalDoneScreen(goal: goal)),
-  );
+  Future<void> _marks(NavigatorState nav) =>
+      nav.push(AstuteRoute<void>(builder: (_) => GoalDoneScreen(goal: goal)));
 
   /// A step, on one screen from end to end: the answer to its opening
   /// question, why through a few cards, the rule, and the rule tried.
@@ -323,6 +322,9 @@ class GoalScreen extends StatelessWidget {
     await _progress.put(goal.id, now.copyWith(steps: {...now.steps, i}));
     Analytics.capture('goal step done', {'goal': goal.id, 'step': i + 1});
   }
+
+  @override
+  String get screenName => 'goal';
 
   @override
   Widget build(BuildContext context) => ScreenView(
@@ -470,10 +472,13 @@ class GoalScreen extends StatelessWidget {
 
 /// The end of a course, and of its check a week later: each rule, and
 /// whether the reader had it before, has it now, and kept it.
-class GoalDoneScreen extends StatelessWidget {
+class GoalDoneScreen extends StatelessWidget implements NamedScreen {
   const GoalDoneScreen({super.key, required this.goal});
 
   final GoalPath goal;
+
+  @override
+  String get screenName => 'goal done';
 
   @override
   Widget build(BuildContext context) {

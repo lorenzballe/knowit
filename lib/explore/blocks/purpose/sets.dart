@@ -276,7 +276,7 @@ class ReadBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 24,
-      padding: const EdgeInsets.fromLTRB(7, 0, 9, 0),
+      padding: margins(context, const EdgeInsets.fromLTRB(7, 0, 9, 0)),
       decoration: BoxDecoration(color: _ground, borderRadius: rounded(99)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -330,7 +330,7 @@ class FinishedSet extends StatelessWidget {
         onTap: onOpen,
         child: Container(
           margin: const EdgeInsets.symmetric(horizontal: 20),
-          padding: const EdgeInsets.all(16),
+          padding: margins(context, const EdgeInsets.all(16)),
           decoration: BoxDecoration(
             color: pal.ink.withValues(alpha: 0.06),
             borderRadius: rounded(22),
@@ -353,7 +353,10 @@ class FinishedSet extends StatelessWidget {
                             child: Container(
                               width: 50,
                               height: 66,
-                              padding: const EdgeInsets.all(8),
+                              padding: margins(
+                                context,
+                                const EdgeInsets.all(8),
+                              ),
                               alignment: Alignment.topLeft,
                               decoration: BoxDecoration(
                                 color: fan[i].color,
@@ -777,7 +780,7 @@ class SetRing extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onOpen,
         child: Container(
-          padding: const EdgeInsets.all(12),
+          padding: margins(context, const EdgeInsets.all(12)),
           decoration: BoxDecoration(
             color: pal.ink.withValues(alpha: 0.06),
             borderRadius: rounded(16),

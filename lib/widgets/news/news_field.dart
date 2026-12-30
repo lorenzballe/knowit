@@ -657,9 +657,12 @@ class NewsRowCard extends StatelessWidget {
                       children: [
                         if (lead) ...[
                           Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 7,
-                              vertical: 3,
+                            padding: margins(
+                              context,
+                              const EdgeInsets.symmetric(
+                                horizontal: 7,
+                                vertical: 3,
+                              ),
                             ),
                             decoration: BoxDecoration(
                               color: p.ink.withValues(alpha: 0.12),
@@ -851,7 +854,10 @@ class _NewsCarouselState extends State<NewsCarousel> {
           children: [
             Container(
               height: height,
-              padding: const EdgeInsets.only(left: _gutter - _gap),
+              padding: margins(
+                context,
+                const EdgeInsets.only(left: _gutter - _gap),
+              ),
               child: NewsSideFade(
                 start: 6,
                 end: 24,
@@ -1030,7 +1036,10 @@ class _NewsDeskChipsState extends State<NewsDeskChips> {
               duration: const Duration(milliseconds: 250),
               curve: Curves.easeOutCubic,
               constraints: const BoxConstraints(minHeight: 36, minWidth: 44),
-              padding: const EdgeInsets.symmetric(horizontal: 13),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 13),
+              ),
               decoration: BoxDecoration(
                 color: on ? lit : p.ink.withValues(alpha: 0.06),
                 borderRadius: rounded(12),
@@ -1077,7 +1086,7 @@ class _NewsDeskChipsState extends State<NewsDeskChips> {
         child: SingleChildScrollView(
           key: const ValueKey('news-chips'),
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.fromLTRB(20, 0, 28, 0),
+          padding: margins(context, const EdgeInsets.fromLTRB(20, 0, 28, 0)),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

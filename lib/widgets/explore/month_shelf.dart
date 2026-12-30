@@ -5,7 +5,7 @@ import '../subject_icon.dart';
 import 'parts.dart';
 import 'section_look.dart';
 import '../card_edge.dart';
-import '../dress.dart' show Gap, Pad;
+import '../dress.dart' show Gap, margins, Pad;
 
 /// A month of one subject — artboard 131f's bento, with 132b's signature.
 ///
@@ -169,7 +169,7 @@ class _Small extends StatelessWidget {
       onTap: onTap,
       child: Container(
         width: 168 * ShelfScale.of(context),
-        padding: const EdgeInsets.all(13),
+        padding: margins(context, const EdgeInsets.all(13)),
         decoration: cardFace(context, pill.color, radius: 19),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

@@ -360,7 +360,10 @@ class ContinueBlock extends ExploreBlock with SectionLayout {
               height: height,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 20),
+                padding: margins(
+                  context,
+                  const EdgeInsets.symmetric(horizontal: 20),
+                ),
                 itemCount: started.length,
                 separatorBuilder: (_, _) => const Gap.across(10),
                 itemBuilder: (context, i) => SizedBox(

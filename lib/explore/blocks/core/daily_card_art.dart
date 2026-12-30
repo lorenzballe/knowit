@@ -198,12 +198,12 @@ class DailyFrame extends StatelessWidget {
               // ends, and the card grows.
               Container(
                 width: double.infinity,
-                padding: EdgeInsets.fromLTRB(
+                padding: margins(context, EdgeInsets.fromLTRB(
                   24,
                   sink == null ? height * artShare : 110,
                   24,
                   24,
-                ),
+                )),
                 decoration: sink == null
                     ? null
                     : BoxDecoration(gradient: sinking(sink)),
@@ -336,7 +336,7 @@ class DailyButton extends StatelessWidget {
       onTap: onTap,
       child: Container(
         constraints: const BoxConstraints(minHeight: 54),
-        padding: EdgeInsets.symmetric(horizontal: wide, vertical: 8),
+        padding: margins(context, EdgeInsets.symmetric(horizontal: wide, vertical: 8)),
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: quiet

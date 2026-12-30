@@ -269,7 +269,7 @@ class DayEndV5 extends StatelessWidget {
       const Spacer(),
       // The next step, already in sight: tomorrow is a level.
       Container(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        padding: margins(context, const EdgeInsets.fromLTRB(16, 14, 16, 14)),
         decoration: BoxDecoration(color: h.color.withValues(alpha: p.isDark ? 0.16 : 0.14), borderRadius: rounded(20)),
         child: Row(children: [
           markDisc('History', h.color, 40),
@@ -355,7 +355,7 @@ class ImprovingV5 extends StatelessWidget {
       Text('In Storia rispondi meglio.', style: AppText.display(size: 36, height: 1.05, spacing: -1, color: p.ink)),
       const Gap(24),
       Container(
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
+        padding: margins(context, const EdgeInsets.fromLTRB(20, 18, 20, 16)),
         decoration: BoxDecoration(color: p.surfaceRaised, borderRadius: rounded(24)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
@@ -363,7 +363,7 @@ class ImprovingV5 extends StatelessWidget {
             Pad(padding: const EdgeInsets.only(left: 4, bottom: 6), child: Text('su 10', style: AppText.body(size: 16, weight: FontWeight.w600, color: p.ink))),
             const Spacer(),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              padding: margins(context, const EdgeInsets.symmetric(horizontal: 10, vertical: 5)),
               decoration: BoxDecoration(color: hue.withValues(alpha: 0.18), borderRadius: rounded(20)),
               child: Text('+2 da lunedì', style: AppText.body(size: 13, weight: FontWeight.w700, color: c)),
             ),
@@ -465,7 +465,7 @@ class WeeklyV5 extends StatelessWidget {
       ]),
       const Gap(24),
       Container(
-        padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+        padding: margins(context, const EdgeInsets.fromLTRB(18, 16, 18, 16)),
         decoration: BoxDecoration(color: p.surfaceRaised, borderRadius: rounded(22)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
@@ -516,7 +516,7 @@ class WeeklyV5 extends StatelessWidget {
       Text('Sabato sera, se oggi manca', style: AppText.body(size: 13, color: p.inkMuted)),
       const Gap(8),
       Container(
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+        padding: margins(context, const EdgeInsets.fromLTRB(14, 12, 14, 12)),
         decoration: BoxDecoration(color: p.surfaceRaised, borderRadius: rounded(22)),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Container(
@@ -576,7 +576,7 @@ class SuggestionV5 extends StatelessWidget {
               aspectRatio: 0.7,
               child: Container(
                 decoration: BoxDecoration(color: today[i].$1, borderRadius: rounded(12)),
-                padding: const EdgeInsets.all(8),
+                padding: margins(context, const EdgeInsets.all(8)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   SubjectIcon(subject: today[i].$2, size: 16, ink: inkOn(today[i].$1)),
                   const Spacer(),
@@ -610,7 +610,7 @@ class SuggestionV5 extends StatelessWidget {
       ],
       const Gap(10),
       Container(
-        padding: const EdgeInsets.fromLTRB(18, 16, 16, 16),
+        padding: margins(context, const EdgeInsets.fromLTRB(18, 16, 16, 16)),
         decoration: BoxDecoration(color: p.surfaceRaised, borderRadius: rounded(22)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
@@ -637,7 +637,7 @@ class SuggestionV5 extends StatelessWidget {
             const Gap.across(8),
             Container(
               height: 42,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: margins(context, const EdgeInsets.symmetric(horizontal: 16)),
               alignment: Alignment.center,
               decoration: BoxDecoration(color: p.line, borderRadius: rounded(13)),
               child: Text('No, grazie', style: AppText.body(size: 15, weight: FontWeight.w600, color: p.ink)),

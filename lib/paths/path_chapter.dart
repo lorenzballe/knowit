@@ -108,15 +108,18 @@ Future<void> openChapter(
   });
   return showAstuteSheet<void>(
     context,
-    builder: (_) => AstuteSheet(
-      glow: const [],
-      bleed: true,
-      whole: kSheetWhole.on(app.remoteHere),
-      child: _ChapterSheet(
-        app: app,
-        path: path,
-        chapter: chapter.id,
-        note: note,
+    builder: dressed(
+      'sheet chapter',
+      (_) => AstuteSheet(
+        glow: const [],
+        bleed: true,
+        whole: kSheetWhole.on(app.remoteHere),
+        child: _ChapterSheet(
+          app: app,
+          path: path,
+          chapter: chapter.id,
+          note: note,
+        ),
       ),
     ),
   );

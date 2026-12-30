@@ -67,7 +67,7 @@ class _PartsOfferCardState extends State<PartsOfferCard> {
     final AppState app = widget.app;
     unawaited(app.notedPartsOfferAnswered(chose: true));
     await navigator.push(
-      MaterialPageRoute<void>(
+      AstuteRoute<void>(
         builder: (route) => GenresScreen(
           app: app,
           onBack: () => Navigator.of(route).pop(),

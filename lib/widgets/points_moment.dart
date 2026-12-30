@@ -145,7 +145,7 @@ class PointsMoment extends StatefulWidget {
   /// from the developer tools: only looked at, and gone on its own.
   static Future<void> preview(BuildContext context) =>
       Navigator.of(context, rootNavigator: true).push(
-        PageRouteBuilder<void>(
+        AstuteRouteBuilder<void>(
           opaque: false,
           transitionDuration: Duration.zero,
           reverseTransitionDuration: Duration.zero,

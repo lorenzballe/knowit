@@ -325,9 +325,9 @@ class _PlaceItInputState extends State<PlaceItInput> {
                       : const Duration(milliseconds: 160),
                   opacity: canLock || taken ? 1 : 0.35,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 18,
-                      vertical: 13,
+                    padding: margins(
+                      context,
+                      const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
                     ),
                     decoration: BoxDecoration(
                       color: pill.ink,

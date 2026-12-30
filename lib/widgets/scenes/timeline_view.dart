@@ -365,7 +365,10 @@ class _TimelineSceneViewState extends State<TimelineSceneView>
           child: ExcludeSemantics(
             child: Container(
               alignment: Alignment.topLeft,
-              padding: EdgeInsets.only(top: g.top(i) - i * g.laneH),
+              padding: margins(
+                context,
+                EdgeInsets.only(top: g.top(i) - i * g.laneH),
+              ),
               child: SizedBox(
                 height: g.textH,
                 child: AnimatedOpacity(
@@ -504,7 +507,10 @@ class _TimelineSceneViewState extends State<TimelineSceneView>
                     builder: (context, on, _) => Container(
                       constraints: const BoxConstraints(minHeight: 44),
                       alignment: Alignment.center,
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      padding: margins(
+                        context,
+                        const EdgeInsets.symmetric(horizontal: 20),
+                      ),
                       decoration: BoxDecoration(
                         color: ink.withValues(alpha: on),
                         border: Border.all(

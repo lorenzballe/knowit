@@ -917,7 +917,7 @@ class _CardInWords extends StatelessWidget {
         width: 366,
         height: 606,
         decoration: BoxDecoration(gradient: _graded(pill)),
-        padding: const EdgeInsets.fromLTRB(28, 26, 28, 26),
+        padding: margins(context, const EdgeInsets.fromLTRB(28, 26, 28, 26)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

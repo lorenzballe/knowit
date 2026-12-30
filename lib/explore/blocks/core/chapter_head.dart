@@ -50,7 +50,7 @@ class ChapterHead extends StatelessWidget {
       // The page's width, rule or no rule: its words start where every
       // shelf's do.
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: margins(context, const EdgeInsets.symmetric(horizontal: 20)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

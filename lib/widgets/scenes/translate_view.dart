@@ -676,7 +676,7 @@ class _TranslateSceneViewState extends State<TranslateSceneView>
             child: Container(
               height: 18,
               alignment: Alignment.center,
-              padding: const EdgeInsets.symmetric(horizontal: 10),
+              padding: margins(context, const EdgeInsets.symmetric(horizontal: 10)),
               decoration: BoxDecoration(
                 color: ink,
                 borderRadius: rounded(9),

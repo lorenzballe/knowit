@@ -317,7 +317,7 @@ class _HeadTileState extends State<HeadTile> {
       child: Container(
         width: widget.size.width,
         height: widget.size.height,
-        padding: const EdgeInsets.all(16),
+        padding: margins(context, const EdgeInsets.all(16)),
         decoration: cardFace(context, p.color, radius: 22),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -362,7 +362,10 @@ class _HeadTileState extends State<HeadTile> {
                 onTap: _typing ? null : _open,
                 child: Container(
                   height: 42,
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  padding: margins(
+                    context,
+                    const EdgeInsets.symmetric(horizontal: 12),
+                  ),
                   alignment: Alignment.centerLeft,
                   decoration: BoxDecoration(
                     color: answer != null ? fillOn(p) : null,
@@ -546,7 +549,7 @@ class SeenBlock extends ExploreBlock {
         child: Container(
           width: size.width,
           height: size.height,
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+          padding: margins(context, const EdgeInsets.fromLTRB(16, 16, 16, 0)),
           decoration: cardFace(context, p.color, radius: 22),
           clipBehavior: Clip.antiAlias,
           child: Column(
@@ -844,7 +847,7 @@ class CuriousBlock extends ExploreBlock {
         child: Container(
           width: across,
           height: across,
-          padding: EdgeInsets.all(across * 0.157),
+          padding: margins(context, EdgeInsets.all(across * 0.157)),
           decoration: BoxDecoration(
             color: p.color,
             shape: BoxShape.circle,
@@ -953,7 +956,7 @@ class MovingBlock extends ExploreBlock {
           height: size.height,
           decoration: cardFace(context, p.color, radius: 22),
           clipBehavior: Clip.antiAlias,
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+          padding: margins(context, const EdgeInsets.fromLTRB(16, 14, 16, 14)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

@@ -84,7 +84,7 @@ class BetSlip extends StatelessWidget {
     return Container(
       key: const ValueKey('bets-slip'),
       margin: const EdgeInsets.symmetric(horizontal: 20),
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+      padding: margins(context, const EdgeInsets.fromLTRB(18, 16, 18, 16)),
       decoration: BoxDecoration(color: ink.ground, borderRadius: rounded(22)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

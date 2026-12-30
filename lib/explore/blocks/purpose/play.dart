@@ -149,7 +149,7 @@ class TrickTile extends StatelessWidget {
       child: Container(
         width: size.width,
         height: size.height,
-        padding: const EdgeInsets.all(18),
+        padding: margins(context, const EdgeInsets.all(18)),
         decoration: cardFace(context, p.color, radius: 22),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -241,7 +241,10 @@ class _Option extends StatelessWidget {
             // 38 high as the canvas draws it; a move's name too long for
             // one line, at a larger text size, takes two.
             constraints: const BoxConstraints(minHeight: 38),
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+            ),
             alignment: Alignment.centerLeft,
             decoration: BoxDecoration(
               color: right ? p.ink : fillOn(p),
@@ -417,7 +420,7 @@ class PlayedBox extends StatelessWidget {
     final Palette pal = context.p;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
-      padding: const EdgeInsets.all(18),
+      padding: margins(context, const EdgeInsets.all(18)),
       decoration: BoxDecoration(
         color: pal.ink.withValues(alpha: 0.06),
         borderRadius: rounded(22),
@@ -445,7 +448,7 @@ class PlayedBox extends StatelessWidget {
                   Expanded(
                     child: Container(
                       key: ValueKey('played-$i'),
-                      padding: const EdgeInsets.all(12),
+                      padding: margins(context, const EdgeInsets.all(12)),
                       decoration: BoxDecoration(
                         color: pal.ink.withValues(alpha: 0.06),
                         borderRadius: rounded(14),

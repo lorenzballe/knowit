@@ -111,7 +111,10 @@ class _TrueFalseCard extends StatelessWidget {
             opacity: done && !picked && !ringed ? 0.4 : 1,
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 220),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+              ),
               decoration: BoxDecoration(
                 color: picked ? pill.ink : pill.ink.withValues(alpha: 0),
                 borderRadius: rounded(99),
@@ -356,7 +359,10 @@ class EditorialRow extends StatelessWidget {
           onTap: () => onOpen(pills, p),
           child: Container(
             width: 232 * ShelfScale.of(context),
-            padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
+            padding: margins(
+              context,
+              const EdgeInsets.fromLTRB(18, 18, 18, 18),
+            ),
             decoration: editorialFace(context, p.color),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -428,7 +434,10 @@ class StoryRow extends StatelessWidget {
             onTap: () => onPlay(pills, p, at(tile)),
             child: Container(
               width: 252 * ShelfScale.of(context),
-              padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+              padding: margins(
+                context,
+                const EdgeInsets.fromLTRB(18, 16, 18, 18),
+              ),
               decoration: editorialFace(context, p.color, radius: 26),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -471,7 +480,10 @@ class StoryRow extends StatelessWidget {
                   ),
                   Container(
                     height: 34,
-                    padding: const EdgeInsets.fromLTRB(10, 0, 14, 0),
+                    padding: margins(
+                      context,
+                      const EdgeInsets.fromLTRB(10, 0, 14, 0),
+                    ),
                     decoration: BoxDecoration(
                       color: p.color,
                       borderRadius: rounded(99),
@@ -556,7 +568,7 @@ class OriginRow extends StatelessWidget {
           onTap: () => onOpen(pills, p),
           child: Container(
             width: 206 * ShelfScale.of(context),
-            padding: const EdgeInsets.all(16),
+            padding: margins(context, const EdgeInsets.all(16)),
             decoration: cardFace(context, p.color, radius: 22),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -685,7 +697,7 @@ class SharpRow extends StatelessWidget {
           onTap: () => onOpen(pills, p),
           child: Container(
             width: 204 * ShelfScale.of(context),
-            padding: const EdgeInsets.all(16),
+            padding: margins(context, const EdgeInsets.all(16)),
             decoration: BoxDecoration(
               color: ground,
               borderRadius: rounded(22),
@@ -714,9 +726,9 @@ class SharpRow extends StatelessWidget {
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 7,
-                    vertical: 4,
+                  padding: margins(
+                    context,
+                    const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
                   ),
                   decoration: BoxDecoration(
                     color: accent,
@@ -787,14 +799,17 @@ class CameBackRow extends StatelessWidget {
           onTap: () => onOpen(shelf, p),
           child: Container(
             width: 200 * ShelfScale.of(context),
-            padding: const EdgeInsets.all(16),
+            padding: margins(context, const EdgeInsets.all(16)),
             decoration: cardFace(context, p.color, radius: 22),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
                   height: 26,
-                  padding: const EdgeInsets.fromLTRB(8, 0, 10, 0),
+                  padding: margins(
+                    context,
+                    const EdgeInsets.fromLTRB(8, 0, 10, 0),
+                  ),
                   decoration: BoxDecoration(
                     color: p.ink,
                     borderRadius: rounded(99),
@@ -897,7 +912,7 @@ class MoveRow extends StatelessWidget {
           onTap: () => onOpen(pills, p),
           child: Container(
             width: 196 * ShelfScale.of(context),
-            padding: const EdgeInsets.all(16),
+            padding: margins(context, const EdgeInsets.all(16)),
             decoration: cardFace(context, p.color, radius: 20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -918,7 +933,7 @@ class MoveRow extends StatelessWidget {
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.only(top: 9),
+                  padding: margins(context, const EdgeInsets.only(top: 9)),
                   decoration: BoxDecoration(
                     border: Border(top: BorderSide(color: hairOn(p))),
                   ),
@@ -963,7 +978,10 @@ class MoveBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color ink = context.p.ink;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
+      padding: margins(
+        context,
+        const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
+      ),
       decoration: BoxDecoration(
         color: lit ? context.p.inverse : ink.withValues(alpha: 0.08),
         borderRadius: rounded(8),
@@ -1056,7 +1074,10 @@ class WhatIfRow extends StatelessWidget {
                         ),
                       ),
                       Container(
-                        padding: const EdgeInsets.only(top: 11),
+                        padding: margins(
+                          context,
+                          const EdgeInsets.only(top: 11),
+                        ),
                         decoration: BoxDecoration(
                           border: Border(top: BorderSide(color: hairOn(p))),
                         ),
@@ -1179,7 +1200,7 @@ class HowSureShelf extends StatelessWidget {
               onTap: () => onOpen(pills, p),
               child: Container(
                 width: 290 * ShelfScale.of(context),
-                padding: const EdgeInsets.all(16),
+                padding: margins(context, const EdgeInsets.all(16)),
                 decoration: cardFace(context, p.color, radius: 20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1288,7 +1309,7 @@ class _UseTodayListState extends State<UseTodayList> {
       onTap: () => widget.onOpen(widget.pills, p),
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 15),
+        padding: margins(context, const EdgeInsets.fromLTRB(16, 14, 16, 15)),
         decoration: cardFace(context, p.color, radius: 17),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

@@ -261,7 +261,7 @@ class _SixtySecondsState extends State<SixtySeconds>
     double pad = 22,
   }) => Container(
     width: double.infinity,
-    padding: EdgeInsets.all(pad),
+    padding: margins(context, EdgeInsets.all(pad)),
     decoration: BoxDecoration(
       color: context.p.ink.withValues(alpha: 0.06),
       borderRadius: rounded(24),
@@ -351,7 +351,7 @@ class _SixtySecondsState extends State<SixtySeconds>
     return Container(
       key: const ValueKey('sixty-round'),
       constraints: const BoxConstraints(minHeight: 300),
-      padding: const EdgeInsets.all(18),
+      padding: margins(context, const EdgeInsets.all(18)),
       decoration: cardFace(context, p.color, radius: 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -561,7 +561,7 @@ class _SixtySecondsState extends State<SixtySeconds>
       behavior: HitTestBehavior.opaque,
       onTap: () => widget.onOpen(widget.pills, p),
       child: Container(
-        padding: const EdgeInsets.only(top: 12),
+        padding: margins(context, const EdgeInsets.only(top: 12)),
         decoration: BoxDecoration(
           border: Border(top: BorderSide(color: ink.withValues(alpha: 0.1))),
         ),
@@ -570,7 +570,10 @@ class _SixtySecondsState extends State<SixtySeconds>
           children: [
             Container(
               height: 22,
-              padding: const EdgeInsets.symmetric(horizontal: 8),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 8),
+              ),
               alignment: Alignment.center,
               decoration: cardFace(context, p.color, radius: 7),
               child: Text(

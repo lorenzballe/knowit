@@ -175,7 +175,7 @@ class YourPathRow extends StatelessWidget {
 
 /// Every path there is, each by its own picture: the skills' or the
 /// subjects', by a switch over them, the reader's own first in each.
-class EveryPathScreen extends StatefulWidget {
+class EveryPathScreen extends StatefulWidget implements NamedScreen {
   const EveryPathScreen({super.key, required this.app});
 
   final AppState app;
@@ -189,10 +189,12 @@ class EveryPathScreen extends StatefulWidget {
       'from': from,
       'is_plus': app.isPlus,
     });
-    return Navigator.of(
-      context,
-    ).push(MaterialPageRoute<void>(builder: (_) => EveryPathScreen(app: app)));
+    return Navigator.of(context)
+        .push(AstuteRoute<void>(builder: (_) => EveryPathScreen(app: app)));
   }
+
+  @override
+  String get screenName => 'every path';
 
   @override
   State<EveryPathScreen> createState() => _EveryPathScreenState();
@@ -261,7 +263,10 @@ class _EveryPathScreenState extends State<EveryPathScreen> {
                   controller: _scroll,
                   slivers: [
                     SliverPadding(
-                      padding: EdgeInsets.fromLTRB(side, top + 14, side, 18),
+                      padding: margins(
+                        context,
+                        EdgeInsets.fromLTRB(side, top + 14, side, 18),
+                      ),
                       sliver: SliverToBoxAdapter(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -291,11 +296,14 @@ class _EveryPathScreenState extends State<EveryPathScreen> {
                       ),
                     ),
                     SliverPadding(
-                      padding: EdgeInsets.fromLTRB(
-                        side,
-                        0,
-                        side,
-                        MediaQuery.paddingOf(context).bottom + 28,
+                      padding: margins(
+                        context,
+                        EdgeInsets.fromLTRB(
+                          side,
+                          0,
+                          side,
+                          MediaQuery.paddingOf(context).bottom + 28,
+                        ),
                       ),
                       sliver: SliverGrid.builder(
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(

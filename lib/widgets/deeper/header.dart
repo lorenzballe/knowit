@@ -121,9 +121,12 @@ class DeeperHeader extends StatelessWidget {
                       label: l.deeperTitle,
                       child: ExcludeSemantics(
                         child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 6,
+                          padding: margins(
+                            context,
+                            const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 6,
+                            ),
                           ),
                           decoration: BoxDecoration(
                             color: ink,

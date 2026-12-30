@@ -220,7 +220,7 @@ class _WeekTile extends StatelessWidget {
       onToday: onToday,
       radius: 20,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
+        padding: margins(context, const EdgeInsets.fromLTRB(16, 14, 12, 14)),
         decoration: BoxDecoration(
           color: p.surfaceRaised,
           borderRadius: rounded(20),
@@ -343,7 +343,10 @@ class _WeekTop extends StatelessWidget {
           onToday: onToday,
           radius: 18,
           child: Container(
-            padding: const EdgeInsets.fromLTRB(16, 15, 12, 15),
+            padding: margins(
+              context,
+              const EdgeInsets.fromLTRB(16, 15, 12, 15),
+            ),
             decoration: BoxDecoration(
               color: p.surfaceRaised,
               borderRadius: rounded(18),
@@ -893,7 +896,10 @@ class _PlusTag extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.p;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      padding: margins(
+        context,
+        const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      ),
       decoration: BoxDecoration(
         color: p.link.withValues(alpha: 0.13),
         borderRadius: rounded(999),

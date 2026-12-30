@@ -183,7 +183,10 @@ class FoundersBlock extends ExploreBlock with SectionLayout {
         height: height,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: _faceEdge),
+          padding: margins(
+            context,
+            const EdgeInsets.symmetric(horizontal: _faceEdge),
+          ),
           itemCount: people.length,
           separatorBuilder: (_, _) => const SizedBox(width: _faceGap),
           itemBuilder: (context, i) => faces
@@ -755,7 +758,7 @@ Future<void> openFounder(
     'is_plus': app.isPlus,
   });
   return Navigator.of(context).push(
-    MaterialPageRoute(
+    AstuteRoute(
       builder: (_) => FounderScreen(app: app, shelf: shelf),
     ),
   );
@@ -766,13 +769,16 @@ Future<void> openFounder(
 /// that opens, with their words about it and where they said them, which a
 /// tap opens; at its foot, that these are books they recommended in public
 /// and that they have no connection with Astute, and who took the photo.
-class FounderScreen extends StatelessWidget {
+class FounderScreen extends StatelessWidget implements NamedScreen {
   const FounderScreen({super.key, required this.app, required this.shelf});
 
   final AppState app;
   final FounderShelf shelf;
 
   /// The book of the week's id: whole for everybody.
+
+  @override
+  String get screenName => 'founder';
 
   @override
   Widget build(BuildContext context) {
@@ -792,11 +798,14 @@ class FounderScreen extends StatelessWidget {
           ),
           builder: (context, top) => ListView(
             key: ValueKey('founder-page-${f.id}'),
-            padding: EdgeInsets.fromLTRB(
-              20,
-              top + 4,
-              20,
-              MediaQuery.paddingOf(context).bottom + 28,
+            padding: margins(
+              context,
+              EdgeInsets.fromLTRB(
+                20,
+                top + 4,
+                20,
+                MediaQuery.paddingOf(context).bottom + 28,
+              ),
             ),
             children: [
               Center(child: FounderFace(founder: f, size: 112)),

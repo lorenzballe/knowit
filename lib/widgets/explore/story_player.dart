@@ -1331,7 +1331,10 @@ class _Action extends StatelessWidget {
         onTap: onTap,
         child: Container(
           constraints: BoxConstraints(minHeight: filled ? 56 : 50),
-          padding: const EdgeInsets.symmetric(horizontal: _pad, vertical: 12),
+          padding: margins(
+            context,
+            const EdgeInsets.symmetric(horizontal: _pad, vertical: 12),
+          ),
           decoration: BoxDecoration(
             // Solid, so the mark drawn large behind the story never shows
             // through a button.
@@ -1607,9 +1610,9 @@ class _StagedBeat extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 4,
+                      padding: margins(
+                        context,
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                       ),
                       decoration: BoxDecoration(
                         color: ink,
@@ -1746,9 +1749,12 @@ class _Pick extends StatelessWidget {
             duration: const Duration(milliseconds: 220),
             curve: Curves.easeOutCubic,
             width: double.infinity,
-            padding: const EdgeInsets.symmetric(
-              horizontal: 20,
-              vertical: _StagedBeat._optionPad,
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(
+                horizontal: 20,
+                vertical: _StagedBeat._optionPad,
+              ),
             ),
             decoration: BoxDecoration(
               color: chosen ? ink : ink.withValues(alpha: 0.1),

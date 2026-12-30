@@ -87,7 +87,7 @@ class _SurpriseMeState extends State<SurpriseMe> {
                 child: card == null
                     ? Container(
                         key: const ValueKey('surprise-idle'),
-                        padding: const EdgeInsets.all(24),
+                        padding: margins(context, const EdgeInsets.all(24)),
                         decoration: BoxDecoration(
                           color: context.p.isDark
                               ? const Color(0xFF0E0E10)
@@ -131,7 +131,7 @@ class _SurpriseMeState extends State<SurpriseMe> {
                       )
                     : Container(
                         key: ValueKey('surprise-${card.id}'),
-                        padding: const EdgeInsets.all(18),
+                        padding: margins(context, const EdgeInsets.all(18)),
                         decoration: BoxDecoration(
                           color: card.color,
                           borderRadius: rounded(22),

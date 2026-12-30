@@ -100,12 +100,12 @@ class _NewsScaffold extends StatelessWidget {
             child: ListView(
               key: listKey,
               controller: controller,
-              padding: EdgeInsets.fromLTRB(
+              padding: margins(context, EdgeInsets.fromLTRB(
                 0,
                 barTop + _barHeight + 18,
                 0,
                 safe.bottom + voiceDockRoom(context) + 48,
-              ),
+              )),
               children: children,
             ),
           ),
@@ -162,7 +162,7 @@ class _ListenButton extends StatelessWidget {
         child: Container(
           height: 40,
           constraints: const BoxConstraints(maxWidth: 200),
-          padding: const EdgeInsets.only(left: 6, right: 14),
+          padding: margins(context, const EdgeInsets.only(left: 6, right: 14)),
           decoration: BoxDecoration(
             color: p.surfaceRaised,
             borderRadius: rounded(20),
@@ -252,7 +252,7 @@ class _Masthead extends StatelessWidget {
 /// everything. Its sections come one after another ([_today], then
 /// [after]), so the week's news can follow as a section of its own ("This
 /// week") without the page changing shape.
-class NewsTodayPage extends StatefulWidget {
+class NewsTodayPage extends StatefulWidget implements NamedScreen {
   const NewsTodayPage({
     super.key,
     required this.isRead,
@@ -272,10 +272,13 @@ class NewsTodayPage extends StatefulWidget {
     required bool Function(Pill) isRead,
     NewsReadAt? onRead,
   }) => Navigator.of(context).push(
-    MaterialPageRoute<void>(
+    AstuteRoute<void>(
       builder: (_) => NewsTodayPage(isRead: isRead, onRead: onRead),
     ),
   );
+
+  @override
+  String get screenName => 'news today';
 
   @override
   State<NewsTodayPage> createState() => _NewsTodayPageState();
@@ -553,7 +556,7 @@ class _DeskHead extends StatelessWidget {
 }
 
 /// One desk of the day: "Economy today", every story of it.
-class NewsDeskPage extends StatefulWidget {
+class NewsDeskPage extends StatefulWidget implements NamedScreen {
   const NewsDeskPage({
     super.key,
     required this.desk,
@@ -572,10 +575,13 @@ class NewsDeskPage extends StatefulWidget {
     required bool Function(Pill) isRead,
     NewsReadAt? onRead,
   }) => Navigator.of(context).push(
-    MaterialPageRoute<void>(
+    AstuteRoute<void>(
       builder: (_) => NewsDeskPage(desk: desk, isRead: isRead, onRead: onRead),
     ),
   );
+
+  @override
+  String get screenName => 'news desk';
 
   @override
   State<NewsDeskPage> createState() => _NewsDeskPageState();

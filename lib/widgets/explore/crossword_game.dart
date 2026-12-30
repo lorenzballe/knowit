@@ -446,7 +446,10 @@ class CrosswordOpening extends StatelessWidget {
           Expanded(
             child: SingleChildScrollView(
               key: const ValueKey('crossword-opening'),
-              padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
+              padding: margins(
+                context,
+                const EdgeInsets.fromLTRB(20, 14, 20, 24),
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -558,7 +561,7 @@ class _StoryRow extends StatelessWidget {
         onTap: onTap,
         borderRadius: rounded(12),
         child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 12),
+          padding: margins(context, const EdgeInsets.symmetric(vertical: 12)),
           decoration: BoxDecoration(
             border: Border(bottom: BorderSide(color: p.line, width: 0.8)),
           ),
@@ -845,7 +848,10 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
     final _Scope? picked = await showModalBottomSheet<_Scope>(
       context: context,
       backgroundColor: Colors.transparent,
-      builder: (context) => _HelpSheet(check: check),
+      builder: dressed(
+        'sheet crossword scope',
+        (context) => _HelpSheet(check: check),
+      ),
     );
     if (mounted) _openKeys();
     return mounted ? picked : null;
@@ -896,8 +902,11 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (context) =>
-          _ClueSheet(game: game, current: _entry, tone: widget.kit.look.tone),
+      builder: dressed(
+        'sheet crossword clues',
+        (context) =>
+            _ClueSheet(game: game, current: _entry, tone: widget.kit.look.tone),
+      ),
     );
     if (!mounted) return;
     if (picked != null) _toEntry(picked);
@@ -1166,9 +1175,9 @@ class _Aside extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 36),
           child: Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: named ? 12 : 10,
-              vertical: 7,
+            padding: margins(
+              context,
+              EdgeInsets.symmetric(horizontal: named ? 12 : 10, vertical: 7),
             ),
             decoration: BoxDecoration(
               color: p.ink.withValues(alpha: p.isDark ? 0.09 : 0.06),
@@ -1469,7 +1478,7 @@ class _HelpSheet extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+          padding: margins(context, const EdgeInsets.fromLTRB(20, 0, 20, 12)),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1735,7 +1744,7 @@ class _ClueSheetState extends State<_ClueSheet> {
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Container(
                   key: const ValueKey('crossword-tabs'),
-                  padding: const EdgeInsets.all(3),
+                  padding: margins(context, const EdgeInsets.all(3)),
                   decoration: BoxDecoration(
                     color: p.ink.withValues(alpha: p.isDark ? 0.08 : 0.05),
                     borderRadius: rounded(99),
@@ -1781,7 +1790,10 @@ class _ClueSheetState extends State<_ClueSheet> {
               Flexible(
                 child: ListView(
                   shrinkWrap: true,
-                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+                  padding: margins(
+                    context,
+                    const EdgeInsets.fromLTRB(20, 4, 20, 16),
+                  ),
                   children: [
                     for (final CrosswordEntry e in shown)
                       InkWell(

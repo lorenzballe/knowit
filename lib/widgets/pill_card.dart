@@ -475,7 +475,7 @@ class PillCard extends StatelessWidget {
     // own, and lifted by a shadow that stays under the card (card_edge.dart).
     return Container(
       decoration: cardFace(context, pill.color, radius: 34, lift: 1),
-      padding: const EdgeInsets.fromLTRB(28, 26, 28, 26),
+      padding: margins(context, const EdgeInsets.fromLTRB(28, 26, 28, 26)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -559,10 +559,10 @@ class PillCard extends StatelessWidget {
                       if (isReview || isOwn) ...[
                         const Gap.across(9),
                         Container(
-                          padding: const EdgeInsets.symmetric(
+                          padding: margins(context, const EdgeInsets.symmetric(
                             horizontal: 10,
                             vertical: 4,
-                          ),
+                          )),
                           decoration: BoxDecoration(
                             color: pill.wash,
                             borderRadius: rounded(999),
@@ -722,7 +722,7 @@ class PlacePill extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color muted = quietInk(ink, 0.72);
     final Widget pill = Container(
-      padding: const EdgeInsets.fromLTRB(7, 4, 10, 4),
+      padding: margins(context, const EdgeInsets.fromLTRB(7, 4, 10, 4)),
       decoration: BoxDecoration(
         color: wash,
         borderRadius: rounded(999),
@@ -1724,7 +1724,7 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
           child: Pad(
             padding: const EdgeInsets.only(top: 6),
             child: Container(
-              padding: const EdgeInsets.fromLTRB(8, 5, 12, 5),
+              padding: margins(context, const EdgeInsets.fromLTRB(8, 5, 12, 5)),
               decoration: BoxDecoration(
                 color: ink.withValues(alpha: 0.12),
                 borderRadius: rounded(99),
@@ -1913,7 +1913,7 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
         if (_hintOpen)
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.fromLTRB(14, 12, 14, 13),
+            padding: margins(context, const EdgeInsets.fromLTRB(14, 12, 14, 13)),
             decoration: BoxDecoration(
               color: pill.wash,
               borderRadius: rounded(14),
@@ -2418,7 +2418,7 @@ class _NumberInputState extends State<_NumberInput> {
           child: LayoutBuilder(
             builder: (context, box) => Container(
               height: 54,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: margins(context, const EdgeInsets.symmetric(horizontal: 16)),
               decoration: BoxDecoration(
                 // Filled, never outlined: a touch deeper than the panels'
                 // wash, which leaned on a hairline to stand off the card.
@@ -2649,10 +2649,10 @@ class _ChoiceButton extends StatelessWidget {
           // Filled at once, not faded in: a key that is down is down.
           child: Container(
             width: double.infinity,
-            padding: const EdgeInsets.symmetric(
+            padding: margins(context, const EdgeInsets.symmetric(
               horizontal: padX,
               vertical: padY,
-            ),
+            )),
             // Filled, never outlined: the option a touch deeper than the
             // card's panels, the reader's own read again deeper still. The
             // edge keeps its width, clear, so nothing inside moves.
@@ -2827,7 +2827,7 @@ class _ConfidenceStep extends StatelessWidget {
         child: _Press(
           onTap: onPick == null ? null : () => onPick!(level),
           child: Container(
-            padding: EdgeInsets.symmetric(horizontal: padX, vertical: 13),
+            padding: margins(context, EdgeInsets.symmetric(horizontal: padX, vertical: 13)),
             alignment: padX == 0 ? Alignment.center : null,
             decoration: BoxDecoration(
               // Filled, never outlined (see _ChoiceButton).
@@ -2960,7 +2960,7 @@ class _ReasonStepState extends State<_ReasonStep> {
         ),
         const Gap(10),
         Container(
-          padding: const EdgeInsets.fromLTRB(14, 4, 14, 4),
+          padding: margins(context, const EdgeInsets.fromLTRB(14, 4, 14, 4)),
           decoration: BoxDecoration(
             color: pill.wash,
             borderRadius: rounded(14),

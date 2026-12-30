@@ -195,7 +195,7 @@ class StampBlock extends ShapeBlock {
       height: size.height + 24,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.fromLTRB(24, 10, 24, 14),
+        padding: margins(context, const EdgeInsets.fromLTRB(24, 10, 24, 14)),
         itemCount: cards.length,
         separatorBuilder: (_, _) => const Gap.across(14),
         itemBuilder: (context, i) {
@@ -666,9 +666,9 @@ class TryBlock extends ShapeBlock {
               Container(
                 constraints: BoxConstraints(minHeight: band),
                 color: tone(p, Tones.half),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 7,
+                padding: margins(
+                  context,
+                  const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                 ),
                 child: Row(
                   children: [
@@ -897,9 +897,9 @@ class _SidesCardState extends State<_SidesCard> {
                 opacity: taken != null && !mine ? 0.42 : 1,
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 220),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 6,
+                  padding: margins(
+                    context,
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   ),
                   decoration: BoxDecoration(
                     color: mine ? p.ink : p.ink.withValues(alpha: 0),

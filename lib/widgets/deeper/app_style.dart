@@ -923,7 +923,10 @@ class AppChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+    padding: margins(
+      context,
+      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+    ),
     decoration: BoxDecoration(
       color: colour.withValues(alpha: context.p.isDark ? 0.16 : 0.12),
       borderRadius: rounded(999),
@@ -1051,7 +1054,10 @@ class _AppAskButtonState extends State<AppAskButton> {
           child: AnimatedContainer(
             duration: calm,
             curve: Curves.easeOutCubic,
-            padding: const EdgeInsets.fromLTRB(18, 13, 22, 13),
+            padding: margins(
+              context,
+              const EdgeInsets.fromLTRB(18, 13, 22, 13),
+            ),
             decoration: BoxDecoration(
               color: fill,
               gradient: on
@@ -1227,7 +1233,10 @@ class AppSource extends StatelessWidget {
                     go();
                   },
                   child: Container(
-                    padding: const EdgeInsets.fromLTRB(18, 11, 16, 11),
+                    padding: margins(
+                      context,
+                      const EdgeInsets.fromLTRB(18, 11, 16, 11),
+                    ),
                     decoration: BoxDecoration(
                       color: p.surfaceRaised,
                       borderRadius: rounded(999),

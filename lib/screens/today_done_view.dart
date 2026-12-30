@@ -1730,10 +1730,10 @@ class _CardFace extends StatelessWidget {
                       SizedBox(width: 8 * s),
                       // The deck's own chip, at the shelf's scale.
                       Container(
-                        padding: EdgeInsets.symmetric(
+                        padding: margins(context, EdgeInsets.symmetric(
                           horizontal: 7 * s,
                           vertical: 2.5 * s,
-                        ),
+                        )),
                         decoration: BoxDecoration(
                           color: pill.wash,
                           borderRadius: rounded(999),
@@ -2431,10 +2431,10 @@ class _Back extends StatelessWidget {
               // The line to keep in its box, as a drawn card's page has it.
               Container(
                 width: double.infinity,
-                padding: EdgeInsets.symmetric(
+                padding: margins(context, EdgeInsets.symmetric(
                   horizontal: 16 * s,
                   vertical: 9.5 * s,
-                ),
+                )),
                 decoration: BoxDecoration(
                   color: pill.ink.withValues(alpha: 0.09),
                   borderRadius: rounded(14 * s),

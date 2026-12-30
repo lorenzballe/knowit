@@ -233,7 +233,7 @@ class _Claim extends StatelessWidget {
     final int? after = stance.after;
     final double type = bySize(size, s: 19, m: 23, l: 26);
     return Container(
-      padding: const EdgeInsets.all(18),
+      padding: margins(context, const EdgeInsets.all(18)),
       decoration: cardFace(context, pill.color, radius: 22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

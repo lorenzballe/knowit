@@ -115,7 +115,10 @@ class SheetPrimary extends StatelessWidget {
             duration: const Duration(milliseconds: 160),
             child: Container(
               constraints: const BoxConstraints(minHeight: height),
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              ),
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: fill,
@@ -204,33 +207,36 @@ Future<bool?> showConfirmDialog(
   final Palette p = context.p;
   return showDialog<bool>(
     context: context,
-    builder: (dialogContext) => AlertDialog(
-      key: dialogKey,
-      backgroundColor: p.surface,
-      shape: RoundedRectangleBorder(borderRadius: rounded(28)),
-      titlePadding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
-      contentPadding: const EdgeInsets.fromLTRB(24, 10, 24, 12),
-      title: Text(title, style: AppText.display(size: 19, color: p.ink)),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              body,
-              style: AppText.body(size: 14, height: 1.45, color: p.inkMuted),
-            ),
-            const Gap(22),
-            SheetActions(
-              primaryKey: confirmKey,
-              primary: confirm,
-              onPrimary: () => Navigator.of(dialogContext).pop(true),
-              secondaryKey: cancelKey,
-              secondary: cancel,
-              onSecondary: () => Navigator.of(dialogContext).pop(false),
-              destructive: destructive,
-            ),
-          ],
+    builder: dressed(
+      'sheet confirm',
+      (dialogContext) => AlertDialog(
+        key: dialogKey,
+        backgroundColor: p.surface,
+        shape: RoundedRectangleBorder(borderRadius: rounded(28)),
+        titlePadding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
+        contentPadding: const EdgeInsets.fromLTRB(24, 10, 24, 12),
+        title: Text(title, style: AppText.display(size: 19, color: p.ink)),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                body,
+                style: AppText.body(size: 14, height: 1.45, color: p.inkMuted),
+              ),
+              const Gap(22),
+              SheetActions(
+                primaryKey: confirmKey,
+                primary: confirm,
+                onPrimary: () => Navigator.of(dialogContext).pop(true),
+                secondaryKey: cancelKey,
+                secondary: cancel,
+                onSecondary: () => Navigator.of(dialogContext).pop(false),
+                destructive: destructive,
+              ),
+            ],
+          ),
         ),
       ),
     ),
@@ -281,7 +287,10 @@ class SheetTonal extends StatelessWidget {
             duration: const Duration(milliseconds: 160),
             child: Container(
               constraints: const BoxConstraints(minHeight: SheetPrimary.height),
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              ),
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: p.ink.withValues(alpha: 0.09),

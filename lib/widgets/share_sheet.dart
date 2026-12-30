@@ -40,7 +40,7 @@ Future<void> showShareSheet(BuildContext context, Pill pill) {
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     barrierColor: const Color(0x8C141416),
-    builder: (_) => _ShareSheet(pill: pill),
+    builder: dressed('sheet share', (_) => _ShareSheet(pill: pill)),
   );
 }
 
@@ -271,7 +271,7 @@ class _ShareCard extends StatelessWidget {
       key: const ValueKey('share-picture'),
       aspectRatio: 4 / 5,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(28, 26, 28, 22),
+        padding: margins(context, const EdgeInsets.fromLTRB(28, 26, 28, 22)),
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           borderRadius: rounded(26),

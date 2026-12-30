@@ -56,7 +56,7 @@ typedef OpenLink = Future<void> Function(Uri link);
 /// The three ways into a story.
 enum NewsTab { overview, simply, sides }
 
-class NewsStoryPage extends StatelessWidget {
+class NewsStoryPage extends StatelessWidget implements NamedScreen {
   const NewsStoryPage({
     super.key,
     required this.pill,
@@ -82,7 +82,7 @@ class NewsStoryPage extends StatelessWidget {
   static Future<void> open(BuildContext context, Pill pill) {
     final answer = moreLess;
     return Navigator.of(context).push(
-      MaterialPageRoute<void>(
+      AstuteRoute<void>(
         builder: (context) => NewsStoryPage(
           pill: pill,
           onMoreLess: answer == null
@@ -101,6 +101,9 @@ class NewsStoryPage extends StatelessWidget {
     }
     await launchUrl(link, mode: LaunchMode.externalApplication);
   }
+
+  @override
+  String get screenName => 'news story';
 
   @override
   Widget build(BuildContext context) {
@@ -133,12 +136,15 @@ class NewsStoryPage extends StatelessWidget {
                 child: SingleChildScrollView(
                   key: ValueKey('news-story-${pill.id}'),
                   // Under the way back, as tall as it stands; over the bar.
-                  padding: EdgeInsets.fromLTRB(
-                    0,
-                    safe.top + 6 + 44 + 18,
-                    0,
-                    // Clear of the floating bar: its foot, its height, a gap.
-                    safe.bottom + dock + 14 + 50 + 28,
+                  padding: margins(
+                    context,
+                    EdgeInsets.fromLTRB(
+                      0,
+                      safe.top + 6 + 44 + 18,
+                      0,
+                      // Clear of the floating bar: its foot, its height, a gap.
+                      safe.bottom + dock + 14 + 50 + 28,
+                    ),
                   ),
                   child: Center(
                     child: ConstrainedBox(
@@ -252,7 +258,10 @@ class _Bar extends StatelessWidget {
                 live: true,
                 child: Container(
                   height: 50,
-                  padding: const EdgeInsets.fromLTRB(18, 0, 22, 0),
+                  padding: margins(
+                    context,
+                    const EdgeInsets.fromLTRB(18, 0, 22, 0),
+                  ),
                   decoration: BoxDecoration(
                     color: p.inverse,
                     borderRadius: rounded(25),
@@ -598,7 +607,7 @@ class _Sides extends StatelessWidget {
   Widget build(BuildContext context) {
     final Palette p = context.p;
     Widget side(NewsSide side) => Container(
-      padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
+      padding: margins(context, const EdgeInsets.fromLTRB(14, 14, 14, 16)),
       decoration: BoxDecoration(
         color: p.surfaceRaised,
         borderRadius: rounded(16),
@@ -746,7 +755,10 @@ class _SourceChip extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          padding: margins(
+            context,
+            const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          ),
           decoration: BoxDecoration(
             color: p.surfaceRaised,
             borderRadius: rounded(10),
@@ -798,7 +810,7 @@ class _MoreLessState extends State<_MoreLess> {
               },
         child: Container(
           height: 34,
-          padding: const EdgeInsets.symmetric(horizontal: 14),
+          padding: margins(context, const EdgeInsets.symmetric(horizontal: 14)),
           decoration: BoxDecoration(
             borderRadius: rounded(17),
             border: Border.all(color: _picked == more ? p.inkMuted : p.line),

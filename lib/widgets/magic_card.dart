@@ -144,7 +144,7 @@ class _MagicCardState extends State<MagicCard>
           color: _rim ? context.p.surface : context.p.surfaceRaised,
           borderRadius: rounded(_Rim.radius),
         ),
-        padding: const EdgeInsets.fromLTRB(26, 26, 26, 22),
+        padding: margins(context, const EdgeInsets.fromLTRB(26, 26, 26, 22)),
         child: LayoutBuilder(
           builder: (context, box) {
             final (bool note, bool line, double? shrunk) = _fit(context, box);

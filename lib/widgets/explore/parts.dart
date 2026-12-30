@@ -184,7 +184,10 @@ class SideRow extends StatelessWidget {
       child: ListView.separated(
         controller: controller,
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+        padding: margins(
+          context,
+          const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+        ),
         itemCount: count,
         separatorBuilder: (_, _) => SizedBox(width: gap),
         itemBuilder: itemBuilder,

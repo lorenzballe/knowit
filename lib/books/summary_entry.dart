@@ -366,7 +366,7 @@ class SummaryPartRow extends StatelessWidget {
       child: lit
           ? Container(
               margin: const EdgeInsets.symmetric(vertical: 4),
-              padding: const EdgeInsets.fromLTRB(10, 12, 10, 12),
+              padding: margins(context, const EdgeInsets.fromLTRB(10, 12, 10, 12)),
               decoration: BoxDecoration(
                 color: p.surfaceRaised,
                 borderRadius: rounded(16),

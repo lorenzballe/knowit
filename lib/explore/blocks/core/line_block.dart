@@ -150,7 +150,7 @@ class DayLineCard extends StatelessWidget {
         ),
         // A little more room than a card without an edge needs, so the
         // words stand clear of the light round them.
-        padding: const EdgeInsets.fromLTRB(20, 20, 8, 14),
+        padding: margins(context, const EdgeInsets.fromLTRB(20, 20, 8, 14)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

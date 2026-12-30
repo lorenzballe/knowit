@@ -120,7 +120,7 @@ Future<void> showWhySheet(
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     barrierColor: const Color(0x8C141416),
-    builder: (_) => WhySheet(app: app, why: why),
+    builder: dressed('sheet why', (_) => WhySheet(app: app, why: why)),
   );
 }
 
@@ -162,11 +162,14 @@ class WhySheet extends StatelessWidget {
         color: p.surface,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
       ),
-      padding: EdgeInsets.fromLTRB(
-        22,
-        14,
-        22,
-        MediaQuery.paddingOf(context).bottom + 16,
+      padding: margins(
+        context,
+        EdgeInsets.fromLTRB(
+          22,
+          14,
+          22,
+          MediaQuery.paddingOf(context).bottom + 16,
+        ),
       ),
       child: SingleChildScrollView(
         child: ListenableBuilder(
@@ -220,7 +223,7 @@ class WhySheet extends StatelessWidget {
                       final NavigatorState nav = Navigator.of(context);
                       nav.pop();
                       nav.push(
-                        MaterialPageRoute<void>(
+                        AstuteRoute<void>(
                           builder: (_) =>
                               TuneScreen(app: app, picked: app.pickedTopics),
                         ),
@@ -267,7 +270,7 @@ class _Panel extends StatelessWidget {
   Widget build(BuildContext context) {
     final Palette p = context.p;
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: margins(context, const EdgeInsets.all(20)),
       decoration: BoxDecoration(
         color: p.panel(0.08),
         borderRadius: rounded(24),
@@ -760,7 +763,10 @@ class _ThumbButtonState extends State<_ThumbButton>
                 child: Container(
                   height: 52,
                   alignment: Alignment.center,
-                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  padding: margins(
+                    context,
+                    const EdgeInsets.symmetric(horizontal: 14),
+                  ),
                   // One line always: a long word, or large text, shrinks.
                   child: FittedBox(
                     fit: BoxFit.scaleDown,

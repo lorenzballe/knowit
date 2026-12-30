@@ -107,7 +107,10 @@ class _Cover extends StatelessWidget {
         ? storyCoverArt(p)
         : null;
     final Widget chip = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      padding: margins(
+        context,
+        const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      ),
       decoration: BoxDecoration(color: ink, borderRadius: rounded(99)),
       child: Text(
         upper(context, kind),

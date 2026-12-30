@@ -26,7 +26,7 @@ import '../analytics.dart';
 /// to find again, or the cards they held down because they liked them.
 enum Shelf { saved, liked }
 
-class SavedScreen extends StatefulWidget {
+class SavedScreen extends StatefulWidget implements NamedScreen {
   final AppState app;
 
   /// The empty shelf's way on: the Today tab, where cards are kept from.
@@ -44,6 +44,9 @@ class SavedScreen extends StatefulWidget {
     this.onBack,
     this.shelf = Shelf.saved,
   });
+
+  @override
+  String get screenName => shelf == Shelf.liked ? 'liked' : 'saved';
 
   @override
   State<SavedScreen> createState() => _SavedScreenState();
@@ -151,7 +154,7 @@ class _SavedScreenState extends State<SavedScreen> {
                 // The archive, on either plan: the free plan's week, and
                 // inside it the lock on the days before.
                 onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(
+                  AstuteRoute(
                     builder: (routeContext) => ArchiveScreen(
                       app: app,
                       onBack: () => Navigator.of(routeContext).pop(),
@@ -160,7 +163,7 @@ class _SavedScreenState extends State<SavedScreen> {
                 ),
                 child: Container(
                   constraints: const BoxConstraints(minHeight: 44),
-                  padding: const EdgeInsets.only(left: 10),
+                  padding: margins(context, const EdgeInsets.only(left: 10)),
                   child: Row(
                     children: [
                       Icon(
@@ -247,7 +250,7 @@ class _SavedScreenState extends State<SavedScreen> {
   /// a swipe either side of it.
   void _open(BuildContext context, Pill pill, List<Pill> shown) =>
       Navigator.of(context).push(
-        MaterialPageRoute(
+        AstuteRoute(
           builder: (_) => PillDetailScreen(pill: pill, app: app, among: shown),
         ),
       );
@@ -263,49 +266,52 @@ class _SavedScreenState extends State<SavedScreen> {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
-      builder: (sheet) => SafeArea(
-        child: Pad(
-          padding: const EdgeInsets.fromLTRB(10, 16, 10, 8),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Pad(
-                padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
-                child: Text(
-                  pill.question,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppText.body(
-                    size: 13.5,
-                    weight: FontWeight.w600,
-                    height: 1.3,
-                    color: sheet.p.inkMuted,
+      builder: dressed(
+        'sheet saved filter',
+        (sheet) => SafeArea(
+          child: Pad(
+            padding: const EdgeInsets.fromLTRB(10, 16, 10, 8),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Pad(
+                  padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
+                  child: Text(
+                    pill.question,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.body(
+                      size: 13.5,
+                      weight: FontWeight.w600,
+                      height: 1.3,
+                      color: sheet.p.inkMuted,
+                    ),
                   ),
                 ),
-              ),
-              ListTile(
-                key: const ValueKey('kept-remove'),
-                leading: Icon(
-                  _liked ? Icons.favorite_rounded : Icons.bookmark_rounded,
-                  color: sheet.p.ink,
+                ListTile(
+                  key: const ValueKey('kept-remove'),
+                  leading: Icon(
+                    _liked ? Icons.favorite_rounded : Icons.bookmark_rounded,
+                    color: sheet.p.ink,
+                  ),
+                  title: Text(
+                    _liked ? l.removeFromLiked : l.removeFromSaved,
+                    style: AppText.body(size: 15, color: sheet.p.ink),
+                  ),
+                  onTap: () => Navigator.of(sheet).pop('remove'),
                 ),
-                title: Text(
-                  _liked ? l.removeFromLiked : l.removeFromSaved,
-                  style: AppText.body(size: 15, color: sheet.p.ink),
+                ListTile(
+                  key: const ValueKey('kept-share'),
+                  leading: Icon(Icons.ios_share_rounded, color: sheet.p.ink),
+                  title: Text(
+                    l.shareThisPill,
+                    style: AppText.body(size: 15, color: sheet.p.ink),
+                  ),
+                  onTap: () => Navigator.of(sheet).pop('share'),
                 ),
-                onTap: () => Navigator.of(sheet).pop('remove'),
-              ),
-              ListTile(
-                key: const ValueKey('kept-share'),
-                leading: Icon(Icons.ios_share_rounded, color: sheet.p.ink),
-                title: Text(
-                  l.shareThisPill,
-                  style: AppText.body(size: 15, color: sheet.p.ink),
-                ),
-                onTap: () => Navigator.of(sheet).pop('share'),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -344,7 +350,7 @@ class _SavedScreenState extends State<SavedScreen> {
             child: _BlockHead(topicKey: topic, count: shown.length),
           ),
         SliverPadding(
-          padding: const EdgeInsets.only(bottom: 28),
+          padding: margins(context, const EdgeInsets.only(bottom: 28)),
           sliver: _grid(context, shown),
         ),
       ],

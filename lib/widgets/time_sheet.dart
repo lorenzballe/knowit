@@ -23,7 +23,10 @@ Future<TimeOfDay?> showAstuteTimePicker({
   HapticFeedback.selectionClick();
   return showAstuteSheet<TimeOfDay>(
     context,
-    builder: (_) => TimeSheet(initialTime: initialTime, title: title),
+    builder: dressed(
+      'sheet time',
+      (_) => TimeSheet(initialTime: initialTime, title: title),
+    ),
   );
 }
 
@@ -55,7 +58,7 @@ class _TimeSheetState extends State<TimeSheet> {
     final bool h24 = MediaQuery.alwaysUse24HourFormatOf(context);
     return AstuteSheet(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(24, 18, 24, 16),
+        padding: margins(context, const EdgeInsets.fromLTRB(24, 18, 24, 16)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,

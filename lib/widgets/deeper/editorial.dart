@@ -875,7 +875,10 @@ class EdPlusBadge extends StatelessWidget {
     if (deeperStyle == DeeperStyle.app) return const AppPlusBadge();
     final Palette p = context.p;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      padding: margins(
+        context,
+        const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      ),
       decoration: BoxDecoration(
         borderRadius: rounded(4),
         border: Border.all(color: p.inkFaint),

@@ -434,7 +434,7 @@ class TopicPicker extends StatelessWidget {
     final Palette pal = context.p;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
-      padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
+      padding: margins(context, const EdgeInsets.fromLTRB(18, 18, 18, 18)),
       decoration: BoxDecoration(
         color: pal.ink.withValues(alpha: 0.06),
         borderRadius: rounded(22),
@@ -471,7 +471,10 @@ class TopicPicker extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(vertical: 4),
                       child: Container(
                         height: 36,
-                        padding: const EdgeInsets.symmetric(horizontal: 13),
+                        padding: margins(
+                          context,
+                          const EdgeInsets.symmetric(horizontal: 13),
+                        ),
                         decoration: BoxDecoration(
                           color: on ? pal.ink : pal.ink.withValues(alpha: 0.06),
                           borderRadius: rounded(12),

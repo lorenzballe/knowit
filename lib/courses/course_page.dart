@@ -131,7 +131,10 @@ class _CoursePageState extends State<CoursePage> {
                   children: [
                     ListView(
                       physics: const ClampingScrollPhysics(),
-                      padding: const EdgeInsets.only(bottom: 20),
+                      padding: margins(
+                        context,
+                        const EdgeInsets.only(bottom: 20),
+                      ),
                       children: [
                         SizedBox(height: head, child: _head(under)),
                         const Gap(24),

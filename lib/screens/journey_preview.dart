@@ -19,7 +19,7 @@ part of 'journey_screen.dart';
 /// through to the journey if a trial is taken there.
 void openJourney(BuildContext context, AppState app) {
   void open() => Navigator.of(context).push(
-    MaterialPageRoute<void>(
+    AstuteRoute<void>(
       builder: (routeContext) => JourneyScreen(
         app: app,
         onBack: () => Navigator.of(routeContext).pop(),

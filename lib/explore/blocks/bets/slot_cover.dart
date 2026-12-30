@@ -379,7 +379,10 @@ class SlotCover extends StatelessWidget {
                     );
                   },
                   child: Container(
-                    padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+                    padding: margins(
+                      context,
+                      const EdgeInsets.fromLTRB(14, 12, 12, 12),
+                    ),
                     decoration: BoxDecoration(
                       color: ink.fill,
                       borderRadius: rounded(16),
@@ -472,7 +475,7 @@ class SlotCover extends StatelessWidget {
           borderRadius: rounded(26),
           border: ink.edge,
         ),
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+        padding: margins(context, const EdgeInsets.fromLTRB(20, 18, 20, 18)),
         child: SlotSpread(
           least: least,
           balance: least > 0,

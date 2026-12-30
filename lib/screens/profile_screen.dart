@@ -137,13 +137,13 @@ class ProfileScreen extends StatelessWidget {
 
   Future<void> _editTopics(BuildContext context) async {
     await Navigator.of(context).push(
-      MaterialPageRoute(
+      AstuteRoute(
         builder: (routeContext) => TopicsScreen(
           initial: app.pickedTopics,
           isOnboarding: false,
           onBack: () => Navigator.of(routeContext).pop(),
           onFineTune: (picked) => Navigator.of(routeContext).push<Set<String>>(
-            MaterialPageRoute(
+            AstuteRoute(
               builder: (_) => TuneScreen(app: app, picked: picked),
             ),
           ),
@@ -301,14 +301,17 @@ class ProfileScreen extends StatelessWidget {
               : null,
           // The foot clears a glass tab bar the list runs under, and the
           // small player while a book plays.
-          padding: EdgeInsets.fromLTRB(
-            22,
-            MediaQuery.paddingOf(context).top + 8,
-            22,
-            24 +
-                (barGlass ? MediaQuery.paddingOf(context).bottom : 0) +
-                bookPlayerRoom(context) +
-                resumeDockRoom(context, app),
+          padding: margins(
+            context,
+            EdgeInsets.fromLTRB(
+              22,
+              MediaQuery.paddingOf(context).top + 8,
+              22,
+              24 +
+                  (barGlass ? MediaQuery.paddingOf(context).bottom : 0) +
+                  bookPlayerRoom(context) +
+                  resumeDockRoom(context, app),
+            ),
           ),
           children: [
             // The sections in the order the server gives them, or as built,
@@ -480,7 +483,7 @@ class ProfileScreen extends StatelessWidget {
           tint: kSpectrum[8],
           ids: app.savedIds,
           onTap: () => Navigator.of(context).push(
-            MaterialPageRoute(
+            AstuteRoute(
               builder: (routeContext) => Scaffold(
                 backgroundColor: context.p.surface,
                 body: SafeArea(
@@ -506,7 +509,7 @@ class ProfileScreen extends StatelessWidget {
           tint: kSpectrum[14],
           ids: app.likedIds,
           onTap: () => Navigator.of(context).push(
-            MaterialPageRoute(
+            AstuteRoute(
               builder: (routeContext) => Scaffold(
                 backgroundColor: context.p.surface,
                 body: SafeArea(
@@ -539,7 +542,7 @@ class ProfileScreen extends StatelessWidget {
               label: context.l10n.archive,
               value: _archiveHolds(context, app),
               onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(
+                AstuteRoute(
                   builder: (routeContext) => ArchiveScreen(
                     app: app,
                     onBack: () => Navigator.of(routeContext).pop(),
@@ -620,7 +623,10 @@ class ProfileScreen extends StatelessWidget {
                               ? inkOn(subject.color)
                               : context.p.ink.withValues(alpha: 0.34);
                           return Container(
-                            padding: const EdgeInsets.fromLTRB(10, 9, 13, 9),
+                            padding: margins(
+                              context,
+                              const EdgeInsets.fromLTRB(10, 9, 13, 9),
+                            ),
                             decoration: BoxDecoration(
                               color: live
                                   ? subject.color
@@ -657,9 +663,12 @@ class ProfileScreen extends StatelessWidget {
                               case final int more when more > 0)
                             Container(
                               key: const ValueKey('profile-topics-more'),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 13,
-                                vertical: 9,
+                              padding: margins(
+                                context,
+                                const EdgeInsets.symmetric(
+                                  horizontal: 13,
+                                  vertical: 9,
+                                ),
                               ),
                               decoration: BoxDecoration(
                                 color: context.p.inverse.withValues(
@@ -931,7 +940,7 @@ class ProfileScreen extends StatelessWidget {
                   app.paidPlus
                       ? Subscription.instance.presentCustomerCenter()
                       : Navigator.of(context).push(
-                          MaterialPageRoute(
+                          AstuteRoute(
                             builder: (_) => PaywallScreen(
                               app: app,
                               source: app.onGift ? 'gift' : 'manage plan',
@@ -989,8 +998,9 @@ class ProfileScreen extends StatelessWidget {
                 key: const ValueKey('profile-how'),
                 mark: ProfileMarks.quill,
                 label: context.l10n.howPillsAreWritten,
-                onTap: () => Navigator.of(context)
-                    .push(MaterialPageRoute(builder: (_) => const HowScreen())),
+                onTap: () =>
+                    Navigator.of(context)
+                        .push(AstuteRoute(builder: (_) => const HowScreen())),
               ),
               // What the reader agreed to, a tap away and not only on the
               // first screen: the privacy policy, and the terms — Apple's
@@ -1070,7 +1080,7 @@ class ProfileScreen extends StatelessWidget {
         key: const ValueKey('debug-open-paywall'),
         label: 'Open the paywall',
         onTap: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
+          AstuteRoute<void>(
             builder: (_) => PaywallScreen(app: app, source: 'debug'),
           ),
         ),
@@ -1230,7 +1240,7 @@ class _Gear extends StatelessWidget {
 /// own behind the gear, as every app a reader knows has it. On Profile it
 /// was as long again as the page about the reader (owner, 28 December 2026).
 /// Which sections are here is the server's to say ([ProfileLayout.settings]).
-class ProfileSettingsScreen extends StatelessWidget {
+class ProfileSettingsScreen extends StatelessWidget implements NamedScreen {
   const ProfileSettingsScreen({super.key, required this.profile});
 
   /// The page these sections come from, with all it is handed.
@@ -1238,10 +1248,13 @@ class ProfileSettingsScreen extends StatelessWidget {
 
   static Future<void> open(BuildContext context, ProfileScreen profile) =>
       Navigator.of(context).push(
-        MaterialPageRoute<void>(
+        AstuteRoute<void>(
           builder: (_) => ProfileSettingsScreen(profile: profile),
         ),
       );
+
+  @override
+  String get screenName => 'settings';
 
   @override
   Widget build(BuildContext context) => ScreenView(
@@ -1279,11 +1292,14 @@ class ProfileSettingsScreen extends StatelessWidget {
               final Set<String> here = ProfileLayout.settings();
               return ListView(
                 key: const ValueKey('settings-list'),
-                padding: EdgeInsets.fromLTRB(
-                  22,
-                  top,
-                  22,
-                  24 + MediaQuery.paddingOf(context).bottom,
+                padding: margins(
+                  context,
+                  EdgeInsets.fromLTRB(
+                    22,
+                    top,
+                    22,
+                    24 + MediaQuery.paddingOf(context).bottom,
+                  ),
                 ),
                 children: [
                   for (final List<Widget> section in profile._sections(
@@ -1658,7 +1674,7 @@ class _LinkRow extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 15),
+        padding: margins(context, const EdgeInsets.symmetric(vertical: 15)),
         decoration: BoxDecoration(
           border: Border(top: BorderSide(color: context.p.line)),
         ),
@@ -1939,7 +1955,7 @@ class _PlusCard extends StatelessWidget {
     // edge at all — in both themes.
     final Palette other = context.p.isDark ? Palette.light : Palette.dark;
     return Container(
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+      padding: margins(context, const EdgeInsets.fromLTRB(18, 16, 18, 18)),
       decoration: BoxDecoration(
         color: context.p.inverse,
         borderRadius: rounded(22),
@@ -1950,7 +1966,10 @@ class _PlusCard extends StatelessWidget {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                padding: margins(
+                  context,
+                  const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                ),
                 decoration: BoxDecoration(
                   color: context.p.onInverse.withValues(alpha: 0.08),
                   borderRadius: rounded(999),
@@ -2015,7 +2034,7 @@ class _PlusCard extends StatelessWidget {
             // one button.
             edge: other.isDark ? const Color(0xFFA8A59D) : null,
             onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
+              AstuteRoute(
                 builder: (_) =>
                     PaywallScreen(app: app, source: 'see the plans'),
               ),

@@ -48,7 +48,10 @@ class SeriesRow extends StatelessWidget {
       height: 292 * ShelfScale.of(context),
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+        padding: margins(
+          context,
+          const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+        ),
         itemCount: series.length,
         separatorBuilder: (_, _) => const Gap.across(10),
         itemBuilder: (context, i) {
@@ -63,7 +66,7 @@ class SeriesRow extends StatelessWidget {
             onTap: () => onOpen(s.cards, s.cards.first),
             child: Container(
               width: 286 * ShelfScale.of(context),
-              padding: const EdgeInsets.all(16),
+              padding: margins(context, const EdgeInsets.all(16)),
               decoration: BoxDecoration(
                 color: ink.withValues(alpha: 0.06),
                 borderRadius: rounded(22),
@@ -85,7 +88,10 @@ class SeriesRow extends StatelessWidget {
                               child: Container(
                                 width: 52,
                                 height: 68,
-                                padding: const EdgeInsets.all(8),
+                                padding: margins(
+                                  context,
+                                  const EdgeInsets.all(8),
+                                ),
                                 alignment: Alignment.topLeft,
                                 decoration: BoxDecoration(
                                   color: s.cards[k].color,

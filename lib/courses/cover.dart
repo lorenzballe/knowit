@@ -628,7 +628,7 @@ class _CornerLabel extends StatelessWidget {
       ),
     );
     return Container(
-      padding: const EdgeInsets.fromLTRB(7, 4.5, 8, 4.5),
+      padding: margins(context, const EdgeInsets.fromLTRB(7, 4.5, 8, 4.5)),
       decoration: BoxDecoration(
         color: Colors.black.withValues(alpha: 0.4),
         borderRadius: rounded(8),

@@ -460,7 +460,7 @@ class FrontColumnsBlock extends ExploreBlock {
       section,
       Container(
         margin: const EdgeInsets.symmetric(horizontal: 20),
-        padding: const EdgeInsets.only(top: 16),
+        padding: margins(context, const EdgeInsets.only(top: 16)),
         decoration: BoxDecoration(
           border: Border(top: BorderSide(color: p.ink.withValues(alpha: 0.14))),
         ),
@@ -516,7 +516,7 @@ class FrontNumbersBlock extends ExploreBlock {
       section,
       Container(
         margin: const EdgeInsets.symmetric(horizontal: 20),
-        padding: const EdgeInsets.only(top: 16),
+        padding: margins(context, const EdgeInsets.only(top: 16)),
         decoration: BoxDecoration(
           border: Border(top: BorderSide(color: p.ink.withValues(alpha: 0.14))),
         ),
@@ -625,7 +625,7 @@ class FrontCorrectionBlock extends ExploreBlock {
           pill: fix,
           onTap: () => host.open(section, cards, fix),
           child: Container(
-            padding: const EdgeInsets.all(16),
+            padding: margins(context, const EdgeInsets.all(16)),
             decoration: BoxDecoration(
               borderRadius: rounded(18),
               color: p.ink.withValues(alpha: 0.06),
@@ -719,7 +719,7 @@ class FrontPuzzleBlock extends ExploreBlock {
       section,
       Container(
         margin: const EdgeInsets.symmetric(horizontal: 20),
-        padding: const EdgeInsets.all(18),
+        padding: margins(context, const EdgeInsets.all(18)),
         decoration: BoxDecoration(color: p.inverse, borderRadius: rounded(20)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

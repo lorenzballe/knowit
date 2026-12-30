@@ -174,7 +174,7 @@ class BookCover extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     width: width,
     height: width * 1.45,
-    padding: const EdgeInsets.fromLTRB(10, 12, 10, 10),
+    padding: margins(context, const EdgeInsets.fromLTRB(10, 12, 10, 10)),
     decoration: BoxDecoration(
       borderRadius: rounded(8),
       gradient: LinearGradient(
@@ -267,7 +267,7 @@ class SkillDetail extends StatelessWidget {
               'Pre-mortem',
             ])
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                padding: margins(context, const EdgeInsets.symmetric(horizontal: 14, vertical: 8)),
                 decoration: BoxDecoration(
                   color: p.surfaceRaised,
                   borderRadius: rounded(20),
@@ -322,7 +322,7 @@ class UsefulForRedesign extends StatelessWidget {
         children: [
           ListView(
             physics: const NeverScrollableScrollPhysics(),
-            padding: EdgeInsets.fromLTRB(20, top + 4, 20, 20),
+            padding: margins(context, EdgeInsets.fromLTRB(20, top + 4, 20, 20)),
             children: [
               backRow(context, ''),
               const Gap(18),
@@ -405,7 +405,7 @@ class UsefulForRedesign extends StatelessWidget {
             right: 0,
             bottom: 0,
             child: Container(
-              padding: EdgeInsets.fromLTRB(20, 34, 20, MediaQuery.paddingOf(context).bottom + 8),
+              padding: margins(context, EdgeInsets.fromLTRB(20, 34, 20, MediaQuery.paddingOf(context).bottom + 8)),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,

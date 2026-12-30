@@ -138,7 +138,7 @@ class _Panel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+    padding: margins(context, const EdgeInsets.fromLTRB(16, 16, 16, 16)),
     decoration: BoxDecoration(
       color: context.p.ink.withValues(alpha: 0.06),
       borderRadius: rounded(22),
@@ -161,7 +161,7 @@ class _ProfileCard extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(16, 15, 10, 15),
+        padding: margins(context, const EdgeInsets.fromLTRB(16, 15, 10, 15)),
         decoration: BoxDecoration(
           color: p.surfaceRaised,
           borderRadius: rounded(18),
@@ -235,9 +235,9 @@ class _PlusLine extends StatelessWidget {
               Pad(
                 padding: const EdgeInsets.only(top: 1),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 7,
-                    vertical: 3,
+                  padding: margins(
+                    context,
+                    const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
                   ),
                   decoration: BoxDecoration(
                     color: p.link.withValues(alpha: 0.13),
@@ -323,7 +323,7 @@ Goal? aimOf(AppState app) => Goal.of(app.goal);
 void openAimPage(BuildContext context, AppState app, Goal aim) {
   HapticFeedback.selectionClick();
   Navigator.of(context).push(
-    MaterialPageRoute<void>(
+    AstuteRoute<void>(
       builder: (_) => AreaScreen(app: app, area: aim),
     ),
   );
@@ -334,20 +334,23 @@ void openAimPage(BuildContext context, AppState app, Goal aim) {
 void openAim(BuildContext context, AppState app) {
   HapticFeedback.selectionClick();
   Navigator.of(context)
-      .push(MaterialPageRoute<void>(builder: (_) => AimScreen(app: app)));
+      .push(AstuteRoute<void>(builder: (_) => AimScreen(app: app)));
 }
 
 /// One question: where the reader wants to be sharper. The six areas, each
 /// with its line, one to pick, in the profile's own rows. At the end of the
 /// first run it has Next and Skip; from Your journey, Done, and the way
 /// back.
-class AimScreen extends StatefulWidget {
+class AimScreen extends StatefulWidget implements NamedScreen {
   const AimScreen({super.key, required this.app, this.firstRun = false});
 
   final AppState app;
 
   /// Asked as the first run's last step.
   final bool firstRun;
+
+  @override
+  String get screenName => 'aim';
 
   @override
   State<AimScreen> createState() => _AimScreenState();
@@ -394,11 +397,14 @@ class _AimScreenState extends State<AimScreen> {
               child: _scrollUnder(
                 context,
                 (top) => ListView(
-                  padding: EdgeInsets.fromLTRB(
-                    20,
-                    widget.firstRun ? 28 : top + 18,
-                    20,
-                    12,
+                  padding: margins(
+                    context,
+                    EdgeInsets.fromLTRB(
+                      20,
+                      widget.firstRun ? 28 : top + 18,
+                      20,
+                      12,
+                    ),
                   ),
                   children: [
                     Semantics(
@@ -982,7 +988,7 @@ class _PracticeButton extends StatelessWidget {
         onTap: () {
           HapticFeedback.selectionClick();
           Navigator.of(context).push(
-            MaterialPageRoute<void>(
+            AstuteRoute<void>(
               builder: (_) => DeckViewerScreen(
                 app: app,
                 deck: cards,
@@ -996,7 +1002,7 @@ class _PracticeButton extends StatelessWidget {
         },
         child: Container(
           constraints: const BoxConstraints(minHeight: 52),
-          padding: const EdgeInsets.fromLTRB(16, 12, 14, 12),
+          padding: margins(context, const EdgeInsets.fromLTRB(16, 12, 14, 12)),
           decoration: BoxDecoration(
             color: p.inverse,
             borderRadius: rounded(16),
@@ -1768,7 +1774,10 @@ Future<void> showFocusMarkSheet(
   isScrollControlled: true,
   backgroundColor: Colors.transparent,
   barrierColor: const Color(0x8C141416),
-  builder: (_) => FocusMarkSheet(app: app, skill: skill),
+  builder: dressed(
+    'sheet learn',
+    (_) => FocusMarkSheet(app: app, skill: skill),
+  ),
 );
 
 /// The sheet. Public so a test can lay it out in every language.
@@ -1790,11 +1799,14 @@ class FocusMarkSheet extends StatelessWidget {
         color: p.surface,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
       ),
-      padding: EdgeInsets.fromLTRB(
-        22,
-        14,
-        22,
-        MediaQuery.paddingOf(context).bottom + 16,
+      padding: margins(
+        context,
+        EdgeInsets.fromLTRB(
+          22,
+          14,
+          22,
+          MediaQuery.paddingOf(context).bottom + 16,
+        ),
       ),
       child: SingleChildScrollView(
         child: Column(

@@ -1018,7 +1018,10 @@ class _CluesChip extends StatelessWidget {
             opacity: fade,
             child: Container(
               decoration: BoxDecoration(color: fill, borderRadius: r),
-              padding: EdgeInsets.symmetric(horizontal: height * 0.32),
+              padding: margins(
+                context,
+                EdgeInsets.symmetric(horizontal: height * 0.32),
+              ),
               child: Row(
                 children: [
                   Flexible(
@@ -1078,7 +1081,10 @@ class _CluesChip extends StatelessWidget {
             left: height * 0.3,
             top: -8,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+              ),
               decoration: BoxDecoration(
                 color: truth > 0.5 ? ground : ink,
                 borderRadius: rounded(6),
@@ -1115,7 +1121,7 @@ class _CluesStamp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     height: size,
-    padding: EdgeInsets.symmetric(horizontal: size * 0.26),
+    padding: margins(context, EdgeInsets.symmetric(horizontal: size * 0.26)),
     decoration: BoxDecoration(color: ink, borderRadius: rounded(size / 2)),
     child: Row(
       mainAxisSize: MainAxisSize.min,

@@ -246,9 +246,9 @@ class _ChecklistState extends State<_Checklist> {
                 },
                 child: Container(
                   constraints: const BoxConstraints(minHeight: 44),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 12,
+                  padding: margins(
+                    context,
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   ),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
@@ -440,7 +440,10 @@ class FiguresBlock extends ShapeBlock {
               cards,
               p,
               Container(
-                padding: const EdgeInsets.symmetric(vertical: 14),
+                padding: margins(
+                  context,
+                  const EdgeInsets.symmetric(vertical: 14),
+                ),
                 decoration: BoxDecoration(
                   border: Border(bottom: BorderSide(color: hair)),
                 ),
@@ -634,7 +637,10 @@ class TimelineBlock extends ShapeBlock {
                             cards,
                             cards[i],
                             Container(
-                              padding: const EdgeInsets.all(14),
+                              padding: margins(
+                                context,
+                                const EdgeInsets.all(14),
+                              ),
                               decoration: cardFace(
                                 context,
                                 cards[i].color,

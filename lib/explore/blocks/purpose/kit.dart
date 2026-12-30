@@ -381,7 +381,7 @@ class PlainTile extends StatelessWidget {
       child: Container(
         width: size.width,
         height: size.height,
-        padding: const EdgeInsets.all(16),
+        padding: margins(context, const EdgeInsets.all(16)),
         decoration: cardFace(context, p.color, radius: radius),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

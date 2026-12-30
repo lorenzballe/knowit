@@ -383,7 +383,7 @@ class _Chip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.fromLTRB(8, 5, 11, 5),
+    padding: margins(context, const EdgeInsets.fromLTRB(8, 5, 11, 5)),
     decoration: BoxDecoration(
       color: _filmInk.withValues(alpha: 0.86),
       borderRadius: rounded(99),
@@ -407,7 +407,7 @@ Future<void> openVideoCard(
     'language': card.languageFor(language),
   });
   return Navigator.of(context).push(
-    PageRouteBuilder<void>(
+    AstuteRouteBuilder<void>(
       opaque: false,
       transitionDuration: const Duration(milliseconds: 420),
       reverseTransitionDuration: const Duration(milliseconds: 340),
@@ -425,7 +425,7 @@ Future<void> openVideoCard(
 typedef FilmPlayerMaker = VideoPlayerController Function(Uri film);
 
 /// The card on the whole screen.
-class VideoCardScreen extends StatefulWidget {
+class VideoCardScreen extends StatefulWidget implements NamedScreen {
   const VideoCardScreen({
     super.key,
     required this.card,
@@ -453,6 +453,9 @@ class VideoCardScreen extends StatefulWidget {
         film,
         videoPlayerOptions: VideoPlayerOptions(mixWithOthers: true),
       );
+
+  @override
+  String get screenName => 'video card';
 
   @override
   State<VideoCardScreen> createState() => _VideoCardScreenState();
@@ -1021,7 +1024,10 @@ class _Over extends StatelessWidget {
                   padding: EdgeInsets.fromLTRB(28 * k, 0, 28 * k, 8),
                   child: Container(
                     key: const ValueKey('video-offline'),
-                    padding: const EdgeInsets.fromLTRB(16, 11, 16, 12),
+                    padding: margins(
+                      context,
+                      const EdgeInsets.fromLTRB(16, 11, 16, 12),
+                    ),
                     decoration: BoxDecoration(
                       color: _filmInk.withValues(alpha: 0.9),
                       borderRadius: rounded(18),

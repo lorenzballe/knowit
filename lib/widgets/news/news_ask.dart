@@ -63,7 +63,10 @@ abstract final class NewsAsk {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       barrierColor: const Color(0x8C141416),
-      builder: (_) => NewsAskSheet(app: app, pill: pill, first: first),
+      builder: dressed(
+        'sheet news ask',
+        (_) => NewsAskSheet(app: app, pill: pill, first: first),
+      ),
     );
   }
 }
@@ -122,7 +125,10 @@ class NewsAskPanel extends StatelessWidget {
               onTap: () => NewsAsk.open(context, pill),
               child: Container(
                 height: 48,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: margins(
+                  context,
+                  const EdgeInsets.symmetric(horizontal: 16),
+                ),
                 alignment: AlignmentDirectional.centerStart,
                 decoration: BoxDecoration(
                   color: _field(p),
@@ -166,7 +172,7 @@ class _Offer extends StatelessWidget {
           decoration: BoxDecoration(
             border: Border(bottom: BorderSide(color: p.line)),
           ),
-          padding: const EdgeInsets.symmetric(vertical: 12),
+          padding: margins(context, const EdgeInsets.symmetric(vertical: 12)),
           child: Row(
             children: [
               Expanded(
@@ -344,7 +350,10 @@ class _NewsAskSheetState extends State<NewsAskSheet> {
             Flexible(
               child: SingleChildScrollView(
                 controller: _scroll,
-                padding: const EdgeInsets.fromLTRB(22, 22, 22, 20),
+                padding: margins(
+                  context,
+                  const EdgeInsets.fromLTRB(22, 22, 22, 20),
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -559,7 +568,7 @@ class _Box extends StatelessWidget {
     final l = context.l10n;
     final Palette p = context.p;
     return Container(
-      padding: const EdgeInsets.fromLTRB(18, 5, 5, 5),
+      padding: margins(context, const EdgeInsets.fromLTRB(18, 5, 5, 5)),
       decoration: BoxDecoration(
         color: p.isDark ? _field(p) : p.surfaceRaised,
         borderRadius: rounded(27),

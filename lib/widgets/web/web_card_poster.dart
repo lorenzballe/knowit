@@ -120,9 +120,12 @@ class WebCardPoster extends StatelessWidget {
                     if (chip case final String chip) ...[
                       const Gap.across(8),
                       Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
+                        padding: margins(
+                          context,
+                          const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
                         ),
                         decoration: BoxDecoration(
                           color: ink.withValues(alpha: 0.09),

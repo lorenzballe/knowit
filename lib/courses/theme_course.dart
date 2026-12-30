@@ -41,7 +41,7 @@ class ContinueWithCourse extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: () => openCourse(context, course),
         child: Container(
-          padding: const EdgeInsets.all(12),
+          padding: margins(context, const EdgeInsets.all(12)),
           decoration: BoxDecoration(
             color: course.color.withValues(alpha: 0.16),
             borderRadius: rounded(20),

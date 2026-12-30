@@ -369,7 +369,7 @@ class ChipRow extends StatelessWidget {
       height: scaled < height ? height : scaled,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: margins(context, const EdgeInsets.symmetric(horizontal: 20)),
         itemCount: chips.length,
         separatorBuilder: (_, _) => const Gap.across(7),
         itemBuilder: (context, i) => chips[i],
@@ -637,7 +637,7 @@ class ColourTile extends StatelessWidget {
       child: Container(
         width: width,
         height: height,
-        padding: EdgeInsets.all(padding),
+        padding: margins(context, EdgeInsets.all(padding)),
         decoration: cardFace(context, face, radius: radius),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

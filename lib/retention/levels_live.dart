@@ -89,7 +89,7 @@ class SeenLevels {
     if (s == null || !context.mounted) return;
     await mark(s);
     if (!context.mounted) return;
-    await Navigator.of(context).push(PageRouteBuilder<void>(
+    await Navigator.of(context).push(AstuteRouteBuilder<void>(
       opaque: true,
       transitionDuration: const Duration(milliseconds: 420),
       pageBuilder: (_, _, _) => LevelUpScreen(
@@ -164,12 +164,15 @@ List<Pill> lastReadOf(AppState app, String subject, int most) {
 /// A tap takes it straight to the strike. Redrawn on 22 December 2026: the
 /// papers were a painting that never moved, and the screen rose for every
 /// small level.
-class LevelUpScreen extends StatefulWidget {
+class LevelUpScreen extends StatefulWidget implements NamedScreen {
   const LevelUpScreen({super.key, required this.level, this.cards = const []});
   final SubjectLevel level;
 
   /// The reader's cards of it, the latest first.
   final List<Pill> cards;
+
+  @override
+  String get screenName => 'level up';
 
   @override
   State<LevelUpScreen> createState() => _LevelUpScreenState();
@@ -547,11 +550,14 @@ class _LevelUpScreenState extends State<LevelUpScreen>
 
 /// A subject's levels as a road: the passed ones ticked, the current one
 /// with its ring, the next three ahead. Over a survey-map ground.
-class SubjectPathScreen extends StatelessWidget {
+class SubjectPathScreen extends StatelessWidget implements NamedScreen {
   const SubjectPathScreen({super.key, required this.app, required this.subject, this.onRead});
   final AppState app;
   final String subject;
   final VoidCallback? onRead;
+
+  @override
+  String get screenName => 'subject levels';
 
   @override
   Widget build(BuildContext context) {

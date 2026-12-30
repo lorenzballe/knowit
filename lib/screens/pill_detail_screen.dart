@@ -33,7 +33,7 @@ import '../analytics.dart';
 /// misses — the cards beside it are a swipe away, in the order they were
 /// shown there: going back out and in again for each was the way through a
 /// shelf, one card at a time.
-class PillDetailScreen extends StatefulWidget {
+class PillDetailScreen extends StatefulWidget implements NamedScreen {
   final Pill pill;
   final AppState app;
 
@@ -47,6 +47,9 @@ class PillDetailScreen extends StatefulWidget {
     required this.app,
     this.among = const [],
   });
+
+  @override
+  String get screenName => 'pill detail';
 
   @override
   State<PillDetailScreen> createState() => _PillDetailScreenState();
@@ -212,7 +215,10 @@ class _PillDetailScreenState extends State<PillDetailScreen> {
                 ],
               ),
               builder: (context, top) => ListView(
-                padding: EdgeInsets.fromLTRB(22, top + 20, 22, 28),
+                padding: margins(
+                  context,
+                  EdgeInsets.fromLTRB(22, top + 20, 22, 28),
+                ),
                 children: [
                   _CardHead(pill: pill, onOpen: () => _openCard(context, pill)),
                   const Gap(22),
@@ -239,7 +245,7 @@ class _PillDetailScreenState extends State<PillDetailScreen> {
   /// a card in words face down, to be turned over again. The viewer says,
   /// in its 'card closed', that it was opened from here.
   void _openCard(BuildContext context, Pill pill) => Navigator.of(context).push(
-    MaterialPageRoute(
+    AstuteRoute(
       builder: (_) => DeckViewerScreen(
         app: widget.app,
         deck: [pill],
@@ -385,7 +391,10 @@ class _Words extends StatelessWidget {
       ),
     );
     return Container(
-      padding: EdgeInsets.fromLTRB(26, 26, 26, foot == null ? 26 : 20),
+      padding: margins(
+        context,
+        EdgeInsets.fromLTRB(26, 26, 26, foot == null ? 26 : 20),
+      ),
       decoration: face
           ? cardFace(
               context,
@@ -440,7 +449,7 @@ class _Open extends StatelessWidget {
     final Color ink = HardRing.on(pill) ? context.p.ink : pill.ink;
     return Container(
       height: 36,
-      padding: const EdgeInsets.fromLTRB(11, 0, 14, 0),
+      padding: margins(context, const EdgeInsets.fromLTRB(11, 0, 14, 0)),
       decoration: BoxDecoration(
         color: ink.withValues(alpha: 0.12),
         borderRadius: rounded(999),

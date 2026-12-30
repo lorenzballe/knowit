@@ -294,7 +294,10 @@ class DayEndScreen extends StatelessWidget {
         const Spacer(),
         if (next case final SubjectLevel s) ...[
           Container(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+            padding: margins(
+              context,
+              const EdgeInsets.fromLTRB(16, 14, 16, 14),
+            ),
             decoration: BoxDecoration(
               color: _hue(s).withValues(alpha: p.isDark ? 0.16 : 0.14),
               borderRadius: rounded(20),
@@ -493,7 +496,7 @@ class ImprovingScreen extends StatelessWidget {
         ),
         const Gap(24),
         Container(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
+          padding: margins(context, const EdgeInsets.fromLTRB(20, 18, 20, 16)),
           decoration: BoxDecoration(
             color: p.surfaceRaised,
             borderRadius: rounded(24),
@@ -521,9 +524,9 @@ class ImprovingScreen extends StatelessWidget {
                   ),
                   const Spacer(),
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 5,
+                    padding: margins(
+                      context,
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                     ),
                     decoration: BoxDecoration(
                       color: hue.withValues(
@@ -888,7 +891,7 @@ class WeekGoalScreen extends StatelessWidget {
         WeekCells(week: w),
         const Gap(24),
         Container(
-          padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+          padding: margins(context, const EdgeInsets.fromLTRB(18, 16, 18, 16)),
           decoration: BoxDecoration(
             color: p.surfaceRaised,
             borderRadius: rounded(22),
@@ -1119,7 +1122,7 @@ class _SubjectLevelRowsState extends State<SubjectLevelRows> {
       key: ValueKey('journey-level-${s.key}'),
       behavior: HitTestBehavior.opaque,
       onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
+        AstuteRoute<void>(
           builder: (_) => SubjectPathScreen(app: app, subject: s.key),
         ),
       ),
@@ -1194,7 +1197,7 @@ abstract final class RetentionEvening {
 
   static Future<void> _push(BuildContext context, Widget page) =>
       Navigator.of(context).push(
-        PageRouteBuilder<void>(
+        AstuteRouteBuilder<void>(
           opaque: true,
           transitionDuration: const Duration(milliseconds: 380),
           pageBuilder: (_, _, _) => page,

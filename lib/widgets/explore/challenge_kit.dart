@@ -39,7 +39,7 @@ import '../../l10n/dates.dart';
 /// A challenge's screen, opened over Explore out of its tile: the page
 /// grows out of the tile's panel. With motion reduced it is there at once.
 Route<void> challengeRoute(Widget screen, {bool calm = false}) =>
-    PageRouteBuilder<void>(
+    AstuteRouteBuilder<void>(
       opaque: false,
       transitionDuration: calm
           ? Duration.zero
@@ -587,7 +587,10 @@ class SubjectTold extends StatelessWidget {
               const Gap(12),
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.fromLTRB(15, 12, 15, 13),
+                padding: margins(
+                  context,
+                  const EdgeInsets.fromLTRB(15, 12, 15, 13),
+                ),
                 decoration: BoxDecoration(
                   color: pill.wash,
                   borderRadius: rounded(14),
@@ -979,7 +982,10 @@ class _GameButtonState extends State<GameButton> {
                 borderRadius: rounded(GameKitLook.buttonRadius),
                 boxShadow: gameLift(ledge, dy: rise),
               ),
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 16),
+              ),
               alignment: Alignment.center,
               child: FittedBox(
                 fit: BoxFit.scaleDown,
@@ -1116,7 +1122,10 @@ class _GameOptionState extends State<GameOption> {
                 borderRadius: rounded(14),
                 boxShadow: gameLift(ledge, dy: rise),
               ),
-              padding: const EdgeInsets.symmetric(horizontal: 4),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 4),
+              ),
               alignment: Alignment.center,
               child: LayoutBuilder(
                 builder: (context, box) {
@@ -1247,7 +1256,10 @@ class GameStatus extends StatelessWidget {
         child: v == null
             ? line
             : Container(
-                padding: const EdgeInsets.fromLTRB(14, 10, 14, 11),
+                padding: margins(
+                  context,
+                  const EdgeInsets.fromLTRB(14, 10, 14, 11),
+                ),
                 decoration: BoxDecoration(
                   color: (v ? challengeRight(p) : challengeWrong(p)).withValues(
                     alpha: p.isDark ? 0.14 : 0.1,
@@ -1994,7 +2006,10 @@ class GameReview extends StatelessWidget {
           for (final GameReviewItem item in items)
             Container(
               margin: const EdgeInsets.only(bottom: 8),
-              padding: const EdgeInsets.symmetric(horizontal: 14),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 14),
+              ),
               decoration: BoxDecoration(
                 color: p.ink.withValues(alpha: p.isDark ? 0.05 : 0.035),
                 borderRadius: rounded(18),

@@ -415,7 +415,7 @@ class _Figure extends StatelessWidget {
             duration: motion,
             curve: Curves.easeOutCubic,
             constraints: BoxConstraints(minHeight: minHeight),
-            padding: const EdgeInsets.all(14),
+            padding: margins(context, const EdgeInsets.all(14)),
             decoration: BoxDecoration(
               color: ground,
               borderRadius: rounded(18),

@@ -157,7 +157,7 @@ class SubjectLevelsBlock extends ExploreBlock with SectionLayout {
           onTap: () => host.openSubject(topic.name),
           // Held, the subject's path of levels.
           onLongPress: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
+            AstuteRoute<void>(
               builder: (_) => SubjectPathScreen(
                 app: host.app,
                 subject: s.key,
@@ -205,7 +205,7 @@ class SubjectLevelsBlock extends ExploreBlock with SectionLayout {
         height: LevelRing.defaultSize + 7 + name * 2 + 4,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: margins(context, const EdgeInsets.symmetric(horizontal: 16)),
           itemCount: levels.length,
           separatorBuilder: (_, _) => const Gap.across(6),
           itemBuilder: (context, i) =>

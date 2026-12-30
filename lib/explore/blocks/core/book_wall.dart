@@ -85,7 +85,7 @@ class BookWall extends StatelessWidget {
       height: tall,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: margins(context, const EdgeInsets.symmetric(horizontal: 20)),
         clipBehavior: Clip.none,
         itemCount: first + (rest.length / 2).ceil(),
         separatorBuilder: (_, _) => const SizedBox(width: _between),
@@ -192,7 +192,7 @@ class _Begun extends StatelessWidget {
   Widget build(BuildContext context) => ClipRRect(
     borderRadius: const BorderRadius.vertical(bottom: Radius.circular(6)),
     child: Container(
-      padding: const EdgeInsets.fromLTRB(8, 18, 8, 8),
+      padding: margins(context, const EdgeInsets.fromLTRB(8, 18, 8, 8)),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,

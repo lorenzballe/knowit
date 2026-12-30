@@ -29,7 +29,7 @@ Future<void> showRecordShareSheet(BuildContext context, AppState app) {
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     barrierColor: const Color(0x8C141416),
-    builder: (_) => _RecordShareSheet(app: app),
+    builder: dressed('sheet share record', (_) => _RecordShareSheet(app: app)),
   );
 }
 
@@ -255,7 +255,7 @@ class RecordCard extends StatelessWidget {
     return AspectRatio(
       aspectRatio: 4 / 5,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(28, 24, 28, 22),
+        padding: margins(context, const EdgeInsets.fromLTRB(28, 24, 28, 22)),
         decoration: BoxDecoration(
           color: _ground,
           borderRadius: rounded(24),
@@ -290,7 +290,10 @@ class RecordCard extends StatelessWidget {
             ),
             const Gap(18),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+              ),
               decoration: BoxDecoration(
                 color: _ink,
                 borderRadius: rounded(999),

@@ -101,7 +101,7 @@ class NewsWeekSection extends StatelessWidget {
           behavior: HitTestBehavior.opaque,
           onTap: open,
           child: Container(
-            padding: const EdgeInsets.fromLTRB(20, 18, 14, 10),
+            padding: margins(context, const EdgeInsets.fromLTRB(20, 18, 14, 10)),
             decoration: BoxDecoration(
               color: p.surfaceRaised,
               borderRadius: rounded(22),
@@ -234,7 +234,7 @@ class _Numbered extends StatelessWidget {
 }
 
 /// The recap of the week.
-class NewsWeekPage extends StatelessWidget {
+class NewsWeekPage extends StatelessWidget implements NamedScreen {
   const NewsWeekPage({super.key, required this.isRead, this.onRead, this.week});
 
   final bool Function(Pill) isRead;
@@ -248,7 +248,7 @@ class NewsWeekPage extends StatelessWidget {
     required bool Function(Pill) isRead,
     void Function(String id)? onRead,
   }) => Navigator.of(context).push(
-    MaterialPageRoute<void>(
+    AstuteRoute<void>(
       builder: (_) => NewsWeekPage(isRead: isRead, onRead: onRead),
     ),
   );
@@ -257,6 +257,9 @@ class NewsWeekPage extends StatelessWidget {
     onRead?.call(pill.id);
     NewsStoryPage.open(context, pill);
   }
+
+  @override
+  String get screenName => 'news week';
 
   @override
   Widget build(BuildContext context) {
@@ -283,12 +286,12 @@ class NewsWeekPage extends StatelessWidget {
             depth: barTop + 44 + 8,
             child: ListView(
               key: const ValueKey('news-week'),
-              padding: EdgeInsets.fromLTRB(
+              padding: margins(context, EdgeInsets.fromLTRB(
                 0,
                 barTop + 44 + 18,
                 0,
                 safe.bottom + voiceDockRoom(context) + 48,
-              ),
+              )),
               children: w.isEmpty
                   ? [_Empty(title: l.newsWeekTitle)]
                   : [
@@ -429,7 +432,7 @@ class _ListenPanel extends StatelessWidget {
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
           child: Container(
-            padding: const EdgeInsets.fromLTRB(10, 10, 20, 10),
+            padding: margins(context, const EdgeInsets.fromLTRB(10, 10, 20, 10)),
             decoration: BoxDecoration(
               color: p.surfaceRaised,
               borderRadius: rounded(40),

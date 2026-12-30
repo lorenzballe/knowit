@@ -485,7 +485,10 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
     final Color ink = inkOn(colour);
     return Container(
       height: 68,
-      padding: EdgeInsets.symmetric(horizontal: half ? 15 : 20),
+      padding: margins(
+        context,
+        EdgeInsets.symmetric(horizontal: half ? 15 : 20),
+      ),
       decoration: BoxDecoration(color: colour, borderRadius: rounded(22)),
       child: Row(
         children: [
@@ -510,7 +513,7 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
   }
 
   Widget _line(String text, {bool strong = false}) => Container(
-    padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+    padding: margins(context, const EdgeInsets.fromLTRB(18, 16, 18, 16)),
     decoration: BoxDecoration(
       color: Colors.white.withValues(alpha: strong ? 0.14 : 0.08),
       borderRadius: rounded(22),
@@ -547,7 +550,7 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
           duration: const Duration(milliseconds: 160),
           height: 52,
           alignment: Alignment.center,
-          padding: const EdgeInsets.symmetric(horizontal: 6),
+          padding: margins(context, const EdgeInsets.symmetric(horizontal: 6)),
           decoration: BoxDecoration(
             color: on ? Colors.white : Colors.white.withValues(alpha: 0.12),
             borderRadius: rounded(18),

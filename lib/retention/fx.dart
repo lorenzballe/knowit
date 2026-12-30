@@ -295,7 +295,7 @@ class Medal extends StatelessWidget {
                 BoxShadow(color: Colors.black.withValues(alpha: 0.35), blurRadius: 18, offset: const Offset(0, 10)),
               ],
             ),
-            padding: EdgeInsets.all(s * 0.075),
+            padding: margins(context, EdgeInsets.all(s * 0.075)),
             child: Container(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,

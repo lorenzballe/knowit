@@ -404,7 +404,7 @@ class ActButton extends StatelessWidget {
         child: Container(
           height: 56,
           alignment: Alignment.center,
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: margins(context, const EdgeInsets.symmetric(horizontal: 20)),
           decoration: ShapeDecoration(
             color: colour,
             shape: const StadiumBorder(),

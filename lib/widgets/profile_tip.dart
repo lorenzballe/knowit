@@ -295,7 +295,10 @@ class ProfileTip extends StatelessWidget {
                         ],
                       ),
                       child: SingleChildScrollView(
-                        padding: const EdgeInsets.fromLTRB(20, 8, 20, 10),
+                        padding: margins(
+                          context,
+                          const EdgeInsets.fromLTRB(20, 8, 20, 10),
+                        ),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -434,7 +437,7 @@ class _Tile extends StatelessWidget {
   Widget build(BuildContext context) {
     final Palette p = context.p;
     return Container(
-      padding: const EdgeInsets.fromLTRB(6, 16, 6, 13),
+      padding: margins(context, const EdgeInsets.fromLTRB(6, 16, 6, 13)),
       decoration: BoxDecoration(
         color: _tileFill(p, ground),
         borderRadius: rounded(22),

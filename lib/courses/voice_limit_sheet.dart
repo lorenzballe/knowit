@@ -54,8 +54,10 @@ Future<void> showVoiceNotice(
   });
   final String? choice = await showAstuteSheet<String>(
     context,
-    builder: (_) =>
-        VoiceNoticeSheet(notice: notice, upsell: upsell, now: now()),
+    builder: dressed(
+      'sheet voice limit',
+      (_) => VoiceNoticeSheet(notice: notice, upsell: upsell, now: now()),
+    ),
   );
   if (choice == 'plus' && app != null && context.mounted) {
     await requirePlus(context, app, () {}, source: kVoiceLimitSource);
@@ -131,7 +133,7 @@ class VoiceNoticeSheet extends StatelessWidget {
       child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: room),
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(26, 22, 26, 18),
+          padding: margins(context, const EdgeInsets.fromLTRB(26, 22, 26, 18)),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -299,7 +299,7 @@ class _IntroScreenState extends State<IntroScreen> {
       'look': _look.name,
     });
     Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => const HowScreen()));
+        .push(AstuteRoute<void>(builder: (_) => const HowScreen()));
   }
 
   // Nothing of a small player over its foot: a button to go on stands
@@ -1035,7 +1035,10 @@ class _WhiteButtonState extends State<_WhiteButton> {
             duration: const Duration(milliseconds: 120),
             child: Container(
               constraints: const BoxConstraints(minHeight: 57),
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+              ),
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: Colors.white,

@@ -182,7 +182,7 @@ class FriendPanel extends StatelessWidget {
     }
 
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: margins(context, const EdgeInsets.all(16)),
       decoration: BoxDecoration(color: panel.ground, borderRadius: rounded(22)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
@@ -191,7 +191,7 @@ class FriendPanel extends StatelessWidget {
             Container(
               key: ValueKey('bets-friend-card-${pill.id}'),
               width: bubble,
-              padding: const EdgeInsets.all(14),
+              padding: margins(context, const EdgeInsets.all(14)),
               decoration: BoxDecoration(
                 color: card.ground,
                 border: card.edge,

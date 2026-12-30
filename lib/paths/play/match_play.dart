@@ -215,7 +215,10 @@ class _MatchPlayState extends State<MatchPlay> {
           child: AnimatedContainer(
             duration: Duration(milliseconds: still ? 0 : 240),
             curve: Curves.easeOutCubic,
-            padding: EdgeInsets.fromLTRB(left ? 14 : 13, 4, left ? 8 : 12, 4),
+            padding: margins(
+              context,
+              EdgeInsets.fromLTRB(left ? 14 : 13, 4, left ? 8 : 12, 4),
+            ),
             decoration: BoxDecoration(
               color: ground,
               border: Border.all(

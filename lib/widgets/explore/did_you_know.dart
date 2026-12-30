@@ -323,7 +323,7 @@ class _DidYouKnowState extends State<DidYouKnow>
       color: subOn(p),
     );
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: margins(context, const EdgeInsets.all(20)),
       // On black, a deep shadow is what parts a card from the pile under
       // it; on paper, the deck's own lift and, where the colour is the
       // page's, its hairline.
@@ -430,7 +430,10 @@ class _DidYouKnowState extends State<DidYouKnow>
   ) => Transform.rotate(
     angle: angle,
     child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+      padding: margins(
+        context,
+        const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+      ),
       decoration: BoxDecoration(color: bg, borderRadius: rounded(10)),
       child: Text(
         text,
@@ -489,7 +492,10 @@ class _DidYouKnowState extends State<DidYouKnow>
                 Container(
                   constraints: const BoxConstraints(minWidth: 24),
                   height: 24,
-                  padding: const EdgeInsets.symmetric(horizontal: 7),
+                  padding: margins(
+                    context,
+                    const EdgeInsets.symmetric(horizontal: 7),
+                  ),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: lit ? context.p.surface : fg.withValues(alpha: 0.14),
@@ -523,7 +529,7 @@ class _DidYouKnowState extends State<DidYouKnow>
     final int knew = widget.pills.length - fresh.length;
     return Container(
       key: const ValueKey('dyk-done'),
-      padding: const EdgeInsets.all(20),
+      padding: margins(context, const EdgeInsets.all(20)),
       decoration: BoxDecoration(
         color: ink.withValues(alpha: 0.06),
         borderRadius: rounded(24),
@@ -557,7 +563,7 @@ class _DidYouKnowState extends State<DidYouKnow>
               behavior: HitTestBehavior.opaque,
               onTap: () => widget.onOpen(fresh, p),
               child: Container(
-                padding: const EdgeInsets.only(top: 10),
+                padding: margins(context, const EdgeInsets.only(top: 10)),
                 decoration: BoxDecoration(
                   border: Border(
                     top: BorderSide(color: ink.withValues(alpha: 0.1)),

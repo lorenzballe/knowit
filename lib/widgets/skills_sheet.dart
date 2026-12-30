@@ -49,7 +49,7 @@ Future<void> showSkillsSheet(
   final List<String> before = List.of(app.skills);
   return Navigator.of(context, rootNavigator: asked)
       .push(
-        MaterialPageRoute<void>(
+        AstuteRoute<void>(
           fullscreenDialog: asked,
           builder: (page) => asked
               ? SkillsSheet.asked(
@@ -208,18 +208,21 @@ class SkillsSheet extends StatelessWidget {
               first: on != null,
               builder: (context, top) => ListView(
                 key: const ValueKey('profile-skills-list'),
-                padding: EdgeInsets.fromLTRB(
-                  _side(context),
-                  // The first run's question stands right under Skip, as the
-                  // page of the subjects before it.
-                  on == null
-                      ? top + 18
-                      : math.max(MediaQuery.paddingOf(context).top, 12) +
-                            4 +
-                            math.max(40, SkipCorner.heightOf(context)) +
-                            12,
-                  _side(context),
-                  (foot > 0 ? foot : 16) + SheetPrimary.height + 36,
+                padding: margins(
+                  context,
+                  EdgeInsets.fromLTRB(
+                    _side(context),
+                    // The first run's question stands right under Skip, as the
+                    // page of the subjects before it.
+                    on == null
+                        ? top + 18
+                        : math.max(MediaQuery.paddingOf(context).top, 12) +
+                              4 +
+                              math.max(40, SkipCorner.heightOf(context)) +
+                              12,
+                    _side(context),
+                    (foot > 0 ? foot : 16) + SheetPrimary.height + 36,
+                  ),
                 ),
                 children: [
                   Semantics(
@@ -355,7 +358,7 @@ class _Count extends StatelessWidget {
     final p = context.p;
     return Container(
       constraints: const BoxConstraints(minWidth: 22, minHeight: 22),
-      padding: const EdgeInsets.symmetric(horizontal: 6),
+      padding: margins(context, const EdgeInsets.symmetric(horizontal: 6)),
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: p.onInverse.withValues(alpha: 0.14),
@@ -442,7 +445,7 @@ class SkillsReading extends StatelessWidget {
     // ground as the boxes above.
     return Container(
       key: const ValueKey('profile-skills-reading'),
-      padding: const EdgeInsets.fromLTRB(16, 16, 10, 16),
+      padding: margins(context, const EdgeInsets.fromLTRB(16, 16, 10, 16)),
       decoration: BoxDecoration(
         color: p.ink.withValues(alpha: 0.06),
         borderRadius: rounded(22),
@@ -799,7 +802,7 @@ class SkillRow extends StatelessWidget {
         child: AnimatedContainer(
           duration: _turn,
           curve: Curves.easeOutCubic,
-          padding: const EdgeInsets.all(inset - 1.6),
+          padding: margins(context, const EdgeInsets.all(inset - 1.6)),
           decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: AlignmentDirectional.centerStart,

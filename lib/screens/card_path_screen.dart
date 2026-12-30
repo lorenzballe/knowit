@@ -33,7 +33,7 @@ import '../widgets/ui.dart';
 /// about ten minutes, as Learn's chip says.
 const double kMinutesPerCard = 1.0;
 
-class CardPathScreen extends StatelessWidget {
+class CardPathScreen extends StatelessWidget implements NamedScreen {
   const CardPathScreen({super.key, required this.app, required this.path});
 
   final AppState app;
@@ -56,7 +56,7 @@ class CardPathScreen extends StatelessWidget {
       'is_plus': app.isPlus,
     });
     return Navigator.of(context).push(
-      MaterialPageRoute<void>(
+      AstuteRoute<void>(
         builder: (_) => CardPathScreen(app: app, path: path),
       ),
     );
@@ -76,6 +76,9 @@ class CardPathScreen extends StatelessWidget {
     }
     openPath(context, app, path, from: at);
   }
+
+  @override
+  String get screenName => 'path page';
 
   @override
   Widget build(BuildContext context) {
@@ -143,7 +146,7 @@ class CardPathScreen extends StatelessWidget {
         ink: style.ink,
         height: 54,
         onPressed: () => Navigator.of(context).pushReplacement(
-          MaterialPageRoute<void>(
+          AstuteRoute<void>(
             builder: (_) => CardPathScreen(app: app, path: deeper),
           ),
         ),
@@ -219,7 +222,7 @@ class _Deeper extends StatelessWidget {
         key: const ValueKey('path-next-part'),
         borderRadius: rounded(18),
         onTap: () => Navigator.of(context).pushReplacement(
-          MaterialPageRoute<void>(
+          AstuteRoute<void>(
             builder: (_) => CardPathScreen(app: app, path: path),
           ),
         ),

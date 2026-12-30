@@ -18,7 +18,7 @@ import 'goals_screens.dart' show GoalPicture;
 const Color _night = Color(0xFF10100C);
 
 /// Shows [pages] in turn; pops true once the last is done, null if left.
-class GoalRun extends StatefulWidget {
+class GoalRun extends StatefulWidget implements NamedScreen {
   const GoalRun({super.key, required this.pages});
 
   /// Each given the way on to the next.
@@ -29,12 +29,15 @@ class GoalRun extends StatefulWidget {
     List<Widget Function(BuildContext context, VoidCallback next)> pages,
   ) async =>
       await Navigator.of(context).push<bool>(
-        MaterialPageRoute<bool>(
+        AstuteRoute<bool>(
           fullscreenDialog: true,
           builder: (_) => GoalRun(pages: pages),
         ),
       ) ??
       false;
+
+  @override
+  String get screenName => 'goal run';
 
   @override
   State<GoalRun> createState() => _GoalRunState();
@@ -190,7 +193,10 @@ class _GoalAskPageState extends State<GoalAskPage> {
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 200),
               constraints: const BoxConstraints(minHeight: 66),
-              padding: const EdgeInsets.fromLTRB(20, 14, 16, 14),
+              padding: margins(
+                context,
+                const EdgeInsets.fromLTRB(20, 14, 16, 14),
+              ),
               decoration: BoxDecoration(
                 color: light ? Colors.white : _night,
                 borderRadius: rounded(22),

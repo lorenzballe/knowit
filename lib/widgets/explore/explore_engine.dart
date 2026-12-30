@@ -27,7 +27,7 @@ import '../../explore/blocks/core/own_explore.dart';
 import '../../explore/catalogue.dart';
 import '../../explore/explore_block.dart';
 import '../../remote/remote.dart';
-import '../dress.dart' show Pad;
+import '../dress.dart' show margins, Pad;
 
 /// The sections of [config]'s `explore` part, in order, or the build's own
 /// when the part is missing, null, or has no list of sections. A section
@@ -355,7 +355,7 @@ class _ExploreSliverState extends State<ExploreSliver> {
       slivers: [
         list,
         SliverPadding(
-          padding: EdgeInsets.only(top: endless.gap),
+          padding: margins(context, EdgeInsets.only(top: endless.gap)),
           sliver: (endless.block as EndlessBlock).sliver(
             context,
             host,

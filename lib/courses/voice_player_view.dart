@@ -654,7 +654,7 @@ Future<void> showNowPlaying(BuildContext context) => showModalBottomSheet<void>(
   useSafeArea: false,
   backgroundColor: Colors.transparent,
   barrierColor: Colors.black.withValues(alpha: 0.55),
-  builder: (_) => const NowPlayingSheet(),
+  builder: dressed('sheet now playing', (_) => const NowPlayingSheet()),
 );
 
 /// Plays [lesson] of [course] and opens "Now playing".
@@ -1116,9 +1116,12 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                             onTap: _toggleQueue,
                             top: AnimatedContainer(
                               duration: const Duration(milliseconds: 200),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 2,
+                              padding: margins(
+                                context,
+                                const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 2,
+                                ),
                               ),
                               decoration: BoxDecoration(
                                 color: _queue
@@ -1583,7 +1586,7 @@ Future<void> _itemMenu(
     context: context,
     backgroundColor: Colors.transparent,
     barrierColor: Colors.black.withValues(alpha: 0.4),
-    builder: (context) {
+    builder: dressed('sheet voice queue', (context) {
       Widget action(
         String key,
         IconData icon,
@@ -1686,7 +1689,7 @@ Future<void> _itemMenu(
           ),
         ),
       );
-    },
+    }),
   );
 }
 
@@ -1918,7 +1921,10 @@ Future<void> showSleepTimer(
   isScrollControlled: true,
   backgroundColor: Colors.transparent,
   barrierColor: Colors.black.withValues(alpha: 0.35),
-  builder: (_) => SleepTimerSheet(controls: controls, tint: tint),
+  builder: dressed(
+    'sheet voice list',
+    (_) => SleepTimerSheet(controls: controls, tint: tint),
+  ),
 );
 
 class SleepTimerSheet extends StatelessWidget {
@@ -2042,9 +2048,12 @@ class SleepTimerSheet extends StatelessWidget {
                       ),
                       if (!off)
                         Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 5,
+                          padding: margins(
+                            context,
+                            const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 5,
+                            ),
                           ),
                           decoration: BoxDecoration(
                             color: Colors.white.withValues(alpha: 0.12),
@@ -2094,7 +2103,10 @@ class SleepTimerSheet extends StatelessWidget {
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
                       height: 56,
-                      padding: const EdgeInsets.symmetric(horizontal: 18),
+                      padding: margins(
+                        context,
+                        const EdgeInsets.symmetric(horizontal: 18),
+                      ),
                       decoration: BoxDecoration(
                         color: v.sleepAtEnd
                             ? Colors.white
@@ -2441,7 +2453,7 @@ class PlayAllButton extends StatelessWidget {
               ? v.resume
               : () => v.playAll(items),
           child: Container(
-            padding: const EdgeInsets.fromLTRB(8, 6, 14, 6),
+            padding: margins(context, const EdgeInsets.fromLTRB(8, 6, 14, 6)),
             decoration: BoxDecoration(
               color: fill ?? color.withValues(alpha: 0.12),
               borderRadius: rounded(20),

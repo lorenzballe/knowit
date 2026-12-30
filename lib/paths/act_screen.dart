@@ -28,7 +28,7 @@ import 'play/spot_play.dart';
 import 'play/stage.dart';
 import 'play/talk_play.dart';
 
-class ActScreen extends StatefulWidget {
+class ActScreen extends StatefulWidget implements NamedScreen {
   const ActScreen({
     super.key,
     required this.app,
@@ -43,6 +43,9 @@ class ActScreen extends StatefulWidget {
 
   /// Whether the path is the page under this one.
   final bool home;
+
+  @override
+  String get screenName => 'path act';
 
   @override
   State<ActScreen> createState() => _ActScreenState();

@@ -257,7 +257,10 @@ class _Turn extends StatelessWidget {
             duration: turn,
             curve: Curves.easeOutCubic,
             width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 5),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 18, vertical: 5),
+            ),
             decoration: BoxDecoration(
               color: ground,
               border: Border.all(

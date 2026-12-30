@@ -89,11 +89,14 @@ bool _tinyPhone(BuildContext context) =>
 /// reader leaves it: by "Continue for free"; after the trial has started
 /// and the screen a purchase ends on has closed; or the moment Astute+
 /// turns out to be theirs already, which leaves nothing to offer.
-class TrialOfferScreen extends StatefulWidget {
+class TrialOfferScreen extends StatefulWidget implements NamedScreen {
   const TrialOfferScreen({super.key, required this.app, required this.onDone});
 
   final AppState app;
   final VoidCallback onDone;
+
+  @override
+  String get screenName => 'trial offer';
 
   @override
   State<TrialOfferScreen> createState() => _TrialOfferScreenState();

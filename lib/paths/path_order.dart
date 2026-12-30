@@ -58,9 +58,12 @@ Future<void> openEarly(
   final _Way? way = two
       ? await showAstuteSheet<_Way>(
           context,
-          builder: (_) => AstuteSheet(
-            glow: [lookOf(context, path).colour],
-            child: _First(reader: reader, path: path, step: first),
+          builder: dressed(
+            'sheet path skip',
+            (_) => AstuteSheet(
+              glow: [lookOf(context, path).colour],
+              child: _First(reader: reader, path: path, step: first),
+            ),
           ),
         )
       : _Way.skip;
@@ -95,7 +98,7 @@ class _First extends StatelessWidget {
     final PathLook look = lookOf(context, path, reader.chapterOf(path, step));
     return SingleChildScrollView(
       key: const ValueKey('path-first'),
-      padding: const EdgeInsets.fromLTRB(24, 26, 24, 10),
+      padding: margins(context, const EdgeInsets.fromLTRB(24, 26, 24, 10)),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

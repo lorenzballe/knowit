@@ -16,13 +16,17 @@ import '../widgets/ui.dart';
 /// far the next one is, and what is still to come. A tap on the sun of Your
 /// journey opens it. It took the place of two pages, the path and the week,
 /// that said the journey again in grey (24 December 2026).
-class LevelsScreen extends StatefulWidget {
+class LevelsScreen extends StatefulWidget implements NamedScreen {
   const LevelsScreen({super.key, required this.app});
 
   final AppState app;
 
-  static void open(BuildContext context, AppState app) => Navigator.of(context)
-      .push(MaterialPageRoute<void>(builder: (_) => LevelsScreen(app: app)));
+  static void open(BuildContext context, AppState app) =>
+      Navigator.of(context)
+          .push(AstuteRoute<void>(builder: (_) => LevelsScreen(app: app)));
+
+  @override
+  String get screenName => 'levels';
 
   @override
   State<LevelsScreen> createState() => _LevelsScreenState();
@@ -70,11 +74,14 @@ class _LevelsScreenState extends State<LevelsScreen> {
           ),
           builder: (context, top) => ListView(
             key: const ValueKey('levels-page'),
-            padding: EdgeInsets.fromLTRB(
-              20,
-              top + 18,
-              20,
-              32 + MediaQuery.paddingOf(context).bottom,
+            padding: margins(
+              context,
+              EdgeInsets.fromLTRB(
+                20,
+                top + 18,
+                20,
+                32 + MediaQuery.paddingOf(context).bottom,
+              ),
             ),
             children: [
               for (int i = 0; i < kScoreLevels.length; i++)

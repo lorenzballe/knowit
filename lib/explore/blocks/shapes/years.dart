@@ -115,7 +115,7 @@ class YearsBlock extends ShapeBlock {
       height: marker + 12 + size.card + 4,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(vertical: 2),
+        padding: margins(context, const EdgeInsets.symmetric(vertical: 2)),
         itemCount: cards.length,
         itemBuilder: (context, i) {
           final Pill p = cards[i];

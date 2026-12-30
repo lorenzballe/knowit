@@ -336,9 +336,9 @@ class _DeeperAskButtonState extends State<DeeperAskButton> {
                   ]
                 : null,
           ),
-          padding: EdgeInsets.only(
-            top: pressed ? 4 : 0,
-            bottom: pressed ? 0 : 4,
+          padding: margins(
+            context,
+            EdgeInsets.only(top: pressed ? 4 : 0, bottom: pressed ? 0 : 4),
           ),
           child: DeeperSheen(active: widget.busy, child: face),
         ),
@@ -1150,7 +1150,7 @@ class DeeperPlusChip extends StatelessWidget {
     return Semantics(
       button: true,
       child: Container(
-        padding: const EdgeInsets.all(2),
+        padding: margins(context, const EdgeInsets.all(2)),
         decoration: BoxDecoration(
           borderRadius: rounded(99),
           gradient: LinearGradient(colors: plusHues(true)),
@@ -1163,7 +1163,10 @@ class DeeperPlusChip extends StatelessWidget {
           ],
         ),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 9),
+          padding: margins(
+            context,
+            const EdgeInsets.symmetric(horizontal: 15, vertical: 9),
+          ),
           decoration: BoxDecoration(
             color: p.isDark ? const Color(0xFF0B0B0D) : p.inverse,
             borderRadius: rounded(99),
@@ -1200,7 +1203,10 @@ class DeeperPlusBadge extends StatelessWidget {
   Widget build(BuildContext context) => deeperEditorial
       ? const EdPlusBadge()
       : Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+          padding: margins(
+            context,
+            const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+          ),
           decoration: BoxDecoration(
             borderRadius: rounded(99),
             gradient: LinearGradient(colors: plusHues(true)),
@@ -1415,13 +1421,19 @@ class _OriginalState extends State<_Original> {
         },
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 70),
-          padding: EdgeInsets.only(top: _down ? 4 : 0, bottom: _down ? 0 : 4),
+          padding: margins(
+            context,
+            EdgeInsets.only(top: _down ? 4 : 0, bottom: _down ? 0 : 4),
+          ),
           decoration: BoxDecoration(
             color: chunkyEdge(fill, 0.14),
             borderRadius: rounded(99),
           ),
           child: Container(
-            padding: const EdgeInsets.fromLTRB(20, 12, 16, 12),
+            padding: margins(
+              context,
+              const EdgeInsets.fromLTRB(20, 12, 16, 12),
+            ),
             decoration: BoxDecoration(color: fill, borderRadius: rounded(99)),
             child: Row(
               mainAxisSize: MainAxisSize.min,

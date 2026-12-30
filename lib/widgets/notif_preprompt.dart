@@ -40,7 +40,7 @@ Future<String?> showNotifPrePrompt(BuildContext context, AppState app) {
     barrierColor: Colors.black.withValues(
       alpha: context.p.isDark ? 0.62 : 0.42,
     ),
-    builder: (_) => NotifPrePrompt(app: app),
+    builder: dressed('sheet reminders', (_) => NotifPrePrompt(app: app)),
   );
 }
 
@@ -198,7 +198,10 @@ class _NotifPrePromptState extends State<NotifPrePrompt> {
                     ),
                     Flexible(
                       child: SingleChildScrollView(
-                        padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+                        padding: margins(
+                          context,
+                          const EdgeInsets.fromLTRB(20, 18, 20, 18),
+                        ),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -361,7 +364,7 @@ class _LockNotification extends StatelessWidget {
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
         child: Container(
-          padding: const EdgeInsets.fromLTRB(12, 12, 14, 13),
+          padding: margins(context, const EdgeInsets.fromLTRB(12, 12, 14, 13)),
           decoration: BoxDecoration(
             borderRadius: rounded(24),
             gradient: LinearGradient(
@@ -477,7 +480,7 @@ class _TimeChip extends StatelessWidget {
         onTap: onTap,
         child: Container(
           height: 36,
-          padding: const EdgeInsets.fromLTRB(12, 0, 10, 0),
+          padding: margins(context, const EdgeInsets.fromLTRB(12, 0, 10, 0)),
           decoration: BoxDecoration(
             // Filled, no hairline round it.
             color: p.ink.withValues(alpha: p.isDark ? 0.1 : 0.07),

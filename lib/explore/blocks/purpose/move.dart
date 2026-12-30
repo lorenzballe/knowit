@@ -153,7 +153,7 @@ class MoveBox extends StatelessWidget {
     return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Container(
-        padding: const EdgeInsets.fromLTRB(18, 18, 18, 17),
+        padding: margins(context, const EdgeInsets.fromLTRB(18, 18, 18, 17)),
         decoration: BoxDecoration(
           borderRadius: rounded(22),
           color: ink.withValues(alpha: 0.06),
@@ -234,7 +234,7 @@ class MoveTile extends StatelessWidget {
       child: Container(
         width: size.width,
         height: size.height,
-        padding: const EdgeInsets.all(16),
+        padding: margins(context, const EdgeInsets.all(16)),
         decoration: cardFace(context, p.color, radius: 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -255,7 +255,7 @@ class MoveTile extends StatelessWidget {
               ),
             ),
             Container(
-              padding: const EdgeInsets.only(top: 9),
+              padding: margins(context, const EdgeInsets.only(top: 9)),
               decoration: BoxDecoration(
                 border: Border(top: BorderSide(color: hairOn(p))),
               ),

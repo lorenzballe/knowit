@@ -57,7 +57,7 @@ Future<bool> openFullCard(
   void Function(String id, Reaction reaction)? onReact,
 }) async {
   final bool? read = await Navigator.of(context).push<bool>(
-    PageRouteBuilder<bool>(
+    AstuteRouteBuilder<bool>(
       opaque: false,
       transitionDuration: const Duration(milliseconds: 420),
       reverseTransitionDuration: const Duration(milliseconds: 300),
@@ -95,7 +95,7 @@ Future<bool> openFullCard(
 }
 
 /// The card, on the whole screen.
-class FullCardScreen extends StatefulWidget {
+class FullCardScreen extends StatefulWidget implements NamedScreen {
   const FullCardScreen({
     super.key,
     required this.pill,
@@ -132,6 +132,9 @@ class FullCardScreen extends StatefulWidget {
 
   /// What the reader said the card did for them, on its page (Kit.react).
   final void Function(String id, Reaction reaction)? onReact;
+
+  @override
+  String get screenName => 'full card';
 
   @override
   State<FullCardScreen> createState() => _FullCardScreenState();

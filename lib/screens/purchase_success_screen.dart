@@ -29,7 +29,7 @@ import '../books/player_room.dart' show PlayerAway;
 ///
 /// Everything runs off a single clock [kSuccessPace] times the wall's. Only
 /// what loops for ever once the take is over keeps the wall's pace.
-class PurchaseSuccessScreen extends StatefulWidget {
+class PurchaseSuccessScreen extends StatefulWidget implements NamedScreen {
   /// The title: "Purchase complete." or, for a free trial, that the trial
   /// has started — never a purchase that did not happen.
   final String title;
@@ -380,11 +380,14 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
                       // rather than overflows.
                       SingleChildScrollView(
                         physics: const ClampingScrollPhysics(),
-                        padding: EdgeInsets.fromLTRB(
-                          22,
-                          math.max(pad.top, 20) + 6,
-                          22,
-                          math.max(pad.bottom, 12) + 8,
+                        padding: margins(
+                          context,
+                          EdgeInsets.fromLTRB(
+                            22,
+                            math.max(pad.top, 20) + 6,
+                            22,
+                            math.max(pad.bottom, 12) + 8,
+                          ),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -573,7 +576,7 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
   Widget _plan(AppLocalizations l) {
     final Palette p = context.p;
     return Container(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+      padding: margins(context, const EdgeInsets.fromLTRB(20, 16, 20, 16)),
       decoration: BoxDecoration(
         color: p.isDark ? const Color(0xFF141416) : p.surfaceRaised,
         borderRadius: rounded(22),

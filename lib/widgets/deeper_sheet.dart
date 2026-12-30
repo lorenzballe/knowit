@@ -87,7 +87,7 @@ Future<void> showDeeperSheet(BuildContext context, AppState app, Pill pill) {
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     barrierColor: const Color(0x8C141416),
-    builder: (_) => DeeperSheet(app: app, pill: pill),
+    builder: dressed('sheet deeper', (_) => DeeperSheet(app: app, pill: pill)),
   );
 }
 
@@ -588,7 +588,7 @@ class _DeeperSheetState extends State<DeeperSheet>
           onNotification: _onScroll,
           child: SingleChildScrollView(
             controller: scroll,
-            padding: EdgeInsets.only(bottom: foot),
+            padding: margins(context, EdgeInsets.only(bottom: foot)),
             child: ReportHeight(
               height: _bodyHeight,
               child: Stack(
@@ -1245,7 +1245,10 @@ class _QuizOptionState extends State<_QuizOption>
     final Widget body = ed
         ? AnimatedContainer(
             duration: const Duration(milliseconds: 220),
-            padding: const EdgeInsets.fromLTRB(14, 13, 16, 13),
+            padding: margins(
+              context,
+              const EdgeInsets.fromLTRB(14, 13, 16, 13),
+            ),
             decoration: BoxDecoration(
               color: widget.mark == _Mark.open || widget.mark == _Mark.rest
                   ? (pressed ? tone.field : null)
@@ -1298,9 +1301,9 @@ class _QuizOptionState extends State<_QuizOption>
           )
         : AnimatedContainer(
             duration: const Duration(milliseconds: 220),
-            padding: EdgeInsets.only(
-              top: pressed ? 4 : 0,
-              bottom: pressed ? 0 : 4,
+            padding: margins(
+              context,
+              EdgeInsets.only(top: pressed ? 4 : 0, bottom: pressed ? 0 : 4),
             ),
             decoration: BoxDecoration(
               color: chunkyEdge(line, p.isDark ? 0.08 : 0.1),
@@ -1308,7 +1311,10 @@ class _QuizOptionState extends State<_QuizOption>
             ),
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 220),
-              padding: const EdgeInsets.fromLTRB(12, 12, 16, 12),
+              padding: margins(
+                context,
+                const EdgeInsets.fromLTRB(12, 12, 16, 12),
+              ),
               decoration: BoxDecoration(
                 color: face,
                 borderRadius: rounded(18),
@@ -1654,7 +1660,7 @@ class _WhyNot extends StatelessWidget {
     );
     if (bare || deeperEditorial) return said;
     return Container(
-      padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+      padding: margins(context, const EdgeInsets.fromLTRB(14, 14, 14, 14)),
       decoration: BoxDecoration(
         color: tone.field,
         borderRadius: rounded(18),
@@ -1681,7 +1687,7 @@ class _Retry extends StatelessWidget {
         onTap();
       },
       child: Container(
-        padding: const EdgeInsets.fromLTRB(12, 8, 16, 8),
+        padding: margins(context, const EdgeInsets.fromLTRB(12, 8, 16, 8)),
         decoration: BoxDecoration(
           borderRadius: rounded(
             deeperEditorial && deeperStyle != DeeperStyle.app ? 2 : 99,

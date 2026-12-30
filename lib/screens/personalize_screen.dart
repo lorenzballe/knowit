@@ -1124,7 +1124,7 @@ class _Tick extends StatelessWidget {
     child: Container(
       width: 34,
       height: 34,
-      padding: const EdgeInsets.all(9.5),
+      padding: margins(context, const EdgeInsets.all(9.5)),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: ink,
@@ -1589,7 +1589,7 @@ class _TimeChoice extends StatelessWidget {
       child: AnimatedContainer(
         duration: _ms(context, 300),
         curve: _spring,
-        padding: const EdgeInsets.fromLTRB(8, 18, 8, 17),
+        padding: margins(context, const EdgeInsets.fromLTRB(8, 18, 8, 17)),
         decoration: BoxDecoration(
           borderRadius: rounded(22),
           color: picked
@@ -1955,7 +1955,7 @@ class _GlassNote extends StatelessWidget {
       color: const Color(0xFFF0F0F0),
     );
     final Widget glass = Container(
-      padding: const EdgeInsets.fromLTRB(14, 12, 17, 12),
+      padding: margins(context, const EdgeInsets.fromLTRB(14, 12, 17, 12)),
       color: const Color(0x802A2A2E),
       child: Row(
         children: [
@@ -2089,7 +2089,7 @@ class _WhenChoice extends StatelessWidget {
       child: AnimatedContainer(
         duration: _ms(context, 300),
         curve: _spring,
-        padding: const EdgeInsets.fromLTRB(8, 16, 8, 14),
+        padding: margins(context, const EdgeInsets.fromLTRB(8, 16, 8, 14)),
         decoration: BoxDecoration(
           borderRadius: rounded(22),
           color: picked
@@ -2711,9 +2711,12 @@ class _GoalPicker extends StatelessWidget {
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 7,
-                            vertical: 2.5,
+                          padding: margins(
+                            context,
+                            const EdgeInsets.symmetric(
+                              horizontal: 7,
+                              vertical: 2.5,
+                            ),
                           ),
                           decoration: BoxDecoration(
                             borderRadius: rounded(10),
@@ -2786,7 +2789,10 @@ class _WhiteButtonState extends State<_WhiteButton> {
             duration: const Duration(milliseconds: 120),
             child: Container(
               constraints: const BoxConstraints(minHeight: 58),
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+              ),
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: context.p.inverse,

@@ -137,7 +137,7 @@ class VerbChip extends StatelessWidget {
     return Container(
       key: ValueKey('verb-${pill.id}'),
       height: height,
-      padding: const EdgeInsets.fromLTRB(10, 0, 12, 0),
+      padding: margins(context, const EdgeInsets.fromLTRB(10, 0, 12, 0)),
       decoration: BoxDecoration(
         color: doing ? pill.ink : fillOn(pill),
         borderRadius: rounded(99),
@@ -195,7 +195,7 @@ class VerbTile extends StatelessWidget {
       child: Container(
         width: size.width,
         height: size.height,
-        padding: EdgeInsets.all(pad),
+        padding: margins(context, EdgeInsets.all(pad)),
         decoration: cardFace(context, pill.color, radius: 22),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -546,7 +546,10 @@ class _Filter extends StatelessWidget {
                           duration: const Duration(milliseconds: 220),
                           curve: Curves.easeOutCubic,
                           height: 26,
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          padding: margins(
+                            context,
+                            const EdgeInsets.symmetric(horizontal: 10),
+                          ),
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                             color: i == selected

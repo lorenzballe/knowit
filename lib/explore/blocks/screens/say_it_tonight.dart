@@ -150,7 +150,10 @@ class _Say extends StatelessWidget {
               height: 212 + 11 + 8 + _grow(context),
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.fromLTRB(20, 6, 20, 2),
+                padding: margins(
+                  context,
+                  const EdgeInsets.fromLTRB(20, 6, 20, 2),
+                ),
                 itemCount: row.length,
                 separatorBuilder: (_, _) => const Gap.across(10),
                 itemBuilder: (context, i) {
@@ -486,7 +489,7 @@ class _Line extends StatelessWidget {
         children: [
           Container(
             height: height,
-            padding: const EdgeInsets.all(16),
+            padding: margins(context, const EdgeInsets.all(16)),
             decoration: cardFace(context, pill.color, radius: 22).copyWith(
               borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(22),

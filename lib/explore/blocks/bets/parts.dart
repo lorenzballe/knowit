@@ -419,7 +419,7 @@ class BetWallet extends StatelessWidget {
           child: Container(
             key: const ValueKey('bets-wallet'),
             constraints: const BoxConstraints(minHeight: 30),
-            padding: const EdgeInsets.fromLTRB(8, 4, 11, 4),
+            padding: margins(context, const EdgeInsets.fromLTRB(8, 4, 11, 4)),
             decoration: BoxDecoration(
               color: context.p.inverse,
               borderRadius: rounded(99),
@@ -571,7 +571,7 @@ class BetFrame extends StatelessWidget {
     );
     final Widget tile = Container(
       width: size.width,
-      padding: EdgeInsets.all(size.padding),
+      padding: margins(context, EdgeInsets.all(size.padding)),
       decoration: BoxDecoration(
         color: ink.ground,
         borderRadius: rounded(22),
@@ -753,7 +753,10 @@ class BetChip extends StatelessWidget {
             duration: motion,
             curve: Curves.easeOutCubic,
             constraints: BoxConstraints(minHeight: height),
-            padding: EdgeInsets.symmetric(horizontal: padding, vertical: 4),
+            padding: margins(
+              context,
+              EdgeInsets.symmetric(horizontal: padding, vertical: 4),
+            ),
             decoration: BoxDecoration(
               color: on
                   ? ink.ink
@@ -1372,7 +1375,10 @@ class _BetRowState extends State<BetRow> {
     return SingleChildScrollView(
       controller: _scroll,
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+      padding: margins(
+        context,
+        const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+      ),
       child: IntrinsicHeight(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -441,7 +441,7 @@ class WeeklyV3 extends StatelessWidget {
       Text('Sabato sera, se oggi manca', style: AppText.body(size: 13, color: p.inkMuted)),
       const Gap(8),
       Container(
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+        padding: margins(context, const EdgeInsets.fromLTRB(14, 12, 14, 12)),
         decoration: BoxDecoration(color: p.surfaceRaised, borderRadius: rounded(22)),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Container(
@@ -483,7 +483,7 @@ class _Card3 extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color ink = inkOn(color);
     return Container(
-      padding: const EdgeInsets.all(26),
+      padding: margins(context, const EdgeInsets.all(26)),
       decoration: BoxDecoration(color: color, borderRadius: rounded(32)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(subject, style: AppText.body(size: 14, weight: FontWeight.w700, color: ink)),
@@ -545,12 +545,12 @@ class LessToastV3 extends StatelessWidget {
       Expanded(child: _Card3(kHistory, 'Storia', 'La città che ha cambiato nome sette volte in un secolo.', 'Da Costantinopoli a Istanbul, passando per nomi che nessuno ricorda.')),
       const Gap(18),
       Container(
-        padding: const EdgeInsets.fromLTRB(20, 10, 8, 10),
+        padding: margins(context, const EdgeInsets.fromLTRB(20, 10, 8, 10)),
         decoration: BoxDecoration(color: p.inverse, borderRadius: rounded(22)),
         child: Row(children: [
           Expanded(child: Text('Meno carte di Sport', style: AppText.body(size: 16, weight: FontWeight.w600, color: p.onInverse))),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            padding: margins(context, const EdgeInsets.symmetric(horizontal: 16, vertical: 10)),
             decoration: BoxDecoration(color: p.onInverse.withValues(alpha: 0.12), borderRadius: rounded(16)),
             child: Text('Annulla', style: AppText.body(size: 15, weight: FontWeight.w700, color: p.onInverse)),
           ),

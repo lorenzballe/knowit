@@ -126,7 +126,7 @@ class StepTile extends StatelessWidget {
       child: Container(
         width: size.width,
         height: size.height,
-        padding: const EdgeInsets.all(16),
+        padding: margins(context, const EdgeInsets.all(16)),
         decoration: BoxDecoration(
           color: ground,
           borderRadius: rounded(22),
@@ -476,9 +476,9 @@ class OtherSideTile extends StatelessWidget {
                     trailingAtEnd: true,
                     trailing: Container(
                       key: ValueKey('you-said-${p.id}'),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 5,
+                      padding: margins(
+                        context,
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
                       ),
                       // A stamp on a fill of the card's ink, never wider
                       // than half the card: at the largest text a step
@@ -523,9 +523,9 @@ class OtherSideTile extends StatelessWidget {
                     // One line as the canvas has it; a long side takes two
                     // rather than being cut.
                     constraints: const BoxConstraints(minHeight: 40),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 8,
+                    padding: margins(
+                      context,
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                     ),
                     decoration: BoxDecoration(
                       color: p.ink,

@@ -42,7 +42,7 @@ import '../widgets/glass_round.dart';
 /// ("You got it", "Not this time"); a tap on an option is felt and turns the
 /// card to its why. A card passed by says so, and can be answered here, with
 /// all the feedback it would have had on the day (pill_card.dart).
-class DeckViewerScreen extends StatefulWidget {
+class DeckViewerScreen extends StatefulWidget implements NamedScreen {
   /// Whether the deck's head counts the cards (owner, 21 December 2026: in
   /// a section of Explore the number says nothing; off).
   static const RemoteFlag kCount = RemoteFlag('deck.count', fallback: false);
@@ -133,6 +133,9 @@ class DeckViewerScreen extends StatefulWidget {
   /// the card takes Today's height and gap, and there is no line under the
   /// card: the card is the size it was the first time.
   final VoidCallback? onClose;
+
+  @override
+  String get screenName => 'deck viewer';
 
   @override
   State<DeckViewerScreen> createState() => _DeckViewerScreenState();
@@ -697,7 +700,7 @@ class DeckEnd extends StatelessWidget {
         color: p.surfaceRaised,
         borderRadius: rounded(34),
       ),
-      padding: const EdgeInsets.fromLTRB(28, 28, 28, 22),
+      padding: margins(context, const EdgeInsets.fromLTRB(28, 28, 28, 22)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -914,7 +917,7 @@ Future<void> openDeckViewer(
   List<Pill> Function(int count)? more,
 }) {
   return Navigator.of(context).push(
-    MaterialPageRoute(
+    AstuteRoute(
       builder: (_) => DeckViewerScreen(
         app: app,
         deck: deck,

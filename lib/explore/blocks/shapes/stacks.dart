@@ -511,7 +511,10 @@ class _PagerState extends State<_Pager> {
                 duration: const Duration(milliseconds: 220),
                 height: size.button,
                 alignment: Alignment.center,
-                padding: const EdgeInsets.symmetric(horizontal: 10),
+                padding: margins(
+                  context,
+                  const EdgeInsets.symmetric(horizontal: 10),
+                ),
                 decoration: BoxDecoration(
                   color: mine ? p.ink : fillOn(p),
                   borderRadius: rounded(14),

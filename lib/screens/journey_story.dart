@@ -568,7 +568,10 @@ class _Locked extends StatelessWidget {
             ),
           ),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+            ),
             decoration: BoxDecoration(
               color: context.p.inverse,
               borderRadius: rounded(99),
@@ -893,7 +896,7 @@ class CoachFrameState extends State<CoachFrame>
     final Palette p = context.p;
     if (JourneyScreen.kCoachRim.value == 0) {
       return Container(
-        padding: const EdgeInsets.all(18),
+        padding: margins(context, const EdgeInsets.all(18)),
         decoration: BoxDecoration(
           color: p.panel(0.06),
           borderRadius: rounded(22),
@@ -999,7 +1002,7 @@ class _Practice extends StatelessWidget {
       'cards': deck.length,
     });
     Navigator.of(context).push(
-      MaterialPageRoute(
+      AstuteRoute(
         builder: (_) => DeckViewerScreen(
           app: app,
           deck: deck,

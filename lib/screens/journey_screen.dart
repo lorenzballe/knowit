@@ -132,7 +132,7 @@ Widget _learnChapter(
 /// page; going back up even a little, it comes straight back over it
 /// ([QuickReturn]). The page goes soft under the status bar as Explore's
 /// does.
-class JourneyScreen extends StatefulWidget {
+class JourneyScreen extends StatefulWidget implements NamedScreen {
   const JourneyScreen({super.key, required this.app, required this.onBack});
 
   final AppState app;
@@ -199,6 +199,9 @@ class JourneyScreen extends StatefulWidget {
   /// The tests of the chapters only the whole journey has ask for it here.
   @visibleForTesting
   static bool debugWhole = false;
+
+  @override
+  String get screenName => 'journey';
 
   @override
   State<JourneyScreen> createState() => _JourneyScreenState();
@@ -528,7 +531,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
               removeTop: true,
               child: ListView(
                 key: const ValueKey('journey-page'),
-                padding: EdgeInsets.fromLTRB(16, top + 8, 16, 30 + safe.bottom),
+                padding: margins(context, EdgeInsets.fromLTRB(16, top + 8, 16, 30 + safe.bottom)),
                 children: page,
               ),
             ),
@@ -2210,7 +2213,7 @@ class _WeekReview extends StatelessWidget {
 
   void _open(BuildContext context, List<Pill> deck, {int from = 0}) =>
       Navigator.of(context).push(
-        MaterialPageRoute(
+        AstuteRoute(
           builder: (_) => DeckViewerScreen(
             app: app,
             deck: deck,

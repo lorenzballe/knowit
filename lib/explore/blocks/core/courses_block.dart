@@ -63,7 +63,10 @@ class CoursesBlock extends ExploreBlock with SectionLayout {
               listenable: CourseProgress.instance,
               builder: (context, _) => ListView.separated(
                 scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 20),
+                padding: margins(
+                  context,
+                  const EdgeInsets.symmetric(horizontal: 20),
+                ),
                 itemCount: shown.length,
                 separatorBuilder: (_, _) => const Gap.across(12),
                 itemBuilder: (context, i) => SizedBox(

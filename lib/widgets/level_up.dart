@@ -150,7 +150,7 @@ String _caps(BuildContext context, String text) =>
 
 /// The theme the screen is drawn in, whatever the app's: it is always night.
 /// The screen.
-class LevelUpScreen extends StatefulWidget {
+class LevelUpScreen extends StatefulWidget implements NamedScreen {
   const LevelUpScreen({super.key, required this.moment});
 
   final LevelMoment moment;
@@ -160,7 +160,7 @@ class LevelUpScreen extends StatefulWidget {
 
   /// The screen as it rises: a fade from what was in front, after a beat for
   /// whatever was put away (the day's sheet) to go.
-  static Route<void> route(LevelMoment moment) => PageRouteBuilder<void>(
+  static Route<void> route(LevelMoment moment) => AstuteRouteBuilder<void>(
     fullscreenDialog: true,
     transitionDuration: const Duration(milliseconds: 900),
     reverseTransitionDuration: const Duration(milliseconds: 320),
@@ -177,6 +177,9 @@ class LevelUpScreen extends StatefulWidget {
             child: child,
           ),
   );
+
+  @override
+  String get screenName => 'level up';
 
   @override
   State<LevelUpScreen> createState() => _LevelUpScreenState();
@@ -264,7 +267,10 @@ class _LevelUpScreenState extends State<LevelUpScreen>
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       barrierColor: const Color(0x8C141416),
-      builder: (_) => LevelShareSheet(moment: widget.moment),
+      builder: dressed(
+        'sheet level',
+        (_) => LevelShareSheet(moment: widget.moment),
+      ),
     );
   }
 
@@ -937,7 +943,10 @@ class _LevelShareSheetState extends State<LevelShareSheet> {
           color: p.surfaceRaised,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
         ),
-        padding: EdgeInsets.fromLTRB(22, 14, 22, safe.bottom + 24),
+        padding: margins(
+          context,
+          EdgeInsets.fromLTRB(22, 14, 22, safe.bottom + 24),
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,

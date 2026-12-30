@@ -394,7 +394,7 @@ class CardTile extends StatelessWidget {
     read: read && marksProgress(pill),
     child: Container(
       width: size.width,
-      padding: EdgeInsets.all(TileLook.of(size).padding),
+      padding: margins(context, EdgeInsets.all(TileLook.of(size).padding)),
       decoration: cardFace(
         context,
         pill.color,
@@ -519,7 +519,7 @@ class BoxTile extends StatelessWidget {
       child: Container(
         width: box.width,
         height: box.height,
-        padding: EdgeInsets.all(drawn.padding),
+        padding: margins(context, EdgeInsets.all(drawn.padding)),
         decoration: cardFace(context, face.color, radius: drawn.radius),
         child: words,
       ),
@@ -856,7 +856,10 @@ class TileRow extends StatelessWidget {
       height: size.row,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+        padding: margins(
+          context,
+          const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+        ),
         itemCount: pills.length,
         separatorBuilder: (_, _) => const Gap.across(10),
         itemBuilder: (context, i) {

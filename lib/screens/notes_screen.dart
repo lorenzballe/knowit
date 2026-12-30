@@ -20,7 +20,7 @@ import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart' show BackCircle, ScreenView;
 import 'pill_detail_screen.dart';
 
-class NotesScreen extends StatelessWidget {
+class NotesScreen extends StatelessWidget implements NamedScreen {
   const NotesScreen({super.key, required this.app});
 
   final AppState app;
@@ -28,8 +28,11 @@ class NotesScreen extends StatelessWidget {
   static Future<void> open(BuildContext context, AppState app) {
     Analytics.capture('notes opened', {'notes': app.notedIds.length});
     return Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => NotesScreen(app: app)));
+        .push(AstuteRoute<void>(builder: (_) => NotesScreen(app: app)));
   }
+
+  @override
+  String get screenName => 'notes';
 
   @override
   Widget build(BuildContext context) {
@@ -116,12 +119,12 @@ class NotesScreen extends StatelessWidget {
                               ),
                             )
                           : ListView.separated(
-                              padding: EdgeInsets.fromLTRB(
+                              padding: margins(context, EdgeInsets.fromLTRB(
                                 20,
                                 top + 18,
                                 20,
                                 40,
-                              ),
+                              )),
                               itemCount: cards.length,
                               separatorBuilder: (_, _) =>
                                   const Gap(10),
@@ -130,7 +133,7 @@ class NotesScreen extends StatelessWidget {
                                 pill: cards[i],
                                 note: app.noteOn(cards[i].id) ?? '',
                                 onTap: () => Navigator.of(context).push(
-                                  MaterialPageRoute<void>(
+                                  AstuteRoute<void>(
                                     builder: (_) => PillDetailScreen(
                                       pill: cards[i],
                                       app: app,
@@ -226,7 +229,7 @@ class _NoteRow extends StatelessWidget {
               ),
               const Gap(10),
               Container(
-                padding: const EdgeInsets.only(left: 12),
+                padding: margins(context, const EdgeInsets.only(left: 12)),
                 decoration: BoxDecoration(
                   border: Border(
                     left: BorderSide(

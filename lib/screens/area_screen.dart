@@ -31,7 +31,7 @@ import 'card_path_screen.dart';
 import 'skills_hub_screen.dart' show cardShadow;
 import 'deck_viewer_screen.dart';
 
-class AreaScreen extends StatelessWidget {
+class AreaScreen extends StatelessWidget implements NamedScreen {
   const AreaScreen({super.key, required this.app, required this.area});
 
   final AppState app;
@@ -50,11 +50,14 @@ class AreaScreen extends StatelessWidget {
       'is_plus': app.isPlus,
     });
     return Navigator.of(context).push(
-      MaterialPageRoute<void>(
+      AstuteRoute<void>(
         builder: (_) => AreaScreen(app: app, area: area),
       ),
     );
   }
+
+  @override
+  String get screenName => 'area';
 
   @override
   Widget build(BuildContext context) {
@@ -121,8 +124,11 @@ class AreaScreen extends StatelessWidget {
             child: _Washed(
               hue: hue,
               child: ListView(
-                padding: EdgeInsets.only(
-                  bottom: MediaQuery.paddingOf(context).bottom + 10 + 56 + 12,
+                padding: margins(
+                  context,
+                  EdgeInsets.only(
+                    bottom: MediaQuery.paddingOf(context).bottom + 10 + 56 + 12,
+                  ),
                 ),
                 children: [
                   Pad(
@@ -244,11 +250,14 @@ class AreaScreen extends StatelessWidget {
             right: 0,
             bottom: 0,
             child: Container(
-              padding: EdgeInsets.fromLTRB(
-                20,
-                30,
-                20,
-                MediaQuery.paddingOf(context).bottom + 10,
+              padding: margins(
+                context,
+                EdgeInsets.fromLTRB(
+                  20,
+                  30,
+                  20,
+                  MediaQuery.paddingOf(context).bottom + 10,
+                ),
               ),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
@@ -290,7 +299,7 @@ class AreaScreen extends StatelessWidget {
       'rank': at + 1,
     });
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
+      AstuteRoute<void>(
         builder: (_) => DeckViewerScreen(
           app: app,
           deck: deck,
@@ -352,7 +361,7 @@ class _Pane extends StatelessWidget {
     final Palette p = context.p;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
-      padding: const EdgeInsets.fromLTRB(18, 18, 18, 6),
+      padding: margins(context, const EdgeInsets.fromLTRB(18, 18, 18, 6)),
       decoration: BoxDecoration(
         color: p.surfaceRaised,
         borderRadius: rounded(24),

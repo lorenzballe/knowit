@@ -73,7 +73,7 @@ Future<void> openReaderLibrary(
 }) {
   Analytics.capture('reader library opened', {'from': from});
   return Navigator.of(context).push(
-    MaterialPageRoute(
+    AstuteRoute(
       builder: (_) =>
           ReaderLibraryScreen(app: app, onBackToToday: onBackToToday),
     ),
@@ -118,11 +118,14 @@ class _Page extends StatelessWidget {
           ],
         ),
         builder: (context, top) => ListView(
-          padding: EdgeInsets.fromLTRB(
-            padded ? 20 : 0,
-            top + 8,
-            padded ? 20 : 0,
-            MediaQuery.paddingOf(context).bottom + 28,
+          padding: margins(
+            context,
+            EdgeInsets.fromLTRB(
+              padded ? 20 : 0,
+              top + 8,
+              padded ? 20 : 0,
+              MediaQuery.paddingOf(context).bottom + 28,
+            ),
           ),
           children: children,
         ),
@@ -135,7 +138,7 @@ class _Page extends StatelessWidget {
 /// saved and liked cards live on Profile. The shelves are filters over one
 /// list, a book under another (owner, 24 December 2026); on All, the book
 /// being read stands on top, its cover large.
-class ReaderLibraryScreen extends StatefulWidget {
+class ReaderLibraryScreen extends StatefulWidget implements NamedScreen {
   const ReaderLibraryScreen({
     super.key,
     required this.app,
@@ -156,6 +159,9 @@ class ReaderLibraryScreen extends StatefulWidget {
     min: 56,
     max: 120,
   );
+
+  @override
+  String get screenName => 'library';
 
   @override
   State<ReaderLibraryScreen> createState() => _ReaderLibraryScreenState();
@@ -254,7 +260,7 @@ class _Filters extends StatelessWidget {
     final Palette p = context.p;
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.fromLTRB(20, 4, 12, 14),
+      padding: margins(context, const EdgeInsets.fromLTRB(20, 4, 12, 14)),
       child: Row(
         children: [
           for (final (BookShelf? s, String label) in [
@@ -275,9 +281,9 @@ class _Filters extends StatelessWidget {
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 180),
                     curve: Curves.easeOut,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 9,
+                    padding: margins(
+                      context,
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
                     ),
                     decoration: BoxDecoration(
                       color: picked == s
@@ -462,7 +468,7 @@ class _Reading extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onOpen,
         child: Container(
-          padding: const EdgeInsets.all(18),
+          padding: margins(context, const EdgeInsets.all(18)),
           decoration: BoxDecoration(
             color: p.ink.withValues(alpha: 0.05),
             borderRadius: rounded(24),
@@ -530,9 +536,12 @@ class _Reading extends StatelessWidget {
                           from: next < 0 ? 0 : next,
                         ),
                         child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 18,
-                            vertical: 9,
+                          padding: margins(
+                            context,
+                            const EdgeInsets.symmetric(
+                              horizontal: 18,
+                              vertical: 9,
+                            ),
                           ),
                           decoration: BoxDecoration(
                             color: p.ink,

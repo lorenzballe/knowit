@@ -12,7 +12,7 @@ import '../widgets/ui.dart';
 
 /// The topic picker. Doubles as onboarding step two and as the "Edit" sheet
 /// reached from the profile — [isOnboarding] only changes the chrome.
-class TopicsScreen extends StatefulWidget {
+class TopicsScreen extends StatefulWidget implements NamedScreen {
   final Set<String> initial;
   final ValueChanged<Set<String>> onDone;
   final VoidCallback? onBack;
@@ -33,6 +33,9 @@ class TopicsScreen extends StatefulWidget {
     this.isOnboarding = true,
     this.onFineTune,
   });
+
+  @override
+  String get screenName => 'topics';
 
   @override
   State<TopicsScreen> createState() => _TopicsScreenState();
@@ -98,7 +101,10 @@ class _TopicsScreenState extends State<TopicsScreen> {
                       context,
                       (top) => SingleChildScrollView(
                         key: const ValueKey('topics-page'),
-                        padding: EdgeInsets.fromLTRB(22, top + 12, 22, 18),
+                        padding: margins(
+                          context,
+                          EdgeInsets.fromLTRB(22, top + 12, 22, 18),
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -243,7 +249,7 @@ class _TopicChip extends StatelessWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsets.fromLTRB(10, 8, 12, 8),
+        padding: margins(context, const EdgeInsets.fromLTRB(10, 8, 12, 8)),
         decoration: BoxDecoration(
           color: on ? color : context.p.surfaceRaised,
           borderRadius: rounded(999),
@@ -298,7 +304,7 @@ class _FineTuneRow extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+          padding: margins(context, const EdgeInsets.fromLTRB(14, 12, 12, 12)),
           decoration: BoxDecoration(
             color: p.surfaceRaised,
             borderRadius: rounded(18),

@@ -78,7 +78,7 @@ class SharpenQuestionView extends StatelessWidget {
     final int? at = (picked ?? 0) < question.options.length ? picked : null;
     final SharpenOption? chosen = at == null ? null : question.options[at];
     return Container(
-      padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
+      padding: margins(context, const EdgeInsets.fromLTRB(18, 18, 18, 18)),
       decoration: _panel(p),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -269,7 +269,7 @@ class ExerciseCard extends StatelessWidget {
         final bool taken = r.exerciseAt != null;
         return Container(
           key: const ValueKey('sharpen-exercise'),
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
+          padding: margins(context, const EdgeInsets.fromLTRB(20, 20, 20, 18)),
           decoration: BoxDecoration(
             color: p.inverse,
             borderRadius: rounded(22),
@@ -436,7 +436,7 @@ class _TakeawayCardState extends State<TakeawayCard> {
         final bool same = kept != null && kept == _text.text.trim();
         return Container(
           key: const ValueKey('sharpen-takeaway'),
-          padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
+          padding: margins(context, const EdgeInsets.fromLTRB(18, 18, 18, 18)),
           decoration: _panel(p),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -618,7 +618,7 @@ class TakeawaysBox extends StatelessWidget {
           padding: const EdgeInsets.only(top: 22),
           child: Container(
             key: const ValueKey('profile-takeaways'),
-            padding: const EdgeInsets.fromLTRB(18, 16, 18, 8),
+            padding: margins(context, const EdgeInsets.fromLTRB(18, 16, 18, 8)),
             decoration: _panel(p),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

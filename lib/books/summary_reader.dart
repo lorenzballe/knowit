@@ -60,7 +60,7 @@ Future<void> openSummary(
   final SummaryRef? ref = PillBank.summaryOf(book.id);
   if (ref == null) return;
   await Navigator.of(context).push(
-    MaterialPageRoute<void>(
+    AstuteRoute<void>(
       settings: const RouteSettings(name: 'summary'),
       builder: (_) => SummaryReaderScreen(
         app: app,
@@ -74,7 +74,7 @@ Future<void> openSummary(
 }
 
 /// The reader.
-class SummaryReaderScreen extends StatefulWidget {
+class SummaryReaderScreen extends StatefulWidget implements NamedScreen {
   const SummaryReaderScreen({
     super.key,
     required this.app,
@@ -91,6 +91,9 @@ class SummaryReaderScreen extends StatefulWidget {
   /// The part to open at; where the reader left it when null.
   final int? at;
   final String from;
+
+  @override
+  String get screenName => 'summary reader';
 
   @override
   State<SummaryReaderScreen> createState() => _SummaryReaderScreenState();
@@ -349,12 +352,12 @@ class _SummaryReaderScreenState extends State<SummaryReaderScreen> {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       barrierColor: const Color(0x8C141416),
-      builder: (_) => SummaryContents(
+      builder: dressed('sheet chapters', (_) => SummaryContents(
         summary: s,
         part: _part,
         read: _app.summaries.placeOf(_book)?.read ?? const {},
         locked: _locked,
-      ),
+      )),
     );
     if (to != null && mounted) _goTo(to);
   }
@@ -677,7 +680,7 @@ class _Next extends StatelessWidget {
         onTap: onTap,
         borderRadius: rounded(18),
         child: Container(
-          padding: const EdgeInsets.fromLTRB(16, 14, 14, 15),
+          padding: margins(context, const EdgeInsets.fromLTRB(16, 14, 14, 15)),
           decoration: BoxDecoration(
             borderRadius: rounded(18),
             color: p.surfaceRaised,
@@ -790,7 +793,7 @@ class _Gate extends StatelessWidget {
         const Gap(18),
         Container(
           key: const ValueKey('summary-gate'),
-          padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
+          padding: margins(context, const EdgeInsets.fromLTRB(18, 18, 18, 18)),
           decoration: BoxDecoration(
             color: p.surfaceRaised,
             borderRadius: rounded(22),
@@ -1016,12 +1019,12 @@ class SummaryContents extends StatelessWidget {
         color: p.surface,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
       ),
-      padding: EdgeInsets.fromLTRB(
+      padding: margins(context, EdgeInsets.fromLTRB(
         20,
         14,
         20,
         MediaQuery.paddingOf(context).bottom + 16,
-      ),
+      )),
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -1064,7 +1067,7 @@ class SummaryContents extends StatelessWidget {
                 borderRadius: rounded(14),
                 onTap: () => Navigator.of(context).pop(i),
                 child: Container(
-                  padding: const EdgeInsets.fromLTRB(10, 12, 10, 12),
+                  padding: margins(context, const EdgeInsets.fromLTRB(10, 12, 10, 12)),
                   decoration: i == part
                       ? BoxDecoration(
                           color: p.surfaceRaised,

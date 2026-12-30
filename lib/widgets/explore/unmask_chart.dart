@@ -220,7 +220,7 @@ class _ChartCardState extends State<_ChartCard>
       onTap: widget.onOpen,
       child: Container(
         width: 320 * ShelfScale.of(context),
-        padding: const EdgeInsets.all(18),
+        padding: margins(context, const EdgeInsets.all(18)),
         decoration: cardFace(context, p.color, radius: 22),
         child: AnimatedBuilder(
           animation: _t,
@@ -293,9 +293,12 @@ class _ChartCardState extends State<_ChartCard>
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 5,
+                              padding: margins(
+                                context,
+                                const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 5,
+                                ),
                               ),
                               decoration: BoxDecoration(
                                 color: p.ink,
@@ -433,7 +436,7 @@ class _AskCardState extends State<_AskCard>
       child: Container(
         width: 320 * ShelfScale.of(context),
         height: _kAskHeight,
-        padding: const EdgeInsets.all(18),
+        padding: margins(context, const EdgeInsets.all(18)),
         decoration: cardFace(context, p.color, radius: 22),
         child: AnimatedBuilder(
           animation: _t,
@@ -475,7 +478,10 @@ class _AskCardState extends State<_AskCard>
                 Expanded(
                   child: Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.fromLTRB(12, 11, 12, 10),
+                    padding: margins(
+                      context,
+                      const EdgeInsets.fromLTRB(12, 11, 12, 10),
+                    ),
                     decoration: BoxDecoration(
                       color: _clipping,
                       borderRadius: rounded(16),
@@ -725,7 +731,10 @@ class _Tag extends StatelessWidget {
     return Row(
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+          padding: margins(
+            context,
+            const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+          ),
           decoration: BoxDecoration(
             color: lit ? p.ink : p.ink.withValues(alpha: 0),
             border: Border.all(color: p.ink, width: 1),
@@ -786,7 +795,7 @@ class _Switch extends StatelessWidget {
       alignment: Alignment.centerLeft,
       child: Container(
         height: 36,
-        padding: const EdgeInsets.all(3),
+        padding: margins(context, const EdgeInsets.all(3)),
         decoration: BoxDecoration(color: fillOn(p), borderRadius: rounded(99)),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -804,7 +813,10 @@ class _Switch extends StatelessWidget {
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 220),
                     curve: Curves.easeOutCubic,
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    padding: margins(
+                      context,
+                      const EdgeInsets.symmetric(horizontal: 14),
+                    ),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: i == selected ? p.ink : p.ink.withValues(alpha: 0),

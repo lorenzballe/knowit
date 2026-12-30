@@ -187,7 +187,10 @@ class _Say {
 /// Puts the sheet. True for "Use my location"; null for "Not now", or for a
 /// sheet swiped away, which is a "Not now" too.
 Future<bool?> showPlaceAsk(BuildContext context) {
-  return showAstuteSheet<bool>(context, builder: (_) => const PlaceAsk());
+  return showAstuteSheet<bool>(
+    context,
+    builder: dressed('sheet place', (_) => const PlaceAsk()),
+  );
 }
 
 /// The place sheets' light: a park, a river, the pin.
@@ -211,7 +214,7 @@ class PlaceAsk extends StatelessWidget {
       key: const ValueKey('place-ask'),
       glow: _placeGlow,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(22, 18, 22, 10),
+        padding: margins(context, const EdgeInsets.fromLTRB(22, 18, 22, 10)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -279,7 +282,7 @@ class _PlacePreview extends StatelessWidget {
     return Container(
       key: const ValueKey('place-ask-preview'),
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 18),
+      padding: margins(context, const EdgeInsets.fromLTRB(16, 14, 16, 18)),
       decoration: BoxDecoration(color: topic.color, borderRadius: rounded(18)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -328,7 +331,7 @@ Future<void> showPlaceOptions(BuildContext context, AppState app) async {
   final _Say say = _Say.of(context);
   final String? choice = await showAstuteSheet<String>(
     context,
-    builder: (_) => PlaceOptions(app: app),
+    builder: dressed('sheet place again', (_) => PlaceOptions(app: app)),
   );
   if (!context.mounted) return;
   switch (choice) {
@@ -364,7 +367,7 @@ class PlaceOptions extends StatelessWidget {
       key: const ValueKey('place-options'),
       glow: _placeGlow,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(22, 18, 22, 10),
+        padding: margins(context, const EdgeInsets.fromLTRB(22, 18, 22, 10)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,

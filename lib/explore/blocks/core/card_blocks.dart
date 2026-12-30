@@ -592,7 +592,7 @@ class _BannerTile extends StatelessWidget {
     final TileLook look = BannerBlock.lookFor(height);
     return Container(
       height: height,
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      padding: margins(context, const EdgeInsets.fromLTRB(16, 14, 16, 14)),
       decoration: cardFace(context, pill.color, radius: look.radius),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -778,7 +778,7 @@ class _ListRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(8),
+      padding: margins(context, const EdgeInsets.all(8)),
       decoration: BoxDecoration(
         color: context.p.panel(0.05),
         borderRadius: rounded(16),
@@ -1253,7 +1253,10 @@ class _ProcessionState extends State<Procession>
         child: ListView.builder(
           controller: _row,
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+          padding: margins(
+            context,
+            const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+          ),
           // Round and round while it moves; still, it is the row it is.
           itemCount: calm ? n : null,
           itemBuilder: (context, i) {

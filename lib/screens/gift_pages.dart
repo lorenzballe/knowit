@@ -14,11 +14,14 @@ part of 'paywall_screen.dart';
 
 /// The first run's gift: Astute+ given as the screen goes up, the moment
 /// it says so, and [onDone] once, as the reader goes on to the day's five.
-class GiftScreen extends StatefulWidget {
+class GiftScreen extends StatefulWidget implements NamedScreen {
   const GiftScreen({super.key, required this.app, required this.onDone});
 
   final AppState app;
   final VoidCallback onDone;
+
+  @override
+  String get screenName => 'gift';
 
   @override
   State<GiftScreen> createState() => _GiftScreenState();
@@ -478,7 +481,7 @@ class _PlusBadge extends StatelessWidget {
     final p = context.p;
     return Container(
       height: 34,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: margins(context, const EdgeInsets.symmetric(horizontal: 16)),
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: p.inverse,
@@ -560,7 +563,7 @@ class _GiftDays extends StatelessWidget {
       ),
     ];
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 16, 18, 16),
+      padding: margins(context, const EdgeInsets.fromLTRB(16, 16, 18, 16)),
       decoration: BoxDecoration(
         color: p.surfaceRaised,
         borderRadius: rounded(24),
@@ -639,7 +642,7 @@ Future<bool> showGiftEndIfDue(BuildContext context, AppState app) async {
 /// The morning after the gift: what its days came to, in the reader's own
 /// numbers, what the free plan deals from today, "Keep Astute+" — the
 /// paywall, in its place — and "Continue for free".
-class GiftEndScreen extends StatefulWidget {
+class GiftEndScreen extends StatefulWidget implements NamedScreen {
   const GiftEndScreen({
     super.key,
     required this.app,
@@ -663,7 +666,7 @@ class GiftEndScreen extends StatefulWidget {
     AppState app, {
     GiftNumbers? numbers,
     bool preview = false,
-  }) => PageRouteBuilder<void>(
+  }) => AstuteRouteBuilder<void>(
     fullscreenDialog: true,
     transitionDuration: const Duration(milliseconds: 600),
     reverseTransitionDuration: const Duration(milliseconds: 280),
@@ -681,6 +684,9 @@ class GiftEndScreen extends StatefulWidget {
             child: child,
           ),
   );
+
+  @override
+  String get screenName => 'gift end';
 
   @override
   State<GiftEndScreen> createState() => _GiftEndScreenState();
@@ -750,7 +756,7 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
     _done = true;
     _leftBy = 'keep';
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute<void>(
+      AstuteRoute<void>(
         builder: (_) => PaywallScreen(app: widget.app, source: 'gift end'),
       ),
     );
@@ -872,10 +878,13 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
               ),
               child: Container(
                 key: ValueKey('gift-end-loss-$i'),
-                padding: const EdgeInsetsDirectional.only(
-                  start: 13,
-                  top: 1,
-                  bottom: 1,
+                padding: margins(
+                  context,
+                  const EdgeInsetsDirectional.only(
+                    start: 13,
+                    top: 1,
+                    bottom: 1,
+                  ),
                 ),
                 decoration: BoxDecoration(
                   border: BorderDirectional(

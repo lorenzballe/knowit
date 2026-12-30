@@ -53,7 +53,7 @@ class CommitNote extends StatelessWidget {
     return Pad(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Container(
-        padding: const EdgeInsets.fromLTRB(14, 13, 14, 13),
+        padding: margins(context, const EdgeInsets.fromLTRB(14, 13, 14, 13)),
         decoration: BoxDecoration(
           color: context.p.ink.withValues(alpha: 0.06),
           borderRadius: rounded(16),
@@ -270,7 +270,7 @@ class _CommitTileState extends State<CommitTile> {
       child: Container(
         width: widget.size.width,
         height: widget.size.height,
-        padding: const EdgeInsets.all(16),
+        padding: margins(context, const EdgeInsets.all(16)),
         decoration: cardFace(context, p.color, radius: 22),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -504,7 +504,10 @@ class _AnswerButton extends StatelessWidget {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 220),
             constraints: BoxConstraints(minHeight: height),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+            ),
             alignment: centred ? Alignment.center : Alignment.centerLeft,
             decoration: BoxDecoration(
               color: solid ? p.ink : fillOn(p),

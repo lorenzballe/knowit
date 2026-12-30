@@ -858,7 +858,10 @@ class IntroSure extends StatelessWidget {
                 child: Container(
                   key: const ValueKey('intro-sure-card'),
                   margin: const EdgeInsets.symmetric(horizontal: 14),
-                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                  padding: margins(
+                    context,
+                    const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                  ),
                   decoration: BoxDecoration(
                     color: subject.color,
                     borderRadius: rounded(22),
@@ -1224,7 +1227,10 @@ class IntroSource extends StatelessWidget {
                     key: const ValueKey('intro-source-card'),
                     width: 246,
                     height: 228,
-                    padding: const EdgeInsets.fromLTRB(16, 15, 16, 14),
+                    padding: margins(
+                      context,
+                      const EdgeInsets.fromLTRB(16, 15, 16, 14),
+                    ),
                     decoration: BoxDecoration(
                       color: subject.color,
                       borderRadius: rounded(22),
@@ -1254,7 +1260,10 @@ class IntroSource extends StatelessWidget {
                         ),
                         const Gap(10),
                         Container(
-                          padding: const EdgeInsets.fromLTRB(10, 8, 10, 9),
+                          padding: margins(
+                            context,
+                            const EdgeInsets.fromLTRB(10, 8, 10, 9),
+                          ),
                           decoration: BoxDecoration(
                             color: ink.withValues(alpha: .08),
                             borderRadius: rounded(11),

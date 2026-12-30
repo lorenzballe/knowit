@@ -61,7 +61,10 @@ class TomorrowBlock extends ExploreBlock {
         line: section.subtitle(lang) ?? l.purposeTomorrowLine,
         child: Container(
           margin: const EdgeInsets.symmetric(horizontal: 20),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+          padding: margins(
+            context,
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+          ),
           decoration: BoxDecoration(
             color: pal.ink.withValues(alpha: 0.06),
             borderRadius: rounded(20),
@@ -71,7 +74,10 @@ class TomorrowBlock extends ExploreBlock {
             children: [
               for (int i = 0; i < shelves.length; i++)
                 Container(
-                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  padding: margins(
+                    context,
+                    const EdgeInsets.symmetric(vertical: 14),
+                  ),
                   decoration: BoxDecoration(
                     border: i == 0
                         ? null

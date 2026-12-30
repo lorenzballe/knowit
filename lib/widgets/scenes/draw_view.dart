@@ -610,7 +610,10 @@ class _LockButton extends StatelessWidget {
                   : const Duration(milliseconds: 220),
               curve: Curves.easeOut,
               height: 44,
-              padding: const EdgeInsets.symmetric(horizontal: 18),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 18),
+              ),
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: on ? ink : ink.withValues(alpha: 0.14),

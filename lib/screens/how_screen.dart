@@ -24,8 +24,11 @@ import '../widgets/ui.dart';
 /// month, neither of which was so, and before that a card drafted on the
 /// morning it was read and "the twelve you picked". When the list is empty
 /// and a monthly check runs, the words can say so again.
-class HowScreen extends StatelessWidget {
+class HowScreen extends StatelessWidget implements NamedScreen {
   const HowScreen({super.key});
+
+  @override
+  String get screenName => 'how';
 
   @override
   Widget build(BuildContext context) {
@@ -75,7 +78,10 @@ class HowScreen extends StatelessWidget {
                     ),
                   ),
                   builder: (context, top) => ListView(
-                    padding: EdgeInsets.fromLTRB(16, top + 20, 16, 28),
+                    padding: margins(
+                      context,
+                      EdgeInsets.fromLTRB(16, top + 20, 16, 28),
+                    ),
                     children: [
                       Pad(
                         padding: const EdgeInsets.symmetric(horizontal: 6),

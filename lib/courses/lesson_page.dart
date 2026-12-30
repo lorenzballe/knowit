@@ -159,7 +159,7 @@ void openLesson(
   void go() {
     if (!context.mounted) return;
     Analytics.capture('lesson opened', {'course': course.id, 'lesson': at + 1});
-    final MaterialPageRoute<void> page = MaterialPageRoute<void>(
+    final AstuteRoute<void> page = AstuteRoute<void>(
       builder: (_) => ReadingPage(course: course, at: at),
     );
     instead
@@ -305,11 +305,14 @@ class LessonRow extends StatelessWidget {
 }
 
 /// A lesson, on one long page.
-class ReadingPage extends StatefulWidget {
+class ReadingPage extends StatefulWidget implements NamedScreen {
   const ReadingPage({super.key, required this.course, required this.at});
 
   final Course course;
   final int at;
+
+  @override
+  String get screenName => 'lesson';
 
   @override
   State<ReadingPage> createState() => _ReadingPageState();
@@ -360,7 +363,7 @@ class _ReadingPageState extends State<ReadingPage> {
       openLesson(context, course, widget.at + 1, instead: true);
     } else {
       Navigator.of(context).pushReplacement(
-        MaterialPageRoute<void>(builder: (_) => CourseEndPage(course: course)),
+        AstuteRoute<void>(builder: (_) => CourseEndPage(course: course)),
       );
     }
   }
@@ -871,10 +874,13 @@ class _Rule extends StatelessWidget {
 }
 
 /// The end of a course: what the reader can do now, and the rules it left.
-class CourseEndPage extends StatelessWidget {
+class CourseEndPage extends StatelessWidget implements NamedScreen {
   const CourseEndPage({super.key, required this.course});
 
   final Course course;
+
+  @override
+  String get screenName => 'course end';
 
   @override
   Widget build(BuildContext context) {
@@ -890,11 +896,9 @@ class CourseEndPage extends StatelessWidget {
             Expanded(
               child: ListView(
                 key: const ValueKey('course-end'),
-                padding: EdgeInsets.fromLTRB(
-                  20,
-                  media.padding.top + 40,
-                  20,
-                  12,
+                padding: margins(
+                  context,
+                  EdgeInsets.fromLTRB(20, media.padding.top + 40, 20, 12),
                 ),
                 children: [
                   Text(

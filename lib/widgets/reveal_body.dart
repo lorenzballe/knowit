@@ -1408,9 +1408,9 @@ class _StepsState extends State<_Steps> {
                   behavior: HitTestBehavior.opaque,
                   onTap: () => setState(() => _shown++),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 10,
+                    padding: margins(
+                      context,
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                     ),
                     decoration: BoxDecoration(
                       color: ink,

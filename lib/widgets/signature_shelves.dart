@@ -69,7 +69,10 @@ class SignatureRow extends StatelessWidget {
       height: h,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+        padding: margins(
+          context,
+          const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+        ),
         itemCount: shelf.pills.length,
         separatorBuilder: (_, _) => const Gap.across(10),
         itemBuilder: (context, i) {
@@ -133,7 +136,7 @@ class _NumberCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final figure = shelfFigure(pill) ?? '?';
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+      padding: margins(context, const EdgeInsets.fromLTRB(16, 12, 16, 16)),
       decoration: cardFace(context, pill.color, radius: 22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -748,7 +751,10 @@ class _SideCardState extends State<_SideCard> with TickerProviderStateMixin {
         children: [
           Container(
             alignment: Alignment.center,
-            padding: const EdgeInsets.symmetric(horizontal: 8),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: 8),
+            ),
             decoration: BoxDecoration(
               color: pill.ink.withValues(alpha: 0.13),
               borderRadius: rounded(12),
@@ -795,7 +801,7 @@ class _SideCardState extends State<_SideCard> with TickerProviderStateMixin {
         opacity: mine ? 1 : 0.42,
         child: Container(
           height: 40,
-          padding: const EdgeInsets.symmetric(horizontal: 10),
+          padding: margins(context, const EdgeInsets.symmetric(horizontal: 10)),
           decoration: BoxDecoration(
             color: mine ? pill.ink : pill.ink.withValues(alpha: 0.13),
             borderRadius: rounded(12),

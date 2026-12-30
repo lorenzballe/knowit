@@ -503,7 +503,7 @@ class _WhySceneViewState extends State<WhySceneView>
                         child: Align(
                           alignment: Alignment.bottomLeft,
                           child: Container(
-                            padding: const EdgeInsets.fromLTRB(8, 5, 11, 5),
+                            padding: margins(context, const EdgeInsets.fromLTRB(8, 5, 11, 5)),
                             decoration: BoxDecoration(
                               color: ground,
                               borderRadius: rounded(12),

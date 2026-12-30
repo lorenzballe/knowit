@@ -234,7 +234,7 @@ class _OrderPlayState extends State<OrderPlay> {
         child: AnimatedContainer(
           duration: Duration(milliseconds: still ? 0 : 320),
           curve: Curves.easeOutCubic,
-          padding: const EdgeInsets.fromLTRB(16, 4, 14, 4),
+          padding: margins(context, const EdgeInsets.fromLTRB(16, 4, 14, 4)),
           decoration: BoxDecoration(
             color: ground,
             border: Border.all(

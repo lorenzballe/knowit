@@ -133,7 +133,10 @@ class WhyTile extends StatelessWidget {
             Container(
               height: 44,
               color: shade(p.color, 0.84),
-              padding: const EdgeInsets.symmetric(horizontal: 17),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 17),
+              ),
               child: Row(
                 children: [
                   Expanded(
@@ -314,7 +317,7 @@ class MeRow extends StatelessWidget {
         pill: p,
         onTap: onOpen,
         child: Container(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),
+          padding: margins(context, const EdgeInsets.fromLTRB(16, 16, 16, 10)),
           decoration: cardFace(context, p.color, radius: 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -375,7 +378,7 @@ class _MarkButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 6),
           child: Container(
             height: 32,
-            padding: const EdgeInsets.fromLTRB(11, 0, 13, 0),
+            padding: margins(context, const EdgeInsets.fromLTRB(11, 0, 13, 0)),
             decoration: BoxDecoration(
               color: marked ? p.ink : fillOn(p),
               borderRadius: rounded(99),
@@ -424,7 +427,10 @@ class MeCount extends StatelessWidget {
     final Palette pal = context.p;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+      padding: margins(
+        context,
+        const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+      ),
       decoration: BoxDecoration(
         color: pal.ink.withValues(alpha: 0.06),
         borderRadius: rounded(20),

@@ -764,10 +764,10 @@ class _DailyStep extends StatelessWidget {
                 child: child,
               ),
               child: Container(
-                padding: const EdgeInsets.symmetric(
+                padding: margins(context, const EdgeInsets.symmetric(
                   horizontal: 12,
                   vertical: 6,
-                ),
+                )),
                 decoration: BoxDecoration(
                   color: ink.ink,
                   borderRadius: rounded(20),
@@ -965,7 +965,7 @@ class _DailyStep extends StatelessWidget {
           borderRadius: rounded(26),
           border: ink.edge,
         ),
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+        padding: margins(context, const EdgeInsets.fromLTRB(20, 18, 20, 18)),
         child: SlotSpread(
           least: least,
           balance: roomy,
@@ -1079,10 +1079,10 @@ class _DailyStep extends StatelessWidget {
                     builder: (context, v, child) =>
                         Transform.scale(scale: 0.7 + 0.3 * v, child: child),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(
+                      padding: margins(context, const EdgeInsets.symmetric(
                         horizontal: 12,
                         vertical: 6,
-                      ),
+                      )),
                       decoration: BoxDecoration(
                         color: ink.ink,
                         borderRadius: rounded(20),
@@ -1177,7 +1177,7 @@ class _DailyStep extends StatelessWidget {
                       ),
                       const Gap.across(10),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 9),
+                        padding: margins(context, const EdgeInsets.symmetric(horizontal: 9)),
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
                           color: ink.ink.withValues(alpha: 0.12),
@@ -2082,7 +2082,7 @@ class _DailyResultState extends State<DailyResult> {
             color: ink.ground,
             borderRadius: rounded(26),
           ),
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+          padding: margins(context, const EdgeInsets.fromLTRB(20, 18, 20, 18)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -2483,7 +2483,7 @@ class _DailyResultState extends State<DailyResult> {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
-      builder: (sheet) {
+      builder: dressed('sheet three why', (sheet) {
         final l = sheet.l10n;
         final Palette p = sheet.p;
         final BetInk ink = BetInk(
@@ -2507,7 +2507,7 @@ class _DailyResultState extends State<DailyResult> {
           maxChildSize: 0.95,
           builder: (sheet, scroll) => ListView(
             controller: scroll,
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+            padding: margins(context, const EdgeInsets.fromLTRB(20, 12, 20, 28)),
             children: [
               Center(
                 child: Container(
@@ -2571,7 +2571,7 @@ class _DailyResultState extends State<DailyResult> {
             ],
           ),
         );
-      },
+      }),
     );
   }
 
@@ -3230,7 +3230,7 @@ class _OutlineButton extends StatelessWidget {
           ),
         ),
         alignment: Alignment.center,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        padding: margins(context, const EdgeInsets.symmetric(horizontal: 12, vertical: 8)),
         decoration: BoxDecoration(
           color: filled ? ink.ink : ink.ink.withValues(alpha: 0.12),
           borderRadius: rounded(99),

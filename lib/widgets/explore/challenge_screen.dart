@@ -210,7 +210,7 @@ abstract class ChallengeGame extends ChangeNotifier {
 }
 
 /// A challenge, taken on the whole screen.
-class ChallengeScreen extends StatefulWidget {
+class ChallengeScreen extends StatefulWidget implements NamedScreen {
   const ChallengeScreen({
     super.key,
     required this.game,
@@ -252,6 +252,9 @@ class ChallengeScreen extends StatefulWidget {
     min: 0,
     max: 101,
   );
+
+  @override
+  String get screenName => 'challenge';
 
   @override
   State<ChallengeScreen> createState() => _ChallengeScreenState();
@@ -559,10 +562,10 @@ class _ChallengeScreenState extends State<ChallengeScreen>
           Expanded(
             child: Center(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
+                padding: margins(context, const EdgeInsets.symmetric(horizontal: 20)),
                 child: Container(
                   key: ValueKey('$_id-intro-card'),
-                  padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
+                  padding: margins(context, const EdgeInsets.fromLTRB(24, 28, 24, 24)),
                   decoration: BoxDecoration(
                     color: p.isDark
                         ? Color.alphaBlend(
@@ -612,10 +615,10 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                       const Gap(20),
                       Container(
                         key: ValueKey('$_id-best-row'),
-                        padding: const EdgeInsets.symmetric(
+                        padding: margins(context, const EdgeInsets.symmetric(
                           horizontal: 14,
                           vertical: 7,
-                        ),
+                        )),
                         decoration: BoxDecoration(
                           color: p.ink.withValues(alpha: 0.06),
                           borderRadius: rounded(99),
@@ -778,7 +781,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                           ),
                           const Spacer(),
                           Container(
-                            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                            padding: margins(context, const EdgeInsets.fromLTRB(16, 8, 16, 8)),
                             decoration: BoxDecoration(
                               color: ink.withValues(alpha: 0.09),
                               borderRadius: rounded(22),
@@ -917,7 +920,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
     // reading; the figures and the round at a glance under it, on the page.
     final Widget card = Container(
       key: ValueKey('$_id-scorecard'),
-      padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
+      padding: margins(context, const EdgeInsets.fromLTRB(24, 20, 24, 24)),
       decoration: BoxDecoration(
         color: bright ? null : face,
         // The challenge's own colour, lit from its top corner and deeper
@@ -1198,7 +1201,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
               ),
             ),
             Container(
-              padding: EdgeInsets.fromLTRB(20, 16, 20, room.foot),
+              padding: margins(context, EdgeInsets.fromLTRB(20, 16, 20, room.foot)),
               child: Row(
                 children: [
                   Expanded(
@@ -1296,7 +1299,7 @@ class _PersonalBest extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color green = winColor(context);
     final Widget pill = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      padding: margins(context, const EdgeInsets.symmetric(horizontal: 10, vertical: 6)),
       decoration: BoxDecoration(
         color: green.withValues(alpha: 0.14),
         borderRadius: rounded(99),
@@ -1678,7 +1681,7 @@ class GameStreak extends StatelessWidget {
     final Widget chip = Container(
       key: ValueKey('$id-streak'),
       height: 26,
-      padding: const EdgeInsets.fromLTRB(6, 0, 9, 0),
+      padding: margins(context, const EdgeInsets.fromLTRB(6, 0, 9, 0)),
       decoration: BoxDecoration(
         color: flame.withValues(alpha: p.isDark ? 0.10 : 0.07),
         borderRadius: rounded(99),

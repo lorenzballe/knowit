@@ -71,7 +71,7 @@ class QuietButton extends StatelessWidget {
       onTap: onPressed,
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 10),
+        padding: margins(context, const EdgeInsets.symmetric(vertical: 10)),
         alignment: Alignment.center,
         child: Text(
           label,
@@ -417,7 +417,7 @@ class NudgeSwitch extends StatelessWidget {
             duration: const Duration(milliseconds: 200),
             width: 50,
             height: 30,
-            padding: const EdgeInsets.all(3),
+            padding: margins(context, const EdgeInsets.all(3)),
             decoration: BoxDecoration(
               color: value ? context.p.ink : context.p.lineStrong,
               borderRadius: rounded(999),
@@ -516,9 +516,9 @@ class TopicFilterRow extends StatelessWidget {
               child: Container(
                 constraints: const BoxConstraints(minWidth: 44),
                 margin: const EdgeInsets.symmetric(vertical: 5),
-                padding: EdgeInsets.only(
-                  left: style == null ? 13 : 8,
-                  right: 13,
+                padding: margins(
+                  context,
+                  EdgeInsets.only(left: style == null ? 13 : 8, right: 13),
                 ),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(

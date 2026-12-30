@@ -332,10 +332,10 @@ class HardCard extends StatelessWidget {
                 ),
                 const Gap(14),
                 Container(
-                  padding: const EdgeInsets.symmetric(
+                  padding: margins(context, const EdgeInsets.symmetric(
                     horizontal: 8,
                     vertical: 5,
-                  ),
+                  )),
                   decoration: BoxDecoration(
                     color: ink,
                     borderRadius: rounded(7),
@@ -423,7 +423,7 @@ class PosterRow extends StatelessWidget {
                           flex: 60,
                           child: Container(
                             width: double.infinity,
-                            padding: const EdgeInsets.fromLTRB(18, 74, 18, 18),
+                            padding: margins(context, const EdgeInsets.fromLTRB(18, 74, 18, 18)),
                             decoration: BoxDecoration(
                               gradient: LinearGradient(
                                 begin: Alignment.topCenter,

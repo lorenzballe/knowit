@@ -329,10 +329,10 @@ class NodePath extends StatelessWidget {
               left: at(i).dx + 44,
               top: at(i).dy - 16,
               child: Container(
-                padding: const EdgeInsets.symmetric(
+                padding: margins(context, const EdgeInsets.symmetric(
                   horizontal: 12,
                   vertical: 7,
-                ),
+                )),
                 decoration: BoxDecoration(
                   color: p.surfaceRaised,
                   borderRadius: rounded(30),
@@ -424,7 +424,7 @@ class LevelChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color ink = inkOn(s.color);
     return Container(
-      padding: const EdgeInsets.fromLTRB(12, 7, 12, 8),
+      padding: margins(context, const EdgeInsets.fromLTRB(12, 7, 12, 8)),
       decoration: BoxDecoration(
         color: ink.withValues(alpha: 0.12),
         borderRadius: rounded(40),
@@ -469,7 +469,7 @@ class CardWithLevel extends StatelessWidget {
         const Gap(14),
         Expanded(
           child: Container(
-            padding: const EdgeInsets.all(26),
+            padding: margins(context, const EdgeInsets.all(26)),
             decoration: BoxDecoration(
               color: s.color,
               borderRadius: rounded(34),
@@ -1060,7 +1060,7 @@ class _Notification extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.p;
     return Container(
-      padding: const EdgeInsets.fromLTRB(14, 14, 16, 14),
+      padding: margins(context, const EdgeInsets.fromLTRB(14, 14, 16, 14)),
       decoration: BoxDecoration(
         color: p.isDark ? const Color(0xFF1C1C21) : const Color(0xFFEAE7E0),
         borderRadius: rounded(24),
@@ -1133,7 +1133,7 @@ class _MiniCard extends StatelessWidget {
     child: Transform.rotate(
       angle: offset / 2400,
       child: Container(
-        padding: const EdgeInsets.all(26),
+        padding: margins(context, const EdgeInsets.all(26)),
         decoration: BoxDecoration(
           color: color,
           borderRadius: rounded(34),
@@ -1231,7 +1231,7 @@ class LessToast extends StatelessWidget {
         ),
         const Gap(16),
         Container(
-          padding: const EdgeInsets.fromLTRB(20, 12, 10, 12),
+          padding: margins(context, const EdgeInsets.fromLTRB(20, 12, 10, 12)),
           decoration: BoxDecoration(
             color: p.inverse,
             borderRadius: rounded(22),
@@ -1258,10 +1258,10 @@ class LessToast extends StatelessWidget {
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(
+                padding: margins(context, const EdgeInsets.symmetric(
                   horizontal: 14,
                   vertical: 8,
-                ),
+                )),
                 decoration: BoxDecoration(
                   color: p.onInverse.withValues(alpha: 0.12),
                   borderRadius: rounded(20),
@@ -1386,7 +1386,7 @@ class WeeklySuggestion extends StatelessWidget {
         const Gap(14),
         Expanded(
           child: Container(
-            padding: const EdgeInsets.all(26),
+            padding: margins(context, const EdgeInsets.all(26)),
             decoration: BoxDecoration(
               color: p.isDark
                   ? tintOf(c)
