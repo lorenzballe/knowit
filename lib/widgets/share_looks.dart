@@ -445,7 +445,7 @@ class _QuestionRows extends StatelessWidget {
                         const SizedBox(height: _RowsPlan.labelGap),
                       ],
                       BalancedText(
-                        pills[i].question,
+                        countsHeld(pills[i].question),
                         style: _questionStyle(size),
                       ),
                     ],
@@ -504,7 +504,7 @@ class _RowsPlan {
                         ) +
                         labelGap
                   : 0) +
-              m.height(pill.question, _questionStyle(size), words) +
+              m.height(countsHeld(pill.question), _questionStyle(size), words) +
               1,
         ),
     ];
@@ -669,7 +669,7 @@ class _LightCover extends StatelessWidget {
           m.height(subject, label, width - disc - 10),
         );
         double heroHeight(double s) =>
-            head + 10 + m.height(hero.question, _questionStyle(s), width) + 1;
+            head + 10 + m.height(countsHeld(hero.question), _questionStyle(s), width) + 1;
 
         // The first question as large as it can be with the four keeping a
         // comfortable size; failing that, a readable one.

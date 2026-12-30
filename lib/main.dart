@@ -27,6 +27,7 @@ import 'data/pill_bank.dart';
 import 'data/reader_profile.dart' show kLovesMost;
 import 'data/pills_repository.dart' show dateKey;
 import 'debug_flags.dart';
+import 'paths/path_steps.dart' show nextStepIn;
 import 'remote/remote_pages.dart' show RemotePages;
 import 'screens/remote_page_screen.dart' show StandIn;
 import 'screens/comeback_screen.dart';
@@ -308,6 +309,8 @@ class _AstutoAppState extends State<AstutoApp> {
     super.initState();
     // A tap on a card's source opens Go deeper, wherever the card is.
     GoDeeper.open = (context, pill) => showDeeperSheet(context, _app, pill);
+    // A reminder that names the next step on the reader's path.
+    nextStepOf = nextStepIn;
     // A question about a story of the news, answered by Claude.
     NewsAsk.reader = _app;
     // More or less of a story's subject, from the foot of a news page.

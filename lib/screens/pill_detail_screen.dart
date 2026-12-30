@@ -19,6 +19,7 @@ import '../data/topics.dart';
 import '../widgets/web/card_thumb.dart';
 import 'deck_viewer_screen.dart';
 import '../analytics.dart';
+import '../widgets/balanced_text.dart' show countsHeld;
 
 /// A single pill opened out of the archive or the saved list: the whole thing
 /// at once, no flip needed.
@@ -420,7 +421,7 @@ class _Words extends StatelessWidget {
             ),
           const Gap(18),
           Text(
-            pill.question,
+            countsHeld(pill.question),
             style: AppText.display(
               size: 26,
               weight: FontWeight.w600,

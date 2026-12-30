@@ -22,6 +22,7 @@ import '../widgets/ui.dart';
 import 'archive_screen.dart';
 import 'pill_detail_screen.dart';
 import '../analytics.dart';
+import '../widgets/balanced_text.dart' show countsHeld;
 
 /// Which of the reader's two shelves this is: the cards they bookmarked
 /// to find again, or the cards they held down because they liked them.
@@ -300,7 +301,7 @@ class _SavedScreenState extends State<SavedScreen> {
                 Pad(
                   padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
                   child: Text(
-                    pill.question,
+                    countsHeld(pill.question),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: AppText.body(
@@ -596,7 +597,7 @@ class _MiniFace extends StatelessWidget {
             const Gap(8),
             Expanded(
               child: Text(
-                pill.question,
+                countsHeld(pill.question),
                 overflow: TextOverflow.fade,
                 style: AppText.display(
                   size: 11.5,

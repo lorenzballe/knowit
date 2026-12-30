@@ -7,7 +7,8 @@
 /// points:
 ///
 /// * `banner` — a slim row on a wash of the subject's colour: its mark in a
-///   disc, the title, a line, and the way on;
+///   disc, the title, a line, and the way on; with no subject, a line of the
+///   app's own, no box: its words beside a rule in the spectrum's colours;
 /// * `card` — the subject's colour whole, as a cover: a kicker, the title in
 ///   Fraunces, a line, a button in the ink of the colour;
 /// * `sheet` — the app's own sheet (lib/widgets/astute_sheet.dart), risen
@@ -302,10 +303,13 @@ TopicStyle? _topicOf(RemoteMessage m) =>
 /// The small round way to put a message away: a cross in a soft disc, a
 /// 44-point target around it.
 class _Dismiss extends StatelessWidget {
-  const _Dismiss({required this.onTap, required this.ink});
+  const _Dismiss({required this.onTap, required this.ink, this.bare = false});
 
   final VoidCallback onTap;
   final Color ink;
+
+  /// The cross on its own, on a message with no ground of its own.
+  final bool bare;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -320,15 +324,17 @@ class _Dismiss extends StatelessWidget {
         width: 44,
         height: 44,
         child: Center(
-          child: Container(
-            width: 26,
-            height: 26,
-            decoration: BoxDecoration(
-              color: ink.withValues(alpha: 0.12),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(Icons.close_rounded, size: 15, color: ink),
-          ),
+          child: bare
+              ? Icon(Icons.close_rounded, size: 18, color: ink)
+              : Container(
+                  width: 26,
+                  height: 26,
+                  decoration: BoxDecoration(
+                    color: ink.withValues(alpha: 0.12),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(Icons.close_rounded, size: 15, color: ink),
+                ),
         ),
       ),
     ),
@@ -353,11 +359,54 @@ class MessageBanner extends StatelessWidget {
     final Palette p = context.p;
     final TopicStyle? topic = _topicOf(message);
     final Color hue = topic?.color ?? p.inverse;
-    final Color wash = Color.alphaBlend(
-      hue.withValues(alpha: p.isDark ? 0.22 : 0.13),
-      p.surfaceRaised,
-    );
     final bool acts = message.action != null;
+    final Widget said = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (message.kicker != null) ...[
+          Text(
+            message.kicker!.toUpperCase(),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppText.label(size: 12, color: p.inkMuted),
+          ),
+          const Gap(2),
+        ],
+        Text(
+          message.title,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: AppText.body(
+            size: 15,
+            weight: FontWeight.w600,
+            height: 1.25,
+            color: p.ink,
+          ),
+        ),
+        if (message.body != null) ...[
+          const Gap(3),
+          Text(
+            message.body!,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: AppText.body(size: 13, height: 1.3, color: p.inkMuted),
+          ),
+        ],
+      ],
+    );
+    final List<Widget> after = [
+      if (acts && onDismiss == null) ...[
+        const Gap.across(8),
+        Icon(Icons.chevron_right_rounded, size: 22, color: p.inkMuted),
+      ],
+      if (onDismiss != null)
+        _Dismiss(
+          onTap: onDismiss!,
+          ink: topic == null ? p.inkMuted : p.ink,
+          bare: topic == null,
+        ),
+    ];
     return PressScale(
       live: acts,
       child: Semantics(
@@ -366,78 +415,69 @@ class MessageBanner extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: acts ? onTap : null,
-          child: Container(
-          key: ValueKey('message-${message.id}'),
-          padding: margins(context, EdgeInsets.fromLTRB(14, 12, onDismiss == null ? 16 : 2, 12)),
-          decoration: BoxDecoration(
-            color: wash,
-            borderRadius: rounded(20),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(color: hue, shape: BoxShape.circle),
-                alignment: Alignment.center,
-                child: topic == null
-                    ? Icon(Icons.auto_awesome_rounded, size: 19, color: p.onInverse)
-                    : SubjectIcon(
-                        subject: topic.name,
-                        size: 20,
-                        ink: inkOn(hue),
-                      ),
-              ),
-              const Gap.across(12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (message.kicker != null) ...[
-                      Text(
-                        message.kicker!.toUpperCase(),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppText.label(size: 12, color: p.inkMuted),
-                      ),
-                      const Gap(2),
-                    ],
-                    Text(
-                      message.title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppText.body(
-                        size: 15,
-                        weight: FontWeight.w600,
-                        height: 1.25,
-                        color: p.ink,
-                      ),
-                    ),
-                    if (message.body != null) ...[
-                      const Gap(3),
-                      Text(
-                        message.body!,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppText.body(
-                          size: 13,
-                          height: 1.3,
-                          color: p.inkMuted,
+          child: topic == null
+              // The rule is as tall as what it stands beside.
+              ? IntrinsicHeight(
+                  key: ValueKey('message-${message.id}'),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 3,
+                        decoration: BoxDecoration(
+                          gradient: const LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: kSpectrum,
+                          ),
+                          borderRadius: rounded(2),
                         ),
                       ),
+                      const Gap.across(14),
+                      Expanded(
+                        child: Pad(
+                          padding: const EdgeInsets.symmetric(vertical: 4),
+                          child: said,
+                        ),
+                      ),
+                      ...after,
                     ],
-                  ],
+                  ),
+                )
+              : Container(
+                  key: ValueKey('message-${message.id}'),
+                  padding: margins(
+                    context,
+                    EdgeInsets.fromLTRB(14, 12, onDismiss == null ? 16 : 2, 12),
+                  ),
+                  decoration: BoxDecoration(
+                    color: Color.alphaBlend(
+                      hue.withValues(alpha: p.isDark ? 0.22 : 0.13),
+                      p.surfaceRaised,
+                    ),
+                    borderRadius: rounded(20),
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: hue,
+                          shape: BoxShape.circle,
+                        ),
+                        alignment: Alignment.center,
+                        child: SubjectIcon(
+                          subject: topic.name,
+                          size: 20,
+                          ink: inkOn(hue),
+                        ),
+                      ),
+                      const Gap.across(12),
+                      Expanded(child: said),
+                      ...after,
+                    ],
+                  ),
                 ),
-              ),
-              if (acts && onDismiss == null) ...[
-                const Gap.across(8),
-                Icon(Icons.chevron_right_rounded, size: 22, color: p.inkMuted),
-              ],
-              if (onDismiss != null) _Dismiss(onTap: onDismiss!, ink: p.ink),
-            ],
-          ),
-        ),
         ),
       ),
     );

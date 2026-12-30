@@ -773,7 +773,7 @@ class _OfferBestCard extends StatelessWidget {
           // Whole: on three lines where it is long, a little smaller where
           // three are not enough.
           FitText(
-            card.question,
+            countsHeld(card.question),
             key: const ValueKey('first-offer-best-question'),
             maxLines: 3,
             minSize: 14,

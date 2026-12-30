@@ -520,9 +520,13 @@ abstract final class GamesRemote {
 /// before a trial's charge is never the server's to change.
 ///
 /// ```json
-/// {"days": [{"date": "2026-12-24", "title": {"en": "…"}, "body": {"en": "… {question}"}}],
+/// {"days": [{"date": "2026-12-24", "title": {"en": "…"}, "body": {"en": "… {question}"}},
+///           {"weekdays": [4], "title": {"en": "Your next step"}, "body": {"en": "{chapter}: {step}"}}],
 ///  "off": ["book"]}
 /// ```
+///
+/// What its words can name is [kNudgeValues]: a day whose words name what
+/// this reader has not got (a step, with no path begun) is not theirs.
 abstract final class NudgeRemote {
   /// The lapse's messages the server can switch off.
   static const List<String> kinds = [
@@ -537,23 +541,46 @@ abstract final class NudgeRemote {
   static bool on(String kind, {RemoteContext? at}) =>
       !_strings(remoteLayout('notifications', at: at)?['off']).contains(kind);
 
+  /// What the words can name, besides the day's question: the reader's next
+  /// step on the path they follow, its chapter and its path, and how many
+  /// days in a row, cards read and days finished they have.
+  static const List<String> kNudgeValues = [
+    'question',
+    'step',
+    'chapter',
+    'path',
+    'streak',
+    'read',
+    'days',
+  ];
+
+  static final RegExp _named = RegExp(r'\{(\w+)\}');
+
   /// The nudge for [day] (a date key) in [language], with `{question}` in
-  /// its body as the day's question; null for the build's own. A title
-  /// with no body keeps the day's question as the body.
+  /// its words as the day's question and the others of [kNudgeValues] as
+  /// [value] says them; null for the build's own. A title with no body keeps
+  /// the day's question as the body. One that stands every week (`weekdays`)
+  /// gives way where the day has something of its own to say ([special]); one
+  /// written for its date does not.
   static ({String title, String body})? forDay(
     String day,
     String language, {
     required String question,
+    String? Function(String name)? value,
+    bool special = false,
     RemoteContext? at,
   }) {
     final Object? days = remoteLayout('notifications', at: at)?['days'];
     if (days is! List) return null;
     final RemoteContext? who = at ?? _here();
+    final int? weekday = DateTime.tryParse(day)?.weekday;
     for (final Object? d in days) {
       if (d is! Map) continue;
-      final Object? dates = d['dates'];
+      final Object? dates = d['dates'], weekly = d['weekdays'];
       final bool named =
-          d['date'] == day || (dates is List && dates.contains(day));
+          d['date'] == day ||
+          (dates is List && dates.contains(day)) ||
+          (!special && weekly is List && weekly.contains(weekday));
       if (!named) continue;
       final Object? audience = d['audience'];
       if (audience != null &&
@@ -561,13 +588,19 @@ abstract final class NudgeRemote {
               !Audience.allows(audience, who, salt: 'nudge:$day'))) {
         continue;
       }
-      final String? title = remoteText(d['title'], language, max: 60);
-      if (title == null) continue;
-      final String? body = remoteText(d['body'], language, max: 180);
-      return (
-        title: title,
-        body: body == null ? question : body.replaceAll('{question}', question),
-      );
+      bool whole = true;
+      String? say(Object? words, int max) =>
+          remoteText(words, language, max: max)?.replaceAllMapped(_named, (m) {
+            final String? said = m[1] == 'question'
+                ? question
+                : value?.call(m[1]!);
+            if (said == null) whole = false;
+            return said ?? '';
+          });
+      final String? title = say(d['title'], 60);
+      final String body = say(d['body'], 180) ?? question;
+      if (title == null || !whole) continue;
+      return (title: title, body: body);
     }
     return null;
   }

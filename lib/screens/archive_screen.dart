@@ -21,6 +21,7 @@ import '../widgets/hard_ring.dart';
 import '../widgets/subject_icon.dart';
 import '../widgets/web/card_thumb.dart';
 import '../l10n/dates.dart';
+import '../widgets/balanced_text.dart' show countsHeld;
 
 /// How many days back the free plan's archive goes (`free.archiveDays`). A
 /// week: long enough to find the card from Tuesday, short enough that the
@@ -628,7 +629,7 @@ class _DayCard extends StatelessWidget {
                   // Three lines, so a long question is read whole rather
                   // than cut short with an ellipsis.
                   Text(
-                    pill.question,
+                    countsHeld(pill.question),
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: AppText.body(
@@ -735,7 +736,7 @@ class _ResultRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    pill.question,
+                    countsHeld(pill.question),
                     style: AppText.body(
                       size: 15,
                       weight: FontWeight.w500,

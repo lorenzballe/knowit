@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "hash": "3d340fc174527f30",
+ "hash": "edf5efde54d7db75",
  "app": {
   "gate": null,
   "flags": {
@@ -4552,7 +4552,47 @@
   }
  },
  "games": null,
- "notifications": null,
+ "notifications": {
+  "_": "The daily nudge from the server (docs/REMOTE.md, notifications). Every Thursday, who follows a path is told its next step, unless that day has something of its own to say; who follows none hears the day's question, as every other day.",
+  "days": [
+   {
+    "name": "next-step",
+    "weekdays": [
+     4
+    ],
+    "title": {
+     "en": "{step}",
+     "it": "{step}",
+     "de": "{step}",
+     "es": "{step}",
+     "fr": "{step}",
+     "ja": "{step}",
+     "ko": "{step}",
+     "nl": "{step}",
+     "pl": "{step}",
+     "pt": "{step}",
+     "ru": "{step}",
+     "tr": "{step}",
+     "zh": "{step}"
+    },
+    "body": {
+     "en": "The next step in “{chapter}”.",
+     "it": "La prossima tappa di «{chapter}».",
+     "de": "Der nächste Schritt in „{chapter}“.",
+     "es": "El siguiente paso de «{chapter}».",
+     "fr": "La prochaine étape de « {chapter} ».",
+     "ja": "「{chapter}」の次のステップです。",
+     "ko": "‘{chapter}’의 다음 단계예요.",
+     "nl": "De volgende stap in ‘{chapter}’.",
+     "pl": "Następny krok w „{chapter}”.",
+     "pt": "O próximo passo de «{chapter}».",
+     "ru": "Следующий шаг в «{chapter}».",
+     "tr": "“{chapter}” içindeki sıradaki adım.",
+     "zh": "“{chapter}”的下一步。"
+    }
+   }
+  ]
+ },
  "goals": {
   "themes": [
    "psychology.other_people",

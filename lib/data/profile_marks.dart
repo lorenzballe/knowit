@@ -66,6 +66,9 @@ abstract final class ProfileMarks {
       'A3.8 3.8 0 0 1 4.08 8.72A3.8 3.8 0 0 1 8.72 4.08z '
       'M12 8.2v7.6 M8.2 12h7.6';
 
+  /// A newer version of the app: down, onto this phone.
+  static const String update = 'M12 4v11 M7.5 10.5L12 15l4.5-4.5 M5 20h14';
+
   /// Signing out: through the door, and away from it.
   static const String exit =
       'M9 20.5H5.5a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2H9 '

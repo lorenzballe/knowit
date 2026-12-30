@@ -45,6 +45,7 @@ import '../widgets/move_words.dart';
 import '../widgets/skill_score.dart' show scoreUp, signedNumber;
 import '../widgets/training.dart';
 import '../l10n/dates.dart';
+import '../widgets/balanced_text.dart' show countsHeld;
 
 part 'journey_preview.dart';
 part 'journey_story.dart';
@@ -2281,7 +2282,7 @@ class _WeekReview extends StatelessWidget {
                     // Whole: a question cut short is not one to answer
                     // again. Four lines hold the longest on a small phone.
                     child: Text(
-                      pill.question,
+                      countsHeld(pill.question),
                       maxLines: 5,
                       overflow: TextOverflow.ellipsis,
                       style: AppText.display(

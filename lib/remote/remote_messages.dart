@@ -343,7 +343,8 @@ abstract final class RemoteMessages {
     )?.replaceAllMapped(_named, (m) {
       final String? said = value?.call(m[1]!);
       if (said == null) whole = false;
-      return said ?? '';
+      // "January 1" and "44,99 €" stay on one line.
+      return said?.replaceAll(' ', '\u00A0') ?? '';
     });
     final String? title = say(raw['title'], 90);
     if (title == null) return null;

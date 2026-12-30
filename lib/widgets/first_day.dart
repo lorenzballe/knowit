@@ -293,9 +293,10 @@ class FirstDayNumbers {
   /// more than they think; more sure than right, nothing held against them,
   /// only that a few more days will show what their "sure" is worth. Right
   /// of total alone where they were never asked how sure; null with no
-  /// answer to speak of.
+  /// answer to speak of, and with none right: a first day ends on what was
+  /// done, never on "0 of 1".
   String? line(AppLocalizations l) {
-    if (answered == 0) return null;
+    if (answered == 0 || right == 0) return null;
     final int? said = sure;
     if (said == null) return l.firstDayRight(right, answered);
     final double gap = said - 100 * right / answered;

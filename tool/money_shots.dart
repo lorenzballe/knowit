@@ -211,14 +211,17 @@ Map<String, Object> _lastButOne(String theme) {
 /// The morning after the gift: its seven days begun seven days ago, six of
 /// them read, 34 cards, how sure against how right measured on the third day
 /// 17 points off and 12 at the end.
-Map<String, Object> _morningAfter(String theme) {
+Map<String, Object> _morningAfter(String theme, {int over = _gift}) {
   final Set<String> five = _five().toSet();
   final List<Pill> cards = _graded(34, not: five);
-  final List<int> read = [for (int d = 1; d <= _gift; d++) d]..remove(4);
+  final List<int> read = [for (int d = 1; d <= over; d++) d]
+    ..remove(4)
+    ..remove(9)
+    ..remove(10);
   final Map<String, List<String>> readDays = {};
   for (int i = 0; i < cards.length; i++) {
     final int day = read[i % read.length];
-    readDays.putIfAbsent(_ago(_gift + 1 - day), () => []).add(cards[i].id);
+    readDays.putIfAbsent(_ago(over + 1 - day), () => []).add(cards[i].id);
   }
   // Twelve answers by the third day: four said 60% sure, one right; eight
   // said 70%, five right. Then thirteen more by the seventh: four at 70%,
@@ -231,7 +234,7 @@ Map<String, Object> _morningAfter(String theme) {
         'c': sure,
         'k': i < right,
         'p': cards[next++].id,
-        'd': _ago(_gift + 1 - days[i % days.length]),
+        'd': _ago(over + 1 - days[i % days.length] * over ~/ _gift),
       });
     }
   }
@@ -243,14 +246,14 @@ Map<String, Object> _morningAfter(String theme) {
   answer(90, 6, 6, [5, 6, 6, 7, 7, 7]);
   return {
     ..._reader(theme),
-    'knowit.installedOn': _ago(_gift),
-    'knowit.giftFrom': _ago(_gift),
+    'knowit.installedOn': _ago(over == _gift ? over : over + _gift),
+    'knowit.giftFrom': _ago(over == _gift ? over : over + _gift),
     'knowit.giftDays': _gift,
     'knowit.giftGiven': true,
     'knowit.streak': 3,
     'knowit.bestStreak': 3,
     'knowit.lastCompletionDate': _ago(1),
-    'knowit.completedDates': [for (final int d in read) _ago(_gift + 1 - d)],
+    'knowit.completedDates': [for (final int d in read) _ago(over + 1 - d)],
     'knowit.readDays': jsonEncode(readDays),
     'knowit.seenIds': [for (final Pill p in cards) p.id],
     'knowit.judgements': jsonEncode(said),
@@ -651,6 +654,37 @@ void main() {
     testWidgets('gift-end-$theme', (tester) async {
       phone(tester, locale);
       await morningAfter(tester, theme: theme, name: 'gift-end-$theme');
+      await leave(tester);
+    });
+
+    // The store's fourteen days, over and not paid for: the same page.
+    testWidgets('trial-end-$theme', (tester) async {
+      phone(tester, locale);
+      const int days = 14;
+      final DateTime now = DateTime.now();
+      String at(int ago) => DateTime(
+        now.year,
+        now.month,
+        now.day - ago,
+        9,
+      ).toUtc().toIso8601String();
+      Subscription.instance.holdForTest(
+        EntitlementInfo(
+          kPlusEntitlement,
+          false,
+          false,
+          at(days),
+          at(days),
+          'com.astuto.app.plus.yearly',
+          true,
+          periodType: PeriodType.trial,
+          expirationDate: at(0),
+        ),
+      );
+      await openApp(tester, _morningAfter(theme, over: days));
+      await settle(tester, frames: 20);
+      expect(find.byType(GiftEndScreen), findsOneWidget);
+      await shoot(tester, 'trial-end-$theme');
       await leave(tester);
     });
 

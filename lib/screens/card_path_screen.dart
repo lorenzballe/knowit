@@ -28,6 +28,7 @@ import '../theme.dart';
 import '../widgets/chunky.dart';
 import '../widgets/premium.dart';
 import '../widgets/ui.dart';
+import '../widgets/balanced_text.dart' show countsHeld;
 
 /// About how long a card takes, for the page's "about N min": ten cards,
 /// about ten minutes, as Learn's chip says.
@@ -175,7 +176,7 @@ class CardPathScreen extends StatelessWidget implements NamedScreen {
         for (int i = 0; i < path.cards.length; i++)
           CourseStep(
             key: ValueKey('path-card-$i'),
-            title: path.cards[i].question,
+            title: countsHeld(path.cards[i].question),
             number: i + 1,
             color: style.color,
             ink: style.ink,

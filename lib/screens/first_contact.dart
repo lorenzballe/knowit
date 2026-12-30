@@ -13,6 +13,7 @@ import '../widgets/fit_text.dart';
 import '../widgets/subject_icon.dart';
 import '../widgets/ui.dart' show SkipCorner;
 import 'mix_screen.dart' show FirstRunButton, MixSubject, kMixSubjects;
+import '../widgets/balanced_text.dart' show countsHeld;
 
 /// The first run's second step where `firstRun.contact` is on, right after
 /// the one card played: two covers, and the reader taps the one they would
@@ -265,7 +266,7 @@ class _FirstPairsScreenState extends State<FirstPairsScreen> {
           alignment: Alignment.topLeft,
           child: ExcludeSemantics(
             child: FitText(
-              pill.question,
+              countsHeld(pill.question),
               maxLines: 5,
               minSize: 16,
               wholeWords: true,

@@ -10,6 +10,7 @@ import '../state/app_state.dart';
 import '../state/card_notes.dart';
 import '../theme.dart';
 import 'chunky.dart';
+import 'balanced_text.dart' show countsHeld;
 
 /// Where a card's own page keeps the reader's note on it.
 class CardNoteSection extends StatelessWidget {
@@ -179,7 +180,7 @@ class _NoteSheetState extends State<_NoteSheet> {
             ),
             const Gap(6),
             Text(
-              widget.pill.question,
+              countsHeld(widget.pill.question),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: AppText.body(size: 13, height: 1.35, color: p.inkMuted),

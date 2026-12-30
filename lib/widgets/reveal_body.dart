@@ -21,6 +21,7 @@ import 'report_sheet.dart';
 import 'small_print.dart';
 import 'source_foot.dart';
 import '../l10n/app_localizations.dart';
+import 'balanced_text.dart' show countsHeld;
 
 /// Everything a card says once it is turned over: the reasoning, the trap,
 /// the plain-words retelling and the other side of a debate.
@@ -1944,8 +1945,8 @@ class _CardRevealState extends State<CardReveal> {
       final style = _Type.question(ink, f.questionSize);
       out.add(
         _Block(
-          m.height(pill.question, style, width),
-          Text(pill.question, style: style),
+          m.height(countsHeld(pill.question), style, width),
+          Text(countsHeld(pill.question), style: style),
         ),
       );
       gap(14);

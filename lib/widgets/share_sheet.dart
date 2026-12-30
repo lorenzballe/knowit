@@ -17,6 +17,7 @@ import '../utils/share_origin.dart';
 import 'scaled_text.dart';
 import 'source_foot.dart';
 import 'share_targets.dart';
+import 'balanced_text.dart' show countsHeld;
 
 /// Opens the share sheet for [pill]: the card as it leaves, and the ways it
 /// can go.
@@ -323,7 +324,7 @@ class _ShareCard extends StatelessWidget {
             // question comes down in size rather than running off the foot.
             Expanded(
               child: ScaledText(
-                text: pill.question,
+                text: countsHeld(pill.question),
                 min: 16,
                 max: 40,
                 alignment: Alignment.topLeft,

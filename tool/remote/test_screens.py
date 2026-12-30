@@ -229,12 +229,19 @@ class NotificationsTest(unittest.TestCase):
                                                         "body": {"en": "Today: {question}"}}],
                                               "off": ["freeze", "book"]}), [])
 
+    def test_every_week_and_what_the_reader_has(self):
+        self.assertEqual(notifications.check({"days": [{"weekdays": [4], "title": {"en": "{step}"},
+                                                        "body": {"en": "The next step in “{chapter}”, {streak} days in a row."}}]}), [])
+        p = notifications.check({"days": [{"weekdays": [0], "title": {"en": "Hi"}},
+                                          {"weekdays": [4], "date": "2026-12-24", "title": {"en": "Hi"}}]})
+        self.assertTrue(_said(p, "1 (Monday) to 7"), p)
+        self.assertTrue(_said(p, "not both"), p)
+
     def test_placeholders_and_the_trial_warning(self):
         p = notifications.check({"days": [{"date": "x", "title": {"en": "{name}"}, "body": {"en": "{streak}"}}],
                                  "trialWarning": False, "off": ["gift"]})
         self.assertTrue(_said(p, "says its day"), p)
         self.assertTrue(_said(p, "{name} is not something"), p)
-        self.assertTrue(_said(p, "{streak} is not something"), p)
         self.assertTrue(_said(p, "the trial's warning is never the server's"), p)
         self.assertTrue(_said(p, "'gift' is not one of"), p)
 

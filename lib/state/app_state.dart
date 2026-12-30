@@ -85,6 +85,14 @@ typedef PermissionProbe = Future<bool> Function();
 typedef ReminderArmer = Future<void> Function(List<Reminder> plan);
 typedef HomeWidgetPusher = Future<void> Function(Map<String, Object?> data);
 
+/// The step that is next on the path the reader follows, in their words.
+typedef NextStep = ({String step, String chapter, String path});
+
+/// Who says it: the app sets it as it starts (lib/paths/path_steps.dart,
+/// nextStepIn), which knows the paths; a reminder that names the step is
+/// not sent while nobody does.
+NextStep? Function(AppState app, AppLocalizations l)? nextStepOf;
+
 class AppState extends ChangeNotifier {
   AppState({
     PermissionProbe? hasPermission,
@@ -5335,6 +5343,8 @@ class AppState extends ChangeNotifier {
         : _dateOf(lastCompletionDate);
 
     final plan = <Reminder>[];
+    // Asked for by the first day whose words name it, and once.
+    late final NextStep? step = nextStepOf?.call(this, l);
     if (notificationsOn) {
       for (var i = 0; i <= kPushDaysAhead.value; i++) {
         final day = DateTime(today.year, today.month, today.day + i);
@@ -5401,6 +5411,17 @@ class AppState extends ChangeNotifier {
             dateKey(day),
             l.localeName,
             question: lead.question,
+            special: title != l.nudgeTitle,
+            value: (name) => switch (name) {
+              'step' => step?.step,
+              'chapter' => step?.chapter,
+              'path' => step?.path,
+              'streak' when liveStreak > 0 => '$liveStreak',
+              'read' when seenIds.isNotEmpty => '${seenIds.length}',
+              'days' when completedDates.isNotEmpty =>
+                '${completedDates.length}',
+              _ => null,
+            },
           );
           if (said != null) {
             title = said.title;

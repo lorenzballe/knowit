@@ -62,8 +62,11 @@ import 'topics_screen.dart';
 import 'tune_screen.dart';
 import '../widgets/hand_glass.dart';
 import '../widgets/invite_sheet.dart';
+import '../remote/gate.dart';
 import '../remote/knobs.dart';
+import '../remote/remote.dart' show Remote;
 import '../remote/remote_screens.dart';
+import '../store_links.dart' show openStorePage;
 import '../widgets/notif_preprompt.dart' show offerNotificationSettings;
 import '../widgets/profile_guide.dart';
 import '../widgets/remote_message.dart';
@@ -852,6 +855,9 @@ class ProfileScreen extends StatelessWidget {
         const Gap(22),
         ProfileBox(
           children: [
+            // A newer Astute is out: what the window said, for who put it
+            // off (lib/remote/gate.dart), until this phone has it.
+            if (UpdateGate.newer(app.remoteHere) != null) const _UpdateRow(),
             // Where the reader lives: the city kept, or off, and the way
             // to change either. Only where a place can be read, or one is
             // kept — the web has neither, and a switch that leads nowhere
@@ -1476,6 +1482,26 @@ String? _archiveHolds(BuildContext context, AppState app) {
 /// asks, the same one Explore's shelf opens. That only the city is kept,
 /// never the position, is said on both sheets, where the choice is made,
 /// rather than under the row.
+/// The newer version, waiting in the store: a row and no more.
+class _UpdateRow extends StatelessWidget {
+  const _UpdateRow();
+
+  @override
+  Widget build(BuildContext context) => ProfileRow(
+    key: const ValueKey('update-row'),
+    mark: ProfileMarks.update,
+    label: context.l10n.gateUpdateTitle,
+    onTap: () async {
+      final bool opened = await openStorePage(Remote.platform);
+      Analytics.capture('update store opened', {
+        'from': 'profile',
+        'opened': opened,
+        'build': Remote.build,
+      });
+    },
+  );
+}
+
 class _PlaceRow extends StatelessWidget {
   const _PlaceRow({required this.app});
 

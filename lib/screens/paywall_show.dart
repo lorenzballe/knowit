@@ -370,7 +370,7 @@ class _ShowCard extends StatelessWidget {
             child: Align(
               alignment: AlignmentDirectional.bottomStart,
               child: FitText(
-                pill.question,
+                countsHeld(pill.question),
                 maxLines: 5,
                 minSize: 13,
                 wholeWords: true,

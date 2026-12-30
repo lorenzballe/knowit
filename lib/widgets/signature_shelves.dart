@@ -17,6 +17,7 @@ import 'scaled_text.dart';
 import 'subject_icon.dart';
 import 'card_edge.dart';
 import 'crowd_panel.dart';
+import 'balanced_text.dart' show countsHeld;
 
 /// The cards of Explore's always-on shelves, one drawing per kind of shelf
 /// (design 132, "one signature per kind"): the figure itself for a number
@@ -176,7 +177,7 @@ class _NumberCard extends StatelessWidget {
           const Gap(10),
           Expanded(
             child: ScaledText(
-              text: pill.question,
+              text: countsHeld(pill.question),
               min: 10.5,
               max: 15,
               alignment: Alignment.bottomLeft,
@@ -445,7 +446,7 @@ class _SideCardState extends State<_SideCard> with TickerProviderStateMixin {
                   const Gap(10),
                   Expanded(
                     child: ScaledText(
-                      text: pill.question,
+                      text: countsHeld(pill.question),
                       min: 13,
                       max: 20,
                       alignment: Alignment.topLeft,
@@ -952,7 +953,7 @@ class _TryCard extends StatelessWidget {
                         const Gap(8),
                         Expanded(
                           child: ScaledText(
-                            text: pill.question,
+                            text: countsHeld(pill.question),
                             min: 11.5,
                             max: 17,
                             alignment: Alignment.topLeft,

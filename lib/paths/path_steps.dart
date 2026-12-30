@@ -96,9 +96,30 @@ class PathMark extends StatelessWidget {
 }
 
 /// What a path is called: its subject, or its skill.
-String pathName(BuildContext context, LearnPath path) => path.skill == null
-    ? context.l10n.subjectOf(kTopics[path.name]!.name)
-    : context.l10n.skillName(path.name);
+String pathName(BuildContext context, LearnPath path) =>
+    pathNameIn(context.l10n, path);
+
+String pathNameIn(AppLocalizations l, LearnPath path) => path.skill == null
+    ? l.subjectOf(kTopics[path.name]!.name)
+    : l.skillName(path.name);
+
+/// The step that is next on the path [app]'s reader took up last, in words,
+/// for the reminder that names it (`{step}`, NudgeRemote); null where they
+/// follow none, or none their plan would open.
+NextStep? nextStepIn(AppState app, AppLocalizations l) {
+  final PathReader reader = PathReader(app);
+  for (final LearnPath path in yourPaths(app, const [], limit: 6)) {
+    if (reader.followedAt(path) <= 0) continue;
+    final PathStep? step = reader.next(path);
+    if (step == null || reader.isLocked(path, step)) continue;
+    return (
+      step: stepTitleIn(l, step),
+      chapter: chapterTitleIn(l, reader.chapterOf(path, step)),
+      path: pathNameIn(l, path),
+    );
+  }
+  return null;
+}
 
 /// What the reader can do at its end.
 String pathPromise(BuildContext context, LearnPath path) => path.skill == null

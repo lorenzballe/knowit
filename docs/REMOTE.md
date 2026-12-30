@@ -1371,7 +1371,7 @@ at a time: the highest `priority`, the first in the list on a tie.
 |---|---|
 | `id` | lower-case letters, digits, hyphens; never reuse one (the phone remembers it) |
 | `place` | `today`, `explore`, `profile`, `library`, `open` |
-| `style` | `banner` (a slim line), `card` (a full card in the subject's colour), `sheet` (rises from below, once a day); at `open` only: `sheet`, `window` (a picture, a title, up to three things to say, a button) and `page` (a whole page of ours) |
+| `style` | `banner` (a slim line: with a `subject`, on a wash of its colour; with none, no box, a rule in the rainbow's colours beside the words), `card` (a full card in the subject's colour), `sheet` (rises from below, once a day); at `open` only: `sheet`, `window` (a picture, a title, up to three things to say, a button) and `page` (a whole page of ours) |
 | `title` | up to 90 characters; a banner, 70; a window, 60 |
 | `kicker`, `body`, `button` | optional; 28, 240 (banner 120, window 170), 24 characters |
 | `points` | a window's: one to three of `{"title": …, "line": …}`, 60 and 120 characters |
@@ -1508,7 +1508,14 @@ true-or-false cards picked by hand for that day).
 
 `days`: `[{"dates": ["2026-12-24"], "title": words, "body": words}]` —
 the nudge on those dates (`date` for one; title up to 60, body 180, an
-optional `audience`), `{question}` standing for the day's question.
+optional `audience`), or every week with `"weekdays": [4]` (Monday is 1): one
+that stands every week gives way on a day that has something of its own to
+say (the freeze, the week's free book, an answer that is in), one written for
+its date does not. The words can name `{question}` (the day's), `{step}` (the
+next one on the path the reader follows), its `{chapter}` and `{path}`,
+`{streak}`, `{read}` (cards) and `{days}` (finished); a day whose words name
+what the reader has not got is not theirs. Today it says the next step every
+Thursday.
 `off`: the lapse's own messages not sent (`freeze`, `sure`, `twoWeeks`,
 `book`, and `answer`: the day the answer to a question of the week comes
 out, to who has answered it). The warning before a trial charges is never changed. The times

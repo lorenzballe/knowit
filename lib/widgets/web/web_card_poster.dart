@@ -78,7 +78,7 @@ class WebCardPoster extends StatelessWidget {
             child: SizedBox(
               width: math.max(0, box.maxWidth - 56),
               child: BalancedText(
-                pill.question,
+                countsHeld(pill.question),
                 style: AppText.display(
                   size: size,
                   weight: FontWeight.w800,

@@ -74,6 +74,7 @@ import '../widgets/hand_glass.dart' show LiquidGlass;
 import '../widgets/top_edge.dart' show TopEdge;
 import '../books/player_room.dart' show PlayerAway;
 import '../l10n/dates.dart';
+import '../widgets/balanced_text.dart' show countsHeld;
 
 part 'trial_offer.dart';
 part 'first_offer.dart';

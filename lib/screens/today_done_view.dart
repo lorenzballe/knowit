@@ -46,6 +46,7 @@ import '../l10n/dates.dart';
 import '../remote/knobs.dart';
 import '../remote/remote_screens.dart' show LooksRemote;
 import '../widgets/remote_message.dart';
+import '../widgets/balanced_text.dart' show countsHeld;
 
 /// The Today tab once the five are done, from artboard 66a.
 ///
@@ -2106,7 +2107,7 @@ class _Front extends StatelessWidget {
           final double room = box.maxHeight - lineHeight - 1 - 36 * s;
           return (
             _fit(
-              pill.question,
+              countsHeld(pill.question),
               (size) => base.merge(_question(size)),
               box.maxWidth,
               room,
@@ -2143,7 +2144,7 @@ class _Front extends StatelessWidget {
               mainAxisSize: foot ? MainAxisSize.max : MainAxisSize.min,
               children: [
                 Text(
-                  pill.question,
+                  countsHeld(pill.question),
                   maxLines: lines,
                   overflow: TextOverflow.ellipsis,
                   style: _question(size),
@@ -2344,7 +2345,7 @@ class _Back extends StatelessWidget {
     TextStyle base,
     TextScaler scaler,
   ) =>
-      _height(pill.question, _questionStyle(s), width, base, scaler) +
+      _height(countsHeld(pill.question), _questionStyle(s), width, base, scaler) +
       48 * s +
       _height(pill.answer, _answerStyle(s), width, base, scaler) +
       1 +
@@ -2416,7 +2417,7 @@ class _Back extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: fits ? MainAxisSize.max : MainAxisSize.min,
           children: [
-            Text(pill.question, style: _questionStyle(s)),
+            Text(countsHeld(pill.question), style: _questionStyle(s)),
             SizedBox(height: 16 * s),
             Text(pill.answer, style: answer),
             if (TodayDoneView.kWordsPlain.value == 1)

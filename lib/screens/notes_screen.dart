@@ -19,6 +19,7 @@ import '../widgets/subject_icon.dart';
 import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart' show BackCircle, ScreenView;
 import 'pill_detail_screen.dart';
+import '../widgets/balanced_text.dart' show countsHeld;
 
 class NotesScreen extends StatelessWidget implements NamedScreen {
   const NotesScreen({super.key, required this.app});
@@ -217,7 +218,7 @@ class _NoteRow extends StatelessWidget {
               ),
               const Gap(6),
               Text(
-                pill.question,
+                countsHeld(pill.question),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: AppText.body(

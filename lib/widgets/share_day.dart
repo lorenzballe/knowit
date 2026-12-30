@@ -1205,7 +1205,7 @@ class _ListPlan {
       for (final Pill pill in pills)
         math.max(
           tile,
-          m.height(pill.question, _questionStyle(size), words) + 1,
+          m.height(countsHeld(pill.question), _questionStyle(size), words) + 1,
         ),
     ];
   }
@@ -1371,7 +1371,7 @@ class _Rows extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       BalancedText(
-                        pills[i].question,
+                        countsHeld(pills[i].question),
                         style: _questionStyle(plan.size),
                       ),
                     ],
@@ -1451,13 +1451,13 @@ class _CoverBody extends StatelessWidget {
           final double head = m.height(subject, label, words) + 6;
           double size = _heroSizeMax;
           while (size > _heroSizeMin &&
-              head + m.height(hero.question, _questionStyle(size), words) >
+              head + m.height(countsHeld(hero.question), _questionStyle(size), words) >
                   tile) {
             size -= 0.25;
           }
           return (
             size,
-            head + m.height(hero.question, _questionStyle(size), words) + 1,
+            head + m.height(countsHeld(hero.question), _questionStyle(size), words) + 1,
           );
         }
 
@@ -1519,7 +1519,7 @@ class _CoverBody extends StatelessWidget {
                           Text(subject, style: label),
                           const Gap(6),
                           BalancedText(
-                            hero.question,
+                            countsHeld(hero.question),
                             style: _questionStyle(size),
                           ),
                         ],
@@ -1576,7 +1576,7 @@ class _Tile extends StatelessWidget {
     const double gap = 0.021 * _cardHeight;
     final TextPainter painter = TextPainter(
       text: TextSpan(
-        text: pill.question,
+        text: countsHeld(pill.question),
         style: AppText.display(
           size: type,
           weight: FontWeight.w800,
