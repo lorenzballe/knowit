@@ -49,6 +49,7 @@
         {
           "id": "ma-day",
           "title": {"en": "Numbers in your day", "it": "I numeri di ogni giorno", "de": "Zahlen in deinem Alltag", "es": "Los números de cada día", "fr": "Les chiffres de tous les jours", "ja": "毎日の中の数字", "ko": "일상 속의 숫자", "nl": "Cijfers in je dag", "pl": "Liczby na co dzień", "pt": "Os números do dia a dia", "ru": "Числа каждого дня", "tr": "Günlük hayatta sayılar", "zh": "每天遇到的数字"},
+          "beside": [{"course": "maths-read-numbers", "after": 2}],
           "steps": [
             {"id": "start-maths", "title": {"en": "Maths you can see", "it": "La matematica che si vede", "de": "Mathe zum Anschauen", "es": "Matemáticas que se ven", "fr": "Des maths qui se voient", "ja": "目で見る数学", "ko": "눈에 보이는 수학", "nl": "Wiskunde die je kunt zien", "pl": "Matematyka, którą widać", "pt": "Matemática que se vê", "ru": "Математика, которую видно", "tr": "Gözle görülen matematik", "zh": "看得见的数学"}, "cards": ["maths-stack-the-books", "maths-area-and-volume-5", "maths-mercator-russia", "thinking-h6", "maths-game-theory-4", "maths-two-tiles-never", "maths-compounding-3", "maths-sandpile-any-size", "maths-polls-6", "maths-knot-tricolorability"]},
             "everyday_maths", "step:ma-day-roughly", "estimation"
@@ -94,6 +95,7 @@
           "id": "sp-light",
           "title": {"en": "Read the light of the stars", "it": "Leggi la luce delle stelle", "de": "Lies das Licht der Sterne", "es": "Lee la luz de las estrellas", "fr": "Lis la lumière des étoiles", "ja": "星の光を読む", "ko": "별빛 읽기", "nl": "Lees het licht van de sterren", "pl": "Czytaj światło gwiazd", "pt": "Lê a luz das estrelas", "ru": "Читай свет звёзд", "tr": "Yıldızların ışığını oku", "zh": "读懂星光"},
           "shade": "#134bdc",
+          "beside": [{"course": "space-how-we-know", "after": 1}],
           "steps": ["stars_and_light", "black_holes"],
           "books": ["cosmos"]
         },
@@ -138,6 +140,7 @@
           "id": "ps-decide",
           "title": {"en": "Decide with a clear head", "it": "Decidi a mente lucida", "de": "Entscheide mit klarem Kopf", "es": "Decide con la cabeza fría", "fr": "Décide la tête froide", "ja": "冷静に決める", "ko": "맑은 정신으로 결정하기", "nl": "Beslis met een helder hoofd", "pl": "Decyduj z jasną głową", "pt": "Decide com a cabeça fria", "ru": "Решай с ясной головой", "tr": "Berrak bir kafayla karar ver", "zh": "冷静地做决定"},
           "shade": "#7b43e3",
+          "beside": [{"course": "psychology-decide-better", "after": 1}],
           "steps": ["think_under_pressure", "change_your_mind", "resist_persuasion"],
           "books": ["influence"]
         },
@@ -161,6 +164,7 @@
           "title": {"en": "Never overpay", "it": "Non pagare mai troppo", "de": "Zahl nie zu viel", "es": "No pagues nunca de más", "fr": "Ne paie jamais trop", "ja": "もう払いすぎない", "ko": "더는 비싸게 사지 않기", "nl": "Betaal nooit te veel", "pl": "Nigdy nie przepłacaj", "pt": "Nunca pagues a mais", "ru": "Никогда не переплачивай", "tr": "Asla fazla ödeme", "zh": "再也不多花冤枉钱"},
           "sign": "signs/economics-prices-e1b92593.webp",
           "walk": ["step:prices-shop", "step:prices-anchor", "step:prices-print", "step:prices-goes"],
+          "beside": [{"course": "economics-price-tricks", "after": 2}],
           "steps": [
             {"id": "start-economics", "title": {"en": "Where your money goes", "it": "Dove vanno i tuoi soldi", "de": "Wo dein Geld bleibt", "es": "Adónde va tu dinero", "fr": "Où passe ton argent", "ja": "お金はどこへ消える？", "ko": "내 돈은 어디로 갈까", "nl": "Waar je geld blijft", "pl": "Dokąd idą twoje pieniądze", "pt": "Para onde vai o teu dinheiro", "ru": "Куда уходят твои деньги", "tr": "Paran nereye gidiyor", "zh": "你的钱去哪儿了"}, "cards": ["economics-slot-payback", "economics-opportunity-cost-1", "economics-interest-11", "economics-averages-that-mislead-2", "economics-groceries-2", "economics-compound-interest-2", "economics-printing-cash-1", "economics-4", "economics-compound-interest-3", "economics-subscriptions-7"]},
             "pricing_tricks", "step:prices-first-number", "everyday_costs", "spot_a_bad_deal"
@@ -171,6 +175,7 @@
           "title": {"en": "Make your money last", "it": "Fai durare i tuoi soldi", "de": "Mach mehr aus deinem Geld", "es": "Haz que tu dinero dure", "fr": "Fais durer ton argent", "ja": "お金を長持ちさせる", "ko": "돈을 오래 쓰는 법", "nl": "Doe langer met je geld", "pl": "Spraw, by pieniądze starczały na dłużej", "pt": "Faz o teu dinheiro durar", "ru": "Пусть денег хватает дольше", "tr": "Paran daha uzun dayansın", "zh": "让你的钱更经花"},
           "sign": "signs/economics-money-c598c6ce.webp",
           "shade": "#ffd100",
+          "beside": [{"course": "economics-money-grows", "after": 1}],
           "steps": ["money_and_banks", "your_money_decisions"],
           "books": ["the-psychology-of-money"]
         },
@@ -285,6 +290,7 @@
           "id": "bo-care",
           "title": {"en": "Look after yourself", "it": "Prenditi cura di te", "de": "Sorg gut für dich", "es": "Cuídate", "fr": "Prends soin de toi", "ja": "自分をいたわる", "ko": "나를 돌보기", "nl": "Zorg goed voor jezelf", "pl": "Zadbaj o siebie", "pt": "Cuida de ti", "ru": "Позаботься о себе", "tr": "Kendine iyi bak", "zh": "照顾好自己"},
           "shade": "#df174f",
+          "beside": [{"course": "body-sleep", "after": 2}],
           "steps": ["your_body_your_choices", "stress_and_the_body", "ageing"]
         },
         {
@@ -784,6 +790,7 @@
         {
           "id": "de-before",
           "title": {"en": "Before you choose", "it": "Prima di scegliere", "de": "Bevor du wählst", "es": "Antes de elegir", "fr": "Avant de choisir", "ja": "選ぶ前に", "ko": "고르기 전에", "nl": "Voordat je kiest", "pl": "Zanim wybierzesz", "pt": "Antes de escolheres", "ru": "Прежде чем выбрать", "tr": "Seçmeden önce", "zh": "选择之前"},
+          "beside": [{"course": "psychology-decide-better", "after": 2}],
           "steps": [
             {"id": "start-decisions", "title": {"en": "What would you do?", "it": "Tu cosa faresti?", "de": "Was würdest du tun?", "es": "¿Tú qué harías?", "fr": "Que ferais-tu ?", "ja": "あなたならどうする？", "ko": "나라면 어떻게 할까?", "nl": "Wat zou jij doen?", "pl": "Co wybierasz?", "pt": "O que farias?", "ru": "Как поступишь?", "tr": "Sen olsan ne yapardın?", "zh": "你会怎么做？"}, "cards": ["maths-game-theory-4", "economics-opportunity-cost-1", "life-risk-taking-2", "psychology-stress-and-choices-4", "food-hunger-or-habit-4", "life-comparison-2", "medicine-when-not-to-take-them-3", "psychology-overconfidence-4", "philosophy-newcomb-1", "philosophy-lying-4"]},
             "life.decisions", "step:de-before-stuck", "life.clear_thinking"
@@ -820,6 +827,7 @@
           "title": {"en": "Never overpay", "it": "Non pagare mai troppo", "de": "Zahl nie zu viel", "es": "No pagues nunca de más", "fr": "Ne paie jamais trop", "ja": "もう払いすぎない", "ko": "더는 비싸게 사지 않기", "nl": "Betaal nooit te veel", "pl": "Nigdy nie przepłacaj", "pt": "Nunca pagues a mais", "ru": "Никогда не переплачивай", "tr": "Asla fazla ödeme", "zh": "再也不多花冤枉钱"},
           "sign": "signs/economics-prices-e1b92593.webp",
           "walk": ["step:prices-shop", "step:prices-anchor", "step:prices-print", "step:prices-goes"],
+          "beside": [{"course": "economics-price-tricks", "after": 2}],
           "steps": [
             {"id": "start-economics", "title": {"en": "Where your money goes", "it": "Dove vanno i tuoi soldi", "de": "Wo dein Geld bleibt", "es": "Adónde va tu dinero", "fr": "Où passe ton argent", "ja": "お金はどこへ消える？", "ko": "내 돈은 어디로 갈까", "nl": "Waar je geld blijft", "pl": "Dokąd idą twoje pieniądze", "pt": "Para onde vai o teu dinheiro", "ru": "Куда уходят твои деньги", "tr": "Paran nereye gidiyor", "zh": "你的钱去哪儿了"}, "cards": ["economics-slot-payback", "economics-opportunity-cost-1", "economics-interest-11", "economics-averages-that-mislead-2", "economics-groceries-2", "economics-compound-interest-2", "economics-printing-cash-1", "economics-4", "economics-compound-interest-3", "economics-subscriptions-7"]},
             "economics.pricing_tricks", "step:prices-first-number", "economics.spot_a_bad_deal", "economics.everyday_costs"
@@ -829,6 +837,7 @@
           "id": "money",
           "title": {"en": "Make your money last", "it": "Fai durare i tuoi soldi", "de": "Mach mehr aus deinem Geld", "es": "Haz que tu dinero dure", "fr": "Fais durer ton argent", "ja": "お金を長持ちさせる", "ko": "돈을 오래 쓰는 법", "nl": "Doe langer met je geld", "pl": "Spraw, by pieniądze starczały na dłużej", "pt": "Faz o teu dinheiro durar", "ru": "Пусть денег хватает дольше", "tr": "Paran daha uzun dayansın", "zh": "让你的钱更经花"},
           "sign": "signs/economics-money-c598c6ce.webp",
+          "beside": [{"course": "economics-money-grows", "after": 1}],
           "steps": ["life.money_and_time", "economics.your_money_decisions"],
           "books": ["the-psychology-of-money"]
         },
@@ -848,6 +857,7 @@
         {
           "id": "ma-day",
           "title": {"en": "Numbers in your day", "it": "I numeri di ogni giorno", "de": "Zahlen in deinem Alltag", "es": "Los números de cada día", "fr": "Les chiffres de tous les jours", "ja": "毎日の中の数字", "ko": "일상 속의 숫자", "nl": "Cijfers in je dag", "pl": "Liczby na co dzień", "pt": "Os números do dia a dia", "ru": "Числа каждого дня", "tr": "Günlük hayatta sayılar", "zh": "每天遇到的数字"},
+          "beside": [{"course": "maths-read-numbers", "after": 2}],
           "steps": [
             {"id": "start-numbers", "title": {"en": "Numbers, up close", "it": "I numeri da vicino", "de": "Zahlen aus der Nähe", "es": "Los números, de cerca", "fr": "Les nombres vus de près", "ja": "数字を間近で見る", "ko": "가까이서 본 숫자", "nl": "Getallen van dichtbij", "pl": "Liczby z bliska", "pt": "Os números de perto", "ru": "Числа вблизи", "tr": "Sayılara yakından bak", "zh": "近看数字"}, "cards": ["maths-mercator-russia", "economics-averages-that-mislead-2", "maths-area-and-volume-5", "thinking-n5", "medicine-headline-18-percent", "thinking-h4", "weird_facts-twins-5", "thinking-h14", "philosophy-certainty-11", "art-detection-9"]},
             "maths.everyday_maths", "step:ma-day-roughly", "maths.estimation"
@@ -1005,6 +1015,7 @@
         {
           "id": "sk-planet",
           "title": {"en": "Planet and universe", "it": "Pianeta e universo", "de": "Planet und Universum", "es": "Planeta y universo", "fr": "Planète et univers", "ja": "地球と宇宙", "ko": "지구와 우주", "nl": "Planeet en heelal", "pl": "Planeta i wszechświat", "pt": "Planeta e universo", "ru": "Планета и Вселенная", "tr": "Gezegen ve evren", "zh": "地球与宇宙"},
+          "beside": [{"course": "space-how-we-know", "after": 3}],
           "steps": ["nature.climate", "nature.systems_thinking", "space.are_we_alone", "space.questions_with_no_answer_yet"]
         }
       ]
@@ -1037,6 +1048,7 @@
         {
           "id": "fc-rest",
           "title": {"en": "Rest and start again", "it": "Riposa e riparti", "de": "Ausruhen und neu anfangen", "es": "Descansa y vuelve a empezar", "fr": "Repose-toi et repars", "ja": "休んで、また始める", "ko": "쉬고 다시 시작하기", "nl": "Rust uit en begin opnieuw", "pl": "Odpocznij i zacznij od nowa", "pt": "Descansa e recomeça", "ru": "Отдохни и начни снова", "tr": "Dinlen ve yeniden başla", "zh": "休息，再出发"},
+          "beside": [{"course": "body-sleep", "after": 1}],
           "steps": ["psychology.sleep_and_dreams", "human_body.stress_and_the_body", "life.handle_setbacks"]
         }
       ]

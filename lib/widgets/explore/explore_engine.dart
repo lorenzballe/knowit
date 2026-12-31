@@ -164,7 +164,7 @@ List<ExploreSlot> exploreSlots(
       ExploreSlot(
         section: section,
         block: block,
-        gap: sectionGap(section, block),
+        gap: sectionGap(section, block, subjectPage: host.subject != null),
         position: shelf ? ++shelves : null,
       ),
     );

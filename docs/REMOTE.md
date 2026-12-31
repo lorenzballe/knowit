@@ -292,8 +292,10 @@ The knobs this build reads:
 | `path.road` | switch | on | — | a path is its picture: a road made of the subject's own thing, its chapters the stops on it, the next step at the foot; off, the same page in words (the page of contents of `path.contents`) | `kPathRoad` (lib/paths/path_road.dart) |
 | `path.inOrder` | switch | on | — | on the free plan a path opens in its order, each step once the one before it is done; Astute+ and the week given open any of them. Off, any step opens for everyone, and only what is Astute+'s asks for it | `kPathInOrder` (lib/paths/paths.dart) |
 | `path.signs` | switch | on | — | a step of a chapter has what it is drawn on its mark (cards, a page to read, a match, an order…), and its padlock at the row's end; off, its number | `kPathSigns` (lib/paths/path_chapter.dart) |
-| `act.readColour` | switch | on | — | every other page of a short read on a path takes the chapter's colour whole; off, all of them stand on the page's own ground | `kActReadColour` (lib/paths/play/read_play.dart) |
-| `act.readDown` | switch | on | — | what there is to read on a path is one page, read down, in the serif, under the path’s picture; off, a few short pages one after the other | `kActReadDown` (same file) |
+| `path.sign` | switch | on | — | a path with a `sign` (remote/paths.json) is told by it: a chapter opens on a page of its own, its sign at the head and its steps on a thread; off, on the sheet it had | `kPathSign` (lib/paths/sign.dart) |
+| `path.signCards` | switch | on | — | such a path wears its signs everywhere: on its subject's page (the chapters on their thread, the next step open among them), in Your paths and among every path; off, its drawn road is back on all three | `kPathSignCards` (lib/paths/sign_card.dart) |
+| `path.stepAsk` | switch | on | — | the open step of a chapter's page says the question it answers (`ask`), under its name | `kPathStepAsk` (lib/paths/chapter_page.dart) |
+| `act.readColour` | switch | on | — | retired: every other page of a short read took the chapter's colour whole, in builds before steps were told a screen at a time | none |
 | `courses.serif` | switch | on | — | a lesson is set in the serif, as a book is; off, in the app’s own sans | `kLessonSerif` (lib/courses/lesson_page.dart) |
 | `sheet.whole` | switch | on | — | a sheet that holds a page, as a chapter of a path does, stands on the foot of the screen, edge to edge. Off, it floats a little above it as the small ones do | `kSheetWhole` (lib/widgets/astute_sheet.dart) |
 | `deal.goodFirst` | switch | on | — | in the day the phone deals, a good card (`"pick"` in the bank) always comes before one nobody has judged, on the reader's mix; off, how good a card is only weighs on the draw (`deal.best`, `deal.good`), as it did | `kGoodFirst` (lib/data/day_rules.dart); set `deal.serverGoodFirst` with it |
@@ -490,6 +492,23 @@ The knobs this build reads:
 | `path.cardTop` | number | 13 | 0 to 40 | from how far down a path's picture shows on its card in the row to go on with, in hundredths of the picture's height | `kPathCardTop` (lib/paths/path_cards.dart) |
 | `path.posterTop` | number | 13 | 0 to 40 | the same, on the posters of the page of every path | `kPathPosterTop` (lib/paths/path_cards.dart) |
 | `path.posterTall` | number | 126 | 90 to 160 | how tall a path's poster stands on that page, in hundredths of its width | `kPathPosterTall` (lib/paths/path_cards.dart) |
+| `path.signGlow` | number | 14 | 0 to 50 | how much light a sign throws on the page behind it, in hundredths of its colour; 0, none | `kPathSignGlow` (lib/paths/sign.dart) |
+| `path.signLight` | number | 30 | 0 to 80 | the same on a card that is a sign: Your paths, and every path | `kPathSignLight` (lib/paths/sign.dart) |
+| `path.signTall` | number | 344 | 160 to 520 | how tall the sign at the head of a chapter's page stands at the most, in points; the page takes from it what its steps need, so that nothing scrolls | `kPathSignTall` (lib/paths/chapter_page.dart) |
+| `path.signLeast` | number | 168 | 100 to 320 | and at the least: a page with more than that to show scrolls | `kPathSignLeast` (same file) |
+| `path.chapterTitle` | number | 44 | 28 to 60 | how large the chapter's name is on its page at the most, in points | `kPathChapterTitle` (same file) |
+| `path.stepTitle` | number | 27 | 20 to 36 | how large the open step's name is there, in points | `kPathStepTitle` (same file) |
+| `path.stepRow` | number | 58 | 46 to 80 | how tall the row of every other step stands, in points | `kPathStepRow` (same file) |
+| `path.stepLeast` | number | 44 | 40 to 60 | and how close the rows go in a chapter with many of them | `kPathStepLeast` (same file) |
+| `path.cardSign` | number | 176 | 110 to 320 | how tall the sign on a path's card stands on its subject's page, in points | `kPathCardSign` (lib/paths/sign_card.dart) |
+| `path.cardTitle` | number | 27 | 20 to 40 | how large what the path promises is set beside it, in points | `kPathCardTitle` (same file) |
+| `path.cardRow` | number | 48 | 40 to 70 | how tall a chapter's row stands on that card, in points | `kPathCardRow` (same file) |
+| `step.picture` | number | 58 | 25 to 75 | how tall the picture of a screen of a told step stands at the most, in hundredths of what is between the notches and the button | `kStepPicture` (lib/paths/play/story_play.dart) |
+| `step.title` | number | 34 | 24 to 46 | how large the headline of such a screen is, in points | `kStepTitle` (same file) |
+| `step.text` | number | 19 | 15 to 25 | how large its lines are | `kStepText` (same file) |
+| `step.ask` | number | 32 | 22 to 44 | how large what it asks is at the most | `kStepAsk` (same file) |
+| `step.wait` | number | 420 | 0 to 2000 | how long the answer given is looked at before the screen that tells comes, in milliseconds | `kStepWait` (same file) |
+| `step.turn` | number | 440 | 0 to 1200 | how long a screen takes to give way to the next, in milliseconds | `kStepTurn` (same file) |
 | `courses.wideTall` | number | 57 | 44 to 90 | how tall a wide course stands, in hundredths of its width | `kCourseWideTall` (lib/courses/course_wide.dart) |
 | `courses.wideRow` | number | 304 | 220 to 360 | how wide a course stands in a row, in points | `kCourseWideRow` (lib/courses/course_wide.dart) |
 | `courses.wideFrom` | number | 74 | 0 to 100 | which part of its picture a wide course shows, from the top (0) to the foot (100) | `kCourseWideFrom` (lib/courses/course_wide.dart) |
@@ -645,15 +664,14 @@ The knobs this build reads:
 | `path.sheetHead` | number | 216 | 132 to 340 | how tall the picture at the head of a chapter’s sheet stands at the most, in points; a chapter with many steps takes from it, so that they stay in view whole | `kPathSheetHead` (lib/paths/path_chapter.dart) |
 | `path.roomy` | number | 5 | 0 to 12 | how many steps a chapter may have and still set them with room around; over it its rows stand closer, so that all of them are in sight | `kPathRoomy` (lib/paths/path_chapter.dart) |
 | `path.freeActs` | number | 1 | 0 to 40 | how many of a path's things to read and to do ("Steps", below), from its first, are open to everyone; the others are Astute+'s | `kPathFreeActs` (lib/paths/paths.dart) |
+| `path.freeScreens` | number | 4 | 0 to 40 | how many screens of a told step past those, a reader on the free plan sees before the page that offers the rest; it comes where the next question would | `kPathFreeScreens` (lib/paths/paths.dart) |
 | `act.title` | number | 31 | 22 to 42 | how large the question at the head of a thing to do on a path is set, in points | `kActTitle` (lib/paths/play/stage.dart) |
 | `act.why` | number | 17 | 13 to 22 | how large the words at its foot are at the most | `kActWhy` (same file) |
 | `act.tile` | number | 19 | 14 to 26 | how large the words of its tiles are at the most | `kActTile` (same file) |
 | `act.foot` | number | 96 | 64 to 160 | how tall its foot stands, in points | `kActFoot` (same file) |
-| `act.read` | number | 24 | 16 to 30 | how large the lines of a short read are at the most | `kActRead` (lib/paths/play/read_play.dart) |
-| `act.readAt` | number | 42 | 0 to 100 | where the words of a page of a short read stand, headline and lines together: 0 at the top, 100 at the foot | `kActReadAt` (lib/paths/play/read_play.dart) |
-| `act.readText` | number | 20 | 16 to 26 | how large the lines of the page read down are | `kActReadText` (same file) |
-| `act.readPicture` | number | 190 | 0 to 320 | how tall the picture over it is, in points; 0, none | `kActReadPicture` (same file) |
-| `act.readTitle` | number | 70 | 32 to 96 | how large the headline of a page of it is at the most | `kActReadTitle` (same file) |
+| `act.read` | number | 24 | 16 to 30 | retired: how large the lines of a short read were at the most, in builds before steps were told a screen at a time (`step.title`, `step.text`) | none |
+| `act.readAt` | number | 42 | 0 to 100 | retired: where the words of a page of it stood, 0 at the top and 100 at the foot, in builds before steps were told a screen at a time (`step.title`, `step.text`) | none |
+| `act.readTitle` | number | 70 | 32 to 96 | retired: how large the headline of a page of it was at the most, in builds before steps were told a screen at a time (`step.title`, `step.text`) | none |
 | `act.talk` | number | 42 | 24 to 60 | how large what the other person says in a talk can be set | `kActTalk` (lib/paths/play/talk_play.dart) |
 | `push.firstAsk` | experiment | `cameBack` | `cameBack`, `firstDay` | whether the reminder sheet comes at the end of the very first finished day, or waits for a reader who came back | `AppState.shouldAskForPush` |
 | `intro.look` | experiment | `mix` | `orbits`, `deck`, `twenty`, `mix` | which of its four ways the welcome opens on, the first screen a new reader sees: the name over the mark in two orbits that carry the twenty subjects (`orbits`), over five real cards fanned (`deck`), over the twenty subjects fanned from the mark like a book of colour swatches, five standing out (`twenty`), or over the orbits gathering into the five cards (`mix`); the scenes after the first are the same in all four. Read once as the welcome opens; the developer tools' pick overrides it | `AppState.introLook` (lib/screens/intro_screen.dart) |
@@ -885,7 +903,8 @@ A section:
 | `source` | where its cards come from (below) |
 | `size`, `style`, `limit` | what its block reads: the catalogue says which |
 | `audience` | who it is for, and when (above), split by the section's id |
-| `gap` | the room above it, 0 to 120 points; 24 unless its block says otherwise |
+| `gap` | the room above it, 0 to 120 points; 32 unless its block says otherwise |
+| `subjectGap` | the same on a subject's page, for a section with another neighbour there; `gap` where it is not said |
 | `quiet` | `true`: the section's title alone, without the grey line under it, neither the document's (`subtitle`) nor the block's own. For a title that says it all already: Courses, Books. A build that does not know it shows the line |
 | `subjectPages` | `false` keeps it to Explore for every subject, off a subject's page (the chip of one subject); `true` puts it there too. Unless it says, its block decides: the day's challenge, the challenges, a set and the reader's subjects are for every subject only, a shelf of cards is narrowed to the subject |
 | `replacedBy` | the block that took this section's place: a build that draws it leaves this one out, one that does not keeps it. A name takes it everywhere; `{"all": "books-courses"}` or `{"subject": "path"}` on Explore for every subject, or on a subject's page, alone |
@@ -1763,7 +1782,10 @@ A chapter has nine steps at the most, so that all of them are seen at once.
 Since 30 December 2026 no path names a course. A path is what is done in
 order; the courses, the books and what is new each day are free of it, and on
 a subject's page they stand under it, behind a heading of their own (`outside`
-in remote/explore.json). A course named in `steps` is a step again.
+in remote/explore.json), the subject's courses first (`path-courses`). A course
+named in `steps` is a step again. The one a chapter's reader would want is named
+`beside` it instead (below): it leaves the chapter's line to the side, for who
+likes, and nothing waits for it.
 
 The first step of every path is of that last sort: the best of its subject,
 named by hand, since it is the one everybody reads whole (`path.freeSteps`).
@@ -1783,7 +1805,39 @@ it passes over, and a subject or a skill left out has the path the app makes
 of its themes. What the reader did is kept by step, never by place: chapters
 and steps can move without anybody losing theirs.
 
-`art` is the path's picture: a road made of its own thing, going up to its own
+`sign` is what a path goes by, and what each of its chapters may: a thing of its
+own, lit from above, never two in the same hand. It stands at the head of the
+chapter's page, on the card of its path (`path.signCards`), and small in the row
+of a chapter, grey until the chapter is done. A chapter without one goes by its
+path's. The picture is only light and dark, on nothing: the app gives it the
+chapter's colour, by day and by night, so one picture does for every path that
+has the chapter. To change one, put any picture of a thing lit from above, on a
+clear ground, in a folder, named after what it is the sign of
+(`economics+prices.png`, `skill.money.png`), and
+
+```
+python3 tool/paths/signs/make.py <folder>
+python3 tool/remote/bundle.py
+```
+
+It goes to the site under the name of its bytes, and the phones take it from
+there: no build. How the others are made is in `tool/paths/signs/README.md`.
+
+`walk` is what a chapter is walked by on the builds that can tell a step a
+screen at a time (Steps, below); `steps` stays for the ones before, which would
+leave out what they cannot tell. What is in `steps` and not in `walk` goes in Go
+deeper by itself. `beside` is the courses that go with the chapter, each after
+one of its steps, three at the most:
+
+```json
+{"id": "prices", "sign": "signs/economics-prices-e1b92593.webp",
+ "steps": ["start-economics", "pricing_tricks", "step:prices-first-number"],
+ "walk": ["step:prices-shop", "step:prices-anchor", "step:prices-print", "step:prices-goes"],
+ "beside": [{"course": "economics-price-tricks", "after": 2}]}
+```
+
+`art` is the path's picture, for `path.signCards` off and for a path without a
+sign: a road made of its own thing, going up to its own
 sun, with the chapters as stops on it (from the build that carries
 lib/paths/path_road.dart). To change one: draw it, or put any picture of 800
 by 1300 with the road in the same place, and
@@ -1869,7 +1923,8 @@ called by name from a chapter of `remote/paths.json`, `step:` before it.
 
 | `kind` | what the reader does | what it holds |
 |---|---|---|
-| `read` | turns three to seven pages: a line that says it, a figure, a quote, a drawing | `pages` |
+| `story` | goes through 2 to 40 screens, a notch each at the top: something to look at, a figure, what it means, a question and its answer, a card, what to keep | `screens` |
+| `read` | the same, written as three to seven pages: a line that says it, a figure, a quote, a drawing; `asks` are its questions, `points` what there is to keep | `pages`, `asks`, `points` |
 | `match` | joins each thing to what goes with it | `pairs` |
 | `order` | puts four to six things in their order | `items`, `from`, `to`, `why` |
 | `sort` | throws each card to its side | `sides`, `items` |
@@ -1878,6 +1933,50 @@ called by name from a chapter of `remote/paths.json`, `step:` before it.
 | `spot` | taps what gives away an advert, an email, a post, a headline, a letter | `look`, `from`, `head`, `lines`, `marks` |
 | `talk` | picks what to say, and reads what comes of it | `who`, `turns` |
 | `page` | whatever a page of ours has them do: any game that is none of the eight above | `page`, `count`, `minutes`, `says`, `sign`, `scored` |
+
+A screen of a `story` is whatever is on it, one thing to look at and the words
+under it. There are as many as the document says, in the order it says, and any
+of it can be changed, moved, added or taken away here:
+
+```json
+{"kind": "story", "title": {"en": "Tricks of the shop", "it": "I trucchi del negozio"},
+ "ask": "Why show a camera that nobody is meant to buy?",
+ "cards": ["economics-charm-prices-1", "economics-decoy-options-2"],
+ "screens": [
+   {"picture": "steps/shop-cameras-677dcc7c.webp", "title": "Tricks of the shop", "text": "Three cameras, three prices…"},
+   {"ask": {"question": "The same clothes cost $34 in one catalogue and $39 in the other.",
+            "then": "Which version sells more of them?",
+            "answers": ["The $34 one", "The $39 one", "Neither"], "right": 1}},
+   {"figure": "$39", "yes": "You saw it: the dearer one", "no": "The dearer one did", "text": "…", "source": "…"},
+   {"card": "economics-charm-prices-5"},
+   {"parts": [["$170 camera", "22%", 22, true], ["$240 camera", "57%", 57], ["$470 camera", "21%", 21]], "text": "…"},
+   {"quote": "…", "by": "…"},
+   {"points": ["Round the price up before you judge it: $4.99 is $5.", "…"]}]}
+```
+
+| on a screen | what it is |
+|---|---|
+| `picture` | a picture of light alone (`tool/paths/signs/`), which takes the chapter's colour, or any other with `"own": true`, in its own colours |
+| `art` | a drawing, as an SVG, in place of a picture |
+| `figure` | a number, as large as the page |
+| `title`, `text` | the headline, and one to four paragraphs |
+| `kicker` | the small line over it |
+| `quote`, `by` | somebody's words, and whose |
+| `parts` | how a whole divides: [what, what is said of it, of 100, whether it is the one] |
+| `points` | what there is to keep, up to five |
+| `card` | a card of the bank, whole, to turn: alone on its screen |
+| `ask` | a question, alone on its screen: `question`, `then` (what is asked, large), `answers`, `right`; with `why` it says why itself, without it the next screen does, opening on `yes` or `no` |
+| `coloured` | the screen in the chapter's colour, whole |
+| `source` | where it comes from |
+
+`asks`, beside `steps`, is what the chapters end on, by the chapter's id: from 3
+to 30 questions, each with its answers and `why`. The app takes as many as
+`path.questions` says and others each time it is done again; a chapter without
+any is asked from its cards.
+
+```json
+{"asks": {"prices": [{"question": "…", "answers": ["…", "…", "…"], "right": 1, "why": "…"}]}}
+```
 
 A step of each kind, whole, is in `remote/examples/steps-one-of-each.json`;
 how to write a good one, and how long each part may be, in
@@ -1902,7 +2001,8 @@ among everybody's, by the item's `id`: it is never given to another question.
 
 How many are open to everyone, whether a chapter's rows wear their signs, and
 the sizes of everything on these screens are switches and numbers of `app`:
-`path.freeActs`, `path.signs`, `path.roomy` and all of `act.*`, above.
+`path.freeActs`, `path.freeScreens`, `path.signs`, `path.roomy` and all of
+`step.*` and `act.*`, above.
 
 ## The look: any screen's colours, letters and gaps (`remote/style.json`)
 

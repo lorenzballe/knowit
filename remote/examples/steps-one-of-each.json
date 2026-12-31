@@ -85,27 +85,55 @@
     "economics-anchoring-6"
    ],
    "pages": [
-    {
-     "title": "The first number sticks",
-     "text": "Before you know what a thing is worth, somebody shows you a number. Every price after it is judged against that one.", "more": ["Think of a jacket in a shop window, €100 crossed out and €70 underneath. You haven’t touched the cloth or looked at the seams, and you already feel you are €30 ahead. The €100 did that. It told you nothing about the jacket, and yet it set the point from which you now measure everything else.", "This is called anchoring. When we don’t know what something is worth, we don’t start from nothing. We start from the nearest number and move away from it, and we usually stop too soon. Whoever writes that first number has a hand in where we end up."]
-    },
-    {
-     "figure": "$985m",
-     "title": "The price of honesty",
-     "text": "In 2012 J.C. Penney dropped its endless sales for steady, fair prices. Shoppers left. By spring the old sale tags were back.", "more": ["That is what $985 million looks like: the company’s loss in a single year. Most coupons and sale events had gone, and the prices were simply the prices. Sales fell by about a quarter, and by April 2013 the chief executive was out.", "It would be easy to say that shoppers were foolish. But take away the old price and you take away the thing they used to judge the new one. A fair price on its own looks like any other price. A crossed-out one tells you a story, and in the story you win."]
-    },
-    {
-     "title": "Experts fall for it too",
-     "text": "Estate agents walked through the same house. The higher the list price they were handed, the higher they valued it. Then most of them said they had ignored it.", "more": ["Students did the same exercise, and the number pulled them about as much. The difference came afterwards. The students admitted that the list price had swayed them. The agents, who value houses for a living, mostly did not.", "So feeling unmoved is no proof that you were. An anchor doesn’t feel like pressure. It feels like your own opinion, arrived at calmly."]
-    },
-    {
-     "title": "Knowing is not enough",
-     "text": "Being warned hardly helps. This does: before you look at the price again, find three reasons it might be wrong. Car dealers who did were pulled far less.", "more": ["The dealers and mechanics were looking at a used car with the seller’s price in hand. Asking them for reasons against that price made them do what an anchor quietly prevents: look for what doesn’t fit. The tyres, the mileage, the same car for less down the road.", "You can do it in half a minute, and it works better out loud. Say a different number, then defend it as if it were yours."]
-    },
-    {
-     "title": "So, at the next sale",
-     "text": "Ask what it cost last month. In the EU a shop that announces a discount must show its lowest price of the last 30 days. That is your first number.", "more": ["Take a jacket that sells for €80. The shop puts it up to €100 for two weeks, then cuts it to €70 and would love to write “30% off”. Under the EU rule it has to count from €80, and the discount is 12.5%. It is the same jacket at the same €70, and it is a good deal less exciting.", "Where no rule helps you, bring your own number. Decide what the thing is worth to you before you look at the tag. Then the first number in the room is yours."]
-    }
+    {"title": "The first number sticks", "text": "Before you know what a thing is worth, somebody shows you a number. Every price after it is judged against that one.", "more": ["Think of a jacket in a shop window, €100 crossed out and €70 underneath. You haven’t touched the cloth or looked at the seams, and you already feel you are €30 ahead. The €100 did that. It told you nothing about the jacket, and yet it set the point from which you now measure everything else.", "This is called anchoring. When we don’t know what something is worth, we don’t start from nothing. We start from the nearest number and move away from it, and we usually stop too soon. Whoever writes that first number has a hand in where we end up."]},
+    {"figure": "$985m", "title": "The price of honesty", "text": "In 2012 J.C. Penney dropped its endless sales for steady, fair prices. Shoppers left. By spring the old sale tags were back.", "more": ["That is what $985 million looks like: the company’s loss in a single year. Most coupons and sale events had gone, and the prices were simply the prices. Sales fell by about a quarter, and by April 2013 the chief executive was out.", "It would be easy to say that shoppers were foolish. But take away the old price and you take away the thing they used to judge the new one. A fair price on its own looks like any other price. A crossed-out one tells you a story, and in the story you win."]},
+    {"title": "Experts fall for it too", "text": "Estate agents walked through the same house. The higher the list price they were handed, the higher they valued it. Then most of them said they had ignored it.", "more": ["Students did the same exercise, and the number pulled them about as much. The difference came afterwards. The students admitted that the list price had swayed them. The agents, who value houses for a living, mostly did not.", "So feeling unmoved is no proof that you were. An anchor doesn’t feel like pressure. It feels like your own opinion, arrived at calmly."]},
+    {"title": "Knowing is not enough", "text": "Being warned hardly helps. This does: before you look at the price again, find three reasons it might be wrong. Car dealers who did were pulled far less.", "more": ["The dealers and mechanics were looking at a used car with the seller’s price in hand. Asking them for reasons against that price made them do what an anchor quietly prevents: look for what doesn’t fit. The tyres, the mileage, the same car for less down the road.", "You can do it in half a minute, and it works better out loud. Say a different number, then defend it as if it were yours."]},
+    {"title": "So, at the next sale", "text": "Ask what it cost last month. In the EU a shop that announces a discount must show its lowest price of the last 30 days. That is your first number.", "more": ["Take a jacket that sells for €80. The shop puts it up to €100 for two weeks, then cuts it to €70 and would love to write “30% off”. Under the EU rule it has to count from €80, and the discount is 12.5%. It is the same jacket at the same €70, and it is a good deal less exciting.", "Where no rule helps you, bring your own number. Decide what the thing is worth to you before you look at the tag. Then the first number in the room is yours."]}
+   ],
+   "asks": [
+    {"before": 2, "question": "In 2012 the American chain J.C. Penney dropped its endless sales for steady, fair prices.", "then": "What did shoppers do?", "answers": ["Bought about the same", "Left", "Bought more"], "right": 1},
+    {"before": 3, "question": "Estate agents walk through the same house. Each is handed a different list price.", "then": "Does it move what they say it’s worth?", "answers": ["No: they know houses", "Yes, and they admit it", "Yes, and most say they ignored it"], "right": 2}
+   ],
+   "points": [
+    "Decide what a thing is worth before you see the tag.",
+    "Find three reasons the price might be wrong.",
+    "Ask what it cost last month."
+   ]
+  },
+  "prices-anchor": {
+   "kind": "story",
+   "title": {
+    "en": "The first number wins",
+    "it": "Vince il primo numero",
+    "de": "Die erste Zahl gewinnt",
+    "es": "Gana el primer número",
+    "fr": "Le premier chiffre gagne",
+    "ja": "最初の数字が勝つ",
+    "ko": "첫 숫자가 이긴다",
+    "nl": "Het eerste getal wint",
+    "pl": "Pierwsza liczba wygrywa",
+    "pt": "O primeiro número ganha",
+    "ru": "Побеждает первое число",
+    "tr": "İlk sayı kazanır",
+    "zh": "第一个数字说了算"
+   },
+   "ask": "Why does the tag still show the old price?",
+   "cards": [
+    "economics-anchoring-2",
+    "economics-anchoring-6",
+    "economics-anchoring-7",
+    "economics-anchoring-9"
+   ],
+   "screens": [
+    {"title": "The first number wins", "text": "Before you know what a thing is worth, somebody shows you a number. From then on you judge every price against that one.", "picture": "steps/price-anchor-fcd27ce4.webp"},
+    {"ask": {"question": "A jacket in a window: €100 crossed out, €70 underneath. You haven’t touched it yet.", "then": "What does the €100 tell you about the jacket?", "answers": ["What it’s worth", "That it’s well made", "Nothing at all"], "right": 2, "why": "And yet you already feel €30 ahead. When we don’t know what something is worth, we start from the nearest number, move away from it, and stop too soon. It’s called anchoring."}},
+    {"ask": {"question": "In 2012 the American chain J.C. Penney gave up its endless sales for steady, fair prices.", "then": "What happened that year?", "answers": ["Sales rose by about a tenth", "Almost nothing changed", "Sales fell by about a quarter"], "right": 2}},
+    {"figure": "$985m", "yes": "You got it: shoppers left", "no": "Shoppers left", "text": "That was the loss in a single year. By April 2013 the chief executive was out, and the old sale tags came back. A fair price looks like any other price. A crossed-out one lets you win.", "source": "J.C. Penney, Form 10-K, fiscal 2012"},
+    {"ask": {"question": "Students and estate agents value the same house. Each is handed a list price first.", "then": "Who is pulled towards that number?", "answers": ["The students", "The agents", "Both, much the same"], "right": 2, "why": "The higher the list price, the higher they valued the house. Afterwards the students admitted it had swayed them. Most of the agents said they had ignored it.", "source": "Northcraft & Neale, OBHDP, 1987"}},
+    {"picture": "steps/chain-cut-6023ee30.webp", "title": "What does help: arguing back", "text": ["Being warned did little. But when car dealers and mechanics were given a seller’s price for a used car, those first asked to list reasons it might be wrong were pulled far less by it.", "It takes half a minute. The tyres, the mileage, the same car for less down the road."], "source": "Mussweiler, Strack & Pfeiffer, 2000"},
+    {"ask": {"question": "A jacket costs €80. The shop puts it up to €100 for two weeks, then sells it at €70.", "then": "In the EU, what discount may it announce?", "answers": ["30%", "12.5%", "Any it likes"], "right": 1, "why": "A price cut has to be counted from the lowest price of the last 30 days, and that was €80. The same jacket at the same €70, and a good deal less exciting.", "source": "EU Price Indication Directive, Article 6a"}},
+    {"points": ["Decide what it’s worth to you before you look at the tag.", "Find three reasons the price might be wrong.", "Ask what it cost last month, not what’s crossed out."]}
    ]
   },
   "prices-sale": {

@@ -36,49 +36,49 @@ import '../story.dart';
 import 'stage.dart';
 
 /// How tall a screen's picture stands at the most, in hundredths of what is
-/// between the notches and the button (`story.picture`): the words under it
+/// between the notches and the button (`step.picture`): the words under it
 /// begin at the same height from one screen to the next.
-const RemoteNumber kStoryPicture = RemoteNumber(
-  'story.picture',
+const RemoteNumber kStepPicture = RemoteNumber(
+  'step.picture',
   fallback: 58,
   min: 25,
   max: 75,
 );
 
 /// How large a screen's headline is, its lines, and what is asked
-/// (`story.title`, `story.text`, `story.ask`).
-const RemoteNumber kStoryTitle = RemoteNumber(
-  'story.title',
+/// (`step.title`, `step.text`, `step.ask`).
+const RemoteNumber kStepTitle = RemoteNumber(
+  'step.title',
   fallback: 34,
   min: 24,
   max: 46,
 );
-const RemoteNumber kStoryText = RemoteNumber(
-  'story.text',
+const RemoteNumber kStepText = RemoteNumber(
+  'step.text',
   fallback: 19,
   min: 15,
   max: 25,
 );
-const RemoteNumber kStoryAsk = RemoteNumber(
-  'story.ask',
+const RemoteNumber kStepAsk = RemoteNumber(
+  'step.ask',
   fallback: 32,
   min: 22,
   max: 44,
 );
 
 /// How long the answer given is looked at before the screen that tells comes,
-/// in milliseconds (`story.wait`).
-const RemoteNumber kStoryWait = RemoteNumber(
-  'story.wait',
+/// in milliseconds (`step.wait`).
+const RemoteNumber kStepWait = RemoteNumber(
+  'step.wait',
   fallback: 420,
   min: 0,
   max: 2000,
 );
 
 /// How long a screen takes to give way to the next, in milliseconds
-/// (`story.turn`).
-const RemoteNumber kStoryTurn = RemoteNumber(
-  'story.turn',
+/// (`step.turn`).
+const RemoteNumber kStepTurn = RemoteNumber(
+  'step.turn',
   fallback: 440,
   min: 0,
   max: 1200,
@@ -194,7 +194,7 @@ class _StoryPlayState extends State<StoryPlay> {
     }
     // The next one tells: it is looked at a moment, then that comes.
     HapticFeedback.lightImpact();
-    _telling = Timer(Duration(milliseconds: kStoryWait.value), () {
+    _telling = Timer(Duration(milliseconds: kStepWait.value), () {
       if (!mounted || _on != i) return;
       answer == ask.right
           ? HapticFeedback.mediumImpact()
@@ -229,9 +229,9 @@ class _StoryPlayState extends State<StoryPlay> {
           if (v.abs() > 220) _go(v < 0 ? 1 : -1);
         },
         child: AnimatedSwitcher(
-          duration: Duration(milliseconds: still ? 0 : kStoryTurn.value),
+          duration: Duration(milliseconds: still ? 0 : kStepTurn.value),
           reverseDuration: Duration(
-            milliseconds: still ? 0 : kStoryTurn.value * 2 ~/ 3,
+            milliseconds: still ? 0 : kStepTurn.value * 2 ~/ 3,
           ),
           layoutBuilder: (now, before) =>
               Stack(fit: StackFit.expand, children: [...before, ?now]),
@@ -446,8 +446,8 @@ class _Told extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final inks = _inks(context, stage, screen.coloured);
-    final double size = kStoryTitle.value.toDouble();
-    final double prose = kStoryText.value.toDouble();
+    final double size = kStepTitle.value.toDouble();
+    final double prose = kStepText.value.toDouble();
     final bool right = tells != null && tells!.said == tells!.ask.right;
     final String? title =
         (tells == null
@@ -578,7 +578,7 @@ class _Told extends StatelessWidget {
                 ? _Middle(child: said)
                 : SheetPage(
                     least: math.min(150, box.maxHeight * 0.3),
-                    most: box.maxHeight * kStoryPicture.value / 100,
+                    most: box.maxHeight * kStepPicture.value / 100,
                     head: shown,
                     body: said,
                     foot: const SizedBox.shrink(),
@@ -884,7 +884,7 @@ class _Ask extends StatelessWidget {
     final StoryAsk ask = screen.ask!;
     final Color ink = stage.look.ink;
     final bool open = said != null && ask.why != null;
-    final double most = kStoryAsk.value.toDouble();
+    final double most = kStepAsk.value.toDouble();
     final String question = [ask.question, ?ask.then].join('\n\n');
     // Told, the ones that are neither right nor pressed give their room to
     // the reason on a phone that has little.
@@ -1044,7 +1044,7 @@ class _More extends StatelessWidget {
                           child: ScaledText(
                             text: countsHeld(next),
                             min: 18,
-                            max: kStoryAsk.value * 1.12,
+                            max: kStepAsk.value * 1.12,
                             alignment: Alignment.topLeft,
                             even: true,
                             styleFor: (size) => AppText.display(
@@ -1135,7 +1135,7 @@ class _Why extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Color ink = stage.look.ink;
-    final double size = kStoryTitle.value.toDouble();
+    final double size = kStepTitle.value.toDouble();
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1184,7 +1184,7 @@ class _Why extends StatelessWidget {
           Text(
             countsHeld(ask.why!),
             style: AppText.reading(
-              size: kStoryText.value.toDouble(),
+              size: kStepText.value.toDouble(),
               height: 1.46,
               color: ink,
             ),

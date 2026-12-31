@@ -264,9 +264,22 @@
     },
     {"_": "Where a subject's path ends and what is free of it begins: today's three, the top list, the theme, the courses and the books, none of which the path asks for. On a subject's page only: on Explore for every subject the day's three takes its place.", "id": "outside", "block": "text", "replacedBy": {"all": "three"}, "kind": "headline", "chapter": true, "gap": 44, "text": {"en": "Outside the path", "it": "Fuori dal percorso", "de": "Abseits des Pfads", "es": "Fuera de la ruta", "fr": "Hors du parcours", "pt": "Fora do percurso", "nl": "Buiten het pad", "pl": "Poza ścieżką", "ru": "Вне маршрута", "tr": "Yolun dışında", "ja": "コースの外で", "ko": "길 밖에서", "zh": "路线之外"}, "line": {"en": "Something new every day. Take what you like, in any order.", "it": "Ogni giorno qualcosa di nuovo. Prendi quello che vuoi, in qualsiasi ordine.", "de": "Jeden Tag etwas Neues. Nimm, was dir gefällt, in beliebiger Reihenfolge.", "es": "Cada día algo nuevo. Elige lo que quieras, en cualquier orden.", "fr": "Du nouveau chaque jour. Prends ce qui te plaît, dans l’ordre que tu veux.", "pt": "Todos os dias algo novo. Escolhe o que quiseres, por qualquer ordem.", "nl": "Elke dag iets nieuws. Kies wat je wilt, in elke volgorde.", "pl": "Codziennie coś nowego. Wybierz, co chcesz, w dowolnej kolejności.", "ru": "Каждый день что-то новое. Бери что хочешь, в любом порядке.", "tr": "Her gün yeni bir şey. İstediğini, istediğin sırayla seç.", "ja": "毎日新しいものが届きます。好きなものを、好きな順番で。", "ko": "매일 새로운 것이 있어요. 원하는 것을 원하는 순서로.", "zh": "每天都有新内容。喜欢什么就看什么，顺序随意。"}},
     {
+      "_": "The courses of a subject, the first thing free of its path: whole, any time, in any order. On a subject's page only; on Explore for every subject the shelf further down (`learn`) has them all, and gives way to this one here.",
+      "id": "path-courses",
+      "block": "learn",
+      "replacedBy": {"all": "learn"},
+      "quiet": true,
+      "page": "learn",
+      "books": false,
+      "gap": 20,
+      "title": {"en": "Courses", "it": "Corsi", "de": "Kurse", "es": "Cursos", "fr": "Cours", "pt": "Cursos", "nl": "Cursussen", "pl": "Kursy", "ru": "Курсы", "tr": "Kurslar", "ja": "コース", "ko": "코스", "zh": "课程"},
+      "limit": 12
+    },
+    {
       "id": "three",
       "block": "three",
-      "gap": 6
+      "gap": 6,
+      "subjectGap": 24
     },
     {
       "id": "your-five",
@@ -2520,6 +2533,7 @@
     {
       "id": "learn",
       "block": "learn",
+      "replacedBy": {"subject": "learn"},
       "quiet": true,
       "page": "learn",
       "books": false,

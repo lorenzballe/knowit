@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "ee3147dca5a69a3d",
+ "hash": "52cca71253f1e27d",
  "app": {
   "gate": null,
   "flags": {
@@ -833,9 +833,38 @@ const String kEmbeddedRemote = r'''
     }
    },
    {
+    "_": "The courses of a subject, the first thing free of its path: whole, any time, in any order. On a subject's page only; on Explore for every subject the shelf further down (`learn`) has them all, and gives way to this one here.",
+    "id": "path-courses",
+    "block": "learn",
+    "replacedBy": {
+     "all": "learn"
+    },
+    "quiet": true,
+    "page": "learn",
+    "books": false,
+    "gap": 20,
+    "title": {
+     "en": "Courses",
+     "it": "Corsi",
+     "de": "Kurse",
+     "es": "Cursos",
+     "fr": "Cours",
+     "pt": "Cursos",
+     "nl": "Cursussen",
+     "pl": "Kursy",
+     "ru": "Курсы",
+     "tr": "Kurslar",
+     "ja": "コース",
+     "ko": "코스",
+     "zh": "课程"
+    },
+    "limit": 12
+   },
+   {
     "id": "three",
     "block": "three",
-    "gap": 6
+    "gap": 6,
+    "subjectGap": 24
    },
    {
     "id": "your-five",
@@ -3113,6 +3142,9 @@ const String kEmbeddedRemote = r'''
    {
     "id": "learn",
     "block": "learn",
+    "replacedBy": {
+     "subject": "learn"
+    },
     "quiet": true,
     "page": "learn",
     "books": false,
@@ -5539,6 +5571,12 @@ const String kEmbeddedRemote = r'''
        "tr": "Günlük hayatta sayılar",
        "zh": "每天遇到的数字"
       },
+      "beside": [
+       {
+        "course": "maths-read-numbers",
+        "after": 2
+       }
+      ],
       "steps": [
        {
         "id": "start-maths",
@@ -5751,6 +5789,12 @@ const String kEmbeddedRemote = r'''
        "zh": "读懂星光"
       },
       "shade": "#134bdc",
+      "beside": [
+       {
+        "course": "space-how-we-know",
+        "after": 1
+       }
+      ],
       "steps": [
        "stars_and_light",
        "black_holes"
@@ -5939,6 +5983,12 @@ const String kEmbeddedRemote = r'''
        "zh": "冷静地做决定"
       },
       "shade": "#7b43e3",
+      "beside": [
+       {
+        "course": "psychology-decide-better",
+        "after": 1
+       }
+      ],
       "steps": [
        "think_under_pressure",
        "change_your_mind",
@@ -6028,6 +6078,12 @@ const String kEmbeddedRemote = r'''
        "step:prices-print",
        "step:prices-goes"
       ],
+      "beside": [
+       {
+        "course": "economics-price-tricks",
+        "after": 2
+       }
+      ],
       "steps": [
        {
         "id": "start-economics",
@@ -6084,6 +6140,12 @@ const String kEmbeddedRemote = r'''
       },
       "sign": "signs/economics-money-c598c6ce.webp",
       "shade": "#ffd100",
+      "beside": [
+       {
+        "course": "economics-money-grows",
+        "after": 1
+       }
+      ],
       "steps": [
        "money_and_banks",
        "your_money_decisions"
@@ -6632,6 +6694,12 @@ const String kEmbeddedRemote = r'''
        "zh": "照顾好自己"
       },
       "shade": "#df174f",
+      "beside": [
+       {
+        "course": "body-sleep",
+        "after": 2
+       }
+      ],
       "steps": [
        "your_body_your_choices",
        "stress_and_the_body",
@@ -9119,6 +9187,12 @@ const String kEmbeddedRemote = r'''
        "tr": "Seçmeden önce",
        "zh": "选择之前"
       },
+      "beside": [
+       {
+        "course": "psychology-decide-better",
+        "after": 2
+       }
+      ],
       "steps": [
        {
         "id": "start-decisions",
@@ -9291,6 +9365,12 @@ const String kEmbeddedRemote = r'''
        "step:prices-print",
        "step:prices-goes"
       ],
+      "beside": [
+       {
+        "course": "economics-price-tricks",
+        "after": 2
+       }
+      ],
       "steps": [
        {
         "id": "start-economics",
@@ -9346,6 +9426,12 @@ const String kEmbeddedRemote = r'''
        "zh": "让你的钱更经花"
       },
       "sign": "signs/economics-money-c598c6ce.webp",
+      "beside": [
+       {
+        "course": "economics-money-grows",
+        "after": 1
+       }
+      ],
       "steps": [
        "life.money_and_time",
        "economics.your_money_decisions"
@@ -9412,6 +9498,12 @@ const String kEmbeddedRemote = r'''
        "tr": "Günlük hayatta sayılar",
        "zh": "每天遇到的数字"
       },
+      "beside": [
+       {
+        "course": "maths-read-numbers",
+        "after": 2
+       }
+      ],
       "steps": [
        {
         "id": "start-numbers",
@@ -10117,6 +10209,12 @@ const String kEmbeddedRemote = r'''
        "tr": "Gezegen ve evren",
        "zh": "地球与宇宙"
       },
+      "beside": [
+       {
+        "course": "space-how-we-know",
+        "after": 3
+       }
+      ],
       "steps": [
        "nature.climate",
        "nature.systems_thinking",
@@ -10259,6 +10357,12 @@ const String kEmbeddedRemote = r'''
        "tr": "Dinlen ve yeniden başla",
        "zh": "休息，再出发"
       },
+      "beside": [
+       {
+        "course": "body-sleep",
+        "after": 1
+       }
+      ],
       "steps": [
        "psychology.sleep_and_dreams",
        "human_body.stress_and_the_body",
@@ -20960,65 +21064,6 @@ const String kEmbeddedRemote = r'''
    }
   },
   "steps": {
-   "prices-tricks": {
-    "kind": "match",
-    "title": {
-     "en": "Tricks of the shop",
-     "it": "I trucchi del negozio",
-     "de": "Die Tricks der Läden",
-     "es": "Los trucos de la tienda",
-     "fr": "Les ruses des magasins",
-     "ja": "お店の仕掛け",
-     "ko": "가게의 속임수",
-     "nl": "De trucs van de winkel",
-     "pl": "Sztuczki sklepów",
-     "pt": "Os truques da loja",
-     "ru": "Уловки магазинов",
-     "tr": "Mağazanın hileleri",
-     "zh": "商店的把戏"
-    },
-    "ask": "Which trick is which?",
-    "cards": [
-     "economics-anchoring-7",
-     "economics-decoy-options-5",
-     "economics-charm-prices-5",
-     "economics-groceries-3",
-     "economics-bundles-1",
-     "economics-loyalty-traps-3"
-    ],
-    "pairs": [
-     [
-      "Anchor",
-      "The crossed-out price beside the new one",
-      "You judge the second number by the first, even when nobody ever paid it."
-     ],
-     [
-      "Decoy",
-      "A worse option that makes its neighbour shine",
-      "Next to a plainly bad deal, the other one looks like a reason."
-     ],
-     [
-      "Charm price",
-      "$4.99 where $5.00 would do",
-      "Shoppers feel that last cent as if it were about twenty."
-     ],
-     [
-      "Shrinkflation",
-      "Same price, smaller bar",
-      "Take a tenth off the bar at the same price and it costs 11% more."
-     ],
-     [
-      "Bundle",
-      "The phone inside the monthly contract",
-      "€45 a month for two years can hide €120 over buying the two apart."
-     ],
-     [
-      "Stamp card",
-      "Two coffees to go until the free one",
-      "The nearer the free cup, the faster people come back for the next."
-     ]
-    ]
-   },
    "prices-shop": {
     "kind": "story",
     "title": {
@@ -21548,117 +21593,6 @@ const String kEmbeddedRemote = r'''
      "Ask what it cost last month."
     ]
    },
-   "prices-sale": {
-    "kind": "spot",
-    "title": {
-     "en": "Read this ad",
-     "it": "Leggi questa pubblicità",
-     "de": "Lies diese Anzeige",
-     "es": "Lee este anuncio",
-     "fr": "Lis cette pub",
-     "ja": "この広告を読む",
-     "ko": "이 광고 읽기",
-     "nl": "Lees deze advertentie",
-     "pl": "Przeczytaj tę reklamę",
-     "pt": "Lê este anúncio",
-     "ru": "Прочитай эту рекламу",
-     "tr": "Bu reklamı oku",
-     "zh": "读读这则广告"
-    },
-    "ask": "What is this ad hoping you won’t notice?",
-    "cards": [
-     "economics-anchoring-6",
-     "economics-charm-prices-5",
-     "economics-fine-print-3",
-     "economics-bundles-1"
-    ],
-    "look": "ad",
-    "from": "The Sofa Room",
-    "head": "Everything must go!",
-    "lines": [
-     "Was €1,999. Now €599.99",
-     "Up to 5 cushions free with every sofa",
-     "Or take it home for only €29 a month*",
-     "*For 24 months. Delivery not included."
-    ],
-    "marks": [
-     [
-      "Was €1,999",
-      "Did anyone ever pay it? In the EU the shop has to show its lowest price of the last 30 days."
-     ],
-     [
-      "€599.99",
-      "The missing cent does its work: one cent more would feel like twenty."
-     ],
-     [
-      "Up to 5",
-      "“Up to” can mean almost nobody. Broadband ads could once quote a speed that one customer in ten got."
-     ],
-     [
-      "€29 a month",
-      "Times 24 it is €696, almost €100 over the price at the top."
-     ]
-    ]
-   },
-   "ps-mind-traps": {
-    "kind": "match",
-    "title": {
-     "en": "Which trap is this?",
-     "it": "Che trappola è?",
-     "de": "Welche Falle ist das?",
-     "es": "¿Qué trampa es?",
-     "fr": "C’est quel piège ?",
-     "ja": "これはどの罠？",
-     "ko": "이건 어떤 함정?",
-     "nl": "Welke valkuil is dit?",
-     "pl": "Co to za pułapka?",
-     "pt": "Que armadilha é esta?",
-     "ru": "Что это за ловушка?",
-     "tr": "Bu hangi tuzak?",
-     "zh": "这是哪种陷阱？"
-    },
-    "ask": "Which of these did you do this week?",
-    "cards": [
-     "psychology-spotlight",
-     "psychology-sunk-cost-9",
-     "psychology-conformity-3",
-     "psychology-confirmation-1",
-     "psychology-hindsight-2",
-     "psychology-4"
-    ],
-    "pairs": [
-     [
-      "Spotlight effect",
-      "Changing your shirt over a stain nobody saw",
-      "Good days count too. In one team’s studies, people in a flattering shirt also overrated how many had noticed."
-     ],
-     [
-      "Sunk cost",
-      "Sitting through a dull film because you paid for it",
-      "The ticket is paid whether you stay or go. In one US study, older people saw that more often than the young."
-     ],
-     [
-      "Conformity",
-      "Agreeing in the meeting, disagreeing in the lift",
-      "In one study most Princeton students were uneasy about heavy drinking. Each thought the typical student was fine with it."
-     ],
-     [
-      "Confirmation bias",
-      "Remembering the horoscope only when it was right",
-      "Shown paintings of sailors who prayed and lived, a man asked where the drowned were. Francis Bacon told it in 1620."
-     ],
-     [
-      "Hindsight bias",
-      "“I always knew those two would split up”",
-      "Experts are no better, by a review of 95 studies. Knowing the field mostly gives them more material for the story."
-     ],
-     [
-      "Illusion of explanatory depth",
-      "“How does a zip work? Easy. It… zips.”",
-      "Zips, toilets, bicycles: people think they know them well, until they have to write down how one works."
-     ]
-    ]
-   },
    "ps-mind-halo": {
     "kind": "read",
     "title": {
@@ -21738,118 +21672,6 @@ const String kEmbeddedRemote = r'''
      "One thing you like improves all the others.",
      "When profits fall, the same boss looks reckless.",
      "Ask what you noticed first. The rest may be the halo."
-    ]
-   },
-   "ps-mind-sure": {
-    "kind": "guess",
-    "title": {
-     "en": "Too sure of ourselves",
-     "it": "Troppo sicuri di noi",
-     "de": "Zu selbstsicher",
-     "es": "Exceso de confianza",
-     "fr": "Un peu trop sûrs de nous",
-     "ja": "自信がありすぎる",
-     "ko": "지나친 확신",
-     "nl": "Te zeker van onszelf",
-     "pl": "Zbyt pewni siebie",
-     "pt": "Confiança a mais",
-     "ru": "Слишком уверены в себе",
-     "tr": "Kendimizden fazla eminiz",
-     "zh": "我们太自信了"
-    },
-    "ask": "How much would you bet on your first guess?",
-    "cards": [
-     "psychology-reading-faces-2",
-     "psychology-overconfidence-2",
-     "psychology-false-memories-8"
-    ],
-    "items": [
-     {
-      "id": "ps-mind-sure-1",
-      "question": "Across 206 studies, how often did people correctly tell a lie from the truth?",
-      "value": 54,
-      "low": 40,
-      "high": 100,
-      "unit": "%",
-      "line": "A coin gets half. Police did little better than students. You remember the lies you caught, not the ones you missed."
-     },
-     {
-      "id": "ps-mind-sure-2",
-      "question": "In 35,000 household accounts, men traded shares more often than women. By how much?",
-      "value": 45,
-      "low": 0,
-      "high": 60,
-      "unit": "%",
-      "line": "It cost the men about 2.65 points of return a year, the women 1.72. Every trade bets that you know more than the other side."
-     },
-     {
-      "id": "ps-mind-sure-3",
-      "question": "Roughly how many in 100 keep a vivid memory of something they no longer believe happened?",
-      "value": 20,
-      "low": 0,
-      "high": 100,
-      "unit": "in 100",
-      "line": "Usually somebody, often family, had told them it never did. The belief went. The picture stayed."
-     }
-    ]
-   },
-   "catch-paper": {
-    "kind": "spot",
-    "title": {
-     "en": "What the paper left out",
-     "it": "Quello che il giornale non dice",
-     "de": "Was die Zeitung weglässt",
-     "es": "Lo que el periódico no dice",
-     "fr": "Ce que le journal ne dit pas",
-     "ja": "新聞が書かなかったこと",
-     "ko": "신문이 말하지 않은 것",
-     "nl": "Wat de krant weglaat",
-     "pl": "Czego gazeta nie mówi",
-     "pt": "O que o jornal não diz",
-     "ru": "О чём молчит газета",
-     "tr": "Gazetenin söylemedikleri",
-     "zh": "报纸没说的事"
-    },
-    "ask": "What did this reporter forget to ask?",
-    "cards": [
-     "thinking-s2",
-     "thinking-h4",
-     "thinking-b1",
-     "thinking-g1",
-     "thinking-f5"
-    ],
-    "look": "news",
-    "from": "The Wexmoor Echo",
-    "head": "A year without cars on Mill Street",
-    "lines": [
-     "The street closed to traffic last May.",
-     "Every shopkeeper on it says business is good.",
-     "Accidents have halved since the cars left.",
-     "The cameras at the entrance read number plates with 99% accuracy.",
-     "Eight in ten people who answered the council’s email want it to stay this way.",
-     "“I have yet to meet anyone who wants the cars back,” said the mayor."
-    ],
-    "marks": [
-     [
-      "Every shopkeeper",
-      "Every one who is left. Whoever had to close was not behind a counter when the reporter came round."
-     ],
-     [
-      "have halved",
-      "From how many? Two down to one is a half as well, and it sounds like so much more."
-     ],
-     [
-      "99% accuracy",
-      "Let 100,000 cars go by and about 1,000 plates are read wrong. Somebody gets a fine for each."
-     ],
-     [
-      "who answered",
-      "Whoever is fed up with the council stopped opening its emails long ago. They are the ones missing here."
-     ],
-     [
-      "yet to meet anyone",
-      "People know people like themselves. A mayor’s own circle is about the least random sample in town."
-     ]
     ]
    },
    "catch-average": {
@@ -21933,124 +21755,6 @@ const String kEmbeddedRemote = r'''
      "If the two are far apart, somebody at one end is pulling."
     ]
    },
-   "catch-worked": {
-    "kind": "sort",
-    "title": {
-     "en": "Did it really work?",
-     "it": "Ha funzionato davvero?",
-     "de": "Hat es wirklich gewirkt?",
-     "es": "¿Ha funcionado de verdad?",
-     "fr": "Ça a vraiment marché ?",
-     "ja": "本当に効いたの？",
-     "ko": "정말 효과가 있었을까?",
-     "nl": "Heeft het echt gewerkt?",
-     "pl": "Czy to naprawdę zadziałało?",
-     "pt": "Funcionou mesmo?",
-     "ru": "Это и правда помогло?",
-     "tr": "Gerçekten işe yaradı mı?",
-     "zh": "真的有效吗？"
-    },
-    "ask": "Did it help, or would things have got better anyway?",
-    "cards": [
-     "thinking-6",
-     "psychology-gratitude-3",
-     "thinking-z7",
-     "thinking-z20",
-     "psychology-breaking-them-10",
-     "psychology-cues-4"
-    ],
-    "sides": [
-     "It worked",
-     "Can’t tell"
-    ],
-    "items": [
-     [
-      "On the worst day of your cold you take a remedy, and the next morning you feel clearly better.",
-      1,
-      "People reach for a remedy when they feel worst, and after the worst day a better one usually comes by itself."
-     ],
-     [
-      "Some fundraisers were thanked in person. Their calls rose by half in a week, and nobody else’s did.",
-      0,
-      "The ones who got no thanks show what that week was like without it. Hearing that your work was noticed did the rest."
-     ],
-     [
-      "A city puts speed cameras at its worst blackspots, and a year later there are fewer crashes there.",
-      1,
-      "A blackspot is picked in its worst year, and the next is usually less bad. To know, you need some left without a camera."
-     ],
-     [
-      "Twelve subject lines went to 50 people each. The best was opened by 30%, against the usual 20%.",
-      1,
-      "On 50 sends, luck alone can carry an ordinary line to 30%. The best of twelve is also the luckiest of twelve."
-     ],
-     [
-      "In a trial, smokers offered money to stop were about three times as likely to have quit as the rest.",
-      0,
-      "14.7% against 5%, up to a year on. The others lived through the same months with no money at stake, so the months can’t be the reason."
-     ],
-     [
-      "Staff told to write down when they would get a flu jab had it a little more often than those just reminded.",
-      0,
-      "About 37% against 33%. Most would have gone anyway, and we only know because some got the reminder on its own."
-     ]
-    ]
-   },
-   "li-time-day": {
-    "kind": "guess",
-    "title": {
-     "en": "What fits in a day",
-     "it": "Quanto ci sta in un giorno",
-     "de": "Was in einen Tag passt",
-     "es": "Lo que cabe en un día",
-     "fr": "Ce qui tient dans une journée",
-     "ja": "一日にできること",
-     "ko": "하루에 할 수 있는 만큼",
-     "nl": "Wat er in een dag past",
-     "pl": "Ile mieści się w jednym dniu",
-     "pt": "O que cabe num dia",
-     "ru": "Сколько вмещает день",
-     "tr": "Bir güne ne sığar",
-     "zh": "一天能装下多少"
-    },
-    "ask": "How much of today did you decide yourself?",
-    "cards": [
-     "life-routines-1",
-     "life-deep-work-3",
-     "life-time-1"
-    ],
-    "items": [
-     {
-      "id": "li-time-day-1",
-      "question": "In one diary study, how much of what people did in a day was habit?",
-      "value": 43,
-      "low": 0,
-      "high": 100,
-      "unit": "%",
-      "line": "The same act in the same place, nearly every day, often with your mind elsewhere. You decided it long ago."
-     },
-     {
-      "id": "li-time-day-2",
-      "question": "How many hours a day did the best violin students give to their hardest practice, alone?",
-      "value": 4,
-      "low": 0,
-      "high": 12,
-      "step": 0.5,
-      "unit": "hours",
-      "line": "In sessions of an hour or so, with more naps than the rest. After that their focus seemed to run out, however keen they were."
-     },
-     {
-      "id": "li-time-day-3",
-      "question": "Students said their thesis would take 33.9 days, on average. How many did it take?",
-      "value": 55.5,
-      "low": 0,
-      "high": 150,
-      "step": 0.5,
-      "unit": "days",
-      "line": "Asked for the worst case, they had said 48.6. The truth came about a week after that."
-     }
-    ]
-   },
    "li-time-hours": {
     "kind": "read",
     "title": {
@@ -22130,174 +21834,6 @@ const String kEmbeddedRemote = r'''
      "Guard your hours the way you guard your money.",
      "Next month only looks empty.",
      "Would you do it tomorrow? That’s the answer for next month too."
-    ]
-   },
-   "li-time-minute": {
-    "kind": "talk",
-    "title": {
-     "en": "Got a minute?",
-     "it": "Hai un minuto?",
-     "de": "Hast du kurz Zeit?",
-     "es": "¿Tienes un minuto?",
-     "fr": "T’as une minute ?",
-     "ja": "ちょっといい？",
-     "ko": "잠깐 시간 돼?",
-     "nl": "Heb je even?",
-     "pl": "Masz chwilę?",
-     "pt": "Tens um minuto?",
-     "ru": "Есть минутка?",
-     "tr": "Bir dakikan var mı?",
-     "zh": "有空吗？"
-    },
-    "ask": "How long is a minute, when a colleague asks for one?",
-    "cards": [
-     "life-deep-work-1",
-     "life-deep-focus-1",
-     "life-priorities-1",
-     "life-saying-no-3",
-     "life-rest-3"
-    ],
-    "who": "A colleague at your desk",
-    "turns": [
-     {
-      "says": "Got a minute? It’s only a quick thing.",
-      "replies": [
-       [
-        "Sure, go ahead.",
-        0,
-        "You nod along. Half your head is still in the report you left open, and they have to explain it twice."
-       ],
-       [
-        "Let me write down where I was.",
-        1,
-        "One line on a sticky note and the report lets go of you. They get your whole head for five minutes."
-       ],
-       [
-        "Not now, I’m in the middle of something.",
-        0,
-        "They go away. You spend the next ten minutes wondering what it was about."
-       ]
-      ]
-     },
-     {
-      "says": "And could you check my slides? It’s urgent, I need them by noon.",
-      "replies": [
-       [
-        "What if I do it at two?",
-        1,
-        "They think about it. Nothing happens at two. Noon was only when they had hoped to stop worrying."
-       ],
-       [
-        "Urgent? Send them over.",
-        0,
-        "The slides get your morning. The report, which matters more, gets whatever is left of the day."
-       ],
-       [
-        "Sorry, I have my own deadlines.",
-        0,
-        "True. Now you are both racing a clock, and nobody has asked who set it."
-       ]
-      ]
-     },
-     {
-      "says": "You’re so good at this. Can I always come to you?",
-      "replies": [
-       [
-        "Of course, come whenever you like.",
-        0,
-        "They do, and they tell the others. Soon you help everybody all day and do your own work in the evening."
-       ],
-       [
-        "Better ask somebody else.",
-        0,
-        "They will. Next month you need a favour, and you can see them remembering."
-       ],
-       [
-        "Yes. Bring them all at three.",
-        1,
-        "At three they turn up with four questions. Two have answered themselves since lunch."
-       ]
-      ]
-     },
-     {
-      "says": "If I get stuck tonight I’ll send you a message, OK?",
-      "replies": [
-       [
-        "Fine, I’ll keep an eye out.",
-        0,
-        "No message comes. You look for it eleven times, once in the middle of the film."
-       ],
-       [
-        "Send it. I’ll read it at nine.",
-        1,
-        "It arrives at ten at night and waits. Your evening never hears about it."
-       ],
-       [
-        "Only if it’s really, really important.",
-        0,
-        "Everything is important at eleven at night. The phone spends the evening face up beside your plate."
-       ]
-      ]
-     }
-    ]
-   },
-   "cr-bias-nets": {
-    "kind": "match",
-    "title": {
-     "en": "Traps to set for yourself",
-     "it": "Trappole per la tua testa",
-     "de": "Fallen, die du dir selbst stellst",
-     "es": "Trampas para tu propia cabeza",
-     "fr": "Des pièges pour ta propre tête",
-     "ja": "自分にしかける罠",
-     "ko": "나에게 놓는 덫",
-     "nl": "Valstrikken voor jezelf",
-     "pl": "Pułapki na własną głowę",
-     "pt": "Armadilhas para a tua cabeça",
-     "ru": "Ловушки для собственной головы",
-     "tr": "Kendine kurduğun tuzaklar",
-     "zh": "给自己设的陷阱"
-    },
-    "ask": "How do you catch your own mistake before anyone else does?",
-    "cards": [
-     "music-classical-2",
-     "science-control-groups-2",
-     "life-inversion-1",
-     "life-risk-taking-3",
-     "science-relativity-9",
-     "medicine-getting-a-second-opinion-1"
-    ],
-    "pairs": [
-     [
-      "Blind test",
-      "Trying twelve violins in goggles that hide them",
-      "Six of ten soloists chose a new one to take on tour. They told old Italians from new ones no better than chance."
-     ],
-     [
-      "Control group",
-      "Leaving half the patients, drawn by lot, on the old pill",
-      "Set against patients of years gone by, new treatments won 79% of the time. In a fair draw they won about 20%."
-     ],
-     [
-      "Pre-mortem",
-      "“It’s March and the wedding was a disaster. Why?”",
-      "Speaking as if it has already happened makes people about 30% better at finding the right reasons."
-     ],
-     [
-      "Outside view",
-      "Asking how long everyone else’s kitchen took",
-      "About 81% of nearly 3,000 new business owners gave themselves 7 in 10 or better. Similar firms got much lower odds from them."
-     ],
-     [
-      "Planted fake",
-      "Slipping a made-up invoice in, to see who notices",
-      "In 2010 physicists wrote up their first gravitational wave. Then a sealed envelope was opened: a colleague had put it there."
-     ],
-     [
-      "Second opinion",
-      "Taking the scan to another hospital",
-      "At one US clinic, only about one first diagnosis in eight came back unchanged. They were hard cases, sent for a reason."
-     ]
     ]
    },
    "cr-bias-opposite": {
@@ -22381,191 +21917,6 @@ const String kEmbeddedRemote = r'''
      "Ask: would I believe it if it said the opposite?"
     ]
    },
-   "cr-bias-wrong": {
-    "kind": "talk",
-    "title": {
-     "en": "When you’re the one who’s wrong",
-     "it": "Quando a sbagliare sei tu",
-     "de": "Wenn du falschliegst",
-     "es": "Cuando te equivocas tú",
-     "fr": "Quand c’est toi qui te trompes",
-     "ja": "まちがっていたのが自分なら",
-     "ko": "틀린 사람이 나일 때",
-     "nl": "Als jij het mis hebt",
-     "pl": "Kiedy to ty się mylisz",
-     "pt": "Quando és tu que te enganas",
-     "ru": "Когда ошибаешься ты",
-     "tr": "Yanılan sen olunca",
-     "zh": "当错的人是你"
-    },
-    "ask": "You told forty people, and it wasn’t true. What now?",
-    "cards": [
-     "psychology-backfire-1",
-     "psychology-backfire-2",
-     "psychology-being-wrong-2",
-     "psychology-updating-beliefs-2"
-    ],
-    "who": "Your sister, on the phone",
-    "turns": [
-     {
-      "says": "That thing you sent round about the bakery closing? There were never any rats.",
-      "replies": [
-       [
-        "Well, there could have been.",
-        0,
-        "She says nothing. You hear yourself defending rats you have never seen."
-       ],
-       [
-        "Who told you?",
-        1,
-        "The baker did, over the counter, on her last day. You had it from somebody who had it from somebody."
-       ],
-       [
-        "Everybody was saying so.",
-        0,
-        "Everybody had it from you, she says, and reads you the time on your message."
-       ]
-      ]
-     },
-     {
-      "says": "So, no rats. Can we let it go now?",
-      "replies": [
-       [
-        "Sure. No rats.",
-        0,
-        "You mean it. On Sunday somebody says “bakery”, and rats are still the first thing in your head."
-       ],
-       [
-        "I still wouldn’t have bought my bread there.",
-        0,
-        "Of course not. The rats have gone and the smell has stayed."
-       ],
-       [
-        "Then why did she close?",
-        1,
-        "The rent had doubled. Now the story has a real ending, and the rats have nowhere left to live."
-       ]
-      ]
-     },
-     {
-      "says": "And the forty people you sent it to?",
-      "replies": [
-       [
-        "I’ll write: I said rats. No rats. It was the rent.",
-        1,
-        "Nobody has to wonder which part was wrong. By evening people are cross about rents instead."
-       ],
-       [
-        "I’ll take the message down.",
-        0,
-        "It goes. The rats stay with everybody who read it on Tuesday."
-       ],
-       [
-        "I’ll say that not everything in it was quite exact.",
-        0,
-        "Which part? Nobody asks, and everybody keeps the rats."
-       ]
-      ]
-     },
-     {
-      "says": "And the new bus that nobody was going to take? Half full this morning.",
-      "replies": [
-       [
-        "Give it time. It will empty.",
-        0,
-        "Experts say that too when a forecast fails. They are never wrong, only early."
-       ],
-       [
-        "Half full? Then I’m less sure than I was.",
-        1,
-        "One notch down, and another in spring if it fills up. Good forecasters change their minds often, and a little."
-       ],
-       [
-        "Fine, I’m always wrong about everything.",
-        0,
-        "She sighs. From one end to the other in a second. By Friday you will have swung all the way back."
-       ]
-      ]
-     }
-    ]
-   },
-   "de-before-nerve": {
-    "kind": "side",
-    "title": {
-     "en": "Bold or careful?",
-     "it": "Audacia o prudenza?",
-     "de": "Mut oder Vorsicht?",
-     "es": "¿Audacia o prudencia?",
-     "fr": "Audace ou prudence ?",
-     "ja": "大胆に？ それとも慎重に？",
-     "ko": "과감하게? 신중하게?",
-     "nl": "Lef of voorzichtigheid?",
-     "pl": "Odwaga czy ostrożność?",
-     "pt": "Ousadia ou prudência?",
-     "ru": "Смелость или осторожность?",
-     "tr": "Cesaret mi, temkin mi?",
-     "zh": "大胆还是谨慎？"
-    },
-    "ask": "How sure should you be before you jump?",
-    "cards": [
-     "psychology-overconfidence-3",
-     "psychology-expectations-2",
-     "psychology-sunk-cost-5"
-    ],
-    "items": [
-     {
-      "id": "de-before-nerve-1",
-      "question": "It pays to be a little too sure of yourself.",
-      "ask": "What would it cost you to try and fail?",
-      "sides": [
-       {
-        "label": "Agree",
-        "title": "Luck needs something to land on",
-        "text": "The realist never asks for the promotion, enters the contest or opens the shop. In models of competition, when the prize is big and trying is cheap, whoever overrates their chances wins more often than whoever gets them right."
-       },
-       {
-        "label": "Disagree",
-        "title": "Some things you can’t try twice",
-        "text": "Many new businesses close within a few years and take the founder’s savings with them. Boldness pays while losing is cheap. With your health, with debt, on the road, it never is, and nobody hands you another go."
-       }
-      ]
-     },
-     {
-      "id": "de-before-nerve-2",
-      "question": "Expect little and you’ll be happier.",
-      "ask": "Which do you enjoy more, the holiday or looking forward to it?",
-      "sides": [
-       {
-        "label": "Agree",
-        "title": "Low hopes, nice surprises",
-        "text": "Disappointment is the gap between what you hoped for and what you got. What lifts your mood most is things going better than expected. One study, half joking, put the Danes’ famous contentment down to not hoping for much."
-       },
-       {
-        "label": "Disagree",
-        "title": "Looking forward is part of the trip",
-        "text": "People get more happiness out of a holiday before it than after it. Hope for nothing and you throw that away. Those who honestly expect things to go well also put in more effort, and more often they do go well."
-       }
-      ]
-     },
-     {
-      "id": "de-before-nerve-3",
-      "question": "What you’ve already put in is a reason to carry on.",
-      "ask": "Would you start it today, knowing what you know now?",
-      "sides": [
-       {
-        "label": "Agree",
-        "title": "The past knows something",
-        "text": "Somebody believed in this enough to pay for it, and they may have known things you don’t. A name for finishing what you start is worth having next time. And when money is short, stopping now can leave you with nothing at all."
-       },
-       {
-        "label": "Disagree",
-        "title": "The money is gone either way",
-        "text": "A good name, a useful hint, a thin budget: all of that is about tomorrow, so count it there. The money itself adds nothing. In one survey 33 of 61 people chose the ski weekend they expected to enjoy less, because it had cost more."
-       }
-      ]
-     }
-    ]
-   },
    "de-before-stuck": {
     "kind": "read",
     "title": {
@@ -22647,157 +21998,6 @@ const String kEmbeddedRemote = r'''
      "Write two columns, and leave them open for days."
     ]
    },
-   "de-before-gut": {
-    "kind": "sort",
-    "title": {
-     "en": "Can you trust your gut?",
-     "it": "Ti fidi dell’istinto?",
-     "de": "Auf den Bauch hören?",
-     "es": "¿Te fías de tu instinto?",
-     "fr": "Faut-il suivre son instinct ?",
-     "ja": "直感を信じていい？",
-     "ko": "직감을 믿어도 될까?",
-     "nl": "Op je gevoel afgaan?",
-     "pl": "Zaufać przeczuciu?",
-     "pt": "Confias no teu instinto?",
-     "ru": "Верить ли чутью?",
-     "tr": "İçgüdüne güvenir misin?",
-     "zh": "直觉靠得住吗？"
-    },
-    "ask": "When is a hunch worth listening to?",
-    "cards": [
-     "economics-opportunity-cost-2",
-     "psychology-gut-feelings-2",
-     "psychology-gut-feelings-1",
-     "medicine-symptoms-10",
-     "art-my-kid-could-do-that-1",
-     "thinking-h7"
-    ],
-    "sides": [
-     "Trust your gut",
-     "Check first"
-    ],
-    "items": [
-     [
-      "There’s petrol 4 cents a litre cheaper, twenty minutes away. It feels worth the drive.",
-      1,
-      "On 50 litres you save €2. For forty minutes at the wheel that is €3 an hour, before the petrol you burn."
-     ],
-     [
-      "Two foreign cities, and you have only ever heard of one. That one feels bigger.",
-      0,
-      "Big cities get talked about. Every German student put San Diego above San Antonio. Of the Americans, who knew both names, about 62% did."
-     ],
-     [
-      "In the exam, something tells you to leave your first answer alone.",
-      1,
-      "About half of all changes go from wrong to right, and a quarter the other way. The right answer you crossed out is the one you remember."
-     ],
-     [
-      "The family doctor can’t say why, but something about this child is wrong.",
-      0,
-      "In one Belgian study that feeling was about 25 times as common with seriously ill children, give or take a lot. Worried parents often set it off."
-     ],
-     [
-      "Two abstract paintings, one of them by a child. You can’t say why, but you prefer the other.",
-      0,
-      "With the names hidden, people preferred the artist’s about two times in three, over a child’s or an animal’s. They may be sensing a plan in the marks."
-     ],
-     [
-      "Five steps, each of them 90% sure to go right. It feels like a safe plan.",
-      1,
-      "All five go right 59% of the time. The other two times in five, at least one of those safe steps gives way."
-     ]
-    ]
-   },
-   "ta-ask-table": {
-    "kind": "talk",
-    "title": {
-     "en": "The stranger at your table",
-     "it": "Lo sconosciuto al tuo tavolo",
-     "de": "Der Fremde an deinem Tisch",
-     "es": "El desconocido de tu mesa",
-     "fr": "L’inconnu à ta table",
-     "ja": "隣の席の知らない人",
-     "ko": "옆자리의 낯선 사람",
-     "nl": "De onbekende aan je tafel",
-     "pl": "Nieznajomy przy stole",
-     "pt": "O desconhecido da tua mesa",
-     "ru": "Незнакомец за столом",
-     "tr": "Masandaki yabancı",
-     "zh": "邻座的陌生人"
-    },
-    "ask": "How do you get a stranger to tell you something good?",
-    "cards": [
-     "life-questions-to-others-1",
-     "life-conversation-1",
-     "life-listening-1",
-     "life-conversation-4"
-    ],
-    "who": "A stranger at a wedding",
-    "turns": [
-     {
-      "says": "I hardly know anyone here. I taught the bride to swim, that’s all.",
-      "replies": [
-       [
-        "Oh, nice. I’m with the groom, we share an office.",
-        0,
-        "“Oh, nice,” they say. You have each put a card on the table, and nobody has picked one up."
-       ],
-       [
-        "And what do you do the rest of the time?",
-        0,
-        "“Insurance.” You both look at the bread. The swimming was the good bit, and it has gone."
-       ],
-       [
-        "To swim? How old was she?",
-        1,
-        "“Thirty-one.” They turn their chair towards you. A question about what somebody just said is proof that you heard it."
-       ]
-      ]
-     },
-     {
-      "says": "Why did she want to learn at thirty-one? Well.",
-      "replies": [
-       [
-        "Say nothing. Wait.",
-        1,
-        "One. Two. Three. “Her father had a boat. Every summer he asked her out on it.” They weren’t stuck. They were wondering whether to tell you."
-       ],
-       [
-        "For the honeymoon, I bet!",
-        0,
-        "They laugh and say probably. It wasn’t that, and now you’ll never hear what it was."
-       ],
-       [
-        "Sorry, I’m being nosy.",
-        0,
-        "“Not at all,” they say, and ask how you find the fish. They had only been thinking."
-       ]
-      ]
-     },
-     {
-      "says": "Anyway. Lovely place for a wedding, isn’t it?",
-      "replies": [
-       [
-        "Beautiful. And have you tried the salmon yet?",
-        0,
-        "You do the salmon, then the weather, then the parking. By the coffee you have both run out."
-       ],
-       [
-        "Who taught you something you still use?",
-        1,
-        "“Ha. Nobody asks that.” They think, then talk until the cake. Deep questions turn out less awkward than people expect."
-       ],
-       [
-        "Shall I introduce you to a few people?",
-        0,
-        "Kind of you. They shake six hands, forget six names and come back to the same chair."
-       ]
-      ]
-     }
-    ]
-   },
    "ta-ask-close": {
     "kind": "read",
     "title": {
@@ -22875,127 +22075,6 @@ const String kEmbeddedRemote = r'''
      "With people you love, you stop asking and guess.",
      "A wrong guess feels just like a right one.",
      "Say your guess out loud. Then ask."
-    ]
-   },
-   "ta-ask-echo": {
-    "kind": "sort",
-    "title": {
-     "en": "An answer or an echo?",
-     "it": "Risposta o eco?",
-     "de": "Antwort oder Echo?",
-     "es": "¿Respuesta o eco?",
-     "fr": "Réponse ou écho ?",
-     "ja": "答えか、こだまか",
-     "ko": "대답일까, 메아리일까?",
-     "nl": "Antwoord of echo?",
-     "pl": "Odpowiedź czy echo?",
-     "pt": "Resposta ou eco?",
-     "ru": "Ответ или эхо?",
-     "tr": "Cevap mı, yankı mı?",
-     "zh": "是回答，还是回声？"
-    },
-    "ask": "Will this question get you an answer, or your own words back?",
-    "cards": [
-     "language-questions-that-lead-1",
-     "language-loaded-words-3",
-     "life-questions-to-others-2",
-     "language-questions-that-lead-2",
-     "language-loaded-words-2",
-     "medicine-questions-to-ask-1"
-    ],
-    "sides": [
-     "An answer",
-     "An echo"
-    ],
-    "items": [
-     [
-      "“Is there something else you wanted to ask me?”",
-      0,
-      "When family doctors said this, about 78% fewer worries went unspoken. “Anything else?” hardly helped. It sounds as if it’s waiting for a no."
-     ],
-     [
-      "“How fast were the cars going when they smashed?”",
-      1,
-      "One verb does it. After the same film, people put cars that smashed at 40.8 mph, and cars that contacted each other at 31.8."
-     ],
-     [
-      "“What’s wrong with it?”, to somebody selling an old bike.",
-      0,
-      "It takes a fault for granted, so hiding one means telling a lie. “There’s nothing wrong with it, is there?” gets far fewer honest answers."
-     ],
-     [
-      "“Did Gandhi die before or after he was 140?”",
-      1,
-      "Nobody believed the 140. They still guessed 67, on average. People who were asked about the age of 9 guessed 50."
-     ],
-     [
-      "“Do we spend too little on welfare?”",
-      1,
-      "In the 1980s about a fifth of Americans said yes. Asked about “assistance to the poor”, about two-thirds did. It was the same money."
-     ],
-     [
-      "“What are my options?”, to your doctor.",
-      0,
-      "In an Australian trial patients asked this, then the good and harm of each, then how likely. Doctors explained more and let them in on the choice."
-     ]
-    ]
-   },
-   "pe-how-mail": {
-    "kind": "spot",
-    "title": {
-     "en": "What a kind email",
-     "it": "Che mail gentile",
-     "de": "So eine nette Mail",
-     "es": "¡Qué correo tan amable!",
-     "fr": "Quel gentil mail",
-     "ja": "やけに親切なメール",
-     "ko": "유난히 친절한 메일",
-     "nl": "Wat een aardige mail",
-     "pl": "Jaki miły mail",
-     "pt": "Que mail tão simpático",
-     "ru": "Какое милое письмо",
-     "tr": "Ne kadar nazik bir e-posta",
-     "zh": "好贴心的邮件"
-    },
-    "ask": "What is such a kind email after?",
-    "cards": [
-     "psychology-reciprocity-4",
-     "pop_culture-manufactured-fame-1",
-     "psychology-authority-3",
-     "economics-free-is-not-free-1",
-     "economics-subscriptions-8"
-    ],
-    "look": "mail",
-    "from": "Nora, Fernwell Tea",
-    "head": "A little something from me",
-    "lines": [
-     "Hello! I’ve put a tin of our evening tea aside, just for you.",
-     "200,000 people follow us by now, and Dr Hale has a cup every night.",
-     "The first month is free, and after that it just renews by itself.",
-     "Where shall I send it? It fits through any letterbox.",
-     "Warmly, Nora"
-    ],
-    "marks": [
-     [
-      "just for you",
-      "One mint with the bill raised a waiter’s tips about 3%. A second, offered as if specially for that table, made it about 23%."
-     ],
-     [
-      "200,000 people",
-      "Followers are sold by the thousand, some with real people’s names and photos. While you look at them you forget the tea."
-     ],
-     [
-      "Dr Hale",
-      "Doctor of what? In a street experiment people obeyed a stranger in a guard’s uniform, though he had no power there."
-     ],
-     [
-      "first month is free",
-      "A good truffle cost 15 cents, a plain chocolate 1. Most took the truffle. A cent off both, and most took the free one."
-     ],
-     [
-      "renews by itself",
-      "Staying takes no effort, leaving does. One newspaper kept far more readers this way at first, though 24% fewer signed up."
-     ]
     ]
    },
    "pe-how-crowd": {
@@ -23079,173 +22158,6 @@ const String kEmbeddedRemote = r'''
      "Cover the word “bestseller”, and look again."
     ]
    },
-   "pe-how-pushes": {
-    "kind": "match",
-    "title": {
-     "en": "Six gentle pushes",
-     "it": "Sei spintarelle",
-     "de": "Sechs sanfte Schubser",
-     "es": "Seis empujoncitos",
-     "fr": "Six petits coups de pouce",
-     "ja": "そっと背中を押す手口",
-     "ko": "슬쩍 떠미는 여섯 가지 방법",
-     "nl": "Zes zachte duwtjes",
-     "pl": "Sześć lekkich szturchnięć",
-     "pt": "Seis empurrõezinhos",
-     "ru": "Шесть мягких подталкиваний",
-     "tr": "Altı küçük dürtme",
-     "zh": "悄悄推你一把的六招"
-    },
-    "ask": "How do you move somebody without a single argument?",
-    "cards": [
-     "pop_culture-tabloids-1",
-     "life-curiosity-3",
-     "economics-decoy-options-8",
-     "economics-anchoring-5",
-     "psychology-streaks-10",
-     "psychology-empathy-1"
-    ],
-    "pairs": [
-     [
-      "Default",
-      "The insurance box that comes ticked already",
-      "Tabloid snoopers got into famous people’s voicemail with the code the network had set. Many owners had never changed it."
-     ],
-     [
-      "Curiosity gap",
-      "“You’ll never guess what was in the box”",
-      "Left beside trick pens, people clicked more of them when the shock was uncertain than when it was sure to come."
-     ],
-     [
-      "Phantom",
-      "The nicest room on the list, sold out",
-      "Nobody can have it and it still sets the standard. You drift towards whatever is left that looks most like it."
-     ],
-     [
-      "Low anchor",
-      "“Pay at least €25 this month”",
-      "Shown a minimum, people repaid less than those who were shown none. They had started counting from the floor."
-     ],
-     [
-      "Head start",
-      "A new stamp card with two boxes filled in",
-      "At one car wash, 34% finished that card. With a blank one that needed just as many more stamps, 19% did."
-     ],
-     [
-      "One face",
-      "An appeal with a girl on it, and her name",
-      "Add the figures for all the other children and people give less. Beside millions, she becomes a drop in the sea."
-     ]
-    ]
-   },
-   "pp-feel-cheese": {
-    "kind": "talk",
-    "title": {
-     "en": "Who ate the cheese?",
-     "it": "Chi ha mangiato il formaggio?",
-     "de": "Wer hat den Käse gegessen?",
-     "es": "¿Quién se ha comido el queso?",
-     "fr": "Qui a mangé le fromage ?",
-     "ja": "チーズを食べたのは誰？",
-     "ko": "치즈 누가 먹었어?",
-     "nl": "Wie heeft de kaas opgegeten?",
-     "pl": "Kto zjadł ser?",
-     "pt": "Quem comeu o queijo?",
-     "ru": "Кто съел сыр?",
-     "tr": "Peyniri kim yedi?",
-     "zh": "谁把奶酪吃了？"
-    },
-    "ask": "What do you say to somebody who says they’re fine?",
-    "cards": [
-     "psychology-reading-faces-1",
-     "life-apologies-1",
-     "life-apologies-2",
-     "psychology-anger-2"
-    ],
-    "who": "Your flatmate, by the fridge",
-    "turns": [
-     {
-      "says": "Me? No, no. I’m fine.",
-      "replies": [
-       [
-        "You’re angry, it’s all over your face.",
-        0,
-        "They hadn’t decided yet. Now they have. Angry people scowl only about three times in ten, and people reading a label scowl too."
-       ],
-       [
-        "Fine, or fine except for the cheese?",
-        1,
-        "A long breath. “The cheese,” they say. You put it as a question, so they could answer it."
-       ],
-       [
-        "Great! Good night, then.",
-        0,
-        "At midnight a cupboard shuts a good deal louder than a cupboard has to."
-       ]
-      ]
-     },
-     {
-      "says": "It was for Saturday. My mother carried it all the way from home.",
-      "replies": [
-       [
-        "I ate it. It was yours and I knew it.",
-        1,
-        "Their shoulders come down a little. Of all the parts of an apology, people say this one counts most: it was me."
-       ],
-       [
-        "I’m really sorry that you’re so upset.",
-        0,
-        "They look at you. You are sorry about their mood. Nobody has mentioned the cheese."
-       ],
-       [
-        "Please, please say that you forgive me?",
-        0,
-        "Now they have two jobs, being angry and making you feel better. People rate this part of an apology last."
-       ]
-      ]
-     },
-     {
-      "says": "So what happens now?",
-      "replies": [
-       [
-        "I’ll send you the money for it right away.",
-        0,
-        "Their phone pings: €6.50. The cheese has been paid for. The evening hasn’t."
-       ],
-       [
-        "It won’t happen again, I promise you.",
-        0,
-        "They nod. They heard that in March, about the yoghurt."
-       ],
-       [
-        "On Saturday I’ll go and get another.",
-        1,
-        "“That’s two buses,” they say. It is. Words are free, so an apology that costs you a morning is easier to believe."
-       ]
-      ]
-     },
-     {
-      "says": "And while I’m cross, I’m writing to the landlord. The boiler, the stairs, everything.",
-      "replies": [
-       [
-        "Go on, tell them all of it!",
-        0,
-        "It goes off at 23:40, all of it. Angry people see less danger than there is, and the lease is up in March."
-       ],
-       [
-        "Write it now, send it tomorrow.",
-        1,
-        "Two pages go into the drafts. Anger makes a risky thing look safe. By breakfast it’s four lines, and polite."
-       ],
-       [
-        "Calm down, it’s only a boiler.",
-        0,
-        "“It is not only a boiler.” It never is, once somebody has told you to calm down."
-       ]
-      ]
-     }
-    ]
-   },
    "pp-feel-tears": {
     "kind": "read",
     "title": {
@@ -23325,120 +22237,6 @@ const String kEmbeddedRemote = r'''
      "Tears don’t drain anything. They send a message.",
      "A cry helps more when somebody comforts you.",
      "Put the phone away, sit down, and stay."
-    ]
-   },
-   "pp-feel-names": {
-    "kind": "match",
-    "title": {
-     "en": "Name that feeling",
-     "it": "Dai un nome a quello che senti",
-     "de": "Wie heißt dieses Gefühl?",
-     "es": "Ponle nombre a lo que sientes",
-     "fr": "Mets un nom dessus",
-     "ja": "この気持ちの名前は？",
-     "ko": "이 감정의 이름은?",
-     "nl": "Hoe heet dat gevoel?",
-     "pl": "Nazwij to uczucie",
-     "pt": "Dá nome ao que sentes",
-     "ru": "Как называется это чувство?",
-     "tr": "Bu duygunun adı ne?",
-     "zh": "这种感觉叫什么？"
-    },
-    "ask": "What do you call what you feel at three in the morning?",
-    "cards": [
-     "psychology-procrastination-1",
-     "psychology-joy-2",
-     "philosophy-stoic-tools-3",
-     "pop_culture-nostalgia-2",
-     "pop_culture-fear-of-missing-out-2",
-     "psychology-goals-that-work-1"
-    ],
-    "pairs": [
-     [
-      "Procrastination",
-      "A spotless kitchen, the week the tax form is due",
-      "What you’re dodging is the feeling, more than the form. Cleaning brings relief at once, and next week’s you pays for it."
-     ],
-     [
-      "Craving",
-      "Still eating the crisps after they’ve stopped being nice",
-      "Wanting and enjoying run on different wiring. Rats without dopamine won’t go to the food, and still lick their lips at sugar."
-     ],
-     [
-      "Worry",
-      "3 am, and tomorrow’s meeting has gone wrong four times",
-      "Anxious people wrote theirs down for ten days. About 91% never came true, and many of the others went better than feared."
-     ],
-     [
-      "Nostalgia",
-      "The rainy cycling trip that gets better every year",
-      "Riders in California liked their trip least while they were on it. Later the tired legs had dropped out of the story."
-     ],
-     [
-      "FOMO",
-      "Everybody but you seems to be out tonight",
-      "Most people think the others go to more parties. You measure yourself against the most sociable person you can think of."
-     ],
-     [
-      "Daydream",
-      "Choosing curtains for a flat you haven’t asked about",
-      "Students with the rosiest pictures of their dream job sent fewer applications. Part of them felt halfway there."
-     ]
-    ]
-   },
-   "fc-back-head": {
-    "kind": "guess",
-    "title": {
-     "en": "Where is your mind?",
-     "it": "Dove hai la testa?",
-     "de": "Wo hast du nur deinen Kopf?",
-     "es": "¿Dónde tienes la cabeza?",
-     "fr": "Où as-tu la tête ?",
-     "ja": "心ここにあらず",
-     "ko": "지금 딴생각 중?",
-     "nl": "Waar zit je met je hoofd?",
-     "pl": "Gdzie masz głowę?",
-     "pt": "Onde tens a cabeça?",
-     "ru": "Где витают твои мысли?",
-     "tr": "Aklın nerede?",
-     "zh": "你的心思在哪儿？"
-    },
-    "ask": "Where was your head a minute ago?",
-    "cards": [
-     "philosophy-living-in-the-present-1",
-     "human_body-senses-fooled-2",
-     "psychology-multitasking-2"
-    ],
-    "items": [
-     {
-      "id": "fc-back-head-1",
-      "question": "Phones pinged people at random moments. How often was their mind somewhere else?",
-      "value": 46.9,
-      "low": 0,
-      "high": 80,
-      "step": 0.1,
-      "unit": "%",
-      "line": "It happened whatever they were doing. They were less happy while drifting, and even a pleasant daydream didn’t beat staying put."
-     },
-     {
-      "id": "fc-back-head-2",
-      "question": "What share of staff at one US hospital had felt their phone or pager buzz when it hadn’t?",
-      "value": 68,
-      "low": 0,
-      "high": 100,
-      "unit": "%",
-      "line": "A brain that is waiting for a call isn’t fussy. The brush of a shirt will do."
-     },
-     {
-      "id": "fc-back-head-3",
-      "question": "You do two one-hour jobs in turns of ten minutes. When is the first one finished?",
-      "value": 110,
-      "low": 0,
-      "high": 300,
-      "step": 5,
-      "unit": "minutes",
-      "line": "And that’s with no time lost in switching. One after the other, the first is ready at 60 and the second still at 120."
-     }
     ]
    },
    "fc-back-seconds": {
@@ -23522,178 +22320,6 @@ const String kEmbeddedRemote = r'''
      "Finish the line. Then look at the phone."
     ]
    },
-   "fc-back-sharp": {
-    "kind": "sort",
-    "title": {
-     "en": "Does it help you focus?",
-     "it": "Ti aiuta a concentrarti?",
-     "de": "Hilft das beim Konzentrieren?",
-     "es": "¿Te ayuda a concentrarte?",
-     "fr": "Ça aide à se concentrer ?",
-     "ja": "集中の味方、それとも敵？",
-     "ko": "집중에 도움이 될까?",
-     "nl": "Goed voor je concentratie?",
-     "pl": "Pomaga się skupić?",
-     "pt": "Ajuda à concentração?",
-     "ru": "Помогает сосредоточиться?",
-     "tr": "Odaklanmana yardım eder mi?",
-     "zh": "能帮你专心吗？"
-    },
-    "ask": "What sharpens you, and what only feels as if it does?",
-    "cards": [
-     "psychology-distraction-7",
-     "psychology-naps-2",
-     "sport-rituals-3",
-     "psychology-distraction-6",
-     "life-boredom-2",
-     "sport-choking-1"
-    ],
-    "sides": [
-     "Helps focus",
-     "Hurts focus"
-    ],
-    "items": [
-     [
-      "You ring a friend from the motorway, hands-free, both hands on the wheel.",
-      1,
-      "In a simulator, drivers on a call missed their exit far more often than those chatting to a passenger. A passenger sees the lorry too."
-     ],
-     [
-      "You’re sleepy, so you drink a coffee and lie down for fifteen minutes.",
-      0,
-      "Caffeine takes about 20 minutes to act, so it turns up as you wake. Sleepy drivers given both drifted less than with either one alone."
-     ],
-     [
-      "You bounce the ball the same number of times before every serve.",
-      0,
-      "A routine sets the tempo and points you at the task. It turns into superstition the day you think the bounces win the point."
-     ],
-     [
-      "You answer emails while you listen, as you’ve done for years.",
-      1,
-      "In one study those who did two things at once most often were worse at juggling tasks, and rated themselves higher. One thing at a time bored them."
-     ],
-     [
-      "You pick something far too hard for you, to stay on your toes.",
-      1,
-      "Far too hard bores you as surely as far too easy. Either way your attention can’t get a grip on it."
-     ],
-     [
-      "You’ve played golf for years, and you think of something else while you putt.",
-      0,
-      "Experienced golfers did better with a second task to distract them, and worse when told to watch their stroke. For beginners it was the reverse."
-     ]
-    ]
-   },
-   "le-work-print": {
-    "kind": "talk",
-    "title": {
-     "en": "It goes to print at noon",
-     "it": "A mezzogiorno si stampa",
-     "de": "Um zwölf geht’s in den Druck",
-     "es": "A mediodía va a imprenta",
-     "fr": "On imprime à midi",
-     "ja": "正午に印刷所へ",
-     "ko": "정오에 인쇄 들어갑니다",
-     "nl": "Om twaalf uur naar de drukker",
-     "pl": "O dwunastej do druku",
-     "pt": "Ao meio-dia vai para a gráfica",
-     "ru": "В полдень в печать",
-     "tr": "Öğlen baskıya giriyor",
-     "zh": "中午就要付印"
-    },
-    "ask": "You’ve seen a mistake. Do you say so in front of everybody?",
-    "cards": [
-     "psychology-authority-2",
-     "life-learning-from-mistakes-3",
-     "life-feedback-1",
-     "life-asking-for-more-2",
-     "psychology-rewards-2"
-    ],
-    "who": "Your boss, at the meeting",
-    "turns": [
-     {
-      "says": "So, open day on Saturday the 14th. The leaflets go to print at noon. Everybody happy?",
-      "replies": [
-       [
-        "Say nothing. Somebody must have checked.",
-        0,
-        "Everyone round the table is thinking the same. In 31 of 37 airline accidents blamed partly on the crew, a slip had gone unchallenged."
-       ],
-       [
-        "The 14th is a Friday.",
-        1,
-        "Somebody checks. A chair scrapes. “Stop the printer!” Five words, and the thing was on the table while it could still be put right."
-       ],
-       [
-        "Maybe we could look at the date again, at some point?",
-        0,
-        "“Sure, later,” says your boss. Later is ten past twelve. You did speak up, and nobody noticed that it was urgent."
-       ]
-      ]
-     },
-     {
-      "says": "A Friday! Who on earth wrote that?",
-      "replies": [
-       [
-        "Leo did.",
-        0,
-        "Leo goes red. From today Leo’s mistakes will be extremely well hidden."
-       ],
-       [
-        "Never mind, it’s sorted now.",
-        0,
-        "Kind to Leo. In May it’s the phone number that is wrong, on nine thousand leaflets."
-       ],
-       [
-        "What let it through?",
-        1,
-        "“Nobody checks the dates,” says Leo. Now somebody will. In one study the best hospital teams had more errors on record: they owned up."
-       ]
-      ]
-     },
-     {
-      "says": "And what do I say to Leo? I like him, but he’s careless.",
-      "replies": [
-       [
-        "Say: hold every date up against a calendar.",
-        1,
-        "“Is that all?” says Leo. He can start this afternoon, and nobody had to discuss what sort of person he is."
-       ],
-       [
-        "Tell him that he’s careless, then.",
-        0,
-        "He chews on that for a week. Across 131 studies feedback made things worse over a third of the time, mostly when it was about the person."
-       ],
-       [
-        "Tell him he’s great, he needs it at the moment.",
-        0,
-        "He floats home. On Thursday he sends off another date, and it’s wrong too."
-       ]
-      ]
-     },
-     {
-      "says": "Fine. I need two volunteers for the open day. I’ll email everyone.",
-      "replies": [
-       [
-        "Good idea, that way nobody feels pushed.",
-        0,
-        "Nobody does. On Friday there are eleven opened emails and no volunteers."
-       ],
-       [
-        "Go and ask two of them yourself.",
-        1,
-        "Two yeses before lunch. In one study asking in person worked about 34 times as well as email. The askers had expected no such thing."
-       ],
-       [
-        "Offer them €20 for the day.",
-        0,
-        "“Twenty?” says Leo. As a favour it was worth a Saturday. As a wage it’s worth twenty euros."
-       ]
-      ]
-     }
-    ]
-   },
    "le-work-day": {
     "kind": "read",
     "title": {
@@ -23772,142 +22398,6 @@ const String kEmbeddedRemote = r'''
      "A small step forward makes the day.",
      "Cut off a piece you can finish by lunch.",
      "Ask one colleague what got further today."
-    ]
-   },
-   "le-work-lead": {
-    "kind": "side",
-    "title": {
-     "en": "If the team were yours",
-     "it": "Se la squadra fosse tua",
-     "de": "Wenn das dein Team wäre",
-     "es": "Si el equipo fuera tuyo",
-     "fr": "Et si tu dirigeais l’équipe ?",
-     "ja": "チームをまかされたら",
-     "ko": "내가 팀장이라면",
-     "nl": "Als het jouw team was",
-     "pl": "Gdyby to był twój zespół",
-     "pt": "Se a equipa fosse tua",
-     "ru": "Представь: команда твоя",
-     "tr": "Ekibi sen yönetsen",
-     "zh": "如果团队归你管"
-    },
-    "ask": "If the team were yours for a week, what would you change?",
-    "cards": [
-     "psychology-goals-that-work-3",
-     "life-trust-3",
-     "life-the-why-behind-3"
-    ],
-    "items": [
-     {
-      "id": "le-work-lead-1",
-      "question": "Everybody at work should have a number to hit.",
-      "ask": "Could you hit your number and still do the job badly?",
-      "sides": [
-       {
-        "label": "Agree",
-        "title": "“Do your best” gets you comfortable",
-        "text": "In hundreds of studies a hard, exact goal beat “do your best”, for loggers, typists and scientists alike. A number shows you where to look and how you’re doing. If people cheat on it, find a better number."
-       },
-       {
-        "label": "Disagree",
-        "title": "You’ll get your number",
-        "text": "And you’ll pay for it with the job. Staff at Wells Fargo, pushed to sell more accounts per customer, opened millions that nobody had asked for. In experiments, people who had just missed a goal were quicker to stretch the truth."
-       }
-      ]
-     },
-     {
-      "id": "le-work-lead-2",
-      "question": "Trust a new colleague completely, from the first day.",
-      "ask": "What could one bad surprise cost you?",
-      "sides": [
-       {
-        "label": "Agree",
-        "title": "Most people pay it back",
-        "text": "In experiments about four strangers in five gave back money they could have kept, far more than people guessed. Distrust slows every job down and brings on the very coldness it expects. If one lets you down, you know who to watch."
-       },
-       {
-        "label": "Disagree",
-        "title": "One in five is a lot of passwords",
-        "text": "With small change it doesn’t matter. With the list of clients it can finish you. Hand over small things first, and more as they’re looked after. That is trust as well, and it gives the newcomer a fair way to earn the rest."
-       }
-      ]
-     },
-     {
-      "id": "le-work-lead-3",
-      "question": "If nobody can explain a rule, scrap it.",
-      "ask": "Could you put it back tomorrow, if you had to?",
-      "sides": [
-       {
-        "label": "Agree",
-        "title": "Take it away and see what breaks",
-        "text": "Tracing where every rule came from can cost more than the rule does. Forms, approvals and meetings pile up because nobody dares to touch them. When you can put it back, taking it away is the quickest test. Often nothing breaks."
-       },
-       {
-        "label": "Disagree",
-        "title": "Somebody built that fence",
-        "text": "Chesterton said it in 1929: if you can’t see why a fence stands across a road, go and find out first. Rules often guard against rare things. A safety check is a waste of time for years, until the one day it was written for."
-       }
-      ]
-     }
-    ]
-   },
-   "sc-home-culprits": {
-    "kind": "match",
-    "title": {
-     "en": "Who did it?",
-     "it": "Chi è stato?",
-     "de": "Wer war’s?",
-     "es": "¿Quién ha sido?",
-     "fr": "Qui a fait le coup ?",
-     "ja": "犯人はだれ？",
-     "ko": "범인은 누구?",
-     "nl": "Wie heeft het gedaan?",
-     "pl": "Kto to zrobił?",
-     "pt": "Quem foi?",
-     "ru": "Кто это сделал?",
-     "tr": "Suçlu kim?",
-     "zh": "是谁干的？"
-    },
-    "ask": "A ring round the yolk, a fire in the rags. Who is behind them?",
-    "cards": [
-     "science-cooking-reactions-8",
-     "science-rust-5",
-     "science-cooking-reactions-5",
-     "science-mixing-cleaners-4",
-     "science-fire-3",
-     "science-cooking-reactions-4"
-    ],
-    "pairs": [
-     [
-      "Vitamin C",
-      "A cut apple that stays pale for a while",
-      "It turns the browning back, and is used up doing it. When it runs out, the apple goes brown at full speed."
-     ],
-     [
-      "Zinc",
-      "A scratched bucket that still won’t rust",
-      "In wet air it corrodes in the steel’s place. Tin does the reverse: a scratched can rusts faster than one with no coat."
-     ],
-     [
-      "Sulphur",
-      "The grey-green ring round a hard-boiled yolk",
-      "Long heating drives it out of the white as a gas, which meets iron in the yolk. Cold water draws the gas outwards."
-     ],
-     [
-      "Chlorine",
-      "The fumes when bleach meets a limescale cleaner",
-      "The acid in the cleaner makes bleach give it off. It then forms acid of its own, in the damp of your eyes and lungs."
-     ],
-     [
-      "Linseed oil",
-      "A heap of rags that catches fire by itself",
-      "It dries by reacting with oxygen, and that makes heat. In a heap the heat builds up, and it often lights hours later."
-     ],
-     [
-      "Magnesium",
-      "Green beans gone khaki under lemon juice",
-      "It sits at the centre of the green pigment, until acid knocks it out. So dress them at the last moment."
-     ]
     ]
    },
    "sc-home-less": {
@@ -23989,113 +22479,6 @@ const String kEmbeddedRemote = r'''
      "Two cleaners together can do less than one.",
      "Alcohol kills bacteria best at about 70%.",
      "Don’t boil the sponge. Buy a new one."
-    ]
-   },
-   "sc-home-energy": {
-    "kind": "guess",
-    "title": {
-     "en": "Full of energy",
-     "it": "Pieno di energia",
-     "de": "Voller Energie",
-     "es": "Lleno de energía",
-     "fr": "Plein d’énergie",
-     "ja": "エネルギー満点",
-     "ko": "에너지 가득",
-     "nl": "Vol energie",
-     "pl": "Pełne energii",
-     "pt": "Cheio de energia",
-     "ru": "Заряд энергии",
-     "tr": "Enerji dolu",
-     "zh": "能量满满"
-    },
-    "ask": "A biscuit, a litre of petrol, a chocolate bar. How much is in there?",
-    "cards": [
-     "science-energy-3",
-     "science-energy-2",
-     "science-energy-1"
-    ],
-    "items": [
-     {
-      "id": "sc-home-energy-1",
-      "question": "You weigh 70 kg. How many metres do you have to climb to burn off a 300 kJ biscuit?",
-      "value": 110,
-      "low": 0,
-      "high": 300,
-      "unit": "metres",
-      "line": "Some 35 storeys, for one biscuit. Muscles turn only about a quarter of it into climbing, and the rest leaves you as heat."
-     },
-     {
-      "id": "sc-home-energy-2",
-      "question": "How long must a fit cyclist pedal, at 100 watts, to match a litre of petrol?",
-      "value": 100,
-      "low": 0,
-      "high": 150,
-      "unit": "hours",
-      "line": "Twelve and a half working days in the saddle, for what a car drinks without noticing. A litre holds about 10 kWh."
-     },
-     {
-      "id": "sc-home-energy-3",
-      "question": "Gram for gram, how many times the energy of TNT is there in milk chocolate?",
-      "value": 5,
-      "low": 0,
-      "high": 20,
-      "unit": "times",
-      "line": "TNT carries its own oxygen and lets go in millionths of a second. Chocolate needs air, a body and a whole day."
-     }
-    ]
-   },
-   "ma-day-sums": {
-    "kind": "guess",
-    "title": {
-     "en": "It doesn’t add up",
-     "it": "I conti non tornano",
-     "de": "Das geht nicht auf",
-     "es": "No salen las cuentas",
-     "fr": "Le compte n’y est pas",
-     "ja": "計算が合わない",
-     "ko": "계산이 안 맞아",
-     "nl": "Dat klopt niet",
-     "pl": "Coś się nie zgadza",
-     "pt": "As contas não batem certo",
-     "ru": "Что-то не сходится",
-     "tr": "Hesap tutmuyor",
-     "zh": "账对不上"
-    },
-    "ask": "Two mowers, two discounts, one late bus. What do they come to?",
-    "cards": [
-     "maths-logarithms-6",
-     "music-noise-and-health-3",
-     "maths-percentages-4",
-     "maths-paradoxes-7"
-    ],
-    "items": [
-     {
-      "id": "ma-day-sums-1",
-      "question": "A lawnmower makes 90 decibels. A second one, just like it, starts up beside it. And now?",
-      "value": 93,
-      "low": 50,
-      "high": 200,
-      "unit": "decibels",
-      "line": "Twice the sound energy, and about the smallest step people notice outdoors. To sound twice as loud takes some ten mowers."
-     },
-     {
-      "id": "ma-day-sums-2",
-      "question": "A coat is 40% off, with an extra 25% off at the till. How much is off in all?",
-      "value": 55,
-      "low": 40,
-      "high": 80,
-      "unit": "%",
-      "line": "The till takes its quarter off what is left, and a quarter of 60 is 15. The 65 you get by adding them up was never on offer."
-     },
-     {
-      "id": "ma-day-sums-3",
-      "question": "Buses turn up at random, every 10 minutes on average. How long is your average wait?",
-      "value": 10,
-      "low": 0,
-      "high": 30,
-      "unit": "minutes",
-      "line": "You are likelier to walk up during a long gap than a short one. Only buses that keep perfect time would halve it."
-     }
     ]
    },
    "ma-day-roughly": {
@@ -24180,116 +22563,6 @@ const String kEmbeddedRemote = r'''
      "Say a number before you look it up. Half or double will do."
     ]
    },
-   "ma-day-paper": {
-    "kind": "spot",
-    "title": {
-     "en": "It’s in the paper",
-     "it": "L’ho letto sul giornale",
-     "de": "Stand in der Zeitung",
-     "es": "Salió en el periódico",
-     "fr": "C’était dans le journal",
-     "ja": "新聞に書いてあった",
-     "ko": "신문에서 봤어",
-     "nl": "Het stond in de krant",
-     "pl": "Tak pisali w gazecie",
-     "pt": "Vinha no jornal",
-     "ru": "В газете написали",
-     "tr": "Gazetede yazıyordu",
-     "zh": "报纸上说的"
-    },
-    "ask": "How many of these numbers say what you think they say?",
-    "cards": [
-     "thinking-f3",
-     "thinking-z36",
-     "science-risk-in-numbers-3",
-     "thinking-h12",
-     "maths-polls-7"
-    ],
-    "look": "news",
-    "from": "The Market Street Post",
-    "head": "The new mayor, one year on",
-    "lines": [
-     "Burglaries have fallen 8% since she took over.",
-     "Her new stadium created 400 jobs.",
-     "The library lent 73,000 books, about 200 a day.",
-     "The river flooded in 2019, which happens once in a hundred years.",
-     "Most crashes still happen close to home, so short trips are riskier.",
-     "In our poll of 1,000 people, her support jumped 9 points among the under-25s."
-    ],
-    "marks": [
-     [
-      "fallen 8%",
-      "If they fell 12% everywhere else, that is nothing to boast about. Before you clap, ask about the next town."
-     ],
-     [
-      "created 400 jobs",
-      "Some would have come anyway, and some only moved from across town. What is left over is the news, and it isn’t here."
-     ],
-     [
-      "once in a hundred years",
-      "It sounds like 99 quiet years to come. But the odds are the same every year, and over 30 of them they come to about 26%."
-     ],
-     [
-      "short trips are riskier",
-      "Most driving is close to home, so most crashes are too. Divide by the kilometres driven there, then compare."
-     ],
-     [
-      "jumped 9 points",
-      "About 100 of the 1,000 are that young. With so few, ten points either way can be pure noise."
-     ]
-    ]
-   },
-   "sp-home-overhead": {
-    "kind": "order",
-    "title": {
-     "en": "Right above you",
-     "it": "Sopra la tua testa",
-     "de": "Direkt über dir",
-     "es": "Justo encima de ti",
-     "fr": "Juste au-dessus de toi",
-     "ja": "頭の真上",
-     "ko": "바로 머리 위",
-     "nl": "Recht boven je hoofd",
-     "pl": "Prosto nad głową",
-     "pt": "Mesmo por cima de ti",
-     "ru": "Прямо над головой",
-     "tr": "Tam tepende",
-     "zh": "就在你头顶"
-    },
-    "ask": "Go straight up. What do you pass first?",
-    "cards": [
-     "maths-compounding-7",
-     "space-satellites-1",
-     "science-relativity-x1",
-     "space-3",
-     "space-asteroid-risk-2"
-    ],
-    "from": "Farthest up",
-    "to": "Closest to you",
-    "items": [
-     [
-      "The Moon",
-      "384,000 km"
-     ],
-     [
-      "The satellites TV dishes point at",
-      "35,786 km"
-     ],
-     [
-      "The satellites behind the map on your phone",
-      "20,200 km"
-     ],
-     [
-      "The line where space is said to begin",
-      "100 km"
-     ],
-     [
-      "Where a space rock blew up over Russia",
-      "about 30 km"
-     ]
-    ],
-    "why": "A TV dish can’t turn to follow anything, so its satellite has to hang still. That works at one height only, where a lap takes exactly a day."
-   },
    "sp-home-dust": {
     "kind": "read",
     "title": {
@@ -24373,116 +22646,6 @@ const String kEmbeddedRemote = r'''
      "Look along the edge of the light, not at a full Moon."
     ]
    },
-   "sp-home-universe": {
-    "kind": "match",
-    "title": {
-     "en": "The universe at home",
-     "it": "L’universo in casa",
-     "de": "Das All zu Hause",
-     "es": "El universo en casa",
-     "fr": "L’univers à la maison",
-     "ja": "身近な宇宙",
-     "ko": "내 곁의 우주",
-     "nl": "Het heelal in huis",
-     "pl": "Kosmos w domu",
-     "pt": "O universo em casa",
-     "ru": "Космос у тебя дома",
-     "tr": "Evindeki evren",
-     "zh": "身边的宇宙"
-    },
-    "ask": "What do your blood, your star sign and the ground have to do with space?",
-    "cards": [
-     "space-star-death-1",
-     "space-astrology-or-astronomy-1",
-     "space-looking-back-in-time-1",
-     "space-looking-back-in-time-2",
-     "space-tides-4",
-     "space-colours-of-stars-2"
-    ],
-    "pairs": [
-     [
-      "Your blood",
-      "Iron, much of it from white dwarfs that blew up",
-      "Each one that goes makes about half a Sun’s mass of it. A dying giant keeps its iron core, and throws out only a little."
-     ],
-     [
-      "Your star sign",
-      "About four weeks out of date by now",
-      "Earth wobbles like a slowing top, about a day every 72 years. Born on 1 April, you are an Aries with the Sun in Pisces."
-     ],
-     [
-      "A friend’s face",
-      "Reaches you about a tenth of a second late",
-      "Light does a metre in about 3 billionths of a second. The rest is your eye and brain, putting the face together."
-     ],
-     [
-      "The Pole Star",
-      "You see it as it was some 430 years ago",
-      "Sirius is about 8.6 years behind, the Moon 1.3 seconds. One look up takes in many moments at once."
-     ],
-     [
-      "The ground",
-      "Rises and settles again twice a day",
-      "The Moon pulls on rock as it does on water. At CERN it stretched a 27 km ring by about a millimetre."
-     ],
-     [
-      "Star photos",
-      "Orange, yellow and blue, where you saw white",
-      "Most starlight is too faint for the part of your eye that does colour. Arcturus is bright enough to show its orange."
-     ]
-    ]
-   },
-   "te-wins-older": {
-    "kind": "order",
-    "title": {
-     "en": "Ahead of their time",
-     "it": "In anticipo sui tempi",
-     "de": "Ihrer Zeit voraus",
-     "es": "Adelantados a su tiempo",
-     "fr": "En avance sur leur temps",
-     "ja": "時代を先取り",
-     "ko": "시대를 앞선 것들",
-     "nl": "Hun tijd vooruit",
-     "pl": "Wyprzedziły epokę",
-     "pt": "À frente do seu tempo",
-     "ru": "Опередили своё время",
-     "tr": "Zamanının ötesinde",
-     "zh": "走在时代前面"
-    },
-    "ask": "Which is older, the touchscreen or the web address?",
-    "cards": [
-     "technology-chips-1",
-     "space-spinoffs-1",
-     "technology-mainframes-4",
-     "technology-touch-1",
-     "technology-dns-2"
-    ],
-    "from": "Oldest",
-    "to": "Newest",
-    "items": [
-     [
-      "The way crystals for chips are grown",
-      "1916"
-     ],
-     [
-      "The coating on non-stick pans",
-      "1938"
-     ],
-     [
-      "The first computer to do a firm’s paperwork",
-      "1951"
-     ],
-     [
-      "A screen you work with a finger",
-      "1965"
-     ],
-     [
-      "The names behind web addresses",
-      "1983"
-     ]
-    ],
-    "why": "Jan Czochralski dipped his pen into molten tin instead of ink, and drew out a thread of metal that was one single crystal. The silicon inside most chips is still pulled that way."
-   },
    "te-wins-cheap": {
     "kind": "read",
     "title": {
@@ -24565,120 +22728,6 @@ const String kEmbeddedRemote = r'''
      "A clever thing wins when it gets cheap.",
      "A little less every year ends up as a lot.",
      "Ask what you’d use without it."
-    ]
-   },
-   "te-wins-made": {
-    "kind": "match",
-    "title": {
-     "en": "How they made it",
-     "it": "Come ce l’hanno fatta",
-     "de": "So haben sie’s geschafft",
-     "es": "Cómo lo consiguieron",
-     "fr": "Comment ils ont percé",
-     "ja": "成功のうら話",
-     "ko": "성공의 뒷이야기",
-     "nl": "Hoe ze het gemaakt hebben",
-     "pl": "Jak im się udało",
-     "pt": "Como lá chegaram",
-     "ru": "Как им это удалось",
-     "tr": "Nasıl başardılar",
-     "zh": "成功背后的故事"
-    },
-    "ask": "Six inventions, six odd careers. Which is whose?",
-    "cards": [
-     "science-plastics-1",
-     "pop_culture-forums-1",
-     "pop_culture-denim-1",
-     "pop_culture-gadgets-2",
-     "technology-oled-1",
-     "language-brand-names-5"
-    ],
-    "pairs": [
-     [
-      "Celluloid",
-      "Sold as a way to save elephants",
-      "Patented in 1870, it took the place of ivory and tortoiseshell in combs, knife handles and piano keys."
-     ],
-     [
-      "Dial-up forums",
-      "Started by two men stuck in the snow",
-      "Chicago, January 1978. One wrote the software, the other built the machine. There was one phone line, so people took turns."
-     ],
-     [
-      "Riveted jeans",
-      "A tailor couldn’t afford the patent",
-      "So Jacob Davis wrote to the man who sold him his cloth, Levi Strauss. In 1873 it was granted to them both."
-     ],
-     [
-      "The PalmPilot",
-      "Spent months as a block of wood",
-      "Jeff Hawkins kept it in his shirt pocket and tapped it with a stick in meetings. The real one of 1996 fitted the same pocket."
-     ],
-     [
-      "OLED screens",
-      "Invented by a film company, then sold",
-      "Two Kodak chemists made a thin stack of films glow in 1987. LG bought the business in 2009, and now leads in OLED televisions."
-     ],
-     [
-      "Linoleum",
-      "Its inventor lost the rights to the word",
-      "Frederick Walton made it out of the Latin for flax and oil. In 1878 an English court found that it named the stuff, not the firm."
-     ]
-    ]
-   },
-   "bo-works-numbers": {
-    "kind": "guess",
-    "title": {
-     "en": "You in three numbers",
-     "it": "Tu in tre numeri",
-     "de": "Du in drei Zahlen",
-     "es": "Tú en tres números",
-     "fr": "Toi en trois chiffres",
-     "ja": "3つの数字で見る体",
-     "ko": "숫자 셋으로 보는 나",
-     "nl": "Jij in drie getallen",
-     "pl": "Ty w trzech liczbach",
-     "pt": "Tu em três números",
-     "ru": "Ты в трёх числах",
-     "tr": "Üç sayıda sen",
-     "zh": "三个数字看身体"
-    },
-    "ask": "What would you weigh without your bacteria?",
-    "cards": [
-     "human_body-heartbeat-1",
-     "human_body-microbiome-6",
-     "human_body-neurons-2",
-     "human_body-balance-10"
-    ],
-    "items": [
-     {
-      "id": "bo-works-numbers-1",
-      "question": "A transplanted heart has had its nerves cut. How fast does it beat, at rest?",
-      "value": 100,
-      "low": 40,
-      "high": 200,
-      "unit": "a minute",
-      "line": "Left to itself, a heart is in a hurry. In your chest a nerve keeps its foot on the brake, and holds it near 70."
-     },
-     {
-      "id": "bo-works-numbers-2",
-      "question": "Put every bacterium that lives in you on the kitchen scales. What do they weigh?",
-      "value": 200,
-      "low": 0,
-      "high": 2000,
-      "step": 10,
-      "unit": "grams",
-      "line": "By a 2016 recount there are some 38 trillion, against 30 trillion cells of your own. They are many, and tiny."
-     },
-     {
-      "id": "bo-works-numbers-3",
-      "question": "The cerebellum weighs about 150 g and helps you balance. What share of your neurons is in it?",
-      "value": 80,
-      "low": 0,
-      "high": 100,
-      "unit": "%",
-      "line": "Mostly tiny ones, packed tight. The cortex has it the other way round: about 82% of the brain’s weight, a fifth of the neurons."
-     }
     ]
    },
    "bo-works-blood": {
@@ -24797,128 +22846,6 @@ const String kEmbeddedRemote = r'''
      "zh": "再看一眼"
     }
    },
-   "bo-works-mends": {
-    "kind": "sort",
-    "title": {
-     "en": "Good as new?",
-     "it": "Come nuovo?",
-     "de": "Wie neu?",
-     "es": "¿Como nuevo?",
-     "fr": "Comme neuf ?",
-     "ja": "元どおり？",
-     "ko": "새것처럼?",
-     "nl": "Zo goed als nieuw?",
-     "pl": "Jak nowe?",
-     "pt": "Como novo?",
-     "ru": "Как новенькое?",
-     "tr": "Yeni gibi mi?",
-     "zh": "能恢复如初吗？"
-    },
-    "ask": "What does the body mend for good, and what does it only patch?",
-    "cards": [
-     "human_body-healing-8",
-     "human_body-healing-11",
-     "human_body-fingerprints-2",
-     "music-hearing-2",
-     "medicine-eclipse-blind-spot",
-     "human_body-healing-1"
-    ],
-    "sides": [
-     "Good as new",
-     "Never quite"
-    ],
-    "items": [
-     [
-      "You break your arm, and the bone sets well.",
-      0,
-      "A collar of new bone grows round the break. Over months and years the body carves it back to its old shape and strength."
-     ],
-     [
-      "You cut your knee, and after three months it has closed nicely.",
-      1,
-      "Healed skin levels off at about 70 to 80% of its old strength. A scar has no sweat glands, and no hair grows on it."
-     ],
-     [
-      "You burn your fingertips on the oven, but not deeply.",
-      0,
-      "The pattern is anchored underneath, so the same prints come back. A gangster tried acid in 1934, and his still matched the files."
-     ],
-     [
-      "A mouse passes its hearing test again, days after a loud night.",
-      1,
-      "Up to about half the nerve connections in its inner ear can be gone for good. Whether ours go the same way is still being studied."
-     ],
-     [
-      "You look up at an eclipse a few times, about six seconds each, with bare eyes.",
-      1,
-      "In 2017 that burned the centre of a young woman’s retina. It left a black spot, right where she looks."
-     ],
-     [
-      "A child of five loses the very tip of a finger.",
-      0,
-      "Under a simple dressing it often grows back within about three months, nail and all. After about eleven the knack fades."
-     ]
-    ]
-   },
-   "na-living-habits": {
-    "kind": "match",
-    "title": {
-     "en": "Strange habits",
-     "it": "Strane abitudini",
-     "de": "Seltsame Gewohnheiten",
-     "es": "Costumbres raras",
-     "fr": "Drôles d’habitudes",
-     "ja": "へんな習性",
-     "ko": "별난 습성",
-     "nl": "Rare gewoontes",
-     "pl": "Dziwne zwyczaje",
-     "pt": "Hábitos estranhos",
-     "ru": "Странные привычки",
-     "tr": "Tuhaf huylar",
-     "zh": "奇怪的习性"
-    },
-    "ask": "Which animal votes by sneezing?",
-    "cards": [
-     "nature-night-vision-3",
-     "weird_facts-sneezes-4",
-     "nature-cute-and-dangerous-1",
-     "nature-survival-of-the-fittest-2",
-     "nature-night-vision-4",
-     "nature-animal-myths-3"
-    ],
-    "pairs": [
-     [
-      "Reindeer",
-      "Eyes that go from gold to blue for the winter",
-      "The mirror behind the retina changes colour. In the polar night it catches more light, and the picture gets blurrier."
-     ],
-     [
-      "African wild dogs",
-      "Sneeze to settle whether they go hunting",
-      "When a top dog calls the hunt, a few sneezes will do. A junior one needs many more."
-     ],
-     [
-      "Slow loris",
-      "Puts its arms up to load a venomous bite",
-      "The glands are on its upper arms, and its saliva does the rest. In the tickling videos people pass round, it is frightened."
-     ],
-     [
-      "Vampire bat",
-      "Fed by a neighbour when it comes home hungry",
-      "Two or three nights without a meal can starve it. The neighbour brings some up, mostly for family or for one that fed it before."
-     ],
-     [
-      "Deep-sea dragonfish",
-      "Hunts by a red light its prey can’t see",
-      "Most animals down there see only blue. Its own eyes use a pigment built from chlorophyll, probably out of its food."
-     ],
-     [
-      "Chameleon",
-      "Turns bright to shout at a rival",
-      "In South Africa the kinds with the most colours were those whose displays had to stand out, whatever they were sitting on."
-     ]
-    ]
-   },
    "na-living-trees": {
     "kind": "read",
     "title": {
@@ -25002,166 +22929,6 @@ const String kEmbeddedRemote = r'''
      "Water a tree past the edge of its shade."
     ]
    },
-   "na-living-fastest": {
-    "kind": "order",
-    "title": {
-     "en": "Faster than a cheetah",
-     "it": "Più veloce del ghepardo",
-     "de": "Schneller als der Gepard",
-     "es": "Más rápido que el guepardo",
-     "fr": "Plus rapide que le guépard",
-     "ja": "チーターより速い",
-     "ko": "치타보다 빠르다",
-     "nl": "Sneller dan een jachtluipaard",
-     "pl": "Szybszy niż gepard",
-     "pt": "Mais rápido que a chita",
-     "ru": "Быстрее гепарда",
-     "tr": "Çitadan hızlı",
-     "zh": "比猎豹还快"
-    },
-    "ask": "Who would win a race between a bat, a fish and a man?",
-    "cards": [
-     "weird_facts-fastest-6",
-     "weird_facts-fastest-4",
-     "sport-sprint-1",
-     "weird_facts-fastest-3"
-    ],
-    "from": "Fastest",
-    "to": "Slowest",
-    "items": [
-     [
-      "A peregrine falcon in a dive",
-      "over 300 km/h"
-     ],
-     [
-      "A free-tailed bat, perhaps helped by the wind",
-      "about 160 km/h"
-     ],
-     [
-      "A cheetah on the hunt",
-      "about 93 km/h"
-     ],
-     [
-      "Usain Bolt, on average over 100 metres",
-      "about 38 km/h"
-     ],
-     [
-      "A sailfish",
-      "about 30 km/h"
-     ]
-    ],
-    "why": "The sailfish’s famous 110 km/h was line running off a fishing reel. By its muscles and the beat of its tail, it does nearer 30. As for the falcon, it has help. It is falling."
-   },
-   "me-doctor-say": {
-    "kind": "talk",
-    "title": {
-     "en": "Tell the doctor",
-     "it": "Dillo al medico",
-     "de": "Sag’s dem Arzt",
-     "es": "Díselo al médico",
-     "fr": "Dis-le au médecin",
-     "ja": "先生にこう言う",
-     "ko": "의사에게 이렇게 말해 봐",
-     "nl": "Vertel het de dokter",
-     "pl": "Powiedz to lekarzowi",
-     "pt": "Diz isso ao médico",
-     "ru": "Скажи это врачу",
-     "tr": "Doktora söyle",
-     "zh": "跟医生这样说"
-    },
-    "ask": "Ten minutes with the doctor. What do you say?",
-    "cards": [
-     "medicine-symptoms-2",
-     "medicine-symptoms-4",
-     "medicine-blood-tests-9",
-     "medicine-risk-explained-3",
-     "medicine-questions-to-ask-1",
-     "medicine-shared-decisions-4"
-    ],
-    "who": "Your doctor",
-    "turns": [
-     {
-      "says": "So, what brings you in today?",
-      "replies": [
-       [
-        "I looked it up. I think I’ve torn a ligament in my knee.",
-        0,
-        "She starts from your guess, good or bad. When 23 symptom checkers were tested, the right answer came first about a third of the time."
-       ],
-       [
-        "My knee hurts going down stairs. Since October.",
-        1,
-        "She puts the pen down and asks two more things. In one British clinic, the referral letter and the story settled 66 cases in 80."
-       ],
-       [
-        "Could you run every test you have?",
-        0,
-        "She could. At a British clinic in 1975, lab tests supplied the missing answer for 7 patients in 80. She still has to ask where it hurts."
-       ]
-      ]
-     },
-     {
-      "says": "Your blood test is back, by the way. The cholesterol’s high.",
-      "replies": [
-       [
-        "Could we measure it again first?",
-        1,
-        "A week later it is a bit lower, and you have changed nothing. The first one had caught you on a high day."
-       ],
-       [
-        "I knew it. No more cheese, then.",
-        0,
-        "Next month it is lower, and the cheese gets the blame. But one high reading is often just a high day, cheese or no cheese."
-       ],
-       [
-        "OK. What do I take for it?",
-        0,
-        "She prints the prescription. One high reading tends to drift down by itself, so when it falls, you won’t know what the tablets did."
-       ]
-      ]
-     },
-     {
-      "says": "For the knee, try these. An upset stomach is a common side effect.",
-      "replies": [
-       [
-        "Common? Then I’ll leave them.",
-        0,
-        "You heard “nearly half”, as most people do. On a leaflet it means 1 to 10 people in 100. You go home with the same knee."
-       ],
-       [
-        "Fine. My stomach can take anything.",
-        0,
-        "She smiles and hands you the leaflet. It says “common” too. You still don’t know how common that is."
-       ],
-       [
-        "How many people in 100 is common?",
-        1,
-        "Between 1 and 10, she says. On a leaflet the word has a fixed meaning. That you can weigh against the stairs."
-       ]
-      ]
-     },
-     {
-      "says": "And if it’s no better by spring, I’d operate.",
-      "replies": [
-       [
-        "You’re the doctor.",
-        0,
-        "She makes a note. Halfway to the bus you wonder what else there was, and there is nobody left to ask."
-       ],
-       [
-        "What else could we do, and what are the odds?",
-        1,
-        "She pulls her chair in. Doctors who are asked explain more, and people who see the whole list choose surgery a little less often."
-       ],
-       [
-        "No, thank you. I’d rather hobble than be cut open.",
-        0,
-        "She nods. You have said no to one thing without hearing what you’d be choosing in its place."
-       ]
-      ]
-     }
-    ]
-   },
    "me-doctor-miss": {
     "kind": "read",
     "title": {
@@ -25241,132 +23008,6 @@ const String kEmbeddedRemote = r'''
      "A test describes one drop, on one morning.",
      "Say every pill you take, vitamins too.",
      "Found something? Go over it a second time."
-    ]
-   },
-   "me-doctor-hurts": {
-    "kind": "sort",
-    "title": {
-     "en": "When it hurts",
-     "it": "Quando fa male",
-     "de": "Wenn es wehtut",
-     "es": "Cuando duele",
-     "fr": "Quand ça fait mal",
-     "ja": "痛みに効くもの",
-     "ko": "통증에 듣는 것",
-     "nl": "Als het pijn doet",
-     "pl": "Kiedy boli",
-     "pt": "Quando dói",
-     "ru": "Когда болит",
-     "tr": "Ağrıya ne iyi gelir",
-     "zh": "疼的时候什么管用"
-    },
-    "ask": "Would you swallow a pill that says it does nothing?",
-    "cards": [
-     "human_body-posture-myths-3",
-     "medicine-placebo-1",
-     "medicine-painkillers-6",
-     "medicine-placebo-8",
-     "medicine-chronic-10",
-     "medicine-placebo-or-real-2"
-    ],
-    "sides": [
-     "Helps",
-     "No better"
-    ],
-    "items": [
-     [
-      "Teach warehouse workers to lift with a straight back.",
-      1,
-      "Across several trials the trained ones had as much back pain as the rest. For decades nobody had thought to compare them."
-     ],
-     [
-      "Take a sugar pill from a bottle that says it is one.",
-      0,
-      "Of 80 people with an irritable bowel, 59% of those who took them got relief, against 35% of those given nothing."
-     ],
-     [
-      "Take opioids for a back that has hurt for years, instead of ordinary painkillers.",
-      1,
-      "After a year, US veterans on opioids put their pain at 4.0 out of 10. Those on ordinary ones said 3.5, with fewer side effects."
-     ],
-     [
-      "Let a patient watch the painkiller going in.",
-      0,
-      "When a hidden pump gave it, patients needed more for the same relief. Part of what works is knowing that it has arrived."
-     ],
-     [
-      "Ask somebody with a bad back what they are afraid of.",
-      0,
-      "Five of the nine questions British GPs use are about fear, worry and mood. Choosing the treatment by the answers cut disability more, and cost less."
-     ],
-     [
-      "Put the acupuncture needles in exactly the right spots.",
-      1,
-      "In the right spots, 47.6% of patients got better. At random, 44.2%. Usual care managed 27.4%, so the visits did much of the work."
-     ]
-    ]
-   },
-   "fo-kitchen-wisdom": {
-    "kind": "sort",
-    "title": {
-     "en": "Kitchen wisdom",
-     "it": "Saggezza da cucina",
-     "de": "Küchenweisheiten",
-     "es": "Sabiduría de cocina",
-     "fr": "Sagesse de cuisine",
-     "ja": "台所の知恵",
-     "ko": "부엌의 지혜",
-     "nl": "Keukenwijsheid",
-     "pl": "Kuchenne mądrości",
-     "pt": "Sabedoria de cozinha",
-     "ru": "Кухонная мудрость",
-     "tr": "Mutfak bilgeliği",
-     "zh": "厨房里的智慧"
-    },
-    "ask": "Your grandmother, the internet, the back of the packet. Who is right?",
-    "cards": [
-     "food-emulsions-6",
-     "food-yeast-7",
-     "food-chilli-7",
-     "food-salt-3",
-     "food-salt-8",
-     "food-crust-3"
-    ],
-    "sides": [
-     "Holds up",
-     "Kitchen myth"
-    ],
-    "items": [
-     [
-      "When a mayonnaise won’t take any more oil, add a spoonful of water.",
-      0,
-      "Each drop of oil needs a film of water round it, and that is what has run out. The yolk could hold far more oil than any recipe asks for."
-     ],
-     [
-      "The more sugar in a dough, the faster it rises.",
-      1,
-      "Beyond about 5 to 10% of the flour’s weight, sugar draws water out of the yeast and slows it down. Brioche needs patience."
-     ],
-     [
-      "For a mouth on fire with chilli, whole milk beats skimmed.",
-      1,
-      "In a 2019 test they did equally well, and both beat water. It seems to be the protein in milk that pulls the burn off your tongue."
-     ],
-     [
-      "Leave chicken in salt water before roasting and it comes out juicier.",
-      0,
-      "Salt pushes the fibres of the meat apart, and water moves in. The breast goes into the oven heavier than you bought it."
-     ],
-     [
-      "A teaspoon of salt is a teaspoon of salt.",
-      1,
-      "Two brands of the same kind of salt weigh about 3 g and about 5 g a spoon. One has hollow flakes. Cook with the wrong box and you’ll know."
-     ],
-     [
-      "Bread that has lost its crunch can get it back.",
-      0,
-      "Water has crept from the crumb into the crust. A few minutes in a hot oven drive it out again. It won’t last, so eat it now."
-     ]
     ]
    },
    "fo-kitchen-crust": {
@@ -25450,124 +23091,6 @@ const String kEmbeddedRemote = r'''
      "Pat the steak dry before it meets the pan."
     ]
    },
-   "fo-kitchen-past": {
-    "kind": "match",
-    "title": {
-     "en": "Food with a past",
-     "it": "Cibi con un passato",
-     "de": "Essen mit Vergangenheit",
-     "es": "Comida con pasado",
-     "fr": "Ces plats ont un passé",
-     "ja": "食べ物の意外な過去",
-     "ko": "음식에 얽힌 사연",
-     "nl": "Eten met een verleden",
-     "pl": "Jedzenie z przeszłością",
-     "pt": "Comida com passado",
-     "ru": "Еда с прошлым",
-     "tr": "Geçmişi olan lezzetler",
-     "zh": "食物的前世今生"
-    },
-    "ask": "Which one began losing its holes, and which got a fridge of its own?",
-    "cards": [
-     "food-cheese-3",
-     "food-beer-2",
-     "food-cheese-6",
-     "food-emulsions-1",
-     "food-kimchi-2",
-     "food-bread-and-history-2"
-    ],
-    "pairs": [
-     [
-      "Emmental",
-      "Began losing its holes as milk got cleaner",
-      "The gas gathers round specks of hay dust, and modern milking keeps the dust out. Put a little hay back, and back come the holes."
-     ],
-     [
-      "Canned stout",
-      "Has a plastic thing rattling about inside",
-      "It fills with gas and beer under pressure. Open the can, and they squirt out through a tiny hole and make your creamy head."
-     ],
-     [
-      "Camembert",
-      "Wears a white coat copied from one mould",
-      "Makers picked that strain in the early 1900s for its clean look. Before that, the rind was grey-green or bluish."
-     ],
-     [
-      "Ouzo",
-      "Goes cloudy when you pour in water",
-      "Anise oil dissolves in strong alcohol, but not in water. Out it comes, everywhere at once, in drops so fine they hang for hours."
-     ],
-     [
-      "Kimchi",
-      "Got a fridge that copies a buried jar",
-      "Winter ground keeps a clay crock evenly cold, and never dries it out. By 2011 about 81% of Korean homes had the electric kind."
-     ],
-     [
-      "White bread",
-      "Was for the rich, until rollers did the milling",
-      "Sifting it wasted grain, so whiteness cost money. Once the poor could eat it too, the brown loaf became the smart one."
-     ]
-    ]
-   },
-   "fa-health-ad": {
-    "kind": "spot",
-    "title": {
-     "en": "Naturally, it works",
-     "it": "Naturalmente, funziona",
-     "de": "Natürlich wirkt es",
-     "es": "Naturalmente, funciona",
-     "fr": "Naturellement, ça marche",
-     "ja": "天然だから、効く？",
-     "ko": "천연이니까 효과 있다?",
-     "nl": "Natuurlijk werkt het",
-     "pl": "Naturalnie, że działa",
-     "pt": "Naturalmente, funciona",
-     "ru": "Раз натуральное, то помогает",
-     "tr": "Doğal olarak işe yarıyor",
-     "zh": "天然的，当然有效"
-    },
-    "ask": "It works while you sleep. Where’s the catch?",
-    "cards": [
-     "human_body-wellness-trends-1",
-     "nature-natural-is-better-3",
-     "medicine-placebo-or-real-1",
-     "philosophy-burden-of-proof-1",
-     "psychology-scarcity-tricks-3"
-    ],
-    "look": "ad",
-    "from": "Green Morning",
-    "head": "The night shift",
-    "lines": [
-     "Two capsules before bed flush out toxins while you sleep.",
-     "100% natural, with mint and lemon balm.",
-     "8 in 10 customers felt better within a month.",
-     "Already on sale in all 50 US states.",
-     "€29 for 60 capsules, postage included.",
-     "Offer ends in 09:59."
-    ],
-    "marks": [
-     [
-      "flush out toxins",
-      "Which ones? A review found no trial where a detox diet had removed a named toxin. Your liver and kidneys are at it all day."
-     ],
-     [
-      "100% natural",
-      "You read “safe”, and it doesn’t say that. The herb that wrecked women’s kidneys in a Belgian slimming cure was natural too."
-     ],
-     [
-      "8 in 10 customers",
-      "In a US trial, about 6 in 10 people with bad knees got real relief from a dummy pill. How many of the 8 were like them?"
-     ],
-     [
-      "in all 50 US states",
-      "Sounds as if somebody checked. In the US a supplement needs no approval. The regulator has to prove it unsafe to remove it."
-     ],
-     [
-      "ends in 09:59",
-      "It is there so you won’t stop to compare. Researchers found shop timers that reached zero and started again."
-     ]
-    ]
-   },
    "fa-health-without": {
     "kind": "read",
     "title": {
@@ -25649,119 +23172,6 @@ const String kEmbeddedRemote = r'''
      "Ask: compared with what?"
     ]
    },
-   "fa-health-table": {
-    "kind": "sort",
-    "title": {
-     "en": "Heard at the table",
-     "it": "Sentito a tavola",
-     "de": "Am Tisch gehört",
-     "es": "Oído en la mesa",
-     "fr": "Entendu à table",
-     "ja": "食卓で聞いた話",
-     "ko": "식탁에서 들은 말",
-     "nl": "Gehoord aan tafel",
-     "pl": "Zasłyszane przy stole",
-     "pt": "Ouvi isto à mesa",
-     "ru": "Услышано за столом",
-     "tr": "Sofrada duyulanlar",
-     "zh": "饭桌上听来的"
-    },
-    "ask": "Which of these would you repeat to a friend?",
-    "cards": [
-     "science-kitchen-myths-2",
-     "human_body-digestion-11",
-     "human_body-anti-ageing-claims-2",
-     "food-sourdough-8",
-     "medicine-alternative-medicine-3",
-     "human_body-probiotic-claims-2"
-    ],
-    "sides": [
-     "Holds up",
-     "Falls apart"
-    ],
-    "items": [
-     [
-      "I can’t have MSG, I react to it every time.",
-      1,
-      "Out of 130 people who said so, almost none reacted to it and not to a dummy. Parmesan has the same stuff in it, and nobody complains."
-     ],
-     [
-      "White bread puts your blood sugar up faster than sugar does.",
-      0,
-      "Starch is glucose in chains, and they come apart within minutes. Half of table sugar is fructose, which the liver takes away."
-     ],
-     [
-      "There is a wrinkle cream that really works.",
-      0,
-      "Tretinoin, on prescription, softens the fine wrinkles the sun leaves. It beat a dummy cream in 1988. Most shop creams have never faced that test."
-     ],
-     [
-      "Proper sourdough is fine if you’re coeliac.",
-      1,
-      "Fermenting it breaks down only a little of the gluten. A baker’s loaf stays thousands of times over the gluten-free limit."
-     ],
-     [
-      "A herbal remedy can stop your contraceptive pill working.",
-      0,
-      "St John’s wort, taken for low mood, makes the body clear other medicines faster. Women on the pill have become pregnant."
-     ],
-     [
-      "If the yoghurt says probiotic, it’s doing your gut good.",
-      1,
-      "Proof belongs to one strain, at one dose, and the word covers them all. It tells you as much as “medicine” on a bottle."
-     ]
-    ]
-   },
-   "sc-knows-proof": {
-    "kind": "order",
-    "title": {
-     "en": "What counts as proof?",
-     "it": "Cosa vale come prova?",
-     "de": "Was zählt als Beweis?",
-     "es": "¿Qué vale como prueba?",
-     "fr": "Que vaut la preuve ?",
-     "ja": "その証拠、どれだけ確か？",
-     "ko": "얼마나 믿을 만한 증거일까?",
-     "nl": "Wat geldt als bewijs?",
-     "pl": "Ile wart jest dowód?",
-     "pt": "Que prova é essa?",
-     "ru": "Чего стоит доказательство?",
-     "tr": "Kanıt ne kadar sağlam?",
-     "zh": "证据有多可靠？"
-    },
-    "ask": "Which would convince you: ten thousand people, or two hundred?",
-    "cards": [
-     "medicine-bad-cures-2",
-     "science-cherry-picking-3",
-     "sport-recovery-4",
-     "science-experts-disagree-2"
-    ],
-    "from": "Weakest",
-    "to": "Strongest",
-    "items": [
-     [
-      "Thank-you letters on the clinic’s wall",
-      "20 people"
-     ],
-     [
-      "Everybody who took it, before and after",
-      "500 people"
-     ],
-     [
-      "People who chose it, against people who didn’t",
-      "10,000 people"
-     ],
-     [
-      "Half got it, half a dummy, drawn by lot",
-      "200 people"
-     ],
-     [
-      "Ten trials like that one, added up",
-      "2,000 people"
-     ]
-    ],
-    "why": "Women who chose hormones after the menopause had less heart disease. They were also richer and slimmer. Given by lot, against a dummy, the pills went with about 29% more of it."
-   },
    "sc-knows-again": {
     "kind": "read",
     "title": {
@@ -25841,128 +23251,6 @@ const String kEmbeddedRemote = r'''
      "A first result is an invitation to look again.",
      "What works under watch may not work everywhere.",
      "Until it’s been done again, say “one study says”."
-    ]
-   },
-   "sc-knows-news": {
-    "kind": "spot",
-    "title": {
-     "en": "A study says so",
-     "it": "Lo dice uno studio",
-     "de": "Laut einer Studie",
-     "es": "Lo dice un estudio",
-     "fr": "Une étude le dit",
-     "ja": "研究によると",
-     "ko": "연구에 따르면",
-     "nl": "Volgens een studie",
-     "pl": "Tak wynika z badań",
-     "pt": "Diz um estudo",
-     "ru": "Учёные доказали",
-     "tr": "Bir araştırmaya göre",
-     "zh": "研究表明"
-    },
-    "ask": "What would you ask before you take a second square?",
-    "cards": [
-     "science-correlation-or-cause-2",
-     "science-replication-3",
-     "psychology-remembering-better-3",
-     "science-relative-or-absolute-1",
-     "science-who-funded-it-3"
-    ],
-    "look": "news",
-    "from": "The Harbour Lantern",
-    "head": "Chocolate lovers remember more",
-    "lines": [
-     "People who eat it every day did best in a word test, so a square a day will sharpen your memory.",
-     "It is the first study of its kind.",
-     "The 24 volunteers learned a list, then wrote down what they could.",
-     "Whoever marked the lists had no idea who ate what.",
-     "Chocolate eaters made a third fewer mistakes.",
-     "The research was paid for by a chocolate maker."
-    ],
-    "marks": [
-     [
-      "will sharpen your memory",
-      "They already ate it, by choice. Whatever else is different about them could be doing the remembering."
-     ],
-     [
-      "first study of its kind",
-      "So nobody has tried it twice. First results tend to come out bigger than the ones that follow."
-     ],
-     [
-      "24 volunteers",
-      "A famous study on notes taken by hand had a few dozen per group. Repeated, it showed no reliable gap. Small groups are noisy."
-     ],
-     [
-      "a third fewer",
-      "A third of what? If the others made three slips, they made two. Leave out the count, and one word becomes news."
-     ],
-     [
-      "by a chocolate maker",
-      "It can still be right. But whoever pays has a say in what is compared, what gets measured and what gets left out."
-     ]
-    ]
-   },
-   "hi-lived-rich-poor": {
-    "kind": "sort",
-    "title": {
-     "en": "Rich or poor?",
-     "it": "Ricchi o poveri?",
-     "de": "Reich oder arm?",
-     "es": "¿Ricos o pobres?",
-     "fr": "Riches ou pauvres ?",
-     "ja": "お金持ち？ 貧しい人？",
-     "ko": "부자였을까, 가난했을까?",
-     "nl": "Rijk of arm?",
-     "pl": "Bogaci czy biedni?",
-     "pt": "Ricos ou pobres?",
-     "ru": "Богатые или бедные?",
-     "tr": "Zengin mi, fakir mi?",
-     "zh": "富人还是穷人？"
-    },
-    "ask": "Who lived like this, the rich or the poor?",
-    "cards": [
-     "history-hygiene-6",
-     "history-food-9",
-     "history-food-1",
-     "art-symbols-2",
-     "history-food-4",
-     "history-hygiene-1"
-    ],
-    "sides": [
-     "The rich",
-     "The poor"
-    ],
-    "items": [
-     [
-      "In England in the 1700s, three months could pass between one big wash and the next.",
-      0,
-      "With dozens of shirts in the house, washing could wait. Whoever owned one or two was always at it."
-     ],
-     [
-      "In a medieval English town, dinner came ready cooked from a shop.",
-      1,
-      "One rented room, no oven, little fuel: buying a hot pie came cheaper. Money got you a kitchen, and a cook to go in it."
-     ],
-     [
-      "In Britain, after the failed harvest of 1799, only white bread would do.",
-      1,
-      "Bread could swallow over half a labourer’s wages, and it had to be white. People called the law that made it brown the Poison Act."
-     ],
-     [
-      "In a Dutch house, the skull in the painting on the wall was a warning against loving money.",
-      0,
-      "Merchants bought them. Round the skull stood silver cups and Chinese porcelain like their own: the sermon and the luxury at one price."
-     ],
-     [
-      "In an English village of the 1790s, tea had taken the place of beer.",
-      1,
-      "Beer needs malt, and malt cost too much. Milk was hard to come by. Weak tea was the cheapest thing left to warm you."
-     ],
-     [
-      "In Paris in the 1600s, keeping clean took a fresh white shirt and no bath.",
-      0,
-      "People feared the bath: doctors thought hot water let the plague in through the skin. A white collar and cuffs were the proof that you were clean."
-     ]
     ]
    },
    "hi-lived-money": {
@@ -26046,116 +23334,6 @@ const String kEmbeddedRemote = r'''
      "Ask what it would have cost to do without it."
     ]
    },
-   "hi-lived-older": {
-    "kind": "order",
-    "title": {
-     "en": "Older than you think",
-     "it": "Più vecchio di quanto pensi",
-     "de": "Älter, als du denkst",
-     "es": "Más antiguo de lo que crees",
-     "fr": "Plus vieux que tu ne crois",
-     "ja": "思ったより古いもの",
-     "ko": "생각보다 오래된 것들",
-     "nl": "Ouder dan je denkt",
-     "pl": "Starsze, niż myślisz",
-     "pt": "Mais antigo do que pensas",
-     "ru": "Старше, чем ты думаешь",
-     "tr": "Sandığından daha eski",
-     "zh": "比你想的更古老"
-    },
-    "ask": "How far back does toilet paper go?",
-    "cards": [
-     "history-daily-rome-2",
-     "history-hygiene-5",
-     "history-plague-5",
-     "history-clothes-2",
-     "history-clothes-3"
-    ],
-    "from": "Oldest",
-    "to": "Newest",
-    "items": [
-     [
-      "A city lives by a sundial made for another",
-      "263 BC"
-     ],
-     [
-      "Somebody writes about toilet paper",
-      "589"
-     ],
-     [
-      "Workers are fined for asking for more pay",
-      "1352"
-     ],
-     [
-      "Wearing printed cotton is against the law",
-      "1722"
-     ],
-     [
-      "A women’s union wins a 25% rise",
-      "1864"
-     ]
-    ],
-    "why": "In 589, in China, Yan Zhitui wrote that in the toilet he dared not use paper bearing the names of sages. So plain paper was there already, too ordinary for anybody to mention."
-   },
-   "la-from-once-meant": {
-    "kind": "match",
-    "title": {
-     "en": "What they once meant",
-     "it": "Cosa volevano dire una volta",
-     "de": "Was sie früher bedeuteten",
-     "es": "Lo que querían decir antes",
-     "fr": "Ce qu’ils voulaient dire avant",
-     "ja": "もとの意味は？",
-     "ko": "원래는 무슨 뜻이었을까?",
-     "nl": "Wat ze vroeger betekenden",
-     "pl": "Co kiedyś znaczyły",
-     "pt": "O que queriam dizer antes",
-     "ru": "Что они значили раньше",
-     "tr": "Eskiden ne demekti?",
-     "zh": "它们原来的意思"
-    },
-    "ask": "What was a budget before it was a budget?",
-    "cards": [
-     "language-borrowed-words-1",
-     "language-old-slang-10",
-     "language-feelings-without-names-1",
-     "language-latin-roots-8",
-     "language-regional-slang-5",
-     "language-italian-10"
-    ],
-    "pairs": [
-     [
-      "Budget",
-      "A small leather bag",
-      "A Chancellor “opened the budget” to present the year’s accounts. The bag was forgotten, and the accounts kept its name."
-     ],
-     [
-      "Hooligan",
-      "A comic Irish family in a song",
-      "That is the likeliest story, and nobody is sure. In the summer of 1898 London’s papers were suddenly full of them."
-     ],
-     [
-      "Nostalgia",
-      "An illness of soldiers far from home",
-      "A Swiss medical student named it in 1688. Some soldiers were thought to die of it, and doctors treated it for two centuries."
-     ],
-     [
-      "French tête, “head”",
-      "A clay pot",
-      "It began as a joke. In everyday Latin people said pot for skull, as English says nut. The books went on writing caput."
-     ],
-     [
-      "Scouse, in Liverpool",
-      "A stew with ship’s biscuit in it",
-      "First it was the dish, then the people who ate it, then the way they talk."
-     ],
-     [
-      "Pizzo, the Mafia’s cut",
-      "A beak",
-      "Picture a bird sipping from every till in the street. In 2004 stickers appeared overnight in Palermo, to shame whoever paid."
-     ]
-    ]
-   },
    "la-from-name-it": {
     "kind": "read",
     "title": {
@@ -26235,132 +23413,6 @@ const String kEmbeddedRemote = r'''
      "A word lets you pick a thing up and hand it on.",
      "What has a name can be counted.",
      "“Bad” leads nowhere. Find the exact word."
-    ]
-   },
-   "la-from-nice-story": {
-    "kind": "sort",
-    "title": {
-     "en": "True, or a nice story?",
-     "it": "Vero o solo una bella storia?",
-     "de": "Wahr oder nur gut erzählt?",
-     "es": "¿Verdad o cuento?",
-     "fr": "Vrai ou belle histoire ?",
-     "ja": "本当の語源？それとも作り話？",
-     "ko": "진짜 어원일까, 지어낸 말일까?",
-     "nl": "Echt waar of mooi verzonnen?",
-     "pl": "Prawda czy bajka?",
-     "pt": "Verdade ou só uma boa história?",
-     "ru": "Правда или байка?",
-     "tr": "Gerçek mi, hoş bir masal mı?",
-     "zh": "真词源，还是好故事？"
-    },
-    "ask": "Which of these stories would a dictionary believe?",
-    "cards": [
-     "language-latin-roots-5",
-     "language-borrowed-words-10",
-     "language-borrowed-words-2",
-     "language-latin-roots-3",
-     "technology-typewriters-5",
-     "language-false-origins-2"
-    ],
-    "sides": [
-     "It happened",
-     "Nice story"
-    ],
-    "items": [
-     [
-      "Sincere is Latin for “without wax”, which is how honest sculptors sold their marble.",
-      1,
-      "The others filled the cracks with wax, says the story. No Latin text does. Sincerus meant clean or pure, and where it came from nobody can say."
-     ],
-     [
-      "In one Aboriginal language the word for dog is “dog”, and English had nothing to do with it.",
-      0,
-      "Mbabaram wore an older local word, gudaga, down to that. Among thousands of languages, a few words are bound to match by chance."
-     ],
-     [
-      "Medieval cooks wore a napron, until people heard the n in the wrong place.",
-      0,
-      "Spoken, “a napron” and “an apron” are the same thing. The adder lost its n that way too: it was once a nadder."
-     ],
-     [
-      "Salary goes back to the days when Roman soldiers were paid in salt.",
-      1,
-      "Salt is in the word, true enough. But their pay was coin, mostly silver, and no ancient writer mentions any salt."
-     ],
-     [
-      "In the 1880s, a typewriter could be a young woman.",
-      0,
-      "One word served for the machine and for whoever worked it. By 1930 women held more than nine in ten of those jobs in the US."
-     ],
-     [
-      "The rule of thumb was a law: a husband’s stick could be no thicker than his thumb.",
-      1,
-      "By 1692 it meant a rough guide. The stick was gossip about a judge in 1782, and cartoonists drew him as Judge Thumb. Nobody has found the ruling."
-     ]
-    ]
-   },
-   "we-places-tall-tale": {
-    "kind": "sort",
-    "title": {
-     "en": "Real, or a tall tale?",
-     "it": "Vero o leggenda?",
-     "de": "Echt oder erfunden?",
-     "es": "¿Real o leyenda?",
-     "fr": "Vrai ou légende ?",
-     "ja": "本当の話？それともただの伝説？",
-     "ko": "진짜일까, 헛소문일까?",
-     "nl": "Echt of broodje aap?",
-     "pl": "Prawda czy legenda?",
-     "pt": "Realidade ou lenda?",
-     "ru": "Правда или легенда?",
-     "tr": "Gerçek mi, efsane mi?",
-     "zh": "真事，还是传说？"
-    },
-    "ask": "Which ones would you put money on?",
-    "cards": [
-     "weird_facts-tiny-nations-2",
-     "nature-recent-losses-2",
-     "weird_facts-twins-3",
-     "weird_facts-tiny-nations-1",
-     "history-old-maps-9",
-     "technology-telephones-4"
-    ],
-    "sides": [
-     "Real",
-     "Tall tale"
-    ],
-    "items": [
-     [
-      "An island state lost money it had saved for the future on a musical about Leonardo da Vinci.",
-      0,
-      "Nauru was rich as long as the phosphate lasted, and put money by in a trust. Bad investments drained it, and this flop in London was one of them."
-     ],
-     [
-      "One lighthouse keeper’s cat wiped out a species of bird.",
-      1,
-      "The wren of Stephens Island, New Zealand, was finished off by cats, plenty of them, gone wild. The one with an owner came in with the telling."
-     ],
-     [
-      "A town in Brazil has so many twins because of a Nazi doctor’s visits in the 1960s.",
-      1,
-      "The baptism records show no jump in those years. Twins were already common. More likely, a few related families founded the town."
-     ],
-     [
-      "In one state, losing your job can cost you your citizenship.",
-      0,
-      "Vatican City. It comes with the post, for cardinals, diplomats and some of the staff, and it lapses with the post."
-     ],
-     [
-      "For most of the 1800s, maps of Africa showed a mountain range that isn’t there.",
-      0,
-      "One mapmaker drew the Mountains of Kong from hearsay in 1798, and the rest copied him. In 1888 an officer got to Kong. No mountains."
-     ],
-     [
-      "In 2002 the US Congress ruled that an Italian had invented the telephone.",
-      1,
-      "One of its two houses passed a resolution, with no force of law. It asked that Antonio Meucci’s work be acknowledged. Then the headlines came."
-     ]
     ]
    },
    "we-places-line": {
@@ -26444,116 +23496,6 @@ const String kEmbeddedRemote = r'''
      "If nobody knows what it’s for, it could be moved."
     ]
    },
-   "we-places-numbers": {
-    "kind": "guess",
-    "title": {
-     "en": "An odd world in numbers",
-     "it": "Un mondo strano, in numeri",
-     "de": "Eine seltsame Welt in Zahlen",
-     "es": "Un mundo raro, en cifras",
-     "fr": "Un drôle de monde en chiffres",
-     "ja": "数字で見るふしぎな世界",
-     "ko": "숫자로 보는 이상한 세상",
-     "nl": "Een rare wereld in cijfers",
-     "pl": "Dziwny świat w liczbach",
-     "pt": "Um mundo estranho em números",
-     "ru": "Странный мир в цифрах",
-     "tr": "Rakamlarla tuhaf bir dünya",
-     "zh": "数字里的奇怪世界"
-    },
-    "ask": "How far can one family of ants spread?",
-    "cards": [
-     "nature-ants-2",
-     "history-lost-countries-4",
-     "weird_facts-tallest-1"
-    ],
-    "items": [
-     {
-      "id": "we-places-numbers-1",
-      "question": "One family of ants holds the coasts of southern Europe. About how long is its stretch?",
-      "value": 6000,
-      "low": 0,
-      "high": 20000,
-      "step": 200,
-      "unit": "km",
-      "line": "They are Argentine ants. Their nests smell nearly the same, so they take each other for family. No borders, no wars."
-     },
-     {
-      "id": "we-places-numbers-2",
-      "question": "Europe had about 25 independent states in 1900. And in 1500, by the same count?",
-      "value": 500,
-      "low": 0,
-      "high": 2000,
-      "step": 20,
-      "unit": "states",
-      "line": "Duchies, city republics, lands ruled by a bishop. One in 20 made it to 1900. Bigger neighbours swallowed the rest."
-     },
-     {
-      "id": "we-places-numbers-3",
-      "question": "By one study, how tall could a tree ever get, at the very most?",
-      "value": 130,
-      "low": 0,
-      "high": 200,
-      "step": 2,
-      "unit": "m",
-      "line": "Water has to climb the trunk against gravity and friction. The top leaves of the tallest redwoods are already going short of it."
-     }
-    ]
-   },
-   "sp-read-one-thing": {
-    "kind": "guess",
-    "title": {
-     "en": "Change one thing",
-     "it": "Cambia una cosa sola",
-     "de": "Nur eine Sache anders",
-     "es": "Cambia una sola cosa",
-     "fr": "Change une seule chose",
-     "ja": "ひとつ変えるだけで",
-     "ko": "하나만 바꾸면",
-     "nl": "Eén ding anders",
-     "pl": "Zmień jedną rzecz",
-     "pt": "Muda só uma coisa",
-     "ru": "Измени одну деталь",
-     "tr": "Tek bir şeyi değiştir",
-     "zh": "只变一个条件"
-    },
-    "ask": "What is one small change worth?",
-    "cards": [
-     "sport-corruption-1",
-     "sport-fouls-2",
-     "sport-visualisation-3"
-    ],
-    "items": [
-     {
-      "id": "sp-read-one-thing-1",
-      "question": "Last day of a sumo tournament. One man needs the win, the other doesn’t. How often does he win?",
-      "value": 80,
-      "low": 0,
-      "high": 100,
-      "unit": "%",
-      "line": "On their records it should be about half. The next time the two meet, he wins about 40%, as if returning a favour."
-     },
-     {
-      "id": "sp-read-one-thing-2",
-      "question": "With crowd noise on the video, how many fewer fouls did referees give against the home side?",
-      "value": 15.5,
-      "low": 0,
-      "high": 50,
-      "step": 0.5,
-      "unit": "%",
-      "line": "Everybody saw the same pictures. The roar was being heard as proof of how hard the tackle was."
-     },
-     {
-      "id": "sp-read-one-thing-3",
-      "question": "Four weeks of exercise made a finger about 30% stronger. And four weeks of imagining it?",
-      "value": 22,
-      "low": 0,
-      "high": 60,
-      "unit": "%",
-      "line": "The muscle hadn’t grown. The nerves had learnt to drive it harder, and for that a finger needn’t move."
-     }
-    ]
-   },
    "sp-read-rule": {
     "kind": "read",
     "title": {
@@ -26633,124 +23575,6 @@ const String kEmbeddedRemote = r'''
      "When a match looks absurd, start with the rule.",
      "Players find the cheapest way to what counts.",
      "An odd habit at work? Look for the target that rewards it."
-    ]
-   },
-   "sp-read-your-call": {
-    "kind": "side",
-    "title": {
-     "en": "Your call",
-     "it": "Decidi tu",
-     "de": "Du entscheidest",
-     "es": "Tú decides",
-     "fr": "À toi de trancher",
-     "ja": "判定するのはきみ",
-     "ko": "판정은 네 몫",
-     "nl": "Jij beslist",
-     "pl": "Ty decydujesz",
-     "pt": "Decides tu",
-     "ru": "Решать тебе",
-     "tr": "Karar senin",
-     "zh": "你来当裁判"
-    },
-    "ask": "What would you change, if sport asked you?",
-    "cards": [
-     "sport-shoes-5",
-     "sport-coaching-5"
-    ],
-    "items": [
-     {
-      "id": "sp-read-your-call-1",
-      "question": "Marathon records run in super shoes belong on a list of their own.",
-      "ask": "Which would you rather hold, the old record or the new one?",
-      "sides": [
-       {
-        "label": "Agree",
-        "title": "Some of it was the shoe",
-        "text": "In lab tests the first model cut the energy that running takes by about 4%. Over a marathon that is minutes, and long-standing records were gone within a few seasons. Put 2023 beside 1998 and you are comparing shoes."
-       },
-       {
-        "label": "Disagree",
-        "title": "Then start with the track",
-        "text": "Cinders gave way to synthetic tracks, spikes got better, pacing lights came in, and nobody opened a second list. Every racing shoe has to be approved, so rivals run on the same terms. The next invention would want a list as well."
-       }
-      ]
-     },
-     {
-      "id": "sp-read-your-call-2",
-      "question": "A manager should be judged on the chances created, not on the results.",
-      "ask": "How many defeats in a row would you put down to bad luck?",
-      "sides": [
-       {
-        "label": "Agree",
-        "title": "Goals are too rare to trust",
-        "text": "With so few goals, a season’s results are partly luck. Count the chances a side makes and gives away, and you see its work much sooner. Sack a manager after a run of bad luck and the next one starts from nothing."
-       },
-       {
-        "label": "Disagree",
-        "title": "The table counts points",
-        "text": "The sums treat every shot as an average player’s against an average keeper. They miss the finishing, the set pieces, the way a lead is closed out. A team that plays well and keeps losing may have a flaw nobody is measuring."
-       }
-      ]
-     }
-    ]
-   },
-   "ci-made-really-there": {
-    "kind": "match",
-    "title": {
-     "en": "What was really there",
-     "it": "Cosa c’era davvero",
-     "de": "Was wirklich da war",
-     "es": "Lo que había de verdad",
-     "fr": "Ce qu’il y avait vraiment",
-     "ja": "本当はそこに何があった？",
-     "ko": "실제로 거기 있던 것",
-     "nl": "Wat er echt was",
-     "pl": "Co tam było naprawdę",
-     "pt": "O que estava mesmo lá",
-     "ru": "Что там было на самом деле",
-     "tr": "Orada gerçekte ne vardı?",
-     "zh": "镜头前到底有什么？"
-    },
-    "ask": "What did they point the camera and the microphone at?",
-    "cards": [
-     "cinema-lighting-1",
-     "cinema-practical-4",
-     "cinema-foley-8",
-     "cinema-practical-6",
-     "cinema-miniatures-4",
-     "cinema-silence-1"
-    ],
-    "pairs": [
-     [
-      "Moonlight in Westerns",
-      "Full sun, through a blue filter",
-      "They kept the bright sky out of the frame. Hard sun throws the sharp shadows that a moon would."
-     ],
-     [
-      "A huge explosion",
-      "Petrol, thrown up and set alight",
-      "It burns slowly, big and orange. A real bomb gives a flash and grey dust. The one you picture was made for cameras."
-     ],
-     [
-      "A stabbing",
-      "A knife going into a cabbage",
-      "It lands on the exact frame of the blow, so the ear believes it. Shut your eyes and it is plainly a vegetable."
-     ],
-     [
-      "Dancing on the ceiling",
-      "A room that rolls like a drum",
-      "The camera was fixed to the room and turned with it. Fred Astaire danced on whatever was under his feet."
-     ],
-     [
-      "A spaceship’s hull",
-      "Bits of model tanks, glued on",
-      "For Star Wars they cut up shop-bought kits. Fans still go through photographs, naming the kit each piece came from."
-     ],
-     [
-      "Silence",
-      "A minute of an empty room",
-      "Cut to nothing at all and it sounds like a fault. So the whole crew stands still while the room is recorded."
-     ]
     ]
    },
    "ci-made-share": {
@@ -26834,120 +23658,6 @@ const String kEmbeddedRemote = r'''
      "Ask for a share of something you can count yourself."
     ]
    },
-   "ci-made-how-long": {
-    "kind": "order",
-    "title": {
-     "en": "How long does it last?",
-     "it": "Quanto dura?",
-     "de": "Wie lange dauert das?",
-     "es": "¿Cuánto dura?",
-     "fr": "Ça dure combien ?",
-     "ja": "どれくらいの長さ？",
-     "ko": "얼마나 길까?",
-     "nl": "Hoelang duurt het?",
-     "pl": "Ile to trwa?",
-     "pt": "Quanto tempo dura?",
-     "ru": "Сколько это длится?",
-     "tr": "Ne kadar sürüyor?",
-     "zh": "到底有多长？"
-    },
-    "ask": "How much music is there in a film that seems to have none?",
-    "cards": [
-     "cinema-silence-7",
-     "cinema-screenwriting-1",
-     "cinema-silence-9",
-     "cinema-editing-5",
-     "cinema-flops-5"
-    ],
-    "from": "Shortest",
-    "to": "Longest",
-    "items": [
-     [
-      "In a horror film, from faint click to crash",
-      "0.1 s"
-     ],
-     [
-      "One page of a script, up on the screen",
-      "About 1 min"
-     ],
-     [
-      "All the music in No Country for Old Men",
-      "About 16 min"
-     ],
-     [
-      "What Coppola put back into Apocalypse Now",
-      "Almost 50 min"
-     ],
-     [
-      "John Carter, from opening night to flop",
-      "About 10 days"
-     ]
-    ],
-    "why": "Many leave No Country for Old Men sure it had no music: the notes pass for wind and engines. And the click? It warns your nerves, so a mixer who wants a real jolt keeps the track quiet."
-   },
-   "mu-works-in-your-head": {
-    "kind": "sort",
-    "title": {
-     "en": "In the sound or in your head?",
-     "it": "Nel suono o nella tua testa?",
-     "de": "Im Klang oder in deinem Kopf?",
-     "es": "¿En el sonido o en tu cabeza?",
-     "fr": "Dans le son ou dans ta tête ?",
-     "ja": "音の中？それとも頭の中？",
-     "ko": "소리일까, 머릿속일까?",
-     "nl": "In het geluid of in je hoofd?",
-     "pl": "W dźwięku czy w twojej głowie?",
-     "pt": "No som ou na tua cabeça?",
-     "ru": "В звуке или у тебя в голове?",
-     "tr": "Seste mi, kafanda mı?",
-     "zh": "在声音里，还是在你脑子里？"
-    },
-    "ask": "What do you hear that isn’t there?",
-    "cards": [
-     "music-music-and-mood-4",
-     "music-voice-1",
-     "music-guitar-8",
-     "music-frequencies-7",
-     "music-frequencies-9",
-     "music-hooks-1"
-    ],
-    "sides": [
-     "In the sound",
-     "In your head"
-    ],
-    "items": [
-     [
-      "C minor sounds sadder than C major.",
-      1,
-      "Three-year-olds in tests couldn’t tell sad music from happy. In a valley of Papua New Guinea with little Western music, minor didn’t sound sadder."
-     ],
-     [
-      "On helium, a voice goes squeaky.",
-      0,
-      "The note hardly changes, only its colour. Helium carries sound almost three times faster than air, so your throat rings like a smaller one."
-     ],
-     [
-      "With a longer lead, an electric guitar can sound duller.",
-      0,
-      "The pickup and the lead make a filter between them. Every extra metre pulls its bright peak lower, before a note reaches the amplifier."
-     ],
-     [
-      "On the phone, a man’s deep voice still sounds deep.",
-      1,
-      "The line cuts off everything under about 300 Hz, his real note with it. Your brain works it out again from what is left above."
-     ],
-     [
-      "A tenor with no microphone is heard over a whole orchestra.",
-      0,
-      "Trained singers gather the resonances of the throat near 3,000 Hz. An orchestra is loudest around 500, so the voice has a gap to itself."
-     ],
-     [
-      "A phrase somebody only spoke turns into a tune when it is looped.",
-      1,
-      "Nothing in the recording changes. Once you have the words, you stop listening to what they say and follow the pitch instead."
-     ]
-    ]
-   },
    "mu-works-sticks": {
     "kind": "read",
     "title": {
@@ -27029,116 +23739,6 @@ const String kEmbeddedRemote = r'''
      "It comes when your hands are busy and your head isn’t.",
      "To get one out, chew gum."
     ]
-   },
-   "mu-works-behind": {
-    "kind": "match",
-    "title": {
-     "en": "Behind the sound",
-     "it": "Dietro quel suono",
-     "de": "Was hinter dem Klang steckt",
-     "es": "Detrás del sonido",
-     "fr": "Derrière le son",
-     "ja": "あの音の正体",
-     "ko": "그 소리의 정체",
-     "nl": "Wat achter het geluid zit",
-     "pl": "Co kryje się za dźwiękiem",
-     "pt": "Por trás do som",
-     "ru": "Что стоит за этим звуком",
-     "tr": "O sesin arkasında ne var?",
-     "zh": "声音背后是什么？"
-    },
-    "ask": "Where did that sound come from?",
-    "cards": [
-     "music-autotune-1",
-     "music-reverb-1",
-     "music-layering-1",
-     "music-layering-5",
-     "music-frequencies-1",
-     "music-loudness-war-3"
-    ],
-    "pairs": [
-     [
-      "Auto-Tune",
-      "A way of looking for oil",
-      "Its inventor used to read the echoes of pulses fired into rock. The same sums find the pitch of a voice."
-     ],
-     [
-      "Capitol Records’ echo",
-      "Concrete rooms under a tower",
-      "The mix was played down there through a loudspeaker, and a microphone picked up what the walls gave back."
-     ],
-     [
-      "Lennon’s doubled voice",
-      "A second tape machine, running late",
-      "He hated singing a part twice. A copy that trails by a few wobbling milliseconds passes for another take."
-     ],
-     [
-      "Early Queen’s orchestra",
-      "One home-made guitar",
-      "Brian May recorded it one line at a time, over and over. The sleeves had to say that there were no synthesisers."
-     ],
-     [
-      "Baroque, tuned low",
-      "A harpsichord that slides one key",
-      "Pitch used to change from town to town. Today’s players settled on a semitone low, so one harpsichord can do modern pitch too."
-     ],
-     [
-      "A punchier Metallica",
-      "The copy inside a video game",
-      "The CD was pushed so loud that its peaks were cut flat. Thousands of fans asked for a remaster."
-     ]
-    ]
-   },
-   "ar-look-which-first": {
-    "kind": "order",
-    "title": {
-     "en": "Which came first?",
-     "it": "Cosa è successo prima?",
-     "de": "Was war zuerst da?",
-     "es": "¿Qué fue primero?",
-     "fr": "Dans quel ordre ?",
-     "ja": "先に起きたのはどれ？",
-     "ko": "무엇이 먼저였을까?",
-     "nl": "Wat was er het eerst?",
-     "pl": "Co było pierwsze?",
-     "pt": "O que veio primeiro?",
-     "ru": "Что было раньше?",
-     "tr": "Hangisi önceydi?",
-     "zh": "哪个最早？"
-    },
-    "ask": "When did London run out of mummies for paint?",
-    "cards": [
-     "art-ultramarine-4",
-     "art-motives-4",
-     "art-composition-3",
-     "art-digital-11",
-     "art-mummy-brown-1"
-    ],
-    "from": "Oldest",
-    "to": "Newest",
-    "items": [
-     [
-      "Blue paint settles in a woman’s teeth",
-      "By about 1200"
-     ],
-     [
-      "A new Michelangelo is sold as a Roman antique",
-      "1496"
-     ],
-     [
-      "The rule behind your phone camera’s grid",
-      "1797"
-     ],
-     [
-      "The first photograph goes into a computer",
-      "1957"
-     ],
-     [
-      "A London shop runs out of mummies to grind",
-      "1964"
-     ]
-    ],
-    "why": "The woman most likely licked her brush to a point. That first scan had room for one baby’s face. Mummies made a brown paint. What ended it was an empty stockroom, and not a bad conscience."
    },
    "ar-look-clues": {
     "kind": "read",
@@ -27224,120 +23824,6 @@ const String kEmbeddedRemote = r'''
      "Start with the last room, while your eyes are fresh."
     ]
    },
-   "ar-look-made-of": {
-    "kind": "match",
-    "title": {
-     "en": "What colours are made of",
-     "it": "Di cosa sono fatti i colori",
-     "de": "Woraus Farben gemacht sind",
-     "es": "De qué están hechos los colores",
-     "fr": "De quoi sont faites les couleurs",
-     "ja": "色は何でできている？",
-     "ko": "색은 무엇으로 만들까?",
-     "nl": "Waar kleuren van gemaakt zijn",
-     "pl": "Z czego robi się kolory",
-     "pt": "De que são feitas as cores",
-     "ru": "Из чего делают краски",
-     "tr": "Renkler nelerden yapılır?",
-     "zh": "颜料是用什么做的？"
-    },
-    "ask": "Why is the Statue of Liberty left green?",
-    "cards": [
-     "art-ultramarine-1",
-     "art-public-statues-3",
-     "art-synthetics-10",
-     "art-synthetics-4",
-     "art-perspective-2",
-     "art-ultramarine-5"
-    ],
-    "pairs": [
-     [
-      "The dearest blue",
-      "A stone kneaded into wax",
-      "Ground up, lapis lazuli is a dull grey-blue. Work the dough under lye: the blue sinks out, and the grey stays in."
-     ],
-     [
-      "Liberty’s green",
-      "A crust that guards the copper",
-      "Sea air grew it in a few decades. The metal behind is about 2.4 mm thick, so nobody is keen to scrub."
-     ],
-     [
-      "Van Gogh’s white roses",
-      "Pink, after years of light",
-      "He had written to his brother that the colour wouldn’t last, and so he laid it on raw. It faded on the wall."
-     ],
-     [
-      "Monastral blue",
-      "A batch spoiled by its iron pot",
-      "In 1928 the iron got into the reaction. By 1935 the impurity had a name and was on sale."
-     ],
-     [
-      "A sky over Florence",
-      "Polished silver",
-      "Brunelleschi put it on his test picture of the Baptistery. The real clouds went by in it."
-     ],
-     [
-      "The whitest washing",
-      "A touch of blue in the rinse",
-      "Blue cancels the yellow of old cotton. The cloth looks whiter, and gives back slightly less light."
-     ]
-    ]
-   },
-   "cu-art-notice": {
-    "kind": "guess",
-    "title": {
-     "en": "How much do you notice?",
-     "it": "Quanto ti sfugge?",
-     "de": "Wie viel fällt dir auf?",
-     "es": "¿Cuánto se te escapa?",
-     "fr": "Qu’est-ce qui t’échappe ?",
-     "ja": "どれだけ気づいてる？",
-     "ko": "얼마나 알아챌까?",
-     "nl": "Hoeveel valt je op?",
-     "pl": "Ile naprawdę zauważasz?",
-     "pt": "Quanto te escapa?",
-     "ru": "Сколько ты замечаешь?",
-     "tr": "Ne kadarını fark ediyorsun?",
-     "zh": "你注意到了多少？"
-    },
-    "ask": "How much gets past you in a gallery, a cinema, a song?",
-    "cards": [
-     "art-seeing-for-yourself-2",
-     "cinema-cgi-9",
-     "music-hooks-8"
-    ],
-    "items": [
-     {
-      "id": "cu-art-notice-1",
-      "question": "An art historian makes her students sit in front of one painting. For how long?",
-      "value": 180,
-      "low": 0,
-      "high": 300,
-      "step": 10,
-      "unit": "minutes",
-      "line": "It took her nine minutes to see that a boy’s ear echoes a squirrel’s fur. Visitors to the Met give a picture about 17 seconds."
-     },
-     {
-      "id": "cu-art-notice-2",
-      "question": "Mad Max: Fury Road is famous for real stunts. How many of its shots have digital effects?",
-      "value": 75,
-      "low": 0,
-      "high": 100,
-      "unit": "%",
-      "line": "They wiped out safety rigs, swapped skies and raised a sandstorm. The best effects are the ones nobody mentions."
-     },
-     {
-      "id": "cu-art-notice-3",
-      "question": "Over 12,000 people played a name-that-tune game. How fast did they get the catchiest hit?",
-      "value": 2.3,
-      "low": 0,
-      "high": 10,
-      "step": 0.1,
-      "unit": "seconds",
-      "line": "Wannabe, by the Spice Girls. A typical hit of 2015 would still have been in its intro."
-     }
-    ]
-   },
    "cu-art-quick-fix": {
     "kind": "read",
     "title": {
@@ -27417,124 +23903,6 @@ const String kEmbeddedRemote = r'''
      "Many styles began as a way out of trouble.",
      "Ask first what was going wrong that day.",
      "Leave what it means for later."
-    ]
-   },
-   "cu-art-still-real": {
-    "kind": "side",
-    "title": {
-     "en": "Is it still the real thing?",
-     "it": "È ancora autentico?",
-     "de": "Ist das noch echt?",
-     "es": "¿Sigue siendo auténtico?",
-     "fr": "C’est encore du vrai ?",
-     "ja": "それはまだ本物？",
-     "ko": "그래도 진짜일까?",
-     "nl": "Is dat nog wel echt?",
-     "pl": "Czy to wciąż autentyczne?",
-     "pt": "Ainda é autêntico?",
-     "ru": "Это всё ещё настоящее?",
-     "tr": "Hâlâ gerçek mi?",
-     "zh": "这还算真的吗？"
-    },
-    "ask": "When does a work stop being the artist’s own?",
-    "cards": [
-     "cinema-cgi-10",
-     "music-autotune-5"
-    ],
-    "items": [
-     {
-      "id": "cu-art-still-real-1",
-      "question": "A dead actor may star in a new film, if the heirs say yes.",
-      "ask": "Would you let your grandchildren hire out your face?",
-      "sides": [
-       {
-        "label": "Agree",
-        "title": "Who knew them better?",
-        "text": "The heirs already sell the name, the voice and the face. Few people are better placed to say what the actor would have wanted. Since 2024 California has asked for exactly this consent, so nothing is done behind anyone’s back."
-       },
-       {
-        "label": "Disagree",
-        "title": "Nobody asked the actor",
-        "text": "Acting is a string of choices made by somebody alive. A copy makes new ones in the actor’s name, at a price somebody else agreed. The heirs may simply need the money. And it takes a part from an actor who is still here."
-       }
-      ]
-     },
-     {
-      "id": "cu-art-still-real-2",
-      "question": "A record should say when the singer’s voice was tuned.",
-      "ask": "Would you like your favourite song less if you found out?",
-      "sides": [
-       {
-        "label": "Agree",
-        "title": "Say what I am clapping for",
-        "text": "Singing in tune is part of what we admire, and part of what a ticket pays for. Fix it in silence and you may be selling a skill that isn’t there. In France, since 2017, an advert must say when a model’s photo was retouched."
-       },
-       {
-        "label": "Disagree",
-        "title": "Every record is built",
-        "text": "Tape was always cut and glued. The best syllables of twenty takes become one line, with the echo of a room that never existed. Tuning is one more touch, routine in pop. Label nearly everything and the label says nothing."
-       }
-      ]
-     }
-    ]
-   },
-   "catch-on-set-off": {
-    "kind": "match",
-    "title": {
-     "en": "What set it off",
-     "it": "Che cosa l’ha lanciato",
-     "de": "Was es ins Rollen brachte",
-     "es": "Lo que lo puso de moda",
-     "fr": "Ce qui l’a lancé",
-     "ja": "流行のきっかけ",
-     "ko": "유행의 진짜 계기",
-     "nl": "Waardoor het aansloeg",
-     "pl": "Dlaczego to chwyciło",
-     "pt": "O que o fez pegar",
-     "ru": "Почему это выстрелило",
-     "tr": "Onu tutturan neydi?",
-     "zh": "它为什么火了？"
-    },
-    "ask": "Who or what gave it the push?",
-    "cards": [
-     "art-hype-in-art-2",
-     "cinema-censored-films-2",
-     "pop_culture-why-trends-return-1",
-     "pop_culture-status-signals-2",
-     "pop_culture-style-6",
-     "pop_culture-memes-10"
-    ],
-    "pairs": [
-     [
-      "The Mona Lisa",
-      "A theft",
-      "In 1911 crowds queued to look at four iron hooks. Until then it was mostly connoisseurs who loved it."
-     ],
-     [
-      "Life of Brian, in Sweden",
-      "A ban in Norway",
-      "The Swedish ads said it was so funny that Norway had banned it. Forbid a film and you tell people there is something in it."
-     ],
-     [
-      "The name Emma",
-      "Running out of grandmothers",
-      "A top name in the 1880s, it sounded old while old women carried it. By 2008 it was America’s number one."
-     ],
-     [
-      "A suntan",
-      "Work that moved indoors",
-      "Pale skin used to prove you didn’t labour in the fields. With the poor in factories, a tan proved you could afford the sun."
-     ],
-     [
-      "Casual Friday",
-      "A booklet from a trouser maker",
-      "In 1992 Levi Strauss sent a guide to dressing down to about 25,000 personnel managers. The trousers in the photos did the rest."
-     ],
-     [
-      "Keep Calm and Carry On",
-      "A find among old books",
-      "Printed by the million in 1939, and hardly ever put up. In 2000 a bookseller in Alnwick found one and framed it."
-     ]
     ]
    },
    "catch-on-label": {
@@ -27619,123 +23987,6 @@ const String kEmbeddedRemote = r'''
      "Hide the labels, choose, and only then look."
     ]
    },
-   "catch-on-everyone": {
-    "kind": "spot",
-    "title": {
-     "en": "Everybody wants one",
-     "it": "Lo vogliono tutti",
-     "de": "Das wollen alle",
-     "es": "Lo quiere todo el mundo",
-     "fr": "Tout le monde en veut",
-     "ja": "みんなが欲しがってる",
-     "ko": "다들 갖고 싶어 해",
-     "nl": "Iedereen wil er een",
-     "pl": "Każdy chce to mieć",
-     "pt": "Toda a gente quer um",
-     "ru": "Все этого хотят",
-     "tr": "Herkes bundan istiyor",
-     "zh": "大家都想要"
-    },
-    "ask": "Who is really in this crowd?",
-    "cards": [
-     "pop_culture-bandwagons-2",
-     "pop_culture-manufactured-fame-1",
-     "pop_culture-fake-reviews-2",
-     "pop_culture-hype-and-money-2",
-     "pop_culture-manufactured-fame-2"
-    ],
-    "look": "post",
-    "from": "The Quiet Flask",
-    "head": "The bottle everyone is talking about",
-    "lines": [
-     "300,000 people follow us already. Thank you!",
-     "Steel, half a litre, fits a bike.",
-     "Hundreds of reviews, all four stars and up.",
-     "“I take mine up every mountain.” Nina, climber #ad",
-     "No. 1 this week, with a free cap in every box."
-    ],
-    "marks": [
-     [
-      "everyone is talking about",
-      "A crowd saves you judging for yourself. It speaks for the first few people in it: the rest only followed."
-     ],
-     [
-      "300,000 people",
-      "It makes you feel late. Followers are sold by the thousand, and one firm in Florida sold more than 200 million."
-     ],
-     [
-      "all four stars and up",
-      "With no bad ones in sight you stop looking. A clothes shop once held back hundreds of thousands of poorer reviews."
-     ],
-     [
-      "#ad",
-      "It feels honest, and leaves out the sum. The sum is what tells you how far to trust the praise."
-     ],
-     [
-      "a free cap in every box",
-      "Now nobody can tell who wanted the bottle. Until 2020 a T-shirt could carry its album up the US chart the same way."
-     ]
-    ]
-   },
-   "ph-through-argue": {
-    "kind": "side",
-    "title": {
-     "en": "Good for an argument",
-     "it": "Da discutere a cena",
-     "de": "Gut zum Streiten",
-     "es": "Para discutir un rato",
-     "fr": "De quoi se disputer",
-     "ja": "友だちと議論したくなる問い",
-     "ko": "친구와 따져 볼 만한 것",
-     "nl": "Goed voor een discussie",
-     "pl": "W sam raz do kłótni",
-     "pt": "Bom para discutir",
-     "ru": "Есть о чём поспорить",
-     "tr": "Tartışmaya değer",
-     "zh": "值得争一争"
-    },
-    "ask": "Can a thief be brave?",
-    "cards": [
-     "philosophy-virtue-10",
-     "philosophy-confucius-3"
-    ],
-    "items": [
-     {
-      "id": "ph-through-argue-1",
-      "question": "A bank robber who keeps his head under fire is brave.",
-      "ask": "Would you say so to the cashier?",
-      "sides": [
-       {
-        "label": "Agree",
-        "title": "In a fireman it earns a medal",
-        "text": "Courage is keeping your fear in hand while the danger is real, and he does. Philippa Foot thought that even a murderer can have it: the courage is real, it just isn’t a virtue in him. Not liking the man doesn’t change the word."
-       },
-       {
-        "label": "Disagree",
-        "title": "Brave for what?",
-        "text": "Aristotle kept the word for people who face danger for something fine. To risk your life for a bag of money is to get wrong what is worth the risk, and that is recklessness. Keep “brave” for whoever stays in the burning house."
-       }
-      ]
-     },
-     {
-      "id": "ph-through-argue-2",
-      "question": "The law should make grown children visit their parents.",
-      "ask": "Would you want a visit from somebody who’d be fined for staying away?",
-      "sides": [
-       {
-        "label": "Agree",
-        "title": "Dogs get fed too",
-        "text": "Feeding your parents isn’t enough, said Confucius: people feed their dogs and horses. When the children drift away, a law that names the duty is something a parent can point to. China has required visits since 2013."
-       },
-       {
-        "label": "Disagree",
-        "title": "Love goes sour on orders",
-        "text": "You owe for the favours you asked for, and nobody asks to be brought up. What is left is love, and no law can call that in. A visit made to dodge a fine brings company, not a child."
-       }
-      ]
-     }
-    ]
-   },
    "ph-through-doubt": {
     "kind": "read",
     "title": {
@@ -27815,65 +24066,6 @@ const String kEmbeddedRemote = r'''
      "If a doubt could spread, tip out the whole basket.",
      "If nobody can settle it, let it go.",
      "Change your mind often, and by a little."
-    ]
-   },
-   "ph-through-tortoise": {
-    "kind": "match",
-    "title": {
-     "en": "What is the tortoise for?",
-     "it": "A che serve la tartaruga?",
-     "de": "Wozu die Schildkröte?",
-     "es": "¿Para qué sirve la tortuga?",
-     "fr": "À quoi sert la tortue ?",
-     "ja": "カメは何の役に立つ？",
-     "ko": "거북이는 왜 나왔을까?",
-     "nl": "Waar is die schildpad voor?",
-     "pl": "Po co tu ten żółw?",
-     "pt": "Para que serve a tartaruga?",
-     "ru": "Зачем тут черепаха?",
-     "tr": "Kaplumbağa ne işe yarıyor?",
-     "zh": "乌龟是干什么用的？"
-    },
-    "ask": "What can you prove with a clock, an elm and a tortoise?",
-    "cards": [
-     "philosophy-how-do-you-know-1",
-     "philosophy-thought-experiments-1",
-     "philosophy-trust-and-experts-2",
-     "philosophy-sorites-1",
-     "philosophy-doubt-7",
-     "philosophy-hidden-premises-2"
-    ],
-    "pairs": [
-     [
-      "A stopped clock",
-      "You can be right by luck",
-      "It stopped exactly twelve hours ago. You read it, you believe it, it’s true. And still you didn’t know the time."
-     ],
-     [
-      "Two stones tied together",
-      "Heavy things don’t fall faster",
-      "Galileo’s point: if they did, the light one would hold the heavy one back. Yet the pair weighs more, and should speed up."
-     ],
-     [
-      "An elm and a beech",
-      "You live on other people’s knowledge",
-      "Hilary Putnam couldn’t tell one from the other. His word “elm” still meant elm, because somebody else can."
-     ],
-     [
-      "One hair",
-      "There is a line, and nobody can find it",
-      "Timothy Williamson says that a single hair makes a man bald. Which one, we will never know."
-     ],
-     [
-      "A zebra at the zoo",
-      "Evidence for this may not settle that",
-      "The stripes rule out a horse. They don’t rule out a mule that somebody has painted."
-     ],
-     [
-      "A tortoise who won’t give in",
-      "Nobody can draw the conclusion for you",
-      "In Lewis Carroll it grants every step, then asks for one more rule to say that the next step follows."
-     ]
     ]
    }
   },

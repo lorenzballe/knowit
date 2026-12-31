@@ -124,6 +124,15 @@ import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/explore/blocks/core/paths_block.dart'
     show kPathFreeCards, kPathOpeners;
 import 'package:astuto/main.dart' show kColumnWidth;
+import 'package:astuto/paths/chapter_page.dart'
+    show
+        kPathChapterTitle,
+        kPathSignLeast,
+        kPathSignTall,
+        kPathStepAsk,
+        kPathStepLeast,
+        kPathStepRow,
+        kPathStepTitle;
 import 'package:astuto/paths/path_cards.dart'
     show kPathCardTop, kPathPosterTall, kPathPosterTop;
 import 'package:astuto/paths/path_chapter.dart'
@@ -134,6 +143,8 @@ import 'package:astuto/paths/path_view.dart'
     show kPathContents, kPathContentsSize, kPathTitleSize;
 import 'package:astuto/paths/play/stage.dart'
     show kActFoot, kActTile, kActTitle, kActWhy;
+import 'package:astuto/paths/play/story_play.dart'
+    show kStepAsk, kStepPicture, kStepText, kStepTitle, kStepTurn, kStepWait;
 import 'package:astuto/paths/play/talk_play.dart' show kActTalk;
 import 'package:astuto/paths/path_search.dart'
     show kSearchBooks, kSearchHeld, kSearchPaths;
@@ -141,12 +152,17 @@ import 'package:astuto/paths/paths.dart'
     show
         kPathAhead,
         kPathFreeActs,
+        kPathFreeScreens,
         kPathShade,
         kPathCardSeconds,
         kPathFreeSteps,
         kPathInOrder,
         kPathPass,
         kPathQuestions;
+import 'package:astuto/paths/sign.dart'
+    show kPathSign, kPathSignGlow, kPathSignLight;
+import 'package:astuto/paths/sign_card.dart'
+    show kPathCardRow, kPathCardSign, kPathCardTitle, kPathSignCards;
 import 'package:astuto/remote/knobs.dart';
 import 'package:astuto/screens/mix_screen.dart' show kMixGlow;
 import 'package:astuto/widgets/web/page_turn.dart' show kCardTurnMs;
@@ -255,6 +271,27 @@ final List<Object> _declared = [
   kPathRoomy,
   kPathSigns,
   kPathFreeActs,
+  kPathFreeScreens,
+  kPathSign,
+  kPathSignGlow,
+  kPathSignLight,
+  kPathSignCards,
+  kPathSignTall,
+  kPathSignLeast,
+  kPathChapterTitle,
+  kPathStepTitle,
+  kPathStepRow,
+  kPathStepLeast,
+  kPathStepAsk,
+  kPathCardSign,
+  kPathCardTitle,
+  kPathCardRow,
+  kStepPicture,
+  kStepTitle,
+  kStepText,
+  kStepAsk,
+  kStepWait,
+  kStepTurn,
   kActTitle,
   kActWhy,
   kActTile,

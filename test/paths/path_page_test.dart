@@ -104,7 +104,14 @@ int _docs = 0;
 
 /// The build's own document, but with a path's page in words, as it was
 /// before its picture and still is where there is none.
-void _inWords() {
+void _inWords() =>
+    _with({'path.road': false, 'path.sign': false, 'path.signCards': false});
+
+/// The same, but with the drawn road and the chapters' sheets, as they were
+/// before the signs and still are where the document says so.
+void _onTheRoad() => _with({'path.sign': false, 'path.signCards': false});
+
+void _with(Map<String, bool> flags) {
   final Map<String, Object?> app = plain.parts['app']! as Map<String, Object?>;
   Remote.adopt(
     RemoteConfig(
@@ -114,10 +121,7 @@ void _inWords() {
         ...plain.parts,
         'app': {
           ...app,
-          'flags': {
-            ...?app['flags'] as Map<String, Object?>?,
-            'path.road': false,
-          },
+          'flags': {...?app['flags'] as Map<String, Object?>?, ...flags},
         },
       },
     ),
@@ -324,6 +328,8 @@ void main() {
   });
 
   group('its picture', () {
+    setUp(_onTheRoad);
+
     testWidgets('every path has one: what it promises, the next step, and a '
         'stop for each chapter, all on the first screen', (tester) async {
       final AppState app = await readyApp();
@@ -699,12 +705,16 @@ void main() {
       final LearnPath path = _path;
       final [PathStep first, PathStep second, ...] = path.steps.toList();
       await _page(tester, app, path);
-      // Every chapter but the one the reader is in wears the padlock.
+      // On its page no chapter wears a padlock: those ahead are only unlit.
+      expect(find.byIcon(Icons.lock_rounded), findsNothing);
+      final PathChapter chapter = path.chapters.first;
+      await _tap(tester, 'path-open-${chapter.id}');
+      // On the chapter's, every step but the one the reader is at does.
       expect(
         find.byIcon(Icons.lock_rounded),
-        findsNWidgets(path.everyChapter.length - 1),
+        findsNWidgets(chapter.steps.length - 1),
       );
-      await _step(tester, path, second);
+      await _tap(tester, 'path-step-${second.id}');
       expect(_key('path-first'), findsOneWidget);
       expect(find.byType(DeckViewerScreen), findsNothing);
       expect(
@@ -780,8 +790,9 @@ void main() {
       expect(find.byType(PathCheckEnd), findsOneWidget);
       expect(_key('path-score'), findsOneWidget);
       // Most of them right: on to what is next, never back to the start.
+      // Others to try are a line under it.
       expect(_key('path-next'), findsOneWidget);
-      expect(_key('path-again'), findsNothing);
+      expect(_key('path-again'), findsOneWidget);
       // The reader's own answers are not touched by a check.
       expect(app.answers, isEmpty);
       await _tap(tester, 'path-back');
@@ -864,8 +875,12 @@ void main() {
       await end(const [true, true, false], 100);
       expect(_key('path-next'), findsNothing);
       expect(_key('path-again'), findsOneWidget);
-      // Most of them right and the way on: that alone, as built.
+      // As built, most of them right is the way on, and others to try under
+      // it; with all of them right there is nothing to do again.
       await end(const [true, true, true, false, false], 60);
+      expect(_key('path-next'), findsOneWidget);
+      expect(_key('path-again'), findsOneWidget);
+      await end(const [true, true, true], 60);
       expect(_key('path-next'), findsOneWidget);
       expect(_key('path-again'), findsNothing);
       expect(tester.takeException(), isNull);
