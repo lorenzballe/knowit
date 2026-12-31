@@ -108,7 +108,7 @@ RemoteConfig _document({Json flags = const {}}) {
   final Json app = doc['app']! as Json;
   doc['app'] = {
     ...app,
-    'flags': {...?app['flags'] as Json?, ...flags},
+    'flags': {...?app['flags'] as Json?, 'path.signCards': true, ...flags},
   };
   doc['hash'] = 'sign-test-${flags.keys.join()}-${flags.values.join()}';
   return RemoteConfig.parse(jsonEncode(doc));
