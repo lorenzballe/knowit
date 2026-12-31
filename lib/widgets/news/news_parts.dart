@@ -15,26 +15,32 @@ import '../../models/pill.dart';
 import '../../theme.dart';
 
 /// Where a story is filed: its subject, by name and in its colour, or the
-/// world desk, in the page's own ink.
+/// world desk, in the ink of wherever it is written.
 class NewsDesk {
-  const NewsDesk(this.name, this.color);
+  const NewsDesk(this.name, this.color, {this.plain = false});
 
   final String name;
   final Color color;
 
-  /// The colour as a dot, rule or word on the page: on paper the pale
-  /// desks (Economics' yellow, Sport's lime) are deepened so they show.
-  Color mark(BuildContext context) => legibleOn(color, context.p.surface);
+  /// Whether the desk has no colour of its own: [color] is then the page's
+  /// ink, and over a photograph, light words on dark, it is not that one.
+  final bool plain;
+
+  /// The colour as a dot, rule or word where [context] stands: on paper the
+  /// pale desks (Economics' yellow, Sport's lime) are deepened so they show.
+  Color mark(BuildContext context) =>
+      plain ? context.p.ink : legibleOn(color, context.p.surface);
 
   static NewsDesk of(BuildContext context, Pill pill) {
     if (NewsPaper.isWorld(pill)) {
-      return NewsDesk(context.l10n.newsWorld, context.p.ink);
+      return NewsDesk(context.l10n.newsWorld, context.p.ink, plain: true);
     }
     final String? key = topicKeyForName(pill.topic);
     final TopicStyle? style = key == null ? null : kTopics[key];
     return NewsDesk(
       key == null ? pill.topic : context.l10n.subjectName(key),
       style?.color ?? context.p.ink,
+      plain: style == null,
     );
   }
 }

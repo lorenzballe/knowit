@@ -387,6 +387,7 @@
   "news.pictureTint": {"type": "count", "default": 3, "min": 0, "max": 40},
   "news.pictureFade": {"type": "count", "default": 72, "min": 0, "max": 200},
   "news.pictureTop": {"type": "count", "default": 60, "min": 0, "max": 100},
+  "news.pictureTall": {"type": "count", "default": 74, "min": 40, "max": 100},
   "news.storyPicture": {"type": "count", "default": 210, "min": 120, "max": 360},
   "news.storyPictureAt": {"type": "count", "default": 7, "min": 0, "max": 100},
   "daily.height": {"type": "count", "default": 512, "min": 420, "max": 640},

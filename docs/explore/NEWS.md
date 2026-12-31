@@ -27,7 +27,9 @@ The flow prototyped in `tool/news_flow_shots.dart`
   the news. Writer output cap 2,000 to 2,400 tokens: under a cent a day more.
 
 - **Photographs (20 December 2026, the owner's ask)**: a story may carry
-  `scene.picture` (`url` https, `credit`, `licence`, `page`); the card
+  `scene.picture` (`url` https, `credit`, `licence`, `page`, and `at` if
+  need be: which part of it is kept where there is no room for all of it,
+  in hundredths from its top); the card
   stands on it, light words on a dark foot in both themes, and the story's
   page shows it at its head with the credit under it. Without a credit no
   picture is shown; without a picture, or if it does not load, the drawn
@@ -35,6 +37,7 @@ The flow prototyped in `tool/news_flow_shots.dart`
   Commons and public bodies' own, never an outlet's. Knobs:
   `news.pictures`, `news.pictureScrim`, `news.pictureLift`,
   `news.pictureTint`, `news.pictureFade`, `news.pictureTop`,
+  `news.pictureTall`,
   `news.storyPicture`, `news.storyPictureAt`.
 - **The photograph is seen (31 December 2026)**: the card stood on a foot
   tinted with a fifth of the subject's colour from its middle down, which
@@ -43,6 +46,8 @@ The flow prototyped in `tool/news_flow_shots.dart`
   (`NewsFoot`): above them the picture is left as it was taken, whatever the
   card's height and the headline's lines. The foot is near black, and a card
   with a photograph stands taller, in a row, alone and on the news page.
+  The photograph takes the card's upper three quarters and no more: filling
+  the card, a wide one showed its sky and kept its city behind the headline.
 - **The server's pictures** (`functions/src/newsPicture.ts`): the writer
   names three Wikipedia articles, the best first (never a country: its
   article opens on its flag), the last of them always the plain thing the

@@ -582,6 +582,7 @@ The knobs this build reads:
 | `news.pictureTint` | number | 3 | 0 to 40 | How much of the subject's colour the foot of a photograph has, in hundredths; the rest is near black | `NewsField.kTint` (lib/widgets/news/news_field.dart) |
 | `news.pictureFade` | number | 72 | 0 to 200 | Over how many points above its words a story's photograph darkens into its foot; higher up it is as it was taken | `NewsField.kFade` (lib/widgets/news/news_field.dart) |
 | `news.pictureTop` | number | 60 | 0 to 100 | How dark a story's photograph goes at its top edge, under the subject's name, in hundredths | `NewsField.kTop` (lib/widgets/news/news_field.dart) |
+| `news.pictureTall` | number | 74 | 40 to 100 | How much of a card's height a story's photograph takes, in hundredths from the top; the rest is the words' | `NewsField.kTall` (lib/widgets/news/news_field.dart) |
 | `news.storyPicture` | number | 210 | 120 to 360 | The height of the photograph at the head of a story's page, in points | `NewsStoryPicture.kHeight` (lib/widgets/news/news_field.dart) |
 | `news.storyPictureAt` | number | 7 | 0 to 100 | Which part of a tall photograph the story's page keeps, in hundredths from its top | `NewsStoryPicture.kAt` (lib/widgets/news/news_field.dart) |
 | `daily.height` | number | 512 | 420 to 640 | How tall the large card of the day stands on Explore, in points; it grows with the reader's text | `kDailyHeight` (lib/explore/blocks/core/daily_card_block.dart) |

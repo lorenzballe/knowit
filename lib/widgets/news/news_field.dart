@@ -42,13 +42,14 @@ NewsMotif newsMotif(Pill pill) {
 /// A desk by its key ([NewsPaper.deskOf]): its name and colour.
 NewsDesk newsDeskOf(BuildContext context, String key) {
   if (key == NewsPaper.worldDesk) {
-    return NewsDesk(context.l10n.newsWorld, context.p.ink);
+    return NewsDesk(context.l10n.newsWorld, context.p.ink, plain: true);
   }
   final String? topic = topicKeyForName(key);
   final TopicStyle? style = topic == null ? null : kTopics[topic];
   return NewsDesk(
     topic == null ? key : context.l10n.subjectName(topic),
     style?.color ?? context.p.ink,
+    plain: style == null,
   );
 }
 
@@ -289,16 +290,30 @@ class NewsField extends StatefulWidget {
     max: 160,
   );
 
+  /// How much of a card's height its photograph takes, in hundredths from
+  /// the top: the rest is the words'. Filling the card, a wide photograph
+  /// showed its sky and kept its city behind the headline.
+  static const RemoteNumber kTall = RemoteNumber(
+    'news.pictureTall',
+    fallback: 74,
+    min: 40,
+    max: 100,
+  );
+
   /// The picture at an address; a camera swaps it for a file's.
   static NewsPhoto photo = _network;
   static ImageProvider _network(Uri url) => NetworkImage(url.toString());
 
   /// [pill]'s photograph, or null: none named, or switched off.
   static ImageProvider? photoOf(Pill pill) {
-    if (kPictures.value != 1) return null;
+    final NewsPicture? pic = pictureOf(pill);
+    return pic == null || kPictures.value != 1 ? null : photo(pic.url);
+  }
+
+  /// The photograph [pill] names, shown or not.
+  static NewsPicture? pictureOf(Pill pill) {
     final Scene? s = pill.scene;
-    final NewsPicture? pic = s is NewsScene ? s.picture : null;
-    return pic == null ? null : photo(pic.url);
+    return s is NewsScene ? s.picture : null;
   }
 
   /// How much taller than its words ask a card of [stories] stands: [kLift]
@@ -390,15 +405,39 @@ class _NewsFieldState extends State<NewsField> {
       child: Stack(
         fit: StackFit.passthrough,
         children: [
+          Positioned.fill(child: ColoredBox(color: ground)),
           Positioned.fill(
-            child: Image(
-              image: shot,
-              fit: BoxFit.cover,
-              // The picture keeps to the card's upper half, where the
-              // words leave it room.
-              alignment: const Alignment(0, -1),
-              excludeFromSemantics: true,
-              errorBuilder: (_, _, _) => ColoredBox(color: ground),
+            child: FractionallySizedBox(
+              alignment: Alignment.topCenter,
+              heightFactor: NewsField.kTall.value / 100,
+              child: Image(
+                image: shot,
+                fit: BoxFit.cover,
+                // What it has no room for goes from its foot, unless the
+                // paper says otherwise: a portrait has its face above.
+                alignment: Alignment(
+                  0,
+                  (NewsField.pictureOf(pill)?.at ?? 0) / 50 - 1,
+                ),
+                excludeFromSemantics: true,
+                errorBuilder: (_, _, _) => ColoredBox(color: ground),
+              ),
+            ),
+          ),
+          // Its lower edge melts into the card, behind the words.
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: [
+                    NewsField.kTall.value / 100 - 0.17,
+                    NewsField.kTall.value / 100,
+                  ],
+                  colors: [ground.withValues(alpha: 0), ground],
+                ),
+              ),
             ),
           ),
           // Dark for a moment at the very top too, under the subject's name.
@@ -535,7 +574,8 @@ class NewsStoryPicture extends StatefulWidget {
   );
 
   /// Which part of a photograph taller than that it keeps, in hundredths
-  /// from its top: high, where a portrait has its face.
+  /// from its top: high, where a portrait has its face. The paper may say
+  /// it of a single one ([NewsPicture.at]).
   static const RemoteNumber kAt = RemoteNumber(
     'news.storyPictureAt',
     fallback: 7,
@@ -553,8 +593,7 @@ class _NewsStoryPictureState extends State<NewsStoryPicture> {
   @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
-    final Scene? s = widget.pill.scene;
-    final NewsPicture? pic = s is NewsScene ? s.picture : null;
+    final NewsPicture? pic = NewsField.pictureOf(widget.pill);
     final ImageProvider? shot = NewsField.photoOf(widget.pill);
     if (pic == null || shot == null || _failed) return const SizedBox.shrink();
     return Pad(
@@ -570,7 +609,10 @@ class _NewsStoryPictureState extends State<NewsStoryPicture> {
                 key: ValueKey('news-picture-${widget.pill.id}'),
                 image: shot,
                 fit: BoxFit.cover,
-                alignment: Alignment(0, NewsStoryPicture.kAt.value / 50 - 1),
+                alignment: Alignment(
+                  0,
+                  (pic.at ?? NewsStoryPicture.kAt.value) / 50 - 1,
+                ),
                 excludeFromSemantics: true,
                 errorBuilder: (_, _, _) {
                   WidgetsBinding.instance.addPostFrameCallback((_) {
