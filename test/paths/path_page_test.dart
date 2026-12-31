@@ -17,6 +17,7 @@ import 'package:astuto/explore/blocks/core/paths_block.dart'
     show PathMore, kPathFree;
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/models/pill.dart';
+import 'package:astuto/paths/chapter_end.dart';
 import 'package:astuto/paths/path_rows.dart';
 import 'package:astuto/paths/path_steps.dart';
 import 'package:astuto/paths/path_view.dart';

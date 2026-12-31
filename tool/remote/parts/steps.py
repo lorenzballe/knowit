@@ -1,5 +1,6 @@
-"""The steps of the paths that are not cards (remote/steps.json): something
-short to read, and things to do with the hands.
+"""The steps of the paths that are not cards (remote/steps.json): one told a
+screen at a time, something short to read, and things to do with the hands;
+and the questions the chapters end on.
 
     {"words": {"match.how": {"en": "Tap one on each side", "it": "…"}},
      "steps": {
@@ -19,6 +20,13 @@ question it opens on (`ask`), which the step before it ends on, and the
 `cards` of the bank that what it says was taken from: a fact in a step is one
 the bank has checked. What else it holds is its kind's own:
 
+    story   `screens`, 2 to 40, in order, a notch each at the top of the page,
+            and anything on each (_screen, below): a `picture`, a `figure`, a
+            `title` and `text`, somebody's words (`quote`, `by`), how a whole
+            divides (`parts`), what to keep (`points`), a `card` of the
+            bank's, a question (`ask`). Builds that cannot tell one leave it
+            out: a chapter has it in its `walk`, not in its `steps`
+            (parts/paths.py)
     read    `pages`, 3 to 7: {"title", "text"}, {"figure", "title", "text"},
             {"quote", "by"}, each with a drawing (`art`, an SVG) or without;
             `more`, a list of paragraphs, is said on the page read down only
@@ -34,6 +42,14 @@ the bank has checked. What else it holds is its kind's own:
             and `marks`, 3 to 6: [the very words, why]
     talk    `who` and `turns`, 2 to 5: {"says", "replies": [[what, 0 or 1,
             what comes of it], …]}
+
+`asks` is what the chapters end on, by the chapter's id, the same for every
+path that has it: from 3 to 30 questions, each with its answers, the right one
+and why. The app takes as many as `path.questions` says, others each time;
+a chapter without any is asked from its cards.
+
+    "asks": {"prices": [{"question": "…", "answers": ["…", "…", "…"],
+                         "right": 1, "why": "…", "source": "…"}, …]}
 
 Everything stands on one screen of the smallest phone, which is what the
 lengths below are for. The app reads them in lib/paths/acts.dart; a kind a
@@ -54,7 +70,7 @@ ART_NOT = re.compile(r"<script|<image|<text|<foreignObject|\bon\w+=|https?://(?!
 
 TITLE, ASK = 34, 84
 
-KINDS = ("read", "match", "order", "sort", "guess", "side", "spot", "talk", "page")
+KINDS = ("story", "read", "match", "order", "sort", "guess", "side", "spot", "talk", "page")
 LOOKS = ("ad", "mail", "post", "news", "letter")
 
 # The words the steps say of themselves, whatever is in them, and the most
@@ -69,8 +85,11 @@ WORDS = {
     "side.agree": 22, "side.disagree": 22, "side.forWord": 40, "side.againstWord": 40, "side.askWord": 26,
     "side.next": 30, "side.both": 30, "side.now": 50, "side.moved": 44, "side.lock": 26, "side.share": 40,
     "side.alone": 50, "side.first": 56,
+    "story.guess": 30, "story.said": 40, "story.answers": 30, "story.score": 20, "story.keep": 30, "story.next": 26, "story.more": 34,
+    "check.kicker": 30, "check.again": 40,
 }
-PLACES = {"guess.said": "{n}", "guess.away": "{n}", "guess.closer": "{n}", "side.share": "{n}"}
+PLACES = {"guess.said": "{n}", "guess.away": "{n}", "guess.closer": "{n}", "side.share": "{n}",
+          "story.said": "{answer}", "story.next": "{step}"}
 
 
 def _many(value, where: str, least: int, most: int, what: str) -> list[str]:
@@ -370,7 +389,150 @@ def _page(step: dict, where: str) -> list[str]:
     return out
 
 
+# The pictures of the screens: only light, coloured by the app, or in their own.
+STORY = re.compile(r"(?:[a-z0-9-]+/)+[a-z0-9-]+-([0-9a-f]{8})\.webp\Z")
+# What a screen may have, and the most letters of its words.
+SCREEN = {"kicker": 40, "title": 72, "yes": 60, "no": 60, "figure": 9, "quote": 260, "by": 90, "source": 170, "go": 30}
+ASKED = {"question": 200, "then": 150, "why": 330, "source": 170}
+
+
+def _ask(ask, where: str, *, why: bool = False) -> list[str]:
+    """A question and its answers; [why], one that says why itself."""
+    if not isinstance(ask, dict) or set(ask) - {*ASKED, "answers", "right"}:
+        return [f"{where}: is a question, its answers, the right one, and why"]
+    out = kit.words(ask.get("question"), f"{where}.question", ASKED["question"])
+    for key in ("then", "why", "source"):
+        out += kit.words(ask.get(key), f"{where}.{key}", ASKED[key], required=why and key == "why")
+    answers = ask.get("answers")
+    bad = _many(answers, f"{where}.answers", 2, 4, "answers")
+    if bad:
+        return out + bad
+    for i, a in enumerate(answers):
+        out += kit.words(a, f"{where}.answers[{i}]", 80)
+    if not out:
+        out += _twice(answers, f"{where}.answers", "only one of them is the right one")
+    right = ask.get("right")
+    if not isinstance(right, int) or isinstance(right, bool) or not 0 <= right < len(answers):
+        out.append(f"{where}.right: is which answer it is, 0 to {len(answers) - 1}")
+    return out
+
+
+def _light(ref, where: str) -> list[str]:
+    from parts import paths
+
+    named = STORY.match(ref) if isinstance(ref, str) else None
+    if named is None:
+        return [f"{where}: a picture, steps/<name>-<the first 8 of its SHA-256>.webp"]
+    return paths.picture(ref, where, named[1], (0.3, 3.2), 640)
+
+
+def _lines(value, where: str, most: int, many: int) -> list[str]:
+    """One paragraph or several."""
+    if not isinstance(value, list):
+        return kit.words(value, where, most)
+    out = _many(value, where, 1, many, "paragraphs")
+    for i, one in enumerate([] if out else value):
+        out += kit.words(one, f"{where}[{i}]", most)
+    return out
+
+
+def _screen(screen, where: str) -> list[str]:
+    known = {*SCREEN, "text", "points", "parts", "picture", "light", "own", "art", "card", "ask", "coloured"}
+    if not isinstance(screen, dict) or not screen or set(screen) - known:
+        extra = kit.listed(sorted(set(screen) - known)) if isinstance(screen, dict) else ""
+        return [f"{where}: is what is on it, some of {kit.listed(sorted(known))}" + (f" ({extra} is not)" if extra else "")]
+    out = []
+    for key, most in SCREEN.items():
+        out += kit.words(screen.get(key), f"{where}.{key}", most, required=False)
+    if "text" in screen:
+        out += _lines(screen["text"], f"{where}.text", 420, 4)
+    if "points" in screen:
+        out += _lines(screen["points"], f"{where}.points", 130, 5)
+    if "ask" in screen:
+        out += _ask(screen["ask"], f"{where}.ask")
+        if set(screen) - {"ask", "kicker"}:
+            out.append(f"{where}: a question stands alone on its screen; what it needs is asked in it")
+    if "card" in screen:
+        out += _cards([screen["card"]], f"{where}.card")
+        if set(screen) != {"card"}:
+            out.append(f"{where}: a card stands alone on its screen")
+    for key in ("picture", "light"):
+        if key in screen:
+            out += _light(screen[key], f"{where}.{key}")
+    out += _art(screen.get("art"), f"{where}.art")
+    if sum(k in screen for k in ("picture", "art", "figure")) > 1:
+        out.append(f"{where}: shows one thing, a picture, a drawing or a figure")
+    if "parts" in screen:
+        parts = screen["parts"]
+        bad = _many(parts, f"{where}.parts", 2, 5, "parts of a whole: [what, what is said of it, of 100, whether it is the one]")
+        out += bad
+        for i, p in enumerate([] if bad else parts):
+            at = f"{where}.parts[{i}]"
+            if not isinstance(p, list) or not 3 <= len(p) <= 4 or isinstance(p[2], bool) or not isinstance(p[2], (int, float)) or not 0 <= p[2] <= 100:
+                out.append(f"{at}: is [what, what is said of it, of 100, whether it is the one]")
+                continue
+            out += kit.words(p[0], f"{at}[0]", 44) + kit.words(p[1], f"{at}[1]", 14)
+    if "quote" in screen and "by" not in screen:
+        out.append(f"{where}: whose words these are goes in `by`")
+    for key in ("own", "coloured"):
+        if key in screen and not isinstance(screen[key], bool):
+            out.append(f"{where}.{key}: is true or false")
+    return out
+
+
+def _story(step: dict, where: str) -> list[str]:
+    screens = step.get("screens")
+    out = _many(screens, f"{where}.screens", 2, 40, "screens")
+    if out:
+        return out
+    for i, screen in enumerate(screens):
+        out += _screen(screen, f"{where}.screens[{i}]")
+    if out:
+        return out
+    for i, screen in enumerate(screens):
+        tells = "yes" in screen or "no" in screen
+        asked = i > 0 and "ask" in screens[i - 1] and "why" not in screens[i - 1]["ask"]
+        if tells and not asked:
+            out.append(f"{where}.screens[{i}]: `yes` and `no` are said after a question that does not say why itself")
+        if tells and not ("yes" in screen and "no" in screen):
+            out.append(f"{where}.screens[{i}]: has both `yes` and `no`, for who had it right and for who had not")
+    if "ask" in screens[-1] and "why" not in screens[-1]["ask"]:
+        out.append(f"{where}: ends on a question nobody answers")
+    return out
+
+
+def _asks(asks) -> list[str]:
+    """What the chapters end on."""
+    if not isinstance(asks, dict):
+        return ["asks: is an object, a list of questions under each chapter's id"]
+    known = _chapters()
+    out = []
+    for chapter, all_ in asks.items():
+        where = f"asks.{chapter}"
+        if chapter not in known:
+            out.append(f"{where}: no path has a chapter called that (remote/paths.json)")
+        bad = _many(all_, where, 3, 30, "questions")
+        out += bad
+        for i, one in enumerate([] if bad else all_):
+            out += _ask(one, f"{where}[{i}]", why=True)
+        if not bad and not out:
+            out += _twice([a["question"] + str(kit.word_in(a.get("then"), "en") or "") if isinstance(a["question"], str) else a["question"] for a in all_], where, "each is asked once")
+    return out
+
+
+@lru_cache(maxsize=1)
+def _chapters() -> frozenset[str]:
+    import json
+
+    path = kit.ROOT / "remote" / "paths.json"
+    doc = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    return frozenset(
+        c["id"] for group in ("subjects", "skills") for p in (doc.get(group) or {}).values()
+        for c in p.get("chapters") or () if isinstance(c, dict) and "id" in c)
+
+
 FIELDS = {
+    "story": {"screens"},
     "page": {"page", "count", "minutes", "says", "sign", "scored"},
     "read": {"pages", "source"}, "match": {"pairs"}, "order": {"items", "from", "to", "why"}, "sort": {"sides", "items"},
     "guess": {"items"}, "side": {"items"}, "spot": {"look", "from", "head", "lines", "marks"}, "talk": {"who", "turns"},
@@ -404,7 +566,7 @@ def _step(name: str, step, taken: dict) -> list[str]:
     if kind != "page" or "cards" in step:
         out += _cards(step.get("cards"), f"{where}.cards")
     out += kit.words(step.get("source"), f"{where}.source", 120, required=False)
-    own = {"read": _read, "match": _match, "order": _order, "sort": _sort, "spot": _spot, "talk": _talk, "page": _page}
+    own = {"story": _story, "read": _read, "match": _match, "order": _order, "sort": _sort, "spot": _spot, "talk": _talk, "page": _page}
     if kind in own:
         return out + own[kind](step, where)
     return out + (_guess if kind == "guess" else _side)(step, where, taken)
@@ -424,9 +586,9 @@ def names() -> frozenset[str]:
 def check(doc) -> list[str]:
     if doc is None:
         return []
-    if not isinstance(doc, dict) or set(doc) - {"_", "words", "steps"}:
-        return ["is {\"words\", \"steps\"}"]
-    out = []
+    if not isinstance(doc, dict) or set(doc) - {"_", "words", "steps", "asks"}:
+        return ["is {\"words\", \"steps\", \"asks\"}"]
+    out = _asks(doc["asks"]) if "asks" in doc else []
     words = doc.get("words", {})
     if not isinstance(words, dict):
         out.append("words: is an object, words by language under each name")

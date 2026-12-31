@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "49b65e136c3d2ee3",
+ "hash": "36db5090dc2e16af",
  "app": {
   "gate": null,
   "flags": {
@@ -5345,6 +5345,7 @@ const String kEmbeddedRemote = r'''
      "#083d32",
      "#021916"
     ],
+    "sign": "signs/science-46b885ba.webp",
     "line": {
      "en": "Explain the world around you.",
      "it": "Spiega il mondo che hai intorno.",
@@ -5409,11 +5410,9 @@ const String kEmbeddedRemote = r'''
          "science-steel-4"
         ]
        },
-       "step:sc-home-culprits",
        "chemistry_at_home",
        "step:sc-home-less",
        "cold_and_heat",
-       "step:sc-home-energy",
        "light_and_colour"
       ]
      },
@@ -5461,10 +5460,8 @@ const String kEmbeddedRemote = r'''
       "shade": "#00e5bf",
       "steps": [
        "how_science_knows",
-       "step:sc-knows-proof",
        "numbers_and_chance",
-       "step:sc-knows-again",
-       "step:sc-knows-news"
+       "step:sc-knows-again"
       ],
       "books": [
        "the-double-helix"
@@ -5508,6 +5505,7 @@ const String kEmbeddedRemote = r'''
      "#0d4935",
      "#041f18"
     ],
+    "sign": "signs/maths-f9c8da2c.webp",
     "line": {
      "en": "Use numbers without fear.",
      "it": "Usa i numeri senza paura.",
@@ -5572,11 +5570,9 @@ const String kEmbeddedRemote = r'''
          "maths-knot-tricolorability"
         ]
        },
-       "step:ma-day-sums",
        "everyday_maths",
        "step:ma-day-roughly",
-       "estimation",
-       "step:ma-day-paper"
+       "estimation"
       ]
      },
      {
@@ -5643,6 +5639,7 @@ const String kEmbeddedRemote = r'''
      "#1d2b5d",
      "#090e29"
     ],
+    "sign": "signs/space-6fe1f941.webp",
     "line": {
      "en": "Find your place in the universe.",
      "it": "Trova il tuo posto nell’universo.",
@@ -5707,11 +5704,9 @@ const String kEmbeddedRemote = r'''
          "space-deep-time-4"
         ]
        },
-       "step:sp-home-overhead",
        "the_moon",
        "step:sp-home-dust",
        "space_and_life_on_earth",
-       "step:sp-home-universe",
        "think_at_scale"
       ]
      },
@@ -5803,6 +5798,7 @@ const String kEmbeddedRemote = r'''
      "#260d65",
      "#0e042c"
     ],
+    "sign": "signs/psychology-dca56e4b.webp",
     "line": {
      "en": "Know your mind, and use it better.",
      "it": "Conosci la tua mente e usala meglio.",
@@ -5867,11 +5863,9 @@ const String kEmbeddedRemote = r'''
          "psychology-confirmation-5"
         ]
        },
-       "step:ps-mind-traps",
        "bias",
        "step:ps-mind-halo",
-       "know_your_own_mind",
-       "step:ps-mind-sure"
+       "know_your_own_mind"
       ],
       "books": [
        "thinking-fast-and-slow"
@@ -5993,6 +5987,7 @@ const String kEmbeddedRemote = r'''
      "#073624",
      "#021711"
     ],
+    "sign": "signs/economics-dd5d921b.webp",
     "line": {
      "en": "See through prices, money and the news.",
      "it": "Guarda dietro i prezzi, i soldi e le notizie.",
@@ -6026,6 +6021,13 @@ const String kEmbeddedRemote = r'''
        "tr": "Asla fazla ödeme",
        "zh": "再也不多花冤枉钱"
       },
+      "sign": "signs/economics-prices-e1b92593.webp",
+      "walk": [
+       "step:prices-shop",
+       "step:prices-anchor",
+       "step:prices-print",
+       "step:prices-goes"
+      ],
       "steps": [
        {
         "id": "start-economics",
@@ -6057,11 +6059,9 @@ const String kEmbeddedRemote = r'''
          "economics-subscriptions-7"
         ]
        },
-       "step:prices-tricks",
        "pricing_tricks",
        "step:prices-first-number",
        "everyday_costs",
-       "step:prices-sale",
        "spot_a_bad_deal"
       ]
      },
@@ -6082,6 +6082,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Paran daha uzun dayansın",
        "zh": "让你的钱更经花"
       },
+      "sign": "signs/economics-money-04e0f20c.webp",
       "shade": "#ffd100",
       "steps": [
        "money_and_banks",
@@ -6108,6 +6109,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Balonlar, çöküşler ve manşetler",
        "zh": "泡沫、崩盘与头条"
       },
+      "sign": "signs/economics-ec-news-78cc458e.webp",
       "shade": "#fff529",
       "steps": [
        "read_money_news",
@@ -6135,6 +6137,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Ekonomi nasıl işliyor",
        "zh": "经济如何运转"
       },
+      "sign": "signs/economics-ec-works-4083da21.webp",
       "shade": "#ffec5c",
       "steps": [
        "think_in_incentives",
@@ -6159,6 +6162,7 @@ const String kEmbeddedRemote = r'''
      "#062553",
      "#020e25"
     ],
+    "sign": "signs/technology-e9f270e8.webp",
     "line": {
      "en": "Understand the machines you use.",
      "it": "Capisci le macchine che usi ogni giorno.",
@@ -6223,11 +6227,9 @@ const String kEmbeddedRemote = r'''
          "technology-chatbots-5"
         ]
        },
-       "step:te-wins-older",
        "old_machines",
        "step:te-wins-cheap",
-       "old_machines/2",
-       "step:te-wins-made"
+       "old_machines/2"
       ],
       "books": [
        "zero-to-one"
@@ -6321,6 +6323,7 @@ const String kEmbeddedRemote = r'''
      "#4b1b08",
      "#200903"
     ],
+    "sign": "signs/history-e6023331.webp",
     "line": {
      "en": "See how we got here.",
      "it": "Guarda come siamo arrivati fin qui.",
@@ -6385,11 +6388,9 @@ const String kEmbeddedRemote = r'''
          "history-hygiene-8"
         ]
        },
-       "step:hi-lived-rich-poor",
        "everyday_life",
        "step:hi-lived-money",
        "ancient_rome",
-       "step:hi-lived-older",
        "middle_ages"
       ],
       "books": [
@@ -6512,6 +6513,7 @@ const String kEmbeddedRemote = r'''
      "#48081b",
      "#20030f"
     ],
+    "sign": "signs/human-body-5965b546.webp",
     "line": {
      "en": "Know your body, and look after it.",
      "it": "Conosci il tuo corpo e prenditene cura.",
@@ -6576,11 +6578,9 @@ const String kEmbeddedRemote = r'''
          "human_body-longevity-12"
         ]
        },
-       "step:bo-works-numbers",
        "blood_and_heart",
        "step:bo-works-blood",
        "skin_and_bone",
-       "step:bo-works-mends",
        "gut"
       ],
       "books": [
@@ -6673,6 +6673,7 @@ const String kEmbeddedRemote = r'''
      "#111646",
      "#050820"
     ],
+    "sign": "signs/philosophy-fbf9535b.webp",
     "line": {
      "en": "Think about what really matters.",
      "it": "Pensa a quello che conta davvero.",
@@ -6737,11 +6738,9 @@ const String kEmbeddedRemote = r'''
          "philosophy-doubt-8"
         ]
        },
-       "step:ph-through-argue",
        "knowledge",
        "step:ph-through-doubt",
        "paradoxes",
-       "step:ph-through-tortoise",
        "arguments"
       ]
      },
@@ -6833,6 +6832,7 @@ const String kEmbeddedRemote = r'''
      "#440726",
      "#3c1a2a"
     ],
+    "sign": "signs/pop-culture-014a12bf.webp",
     "line": {
      "en": "See what’s behind what everyone shares.",
      "it": "Guarda cosa c’è dietro quello che tutti condividono.",
@@ -6897,11 +6897,9 @@ const String kEmbeddedRemote = r'''
          "pop_culture-virality-6"
         ]
        },
-       "step:catch-on-set-off",
        "behind_the_hype",
        "step:catch-on-label",
        "logos_and_brands",
-       "step:catch-on-everyone",
        "fashion"
       ],
       "books": [
@@ -6971,6 +6969,7 @@ const String kEmbeddedRemote = r'''
      "#083825",
      "#031d14"
     ],
+    "sign": "signs/nature-5d3d5d2f.webp",
     "line": {
      "en": "Understand the living world.",
      "it": "Capisci il mondo vivente.",
@@ -7035,11 +7034,9 @@ const String kEmbeddedRemote = r'''
          "nature-migration-6"
         ]
        },
-       "step:na-living-habits",
        "animal_senses",
        "step:na-living-trees",
        "insects",
-       "step:na-living-fastest",
        "trees_and_forests"
       ]
      },
@@ -7131,6 +7128,7 @@ const String kEmbeddedRemote = r'''
      "#08454b",
      "#021e22"
     ],
+    "sign": "signs/language-004cb33b.webp",
     "line": {
      "en": "Know where your words come from.",
      "it": "Scopri da dove vengono le tue parole.",
@@ -7195,11 +7193,9 @@ const String kEmbeddedRemote = r'''
          "language-irregular-verbs-6"
         ]
        },
-       "step:la-from-once-meant",
        "word_origins",
        "step:la-from-name-it",
        "slang",
-       "step:la-from-nice-story",
        "untranslatable_words"
       ]
      },
@@ -7267,6 +7263,7 @@ const String kEmbeddedRemote = r'''
      "#4c0e78",
      "#170326"
     ],
+    "sign": "signs/weird-facts-1409ddb2.webp",
     "line": {
      "en": "The strangest true things, explained.",
      "it": "Le cose vere più strane, spiegate.",
@@ -7331,11 +7328,9 @@ const String kEmbeddedRemote = r'''
          "weird_facts-dates-9"
         ]
        },
-       "step:we-places-tall-tale",
        "odd_places",
        "step:we-places-line",
        "records",
-       "step:we-places-numbers",
        "strange_laws"
       ]
      },
@@ -7401,6 +7396,7 @@ const String kEmbeddedRemote = r'''
      "#0c3f1b",
      "#041e10"
     ],
+    "sign": "signs/sport-32c380d8.webp",
     "line": {
      "en": "See in sport what others miss.",
      "it": "Vedi nello sport quello che agli altri sfugge.",
@@ -7465,11 +7461,9 @@ const String kEmbeddedRemote = r'''
          "sport-modern-9"
         ]
        },
-       "step:sp-read-one-thing",
        "olympics",
        "step:sp-read-rule",
        "rules_and_why",
-       "step:sp-read-your-call",
        "tactics"
       ]
      },
@@ -7540,6 +7534,7 @@ const String kEmbeddedRemote = r'''
      "#200a66",
      "#0c032e"
     ],
+    "sign": "signs/cinema-755470f1.webp",
     "line": {
      "en": "See how films win you over.",
      "it": "Scopri come fanno i film a catturarti.",
@@ -7604,11 +7599,9 @@ const String kEmbeddedRemote = r'''
          "cinema-hits-8"
         ]
        },
-       "step:ci-made-really-there",
        "how_films_are_made",
        "step:ci-made-share",
        "special_effects",
-       "step:ci-made-how-long",
        "sound_design"
       ],
       "books": [
@@ -7678,6 +7671,7 @@ const String kEmbeddedRemote = r'''
      "#29084a",
      "#18042c"
     ],
+    "sign": "signs/music-1fd57b4a.webp",
     "line": {
      "en": "Hear what’s inside the songs you love.",
      "it": "Senti cosa c’è dentro le canzoni che ami.",
@@ -7742,11 +7736,9 @@ const String kEmbeddedRemote = r'''
          "music-hearing-4"
         ]
        },
-       "step:mu-works-in-your-head",
        "why_songs_work",
        "step:mu-works-sticks",
        "sound_itself",
-       "step:mu-works-behind",
        "studio_tricks"
       ]
      },
@@ -7813,6 +7805,7 @@ const String kEmbeddedRemote = r'''
      "#670744",
      "#340426"
     ],
+    "sign": "signs/art-a0e23659.webp",
     "line": {
      "en": "Look at art and know what you see.",
      "it": "Guarda un’opera d’arte e capisci cosa vedi.",
@@ -7875,11 +7868,9 @@ const String kEmbeddedRemote = r'''
          "art-detection-9"
         ]
        },
-       "step:ar-look-which-first",
        "look_closer",
        "step:ar-look-clues",
-       "colour_and_pigment",
-       "step:ar-look-made-of"
+       "colour_and_pigment"
       ],
       "books": [
        "ways-of-seeing"
@@ -7949,6 +7940,7 @@ const String kEmbeddedRemote = r'''
      "#4d0c0f",
      "#210407"
     ],
+    "sign": "signs/medicine-21aa6822.webp",
     "line": {
      "en": "Understand your doctor, and your choices.",
      "it": "Capisci il tuo medico e le tue scelte.",
@@ -8013,11 +8005,9 @@ const String kEmbeddedRemote = r'''
          "medicine-blood-tests-2"
         ]
        },
-       "step:me-doctor-say",
        "talk_to_your_doctor",
        "step:me-doctor-miss",
        "diagnosis",
-       "step:me-doctor-hurts",
        "pain"
       ]
      },
@@ -8137,6 +8127,7 @@ const String kEmbeddedRemote = r'''
      "#4a0c17",
      "#22050d"
     ],
+    "sign": "signs/food-af356be9.webp",
     "line": {
      "en": "Cook better, eat better, skip the myths.",
      "it": "Cucina meglio, mangia meglio, lascia perdere i miti.",
@@ -8201,11 +8192,9 @@ const String kEmbeddedRemote = r'''
          "food-organic-2"
         ]
        },
-       "step:fo-kitchen-wisdom",
        "bread_and_baking",
        "step:fo-kitchen-crust",
        "cooking_science",
-       "step:fo-kitchen-past",
        "fermentation"
       ],
       "books": [
@@ -8275,6 +8264,7 @@ const String kEmbeddedRemote = r'''
      "#5a2228",
      "#270c14"
     ],
+    "sign": "signs/life-34368993.webp",
     "line": {
      "en": "Small skills for better days.",
      "it": "Piccole abilità per giorni migliori.",
@@ -8339,11 +8329,9 @@ const String kEmbeddedRemote = r'''
          "life-friendship-1"
         ]
        },
-       "step:li-time-day",
        "time_and_attention",
        "step:li-time-hours",
        "habits",
-       "step:li-time-minute",
        "money_and_time"
       ],
       "books": [
@@ -8462,6 +8450,7 @@ const String kEmbeddedRemote = r'''
      "#252228",
      "#0c0b10"
     ],
+    "sign": "signs/thinking-44258f80.webp",
     "line": {
      "en": "Catch the mistakes everyone makes.",
      "it": "Riconosci gli errori che facciamo tutti.",
@@ -8526,7 +8515,6 @@ const String kEmbeddedRemote = r'''
          "thinking-m2"
         ]
        },
-       "step:catch-paper",
        {
         "id": "tricky-averages",
         "title": {
@@ -8584,7 +8572,6 @@ const String kEmbeddedRemote = r'''
          "thinking-z23"
         ]
        },
-       "step:catch-worked",
        {
         "id": "the-unseen",
         "title": {
@@ -8993,6 +8980,7 @@ const String kEmbeddedRemote = r'''
      "#591f09",
      "#260b03"
     ],
+    "sign": "signs/skill-critical-db837a6e.webp",
     "chapters": [
      {
       "id": "cr-bias",
@@ -9042,11 +9030,9 @@ const String kEmbeddedRemote = r'''
          "thinking-z19"
         ]
        },
-       "step:cr-bias-nets",
        "psychology.bias",
        "step:cr-bias-opposite",
-       "psychology.change_your_mind",
-       "step:cr-bias-wrong"
+       "psychology.change_your_mind"
       ],
       "books": [
        "thinking-fast-and-slow"
@@ -9114,6 +9100,7 @@ const String kEmbeddedRemote = r'''
      "#0d1f61",
      "#03081f"
     ],
+    "sign": "signs/skill-decisions-f01aacbd.webp",
     "chapters": [
      {
       "id": "de-before",
@@ -9163,11 +9150,9 @@ const String kEmbeddedRemote = r'''
          "philosophy-lying-4"
         ]
        },
-       "step:de-before-nerve",
        "life.decisions",
        "step:de-before-stuck",
-       "life.clear_thinking",
-       "step:de-before-gut"
+       "life.clear_thinking"
       ]
      },
      {
@@ -9280,6 +9265,7 @@ const String kEmbeddedRemote = r'''
      "#0d3d27",
      "#031910"
     ],
+    "sign": "signs/skill-money-af620de7.webp",
     "chapters": [
      {
       "id": "prices",
@@ -9298,6 +9284,13 @@ const String kEmbeddedRemote = r'''
        "tr": "Asla fazla ödeme",
        "zh": "再也不多花冤枉钱"
       },
+      "sign": "signs/economics-prices-e1b92593.webp",
+      "walk": [
+       "step:prices-shop",
+       "step:prices-anchor",
+       "step:prices-print",
+       "step:prices-goes"
+      ],
       "steps": [
        {
         "id": "start-economics",
@@ -9329,11 +9322,9 @@ const String kEmbeddedRemote = r'''
          "economics-subscriptions-7"
         ]
        },
-       "step:prices-tricks",
        "economics.pricing_tricks",
        "step:prices-first-number",
        "economics.spot_a_bad_deal",
-       "step:prices-sale",
        "economics.everyday_costs"
       ]
      },
@@ -9354,6 +9345,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Paran daha uzun dayansın",
        "zh": "让你的钱更经花"
       },
+      "sign": "signs/economics-money-04e0f20c.webp",
       "steps": [
        "life.money_and_time",
        "economics.your_money_decisions"
@@ -9401,6 +9393,7 @@ const String kEmbeddedRemote = r'''
      "#093b1e",
      "#02170b"
     ],
+    "sign": "signs/skill-numbers-0cdba8f3.webp",
     "chapters": [
      {
       "id": "ma-day",
@@ -9450,11 +9443,9 @@ const String kEmbeddedRemote = r'''
          "art-detection-9"
         ]
        },
-       "step:ma-day-sums",
        "maths.everyday_maths",
        "step:ma-day-roughly",
-       "maths.estimation",
-       "step:ma-day-paper"
+       "maths.estimation"
       ]
      },
      {
@@ -9521,6 +9512,7 @@ const String kEmbeddedRemote = r'''
      "#08383f",
      "#02161a"
     ],
+    "sign": "signs/skill-talk-b44d2fba.webp",
     "chapters": [
      {
       "id": "ta-ask",
@@ -9570,11 +9562,9 @@ const String kEmbeddedRemote = r'''
          "life-friendship-1"
         ]
        },
-       "step:ta-ask-table",
        "life.ask_better_questions",
        "step:ta-ask-close",
-       "life.people",
-       "step:ta-ask-echo"
+       "life.people"
       ]
      },
      {
@@ -9638,6 +9628,7 @@ const String kEmbeddedRemote = r'''
      "#500929",
      "#210315"
     ],
+    "sign": "signs/skill-persuade-2d6fb38d.webp",
     "chapters": [
      {
       "id": "pe-how",
@@ -9687,11 +9678,9 @@ const String kEmbeddedRemote = r'''
          "pop_culture-virality-6"
         ]
        },
-       "step:pe-how-mail",
        "psychology.resist_persuasion",
        "step:pe-how-crowd",
-       "economics.pricing_tricks",
-       "step:pe-how-pushes"
+       "economics.pricing_tricks"
       ],
       "books": [
        "influence"
@@ -9739,11 +9728,9 @@ const String kEmbeddedRemote = r'''
       },
       "steps": [
        "pop_culture.why_stories_grip_us",
-       "step:catch-on-set-off",
        "pop_culture.logos_and_brands",
        "step:catch-on-label",
        "pop_culture.behind_the_hype",
-       "step:catch-on-everyone",
        "art.what_makes_it_valuable"
       ],
       "books": [
@@ -9763,6 +9750,7 @@ const String kEmbeddedRemote = r'''
      "#27105f",
      "#0e052a"
     ],
+    "sign": "signs/skill-people-aebe6727.webp",
     "chapters": [
      {
       "id": "pp-feel",
@@ -9812,11 +9800,9 @@ const String kEmbeddedRemote = r'''
          "philosophy-trolley-problems-6"
         ]
        },
-       "step:pp-feel-cheese",
        "psychology.emotions",
        "step:pp-feel-tears",
-       "psychology.motivation",
-       "step:pp-feel-names"
+       "psychology.motivation"
       ],
       "books": [
        "stumbling-on-happiness"
@@ -9886,6 +9872,7 @@ const String kEmbeddedRemote = r'''
      "#4d0c10",
      "#210407"
     ],
+    "sign": "signs/skill-fakes-a4d8fe0b.webp",
     "chapters": [
      {
       "id": "fa-health",
@@ -9935,11 +9922,9 @@ const String kEmbeddedRemote = r'''
          "science-probability-9"
         ]
        },
-       "step:fa-health-ad",
        "human_body.health_claims",
        "step:fa-health-without",
        "food.food_claims",
-       "step:fa-health-table",
        "medicine.medical_myths"
       ],
       "books": [
@@ -10030,6 +10015,7 @@ const String kEmbeddedRemote = r'''
      "#083d32",
      "#021915"
     ],
+    "sign": "signs/skill-science-958f9451.webp",
     "chapters": [
      {
       "id": "sc-knows",
@@ -10079,11 +10065,9 @@ const String kEmbeddedRemote = r'''
          "philosophy-science-9"
         ]
        },
-       "step:sc-knows-proof",
        "science.how_science_knows",
        "step:sc-knows-again",
        "science.read_a_study",
-       "step:sc-knows-news",
        "science.spot_bad_science"
       ],
       "books": [
@@ -10152,6 +10136,7 @@ const String kEmbeddedRemote = r'''
      "#5a2a09",
      "#260e03"
     ],
+    "sign": "signs/skill-focus-e7f80e1d.webp",
     "chapters": [
      {
       "id": "fc-back",
@@ -10201,11 +10186,9 @@ const String kEmbeddedRemote = r'''
          "psychology-streaks-6"
         ]
        },
-       "step:fc-back-head",
        "psychology.attention",
        "step:fc-back-seconds",
-       "life.time_and_attention",
-       "step:fc-back-sharp"
+       "life.time_and_attention"
       ],
       "books": [
        "deep-work"
@@ -10294,6 +10277,7 @@ const String kEmbeddedRemote = r'''
      "#3d1070",
      "#160431"
     ],
+    "sign": "signs/skill-lead-b8e12bf2.webp",
     "chapters": [
      {
       "id": "le-work",
@@ -10343,11 +10327,9 @@ const String kEmbeddedRemote = r'''
          "thinking-the-blame-trap"
         ]
        },
-       "step:le-work-print",
        "life.work_and_career",
        "step:le-work-day",
-       "economics.think_in_incentives",
-       "step:le-work-lead"
+       "economics.think_in_incentives"
       ],
       "books": [
        "high-output-management"
@@ -10415,6 +10397,7 @@ const String kEmbeddedRemote = r'''
      "#0a2e5b",
      "#021128"
     ],
+    "sign": "signs/skill-culture-0e6ce37f.webp",
     "chapters": [
      {
       "id": "cu-art",
@@ -10464,11 +10447,9 @@ const String kEmbeddedRemote = r'''
          "philosophy-erase-the-dream"
         ]
        },
-       "step:cu-art-notice",
        "art.look_closer",
        "step:cu-art-quick-fix",
        "cinema.how_films_are_made",
-       "step:cu-art-still-real",
        "music.why_songs_work"
       ],
       "books": [
@@ -20856,6 +20837,126 @@ const String kEmbeddedRemote = r'''
     "ru": "Следующий вопрос",
     "tr": "Sonraki soru",
     "zh": "下一个问题"
+   },
+   "story.kind": {
+    "en": "Read",
+    "it": "Lettura",
+    "de": "Lesen",
+    "es": "Lectura",
+    "fr": "Lecture",
+    "ja": "読みもの",
+    "ko": "읽을거리",
+    "nl": "Lezen",
+    "pl": "Lektura",
+    "pt": "Leitura",
+    "ru": "Чтение",
+    "tr": "Okuma",
+    "zh": "阅读"
+   },
+   "story.guess": {
+    "en": "Your guess",
+    "it": "Secondo te",
+    "de": "Dein Tipp",
+    "es": "Tu apuesta",
+    "fr": "Ton avis",
+    "ja": "あなたの予想",
+    "ko": "내 예상은?",
+    "nl": "Jouw gok",
+    "pl": "Twój typ",
+    "pt": "O teu palpite",
+    "ru": "Твоя версия",
+    "tr": "Senin tahminin",
+    "zh": "你猜呢？"
+   },
+   "story.said": {
+    "en": "You said: {answer}",
+    "it": "Hai detto: {answer}",
+    "de": "Dein Tipp: {answer}",
+    "es": "Dijiste: {answer}",
+    "fr": "Tu as dit : {answer}",
+    "ja": "あなたの答え：{answer}",
+    "ko": "내 답: {answer}",
+    "nl": "Jij zei: {answer}",
+    "pl": "Twoja odpowiedź: {answer}",
+    "pt": "Disseste: {answer}",
+    "ru": "Твой ответ: {answer}",
+    "tr": "Senin yanıtın: {answer}",
+    "zh": "你选了：{answer}"
+   },
+   "story.answers": {
+    "en": "Your answers",
+    "it": "Le tue risposte",
+    "de": "Deine Antworten",
+    "es": "Tus respuestas",
+    "fr": "Tes réponses",
+    "ja": "あなたの答え",
+    "ko": "내 답",
+    "nl": "Jouw antwoorden",
+    "pl": "Twoje odpowiedzi",
+    "pt": "As tuas respostas",
+    "ru": "Твои ответы",
+    "tr": "Yanıtların",
+    "zh": "你的答案"
+   },
+   "story.score": {
+    "en": "{n} of {of}",
+    "it": "{n} su {of}",
+    "de": "{n} von {of}",
+    "es": "{n} de {of}",
+    "fr": "{n} sur {of}",
+    "ja": "{of}問中{n}問",
+    "ko": "{of}개 중 {n}개",
+    "nl": "{n} van {of}",
+    "pl": "{n} z {of}",
+    "pt": "{n} de {of}",
+    "ru": "{n} из {of}",
+    "tr": "{n}/{of}",
+    "zh": "{n}/{of}"
+   },
+   "story.keep": {
+    "en": "Keep these",
+    "it": "Da tenere a mente",
+    "de": "Nimm das mit",
+    "es": "Quédate con esto",
+    "fr": "À retenir",
+    "ja": "覚えておくこと",
+    "ko": "이것만은 기억해",
+    "nl": "Onthoud dit",
+    "pl": "Zapamiętaj to",
+    "pt": "Fica com isto",
+    "ru": "Запомни это",
+    "tr": "Bunları aklında tut",
+    "zh": "记住这几点"
+   },
+   "story.next": {
+    "en": "Next: {step}",
+    "it": "Avanti: {step}",
+    "de": "Weiter: {step}",
+    "es": "Sigue: {step}",
+    "fr": "Suite : {step}",
+    "ja": "次へ：{step}",
+    "ko": "다음: {step}",
+    "nl": "Hierna: {step}",
+    "pl": "Dalej: {step}",
+    "pt": "A seguir: {step}",
+    "ru": "Дальше: {step}",
+    "tr": "Sırada: {step}",
+    "zh": "下一步：{step}"
+   },
+   "story.more": {
+    "en": "Next in this step",
+    "it": "Il seguito di questa tappa",
+    "de": "So geht es weiter",
+    "es": "Lo que sigue en este paso",
+    "fr": "La suite de cette étape",
+    "ja": "このステップの続き",
+    "ko": "이 단계의 다음 내용",
+    "nl": "Verder in deze stap",
+    "pl": "Co dalej w tym kroku",
+    "pt": "A seguir nesta etapa",
+    "ru": "Дальше в этом шаге",
+    "tr": "Bu adımda sırada",
+    "zh": "这一步接下来"
    }
   },
   "steps": {
@@ -20916,6 +21017,438 @@ const String kEmbeddedRemote = r'''
       "Two coffees to go until the free one",
       "The nearer the free cup, the faster people come back for the next."
      ]
+    ]
+   },
+   "prices-shop": {
+    "kind": "story",
+    "title": {
+     "en": "Tricks of the shop",
+     "it": "I trucchi del negozio",
+     "de": "Die Tricks der Läden",
+     "es": "Los trucos de la tienda",
+     "fr": "Les ruses des magasins",
+     "ja": "お店の仕掛け",
+     "ko": "가게의 속임수",
+     "nl": "De trucs van de winkel",
+     "pl": "Sztuczki sklepów",
+     "pt": "Os truques da loja",
+     "ru": "Уловки магазинов",
+     "tr": "Mağazanın hileleri",
+     "zh": "商店的把戏"
+    },
+    "ask": "Why show a camera that nobody is meant to buy?",
+    "cards": [
+     "economics-charm-prices-1",
+     "economics-charm-prices-5",
+     "economics-decoy-options-2"
+    ],
+    "screens": [
+     {
+      "title": "Tricks of the shop",
+      "text": "Three cameras, three prices. One of them isn’t really there to be bought. By the end you’ll know which, and why it works.",
+      "picture": "steps/shop-cameras-677dcc7c.webp"
+     },
+     {
+      "ask": {
+       "question": "A clothing catalogue goes out in two versions. The same clothes cost $34 in one and $39 in the other.",
+       "then": "Which version sells more of them?",
+       "answers": [
+        "The $34 one",
+        "The $39 one",
+        "Neither: about the same"
+       ],
+       "right": 1
+      }
+     },
+     {
+      "figure": "$39",
+      "yes": "You saw it: the dearer one",
+      "no": "The dearer one did",
+      "text": "A price that ends in 9 looks like a bargain. Here that look was worth more to people than five dollars of real saving.",
+      "source": "Anderson & Simester, Quantitative Marketing and Economics, 2003"
+     },
+     {
+      "card": "economics-charm-prices-5"
+     },
+     {
+      "ask": {
+       "question": "A shop has two cameras, at $170 and $240. Buyers split evenly between them.",
+       "then": "It adds a third, at $470. How many now take the $170 one?",
+       "answers": [
+        "About half, as before",
+        "About one in five",
+        "More than half"
+       ],
+       "right": 1
+      }
+     },
+     {
+      "yes": "You got it: one in five",
+      "no": "Only about one in five",
+      "parts": [
+       [
+        "$170 camera",
+        "22%",
+        22,
+        true
+       ],
+       [
+        "$240 camera",
+        "57%",
+        57
+       ],
+       [
+        "$470 camera",
+        "21%",
+        21
+       ]
+      ],
+      "text": "The $240 camera hadn’t changed. It had only stopped being the dearest on the shelf, and 57% now chose it.",
+      "source": "Simonson & Tversky, Journal of Marketing Research, 1992"
+     },
+     {
+      "picture": "steps/three-bottles-7ff66710.webp",
+      "title": "The dear one has a job",
+      "text": "It isn’t always there to be sold. Its job can be to stand next to another one and make it look sensible. Look for it on wine lists, on phone plans, wherever there are three of something and one costs far too much."
+     },
+     {
+      "points": [
+       "Round the price up before you judge it: $4.99 is $5.",
+       "Three options? Cover the dearest and choose again.",
+       "The middle one is often the one they want to sell."
+      ]
+     }
+    ]
+   },
+   "prices-anchor": {
+    "kind": "story",
+    "title": {
+     "en": "The first number wins",
+     "it": "Vince il primo numero",
+     "de": "Die erste Zahl gewinnt",
+     "es": "Gana el primer número",
+     "fr": "Le premier chiffre gagne",
+     "ja": "最初の数字が勝つ",
+     "ko": "첫 숫자가 이긴다",
+     "nl": "Het eerste getal wint",
+     "pl": "Pierwsza liczba wygrywa",
+     "pt": "O primeiro número ganha",
+     "ru": "Побеждает первое число",
+     "tr": "İlk sayı kazanır",
+     "zh": "第一个数字说了算"
+    },
+    "ask": "Why does the tag still show the old price?",
+    "cards": [
+     "economics-anchoring-2",
+     "economics-anchoring-6",
+     "economics-anchoring-7",
+     "economics-anchoring-9"
+    ],
+    "screens": [
+     {
+      "title": "The first number wins",
+      "text": "Before you know what a thing is worth, somebody shows you a number. From then on you judge every price against that one.",
+      "picture": "steps/price-anchor-fcd27ce4.webp"
+     },
+     {
+      "ask": {
+       "question": "A jacket in a window: €100 crossed out, €70 underneath. You haven’t touched it yet.",
+       "then": "What does the €100 tell you about the jacket?",
+       "answers": [
+        "What it’s worth",
+        "That it’s well made",
+        "Nothing at all"
+       ],
+       "right": 2,
+       "why": "And yet you already feel €30 ahead. When we don’t know what something is worth, we start from the nearest number, move away from it, and stop too soon. It’s called anchoring."
+      }
+     },
+     {
+      "ask": {
+       "question": "In 2012 the American chain J.C. Penney gave up its endless sales for steady, fair prices.",
+       "then": "What happened that year?",
+       "answers": [
+        "Sales rose by about a tenth",
+        "Almost nothing changed",
+        "Sales fell by about a quarter"
+       ],
+       "right": 2
+      }
+     },
+     {
+      "figure": "$985m",
+      "yes": "You got it: shoppers left",
+      "no": "Shoppers left",
+      "text": "That was the loss in a single year. By April 2013 the chief executive was out, and the old sale tags came back. A fair price looks like any other price. A crossed-out one lets you win.",
+      "source": "J.C. Penney, Form 10-K, fiscal 2012"
+     },
+     {
+      "ask": {
+       "question": "Students and estate agents value the same house. Each is handed a list price first.",
+       "then": "Who is pulled towards that number?",
+       "answers": [
+        "The students",
+        "The agents",
+        "Both, much the same"
+       ],
+       "right": 2,
+       "why": "The higher the list price, the higher they valued the house. Afterwards the students admitted it had swayed them. Most of the agents said they had ignored it.",
+       "source": "Northcraft & Neale, OBHDP, 1987"
+      }
+     },
+     {
+      "picture": "steps/chain-cut-6023ee30.webp",
+      "title": "What does help: arguing back",
+      "text": [
+       "Being warned did little. But when car dealers and mechanics were given a seller’s price for a used car, those first asked to list reasons it might be wrong were pulled far less by it.",
+       "It takes half a minute. The tyres, the mileage, the same car for less down the road."
+      ],
+      "source": "Mussweiler, Strack & Pfeiffer, 2000"
+     },
+     {
+      "ask": {
+       "question": "A jacket costs €80. The shop puts it up to €100 for two weeks, then sells it at €70.",
+       "then": "In the EU, what discount may it announce?",
+       "answers": [
+        "30%",
+        "12.5%",
+        "Any it likes"
+       ],
+       "right": 1,
+       "why": "A price cut has to be counted from the lowest price of the last 30 days, and that was €80. The same jacket at the same €70, and a good deal less exciting.",
+       "source": "EU Price Indication Directive, Article 6a"
+      }
+     },
+     {
+      "points": [
+       "Decide what it’s worth to you before you look at the tag.",
+       "Find three reasons the price might be wrong.",
+       "Ask what it cost last month, not what’s crossed out."
+      ]
+     }
+    ]
+   },
+   "prices-print": {
+    "kind": "story",
+    "title": {
+     "en": "The small print",
+     "it": "Scritto in piccolo",
+     "de": "Das Kleingedruckte",
+     "es": "La letra pequeña",
+     "fr": "Les petits caractères",
+     "ja": "小さな文字の中身",
+     "ko": "깨알 같은 글씨",
+     "nl": "De kleine lettertjes",
+     "pl": "Drobny druk",
+     "pt": "As letras pequenas",
+     "ru": "Мелкий шрифт",
+     "tr": "Küçük yazılar",
+     "zh": "小字里的门道"
+    },
+    "ask": "What does 1% a year really cost you?",
+    "cards": [
+     "economics-charm-prices-10",
+     "economics-subscriptions-4",
+     "economics-fees-that-grow-1"
+    ],
+    "screens": [
+     {
+      "title": "The small print",
+      "text": "Some prices never make it onto the tag. They’re small, they come back, and that’s how they get past you.",
+      "picture": "steps/small-print-af67ecda.webp"
+     },
+     {
+      "ask": {
+       "question": "A supermarket prints the full price on some shelf tags, sales tax included. Shoppers already knew they’d pay that tax at the till.",
+       "then": "What happens to those items?",
+       "answers": [
+        "Nothing: the total is the same",
+        "They sell about 8% less",
+        "They sell a little more"
+       ],
+       "right": 1
+      }
+     },
+     {
+      "figure": "−8%",
+      "yes": "You got it: they sold less",
+      "no": "They sold about 8% less",
+      "text": "Same shelf, same total at the till, and shoppers knew the tax rates when asked. But we buy on the number we can see.",
+      "source": "Chetty, Looney & Kroft, American Economic Review, 2009"
+     },
+     {
+      "ask": {
+       "question": "At three American gyms, a visit cost $10 with a pass. Some members paid over $70 a month instead.",
+       "then": "What did each visit end up costing them?",
+       "answers": [
+        "About $6",
+        "About $10",
+        "About $17"
+       ],
+       "right": 2
+      }
+     },
+     {
+      "yes": "You got it: $17 a visit",
+      "no": "About $17 a visit",
+      "parts": [
+       [
+        "With a pass",
+        "$10",
+        59
+       ],
+       [
+        "With the monthly fee",
+        "$17",
+        100,
+        true
+       ]
+      ],
+      "text": "They came about four times a month, and many went on paying for months after their last visit. We buy the member we plan to be, then pay for the one we are.",
+      "source": "DellaVigna & Malmendier, American Economic Review, 2006"
+     },
+     {
+      "ask": {
+       "question": "€10,000 grows at 6% a year for 30 years. A fund keeps 1% of it every year.",
+       "then": "How much of the final pot is gone?",
+       "answers": [
+        "About 1%",
+        "About 10%",
+        "About a quarter"
+       ],
+       "right": 2
+      }
+     },
+     {
+      "yes": "You got it: a quarter",
+      "no": "About a quarter",
+      "parts": [
+       [
+        "Without the fee",
+        "€57,400",
+        100
+       ],
+       [
+        "With it",
+        "€43,200",
+        75,
+        true
+       ]
+      ],
+      "text": "Every year the fee takes a little, and with it everything that little would have earned. One per cent a year is not one per cent.",
+      "source": "Growth at 6% and at 5% a year, over 30 years"
+     },
+     {
+      "points": [
+       "Look for what you’ll pay at the till, not what’s on the tag.",
+       "Price a subscription by the visits you’ll really make.",
+       "Count a small cost by the year, then by ten."
+      ]
+     }
+    ]
+   },
+   "prices-goes": {
+    "kind": "story",
+    "title": {
+     "en": "Where your money goes",
+     "it": "Dove vanno i tuoi soldi",
+     "de": "Wo dein Geld bleibt",
+     "es": "Adónde va tu dinero",
+     "fr": "Où passe ton argent",
+     "ja": "お金はどこへ消える？",
+     "ko": "내 돈은 어디로 갈까",
+     "nl": "Waar je geld blijft",
+     "pl": "Dokąd idą twoje pieniądze",
+     "pt": "Para onde vai o teu dinheiro",
+     "ru": "Куда уходят твои деньги",
+     "tr": "Paran nereye gidiyor",
+     "zh": "你的钱去哪儿了"
+    },
+    "ask": "Who gets the dollar you spend on food?",
+    "cards": [
+     "economics-groceries-1",
+     "economics-groceries-2",
+     "economics-opportunity-cost-1",
+     "economics-opportunity-cost-2"
+    ],
+    "screens": [
+     {
+      "title": "Where your money goes",
+      "text": "You hand over a dollar at the till. Follow it for a few minutes and you’ll see who you were really paying.",
+      "picture": "steps/food-wheat-b7d9fe81.webp"
+     },
+     {
+      "ask": {
+       "question": "Of every dollar Americans spend on food, how much reaches the farm?",
+       "answers": [
+        "About 60 cents",
+        "About 35 cents",
+        "About 15 cents"
+       ],
+       "right": 2
+      }
+     },
+     {
+      "picture": "steps/food-dollar-b276abd9.webp",
+      "yes": "You got it: 15 cents",
+      "no": "About 15 cents",
+      "text": "The rest pays for kitchens and waiters, for processing and packaging, for lorries and shops. So a loaf hardly follows the price of wheat.",
+      "source": "USDA Economic Research Service, Food Dollar Series"
+     },
+     {
+      "ask": {
+       "question": "A family’s income doubles.",
+       "then": "What happens to the share of it that goes on food?",
+       "answers": [
+        "It grows: they eat better",
+        "It stays about the same",
+        "It shrinks, even if they spend more"
+       ],
+       "right": 2
+      }
+     },
+     {
+      "yes": "You got it: it shrinks",
+      "no": "It shrinks",
+      "parts": [
+       [
+        "Poorest fifth of US homes",
+        "a third",
+        33,
+        true
+       ],
+       [
+        "Richest fifth",
+        "under a tenth",
+        9
+       ]
+      ],
+      "text": "Ernst Engel saw it in the budgets of Belgian workers in 1857, and it still holds. So when food gets dearer, some homes feel it far more than others.",
+      "source": "USDA Economic Research Service, Food Expenditure Series"
+     },
+     {
+      "card": "economics-opportunity-cost-1"
+     },
+     {
+      "ask": {
+       "question": "Petrol is 4 cents a litre cheaper at a station 20 minutes away. You need 50 litres.",
+       "then": "What does the trip pay you, per hour?",
+       "answers": [
+        "About €3",
+        "About €12",
+        "About €30"
+       ],
+       "right": 0,
+       "why": "You save €2 and spend 40 minutes on the road. That’s €3 an hour, before the fuel you burn getting there."
+      }
+     },
+     {
+      "points": [
+       "Most of the price of food is its way to your plate.",
+       "When prices jump, look at the share of income they take.",
+       "Before you drive for a bargain, work out what it pays an hour."
+      ]
+     }
     ]
    },
    "prices-first-number": {
@@ -26444,6 +26977,116 @@ const String kEmbeddedRemote = r'''
      ]
     ]
    }
+  },
+  "asks": {
+   "prices": [
+    {
+     "question": "A wine list has bottles at €18, €26 and €95. Nobody ever orders the €95 one.",
+     "then": "Why might the owner keep it there?",
+     "answers": [
+      "It makes the €26 one look reasonable",
+      "It’s waiting for a very rich guest",
+      "It helps to sell the €18 one"
+     ],
+     "right": 0,
+     "why": "Once €95 is on the page, €26 is no longer the dear one. When a $470 camera joined two others, the middle one gained buyers and the cheapest lost more than half of its own.",
+     "source": "Simonson & Tversky, Journal of Marketing Research, 1992"
+    },
+    {
+     "question": "Two offers for the same broadband. One costs €50 a month. The other costs €46 a month, plus €60 a year for ‘service’.",
+     "then": "Which costs less over a year?",
+     "answers": [
+      "The €50 one",
+      "The €46 one",
+      "They cost the same"
+     ],
+     "right": 0,
+     "why": "€50 a month is €600 a year. €46 a month is €552, and with the €60 it comes to €612. Bring both to a year before you choose."
+    },
+    {
+     "question": "A seller wants €9,000 for a used car. You think it may be too much.",
+     "then": "What has been shown to weaken the pull of that number?",
+     "answers": [
+      "Telling yourself to ignore it",
+      "Listing reasons it might be wrong",
+      "Knowing a lot about cars"
+     ],
+     "right": 1,
+     "why": "Car dealers and mechanics know a lot about cars, and the seller’s price pulled them all the same. Those who first listed reasons against it were pulled far less.",
+     "source": "Mussweiler, Strack & Pfeiffer, 2000"
+    },
+    {
+     "question": "A lamp costs €60 all autumn. For ten days it costs €90. Then the shop writes ‘33% off, now €60’.",
+     "then": "What is the real discount?",
+     "answers": [
+      "33%",
+      "About 10%",
+      "None at all"
+     ],
+     "right": 2,
+     "why": "Its lowest price in the last 30 days was €60, and in the EU that’s where a discount has to be counted from. It costs what it always did.",
+     "source": "EU Price Indication Directive, Article 6a"
+    },
+    {
+     "question": "Two funds earn the same before costs. One keeps 0.2% a year, the other 1.2%.",
+     "then": "After 30 years, how much less does the second leave you?",
+     "answers": [
+      "About 1% less",
+      "About 10% less",
+      "About a quarter less"
+     ],
+     "right": 2,
+     "why": "The extra 1% goes every year, along with everything it would have earned. Over 30 years that adds up to about a quarter of the pot."
+    },
+    {
+     "question": "The price of wheat doubles.",
+     "then": "What should happen to the price of a loaf in the shop?",
+     "answers": [
+      "It roughly doubles",
+      "It rises by much less",
+      "It doesn’t move at all"
+     ],
+     "right": 1,
+     "why": "The wheat is a small part of what a loaf costs. Of each dollar Americans spend on food, about 15 cents reaches the farm; the rest pays for everything between the field and the till.",
+     "source": "USDA Economic Research Service, Food Dollar Series"
+    },
+    {
+     "question": "All food gets 10% dearer overnight, for everyone.",
+     "then": "Who loses the largest share of their income?",
+     "answers": [
+      "The richest: they spend the most on food",
+      "The poorest",
+      "Everyone loses the same share"
+     ],
+     "right": 1,
+     "why": "Richer homes spend more on food in money, but it’s under a tenth of their income. For the poorest fifth in the United States it’s around a third, so the same rise takes far more from them.",
+     "source": "USDA Economic Research Service, Food Expenditure Series"
+    },
+    {
+     "question": "A game sells extra lives at €1.99. You buy them three times a week.",
+     "then": "Which question is most likely to stop you?",
+     "answers": [
+      "Is €1.99 a fair price?",
+      "What else would €26 a month buy me?",
+      "What do other players pay?"
+     ],
+     "right": 1,
+     "why": "Money you don’t spend can always buy something else, but at the till we rarely think of it. In one study, just saying so cut the number who would buy a film from 75% to 55%.",
+     "source": "Frederick et al., Journal of Consumer Research, 2009"
+    },
+    {
+     "question": "A gym costs €60 a month, or €9 a visit. You’re sure you’ll go twice a week.",
+     "then": "What’s the wisest way to start?",
+     "answers": [
+      "Monthly: it pays off from the seventh visit",
+      "By the visit, for a month or two",
+      "Monthly, so you’ll feel you have to go"
+     ],
+     "right": 1,
+     "why": "Everyone is sure. Members of three American gyms came about four times a month and paid about $17 a visit, where a pass cost $10. Pay by the visit and count, then you’ll know which member you are.",
+     "source": "DellaVigna & Malmendier, American Economic Review, 2006"
+    }
+   ]
   }
  },
  "style": {

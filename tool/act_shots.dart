@@ -8,7 +8,10 @@
 //
 // Every step of FILE is put in the chapter `prices`, or in CHAPTER, whose
 // colour it takes. AT is how far the reader is: `start`, a number of things
-// done, `half`, `last` (all of them) or `end` (what stands after it).
+// done, `half`, `last` (all of them), `end` (what stands after it), or, for a
+// step that is told, `all`: every screen of it, and what each answer brings.
+// ONLY=check:prices asks what a chapter ends on, to its last page; FREE=4 is
+// a reader whose plan opens only the first four screens of a step.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -28,6 +31,8 @@ import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/paths/act_screen.dart';
 import 'package:astuto/paths/acts.dart';
 import 'package:astuto/paths/paths.dart';
+import 'package:astuto/paths/play/story_play.dart' show StoryPlay;
+import 'package:astuto/paths/story.dart' show StoryAsk, StoryScreen;
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/state/daily_played.dart';
@@ -43,6 +48,7 @@ final String at = _asked('AT', 'start,half,end');
 final String chapter = _asked('CHAPTER', 'prices');
 final bool paper = _asked('PAPER', '') == '1';
 final bool wrong = _asked('WRONG', '') == '1';
+final int? free = int.tryParse(_asked('FREE', ''));
 final String tongue = _asked('TONGUE', 'en');
 final int tall = int.parse(_asked('TALL', '844'));
 final int wide = int.parse(_asked('WIDE', '390'));
@@ -65,11 +71,24 @@ RemoteConfig _document() {
   ) as Map<String, Object?>;
   doc['steps'] = {
     'words': own['words'],
+    'asks': ?own['asks'],
     'steps': {...own['steps']! as Map<String, Object?>, ..._steps},
   };
   void put(Object? o) {
     if (o is Map<String, Object?>) {
       if (o['id'] == chapter && o['steps'] is List) {
+        // A step of the chapter as it is walked stays where it is.
+        final Object? walk = o['walk'];
+        if (walk is List &&
+            only.isNotEmpty &&
+            only
+                .split(',')
+                .every(
+                  (id) => id.startsWith('check:') || walk.contains('step:$id'),
+                )) {
+          return;
+        }
+        o.remove('walk');
         o['steps'] = [
           for (final Object? s in o['steps']! as List<Object?>)
             if (s is! String || !s.startsWith('step:')) s,
@@ -140,15 +159,25 @@ Future<void> _shot(WidgetTester tester, String id, String where) async {
   DayGround.on = paper;
   final AppState app = AppState();
   DailyPlayed.reset();
+  bool asked(PathStep s) => switch (s) {
+    ActStep(:final act) => act.id == id,
+    CheckStep(:final String chapter) => 'check:$chapter' == id,
+    _ => false,
+  };
   final LearnPath path = [
     ...everySubjectPath(),
     ...everySkillPath(),
-  ].firstWhere((p) => p.steps.any((s) => s is ActStep && s.act.id == id));
-  final ActStep step = path.steps.whereType<ActStep>().firstWhere(
-    (s) => s.act.id == id,
-  );
+  ].firstWhere((p) => p.steps.any(asked));
+  final PathStep step = path.steps.firstWhere(asked);
   await tester.runAsync(() async {
     await app.init();
+    // Who comes to a chapter's questions has done the rest of it.
+    if (step is CheckStep) {
+      app.markPaths({
+        for (final PathStep s in PathReader(app).chapterOf(path, step).steps)
+          if (s is! CheckStep) 'done:${s.id}': '1',
+      });
+    }
     await tester.pumpWidget(
       MaterialApp(
         locale: Locale(tongue),
@@ -161,12 +190,60 @@ Future<void> _shot(WidgetTester tester, String id, String where) async {
               .copyWith(textScaler: TextScaler.linear(text)),
           child: child!,
         ),
-        home: ActScreen(app: app, path: path, step: step),
+        home: ActScreen(app: app, path: path, step: step, free: free),
       ),
     );
   });
   await _settle(tester);
-  final PathAct act = step.inLanguage(tongue);
+  final PathAct act = step is ActStep
+      ? step.inLanguage(tongue)
+      : askedAct(
+          (step as CheckStep).chapter,
+          tongue,
+          title: id,
+          count: kPathQuestions.value,
+        );
+  final String name = id.replaceFirst(':', '-');
+  final String ends =
+      '${paper ? 'light' : 'dark'}'
+      '${tongue == 'en' ? '' : '-$tongue'}${tall == 844 ? '' : '-$tall'}'
+      '${text == 1 ? '' : '-x$text'}';
+  if (where == 'all' && act is StoryAct) {
+    int n = 0;
+    Future<void> now(String what) => expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile(
+        '$out/$name-${(n++).toString().padLeft(2, '0')}$what-$ends.png',
+      ),
+    );
+    for (final (int i, StoryScreen screen) in act.screens.indexed) {
+      await now('');
+      if (find.byKey(const ValueKey('story-shut')).evaluate().isNotEmpty) break;
+      if (screen.ask case final StoryAsk ask) {
+        // `WRONG=1` misses them all.
+        final int said = wrong
+            ? (ask.right + 1) % ask.answers.length
+            : ask.right;
+        await _tap(tester, 'story-answer-$said');
+        await _settle(tester);
+        if (ask.why == null) continue;
+        await now('b');
+      } else if (screen.card != null) {
+        await tester.tapAt(tester.getCenter(find.byType(StoryPlay)));
+        await _settle(tester);
+        await now('b');
+      }
+      if (i < act.screens.length - 1 || step is CheckStep) {
+        await _tap(tester, 'act-next');
+      }
+      await _settle(tester);
+    }
+    if (step is CheckStep) {
+      await _settle(tester, 9);
+      await now('');
+    }
+    return _away(tester);
+  }
   final int things = switch (where) {
     'start' => 0,
     'half' => (act.count / 2).ceil(),
@@ -182,18 +259,18 @@ Future<void> _shot(WidgetTester tester, String id, String where) async {
       await _settle(tester);
     }
   }
-  final String name =
-      '$id-$where-${paper ? 'light' : 'dark'}'
-      '${tongue == 'en' ? '' : '-$tongue'}${tall == 844 ? '' : '-$tall'}'
-      '${text == 1 ? '' : '-x$text'}';
   await expectLater(
     find.byType(MaterialApp),
-    matchesGoldenFile('$out/$name.png'),
+    matchesGoldenFile('$out/$name-$where-$ends.png'),
   );
   for (final TestGesture finger in _fingers) {
     await finger.up();
   }
   _fingers.clear();
+  await _away(tester);
+}
+
+Future<void> _away(WidgetTester tester) async {
   await tester.pumpWidget(const SizedBox());
   await tester.pump(const Duration(seconds: 1));
   debugDefaultTargetPlatformOverride = null;
@@ -213,15 +290,14 @@ Future<void> _tap(WidgetTester tester, String key) async {
 /// Does the first [things] of [act], as a reader would.
 Future<void> _play(WidgetTester tester, PathAct act, int things) async {
   switch (act) {
-    case ReadAct():
-      final Finder down = find.byKey(const ValueKey('read-down'));
+    case StoryAct(:final screens):
       for (int i = 0; i < things && i < act.count - 1; i++) {
-        if (down.evaluate().isEmpty) {
-          await _tap(tester, 'act-next');
-        } else {
-          await tester.drag(down, const Offset(0, -900));
-          await _settle(tester, 3);
+        if (screens[i].ask case final StoryAsk ask) {
+          await _tap(tester, 'story-answer-${ask.right}');
+          await _settle(tester);
+          if (ask.why == null) continue;
         }
+        await _tap(tester, 'act-next');
       }
     case MatchAct():
       for (int i = 0; i < things; i++) {

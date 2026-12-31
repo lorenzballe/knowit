@@ -132,15 +132,6 @@ import 'package:astuto/paths/path_road.dart'
     show kPathRoad, kPathRoadRoom, kPathRoadTall, kPathRoadTitle;
 import 'package:astuto/paths/path_view.dart'
     show kPathContents, kPathContentsSize, kPathTitleSize;
-import 'package:astuto/paths/play/read_play.dart'
-    show
-        kActRead,
-        kActReadAt,
-        kActReadColour,
-        kActReadDown,
-        kActReadPicture,
-        kActReadText,
-        kActReadTitle;
 import 'package:astuto/paths/play/stage.dart'
     show kActFoot, kActTile, kActTitle, kActWhy;
 import 'package:astuto/paths/play/talk_play.dart' show kActTalk;
@@ -268,15 +259,8 @@ final List<Object> _declared = [
   kActWhy,
   kActTile,
   kActFoot,
-  kActRead,
-  kActReadTitle,
-  kActReadAt,
-  kActReadText,
-  kActReadPicture,
   kCardTurnMs,
   kMixGlow,
-  kActReadColour,
-  kActReadDown,
   kLessonSerif,
   kActTalk,
   kSheetWhole,

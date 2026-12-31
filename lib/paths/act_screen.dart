@@ -1,7 +1,7 @@
-/// A step to read or to do with the hands (acts.dart), on a screen of its
-/// own: the way out and a bar with a piece for each thing in it, the thing
-/// itself (play/), and, when all of it is done, what stands after every
-/// step of a path: how the chapter goes, and the way to the next.
+/// A step to read or to do (acts.dart), or the questions a chapter ends on,
+/// on a screen of its own: the way out and a bar with a notch for each thing
+/// in it, the thing itself (play/), and, when all of it is done, what stands
+/// after every step of a path: how the chapter goes, and the way to the next.
 library;
 
 import 'package:flutter/material.dart';
@@ -17,18 +17,19 @@ import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/glass_round.dart';
 import '../widgets/pill_card_stack.dart' show kDeckMargin;
+import '../widgets/premium.dart' show requirePlus;
 import 'acts.dart';
-import 'path_road.dart' show PathCrop;
+import 'chapter_end.dart' show PathCheckEnd;
 import 'path_steps.dart';
 import 'paths.dart';
 import 'play/line_play.dart';
 import 'play/match_play.dart';
 import 'play/order_play.dart';
 import 'play/page_play.dart';
-import 'play/read_play.dart';
 import 'play/sort_play.dart';
 import 'play/spot_play.dart';
 import 'play/stage.dart';
+import 'play/story_play.dart';
 import 'play/talk_play.dart';
 
 class ActScreen extends StatefulWidget implements NamedScreen {
@@ -37,12 +38,23 @@ class ActScreen extends StatefulWidget implements NamedScreen {
     required this.app,
     required this.path,
     required this.step,
+    this.turn = 0,
+    this.free,
     this.home = true,
   });
 
   final AppState app;
   final LearnPath path;
-  final ActStep step;
+
+  /// Something to read or to do, or a chapter's questions, where the document
+  /// has its own for it ([CheckStep.own]).
+  final PathStep step;
+
+  /// For a chapter's questions, which time this is: others each time.
+  final int turn;
+
+  /// How many of its screens are open on the reader's plan; null, all.
+  final int? free;
 
   /// Whether the path is the page under this one.
   final bool home;
@@ -63,6 +75,10 @@ class _ActScreenState extends State<ActScreen> {
   late final PathReader _reader = PathReader(widget.app);
   double _at = 0;
   bool _done = false, _over = false;
+  late int? _free = widget.free;
+
+  /// Whether each of a chapter's questions was right, once all are answered.
+  List<bool> _each = const [];
 
   @override
   void dispose() {
@@ -75,33 +91,112 @@ class _ActScreenState extends State<ActScreen> {
     if (mounted) setState(() => _at = things.toDouble());
   }
 
-  void _finish([int? right]) {
-    final PathAct act = widget.step.act;
+  /// What is played: the step's own, or the questions of its chapter.
+  PathAct _act(BuildContext context) => switch (widget.step) {
+    final CheckStep check => askedAct(
+      check.chapter,
+      languageOf(context.l10n),
+      title: context.l10n.pathCheck,
+      count: kPathQuestions.value,
+      turn: widget.turn,
+    ),
+    final PathStep step => (step as ActStep).inLanguage(
+      languageOf(context.l10n),
+    ),
+  };
+
+  void _finish([int? right, List<bool>? each]) {
+    final PathAct act = _act(context);
     _go(act.count);
     if (_done) return;
     _done = true;
-    _reader.finish(
-      widget.step,
-      score: right == null || !act.scored
-          ? null
-          : (right: right, of: act.count),
-    );
-    Analytics.capture('path act done', {
-      'path': widget.path.id,
-      'chapter': _reader.chapterOf(widget.path, widget.step).id,
-      'step': act.id,
-      'kind': act.kind,
-      'right': ?right,
-      'of': act.count,
-      'seconds': _clock.elapsed.inSeconds,
-      'is_plus': widget.app.isPlus,
-    });
+    final String chapter = _reader.chapterOf(widget.path, widget.step).id;
+    switch (widget.step) {
+      case final ActStep step:
+        _reader.finish(
+          step,
+          score: right == null || !act.scored
+              ? null
+              : (right: right, of: act.outOf),
+        );
+        Analytics.capture('path act done', {
+          'path': widget.path.id,
+          'chapter': chapter,
+          'step': act.id,
+          'kind': act.kind,
+          'right': ?right,
+          'of': act.outOf,
+          'seconds': _clock.elapsed.inSeconds,
+          'is_plus': widget.app.isPlus,
+        });
+      default:
+        _each = each ?? const [];
+        _reader.answered(widget.step as CheckStep, _each);
+        Analytics.capture('path check taken', {
+          'path': widget.path.id,
+          'chapter': chapter,
+          'right': right ?? 0,
+          'of': act.outOf,
+          'seconds': _clock.elapsed.inSeconds,
+          'is_plus': widget.app.isPlus,
+        });
+    }
   }
 
   void _leave() {
     if (!mounted) return;
     HapticFeedback.lightImpact();
+    if (widget.step case final CheckStep check) {
+      Navigator.of(context).pushReplacement(
+        AstuteRoute<void>(
+          builder: (_) => PathCheckEnd(
+            app: widget.app,
+            path: widget.path,
+            check: check,
+            right: _each,
+            home: widget.home,
+          ),
+        ),
+      );
+      return;
+    }
     setState(() => _over = true);
+  }
+
+  /// The rest of a step that is Astute+'s, opened where the reader stands.
+  void _open() => requirePlus(context, widget.app, () {
+    if (mounted) setState(() => _free = null);
+  }, source: 'path');
+
+  /// Where the step stands in its chapter, and how long it takes.
+  String? _place(PathChapter chapter) {
+    final l = context.l10n;
+    final int at = chapter.steps.indexWhere((s) => s.id == widget.step.id);
+    return [
+      if (at >= 0 && !chapter.isDeeper) l.stepOf(at + 1, chapter.steps.length),
+      l.minutesLabel(widget.step.minutes),
+    ].join(' · ');
+  }
+
+  /// The step after this one, and the way to it: in this one's place, so that
+  /// going back goes back to the chapter.
+  ActNext? _next(BuildContext context) {
+    final PathStep? next = _reader.next(widget.path);
+    if (next == null) return null;
+    return (
+      title: stepTitle(context, next),
+      go: () {
+        final NavigatorState nav = Navigator.of(context)..pop();
+        openStep(
+          nav.context,
+          widget.app,
+          widget.path,
+          next,
+          from: 'next step',
+          home: widget.home,
+        );
+      },
+    );
   }
 
   @override
@@ -125,9 +220,16 @@ class _ActScreenState extends State<ActScreen> {
       at: _go,
       done: _finish,
       leave: _leave,
-      picture: PathCrop(widget.path, top: 0.165),
+      title: stepTitle(context, widget.step),
+      place: _place(chapter),
+      over: widget.step is CheckStep ? context.l10n.pathCheck : null,
+      free: widget.app.isPlus ? null : _free,
+      open: _open,
+      next: () => _next(context),
+      back: () =>
+          backToPath(context, widget.app, widget.path, home: widget.home),
     );
-    final PathAct act = widget.step.inLanguage(stage.language);
+    final PathAct act = _act(context);
     return ListenableBuilder(
       listenable: Listenable.merge([_wash, _ground]),
       builder: (context, child) {
@@ -222,7 +324,10 @@ class _ActScreenState extends State<ActScreen> {
             : KeyedSubtree(
                 key: const ValueKey('act-play'),
                 child: switch (act) {
-                  ReadAct() => ReadPlay(act: act, stage: stage),
+                  StoryAct(:final screens) => StoryPlay(
+                    screens: screens,
+                    stage: stage,
+                  ),
                   MatchAct() => MatchPlay(act: act, stage: stage),
                   OrderAct() => OrderPlay(act: act, stage: stage),
                   SortAct() => SortPlay(act: act, stage: stage),

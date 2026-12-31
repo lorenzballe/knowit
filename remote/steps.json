@@ -44,7 +44,15 @@
     "guess.exact": {"en": "Spot on", "it": "Centrato", "de": "Volltreffer", "es": "En el blanco", "fr": "En plein dans le mille", "ja": "ぴったり", "ko": "정확해요", "nl": "Precies raak", "pl": "W punkt", "pt": "Em cheio", "ru": "В точку", "tr": "Tam isabet", "zh": "正中"},
     "guess.closer": {"en": "Closer than {n} of people", "it": "Più lontano di te: {n}", "de": "Näher dran als {n} der anderen", "es": "Más cerca que el {n} de la gente", "fr": "Plus proche que {n} des gens", "ja": "{n}の人より近い", "ko": "전체의 {n}보다 가까워요", "nl": "Dichterbij dan {n} van de mensen", "pl": "Bliżej niż {n} osób", "pt": "Mais perto do que {n} das pessoas", "ru": "Ближе, чем {n} людей", "tr": "Senden uzak kalanlar: {n}", "zh": "比 {n} 的人更接近"},
     "guess.first": {"en": "You’re among the first to guess", "it": "Sei tra i primi a provarci", "de": "Du gehörst zu den Ersten", "es": "Eres de los primeros en intentarlo", "fr": "Tu es parmi les premiers à tenter", "ja": "早い回答者のひとりです", "ko": "가장 먼저 맞혀 본 사람 중 하나예요", "nl": "Je bent een van de eersten", "pl": "Zgadujesz jako jedna z pierwszych osób", "pt": "És das primeiras pessoas a tentar", "ru": "Ты пробуешь среди первых", "tr": "İlk tahmin edenlerden birisin", "zh": "你是最早猜的人之一"},
-    "guess.next": {"en": "Next question", "it": "Prossima domanda", "de": "Nächste Frage", "es": "Siguiente pregunta", "fr": "Question suivante", "ja": "次の質問", "ko": "다음 질문", "nl": "Volgende vraag", "pl": "Następne pytanie", "pt": "Próxima pergunta", "ru": "Следующий вопрос", "tr": "Sonraki soru", "zh": "下一个问题"}
+    "guess.next": {"en": "Next question", "it": "Prossima domanda", "de": "Nächste Frage", "es": "Siguiente pregunta", "fr": "Question suivante", "ja": "次の質問", "ko": "다음 질문", "nl": "Volgende vraag", "pl": "Następne pytanie", "pt": "Próxima pergunta", "ru": "Следующий вопрос", "tr": "Sonraki soru", "zh": "下一个问题"},
+    "story.kind": {"en": "Read", "it": "Lettura", "de": "Lesen", "es": "Lectura", "fr": "Lecture", "ja": "読みもの", "ko": "읽을거리", "nl": "Lezen", "pl": "Lektura", "pt": "Leitura", "ru": "Чтение", "tr": "Okuma", "zh": "阅读"},
+    "story.guess": {"en": "Your guess", "it": "Secondo te", "de": "Dein Tipp", "es": "Tu apuesta", "fr": "Ton avis", "ja": "あなたの予想", "ko": "내 예상은?", "nl": "Jouw gok", "pl": "Twój typ", "pt": "O teu palpite", "ru": "Твоя версия", "tr": "Senin tahminin", "zh": "你猜呢？"},
+    "story.said": {"en": "You said: {answer}", "it": "Hai detto: {answer}", "de": "Dein Tipp: {answer}", "es": "Dijiste: {answer}", "fr": "Tu as dit : {answer}", "ja": "あなたの答え：{answer}", "ko": "내 답: {answer}", "nl": "Jij zei: {answer}", "pl": "Twoja odpowiedź: {answer}", "pt": "Disseste: {answer}", "ru": "Твой ответ: {answer}", "tr": "Senin yanıtın: {answer}", "zh": "你选了：{answer}"},
+    "story.answers": {"en": "Your answers", "it": "Le tue risposte", "de": "Deine Antworten", "es": "Tus respuestas", "fr": "Tes réponses", "ja": "あなたの答え", "ko": "내 답", "nl": "Jouw antwoorden", "pl": "Twoje odpowiedzi", "pt": "As tuas respostas", "ru": "Твои ответы", "tr": "Yanıtların", "zh": "你的答案"},
+    "story.score": {"en": "{n} of {of}", "it": "{n} su {of}", "de": "{n} von {of}", "es": "{n} de {of}", "fr": "{n} sur {of}", "ja": "{of}問中{n}問", "ko": "{of}개 중 {n}개", "nl": "{n} van {of}", "pl": "{n} z {of}", "pt": "{n} de {of}", "ru": "{n} из {of}", "tr": "{n}/{of}", "zh": "{n}/{of}"},
+    "story.keep": {"en": "Keep these", "it": "Da tenere a mente", "de": "Nimm das mit", "es": "Quédate con esto", "fr": "À retenir", "ja": "覚えておくこと", "ko": "이것만은 기억해", "nl": "Onthoud dit", "pl": "Zapamiętaj to", "pt": "Fica com isto", "ru": "Запомни это", "tr": "Bunları aklında tut", "zh": "记住这几点"},
+    "story.next": {"en": "Next: {step}", "it": "Avanti: {step}", "de": "Weiter: {step}", "es": "Sigue: {step}", "fr": "Suite : {step}", "ja": "次へ：{step}", "ko": "다음: {step}", "nl": "Hierna: {step}", "pl": "Dalej: {step}", "pt": "A seguir: {step}", "ru": "Дальше: {step}", "tr": "Sırada: {step}", "zh": "下一步：{step}"},
+    "story.more": {"en": "Next in this step", "it": "Il seguito di questa tappa", "de": "So geht es weiter", "es": "Lo que sigue en este paso", "fr": "La suite de cette étape", "ja": "このステップの続き", "ko": "이 단계의 다음 내용", "nl": "Verder in deze stap", "pl": "Co dalej w tym kroku", "pt": "A seguir nesta etapa", "ru": "Дальше в этом шаге", "tr": "Bu adımda sırada", "zh": "这一步接下来"}
   },
   "steps": {
     "prices-tricks": {
@@ -59,6 +67,70 @@
         ["Shrinkflation", "Same price, smaller bar", "Take a tenth off the bar at the same price and it costs 11% more."],
         ["Bundle", "The phone inside the monthly contract", "€45 a month for two years can hide €120 over buying the two apart."],
         ["Stamp card", "Two coffees to go until the free one", "The nearer the free cup, the faster people come back for the next."]
+      ]
+    },
+    "prices-shop": {
+      "kind": "story",
+      "title": {"en": "Tricks of the shop", "it": "I trucchi del negozio", "de": "Die Tricks der Läden", "es": "Los trucos de la tienda", "fr": "Les ruses des magasins", "ja": "お店の仕掛け", "ko": "가게의 속임수", "nl": "De trucs van de winkel", "pl": "Sztuczki sklepów", "pt": "Os truques da loja", "ru": "Уловки магазинов", "tr": "Mağazanın hileleri", "zh": "商店的把戏"},
+      "ask": "Why show a camera that nobody is meant to buy?",
+      "cards": ["economics-charm-prices-1", "economics-charm-prices-5", "economics-decoy-options-2"],
+      "screens": [
+        {"title": "Tricks of the shop", "text": "Three cameras, three prices. One of them isn’t really there to be bought. By the end you’ll know which, and why it works.", "picture": "steps/shop-cameras-677dcc7c.webp"},
+        {"ask": {"question": "A clothing catalogue goes out in two versions. The same clothes cost $34 in one and $39 in the other.", "then": "Which version sells more of them?", "answers": ["The $34 one", "The $39 one", "Neither: about the same"], "right": 1}},
+        {"figure": "$39", "yes": "You saw it: the dearer one", "no": "The dearer one did", "text": "A price that ends in 9 looks like a bargain. Here that look was worth more to people than five dollars of real saving.", "source": "Anderson & Simester, Quantitative Marketing and Economics, 2003"},
+        {"card": "economics-charm-prices-5"},
+        {"ask": {"question": "A shop has two cameras, at $170 and $240. Buyers split evenly between them.", "then": "It adds a third, at $470. How many now take the $170 one?", "answers": ["About half, as before", "About one in five", "More than half"], "right": 1}},
+        {"yes": "You got it: one in five", "no": "Only about one in five", "parts": [["$170 camera", "22%", 22, true], ["$240 camera", "57%", 57], ["$470 camera", "21%", 21]], "text": "The $240 camera hadn’t changed. It had only stopped being the dearest on the shelf, and 57% now chose it.", "source": "Simonson & Tversky, Journal of Marketing Research, 1992"},
+        {"picture": "steps/three-bottles-7ff66710.webp", "title": "The dear one has a job", "text": "It isn’t always there to be sold. Its job can be to stand next to another one and make it look sensible. Look for it on wine lists, on phone plans, wherever there are three of something and one costs far too much."},
+        {"points": ["Round the price up before you judge it: $4.99 is $5.", "Three options? Cover the dearest and choose again.", "The middle one is often the one they want to sell."]}
+      ]
+    },
+    "prices-anchor": {
+      "kind": "story",
+      "title": {"en": "The first number wins", "it": "Vince il primo numero", "de": "Die erste Zahl gewinnt", "es": "Gana el primer número", "fr": "Le premier chiffre gagne", "ja": "最初の数字が勝つ", "ko": "첫 숫자가 이긴다", "nl": "Het eerste getal wint", "pl": "Pierwsza liczba wygrywa", "pt": "O primeiro número ganha", "ru": "Побеждает первое число", "tr": "İlk sayı kazanır", "zh": "第一个数字说了算"},
+      "ask": "Why does the tag still show the old price?",
+      "cards": ["economics-anchoring-2", "economics-anchoring-6", "economics-anchoring-7", "economics-anchoring-9"],
+      "screens": [
+        {"title": "The first number wins", "text": "Before you know what a thing is worth, somebody shows you a number. From then on you judge every price against that one.", "picture": "steps/price-anchor-fcd27ce4.webp"},
+        {"ask": {"question": "A jacket in a window: €100 crossed out, €70 underneath. You haven’t touched it yet.", "then": "What does the €100 tell you about the jacket?", "answers": ["What it’s worth", "That it’s well made", "Nothing at all"], "right": 2, "why": "And yet you already feel €30 ahead. When we don’t know what something is worth, we start from the nearest number, move away from it, and stop too soon. It’s called anchoring."}},
+        {"ask": {"question": "In 2012 the American chain J.C. Penney gave up its endless sales for steady, fair prices.", "then": "What happened that year?", "answers": ["Sales rose by about a tenth", "Almost nothing changed", "Sales fell by about a quarter"], "right": 2}},
+        {"figure": "$985m", "yes": "You got it: shoppers left", "no": "Shoppers left", "text": "That was the loss in a single year. By April 2013 the chief executive was out, and the old sale tags came back. A fair price looks like any other price. A crossed-out one lets you win.", "source": "J.C. Penney, Form 10-K, fiscal 2012"},
+        {"ask": {"question": "Students and estate agents value the same house. Each is handed a list price first.", "then": "Who is pulled towards that number?", "answers": ["The students", "The agents", "Both, much the same"], "right": 2, "why": "The higher the list price, the higher they valued the house. Afterwards the students admitted it had swayed them. Most of the agents said they had ignored it.", "source": "Northcraft & Neale, OBHDP, 1987"}},
+        {"picture": "steps/chain-cut-6023ee30.webp", "title": "What does help: arguing back", "text": ["Being warned did little. But when car dealers and mechanics were given a seller’s price for a used car, those first asked to list reasons it might be wrong were pulled far less by it.", "It takes half a minute. The tyres, the mileage, the same car for less down the road."], "source": "Mussweiler, Strack & Pfeiffer, 2000"},
+        {"ask": {"question": "A jacket costs €80. The shop puts it up to €100 for two weeks, then sells it at €70.", "then": "In the EU, what discount may it announce?", "answers": ["30%", "12.5%", "Any it likes"], "right": 1, "why": "A price cut has to be counted from the lowest price of the last 30 days, and that was €80. The same jacket at the same €70, and a good deal less exciting.", "source": "EU Price Indication Directive, Article 6a"}},
+        {"points": ["Decide what it’s worth to you before you look at the tag.", "Find three reasons the price might be wrong.", "Ask what it cost last month, not what’s crossed out."]}
+      ]
+    },
+    "prices-print": {
+      "kind": "story",
+      "title": {"en": "The small print", "it": "Scritto in piccolo", "de": "Das Kleingedruckte", "es": "La letra pequeña", "fr": "Les petits caractères", "ja": "小さな文字の中身", "ko": "깨알 같은 글씨", "nl": "De kleine lettertjes", "pl": "Drobny druk", "pt": "As letras pequenas", "ru": "Мелкий шрифт", "tr": "Küçük yazılar", "zh": "小字里的门道"},
+      "ask": "What does 1% a year really cost you?",
+      "cards": ["economics-charm-prices-10", "economics-subscriptions-4", "economics-fees-that-grow-1"],
+      "screens": [
+        {"title": "The small print", "text": "Some prices never make it onto the tag. They’re small, they come back, and that’s how they get past you.", "picture": "steps/small-print-af67ecda.webp"},
+        {"ask": {"question": "A supermarket prints the full price on some shelf tags, sales tax included. Shoppers already knew they’d pay that tax at the till.", "then": "What happens to those items?", "answers": ["Nothing: the total is the same", "They sell about 8% less", "They sell a little more"], "right": 1}},
+        {"figure": "−8%", "yes": "You got it: they sold less", "no": "They sold about 8% less", "text": "Same shelf, same total at the till, and shoppers knew the tax rates when asked. But we buy on the number we can see.", "source": "Chetty, Looney & Kroft, American Economic Review, 2009"},
+        {"ask": {"question": "At three American gyms, a visit cost $10 with a pass. Some members paid over $70 a month instead.", "then": "What did each visit end up costing them?", "answers": ["About $6", "About $10", "About $17"], "right": 2}},
+        {"yes": "You got it: $17 a visit", "no": "About $17 a visit", "parts": [["With a pass", "$10", 59], ["With the monthly fee", "$17", 100, true]], "text": "They came about four times a month, and many went on paying for months after their last visit. We buy the member we plan to be, then pay for the one we are.", "source": "DellaVigna & Malmendier, American Economic Review, 2006"},
+        {"ask": {"question": "€10,000 grows at 6% a year for 30 years. A fund keeps 1% of it every year.", "then": "How much of the final pot is gone?", "answers": ["About 1%", "About 10%", "About a quarter"], "right": 2}},
+        {"yes": "You got it: a quarter", "no": "About a quarter", "parts": [["Without the fee", "€57,400", 100], ["With it", "€43,200", 75, true]], "text": "Every year the fee takes a little, and with it everything that little would have earned. One per cent a year is not one per cent.", "source": "Growth at 6% and at 5% a year, over 30 years"},
+        {"points": ["Look for what you’ll pay at the till, not what’s on the tag.", "Price a subscription by the visits you’ll really make.", "Count a small cost by the year, then by ten."]}
+      ]
+    },
+    "prices-goes": {
+      "kind": "story",
+      "title": {"en": "Where your money goes", "it": "Dove vanno i tuoi soldi", "de": "Wo dein Geld bleibt", "es": "Adónde va tu dinero", "fr": "Où passe ton argent", "ja": "お金はどこへ消える？", "ko": "내 돈은 어디로 갈까", "nl": "Waar je geld blijft", "pl": "Dokąd idą twoje pieniądze", "pt": "Para onde vai o teu dinheiro", "ru": "Куда уходят твои деньги", "tr": "Paran nereye gidiyor", "zh": "你的钱去哪儿了"},
+      "ask": "Who gets the dollar you spend on food?",
+      "cards": ["economics-groceries-1", "economics-groceries-2", "economics-opportunity-cost-1", "economics-opportunity-cost-2"],
+      "screens": [
+        {"title": "Where your money goes", "text": "You hand over a dollar at the till. Follow it for a few minutes and you’ll see who you were really paying.", "picture": "steps/food-wheat-b7d9fe81.webp"},
+        {"ask": {"question": "Of every dollar Americans spend on food, how much reaches the farm?", "answers": ["About 60 cents", "About 35 cents", "About 15 cents"], "right": 2}},
+        {"picture": "steps/food-dollar-b276abd9.webp", "yes": "You got it: 15 cents", "no": "About 15 cents", "text": "The rest pays for kitchens and waiters, for processing and packaging, for lorries and shops. So a loaf hardly follows the price of wheat.", "source": "USDA Economic Research Service, Food Dollar Series"},
+        {"ask": {"question": "A family’s income doubles.", "then": "What happens to the share of it that goes on food?", "answers": ["It grows: they eat better", "It stays about the same", "It shrinks, even if they spend more"], "right": 2}},
+        {"yes": "You got it: it shrinks", "no": "It shrinks", "parts": [["Poorest fifth of US homes", "a third", 33, true], ["Richest fifth", "under a tenth", 9]], "text": "Ernst Engel saw it in the budgets of Belgian workers in 1857, and it still holds. So when food gets dearer, some homes feel it far more than others.", "source": "USDA Economic Research Service, Food Expenditure Series"},
+        {"card": "economics-opportunity-cost-1"},
+        {"ask": {"question": "Petrol is 4 cents a litre cheaper at a station 20 minutes away. You need 50 litres.", "then": "What does the trip pay you, per hour?", "answers": ["About €3", "About €12", "About €30"], "right": 0, "why": "You save €2 and spend 40 minutes on the road. That’s €3 an hour, before the fuel you burn getting there."}},
+        {"points": ["Most of the price of food is its way to your plate.", "When prices jump, look at the share of income they take.", "Before you drive for a bargain, work out what it pays an hour."]}
       ]
     },
     "prices-first-number": {
@@ -1351,5 +1423,18 @@
         ["A tortoise who won’t give in", "Nobody can draw the conclusion for you", "In Lewis Carroll it grants every step, then asks for one more rule to say that the next step follows."]
       ]
     }
+  },
+  "asks": {
+    "prices": [
+      {"question": "A wine list has bottles at €18, €26 and €95. Nobody ever orders the €95 one.", "then": "Why might the owner keep it there?", "answers": ["It makes the €26 one look reasonable", "It’s waiting for a very rich guest", "It helps to sell the €18 one"], "right": 0, "why": "Once €95 is on the page, €26 is no longer the dear one. When a $470 camera joined two others, the middle one gained buyers and the cheapest lost more than half of its own.", "source": "Simonson & Tversky, Journal of Marketing Research, 1992"},
+      {"question": "Two offers for the same broadband. One costs €50 a month. The other costs €46 a month, plus €60 a year for ‘service’.", "then": "Which costs less over a year?", "answers": ["The €50 one", "The €46 one", "They cost the same"], "right": 0, "why": "€50 a month is €600 a year. €46 a month is €552, and with the €60 it comes to €612. Bring both to a year before you choose."},
+      {"question": "A seller wants €9,000 for a used car. You think it may be too much.", "then": "What has been shown to weaken the pull of that number?", "answers": ["Telling yourself to ignore it", "Listing reasons it might be wrong", "Knowing a lot about cars"], "right": 1, "why": "Car dealers and mechanics know a lot about cars, and the seller’s price pulled them all the same. Those who first listed reasons against it were pulled far less.", "source": "Mussweiler, Strack & Pfeiffer, 2000"},
+      {"question": "A lamp costs €60 all autumn. For ten days it costs €90. Then the shop writes ‘33% off, now €60’.", "then": "What is the real discount?", "answers": ["33%", "About 10%", "None at all"], "right": 2, "why": "Its lowest price in the last 30 days was €60, and in the EU that’s where a discount has to be counted from. It costs what it always did.", "source": "EU Price Indication Directive, Article 6a"},
+      {"question": "Two funds earn the same before costs. One keeps 0.2% a year, the other 1.2%.", "then": "After 30 years, how much less does the second leave you?", "answers": ["About 1% less", "About 10% less", "About a quarter less"], "right": 2, "why": "The extra 1% goes every year, along with everything it would have earned. Over 30 years that adds up to about a quarter of the pot."},
+      {"question": "The price of wheat doubles.", "then": "What should happen to the price of a loaf in the shop?", "answers": ["It roughly doubles", "It rises by much less", "It doesn’t move at all"], "right": 1, "why": "The wheat is a small part of what a loaf costs. Of each dollar Americans spend on food, about 15 cents reaches the farm; the rest pays for everything between the field and the till.", "source": "USDA Economic Research Service, Food Dollar Series"},
+      {"question": "All food gets 10% dearer overnight, for everyone.", "then": "Who loses the largest share of their income?", "answers": ["The richest: they spend the most on food", "The poorest", "Everyone loses the same share"], "right": 1, "why": "Richer homes spend more on food in money, but it’s under a tenth of their income. For the poorest fifth in the United States it’s around a third, so the same rise takes far more from them.", "source": "USDA Economic Research Service, Food Expenditure Series"},
+      {"question": "A game sells extra lives at €1.99. You buy them three times a week.", "then": "Which question is most likely to stop you?", "answers": ["Is €1.99 a fair price?", "What else would €26 a month buy me?", "What do other players pay?"], "right": 1, "why": "Money you don’t spend can always buy something else, but at the till we rarely think of it. In one study, just saying so cut the number who would buy a film from 75% to 55%.", "source": "Frederick et al., Journal of Consumer Research, 2009"},
+      {"question": "A gym costs €60 a month, or €9 a visit. You’re sure you’ll go twice a week.", "then": "What’s the wisest way to start?", "answers": ["Monthly: it pays off from the seventh visit", "By the visit, for a month or two", "Monthly, so you’ll feel you have to go"], "right": 1, "why": "Everyone is sure. Members of three American gyms came about four times a month and paid about $17 a visit, where a pass cost $10. Pay by the visit and count, then you’ll know which member you are.", "source": "DellaVigna & Malmendier, American Economic Review, 2006"}
+    ]
   }
 }

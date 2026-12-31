@@ -3,9 +3,12 @@
 // own page it stands on, and the list of every one.
 //
 //   OUT=/some/dir WHO=economics,skill.money STATE=start,first,mid,end \
-//     ONLY=view,step,check,poor,page,every PAPER=true PLUS=true TONGUE=it \
-//     TALL=1900 WIDE=390 DPR=3 OPEN=<chapter ids> TAP=<keys> \
+//     ONLY=view,step,chapter,check,poor,page,every PAPER=true PLUS=true \
+//     TONGUE=it TALL=1900 WIDE=390 DPR=3 OPEN=<chapter ids> TAP=<keys> \
 //     flutter test tool/path_shots.dart --update-goldens
+//
+// `chapter` is the page of each of the chapters of OPEN, or of the first
+// (AT=<step> has the reader at that step of it, from 0).
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -22,6 +25,8 @@ import 'package:astuto/courses/courses.dart';
 import 'package:astuto/courses/lesson_page.dart' show courseReader;
 import 'package:astuto/data/topics.dart';
 import 'package:astuto/l10n/app_localizations.dart';
+import 'package:astuto/paths/chapter_end.dart';
+import 'package:astuto/paths/chapter_page.dart';
 import 'package:astuto/paths/path_rows.dart' show EveryPathScreen;
 import 'package:astuto/paths/path_steps.dart';
 import 'package:astuto/paths/path_view.dart';
@@ -124,6 +129,8 @@ void main() {
     }
   }
 
+  final List<String> kinds = only.split(',');
+
   Future<void> shot(
     WidgetTester tester,
     String name,
@@ -180,7 +187,10 @@ void main() {
       );
     });
     await settle(tester);
-    for (final String c in all.split(',').where((c) => c.isNotEmpty)) {
+    for (final String c
+        in kinds.contains('chapter')
+            ? const <String>[]
+            : all.split(',').where((c) => c.isNotEmpty)) {
       final Finder open = find.byKey(ValueKey('path-open-$c'));
       if (open.evaluate().isEmpty) continue;
       await tester.tap(open);
@@ -217,7 +227,6 @@ void main() {
   }
 
   final String ground = paper ? 'light' : 'dark';
-  final List<String> kinds = only.split(',');
   for (final String id in who.split(',')) {
     String named(String kind) =>
         '$id-$kind-$ground${plus ? '-plus' : ''}${tongue == 'en' ? '' : '-$tongue'}';
@@ -240,6 +249,40 @@ void main() {
             ),
             id,
             state,
+          );
+        });
+      }
+    }
+    if (kinds.contains('chapter')) {
+      for (final String c
+          in all.isEmpty ? [pathById(id)!.chapters.first.id] : all.split(',')) {
+        testWidgets('$id chapter $c', (t) async {
+          await shot(
+            t,
+            named('chapter-$c'),
+            (app, path) {
+              // The chapters before it are behind, and AT of its own steps.
+              final List<PathChapter> chapters = path.everyChapter.toList();
+              final int here = chapters.indexWhere((x) => x.id == c);
+              final int at = int.parse(_asked('AT', '1'));
+              for (final (int i, PathChapter x) in chapters.indexed) {
+                if (i > here) break;
+                for (final (int n, PathStep s) in x.steps.indexed) {
+                  if (i == here && n >= at) break;
+                  if (s is CardsStep) {
+                    app.seenIds.addAll(s.cards.map((p) => p.id));
+                  }
+                  app.pathMarks['done:${s.id}'] = '1';
+                  if (s is CheckStep) app.pathMarks['check:${s.id}'] = '4/5';
+                  if (s is ActStep && s.act.scored) {
+                    app.pathMarks[s.id] = '${s.act.outOf}/${s.act.outOf}';
+                  }
+                }
+              }
+              return ChapterPage(app: app, path: path, chapter: c);
+            },
+            id,
+            'start',
           );
         });
       }
