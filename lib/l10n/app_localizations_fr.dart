@@ -10686,4 +10686,12 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String pathStepOf(int at, int of) {
+    return 'Étape $at sur $of';
+  }
+
+  @override
+  String get pathNextStep => 'Étape suivante';
 }

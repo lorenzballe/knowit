@@ -10034,4 +10034,12 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '全$n章');
     return '$_temp0';
   }
+
+  @override
+  String pathStepOf(int at, int of) {
+    return 'ステップ $at/$of';
+  }
+
+  @override
+  String get pathNextStep => '次のステップ';
 }

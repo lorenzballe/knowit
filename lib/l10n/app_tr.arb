@@ -2442,5 +2442,7 @@
   "courseNextIn": "Sırada: {subject}",
   "courseAnother": "Başka bir kurs seç",
   "pathLabel": "Yol",
-  "chaptersCount": "{n, plural, other{{n} bölüm}}"
+  "chaptersCount": "{n, plural, other{{n} bölüm}}",
+  "pathStepOf": "Adım {at}/{of}",
+  "pathNextStep": "Sonraki adım"
 }

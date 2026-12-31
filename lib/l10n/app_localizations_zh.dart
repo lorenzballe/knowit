@@ -10029,4 +10029,12 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 章');
     return '$_temp0';
   }
+
+  @override
+  String pathStepOf(int at, int of) {
+    return '第 $at/$of 步';
+  }
+
+  @override
+  String get pathNextStep => '下一步';
 }

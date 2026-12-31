@@ -2442,5 +2442,7 @@
   "courseNextIn": "{subject}, 다음 코스",
   "courseAnother": "다른 코스 고르기",
   "pathLabel": "길",
-  "chaptersCount": "{n, plural, other{총 {n}장}}"
+  "chaptersCount": "{n, plural, other{총 {n}장}}",
+  "pathStepOf": "{at}/{of}단계",
+  "pathNextStep": "다음 단계"
 }

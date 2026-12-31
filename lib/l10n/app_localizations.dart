@@ -14768,6 +14768,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n, plural, =1{1 chapter} other{{n} chapters}}'**
   String chaptersCount(int n);
+
+  /// A path: which step of its chapter this is. The word is the one the other lines on paths use.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {at} of {of}'**
+  String pathStepOf(int at, int of);
+
+  /// A path: the way on to its next step, as a button or over its name.
+  ///
+  /// In en, this message translates to:
+  /// **'Next step'**
+  String get pathNextStep;
 }
 
 class _AppLocalizationsDelegate

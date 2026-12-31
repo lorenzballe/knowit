@@ -2442,5 +2442,7 @@
   "courseNextIn": "Hierna in {subject}",
   "courseAnother": "Een andere kiezen",
   "pathLabel": "Pad",
-  "chaptersCount": "{n, plural, =1{1 hoofdstuk} other{{n} hoofdstukken}}"
+  "chaptersCount": "{n, plural, =1{1 hoofdstuk} other{{n} hoofdstukken}}",
+  "pathStepOf": "Stap {at} van {of}",
+  "pathNextStep": "Volgende stap"
 }

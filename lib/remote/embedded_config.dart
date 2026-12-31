@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "53f7fc4a305138d3",
+ "hash": "25f0ead2922a8225",
  "app": {
   "gate": null,
   "flags": {
@@ -800,7 +800,7 @@ const String kEmbeddedRemote = r'''
     },
     "kind": "headline",
     "chapter": true,
-    "gap": 44,
+    "gap": 20,
     "text": {
      "en": "Outside the path",
      "it": "Fuori dal percorso",

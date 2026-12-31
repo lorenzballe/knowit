@@ -174,7 +174,7 @@ class _ActScreenState extends State<ActScreen> {
     final l = context.l10n;
     final int at = chapter.steps.indexWhere((s) => s.id == widget.step.id);
     return [
-      if (at >= 0 && !chapter.isDeeper) l.stepOf(at + 1, chapter.steps.length),
+      if (at >= 0 && !chapter.isDeeper) l.pathStepOf(at + 1, chapter.steps.length),
       l.minutesLabel(widget.step.minutes),
     ].join(' · ');
   }

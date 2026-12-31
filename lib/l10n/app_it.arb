@@ -2442,5 +2442,7 @@
   "courseNextIn": "Il prossimo in {subject}",
   "courseAnother": "Scegline un altro",
   "pathLabel": "Percorso",
-  "chaptersCount": "{n, plural, =1{1 capitolo} other{{n} capitoli}}"
+  "chaptersCount": "{n, plural, =1{1 capitolo} other{{n} capitoli}}",
+  "pathStepOf": "Tappa {at} di {of}",
+  "pathNextStep": "Prossima tappa"
 }

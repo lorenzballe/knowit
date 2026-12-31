@@ -186,7 +186,8 @@ class SignPicture extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color colour = glowOf(lookOf(context, path, chapter).colour);
+    final Color own = nightOf(context, path, chapter);
+    final Color colour = glowOf(own);
     final double bright = kPathSignLight.value / 100;
     const Color dark = Color(0xFF0B0B0D);
     return ColoredBox(
@@ -209,6 +210,7 @@ class SignPicture extends StatelessWidget {
           child: PathSign(
             path,
             chapter: chapter,
+            colour: own,
             alignment: alignment,
             night: true,
           ),

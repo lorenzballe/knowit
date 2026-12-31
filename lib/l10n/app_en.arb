@@ -10501,5 +10501,9 @@
   "pathLabel": "Path",
   "@pathLabel": {"description": "What a path is called on its card, before how many chapters it has: Path · 4 chapters"},
   "chaptersCount": "{n, plural, =1{1 chapter} other{{n} chapters}}",
-  "@chaptersCount": {"description": "How many chapters a path has", "placeholders": {"n": {"type": "int"}}}
+  "@chaptersCount": {"description": "How many chapters a path has", "placeholders": {"n": {"type": "int"}}},
+  "pathStepOf": "Step {at} of {of}",
+  "@pathStepOf": {"description": "A path: which step of its chapter this is. The word is the one the other lines on paths use.", "placeholders": {"at": {"type": "int"}, "of": {"type": "int"}}},
+  "pathNextStep": "Next step",
+  "@pathNextStep": {"description": "A path: the way on to its next step, as a button or over its name."}
 }

@@ -76,7 +76,7 @@ String stepFar(BuildContext context, PathReader reader, PathStep step) {
 /// The colour of a path's bars on its card, which is dark by day as by night:
 /// the path's own, or white where the card would swallow it.
 Color _barsOf(BuildContext context, LearnPath path) {
-  final Color c = lookOf(context, path).colour;
+  final Color c = nightOf(context, path);
   return legibleOn(c, Colors.black, min: 2.6) == c ? c : Colors.white;
 }
 

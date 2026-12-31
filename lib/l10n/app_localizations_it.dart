@@ -10615,4 +10615,12 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String pathStepOf(int at, int of) {
+    return 'Tappa $at di $of';
+  }
+
+  @override
+  String get pathNextStep => 'Prossima tappa';
 }

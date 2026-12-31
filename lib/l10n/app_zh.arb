@@ -2442,5 +2442,7 @@
   "courseNextIn": "{subject}的下一门课",
   "courseAnother": "选择其他课程",
   "pathLabel": "路径",
-  "chaptersCount": "{n, plural, other{{n} 章}}"
+  "chaptersCount": "{n, plural, other{{n} 章}}",
+  "pathStepOf": "第 {at}/{of} 步",
+  "pathNextStep": "下一步"
 }

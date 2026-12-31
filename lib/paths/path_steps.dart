@@ -43,6 +43,13 @@ PathLook lookOf(BuildContext context, LearnPath path, [PathChapter? chapter]) {
   return (colour: shadeOf(path, chapter) ?? style.color, ink: style.ink);
 }
 
+/// The colour of [path] on what is dark by day as by night: the one it has by
+/// night. Thinking is graphite on paper, and would be black on black.
+Color nightOf(BuildContext context, LearnPath path, [PathChapter? chapter]) {
+  final Color c = lookOf(context, path, chapter).colour;
+  return c == DayGround.colour(kThinkingWhite) ? kThinkingWhite : c;
+}
+
 /// The shade of its subject's colour that [chapter]'s cards wear, as much of
 /// it as the remote document lays on ([kPathShade]); null where they wear the
 /// colour itself.
@@ -664,7 +671,7 @@ class PathGo extends StatelessWidget {
         const Gap(16),
         ChunkyButton(
           key: const ValueKey('path-next'),
-          label: context.l10n.nextStep,
+          label: context.l10n.pathNextStep,
           fill: look.ink,
           ink: look.colour,
           height: 54,

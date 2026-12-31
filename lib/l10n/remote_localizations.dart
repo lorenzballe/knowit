@@ -10697,4 +10697,13 @@ class RemoteLocalizations extends AppLocalizations {
     _words.format('chaptersCount', localeName, {'n': n}) ??
         _base.chaptersCount(n),
   );
+
+  @override
+  String pathStepOf(int at, int of) => elided(
+    _words.format('pathStepOf', localeName, {'at': at, 'of': of}) ??
+        _base.pathStepOf(at, of),
+  );
+
+  @override
+  String get pathNextStep => _words.text('pathNextStep') ?? _base.pathNextStep;
 }

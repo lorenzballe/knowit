@@ -11277,4 +11277,12 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String pathStepOf(int at, int of) {
+    return 'Шаг $at из $of';
+  }
+
+  @override
+  String get pathNextStep => 'Следующий шаг';
 }

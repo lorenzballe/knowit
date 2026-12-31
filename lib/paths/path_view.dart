@@ -261,7 +261,7 @@ class _NextStep extends StatelessWidget {
     final String verb = reader.read(step) > 0 && step is! CheckStep
         ? l.pathContinue
         : reader.isBegun(path)
-        ? l.nextStep
+        ? l.pathNextStep
         : l.goalStart;
     return Semantics(
       button: true,

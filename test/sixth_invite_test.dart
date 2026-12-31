@@ -548,7 +548,7 @@ void main() {
       final MagicCard card = _said(tester, _path);
       expect(card.eyebrow, startsWith(_en.skillName('money')));
       expect(card.headline, chapter(app, path));
-      await tester.tap(find.text(_en.nextStep));
+      await tester.tap(find.text(_en.pathNextStep));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 600));
       final PathStep next = path.steps.first;
@@ -723,7 +723,7 @@ void main() {
             expect(_path, findsOneWidget, reason: where);
             final Rect card = tester.getRect(find.byType(MagicCard));
             final Rect button = tester.getRect(
-              find.text(lookupAppLocalizations(locale).nextStep),
+              find.text(lookupAppLocalizations(locale).pathNextStep),
             );
             expect(
               button.bottom,

@@ -2442,5 +2442,7 @@
   "courseNextIn": "{subject}の次のコース",
   "courseAnother": "ほかのコースを選ぶ",
   "pathLabel": "道のり",
-  "chaptersCount": "{n, plural, other{全{n}章}}"
+  "chaptersCount": "{n, plural, other{全{n}章}}",
+  "pathStepOf": "ステップ {at}/{of}",
+  "pathNextStep": "次のステップ"
 }

@@ -10382,4 +10382,12 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String pathStepOf(int at, int of) {
+    return 'Adım $at/$of';
+  }
+
+  @override
+  String get pathNextStep => 'Sonraki adım';
 }

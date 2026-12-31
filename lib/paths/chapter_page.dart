@@ -311,7 +311,7 @@ class _Walk {
             number: chapter.isDeeper ? null : i + 1,
             sign: Icons.arrow_downward_rounded,
             kicker: [
-              if (!chapter.isDeeper) l.stepOf(i + 1, count),
+              if (!chapter.isDeeper) l.pathStepOf(i + 1, count),
               _takes(context, s, begun: true),
             ].join(' · '),
             title: stepTitle(context, s),

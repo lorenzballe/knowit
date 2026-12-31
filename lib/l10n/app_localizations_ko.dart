@@ -10082,4 +10082,12 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String pathStepOf(int at, int of) {
+    return '$at/$of단계';
+  }
+
+  @override
+  String get pathNextStep => '다음 단계';
 }

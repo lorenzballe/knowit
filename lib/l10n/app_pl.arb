@@ -2442,5 +2442,7 @@
   "courseNextIn": "Następny kurs: {subject}",
   "courseAnother": "Wybierz inny",
   "pathLabel": "Ścieżka",
-  "chaptersCount": "{n, plural, =1{1 rozdział} few{{n} rozdziały} many{{n} rozdziałów} other{{n} rozdziału}}"
+  "chaptersCount": "{n, plural, =1{1 rozdział} few{{n} rozdziały} many{{n} rozdziałów} other{{n} rozdziału}}",
+  "pathStepOf": "Krok {at} z {of}",
+  "pathNextStep": "Następny krok"
 }

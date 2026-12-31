@@ -735,7 +735,7 @@ String nextLine(
     if (begun)
       l.pathContinue
     else if (reader.isBegun(path))
-      l.nextStep
+      l.pathNextStep
     else
       l.goalStart,
     if (step is LessonsStep || step is ActStep) stepKind(context, step),
