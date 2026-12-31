@@ -44,11 +44,14 @@ def tell_path(text: str, path: str, ref: str) -> str:
 
 
 def tell_chapter(text: str, chapter: str, ref: str) -> str:
-    """The sign of every chapter called [chapter], under its name."""
+    """The sign of every chapter called [chapter], under its name and its
+    shade (tool/paths/shades.py keeps that one right under the name)."""
     head = f'          "id": "{chapter}",\n'
     at, seen = 0, 0
     while (start := text.find(head, at)) >= 0:
         start = text.index("\n", start + len(head)) + 1  # past its title
+        if text.startswith('          "shade": ', start):
+            start = text.index("\n", start) + 1
         text = _line(text, start, "          ", ref)
         at, seen = start, seen + 1
     if not seen:

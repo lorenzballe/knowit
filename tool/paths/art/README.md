@@ -16,6 +16,10 @@ steps out of the cave. The app sets a path's chapters on the road
 - `draw.cjs`: draws them. `../pictures.py` puts them on the site and names
   them in the document.
 
+Since 31 December 2026 a path goes by its **sign** (`../signs/README.md`), on its card,
+in Your paths and on Every path; these roads are what it is shown by with
+`path.signCards` off, from remote, and on the builds before that one.
+
 They are drawn in the hand of the courses' covers
 (`tool/courses/art/covers/hand.js`), so a path, a course and a lesson look
 like one maker's.

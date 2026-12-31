@@ -1,8 +1,8 @@
 """The signs, one a path and one a chapter that has its own, each made in its
 own way (a fern still rolled up, a flask cut like a stone, a maze, a trolley all
 wire): never two in a row alike, and none of them a thing cut in slices. A new
-one is a new function here and its name in SIGNS; `make.py <name>` does the
-rest.
+one is a new function here and its name in SIGNS; README.md says what it has to
+keep, and how it gets to the app.
 """
 from __future__ import annotations
 

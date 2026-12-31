@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "hash": "a8df536a417a795d",
+ "hash": "7151c44302808f22",
  "app": {
   "gate": null,
   "flags": {
@@ -451,7 +451,7 @@
    "after": "line-of-day"
   },
   "events": [],
-  "_": "Explore in three places, each a chip that stays lit and changes the page under it; none opens a page over it. All, from the top: today's three (the day's challenge, the same for everyone), the reader's own five once read, one row of pictures to go on with (`going`: the course under way, the books left halfway, their paths with the next step of each; See all has every path, the skills' and the subjects'), one card of the day (Monday a number, Tuesday and Sunday a side to pick, Wednesday and Saturday an estimate, Thursday a person, Friday hard ones; Sunday was true stories until 28 December 2026, when the owner threw out all eleven of their cards: the kind is still in the app, so a section of kind `story` brings the day back once there are cards for it), the news, the top list, the courses, the books, what the founders read, the line of the day, the Astute+ offer on four days in seven for a reader on the free plan from the third day, then the endless feed. Each kind of thing has a shape of its own, so that a glance says what it is: a path is a road, a course a wide card, a book its cover, a founder a face. Before the feed it is about four screens of the phone and a half (it was over five until 29 December 2026, with nothing taken away: two rows became one, and six titles lost the grey line under them, `quiet`; the evening of that day the owner had the books' two rows back with their words, and the week's three free books over them). A subject: its path first (a road with a stop for each chapter, what the reader can do at its end and the next step: remote/paths.json), then the day's three, the news, its top list, the theme of the day, its courses, its books, a line of its own, and the feed. Books & courses (`pages` below): what was begun, the week's free books, the courses, what the founders read, then every book, narrowed in place. A section with `replacedBy` stays in the list for the builds that do not draw the block it names (continue, your-paths, longer, inside, learn-for-1, skills, courses, paths, learn-begun): take it out and those builds lose it. The shelves marked ios and maxBuild 54 are for builds 54 and older, which keep the page they knew. Pages before this one: remote/examples/explore-lean-v1.json and, before it, remote/examples/explore-long.json: either, copied over this file and bundled, is back. \"daily\": the app adds the day's own rows over this list (lib/explore/daily_rows.dart): three themed rows a day from a rota of thirteen (true stories, Pick a side, did you know, where it came from, true or false, something to use, for the sharpest, what if, a series, charts that mislead, how sure, sixty seconds, one card from anywhere), the same for everyone, never two days alike, each back every four or five days; the area of the day for a reader who aims nowhere; and one or two shelves of what the reader wants to learn. \"dailyThemes\": the builds that read it hand the weekday rows (surprise-mon to surprise-sun, kept for the builds before) over to that rota.",
+  "_": "Explore in three places, each a chip that stays lit and changes the page under it; none opens a page over it. All, from the top: today's three (the day's challenge, the same for everyone), the reader's own five once read, one row of pictures to go on with (`going`: the course under way, the books left halfway, their paths with the next step of each; See all has every path, the skills' and the subjects'), one card of the day (Monday a number, Tuesday and Sunday a side to pick, Wednesday and Saturday an estimate, Thursday a person, Friday hard ones; Sunday was true stories until 28 December 2026, when the owner threw out all eleven of their cards: the kind is still in the app, so a section of kind `story` brings the day back once there are cards for it), the news, the top list, the courses, the books, what the founders read, the line of the day, the Astute+ offer on four days in seven for a reader on the free plan from the third day, then the endless feed. Each kind of thing has a shape of its own, so that a glance says what it is: a path is its sign, one thing lit from above, a course a wide card, a book its cover, a founder a face. Before the feed it is about four screens of the phone and a half (it was over five until 29 December 2026, with nothing taken away: two rows became one, and six titles lost the grey line under them, `quiet`; the evening of that day the owner had the books' two rows back with their words, and the week's three free books over them). A subject: its path first (its sign, what the reader can do at its end, the next step on a lit card and the chapters: remote/paths.json), right under it the subject's courses, which are free of it and can be taken any time in any order, then the day's three, the news, its top list, the theme of the day, its books, a line of its own, and the feed. Books & courses (`pages` below): what was begun, the week's free books, the courses, what the founders read, then every book, narrowed in place. A section with `replacedBy` stays in the list for the builds that do not draw the block it names (continue, your-paths, longer, inside, learn-for-1, skills, courses, paths, learn-begun): take it out and those builds lose it. The shelves marked ios and maxBuild 54 are for builds 54 and older, which keep the page they knew. Pages before this one: remote/examples/explore-lean-v1.json and, before it, remote/examples/explore-long.json: either, copied over this file and bundled, is back. \"daily\": the app adds the day's own rows over this list (lib/explore/daily_rows.dart): three themed rows a day from a rota of thirteen (true stories, Pick a side, did you know, where it came from, true or false, something to use, for the sharpest, what if, a series, charts that mislead, how sure, sixty seconds, one card from anywhere), the same for everyone, never two days alike, each back every four or five days; the area of the day for a reader who aims nowhere; and one or two shelves of what the reader wants to learn. \"dailyThemes\": the builds that read it hand the weekday rows (surprise-mon to surprise-sun, kept for the builds before) over to that rota.",
   "pages": [
    {
     "_": "Pages of Explore of its own, each a chip after All that stays lit while the page changes under it (never a page that opens). id, title (its chip), find (what else a search finds it by), icon (book or course), audience, sections read as the ones below. Without `pages` the app has its own Books & courses; [] takes it away, and `explore.doors` can put the two old chips back.",
@@ -6132,8 +6132,8 @@
        "tr": "Paran daha uzun dayansın",
        "zh": "让你的钱更经花"
       },
-      "sign": "signs/economics-money-c598c6ce.webp",
       "shade": "#ffd100",
+      "sign": "signs/economics-money-c598c6ce.webp",
       "beside": [
        {
         "course": "economics-money-grows",
@@ -6165,8 +6165,8 @@
        "tr": "Balonlar, çöküşler ve manşetler",
        "zh": "泡沫、崩盘与头条"
       },
-      "sign": "signs/economics-ec-news-8450294b.webp",
       "shade": "#fff529",
+      "sign": "signs/economics-ec-news-8450294b.webp",
       "steps": [
        "read_money_news",
        "markets_and_hype",
@@ -6193,8 +6193,8 @@
        "tr": "Ekonomi nasıl işliyor",
        "zh": "经济如何运转"
       },
-      "sign": "signs/economics-ec-works-4083da21.webp",
       "shade": "#ffec5c",
+      "sign": "signs/economics-ec-works-4083da21.webp",
       "steps": [
        "think_in_incentives",
        "work_and_wages",
@@ -20274,7 +20274,7 @@
   }
  },
  "steps": {
-  "_": "What the paths have besides cards and courses: something to read, and things to do with the hands. docs/REMOTE.md, “Steps”; how to write one, docs/paths/STEPS.md.",
+  "_": "What the paths have besides cards: steps told a screen at a time, with questions in them and what to keep at their end (`steps`), and the questions a chapter ends on (`asks`). docs/REMOTE.md, “Steps”; how to write one, docs/paths/STEPS.md. The seven games are kept in tool/paths/games.json.",
   "words": {
    "read.kind": {
     "en": "Read",

@@ -1,5 +1,5 @@
 {
-  "_": "What the paths have besides cards and courses: something to read, and things to do with the hands. docs/REMOTE.md, “Steps”; how to write one, docs/paths/STEPS.md.",
+  "_": "What the paths have besides cards: steps told a screen at a time, with questions in them and what to keep at their end (`steps`), and the questions a chapter ends on (`asks`). docs/REMOTE.md, “Steps”; how to write one, docs/paths/STEPS.md. The seven games are kept in tool/paths/games.json.",
   "words": {
     "read.kind": {"en": "Read", "it": "Lettura", "de": "Lesen", "es": "Lectura", "fr": "Lecture", "ja": "読みもの", "ko": "읽을거리", "nl": "Lezen", "pl": "Lektura", "pt": "Leitura", "ru": "Чтение", "tr": "Okuma", "zh": "阅读"},
     "match.kind": {"en": "Match", "it": "Abbina", "de": "Zuordnen", "es": "Empareja", "fr": "Associe", "ja": "組み合わせ", "ko": "짝 맞추기", "nl": "Koppelen", "pl": "Dopasuj", "pt": "Combina", "ru": "Найди пары", "tr": "Eşleştir", "zh": "配对"},

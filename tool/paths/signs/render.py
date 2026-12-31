@@ -3,9 +3,8 @@
     PYTHONPATH=<bpy>:<shapely> python3 tool/paths/signs/render.py <out-dir> [name ...]
 
 Each sign is a small scene of signs.py, and each picture of a told step one of
-steps.py, made in its own way, and all of them
-are lit from above as the app's own A is: that light is what makes them one
-family. What comes out has no colour, only light: `<name>.png`, which make.py
+steps.py, every one made in its own way and all of them lit from above, as the
+app's own A is: that light is what makes them one family. What comes out has no colour, only light: `<name>.png`, which make.py
 turns into what the app reads, and the app gives it its path's colour
 (lib/paths/sign.dart).
 
@@ -22,8 +21,6 @@ sys.path.insert(0, str(HERE))
 
 import bpy  # noqa: E402
 from mathutils import Euler, Vector  # noqa: E402
-
-import shapes as sh  # noqa: E402
 
 SM, SIZE = int(os.environ.get("SM", 72)), int(os.environ.get("SIZE", 1000))
 K = .045  # a shape's hundred points are 4.5 of Blender's
@@ -242,24 +239,6 @@ class Stage:
             f.use_smooth = True
         solid = o.modifiers.new("thick", "SOLIDIFY")
         solid.thickness, solid.offset, solid.use_even_offset = thick * K, -1, False
-        return o
-
-    def drop(self, at, r):
-        """A drop of what `melt` runs together."""
-        if not hasattr(self, "_drops"):
-            self._drops = bpy.data.metaballs.new("m")
-            self._drops.resolution = self._drops.render_resolution = .035
-            self._drops.threshold = .6
-        e = self._drops.elements.new()
-        e.co, e.radius = [c * K for c in at], r * 1.55 * K
-
-    def melt(self, flat=1.0, m=None):
-        """The drops, run into one another and pressed `flat`."""
-        self._drops.materials.append(m or self.light)
-        o = bpy.data.objects.new("m", self._drops)
-        self.sc.collection.objects.link(o)
-        self.place(o)
-        o.scale = (1, 1, flat)
         return o
 
     # ── The picture ───────────────────────────────────────────────────────

@@ -173,8 +173,8 @@
         {
           "id": "money",
           "title": {"en": "Make your money last", "it": "Fai durare i tuoi soldi", "de": "Mach mehr aus deinem Geld", "es": "Haz que tu dinero dure", "fr": "Fais durer ton argent", "ja": "お金を長持ちさせる", "ko": "돈을 오래 쓰는 법", "nl": "Doe langer met je geld", "pl": "Spraw, by pieniądze starczały na dłużej", "pt": "Faz o teu dinheiro durar", "ru": "Пусть денег хватает дольше", "tr": "Paran daha uzun dayansın", "zh": "让你的钱更经花"},
-          "sign": "signs/economics-money-c598c6ce.webp",
           "shade": "#ffd100",
+          "sign": "signs/economics-money-c598c6ce.webp",
           "beside": [{"course": "economics-money-grows", "after": 1}],
           "steps": ["money_and_banks", "your_money_decisions"],
           "books": ["the-psychology-of-money"]
@@ -182,16 +182,16 @@
         {
           "id": "ec-news",
           "title": {"en": "Bubbles, crashes and headlines", "it": "Bolle, crolli e titoli di giornale", "de": "Blasen, Crashs und Schlagzeilen", "es": "Burbujas, desplomes y titulares", "fr": "Bulles, krachs et gros titres", "ja": "バブルと暴落とニュース", "ko": "거품, 폭락, 그리고 뉴스", "nl": "Bubbels, crashes en krantenkoppen", "pl": "Bańki, krachy i nagłówki", "pt": "Bolhas, quedas e manchetes", "ru": "Пузыри, обвалы и заголовки", "tr": "Balonlar, çöküşler ve manşetler", "zh": "泡沫、崩盘与头条"},
-          "sign": "signs/economics-ec-news-8450294b.webp",
           "shade": "#fff529",
+          "sign": "signs/economics-ec-news-8450294b.webp",
           "steps": ["read_money_news", "markets_and_hype", "crises"],
           "books": ["the-little-book-of-common-sense-investing"]
         },
         {
           "id": "ec-works",
           "title": {"en": "How the economy works", "it": "Come funziona l’economia", "de": "Wie die Wirtschaft funktioniert", "es": "Cómo funciona la economía", "fr": "Comment marche l’économie", "ja": "経済のしくみ", "ko": "경제가 돌아가는 원리", "nl": "Hoe de economie werkt", "pl": "Jak działa gospodarka", "pt": "Como funciona a economia", "ru": "Как устроена экономика", "tr": "Ekonomi nasıl işliyor", "zh": "经济如何运转"},
-          "sign": "signs/economics-ec-works-4083da21.webp",
           "shade": "#ffec5c",
+          "sign": "signs/economics-ec-works-4083da21.webp",
           "steps": ["think_in_incentives", "work_and_wages", "trade_routes", "how_countries_get_rich", "inequality"],
           "books": ["nudge"]
         }
