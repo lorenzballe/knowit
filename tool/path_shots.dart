@@ -213,6 +213,12 @@ void main() {
       );
     });
     await settle(tester);
+    // What a chapter ends on comes in: its sign lights, then a disc for each
+    // question. The picture is of it all there.
+    if (name.contains('-check-') || name.contains('-poor-')) {
+      await settle(tester);
+      await tester.pump(const Duration(seconds: 3));
+    }
     for (final String c
         in kinds.contains('chapter')
             ? const <String>[]

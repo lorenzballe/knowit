@@ -556,6 +556,18 @@ void main() {
       await _settle(tester, 20);
       expect(_key('path-again'), findsOneWidget);
       expect(_key('path-next'), findsNothing);
+      // And the way on is never shut: in words alone, by its name.
+      expect(
+        find.descendant(
+          of: _key('path-on'),
+          matching: find.textContaining('Make it last'),
+        ),
+        findsOneWidget,
+      );
+      await _tap(tester, 'path-on');
+      expect(find.byType(PathCheckEnd), findsNothing);
+      expect(find.byType(ChapterPage), findsOneWidget);
+      expect(find.text('Make it last'), findsOneWidget);
     });
 
     testWidgets('all right, and nothing is offered again', (tester) async {

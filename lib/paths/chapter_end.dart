@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../books/dock_foot.dart' show DockFootless;
+import '../data/genre_names.dart' show languageOf;
 import '../l10n/l10n.dart';
 import '../measure/screens.dart';
 import '../models/pill.dart';
@@ -23,6 +24,7 @@ import '../widgets/fit_text.dart';
 import '../widgets/press_scale.dart';
 import '../widgets/spare_page.dart';
 import '../widgets/ui.dart' show BackCircle;
+import 'acts.dart' show actWord;
 import 'chapter_page.dart';
 import 'path_steps.dart';
 import 'paths.dart';
@@ -284,6 +286,22 @@ class _PathCheckEndState extends State<PathCheckEnd>
                         label: l.pathCheckAgain,
                         onTap: _again,
                       )
+                    else if (!passed && next != null)
+                      // Never held back: others to try come first, and the
+                      // way on is still there, in words alone.
+                      _Quiet(
+                        name: 'path-on',
+                        label: _nextIs(context, reader.chapterOf(path, next)),
+                        onTap: () => _goOn(
+                          context,
+                          app,
+                          path,
+                          from: chapter,
+                          chapter: reader.chapterOf(path, next),
+                          step: next,
+                          home: widget.home,
+                        ),
+                      )
                     else
                       const Gap(12),
                   ],
@@ -302,6 +320,23 @@ class _PathCheckEndState extends State<PathCheckEnd>
           ],
         ),
       ),
+    );
+  }
+
+  /// The way on by its name: [on], the chapter that comes next, or the step
+  /// still to take in this one.
+  String _nextIs(BuildContext context, PathChapter on) {
+    final PathReader reader = PathReader(widget.app);
+    final PathChapter here = reader.chapterOf(widget.path, widget.check);
+    return actWord(
+      'story.next',
+      languageOf(context.l10n),
+      'Next: {step}',
+    ).replaceAll(
+      '{step}',
+      on.id != here.id
+          ? chapterTitle(context, on)
+          : stepTitle(context, reader.next(widget.path)!),
     );
   }
 
@@ -425,6 +460,23 @@ class _Disc extends StatelessWidget {
   }
 }
 
+/// Leaves the page for [step]: for the page of its chapter where that is
+/// another than the one just answered.
+void _goOn(
+  BuildContext context,
+  AppState app,
+  LearnPath path, {
+  required PathChapter from,
+  required PathChapter chapter,
+  required PathStep step,
+  required bool home,
+}) {
+  final NavigatorState nav = Navigator.of(context)..pop();
+  chapter.id != from.id
+      ? openChapterPage(nav.context, app, path, chapter)
+      : openStep(nav.context, app, path, step, from: 'next step', home: home);
+}
+
 /// The way on: the chapter that comes next, with its sign, or, where a step
 /// of this one is still to take, that step.
 class _Onward extends StatelessWidget {
@@ -459,19 +511,15 @@ class _Onward extends StatelessWidget {
         child: GestureDetector(
           key: const ValueKey('path-next'),
           behavior: HitTestBehavior.opaque,
-          onTap: () {
-            final NavigatorState nav = Navigator.of(context)..pop();
-            other
-                ? openChapterPage(nav.context, app, path, chapter)
-                : openStep(
-                    nav.context,
-                    app,
-                    path,
-                    step,
-                    from: 'next step',
-                    home: home,
-                  );
-          },
+          onTap: () => _goOn(
+            context,
+            app,
+            path,
+            from: from,
+            chapter: chapter,
+            step: step,
+            home: home,
+          ),
           child: DecoratedBox(
             decoration: BoxDecoration(
               gradient: litCard(look.colour),
