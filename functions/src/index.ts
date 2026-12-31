@@ -90,7 +90,7 @@
 // Explore or the day's games' counts: what the server dealt is what the
 // server dealt, and what it counted is what it judged.
 
-import { fetchWiki, subjectPicture } from './newsPicture.js';
+import { fetchWiki, standIns, wikiReader } from './newsPicture.js';
 import Anthropic from '@anthropic-ai/sdk';
 import { initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
@@ -468,8 +468,11 @@ export const newsMorning = onSchedule(
         .map((c) => c?.scene?.headline)
         .filter((h): h is string => typeof h === 'string' && h.length > 0);
       const ask = askModel(client, { ledger, day: spendDay(now) });
-      const out = await makePaper(ask, fetchText, now, day, fetchWiki, had, lately);
+      // A minute and a half to wait on Wikipedia in all, when it is busy.
+      const wiki = wikiReader(90_000);
+      const out = await makePaper(ask, fetchText, now, day, wiki, had, lately);
       const cards = added(had, out.cards);
+      await standIns(wiki, cards, (await knobs()).photos);
       await paper.set(
         {
           cards,
@@ -545,20 +548,8 @@ async function latestNews(): Promise<{ date: string | null; cards: unknown[] }> 
       cards.push(fitSteps(card));
     }
   }
-  // Every story is shown by a photograph: one with none of its own takes
-  // one of its subject's (owner, 21 December 2026), another than the
-  // stories before it have while there is one.
-  const scenes = (cards as Array<{ topic?: unknown; scene?: { picture?: { url?: string } } }>).filter(
-    (c) => c?.scene && typeof c.scene === 'object',
-  );
-  const shown = new Set(scenes.map((c) => c.scene!.picture?.url ?? ''));
-  for (const c of scenes) {
-    if (c.scene!.picture) continue;
-    const picture = await subjectPicture(fetchWiki, typeof c.topic === 'string' ? c.topic : 'world', shown);
-    if (!picture) continue;
-    c.scene!.picture = picture;
-    shown.add(picture.url);
-  }
+  // The papers from before the morning gave them.
+  await standIns(fetchWiki, cards, (await knobs()).photos);
   newsHeld = { at: nowMs, value: { date, cards } };
   return newsHeld.value;
 }

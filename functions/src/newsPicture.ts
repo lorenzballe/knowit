@@ -49,20 +49,39 @@ export function plainCredit(html: string): string {
     .trim();
 }
 
-/** Wikimedia's API, asked as a named client: it turns away browsers'
- * names and nameless ones. */
-export const fetchWiki: FetchText = async (url) => {
-  try {
-    const res = await fetch(url, {
-      headers: { 'user-agent': 'news-picture-finder/1.0 (daily news cards; one lookup per story)', accept: 'application/json' },
-      signal: AbortSignal.timeout(10_000),
-    });
-    if (!res.ok) return null;
-    return (await res.text()).slice(0, 500_000);
-  } catch {
-    return null;
-  }
-};
+/** Wikimedia's API, asked as a named client: it turns away browsers' names
+ * and nameless ones. Asked too fast it says how many seconds to wait: they
+ * are waited while the reader has any of its [patience] left, in
+ * milliseconds for all it asks, so that a paper's photographs are not lost
+ * to one busy minute, nor the paper to its photographs. */
+export function wikiReader(
+  patience = 0,
+  fetcher: typeof fetch = (url, init) => fetch(url, init),
+  rest: (ms: number) => Promise<unknown> = (ms) => new Promise((done) => setTimeout(done, ms)),
+): FetchText {
+  let left = patience;
+  return async (url) => {
+    try {
+      for (;;) {
+        const res = await fetcher(url, {
+          headers: { 'user-agent': 'news-picture-finder/1.0 (daily news cards; a few lookups per story)', accept: 'application/json' },
+          signal: AbortSignal.timeout(10_000),
+        });
+        if (res.ok) return (await res.text()).slice(0, 500_000);
+        if (res.status !== 429 && res.status !== 503) return null;
+        const wait = Math.min(30, Math.max(1, Number(res.headers.get('retry-after')) || 5)) * 1000;
+        if (wait > left) return null;
+        left -= wait;
+        await rest(wait);
+      }
+    } catch {
+      return null;
+    }
+  };
+}
+
+/** The same with no patience: for a phone that is waiting. */
+export const fetchWiki: FetchText = wikiReader();
 
 function json(text: string | null): Record<string, any> | null {
   if (!text) return null;
@@ -116,48 +135,55 @@ export async function findPicture(get: FetchText, title: string): Promise<NewsPi
   }
 }
 
+/** Titles of articles by subject. */
+export type SubjectPictures = Readonly<Record<string, readonly string[]>>;
+
 /** What a subject's story is shown by when its own picture was not found:
- * well-known articles whose lead photographs are free, tried in order. */
-export const SUBJECT_PICTURES: Record<string, string[]> = {
-  world: ['Earth', 'United Nations Headquarters', 'Globe'],
-  space: ['Milky Way', 'International Space Station', 'Earth'],
-  technology: ['Data center', 'Integrated circuit', 'Server farm'],
-  language: ['Rosetta Stone', 'Library', 'Book'],
-  nature: ['Forest', 'Amazon rainforest', 'Coral reef'],
-  economics: ['New York Stock Exchange', 'Container ship', 'Port of Rotterdam'],
-  pop_culture: ['Times Square', 'Concert', 'Shibuya Crossing'],
-  science: ['Laboratory', 'Large Hadron Collider', 'Microscope'],
-  maths: ['Abacus', 'Blackboard', 'Slide rule'],
-  history: ['Colosseum', 'Parthenon', 'Great Pyramid of Giza'],
-  psychology: ['Crowd', 'Human brain', 'Chess'],
-  weird_facts: ['Aurora', 'Giant\'s Causeway', 'Lightning'],
-  human_body: ['Marathon', 'Running', 'Swimming (sport)'],
-  thinking: ['Chess', 'Library', 'The Thinker'],
-  philosophy: ['Parthenon', 'The Thinker', 'Library of Celsus'],
-  sport: ['Stadium', 'Olympic Stadium (Berlin)', 'Wembley Stadium'],
-  cinema: ['Movie theater', 'Hollywood Sign', 'Film stock'],
-  music: ['Orchestra', 'Royal Albert Hall', 'Piano'],
-  art: ['Louvre', 'Uffizi', 'Museum'],
-  medicine: ['Hospital', 'Operating theater', 'Stethoscope'],
-  food: ['Vegetable', 'Market (place)', 'Bread'],
-  life: ['City', 'Street', 'Tokyo'],
+ * articles whose lead photographs are free to show, worth a whole card and
+ * true of any story of the subject, tried in order. Each was looked at on
+ * 31 December 2026; the remote document can name others (`news.photos`). */
+export const SUBJECT_PICTURES: SubjectPictures = {
+  world: ['Earth', 'Headquarters of the United Nations', 'Globe'],
+  space: ['Milky Way', 'International Space Station', 'Very Large Telescope'],
+  technology: ['Supercomputer', 'Integrated circuit', 'Cleanroom'],
+  language: ['Book', 'Rosetta Stone', 'Library'],
+  nature: ['Storm', 'Iceberg', 'Coral reef', 'Forest'],
+  economics: ['Wall Street', 'Container ship', 'Bank of England', 'New York Stock Exchange'],
+  pop_culture: ['Shibuya Crossing', 'Times Square', 'Concert'],
+  science: ['Microscope', 'Very Large Telescope', 'Laboratory'],
+  maths: ['Blackboard', 'Slide rule', 'Chess'],
+  history: ['Colosseum', 'Great Pyramid of Giza', 'Parthenon'],
+  psychology: ['Chess', 'The Thinker', 'Shibuya Crossing'],
+  weird_facts: ['Aurora', 'Lightning', 'Giant\'s Causeway'],
+  human_body: ['Running', 'Swimming (sport)', 'Marathon'],
+  thinking: ['The Thinker', 'Chess', 'Library'],
+  philosophy: ['The Thinker', 'Parthenon', 'Library of Celsus'],
+  sport: ['Wembley Stadium', 'Stadium', 'Olympic Stadium (Berlin)'],
+  cinema: ['Hollywood Sign', 'Theatre', 'Times Square'],
+  music: ['Royal Albert Hall', 'Orchestra', 'Piano'],
+  art: ['Louvre', 'Uffizi', 'The Thinker'],
+  medicine: ['Surgery', 'Hospital', 'Operating theater'],
+  food: ['Vegetable', 'Bread', 'Wheat'],
+  life: ['Skyline', 'Tokyo', 'Street'],
 };
 
 /** The photographs found for the articles above, by title. */
 const held = new Map<string, NewsPicture>();
 
 /** A picture for a story of [topic] that has none of its own: the first of
- * its subject's that is not among [shown], so that two stories do not stand
- * under one picture; when all are, the first. Each is found once and kept;
- * null when none of the subject's articles gave a photograph the paper may
- * show. A failed look is asked again later. */
+ * its subject's ([of], the table above or the remote document's) that is not
+ * among [shown], so that two stories do not stand under one picture; when
+ * all are, the first. Each is found once and kept; null when none of the
+ * subject's articles gave a photograph the paper may show. A failed look is
+ * asked again later. */
 export async function subjectPicture(
   get: FetchText,
   topic: string,
   shown: ReadonlySet<string> = new Set(),
+  of: SubjectPictures = SUBJECT_PICTURES,
 ): Promise<NewsPicture | null> {
   let first: NewsPicture | null = null;
-  for (const title of SUBJECT_PICTURES[topic in SUBJECT_PICTURES ? topic : 'world']) {
+  for (const title of of[topic in of ? topic : 'world'] ?? []) {
     const picture = held.get(title) ?? (await findPicture(get, title));
     if (!picture) continue;
     held.set(title, picture);
@@ -165,4 +191,26 @@ export async function subjectPicture(
     first ??= picture;
   }
   return first;
+}
+
+/** Gives each of [cards] without a photograph one of its subject's, another
+ * than the stories beside it have while there is one: every story is shown
+ * by a photograph (owner, 21 December 2026). */
+export async function standIns(
+  get: FetchText,
+  cards: readonly unknown[],
+  of: SubjectPictures = SUBJECT_PICTURES,
+): Promise<void> {
+  const told = (cards as ReadonlyArray<{ topic?: unknown; scene?: { picture?: NewsPicture } } | null>).filter(
+    (c) => c?.scene && typeof c.scene === 'object',
+  );
+  const shown = new Set(told.map((c) => c!.scene!.picture?.url ?? ''));
+  for (const c of told) {
+    const scene = c!.scene!;
+    if (scene.picture) continue;
+    const picture = await subjectPicture(get, typeof c!.topic === 'string' ? c!.topic : 'world', shown, of);
+    if (!picture) continue;
+    scene.picture = picture;
+    shown.add(picture.url);
+  }
 }

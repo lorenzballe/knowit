@@ -44,11 +44,16 @@ The flow prototyped in `tool/news_flow_shots.dart`
   card's height and the headline's lines. The foot is near black, and a card
   with a photograph stands taller, in a row, alone and on the news page.
 - **The server's pictures** (`functions/src/newsPicture.ts`): the writer
-  names up to three Wikipedia articles, the best first (never a country: its
-  article opens on its flag), and the first whose lead photograph may be
-  shown is the story's. None stands on two stories of a paper. A story with
-  none takes one of its subject's, another than its neighbours' while there
-  is one.
+  names three Wikipedia articles, the best first (never a country: its
+  article opens on its flag), the last of them always the plain thing the
+  story is about ("Snow", for a storm that stops the trains), and the first
+  whose lead photograph may be shown is the story's. None stands on two
+  stories of a paper. A story with none takes one of its subject's, another
+  than its neighbours' while there is one, from a table the remote document
+  can change (`news.photos`). Now that the photograph is seen, that table was
+  gone through one by one: a storm in America had stood under the Amazon.
+  Wikipedia, asked for a whole paper at once, says to wait: the morning
+  waits, a minute and a half in all; a phone never does.
 
 Not built from the proposal below: the map, the region bar of outlets.
 
