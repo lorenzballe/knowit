@@ -81,8 +81,9 @@ void main() {
         final PathStep last = c.steps.last;
         if (last is! CheckStep) unasked.add(path.name);
         if (last is CheckStep) {
+          // Its own questions, or the cards' of its themes.
           expect(
-            last.cards.length,
+            last.own > 0 ? last.own : last.cards.length,
             greaterThanOrEqualTo(kPathQuestions.value),
             reason: '${path.id} ${c.id}',
           );
@@ -124,10 +125,14 @@ void main() {
     }
   });
 
-  test('the first step of every path is the best of it, made by hand, and its '
-      'cards do not come back', () {
+  test('the first step of every path is told, or the best of it, made by hand, '
+      'whose cards do not come back', () {
     int again = 0;
     for (final LearnPath path in [...everySubjectPath(), ...everySkillPath()]) {
+      if (path.steps.first case ActStep(:final act)) {
+        expect(act.kind, 'story', reason: path.id);
+        continue;
+      }
       final List<CardsStep> steps = path.steps.whereType<CardsStep>().toList();
       final CardsStep first = steps.first;
       expect(first.title, isNotNull, reason: path.id);

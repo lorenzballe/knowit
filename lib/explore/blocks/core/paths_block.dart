@@ -274,8 +274,9 @@ List<String> openingOf(String genre, int part) {
 Set<String> namedOn(Object? path) => {
   if (path case {'chapters': final List<Object?> chapters})
     for (final Object? chapter in chapters)
-      if (chapter case {'walk': final List<Object?> steps} ||
-          {'steps': final List<Object?> steps})
+      if (chapter
+          case {'walk': final List<Object?> steps && [_, ...]} ||
+              {'steps': final List<Object?> steps})
         for (final Object? step in steps)
           if (step case {'cards': final List<Object?> cards})
             ...cards.whereType<String>(),

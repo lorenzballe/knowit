@@ -5,12 +5,12 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../data/topics.dart' show legibleOn;
 import '../l10n/l10n.dart';
 import '../remote/knobs.dart';
 import '../theme.dart';
 import '../widgets/fit_text.dart';
 import '../widgets/picture_card.dart';
-import 'path_chapter.dart' show pathLine;
 import 'path_road.dart' show PathCrop;
 import 'path_steps.dart';
 import 'paths.dart';
@@ -73,7 +73,14 @@ String stepFar(BuildContext context, PathReader reader, PathStep step) {
   };
 }
 
-/// A path the reader is on, or could be: its road, what comes next, and the
+/// The colour of a path's bars on its card, which is dark by day as by night:
+/// the path's own, or white where the card would swallow it.
+Color _barsOf(BuildContext context, LearnPath path) {
+  final Color c = lookOf(context, path).colour;
+  return legibleOn(c, Colors.black, min: 2.6) == c ? c : Colors.white;
+}
+
+/// A path the reader is on, or could be: its sign, what comes next, and the
 /// way straight on to it.
 class PathCard extends StatelessWidget {
   const PathCard({
@@ -108,7 +115,7 @@ class PathCard extends StatelessWidget {
     line: stepWhere(context, reader, path, step),
     short: stepFar(context, reader, step),
     shares: [for (final PathChapter c in path.chapters) reader.shareOf(c)],
-    colour: pathLine(context, path),
+    colour: _barsOf(context, path),
     onTap: onTap,
     onGo: onGo,
     goKey: ValueKey('your-path-go-${path.id}'),
@@ -197,7 +204,7 @@ class PathPoster extends StatelessWidget {
                         for (final PathChapter c in path.chapters)
                           reader.shareOf(c),
                       ],
-                      colour: pathLine(context, path),
+                      colour: _barsOf(context, path),
                       track: const Color(0x47FFFFFF),
                       height: 3.5,
                     ),

@@ -59,7 +59,9 @@ ALSO = {
     "onboarding skills": ("widgets/skills_sheet.dart",),
     "onboarding crafting": ("screens/crafting_screen.dart",),
     "path act": ("paths/play/",),
-    "every path": ("paths/path_view.dart", "paths/path_road.dart"),
+    "path chapter": ("paths/thread.dart", "paths/sign.dart"),
+    "path check done": ("paths/sign.dart",),
+    "every path": ("paths/path_view.dart", "paths/sign_card.dart", "paths/path_road.dart"),
     "goal run": ("goals/goal_run.dart",),
     "stance": ("explore/blocks/core/daily_card_line.dart",),
 }

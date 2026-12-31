@@ -21,15 +21,14 @@ import '../courses/courses.dart';
 import '../courses/courses_screen.dart' show openCourse;
 import '../courses/lesson_stops.dart' show CourseObject;
 import '../data/books.dart';
+import '../data/genre_names.dart' show languageOf;
 import '../explore/blocks/core/books_block.dart' show BookCover, openBookPage;
 import '../l10n/l10n.dart';
 import '../measure/screens.dart';
 import '../remote/knobs.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
-import '../widgets/balanced_text.dart';
 import '../widgets/fit_text.dart';
-import '../widgets/press_scale.dart';
 import '../widgets/spare_page.dart';
 import '../widgets/ui.dart' show BackCircle;
 import 'path_chapter.dart';
@@ -161,6 +160,7 @@ class ChapterPage extends StatelessWidget implements NamedScreen {
           children: [
             SparePage(
               least: safe.top + kPathSignLeast.value,
+              tight: safe.top + kPathSignLeast.value * .66,
               most: safe.top + kPathSignTall.value,
               rowLeast: kPathStepLeast.value.toDouble(),
               // Many steps leave some of it to the sign.
@@ -259,6 +259,15 @@ class _Walk {
     return null;
   }
 
+  /// What [s] answers, as the page is written: in the reader's language, or
+  /// left out where the document has it in English alone.
+  String? _asks(BuildContext context, PathStep s) {
+    if (s is! ActStep || !kPathStepAsk.on(app.remoteHere)) return null;
+    final String language = languageOf(context.l10n);
+    final String said = s.inLanguage(language).ask;
+    return language == 'en' || said != s.act.ask ? said : null;
+  }
+
   /// One under the other, as the page has them.
   List<Widget> parts(BuildContext context) {
     final Palette p = context.p;
@@ -290,9 +299,7 @@ class _Walk {
               _takes(context, s, begun: true),
             ].join(' · '),
             title: stepTitle(context, s),
-            ask: s is ActStep && kPathStepAsk.on(app.remoteHere)
-                ? s.act.ask
-                : null,
+            ask: _asks(context, s),
             size: kPathStepTitle.value.toDouble(),
             shut: reader.isWaiting(path, s),
             above: i == 0 ? null : line,

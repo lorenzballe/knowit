@@ -4,7 +4,8 @@
 //
 //   OUT=/some/dir WHO=economics,skill.money STATE=start,first,mid,end \
 //     ONLY=view,step,chapter,check,poor,page,every PAPER=true PLUS=true \
-//     TONGUE=it TALL=1900 WIDE=390 DPR=3 OPEN=<chapter ids> TAP=<keys> \
+//     TONGUE=it TALL=1900 WIDE=390 DPR=3 TEXT=1.3 OPEN=<chapter ids> \
+//     TAP=<keys> \
 //     flutter test tool/path_shots.dart --update-goldens
 //
 // `chapter` is the page of each of the chapters of OPEN, or of the first
@@ -53,6 +54,7 @@ final String tongue = _asked('TONGUE', 'en');
 final int tall = int.parse(_asked('TALL', '844'));
 final int wide = int.parse(_asked('WIDE', '390'));
 final int dpr = int.parse(_asked('DPR', '2'));
+final double text = double.parse(_asked('TEXT', '1'));
 final String all = _asked('OPEN', '');
 
 final Map<String, ImageProvider> _pictures = {};
@@ -179,6 +181,7 @@ void main() {
                 padding: tall < 700
                     ? const EdgeInsets.only(top: 20)
                     : const EdgeInsets.only(top: 47, bottom: 34),
+                textScaler: TextScaler.linear(text),
               ),
               child: page(app, path),
             ),

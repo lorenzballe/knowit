@@ -123,7 +123,7 @@ void main() {
       expect(find.byType(DeckViewerScreen), findsOneWidget);
     }
 
-    final String sheet = 'path-chapter-sheet';
+    const String sheet = 'path-chapter-page';
 
     testWidgets('its chapter counts the card that was open, at once', (
       tester,

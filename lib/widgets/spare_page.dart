@@ -8,8 +8,9 @@ import 'package:flutter/widgets.dart';
 ///
 /// The parts of the [body] in a [SpareRow] stand [rowMost] tall where there
 /// is room, and draw in as far as [rowLeast] where the head would have less
-/// than its [least]. Past that the page is taller than the screen, and goes
-/// under the finger whole.
+/// than its [least]. Where a little is still missing the head gives that
+/// too, down to [tight]: a page never moves for a line. Past that it is
+/// taller than the screen, and goes under the finger whole.
 class SparePage extends StatelessWidget {
   const SparePage({
     super.key,
@@ -18,10 +19,11 @@ class SparePage extends StatelessWidget {
     required this.foot,
     required this.least,
     required this.most,
+    double? tight,
     this.rowLeast = 0,
     this.rowMost = 0,
     this.controller,
-  });
+  }) : tight = tight ?? least;
 
   /// It takes the room it is given, and asks for none.
   final Widget head;
@@ -29,7 +31,7 @@ class SparePage extends StatelessWidget {
   /// One under the other, each as wide as the page.
   final List<Widget> body;
   final Widget foot;
-  final double least, most, rowLeast, rowMost;
+  final double least, most, tight, rowLeast, rowMost;
   final ScrollController? controller;
 
   @override
@@ -38,6 +40,7 @@ class SparePage extends StatelessWidget {
       controller: controller,
       child: _Page(
         tall: box.maxHeight,
+        tight: math.min(tight, least),
         head: (least, math.max(least, most)),
         row: (rowLeast, math.max(rowLeast, rowMost)),
         children: [head, foot, ...body],
@@ -67,21 +70,22 @@ typedef _Span = (double least, double most);
 class _Page extends MultiChildRenderObjectWidget {
   const _Page({
     required this.tall,
+    required this.tight,
     required this.head,
     required this.row,
     required super.children,
   });
 
-  final double tall;
+  final double tall, tight;
   final _Span head, row;
 
   @override
   RenderObject createRenderObject(BuildContext context) =>
-      _RenderPage(tall, head, row);
+      _RenderPage(tall, tight, head, row);
 
   @override
   void updateRenderObject(BuildContext context, RenderObject renderObject) =>
-      (renderObject as _RenderPage).measure(tall, head, row);
+      (renderObject as _RenderPage).measure(tall, tight, head, row);
 }
 
 class _Part extends ContainerBoxParentData<RenderBox> {
@@ -92,14 +96,17 @@ class _RenderPage extends RenderBox
     with
         ContainerRenderObjectMixin<RenderBox, _Part>,
         RenderBoxContainerDefaultsMixin<RenderBox, _Part> {
-  _RenderPage(this._tall, this._head, this._row);
+  _RenderPage(this._tall, this._tight, this._head, this._row);
 
-  double _tall;
+  double _tall, _tight;
   _Span _head, _row;
 
-  void measure(double tall, _Span head, _Span row) {
-    if (tall == _tall && head == _head && row == _row) return;
+  void measure(double tall, double tight, _Span head, _Span row) {
+    if (tall == _tall && tight == _tight && head == _head && row == _row) {
+      return;
+    }
     _tall = tall;
+    _tight = tight;
     _head = head;
     _row = row;
     markNeedsLayout();
@@ -156,9 +163,10 @@ class _RenderPage extends RenderBox
     for (final RenderBox c in body) {
       all += c.size.height;
     }
-    final double top = (_tall - all - foot.size.height)
-        .clamp(_head.$1, _head.$2)
-        .toDouble();
+    final double spare = _tall - all - foot.size.height;
+    final double top = spare >= _tight && spare < _head.$1
+        ? spare
+        : spare.clamp(_head.$1, _head.$2).toDouble();
     head.layout(BoxConstraints.tightFor(width: width, height: top));
     double y = top;
     for (final RenderBox c in body) {

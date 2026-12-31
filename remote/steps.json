@@ -58,7 +58,7 @@
     "prices-shop": {
       "kind": "story",
       "title": {"en": "Tricks of the shop", "it": "I trucchi del negozio", "de": "Die Tricks der Läden", "es": "Los trucos de la tienda", "fr": "Les ruses des magasins", "ja": "お店の仕掛け", "ko": "가게의 속임수", "nl": "De trucs van de winkel", "pl": "Sztuczki sklepów", "pt": "Os truques da loja", "ru": "Уловки магазинов", "tr": "Mağazanın hileleri", "zh": "商店的把戏"},
-      "ask": "Why show a camera that nobody is meant to buy?",
+      "ask": {"en": "Why show a camera that nobody is meant to buy?", "it": "Perché esporre una fotocamera che nessuno deve comprare?", "de": "Warum eine Kamera zeigen, die niemand kaufen soll?", "es": "¿Por qué mostrar una cámara que nadie debe comprar?", "fr": "Pourquoi montrer un appareil photo que personne ne doit acheter ?", "ja": "誰も買わないはずのカメラを、なぜ並べるの？", "ko": "아무도 안 살 카메라를 왜 진열할까?", "nl": "Waarom een camera tonen die niemand hoort te kopen?", "pl": "Po co pokazywać aparat, którego nikt nie ma kupić?", "pt": "Porquê mostrar uma câmara que ninguém deve comprar?", "ru": "Зачем выставлять камеру, которую никто не должен купить?", "tr": "Kimsenin almayacağı bir kamerayı neden sergilersin?", "zh": "为什么要摆一台没人会买的相机？"},
       "cards": ["economics-charm-prices-1", "economics-charm-prices-5", "economics-decoy-options-2"],
       "screens": [
         {"title": "Tricks of the shop", "text": "Three cameras, three prices. One of them isn’t really there to be bought. By the end you’ll know which, and why it works.", "picture": "steps/shop-cameras-677dcc7c.webp"},
@@ -74,7 +74,7 @@
     "prices-anchor": {
       "kind": "story",
       "title": {"en": "The first number wins", "it": "Vince il primo numero", "de": "Die erste Zahl gewinnt", "es": "Gana el primer número", "fr": "Le premier chiffre gagne", "ja": "最初の数字が勝つ", "ko": "첫 숫자가 이긴다", "nl": "Het eerste getal wint", "pl": "Pierwsza liczba wygrywa", "pt": "O primeiro número ganha", "ru": "Побеждает первое число", "tr": "İlk sayı kazanır", "zh": "第一个数字说了算"},
-      "ask": "Why does the tag still show the old price?",
+      "ask": {"en": "Why does the tag still show the old price?", "it": "Perché sul cartellino c’è ancora il prezzo vecchio?", "de": "Warum steht der alte Preis noch auf dem Schild?", "es": "¿Por qué la etiqueta aún muestra el precio antiguo?", "fr": "Pourquoi l’étiquette montre-t-elle encore l’ancien prix ?", "ja": "値札に、なぜ元の値段が残っているの？", "ko": "가격표에 왜 옛 가격이 남아 있을까?", "nl": "Waarom staat de oude prijs nog op het kaartje?", "pl": "Dlaczego na metce wciąż jest stara cena?", "pt": "Porque é que a etiqueta ainda mostra o preço antigo?", "ru": "Почему на ценнике до сих пор старая цена?", "tr": "Etikette neden hâlâ eski fiyat yazıyor?", "zh": "标签上为什么还留着原价？"},
       "cards": ["economics-anchoring-2", "economics-anchoring-6", "economics-anchoring-7", "economics-anchoring-9"],
       "screens": [
         {"title": "The first number wins", "text": "Before you know what a thing is worth, somebody shows you a number. From then on you judge every price against that one.", "picture": "steps/price-anchor-fcd27ce4.webp"},
@@ -90,7 +90,7 @@
     "prices-print": {
       "kind": "story",
       "title": {"en": "The small print", "it": "Scritto in piccolo", "de": "Das Kleingedruckte", "es": "La letra pequeña", "fr": "Les petits caractères", "ja": "小さな文字の中身", "ko": "깨알 같은 글씨", "nl": "De kleine lettertjes", "pl": "Drobny druk", "pt": "As letras pequenas", "ru": "Мелкий шрифт", "tr": "Küçük yazılar", "zh": "小字里的门道"},
-      "ask": "What does 1% a year really cost you?",
+      "ask": {"en": "What does 1% a year really cost you?", "it": "Quanto ti costa davvero l’1% all’anno?", "de": "Was kostet dich 1 % im Jahr wirklich?", "es": "¿Cuánto te cuesta de verdad un 1 % al año?", "fr": "Combien te coûte vraiment 1 % par an ?", "ja": "年1％は、本当はいくらの損？", "ko": "해마다 1%, 실제로는 얼마일까?", "nl": "Wat kost 1% per jaar je echt?", "pl": "Ile naprawdę kosztuje cię 1% rocznie?", "pt": "Quanto te custa mesmo 1% ao ano?", "ru": "Во что на самом деле обходится 1% в год?", "tr": "Yılda %1 sana gerçekte kaça mal olur?", "zh": "每年1%，到底让你损失多少？"},
       "cards": ["economics-charm-prices-10", "economics-subscriptions-4", "economics-fees-that-grow-1"],
       "screens": [
         {"title": "The small print", "text": "Some prices never make it onto the tag. They’re small, they come back, and that’s how they get past you.", "picture": "steps/small-print-af67ecda.webp"},
@@ -106,7 +106,7 @@
     "prices-goes": {
       "kind": "story",
       "title": {"en": "Where your money goes", "it": "Dove vanno i tuoi soldi", "de": "Wo dein Geld bleibt", "es": "Adónde va tu dinero", "fr": "Où passe ton argent", "ja": "お金はどこへ消える？", "ko": "내 돈은 어디로 갈까", "nl": "Waar je geld blijft", "pl": "Dokąd idą twoje pieniądze", "pt": "Para onde vai o teu dinheiro", "ru": "Куда уходят твои деньги", "tr": "Paran nereye gidiyor", "zh": "你的钱去哪儿了"},
-      "ask": "Who gets the dollar you spend on food?",
+      "ask": {"en": "Who gets the dollar you spend on food?", "it": "A chi va il dollaro che spendi per mangiare?", "de": "Wer bekommt den Dollar, den du für Essen ausgibst?", "es": "¿Quién se queda el dólar que gastas en comida?", "fr": "Qui touche le dollar que tu dépenses pour manger ?", "ja": "食べ物に払った1ドルは、誰のもとへ？", "ko": "먹는 데 쓴 1달러는 누구에게 갈까?", "nl": "Wie krijgt de dollar die je aan eten uitgeeft?", "pl": "Do kogo trafia dolar, który wydajesz na jedzenie?", "pt": "Quem fica com o dólar que gastas em comida?", "ru": "Кому достаётся доллар, который ты тратишь на еду?", "tr": "Yemeğe harcadığın dolar kime gider?", "zh": "你花在吃上的一美元，进了谁的口袋？"},
       "cards": ["economics-groceries-1", "economics-groceries-2", "economics-opportunity-cost-1", "economics-opportunity-cost-2"],
       "screens": [
         {"title": "Where your money goes", "text": "You hand over a dollar at the till. Follow it for a few minutes and you’ll see who you were really paying.", "picture": "steps/food-wheat-b7d9fe81.webp"},
@@ -122,7 +122,7 @@
     "prices-first-number": {
       "kind": "read",
       "title": {"en": "The first number wins", "it": "Vince il primo numero", "de": "Die erste Zahl gewinnt", "es": "Gana el primer número", "fr": "Le premier chiffre gagne", "ja": "最初の数字が勝つ", "ko": "첫 숫자가 이긴다", "nl": "Het eerste getal wint", "pl": "Pierwsza liczba wygrywa", "pt": "O primeiro número ganha", "ru": "Побеждает первое число", "tr": "İlk sayı kazanır", "zh": "第一个数字说了算"},
-      "ask": "Why does the tag still show the old price?",
+      "ask": {"en": "Why does the tag still show the old price?", "it": "Perché sul cartellino c’è ancora il prezzo vecchio?", "de": "Warum steht der alte Preis noch auf dem Schild?", "es": "¿Por qué la etiqueta aún muestra el precio antiguo?", "fr": "Pourquoi l’étiquette montre-t-elle encore l’ancien prix ?", "ja": "値札に、なぜ元の値段が残っているの？", "ko": "가격표에 왜 옛 가격이 남아 있을까?", "nl": "Waarom staat de oude prijs nog op het kaartje?", "pl": "Dlaczego na metce wciąż jest stara cena?", "pt": "Porque é que a etiqueta ainda mostra o preço antigo?", "ru": "Почему на ценнике до сих пор старая цена?", "tr": "Etikette neden hâlâ eski fiyat yazıyor?", "zh": "标签上为什么还留着原价？"},
       "cards": ["economics-anchoring-2", "economics-anchoring-7", "economics-anchoring-9", "economics-anchoring-6"],
       "pages": [
         {"title": "The first number sticks", "text": "Before you know what a thing is worth, somebody shows you a number. Every price after it is judged against that one.", "more": ["Think of a jacket in a shop window, €100 crossed out and €70 underneath. You haven’t touched the cloth or looked at the seams, and you already feel you are €30 ahead. The €100 did that. It told you nothing about the jacket, and yet it set the point from which you now measure everything else.", "This is called anchoring. When we don’t know what something is worth, we don’t start from nothing. We start from the nearest number and move away from it, and we usually stop too soon. Whoever writes that first number has a hand in where we end up."]},
@@ -140,7 +140,7 @@
     "ps-mind-halo": {
       "kind": "read",
       "title": {"en": "The halo effect", "it": "L’effetto alone", "de": "Der Halo-Effekt", "es": "El efecto halo", "fr": "L’effet de halo", "ja": "ハロー効果", "ko": "후광 효과", "nl": "Het halo-effect", "pl": "Efekt aureoli", "pt": "O efeito de halo", "ru": "Эффект ореола", "tr": "Hale etkisi", "zh": "光环效应"},
-      "ask": "Why do charming people have such charming accents?",
+      "ask": {"en": "Why do charming people have such charming accents?", "it": "Perché chi è simpatico ha anche un accento simpatico?", "de": "Warum haben charmante Leute auch so charmante Akzente?", "es": "¿Por qué la gente encantadora tiene un acento tan encantador?", "fr": "Pourquoi les gens charmants ont-ils un accent si charmant ?", "ja": "感じのいい人は、なぜ話し方まで感じがいいの？", "ko": "매력적인 사람은 왜 말투까지 매력적일까?", "nl": "Waarom hebben charmante mensen zo’n charmant accent?", "pl": "Dlaczego czarujący ludzie mają tak czarujący akcent?", "pt": "Porque é que as pessoas encantadoras têm um sotaque tão encantador?", "ru": "Почему у обаятельных людей и акцент обаятельный?", "tr": "Sempatik insanların aksanı da neden sempatiktir?", "zh": "为什么讨人喜欢的人，连口音都讨人喜欢？"},
       "cards": ["psychology-halo-effect-2", "psychology-halo-effect-4", "psychology-halo-effect-10", "psychology-halo-effect-8"],
       "pages": [
         {"title": "One good thing improves the rest", "text": "Warm to somebody and their voice, their looks and even their accent get better. You think you are marking each of them on its own. You are marking the first one, over and over."},
@@ -159,7 +159,7 @@
     "catch-average": {
       "kind": "read",
       "title": {"en": "Nobody is average", "it": "Nessuno è nella media", "de": "Niemand ist Durchschnitt", "es": "Nadie está en la media", "fr": "Personne n’est dans la moyenne", "ja": "平均的な人はいない", "ko": "평균적인 사람은 없다", "nl": "Niemand is gemiddeld", "pl": "Nikt nie jest przeciętny", "pt": "Ninguém está na média", "ru": "Средних людей не бывает", "tr": "Kimse ortalama değil", "zh": "不存在的“平均人”"},
-      "ask": "Have you ever met the average person?",
+      "ask": {"en": "Have you ever met the average person?", "it": "Hai mai incontrato la persona media?", "de": "Hast du je den Durchschnittsmenschen getroffen?", "es": "¿Has conocido alguna vez a la persona media?", "fr": "As-tu déjà rencontré la personne moyenne ?", "ja": "「平均的な人」に会ったことはある？", "ko": "‘평균적인 사람’을 만나 본 적 있어?", "nl": "Heb je ooit de gemiddelde mens ontmoet?", "pl": "Czy znasz kogoś, kto jest dokładnie przeciętny?", "pt": "Já conheceste a pessoa média?", "ru": "Тебе хоть раз встречался средний человек?", "tr": "Hiç ortalama insanla tanıştın mı?", "zh": "你见过“平均人”吗？"},
       "cards": ["science-averages-3", "maths-averages-4", "economics-averages-that-mislead-2", "maths-averages-3"],
       "pages": [
         {"title": "A number for everyone and no one", "text": "An average can describe a whole crowd and nobody in it. You hear the number, you picture a typical person, and that person isn’t there."},
@@ -178,7 +178,7 @@
     "li-time-hours": {
       "kind": "read",
       "title": {"en": "The hours you give away", "it": "Le ore che regali", "de": "Die Stunden, die du verschenkst", "es": "Las horas que regalas", "fr": "Les heures que tu donnes", "ja": "人にあげてしまう時間", "ko": "쉽게 내주는 시간", "nl": "De uren die je weggeeft", "pl": "Godziny, które rozdajesz", "pt": "As horas que ofereces", "ru": "Время, которое ты раздаёшь", "tr": "Zamanını kime veriyorsun?", "zh": "你随手送出的时间"},
-      "ask": "Why does next month always look so empty?",
+      "ask": {"en": "Why does next month always look so empty?", "it": "Perché il mese prossimo sembra sempre così libero?", "de": "Warum sieht der nächste Monat immer so leer aus?", "es": "¿Por qué el mes que viene siempre parece tan libre?", "fr": "Pourquoi le mois prochain a-t-il toujours l’air si vide ?", "ja": "来月は、なぜいつも空いて見えるの？", "ko": "다음 달은 왜 늘 한가해 보일까?", "nl": "Waarom lijkt volgende maand altijd zo leeg?", "pl": "Dlaczego następny miesiąc zawsze wygląda na wolny?", "pt": "Porque é que o próximo mês parece sempre tão livre?", "ru": "Почему следующий месяц всегда кажется свободным?", "tr": "Gelecek ay neden hep bomboş görünür?", "zh": "为什么下个月看起来总是很空？"},
       "cards": ["philosophy-living-in-the-present-3", "life-saying-no-1", "life-time-4", "life-time-3"],
       "pages": [
         {"title": "You count your money, not your hours", "text": "Somebody asks to borrow €100 and you think it over. Somebody asks for two hours on Thursday and you have said yes before the end of the sentence."},
@@ -197,7 +197,7 @@
     "cr-bias-opposite": {
       "kind": "read",
       "title": {"en": "What if it said the opposite?", "it": "E se dicesse il contrario?", "de": "Und wenn das Gegenteil dastünde?", "es": "¿Y si dijera lo contrario?", "fr": "Et si ça disait le contraire ?", "ja": "もし逆のことが書いてあったら？", "ko": "만약 정반대였다면?", "nl": "En als er het omgekeerde stond?", "pl": "A gdyby było na odwrót?", "pt": "E se dissesse o contrário?", "ru": "А если бы там было наоборот?", "tr": "Ya tam tersini söyleseydi?", "zh": "如果结论正好相反呢？"},
-      "ask": "Can you be fair to a study you don’t like?",
+      "ask": {"en": "Can you be fair to a study you don’t like?", "it": "Sai giudicare con onestà uno studio che non ti piace?", "de": "Bist du fair zu einer Studie, die dir nicht passt?", "es": "¿Sabes juzgar con justicia un estudio que no te gusta?", "fr": "Peux-tu juger honnêtement une étude qui te déplaît ?", "ja": "気に入らない研究を、公平に見られる？", "ko": "마음에 안 드는 연구를 공정하게 볼 수 있어?", "nl": "Kun je eerlijk zijn over een studie die je niet bevalt?", "pl": "Czy umiesz uczciwie ocenić badanie, które ci się nie podoba?", "pt": "Consegues avaliar com justiça um estudo de que não gostas?", "ru": "Сможешь честно оценить исследование, которое тебе не нравится?", "tr": "Hoşuna gitmeyen bir araştırmaya adil davranabilir misin?", "zh": "对不喜欢的研究，你能公平看待吗？"},
       "cards": ["psychology-confirmation-8", "psychology-confirmation-2", "sport-fans-3", "life-questions-to-yourself-3"],
       "pages": [
         {"title": "Wanting to be fair does very little", "text": "You mean to weigh the evidence evenly. Then an argument for your own side turns up, and it feels like a better argument. From the inside, you can’t tell a good argument from one you like."},
@@ -216,7 +216,7 @@
     "de-before-stuck": {
       "kind": "read",
       "title": {"en": "When you can’t decide", "it": "Quando non sai deciderti", "de": "Wenn die Wahl schwerfällt", "es": "Cuando no sabes qué elegir", "fr": "Quand tu n’arrives pas à choisir", "ja": "決められないとき", "ko": "결정하지 못할 때", "nl": "Als je niet kunt kiezen", "pl": "Gdy nie możesz się zdecydować", "pt": "Quando não te consegues decidir", "ru": "Когда никак не решиться", "tr": "Karar veremediğinde", "zh": "拿不定主意的时候"},
-      "ask": "When you ask for advice, have you already chosen?",
+      "ask": {"en": "When you ask for advice, have you already chosen?", "it": "Quando chiedi un consiglio, hai già scelto?", "de": "Wenn du um Rat fragst, hast du dann schon gewählt?", "es": "Cuando pides consejo, ¿ya has elegido?", "fr": "Quand tu demandes conseil, as-tu déjà choisi ?", "ja": "相談するとき、もう決めている？", "ko": "조언을 구할 때, 이미 정해 둔 건 아닐까?", "nl": "Als je om raad vraagt, heb je dan al gekozen?", "pl": "Gdy prosisz o radę, czy wybór już zapadł?", "pt": "Quando pedes um conselho, já escolheste?", "ru": "Когда просишь совета, выбор уже сделан?", "tr": "Akıl danışırken aslında çoktan seçmiş misin?", "zh": "你问别人意见时，是不是早就选好了？"},
       "cards": ["sport-coaching-2", "psychology-decision-fatigue-3", "philosophy-choice-6", "life-pros-and-cons-1"],
       "pages": [
         {"title": "You may not need more facts", "text": "You go back and forth, sure that one more fact would settle it. Look first at what is leaning on the scale: fear of blame, a tired head, the friend you happened to ask."},
@@ -235,7 +235,7 @@
     "ta-ask-close": {
       "kind": "read",
       "title": {"en": "People you think you know", "it": "Chi credi di conoscere", "de": "Die du zu kennen glaubst", "es": "La gente que crees conocer", "fr": "Ceux que tu crois connaître", "ja": "知っているつもりの人", "ko": "잘 안다고 생각한 사람", "nl": "Mensen die je denkt te kennen", "pl": "Ci, których niby znasz", "pt": "Quem julgas conhecer", "ru": "Те, кого ты вроде бы знаешь", "tr": "Tanıdığını sandıkların", "zh": "你以为很了解的人"},
-      "ask": "How well do you know the person you live with?",
+      "ask": {"en": "How well do you know the person you live with?", "it": "Quanto conosci chi vive con te?", "de": "Wie gut kennst du den Menschen, mit dem du lebst?", "es": "¿Cuánto conoces a la persona con la que vives?", "fr": "Connais-tu bien la personne avec qui tu vis ?", "ja": "一緒に暮らす人のこと、どれだけ知ってる？", "ko": "함께 사는 사람을 얼마나 잘 알아?", "nl": "Hoe goed ken je degene met wie je woont?", "pl": "Jak dobrze znasz osobę, z którą mieszkasz?", "pt": "Conheces bem a pessoa com quem vives?", "ru": "Хорошо ли ты знаешь того, с кем живёшь?", "tr": "Birlikte yaşadığın kişiyi ne kadar tanıyorsun?", "zh": "你有多了解和你一起生活的人？"},
       "cards": ["psychology-steelmanning-3", "life-listening-4"],
       "pages": [
         {"title": "You stop asking the people you love", "text": "You ask a stranger. For somebody you have known ten years, you fill in the answer yourself. From the inside it feels like knowing them. A good part of it is guesswork."},
@@ -254,7 +254,7 @@
     "pe-how-crowd": {
       "kind": "read",
       "title": {"en": "Everybody does it", "it": "Lo fanno tutti", "de": "Das machen doch alle", "es": "Todo el mundo lo hace", "fr": "Tout le monde le fait", "ja": "みんなやってる", "ko": "다들 그렇게 해", "nl": "Iedereen doet het", "pl": "Wszyscy tak robią", "pt": "Toda a gente faz isso", "ru": "Все так делают", "tr": "Herkes yapıyor", "zh": "大家都这样"},
-      "ask": "Do you want it, or do you want it because they all do?",
+      "ask": {"en": "Do you want it, or do you want it because they all do?", "it": "Lo vuoi tu, o lo vuoi perché lo vogliono tutti?", "de": "Willst du es, oder nur, weil alle es wollen?", "es": "¿Lo quieres tú, o lo quieres porque lo quieren todos?", "fr": "Tu en as envie, ou seulement parce que tout le monde en a envie ?", "ja": "自分が欲しい？それとも、みんなが欲しがるから？", "ko": "네가 원하는 걸까, 다들 원해서 원하는 걸까?", "nl": "Wil je het echt, of alleen omdat iedereen het wil?", "pl": "Chcesz tego, czy chcesz, bo wszyscy chcą?", "pt": "Queres mesmo, ou queres porque todos querem?", "ru": "Это нужно тебе или просто всем вокруг?", "tr": "Sen mi istiyorsun, yoksa herkes istediği için mi?", "zh": "是你想要，还是因为大家都想要？"},
       "cards": ["psychology-social-proof-1", "pop_culture-bandwagons-1", "pop_culture-fan-clubs-2", "pop_culture-sitcoms-8"],
       "pages": [
         {"title": "You look sideways before you choose", "text": "When you aren’t sure, you check what everybody else is doing. Mostly that saves you time. It also means that whoever shows you a crowd has done half the choosing."},
@@ -273,7 +273,7 @@
     "pp-feel-tears": {
       "kind": "read",
       "title": {"en": "What tears are for", "it": "A cosa servono le lacrime", "de": "Wozu Tränen gut sind", "es": "Para qué sirven las lágrimas", "fr": "À quoi servent les larmes", "ja": "涙は何のため？", "ko": "눈물은 왜 흘릴까", "nl": "Waar tranen voor zijn", "pl": "Po co są łzy", "pt": "Para que servem as lágrimas", "ru": "Зачем нужны слёзы", "tr": "Gözyaşı ne işe yarar", "zh": "眼泪有什么用"},
-      "ask": "Who is a good cry for?",
+      "ask": {"en": "Who is a good cry for?", "it": "A chi serve un bel pianto?", "de": "Wem hilft es, sich richtig auszuweinen?", "es": "¿A quién le sirve llorar a gusto?", "fr": "À qui sert de bien pleurer ?", "ja": "思いきり泣くのは、誰のため？", "ko": "실컷 우는 건 누구를 위한 걸까?", "nl": "Voor wie is een flinke huilbui goed?", "pl": "Komu służy porządny płacz?", "pt": "A quem serve um bom choro?", "ru": "Кому помогают слёзы?", "tr": "Doya doya ağlamak kime iyi gelir?", "zh": "痛快哭一场，对谁有用？"},
       "cards": ["psychology-why-we-cry-5", "psychology-why-we-cry-8", "psychology-why-we-cry-1", "psychology-why-we-cry-9"],
       "pages": [
         {"title": "Tears are for whoever is watching", "text": "We say “let it out”, as if crying emptied a tank. What it does best is send a message. It tells the people near you that you could use a hand."},
@@ -292,7 +292,7 @@
     "fc-back-seconds": {
       "kind": "read",
       "title": {"en": "It only takes three seconds", "it": "Bastano tre secondi", "de": "Drei Sekunden reichen", "es": "Bastan tres segundos", "fr": "Trois secondes suffisent", "ja": "たった3秒で", "ko": "3초면 충분하다", "nl": "Drie seconden is genoeg", "pl": "Wystarczą trzy sekundy", "pt": "Bastam três segundos", "ru": "Хватит и трёх секунд", "tr": "Üç saniye yeter", "zh": "三秒就够了"},
-      "ask": "What does a three-second look at your phone cost you?",
+      "ask": {"en": "What does a three-second look at your phone cost you?", "it": "Quanto ti costano tre secondi di telefono?", "de": "Was kosten dich drei Sekunden Blick aufs Handy?", "es": "¿Cuánto te cuesta mirar el móvil tres segundos?", "fr": "Que te coûtent trois secondes sur ton téléphone ?", "ja": "スマホを3秒見ると、何を失う？", "ko": "폰을 3초 보면 무엇을 잃을까?", "nl": "Wat kosten drie seconden op je telefoon je?", "pl": "Ile kosztują cię trzy sekundy z telefonem?", "pt": "Quanto te custam três segundos a olhar para o telemóvel?", "ru": "Во что обходятся три секунды с телефоном?", "tr": "Telefona üç saniye bakmak sana neye mal olur?", "zh": "看三秒手机，你会失去什么？"},
       "cards": ["psychology-distraction-8", "psychology-multitasking-4", "life-deep-focus-2", "psychology-distraction-2"],
       "pages": [
         {"title": "You lose your place", "text": "Reading a message takes no time at all. What goes missing is the spot where you were: which line, which spoonful, what came next. That is where the mistakes get in."},
@@ -311,7 +311,7 @@
     "le-work-day": {
       "kind": "read",
       "title": {"en": "A good day at work", "it": "Una buona giornata di lavoro", "de": "Ein guter Arbeitstag", "es": "Un buen día de trabajo", "fr": "Une bonne journée de travail", "ja": "仕事がうまくいった日", "ko": "일이 잘 풀린 날", "nl": "Een goede dag op het werk", "pl": "Dobry dzień w pracy", "pt": "Um bom dia de trabalho", "ru": "Хороший день на работе", "tr": "İyi geçen bir iş günü", "zh": "上班顺心的一天"},
-      "ask": "What made your last good day at work a good one?",
+      "ask": {"en": "What made your last good day at work a good one?", "it": "Cosa ha reso bella la tua ultima bella giornata di lavoro?", "de": "Was hat deinen letzten guten Arbeitstag gut gemacht?", "es": "¿Qué hizo bueno tu último buen día de trabajo?", "fr": "Qu’est-ce qui a rendu bonne ta dernière bonne journée de travail ?", "ja": "最近いい仕事ができた日、何がよかった？", "ko": "최근 일이 잘된 날, 무엇 때문이었을까?", "nl": "Wat maakte je laatste goede werkdag goed?", "pl": "Co sprawiło, że twój ostatni dobry dzień w pracy był dobry?", "pt": "O que fez do teu último bom dia de trabalho um bom dia?", "ru": "Что сделало твой последний хороший рабочий день хорошим?", "tr": "Son güzel iş gününü güzel yapan neydi?", "zh": "上一次工作顺心的那天，好在哪里？"},
       "cards": ["life-small-wins-1", "life-small-wins-2", "life-burnout-2"],
       "pages": [
         {"title": "Something moved", "text": "The best thing that can happen to you at work is often a small one. Something you were working on got a step further, and you were there to see it."},
@@ -330,7 +330,7 @@
     "sc-home-less": {
       "kind": "read",
       "title": {"en": "Less cleans more", "it": "Meno pulisce di più", "de": "Weniger ist sauberer", "es": "Menos limpia más", "fr": "Moins, c’est plus propre", "ja": "混ぜないほうがきれいになる", "ko": "적을수록 더 깨끗하다", "nl": "Minder is schoner", "pl": "Mniej znaczy czyściej", "pt": "Menos é mais limpo", "ru": "Чем меньше, тем чище", "tr": "Azı karar, çoğu zarar", "zh": "越少越干净"},
-      "ask": "Vinegar and bicarbonate make a lovely fizz. What does it clean?",
+      "ask": {"en": "Vinegar and bicarbonate make a lovely fizz. What does it clean?", "it": "Aceto e bicarbonato fanno una bella schiuma. Ma cosa pulisce?", "de": "Essig und Natron sprudeln herrlich. Aber was wird davon sauber?", "es": "Vinagre y bicarbonato hacen mucha espuma. ¿Qué limpia?", "fr": "Vinaigre et bicarbonate, ça mousse bien. Mais ça nettoie quoi ?", "ja": "酢と重曹はよく泡立つ。でも、何が落ちる？", "ko": "식초와 베이킹소다는 거품이 멋지다. 뭐가 닦일까?", "nl": "Azijn en zuiveringszout bruisen heerlijk. Maar wat maakt het schoon?", "pl": "Ocet i soda pięknie się pienią. A co to czyści?", "pt": "Vinagre e bicarbonato fazem uma bela espuma. O que é que limpa?", "ru": "Уксус и сода красиво шипят. А что они отмывают?", "tr": "Sirke ile karbonat güzelce köpürür. Peki neyi temizler?", "zh": "醋和小苏打冒泡很好看，可它能洗掉什么？"},
       "cards": ["science-cleaning-9", "science-mixing-cleaners-3", "science-cleaning-2", "science-cleaning-8"],
       "pages": [
         {"title": "Two cleaners can make less than one", "text": "Pour the wrong two together and they go for each other. What was meant for the dirt is spent in the bucket. Either of them, on its own, would have done more."},
@@ -349,7 +349,7 @@
     "ma-day-roughly": {
       "kind": "read",
       "title": {"en": "Roughly right", "it": "A occhio e croce", "de": "Über den Daumen gepeilt", "es": "A ojo de buen cubero", "fr": "À vue de nez", "ja": "ざっくり見積もる", "ko": "어림잡아 보기", "nl": "Met de natte vinger", "pl": "Na oko", "pt": "A olho", "ru": "Прикинуть на глаз", "tr": "Göz kararı", "zh": "估个大概"},
-      "ask": "How do you get close to a number nobody knows?",
+      "ask": {"en": "How do you get close to a number nobody knows?", "it": "Come ti avvicini a un numero che nessuno conosce?", "de": "Wie kommst du einer Zahl nahe, die niemand kennt?", "es": "¿Cómo te acercas a un número que nadie sabe?", "fr": "Comment approcher un nombre que personne ne connaît ?", "ja": "誰も知らない数に、どう近づく？", "ko": "아무도 모르는 수에 어떻게 다가갈까?", "nl": "Hoe kom je dicht bij een getal dat niemand kent?", "pl": "Jak zbliżyć się do liczby, której nikt nie zna?", "pt": "Como te aproximas de um número que ninguém sabe?", "ru": "Как подобраться к числу, которого никто не знает?", "tr": "Kimsenin bilmediği bir sayıya nasıl yaklaşırsın?", "zh": "没人知道的数字，怎么估得八九不离十？"},
       "cards": ["science-estimating-3", "maths-fermi-3", "maths-units-8", "maths-averages-6", "science-estimating-2"],
       "pages": [
         {"title": "Cut it into pieces you can see", "text": "Nobody can count the crowd that fills a square of 100 metres by 50. But you can picture one square metre, with about two people in it. That makes about 10,000, out of numbers you already had."},
@@ -368,7 +368,7 @@
     "sp-home-dust": {
       "kind": "read",
       "title": {"en": "Moon dust", "it": "Polvere di luna", "de": "Mondstaub", "es": "Polvo de luna", "fr": "Poussière de Lune", "ja": "月のちり", "ko": "달의 먼지", "nl": "Maanstof", "pl": "Księżycowy pył", "pt": "Pó da Lua", "ru": "Лунная пыль", "tr": "Ay tozu", "zh": "月球上的尘土"},
-      "ask": "What does dust do where there is no wind?",
+      "ask": {"en": "What does dust do where there is no wind?", "it": "Cosa fa la polvere dove non c’è vento?", "de": "Was macht Staub, wo kein Wind weht?", "es": "¿Qué hace el polvo donde no hay viento?", "fr": "Que fait la poussière là où il n’y a pas de vent ?", "ja": "風のない場所で、ほこりはどうなる？", "ko": "바람 없는 곳에서 먼지는 어떻게 될까?", "nl": "Wat doet stof waar geen wind is?", "pl": "Co robi pył tam, gdzie nie ma wiatru?", "pt": "O que faz o pó onde não há vento?", "ru": "Что делает пыль там, где нет ветра?", "tr": "Rüzgârın olmadığı yerde toz ne yapar?", "zh": "没有风的地方，灰尘会怎样？"},
       "cards": ["space-moon-dust-10", "space-moon-dust-1", "space-moon-dust-6", "space-moon-dust-2", "space-moon-dust-7", "space-landing-sites-1"],
       "pages": [
         {"title": "Nothing ever rubbed it smooth", "text": "On Earth, wind and water roll sand about until it is round. The Moon has neither, so its dust is shattered rock and splashes of glass, some with hooks. It clung to the Apollo suits and scratched the visors."},
@@ -387,7 +387,7 @@
     "te-wins-cheap": {
       "kind": "read",
       "title": {"en": "Cheap beats clever", "it": "Vince chi costa meno", "de": "Billig schlägt genial", "es": "Gana lo barato", "fr": "Le moins cher gagne", "ja": "安いほうが勝つ", "ko": "싼 것이 이긴다", "nl": "Goedkoop wint van slim", "pl": "Wygrywa to, co tańsze", "pt": "Ganha o mais barato", "ru": "Побеждает то, что дешевле", "tr": "Ucuz olan kazanır", "zh": "便宜的才会赢"},
-      "ask": "What turns a clever invention into one you own?",
+      "ask": {"en": "What turns a clever invention into one you own?", "it": "Cosa trasforma un’invenzione geniale in una che hai in casa?", "de": "Was macht aus einer klugen Erfindung eine, die du besitzt?", "es": "¿Qué convierte un buen invento en uno que tienes en casa?", "fr": "Comment une invention géniale finit-elle chez toi ?", "ja": "すごい発明が、君の持ち物になるまでに何がある？", "ko": "기발한 발명은 어떻게 네 물건이 될까?", "nl": "Wat maakt van een slimme uitvinding iets wat jij bezit?", "pl": "Co sprawia, że genialny wynalazek trafia do twojego domu?", "pt": "O que leva uma invenção genial até tua casa?", "ru": "Как гениальное изобретение попадает к тебе домой?", "tr": "Parlak bir icadı senin eşyan yapan nedir?", "zh": "聪明的发明，怎么变成你手里的东西？"},
       "cards": ["science-pigments-4", "art-ultramarine-5", "technology-lithium-9", "technology-chips-3", "economics-container-ships-4", "economics-container-ships-2", "history-industrial-8"],
       "pages": [
         {"title": "First it has to get cheap", "text": "A thing can be clever for years and still belong to almost nobody. It works, people admire it, and it costs too much. Then somebody finds a way to make it for less, and it turns up in every kitchen."},
@@ -406,7 +406,7 @@
     "bo-works-blood": {
       "kind": "read",
       "title": {"en": "Where your blood goes", "it": "Il giro del sangue", "de": "Wohin dein Blut fließt", "es": "Adónde va tu sangre", "fr": "Le voyage de ton sang", "ja": "血はどこへ行く", "ko": "피는 어디로 갈까", "nl": "Waar je bloed heen gaat", "pl": "Dokąd płynie krew", "pt": "Por onde anda o sangue", "ru": "Куда течёт кровь", "tr": "Kanın nereye gidiyor", "zh": "血液去了哪儿"},
-      "ask": "Which part of you takes the most blood?",
+      "ask": {"en": "Which part of you takes the most blood?", "it": "Quale parte di te prende più sangue?", "de": "Welcher Teil von dir bekommt am meisten Blut?", "es": "¿Qué parte de ti recibe más sangre?", "fr": "Quelle partie de toi reçoit le plus de sang ?", "ja": "体のどこに、いちばん血が流れる？", "ko": "몸에서 피가 가장 많이 가는 곳은?", "nl": "Welk deel van je krijgt het meeste bloed?", "pl": "Która część ciebie dostaje najwięcej krwi?", "pt": "Que parte de ti recebe mais sangue?", "ru": "Куда в твоём теле идёт больше всего крови?", "tr": "Vücudunun en çok kan alan yeri neresi?", "zh": "你身上哪里得到的血最多？"},
       "cards": ["human_body-circulation-1", "human_body-circulation-10", "human_body-circulation-2", "human_body-circulation-3", "human_body-heartbeat-7"],
       "pages": [
         {"title": "It is the same blood, coming round again", "text": "In 1628 William Harvey guessed, on the low side, what one beat pushes out. In half an hour that came to more blood than a body holds. So it had to be going round, though nobody had yet seen how it got back."},
@@ -424,7 +424,7 @@
     "bo-brain-eyes": {
       "kind": "page",
       "title": {"en": "Trust your eyes", "it": "Fidati dei tuoi occhi", "de": "Trau deinen Augen", "es": "Fíate de tus ojos", "fr": "Fie-toi à tes yeux", "ja": "目を信じる？", "ko": "눈을 믿어 봐", "nl": "Vertrouw je ogen", "pl": "Zaufaj swoim oczom", "pt": "Confia nos teus olhos", "ru": "Верь своим глазам", "tr": "Gözlerine güven", "zh": "相信你的眼睛？"},
-      "ask": "Set three things by eye. Then we measure.",
+      "ask": {"en": "Set three things by eye. Then we measure.", "it": "Sistema tre cose a occhio. Poi misuriamo.", "de": "Stell drei Dinge nach Augenmaß ein. Dann messen wir.", "es": "Ajusta tres cosas a ojo. Luego medimos.", "fr": "Règle trois choses à l’œil. Ensuite, on mesure.", "ja": "目分量で3つ合わせる。それから測る。", "ko": "눈대중으로 세 가지를 맞춰 봐. 그다음 재어 보자.", "nl": "Stel drie dingen in op het oog. Dan meten we.", "pl": "Ustaw trzy rzeczy na oko. Potem zmierzymy.", "pt": "Acerta três coisas a olho. Depois medimos.", "ru": "Настрой три вещи на глаз. Потом измерим.", "tr": "Üç şeyi göz kararı ayarla. Sonra ölçelim.", "zh": "凭眼睛调好三样东西，然后我们来量。"},
       "page": "trust-your-eyes",
       "count": 3,
       "minutes": 1,
@@ -434,7 +434,7 @@
     "na-living-trees": {
       "kind": "read",
       "title": {"en": "Trees after dark", "it": "Gli alberi di notte", "de": "Bäume bei Nacht", "es": "Los árboles de noche", "fr": "Les arbres, la nuit", "ja": "夜の木々", "ko": "나무들의 밤", "nl": "Bomen in het donker", "pl": "Drzewa po zmroku", "pt": "As árvores à noite", "ru": "Деревья ночью", "tr": "Ağaçların gecesi", "zh": "树的夜晚"},
-      "ask": "What does a tree do all night?",
+      "ask": {"en": "What does a tree do all night?", "it": "Cosa fa un albero tutta la notte?", "de": "Was macht ein Baum die ganze Nacht?", "es": "¿Qué hace un árbol toda la noche?", "fr": "Que fait un arbre toute la nuit ?", "ja": "木は一晩じゅう、何をしている？", "ko": "나무는 밤새 무엇을 할까?", "nl": "Wat doet een boom de hele nacht?", "pl": "Co drzewo robi przez całą noc?", "pt": "O que faz uma árvore a noite toda?", "ru": "Что дерево делает всю ночь?", "tr": "Bir ağaç bütün gece ne yapar?", "zh": "一棵树整夜在做什么？"},
       "cards": ["nature-root-networks-4", "nature-root-networks-1", "nature-root-networks-6", "nature-root-networks-5", "nature-5", "nature-root-networks-3"],
       "pages": [
         {"title": "Below ground, the trees are joined", "text": "Neighbouring oaks often grow their roots into one. Pines wear a coat of fungi on theirs, which swaps minerals for sugar. So things move about down there: water at night, and now and then trouble."},
@@ -453,7 +453,7 @@
     "me-doctor-miss": {
       "kind": "read",
       "title": {"en": "What tests can miss", "it": "Cosa sfugge agli esami", "de": "Was ein Test übersieht", "es": "Un análisis no basta", "fr": "Ce qui échappe aux analyses", "ja": "検査が見落とすもの", "ko": "검사가 놓치는 것", "nl": "Wat een test mist", "pl": "Co umyka badaniom", "pt": "O que escapa às análises", "ru": "Чего не видит анализ", "tr": "Testin görmediği", "zh": "检查也会漏掉的"},
-      "ask": "What can a blood test get wrong?",
+      "ask": {"en": "What can a blood test get wrong?", "it": "Cosa può sbagliare un esame del sangue?", "de": "Was kann ein Bluttest falsch anzeigen?", "es": "¿En qué puede fallar un análisis de sangre?", "fr": "Sur quoi une prise de sang peut-elle se tromper ?", "ja": "血液検査は、何を間違える？", "ko": "혈액 검사는 무엇을 틀릴 수 있을까?", "nl": "Wat kan een bloedtest fout hebben?", "pl": "W czym może się pomylić badanie krwi?", "pt": "Em que pode falhar uma análise ao sangue?", "ru": "В чём может ошибиться анализ крови?", "tr": "Bir kan testi neyi yanlış gösterebilir?", "zh": "验血会错在哪里？"},
       "cards": ["medicine-blood-tests-1", "medicine-blood-tests-5", "medicine-symptoms-10", "medicine-scans-9"],
       "pages": [
         {"title": "One drop, one morning, one machine", "text": "That is what the number on the sheet describes. Usually it comes close to describing you as well. Now and then it doesn’t, and part of the job of noticing is yours."},
@@ -472,7 +472,7 @@
     "fo-kitchen-crust": {
       "kind": "read",
       "title": {"en": "Golden and crisp", "it": "Dorato e croccante", "de": "Braun und knusprig", "es": "Dorado y crujiente", "fr": "Doré et croustillant", "ja": "こんがり、カリッと", "ko": "노릇노릇 바삭하게", "nl": "Bruin en krokant", "pl": "Rumiane i chrupiące", "pt": "Dourado e estaladiço", "ru": "До хрустящей корочки", "tr": "Kızarmış ve çıtır", "zh": "金黄酥脆"},
-      "ask": "Why does a steak go grey before it goes brown?",
+      "ask": {"en": "Why does a steak go grey before it goes brown?", "it": "Perché una bistecca diventa grigia prima di dorarsi?", "de": "Warum wird ein Steak erst grau und dann braun?", "es": "¿Por qué un filete se pone gris antes de dorarse?", "fr": "Pourquoi un steak grise-t-il avant de dorer ?", "ja": "ステーキは、なぜ茶色の前に灰色になる？", "ko": "스테이크는 왜 갈색이 되기 전에 회색이 될까?", "nl": "Waarom wordt een biefstuk eerst grijs en dan bruin?", "pl": "Dlaczego stek najpierw szarzeje, a potem się rumieni?", "pt": "Porque é que um bife fica cinzento antes de alourar?", "ru": "Почему стейк сначала сереет, а потом румянится?", "tr": "Biftek kızarmadan önce neden grileşir?", "zh": "牛排为什么先变灰，再变焦黄？"},
       "cards": ["food-maillard-4", "food-crust-2", "food-crust-6", "food-maillard-5"],
       "pages": [
         {"title": "No crust until the water has gone", "text": "Water boils at 100 °C, and whatever is wet stays stuck near that. Golden begins a good way further up. Most of the art of a crust is deciding when the water leaves."},
@@ -491,7 +491,7 @@
     "fa-health-without": {
       "kind": "read",
       "title": {"en": "And without it?", "it": "E senza?", "de": "Und ohne?", "es": "¿Y sin eso?", "fr": "Et sans ?", "ja": "それがなかったら？", "ko": "없었다면?", "nl": "En zonder?", "pl": "A bez tego?", "pt": "E sem isso?", "ru": "А без этого?", "tr": "Peki ya onsuz?", "zh": "要是没有它呢？"},
-      "ask": "It worked for you. How do you know?",
+      "ask": {"en": "It worked for you. How do you know?", "it": "Con te ha funzionato. Come lo sai?", "de": "Bei dir hat es gewirkt. Woher weißt du das?", "es": "A ti te funcionó. ¿Cómo lo sabes?", "fr": "Ça a marché pour toi. Comment le sais-tu ?", "ja": "君には効いた。どうしてわかる？", "ko": "너한테는 효과가 있었다. 어떻게 알아?", "nl": "Bij jou werkte het. Hoe weet je dat?", "pl": "U ciebie zadziałało. Skąd to wiesz?", "pt": "Contigo resultou. Como sabes?", "ru": "Тебе помогло. Откуда ты знаешь?", "tr": "Sende işe yaradı. Nereden biliyorsun?", "zh": "对你有用。你怎么知道？"},
       "cards": ["weird_facts-hiccups-3", "medicine-side-effects-1", "medicine-food-as-medicine-2", "sport-recovery-5"],
       "pages": [
         {"title": "Somebody is missing from the story", "text": "“I took it and I got better” is two things, in the order they happened. The one missing is you, without it. You can’t be both, so you need people like you who went without, and no box ever mentions them."},
@@ -510,7 +510,7 @@
     "sc-knows-again": {
       "kind": "read",
       "title": {"en": "Once is not enough", "it": "Una volta non basta", "de": "Einmal ist keinmal", "es": "Una vez no basta", "fr": "Une fois ne suffit pas", "ja": "一度だけでは足りない", "ko": "한 번으론 부족해", "nl": "Eén keer is geen keer", "pl": "Raz to za mało", "pt": "Uma vez não chega", "ru": "Одного раза мало", "tr": "Bir kere yetmez", "zh": "一次可不够"},
-      "ask": "A study finds something. When do you start believing it?",
+      "ask": {"en": "A study finds something. When do you start believing it?", "it": "Uno studio scopre qualcosa. Quando cominci a crederci?", "de": "Eine Studie findet etwas. Ab wann glaubst du es?", "es": "Un estudio descubre algo. ¿Cuándo empiezas a creerlo?", "fr": "Une étude trouve quelque chose. Quand commences-tu à y croire ?", "ja": "研究が何かを見つけた。いつから信じる？", "ko": "연구가 뭔가를 찾아냈다. 언제부터 믿을까?", "nl": "Een studie vindt iets. Wanneer ga je het geloven?", "pl": "Badanie coś odkrywa. Kiedy zaczynasz w to wierzyć?", "pt": "Um estudo descobre algo. Quando começas a acreditar?", "ru": "Исследование что-то нашло. Когда ему можно верить?", "tr": "Bir araştırma bir şey buluyor. Ne zaman inanmaya başlarsın?", "zh": "一项研究有了发现。你什么时候才信？"},
       "cards": ["psychology-distraction-4", "medicine-risks-of-surgery-1", "space-cosmic-background-3", "nature-common-myths-2"],
       "pages": [
         {"title": "A first result is an invitation", "text": "Somebody looked once, at some people, somewhere, and saw something. The way to find out if it is there is for somebody else to look again, and best of all somebody who hopes it isn’t."},
@@ -529,7 +529,7 @@
     "hi-lived-money": {
       "kind": "read",
       "title": {"en": "Follow the money", "it": "Segui i soldi", "de": "Folge dem Geld", "es": "Sigue el dinero", "fr": "Sur la piste de l’argent", "ja": "お金の流れをたどれば", "ko": "돈의 흐름을 따라가면", "nl": "Volg het geld", "pl": "Idź tropem pieniędzy", "pt": "Segue o dinheiro", "ru": "По следу денег", "tr": "Paranın izini sür", "zh": "跟着钱走"},
-      "ask": "Why would anybody pawn the same suit every Monday?",
+      "ask": {"en": "Why would anybody pawn the same suit every Monday?", "it": "Perché impegnare lo stesso vestito ogni lunedì?", "de": "Warum versetzt jemand jeden Montag denselben Anzug?", "es": "¿Por qué empeñar el mismo traje cada lunes?", "fr": "Pourquoi mettre en gage le même costume chaque lundi ?", "ja": "なぜ毎週月曜に、同じ背広を質に入れる？", "ko": "왜 월요일마다 같은 양복을 전당포에 맡길까?", "nl": "Waarom zou je elke maandag hetzelfde pak verpanden?", "pl": "Po co zastawiać ten sam garnitur w każdy poniedziałek?", "pt": "Porquê penhorar o mesmo fato todas as segundas-feiras?", "ru": "Зачем каждый понедельник закладывать один и тот же костюм?", "tr": "Biri neden her pazartesi aynı takımı rehin bırakır?", "zh": "为什么有人每周一都去当同一套西装？"},
       "cards": ["history-clothes-6", "history-food-6", "history-hygiene-3", "history-clothes-5"],
       "pages": [
         {"title": "Odd habits usually add up", "text": "Some of what people used to do looks daft from here, and some of it looks disgusting. Put the prices back in. Ask what it cost, who paid and who got paid, and most of it turns into good sense."},
@@ -548,7 +548,7 @@
     "la-from-name-it": {
       "kind": "read",
       "title": {"en": "Put a name to it", "it": "Dagli un nome", "de": "Gib dem Kind einen Namen", "es": "Ponle nombre", "fr": "Mets un nom dessus", "ja": "名前をつけてみる", "ko": "이름을 붙이면 생기는 일", "nl": "Geef het een naam", "pl": "Nazwij to", "pt": "Dá-lhe um nome", "ru": "Дай этому имя", "tr": "Adını koy", "zh": "给它起个名字"},
-      "ask": "What can you do with a feeling once it has a name?",
+      "ask": {"en": "What can you do with a feeling once it has a name?", "it": "Cosa puoi fare con un’emozione, una volta che ha un nome?", "de": "Was kannst du mit einem Gefühl tun, sobald es einen Namen hat?", "es": "¿Qué puedes hacer con un sentimiento cuando ya tiene nombre?", "fr": "Que peux-tu faire d’une émotion une fois qu’elle a un nom ?", "ja": "気持ちに名前がつくと、何ができる？", "ko": "감정에 이름이 생기면 무엇을 할 수 있을까?", "nl": "Wat kun je met een gevoel zodra het een naam heeft?", "pl": "Co możesz zrobić z uczuciem, gdy ma już nazwę?", "pt": "O que podes fazer com um sentimento quando ele tem nome?", "ru": "Что можно сделать с чувством, когда у него есть имя?", "tr": "Bir duygunun adı olunca onunla ne yapabilirsin?", "zh": "感受有了名字之后，你能拿它做什么？"},
       "cards": ["language-words-and-thought-2", "language-japanese-2", "language-japanese-1", "language-feelings-without-names-3"],
       "pages": [
         {"title": "A word is a handle", "text": "Some things you can only point at while they are in front of you. Give them a word and you can pick them up, carry them away and hand them to somebody else."},
@@ -567,7 +567,7 @@
     "we-places-line": {
       "kind": "read",
       "title": {"en": "Somebody drew that line", "it": "Quella linea l’ha tirata qualcuno", "de": "Irgendwer hat die Linie gezogen", "es": "Alguien trazó esa línea", "fr": "Quelqu’un a tracé cette ligne", "ja": "その線は誰が引いた？", "ko": "그 선은 누가 그었을까?", "nl": "Iemand trok die lijn", "pl": "Ktoś wytyczył tę linię", "pt": "Alguém traçou essa linha", "ru": "Кто-то провёл эту линию", "tr": "O çizgiyi biri çizdi", "zh": "那条线是谁画的？"},
-      "ask": "Why does the road to one bit of Minnesota run through Canada?",
+      "ask": {"en": "Why does the road to one bit of Minnesota run through Canada?", "it": "Perché per andare in un pezzo del Minnesota si passa dal Canada?", "de": "Warum führt die Straße in ein Stück Minnesota durch Kanada?", "es": "¿Por qué para ir a un trozo de Minnesota se pasa por Canadá?", "fr": "Pourquoi faut-il passer par le Canada pour un bout du Minnesota ?", "ja": "ミネソタの一角へ行く道が、なぜカナダを通る？", "ko": "미네소타의 한 조각으로 가는 길은 왜 캐나다를 지날까?", "nl": "Waarom loopt de weg naar een stukje Minnesota door Canada?", "pl": "Dlaczego droga do kawałka Minnesoty wiedzie przez Kanadę?", "pt": "Porque é que a estrada para um pedaço do Minnesota passa pelo Canadá?", "ru": "Почему дорога в кусочек Миннесоты идёт через Канаду?", "tr": "Minnesota’nın bir parçasına giden yol neden Kanada’dan geçer?", "zh": "去明尼苏达的一角，为什么要穿过加拿大？"},
       "cards": ["history-straight-lines-8", "history-straight-lines-3", "history-straight-lines-5", "weird_facts-ghost-towns-2"],
       "pages": [
         {"title": "The line outlives the reason", "text": "The lines on a map look as if they had always been there. Somebody drew each of them, for a reason, often from a long way off. The reason goes. The line stays, and people have to live on either side of it."},
@@ -586,7 +586,7 @@
     "sp-read-rule": {
       "kind": "read",
       "title": {"en": "The rule plays too", "it": "Anche le regole giocano", "de": "Die Regeln spielen mit", "es": "Las reglas también juegan", "fr": "Les règles jouent aussi", "ja": "ルールも選手のうち", "ko": "규칙도 함께 뛴다", "nl": "De regels spelen mee", "pl": "Przepisy też grają", "pt": "As regras também jogam", "ru": "Правила тоже играют", "tr": "Kurallar da oynar", "zh": "规则也在场上"},
-      "ask": "Why would anybody swim a backstroke race under water?",
+      "ask": {"en": "Why would anybody swim a backstroke race under water?", "it": "Perché nuotare sott’acqua una gara a dorso?", "de": "Warum schwimmt jemand ein Rückenrennen unter Wasser?", "es": "¿Por qué nadar una prueba de espalda bajo el agua?", "fr": "Pourquoi nager une course de dos sous l’eau ?", "ja": "背泳ぎのレースを、なぜ水中で泳ぐ？", "ko": "배영 경기를 왜 물속에서 헤엄칠까?", "nl": "Waarom zou je een race rugslag onder water zwemmen?", "pl": "Po co płynąć wyścig na grzbiecie pod wodą?", "pt": "Porquê nadar uma prova de costas debaixo de água?", "ru": "Зачем плыть заплыв на спине под водой?", "tr": "Biri sırtüstü yarışını neden su altında yüzer?", "zh": "仰泳比赛，为什么有人潜在水下游？"},
       "cards": ["sport-swimming-3", "sport-rule-changes-4", "sport-scoring-4", "sport-scoring-2"],
       "pages": [
         {"title": "Players play the rule", "text": "Long before the whistle, somebody decided what counts and what it is worth. Whoever is on the pitch finds the cheapest way to get it. When a match looks absurd, start with the rule."},
@@ -605,7 +605,7 @@
     "ci-made-share": {
       "kind": "read",
       "title": {"en": "The hit that made nothing", "it": "Campione d’incassi, zero guadagni", "de": "Der Hit ohne Gewinn", "es": "El taquillazo que no ganó nada", "fr": "Le succès qui n’a rien rapporté", "ja": "大ヒットなのに利益ゼロ", "ko": "흥행했는데 이익은 0원", "nl": "De hit die niets opleverde", "pl": "Hit, który nic nie zarobił", "pt": "O êxito que não deu lucro", "ru": "Хит, который ничего не принёс", "tr": "Kâr etmeyen gişe filmi", "zh": "大卖却一分没赚的电影"},
-      "ask": "Who gets paid when a film is a hit?",
+      "ask": {"en": "Who gets paid when a film is a hit?", "it": "Chi ci guadagna quando un film è un successo?", "de": "Wer verdient, wenn ein Film ein Hit wird?", "es": "¿Quién cobra cuando una película triunfa?", "fr": "Qui est payé quand un film cartonne ?", "ja": "映画が当たると、誰に金が入る？", "ko": "영화가 대박 나면 누가 돈을 벌까?", "nl": "Wie krijgt betaald als een film een hit is?", "pl": "Kto zarabia, gdy film jest hitem?", "pt": "Quem ganha quando um filme é um êxito?", "ru": "Кто зарабатывает, когда фильм становится хитом?", "tr": "Bir film tutunca parayı kim alır?", "zh": "电影大卖时，钱进了谁的口袋？"},
       "cards": ["cinema-budgets-7", "cinema-sequels-2", "cinema-budgets-2", "cinema-budgets-3"],
       "pages": [
         {"title": "Profit is what the contract says it is", "text": "A film can fill cinemas for months and show no profit on paper. People who know the trade ask for something else: the sequels, the toys, or a fee that is paid whatever happens."},
@@ -624,7 +624,7 @@
     "mu-works-sticks": {
       "kind": "read",
       "title": {"en": "Why it sticks", "it": "Perché ti resta in testa", "de": "Warum es hängen bleibt", "es": "Por qué se te pega", "fr": "Pourquoi ça reste en tête", "ja": "なぜ頭から離れない？", "ko": "왜 머릿속에 맴돌까?", "nl": "Waarom het blijft hangen", "pl": "Dlaczego wpada w ucho", "pt": "Porque é que fica no ouvido", "ru": "Почему песня прилипает", "tr": "Neden aklına takılıyor?", "zh": "为什么它总在脑子里转？"},
-      "ask": "Why is it always that song?",
+      "ask": {"en": "Why is it always that song?", "it": "Perché è sempre quella canzone?", "de": "Warum ist es immer dieses eine Lied?", "es": "¿Por qué siempre es esa canción?", "fr": "Pourquoi est-ce toujours cette chanson ?", "ja": "なぜいつも、あの曲なの？", "ko": "왜 늘 그 노래일까?", "nl": "Waarom is het altijd dat ene liedje?", "pl": "Dlaczego to zawsze ta piosenka?", "pt": "Porque é sempre aquela canção?", "ru": "Почему всегда именно эта песня?", "tr": "Neden hep o şarkı?", "zh": "为什么总是那首歌？"},
       "cards": ["music-hooks-5", "music-earworms-3", "music-earworms-2", "music-earworms-1", "music-hooks-7"],
       "pages": [
         {"title": "You half know it already", "text": "A tune that sticks is mostly made of things you have heard before, with one thing in it that you haven’t. The old part lets it in. The odd part keeps it there."},
@@ -643,7 +643,7 @@
     "ar-look-clues": {
       "kind": "read",
       "title": {"en": "Clues in plain sight", "it": "Indizi sotto gli occhi", "de": "Spuren direkt vor deinen Augen", "es": "Pistas a la vista", "fr": "Des indices sous tes yeux", "ja": "目の前にある手がかり", "ko": "눈앞에 있는 단서", "nl": "Aanwijzingen recht voor je neus", "pl": "Tropy na widoku", "pt": "Pistas à vista de todos", "ru": "Улики на самом виду", "tr": "Göz önündeki ipuçları", "zh": "就在眼前的线索"},
-      "ask": "Why does a marble hero lean on a tree stump?",
+      "ask": {"en": "Why does a marble hero lean on a tree stump?", "it": "Perché un eroe di marmo si appoggia a un tronco?", "de": "Warum lehnt ein Marmorheld an einem Baumstumpf?", "es": "¿Por qué un héroe de mármol se apoya en un tronco?", "fr": "Pourquoi un héros de marbre s’appuie-t-il sur une souche ?", "ja": "大理石の英雄は、なぜ切り株に寄りかかる？", "ko": "대리석 영웅은 왜 나무 그루터기에 기댈까?", "nl": "Waarom leunt een marmeren held op een boomstronk?", "pl": "Dlaczego marmurowy bohater opiera się o pień?", "pt": "Porque é que um herói de mármore se apoia num tronco?", "ru": "Почему мраморный герой опирается на пень?", "tr": "Mermer bir kahraman neden bir kütüğe yaslanır?", "zh": "大理石英雄为什么要靠着树桩？"},
       "cards": ["art-marble-1", "art-lost-colour-10", "art-symbols-3", "art-public-statues-1", "art-abstraction-5", "art-museums-2", "art-seeing-for-yourself-3"],
       "pages": [
         {"title": "The stump by his leg", "text": "That hero is a copy. The Greek original was bronze, and bronze can stand on slim ankles. Marble cracks there. So the Roman who copied him gave him a tree to lean on."},
@@ -662,7 +662,7 @@
     "cu-art-quick-fix": {
       "kind": "read",
       "title": {"en": "First a problem, then a style", "it": "Prima un problema, poi uno stile", "de": "Erst ein Problem, dann ein Stil", "es": "Del problema nace el estilo", "fr": "D’abord un problème, puis un style", "ja": "最初は苦肉の策だった", "ko": "처음엔 궁여지책이었다", "nl": "Eerst een probleem, dan een stijl", "pl": "Najpierw problem, potem styl", "pt": "Do problema nasce o estilo", "ru": "Сначала проблема, потом стиль", "tr": "Önce sorun, sonra tarz", "zh": "风格都是逼出来的"},
-      "ask": "Why do so many films look orange and blue?",
+      "ask": {"en": "Why do so many films look orange and blue?", "it": "Perché tanti film sono arancioni e blu?", "de": "Warum sehen so viele Filme orange und blau aus?", "es": "¿Por qué tantas películas se ven naranjas y azules?", "fr": "Pourquoi tant de films sont-ils orange et bleu ?", "ja": "なぜ多くの映画は、オレンジと青なの？", "ko": "왜 그렇게 많은 영화가 주황과 파랑일까?", "nl": "Waarom zijn zoveel films oranje en blauw?", "pl": "Dlaczego tyle filmów jest pomarańczowo-niebieskich?", "pt": "Porque é que tantos filmes são laranja e azuis?", "ru": "Почему столько фильмов оранжево-синие?", "tr": "Neden bu kadar çok film turuncu ve mavi?", "zh": "为什么那么多电影都是橙色配蓝色？"},
       "cards": ["cinema-new-wave-4", "music-jazz-7", "cinema-silence-3", "art-perspective-5", "pop_culture-3"],
       "pages": [
         {"title": "The film was too long", "text": "Godard’s first cut of Breathless was far too long for his producer. He didn’t want to lose whole scenes, so he snipped bits out of the middle of shots. That is why the street jumps behind Jean Seberg’s head."},
@@ -681,7 +681,7 @@
     "catch-on-label": {
       "kind": "read",
       "title": {"en": "You taste the label", "it": "Assaggi l’etichetta", "de": "Du schmeckst das Etikett", "es": "Saboreas la etiqueta", "fr": "Tu goûtes l’étiquette", "ja": "ラベルを味わっている", "ko": "맛보는 건 라벨", "nl": "Je proeft het etiket", "pl": "Czujesz smak etykiety", "pt": "Provas o rótulo", "ru": "Ты пробуешь этикетку", "tr": "Etiketin tadını alıyorsun", "zh": "你尝的是标签"},
-      "ask": "Would you like it as much without the name on it?",
+      "ask": {"en": "Would you like it as much without the name on it?", "it": "Ti piacerebbe così tanto anche senza la firma sopra?", "de": "Würde es dir ohne den Namen darauf genauso gefallen?", "es": "¿Te gustaría igual sin el nombre encima?", "fr": "L’aimerais-tu autant sans le nom dessus ?", "ja": "名前がついていなくても、同じくらい好き？", "ko": "이름이 안 붙어 있어도 똑같이 좋을까?", "nl": "Zou je het net zo mooi vinden zonder de naam erop?", "pl": "Czy bez nazwy podobałoby ci się tak samo?", "pt": "Gostarias tanto dele sem o nome lá?", "ru": "Нравилось бы так же без имени на нём?", "tr": "Üstünde adı olmasa yine bu kadar sever miydin?", "zh": "去掉上面的名字，你还会这么喜欢吗？"},
       "cards": ["pop_culture-why-brands-sell-feelings-4", "music-classical-2", "art-motives-2", "art-experts-fooled-2", "art-motives-7"],
       "pages": [
         {"title": "Coke, with its name on", "text": "With the labels off, Coke and Pepsi draw. In a 2004 study, naming Coke won it more votes, and parts of the brain that deal with memory and feeling lit up. Naming Pepsi did nothing of the kind."},
@@ -700,7 +700,7 @@
     "ph-through-doubt": {
       "kind": "read",
       "title": {"en": "How to doubt and stay sane", "it": "Dubitare senza impazzire", "de": "Zweifeln, ohne durchzudrehen", "es": "Dudar sin perder la cabeza", "fr": "Douter sans perdre la tête", "ja": "ほどよく疑うコツ", "ko": "제정신으로 의심하는 법", "nl": "Twijfelen zonder gek te worden", "pl": "Jak wątpić i nie zwariować", "pt": "Duvidar sem enlouquecer", "ru": "Как сомневаться и не сойти с ума", "tr": "Delirmeden şüphe etmek", "zh": "怀疑，但别把自己逼疯"},
-      "ask": "What cures a bad case of doubt?",
+      "ask": {"en": "What cures a bad case of doubt?", "it": "Cosa cura un dubbio che non passa?", "de": "Was hilft gegen hartnäckigen Zweifel?", "es": "¿Qué cura una duda de las malas?", "fr": "Qu’est-ce qui guérit un doute tenace ?", "ja": "しつこい疑いには、何が効く？", "ko": "지독한 의심은 무엇으로 나을까?", "nl": "Wat helpt tegen hardnekkige twijfel?", "pl": "Co leczy uporczywe zwątpienie?", "pt": "O que cura uma dúvida das más?", "ru": "Чем лечится навязчивое сомнение?", "tr": "İnatçı bir şüphenin ilacı nedir?", "zh": "怎么治好一场大大的怀疑？"},
       "cards": ["philosophy-doubt-3", "philosophy-doubt-2", "philosophy-doubt-1", "psychology-updating-beliefs-2", "philosophy-science-10"],
       "pages": [
         {"title": "Empty the whole basket", "text": "If some of the apples are rotten and the rot may spread, tip them all out, look at each one, and put back the sound ones. Descartes said that whatever you have believed since childhood needs the same treatment."},

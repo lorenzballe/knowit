@@ -242,10 +242,11 @@ class ThreadCard extends StatelessWidget {
     final EdgeInsetsDirectional under = EdgeInsetsDirectional.only(
       start: disc ? kThreadWords : 0,
     );
-    final Widget kind = Text(
+    final Widget kind = FitText(
       kicker,
       maxLines: 1,
-      overflow: TextOverflow.ellipsis,
+      minSize: 12.5,
+      ellipsis: true,
       style: AppText.body(
         size: 15,
         weight: FontWeight.w600,
