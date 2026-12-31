@@ -141,7 +141,8 @@ function photosOf(set: unknown): SubjectPictures {
       titles.length <= 8 &&
       titles.every((t) => typeof t === 'string' && t.trim() !== '' && t.length <= 120),
   );
-  return { ...SUBJECT_PICTURES, ...Object.fromEntries(good) };
+  const trimmed = good.map(([topic, titles]) => [topic, (titles as string[]).map((title) => title.trim())]);
+  return { ...SUBJECT_PICTURES, ...Object.fromEntries(trimmed) };
 }
 
 /** The knobs as one document sets them. */

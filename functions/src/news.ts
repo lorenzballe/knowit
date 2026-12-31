@@ -36,7 +36,7 @@ import type Anthropic from '@anthropic-ai/sdk';
 
 import { BudgetSpent, costOf, withinBudget, worstCost, type Ledger, type Usage } from './budget.js';
 import { cutOut, type Fault, fitted, LENGTHS, placesOf, words } from './newsMend.js';
-import { fetchWiki, findPicture, type NewsPicture } from './newsPicture.js';
+import { fetchWiki, findPictures, type NewsPicture } from './newsPicture.js';
 
 /** The model for every step. */
 export const NEWS_MODEL = 'claude-haiku-5-5';
@@ -1241,11 +1241,12 @@ export async function makePaper(
   // (newsPicture.ts), and none twice in a paper: two stories side by side
   // under one picture look like one. A story without stands on its field.
   const shown = new Set(had.map((c) => c.scene.picture?.url));
+  const pictures = await findPictures(wiki, [...titles.values()].flat());
   for (const card of cards) {
     const named = titles.get(card.id) ?? [];
     let note = named.length ? `no free picture of ${named.join(', ')}` : 'no picture named';
     for (const title of named) {
-      const picture = await findPicture(wiki, title);
+      const picture = pictures.get(title);
       if (!picture || shown.has(picture.url)) continue;
       card.scene.picture = picture;
       shown.add(picture.url);

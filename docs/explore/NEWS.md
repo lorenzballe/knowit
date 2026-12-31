@@ -48,12 +48,16 @@ The flow prototyped in `tool/news_flow_shots.dart`
   article opens on its flag), the last of them always the plain thing the
   story is about ("Snow", for a storm that stops the trains), and the first
   whose lead photograph may be shown is the story's. None stands on two
-  stories of a paper. A story with none takes one of its subject's, another
-  than its neighbours' while there is one, from a table the remote document
-  can change (`news.photos`). Now that the photograph is seen, that table was
-  gone through one by one: a storm in America had stood under the Amazon.
-  Wikipedia, asked for a whole paper at once, says to wait: the morning
-  waits, a minute and a half in all; a phone never does.
+  stories of a paper. All a paper names is asked for together, in two
+  questions: asked one by one, Wikipedia turned us away after a few stories.
+  It is waited for when it says so, a minute and a half in all; a phone
+  never waits. A story with none takes one of its subject's, another than
+  its neighbours' while there is one, from a table the remote document can
+  change (`news.photos`). Now that the photograph is seen, that table was
+  gone through one by one (a storm in America had stood under the Amazon),
+  and its photographs are kept as they were that day in
+  `functions/src/newsPhotos.ts`, written by `tool/news/photos.mjs`: nothing
+  is asked for them, and an article edited since changes nothing.
 
 Not built from the proposal below: the map, the region bar of outlets.
 

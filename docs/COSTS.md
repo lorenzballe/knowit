@@ -254,7 +254,7 @@ their defaults and ranges in `tool/remote/parts/server_knobs.json` and
 | `books.trialPartsPerDay` | 24 | one account on a trial |
 | `books.plusPartsPerDay` | 60 | one account on Astute+ |
 | `news.least` | 5 | stories in the morning's paper under which the next hours' runs add to it, three runs a day in all; 1, only a paper with none is tried again |
-| `news.photos` | the table in newsPicture.ts | the photographs of the news by subject, for a story without one of its own; they cost nothing, Wikipedia is asked |
+| `news.photos` | the table in newsPicture.ts | the photographs of the news by subject, for a story without one of its own; they cost nothing: the table's are kept, others Wikipedia is asked for |
 | `voice.monthChars` | 350000 | the news' and the courses' month read aloud (voice.ts) |
 | `voice.freePerDay` | 5 | clips of the news and the courses for one account on the free plan, or one the server cannot tell |
 | `voice.trialPerDay` | 30 | the same on a trial |
