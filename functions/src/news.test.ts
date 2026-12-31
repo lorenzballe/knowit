@@ -571,24 +571,25 @@ test('a fault still there on the second try is cut out where it stands, and what
 });
 
 test('a photograph is the first of those the story names that the paper may show, and none stands on two stories', async () => {
-  const asked: string[] = [];
+  const asked: string[][] = [];
+  const leads: Record<string, string> = { Cuba: 'Flag.svg', Havana: 'Havana.jpg', 'José Martí': 'Havana.jpg', Malecón: 'Malecon.jpg' };
   const wiki: FetchText = async (url) => {
-    const title = decodeURIComponent(url.split('titles=')[1]);
-    asked.push(title);
-    if (url.includes('en.wikipedia.org')) {
-      const name = { Cuba: 'Flag.svg', Havana: 'Havana.jpg', 'José Martí': 'Havana.jpg', Malecón: 'Malecon.jpg' }[title];
-      return JSON.stringify({ query: { pages: { 1: name ? { pageimage: name } : {} } } });
-    }
-    const file = title.replace('File:', '');
-    const info = {
-      mime: 'image/jpeg',
-      width: 3000,
-      height: 2000,
-      thumburl: `https://upload.wikimedia.org/${file}`,
-      descriptionurl: `https://commons.wikimedia.org/wiki/File:${file}`,
-      extmetadata: { LicenseShortName: { value: 'CC BY 4.0' }, Artist: { value: 'Jane' } },
-    };
-    return JSON.stringify({ query: { pages: { 2: { imageinfo: [info] } } } });
+    const titles = decodeURIComponent(url.split('titles=')[1]).split('|');
+    asked.push(titles);
+    const pages = titles.map((title) => {
+      if (url.includes('en.wikipedia.org')) return { title, pageimage: leads[title] };
+      const file = title.replace('File:', '');
+      const info = {
+        mime: 'image/jpeg',
+        width: 3000,
+        height: 2000,
+        thumburl: `https://upload.wikimedia.org/${file}`,
+        descriptionurl: `https://commons.wikimedia.org/wiki/File:${file}`,
+        extmetadata: { LicenseShortName: { value: 'CC BY 4.0' }, Artist: { value: 'Jane' } },
+      };
+      return { title, imageinfo: [info] };
+    });
+    return JSON.stringify({ query: { pages: Object.fromEntries(Object.entries(pages)) } });
   };
   // Two stories: one names a country, whose article opens on its flag.
   const named = [['Cuba', 'Havana'], ['José Martí', 'Malecón']];
@@ -610,7 +611,8 @@ test('a photograph is the first of those the story names that the paper may show
     paper.cards.map((c) => c.scene.picture?.url),
     ['https://upload.wikimedia.org/Havana.jpg', 'https://upload.wikimedia.org/Malecon.jpg'],
   );
-  assert.ok(asked.includes('Cuba'));
+  // All asked for in two questions, whatever the stories name.
+  assert.deepEqual(asked.map((q) => q.length), [4, 2]);
   // A paper before the list named one, as a word.
   assert.deepEqual(picturedOf('{"pictured":"Havana"}'), ['Havana']);
   assert.deepEqual(picturedOf('{"pictured":["A","B","C","D"]}'), ['A', 'B', 'C']);

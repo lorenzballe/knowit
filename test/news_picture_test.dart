@@ -87,14 +87,18 @@ Future<ImageProvider> _white() async {
   return MemoryImage(png!.buffer.asUint8List());
 }
 
-Widget _app(Widget home, {double text = 1}) => MaterialApp(
+Widget _app(
+  Widget home, {
+  double text = 1,
+  Brightness brightness = Brightness.dark,
+}) => MaterialApp(
   builder: (context, child) => MediaQuery(
     data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(text)),
     child: child!,
   ),
   localizationsDelegates: AppLocalizations.localizationsDelegates,
   supportedLocales: AppLocalizations.supportedLocales,
-  theme: buildAstutoTheme(Brightness.dark),
+  theme: buildAstutoTheme(brightness),
   home: home,
 );
 
@@ -198,6 +202,16 @@ void main() {
             )
             .first,
       );
+      // The picture has the upper part of the card, and the words begin
+      // before it ends: no band of nothing between them.
+      final Rect picture = tester.getRect(find.byType(Image));
+      expect(picture.top, card.top);
+      expect(picture.width, card.width);
+      expect(
+        picture.height,
+        closeTo(card.height * NewsField.kTall.value / 100, 0.5),
+      );
+      expect(picture.bottom, greaterThan(words.top));
       final double clear = words.top - NewsField.kFade.value;
       if (clear - card.top > 110) {
         expect(
@@ -295,6 +309,96 @@ void main() {
 
     expect(await onPage(true) - await onPage(false), NewsField.kLift.value);
   });
+
+  testWidgets('the paper can say which part of a photograph is kept, on the '
+      'card and on the page', (tester) async {
+    await photograph(tester);
+    for (final (Object? at, double card, double page) in [
+      (null, -1.0, NewsStoryPicture.kAt.value / 50 - 1),
+      (45, -0.1, -0.1),
+      (100, 1.0, 1.0),
+      (140, -1.0, NewsStoryPicture.kAt.value / 50 - 1),
+      ('low', -1.0, NewsStoryPicture.kAt.value / 50 - 1),
+    ]) {
+      // ignore: invalid_use_of_visible_for_testing_member
+      NewsPaper.reset();
+      final Map<String, Object?> told = _story('meta');
+      final Map<String, Object?> scene = told['scene']! as Map<String, Object?>;
+      scene['picture'] = <String, Object?>{
+        ...(scene['picture']! as Map<String, Object?>),
+        'at': at,
+      };
+      final Pill story = paper([told]).single;
+      Future<double> kept(Widget what) async {
+        await tester.pumpWidget(_app(const SizedBox()));
+        await tester.pumpWidget(_app(Material(child: Center(child: what))));
+        await tester.pumpAndSettle();
+        final Image shot = tester.widget(find.byType(Image));
+        return (shot.alignment as Alignment).y;
+      }
+
+      expect(
+        await kept(
+          SizedBox(
+            width: 330,
+            height: 354,
+            child: NewsRowCard(pill: story, read: false, onTap: () {}),
+          ),
+        ),
+        closeTo(card, 0.001),
+        reason: 'the card, at $at',
+      );
+      expect(
+        await kept(NewsStoryPicture(pill: story)),
+        closeTo(page, 0.001),
+        reason: 'the page, at $at',
+      );
+    }
+  });
+
+  for (final Brightness paperOrNight in Brightness.values) {
+    testWidgets('the world has no colour of its own: its dot is the ink of its '
+        'name, on a photograph and off it, ${paperOrNight.name}', (
+      tester,
+    ) async {
+      await photograph(tester);
+      for (final bool pictured in const [true, false]) {
+        // ignore: invalid_use_of_visible_for_testing_member
+        NewsPaper.reset();
+        final Pill story = paper([
+          {..._story('cuba', pictured: pictured), 'topic': NewsPaper.worldDesk},
+        ]).single;
+        await tester.pumpWidget(_app(const SizedBox()));
+        await tester.pumpWidget(
+          _app(
+            Center(
+              child: SizedBox(
+                width: 330,
+                height: 354,
+                child: NewsRowCard(pill: story, read: false, onTap: () {}),
+              ),
+            ),
+            brightness: paperOrNight,
+          ),
+        );
+        await tester.pumpAndSettle();
+        final Finder tag = find.byType(NewsDeskTag);
+        final Container dot = tester.widget(
+          find.descendant(of: tag, matching: find.byType(Container)),
+        );
+        final Text name = tester.widget(
+          find.descendant(of: tag, matching: find.byType(Text)),
+        );
+        expect((dot.decoration! as BoxDecoration).color, name.style!.color);
+        expect(
+          name.style!.color!.computeLuminance(),
+          pictured || paperOrNight == Brightness.dark
+              ? greaterThan(0.8)
+              : lessThan(0.1),
+        );
+      }
+    });
+  }
 
   testWidgets("the story's page keeps the head of a tall photograph and its "
       'title whole, no word of it alone; a fall wears a minus', (tester) async {

@@ -486,6 +486,7 @@ final List<Object> _declared = [
   NewsField.kTint,
   NewsField.kFade,
   NewsField.kTop,
+  NewsField.kTall,
   NewsStoryPicture.kHeight,
   NewsStoryPicture.kAt,
   kDailyHeight,

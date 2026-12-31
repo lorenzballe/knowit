@@ -1,53 +1,73 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { findPicture, licenceAllowed, plainCredit, standIns, subjectPicture, SUBJECT_PICTURES, wikiReader } from './newsPicture.js';
+import { LOOKED_AT } from './newsPhotos.js';
+import { findPictures, licenceAllowed, makerOf, plainCredit, standIns, SUBJECT_PICTURES, wikiReader } from './newsPicture.js';
 
-const wiki = (name: string | null) =>
-  JSON.stringify({ query: { pages: { '1': name ? { pageimage: name } : {} } } });
+/** What Commons says of [file], with [over] and [meta] in place of its own. */
+const about = (file: string, over: Record<string, unknown> = {}, meta: Record<string, unknown> = {}) => ({
+  mime: 'image/jpeg',
+  width: 3000,
+  height: 2000,
+  thumburl: `https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/${file}/1200px-${file}`,
+  descriptionurl: `https://commons.wikimedia.org/wiki/File:${file}`,
+  extmetadata: {
+    LicenseShortName: { value: 'CC BY-SA 4.0' },
+    Artist: { value: '<a href="//commons.wikimedia.org/wiki/User:J">Jane &amp; Co</a>' },
+    ...meta,
+  },
+  ...over,
+});
 
-const commons = (over: Record<string, unknown> = {}, meta: Record<string, unknown> = {}) =>
-  JSON.stringify({
-    query: {
-      pages: {
-        '2': {
-          imageinfo: [
-            {
-              mime: 'image/jpeg',
-              width: 3000,
-              height: 2000,
-              thumburl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/X.jpg/1200px-X.jpg',
-              descriptionurl: 'https://commons.wikimedia.org/wiki/File:X.jpg',
-              extmetadata: {
-                LicenseShortName: { value: 'CC BY-SA 4.0' },
-                Artist: { value: '<a href="//commons.wikimedia.org/wiki/User:J">Jane &amp; Co</a>' },
-                ...meta,
-              },
-              ...over,
-            },
-          ],
-        },
-      },
-    },
-  });
+/** A Wikipedia in small: each article is led by the file [leads] says, each
+ * file is as [files] says; every question is kept in [asked]. */
+const wikipedia =
+  (
+    leads: (title: string) => string | null = (title) => `${title.replace(/\W+/g, '_')}.jpg`,
+    files: (file: string) => Record<string, unknown> = about,
+    asked: URL[] = [],
+  ) =>
+  async (url: string): Promise<string> => {
+    const u = new URL(url);
+    asked.push(u);
+    const pages = (u.searchParams.get('titles') ?? '').split('|').map((title, i) => [
+      i,
+      u.hostname === 'en.wikipedia.org'
+        ? { title, pageimage: leads(title) ?? undefined }
+        : { title, imageinfo: [files(title.replace(/^File:/, ''))] },
+    ]);
+    return JSON.stringify({ query: { pages: Object.fromEntries(pages) } });
+  };
 
-const get = (w: string | null, c: string | null) => async (url: string) =>
-  url.includes('en.wikipedia.org') ? w : c;
+const picture = async (get: (url: string) => Promise<string | null>, title: string) =>
+  (await findPictures(get, [title])).get(title) ?? null;
 
 test('licences: free to show and crop, never non-commercial or no-derivatives', () => {
-  for (const ok of ['CC BY 4.0', 'CC BY-SA 3.0', 'CC0', 'Public domain', 'Attribution']) assert.ok(licenceAllowed(ok), ok);
+  for (const ok of ['CC BY 4.0', 'CC BY-SA 3.0', 'CC0', 'Public domain', 'Attribution', 'Copyrighted free use']) assert.ok(licenceAllowed(ok), ok);
   for (const no of ['CC BY-NC 4.0', 'CC BY-ND 2.0', 'CC BY-NC-SA 4.0', 'Fair use', '', 'Copyrighted']) {
     assert.ok(!licenceAllowed(no), no);
   }
 });
 
-test('a credit is plain words', () => {
+test('a credit is plain words, said once, with no address', () => {
   assert.equal(plainCredit('<a href="x">Jane &amp; Co</a>'), 'Jane & Co');
+  assert.equal(plainCredit('Unknown author<span style="display: none;">Unknown author</span>'), 'Unknown author');
+  assert.equal(plainCredit('Richard Ling &lt;wikipedia@example.com&gt;'), 'Richard Ling');
+  assert.equal(plainCredit('Photograph by Mike Peel ( <a href="x">www.example.net</a> ).'), 'Photograph by Mike Peel (www.example.net).');
+});
+
+test("a credit is its maker's name, not what the maker has to say", () => {
+  assert.equal(
+    makerOf('This photo was taken by Roman Bonnefoy (Romanceor [parlons-en]) . Feel free to use it, and tell me where.'),
+    'Roman Bonnefoy (Romanceor [parlons-en])',
+  );
+  assert.equal(makerOf('St. James Photo Co.'), 'St. James Photo Co.');
+  assert.equal(makerOf('ESO/G. Hüdepohl (atacamaphoto.com)'), 'ESO/G. Hüdepohl (atacamaphoto.com)');
+  assert.ok(makerOf('x'.repeat(200)).length <= 80);
 });
 
 test('a free photograph with its maker is kept, with its page', async () => {
-  const p = await findPicture(get(wiki('X.jpg'), commons()), 'European Central Bank');
-  assert.deepEqual(p, {
+  assert.deepEqual(await picture(wikipedia(() => 'X.jpg'), 'European Central Bank'), {
     url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/X.jpg/1200px-X.jpg',
     credit: 'Jane & Co',
     licence: 'CC BY-SA 4.0',
@@ -56,55 +76,87 @@ test('a free photograph with its maker is kept, with its page', async () => {
 });
 
 test('no picture when in doubt', async () => {
-  assert.equal(await findPicture(get(wiki('X.jpg'), commons()), ''), null);
-  assert.equal(await findPicture(get(wiki(null), commons()), 'T'), null);
-  assert.equal(await findPicture(get(wiki('Logo.svg'), commons()), 'T'), null);
-  assert.equal(await findPicture(get(wiki('X.jpg'), null), 'T'), null);
-  assert.equal(await findPicture(get(wiki('X.jpg'), 'not json'), 'T'), null);
-  assert.equal(await findPicture(get(wiki('X.jpg'), commons({ width: 400 })), 'T'), null);
-  assert.equal(await findPicture(get(wiki('X.jpg'), commons({}, { Artist: { value: '' } })), 'T'), null);
+  const one = (over: Record<string, unknown> = {}, meta: Record<string, unknown> = {}) =>
+    picture(wikipedia(() => 'X.jpg', (file) => about(file, over, meta)), 'T');
+  assert.ok(await one());
+  assert.equal(await picture(wikipedia(), ''), null);
+  assert.equal(await picture(wikipedia(), 'Two|titles'), null);
+  assert.equal(await picture(wikipedia(() => null), 'T'), null);
+  assert.equal(await picture(wikipedia(() => 'Logo.svg'), 'T'), null);
+  assert.equal(await one({ width: 400 }), null);
+  assert.equal(await one({ mime: 'image/png' }), null);
+  assert.equal(await one({}, { Artist: { value: '' } }), null);
+  assert.equal(await one({}, { LicenseShortName: { value: 'CC BY-NC 2.0' } }), null);
+  assert.equal(await one({ thumburl: 'https://evil.test/x.jpg' }), null);
+  for (const answer of [null, 'not json', '{}', '{"query":{"pages":null}}']) {
+    assert.equal(await picture(async () => answer, 'T'), null);
+    const half = wikipedia(() => 'X.jpg');
+    assert.equal(await picture(async (url) => (url.includes('en.wikipedia.org') ? half(url) : answer), 'T'), null);
+  }
   assert.equal(
-    await findPicture(get(wiki('X.jpg'), commons({}, { LicenseShortName: { value: 'CC BY-NC 2.0' } })), 'T'),
-    null,
-  );
-  assert.equal(await findPicture(get(wiki('X.jpg'), commons({ thumburl: 'https://evil.test/x.jpg' })), 'T'), null);
-  assert.equal(
-    await findPicture(async () => {
+    await picture(async () => {
       throw new Error('down');
     }, 'T'),
     null,
   );
 });
 
-test('a subject has a picture of its own, and an unknown one the world\'s', async () => {
-  const p = await subjectPicture(get(wiki('X.jpg'), commons()), 'economics');
-  assert.ok(p && p.credit && p.licence);
-  assert.ok(await subjectPicture(get(wiki('X.jpg'), commons()), 'no-such-subject'));
-  for (const titles of Object.values(SUBJECT_PICTURES)) assert.ok(titles.length >= 2);
+test("a paper's photographs are asked for together, each found by the title it was asked by", async () => {
+  const asked: URL[] = [];
+  const titles = Array.from({ length: 24 }, (_, i) => `Story ${i}`);
+  const found = await findPictures(wikipedia(undefined, undefined, asked), [...titles, 'Story 3']);
+  assert.deepEqual([...found.keys()], titles);
+  assert.match(found.get('Story 7')!.url, /Story_7\.jpg$/);
+  assert.equal(asked.length, 2, 'one question to Wikipedia, one to Commons');
+  // No question names more than Wikipedia answers.
+  const many = await findPictures(wikipedia(undefined, undefined, asked), Array.from({ length: 60 }, (_, i) => `Of many ${i}`));
+  assert.equal(many.size, 60);
+  for (const u of asked) assert.ok(u.searchParams.get('titles')!.split('|').length <= 50);
 });
 
-test("two stories of one subject stand under two pictures, while it has them", async () => {
-  // Each article leads with a photograph of its own.
-  const asked: string[] = [];
-  const own = async (url: string): Promise<string> => {
-    const u = new URL(url);
-    if (u.hostname === 'en.wikipedia.org') {
-      const name = `${(u.searchParams.get('titles') ?? '').replace(/\W+/g, '_')}.jpg`;
-      asked.push(name);
-      return wiki(name);
-    }
-    const file = (u.searchParams.get('titles') ?? '').replace(/^File:/, '');
-    return commons({ thumburl: `https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/${file}/1200px-${file}` });
-  };
-  const shown = new Set<string>();
-  for (let i = 0; i < SUBJECT_PICTURES.space.length; i++) {
-    const p = await subjectPicture(own, 'space', shown);
-    assert.ok(p && !shown.has(p.url), `the picture of story ${i + 1} is on another story`);
-    shown.add(p.url);
+test('a name Wikipedia puts right still finds its photograph', async () => {
+  const get = async (url: string): Promise<string> =>
+    JSON.stringify({
+      query: url.includes('en.wikipedia.org')
+        ? {
+            normalized: [{ from: 'the louvre', to: 'The louvre' }],
+            redirects: [{ from: 'The louvre', to: 'Louvre' }],
+            pages: { 1: { title: 'Louvre', pageimage: 'Louvre_at_night.jpg' }, '-1': { title: 'No such thing', missing: '' } },
+          }
+        : {
+            normalized: [{ from: 'File:Louvre_at_night.jpg', to: 'File:Louvre at night.jpg' }],
+            pages: { 2: { title: 'File:Louvre at night.jpg', imageinfo: [about('Louvre_at_night.jpg')] } },
+          },
+    });
+  const found = await findPictures(get, ['the louvre', 'No such thing']);
+  assert.deepEqual([...found.keys()], ['the louvre']);
+});
+
+test('the photographs a subject falls back on are kept here, each one the paper may show', () => {
+  for (const titles of Object.values(SUBJECT_PICTURES)) assert.ok(titles.length >= 2);
+  const named = [...new Set(Object.values(SUBJECT_PICTURES).flat())].sort();
+  assert.deepEqual(Object.keys(LOOKED_AT).sort(), named, 'node tool/news/photos.mjs writes them');
+  for (const [title, p] of Object.entries(LOOKED_AT)) {
+    assert.match(p.url, /^https:\/\/[a-z]+\.wikimedia\.org\/.+\.jpe?g/i, title);
+    assert.ok(p.page.startsWith('https://commons.wikimedia.org/wiki/File:'), title);
+    assert.ok(licenceAllowed(p.licence) && p.credit === plainCredit(p.credit) && p.credit, title);
   }
-  const asks = asked.length;
-  assert.ok(shown.has((await subjectPicture(own, 'space', shown))?.url ?? ''), 'all shown: one of them again');
-  assert.equal(asked.length, asks, 'a picture found is not looked for again');
+});
+
+test("a story without a photograph stands under one of its subject's, and not its neighbours', with nothing asked", async () => {
+  const never = async (): Promise<string | null> => assert.fail('what is known is not asked for');
+  type Told = { topic: string; scene: { picture?: { url: string } } };
+  const told = (topic: string, n: number): Told[] => Array.from({ length: n }, () => ({ topic, scene: {} }));
+  for (const [topic, titles] of Object.entries(SUBJECT_PICTURES)) {
+    const cards = told(topic, titles.length + 1);
+    await standIns(never, cards);
+    const urls = cards.map((c) => c.scene.picture!.url);
+    assert.deepEqual(urls.slice(0, -1), titles.map((t) => LOOKED_AT[t].url));
+    assert.equal(urls.at(-1), urls[0], 'all taken: the first again');
+  }
+  const stray = told('no-such-subject', 1);
+  await standIns(never, stray);
+  assert.equal(stray[0].scene.picture!.url, LOOKED_AT[SUBJECT_PICTURES.world[0]].url);
 });
 
 test('Wikipedia asked too fast is waited for as it says, while there is patience for it, and never by a phone', async () => {
@@ -133,26 +185,41 @@ test('Wikipedia asked too fast is waited for as it says, while there is patience
   const gone = (async () => new Response('', { status: 404 })) as typeof fetch;
   assert.equal(await wikiReader(60_000, gone, rest)('u'), null);
   assert.deepEqual(waits, []);
+  // No answer at all is asked for again, and the time it was listened for is
+  // patience spent: it ends, however long the silence.
+  let calls = 0;
+  const silent = (times: number) =>
+    (async () => {
+      if (calls++ < times) throw new Error('timeout');
+      return new Response('{"ok":1}');
+    }) as typeof fetch;
+  assert.equal(await wikiReader(60_000, silent(1), rest)('u'), '{"ok":1}');
+  calls = 0;
+  assert.equal(await wikiReader(60_000, silent(99), rest)('u'), null);
+  assert.equal(calls, 5);
+  calls = 0;
+  assert.equal(await wikiReader(0, silent(99), rest)('u'), null);
+  assert.equal(calls, 1);
 });
 
-test("every story is given a photograph: its own is kept, the rest their subject's, as the document names them", async () => {
-  const own = async (url: string): Promise<string> => {
-    const u = new URL(url);
-    const of = u.searchParams.get('titles') ?? '';
-    if (u.hostname === 'en.wikipedia.org') return wiki(`${of.replace(/\W+/g, '_')}.jpg`);
-    const file = of.replace(/^File:/, '');
-    return commons({ thumburl: `https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/${file}/1200px-${file}` });
-  };
+test("a story's own photograph is kept, and the rest are the ones the document names, asked for once", async () => {
+  const asked: URL[] = [];
+  const get = wikipedia(undefined, undefined, asked);
   const mine = { url: 'https://upload.wikimedia.org/mine.jpg', credit: 'J', licence: 'CC0', page: 'https://commons.wikimedia.org/wiki/File:M.jpg' };
-  const cards = [
+  const paper = () => [
     { topic: 'nature', scene: { picture: mine } },
     { topic: 'nature', scene: {} as { picture?: typeof mine } },
     { topic: 'nature', scene: {} as { picture?: typeof mine } },
     null,
     { topic: 'nature' },
   ];
-  await standIns(own, cards, { ...SUBJECT_PICTURES, nature: ['Snowplow', 'Glacier'] });
+  const cards = paper();
+  const of = { ...SUBJECT_PICTURES, nature: ['Snowplow', 'Glacier'] };
+  await standIns(get, cards, of);
   assert.equal(cards[0]!.scene!.picture, mine);
   assert.match(cards[1]!.scene!.picture!.url, /Snowplow/);
   assert.match(cards[2]!.scene!.picture!.url, /Glacier/);
+  assert.equal(asked.length, 2);
+  await standIns(get, paper(), of);
+  assert.equal(asked.length, 2, 'a picture found is not looked for again');
 });

@@ -148,7 +148,12 @@ class NewsPicture {
 
   /// The picture's own page, where the licence is stated; or null.
   final Uri? page;
-  const NewsPicture(this.url, this.credit, this.licence, this.page);
+
+  /// Which part of it is kept where there is no room for all of it, in
+  /// hundredths from its top: 0 its head, 100 its foot. Null: the place it
+  /// is shown in decides.
+  final double? at;
+  const NewsPicture(this.url, this.credit, this.licence, this.page, {this.at});
 
   /// "Jane Doe · CC BY 4.0": the line under the picture.
   String get line => licence.isEmpty ? credit : '$credit · $licence';
@@ -157,19 +162,21 @@ class NewsPicture {
   /// nothing is shown.
   static NewsPicture? parse(Object? raw) {
     if (raw is! Map) return null;
-    final Object? at = raw['url'];
+    final Object? address = raw['url'];
     final Object? by = raw['credit'];
-    if (at is! String || by is! String || by.trim().isEmpty) return null;
-    final Uri? url = Uri.tryParse(at);
+    if (address is! String || by is! String || by.trim().isEmpty) return null;
+    final Uri? url = Uri.tryParse(address);
     if (url == null || !url.isScheme('https') || url.host.isEmpty) return null;
     final Object? lic = raw['licence'];
     final Object? pg = raw['page'];
     final Uri? page = pg is String ? Uri.tryParse(pg) : null;
+    final Object? at = raw['at'];
     return NewsPicture(
       url,
       by.trim(),
       lic is String ? lic.trim() : '',
       page != null && page.isScheme('https') ? page : null,
+      at: at is num && at >= 0 && at <= 100 ? at.toDouble() : null,
     );
   }
 }
