@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "756e9c32ec0e3925",
+ "hash": "c3c07f03fcd7b5fe",
  "app": {
   "gate": null,
   "flags": {
@@ -22646,7 +22646,7 @@ const String kEmbeddedRemote = r'''
      {
       "before": 2,
       "question": "669 managers put five things that drive people at work in order.",
-      "then": "How many put making progress first?",
+      "then": "How many put progress first?",
       "answers": [
        "About 350",
        "About 150",
@@ -24592,7 +24592,7 @@ const String kEmbeddedRemote = r'''
       "text": "David Hume argued himself into despair, and no argument got him out again. Dinner with friends did, and a game of backgammon. Three or four hours later his doubts looked so cold and strained that he couldn’t go back to them."
      },
      {
-      "title": "Volume knob, not light switch",
+      "title": "A volume knob, not a switch",
       "text": "In a four-year forecasting tournament the best moved their estimates often and by very little, whenever there was news. The ones who hardly ever moved, and then lurched, did worse."
      },
      {

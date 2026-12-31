@@ -400,6 +400,7 @@ class _Walk {
                 maxLines: 2,
                 minSize: size * 0.78,
                 balanced: true,
+                savesLine: kGivesForALine,
                 style: AppText.display(
                   size: size,
                   height: 1.08,

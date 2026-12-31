@@ -322,7 +322,7 @@
         {"title": "Tomorrow, ask what moved", "text": "Before you go home, ask one colleague what got a step further today. If the answer is “nothing”, ask what was in the way. Then see if you can shift that."}
       ],
       "asks": [
-        {"before": 2, "question": "669 managers put five things that drive people at work in order.", "then": "How many put making progress first?", "answers": ["About 350", "About 150", "35"], "right": 2},
+        {"before": 2, "question": "669 managers put five things that drive people at work in order.", "then": "How many put progress first?", "answers": ["About 350", "About 150", "35"], "right": 2},
         {"before": 5, "question": "The people who first measured burnout count six causes.", "then": "How many of them are about having too much work?", "answers": ["One", "Three", "All six"], "right": 0}
       ],
       "points": ["A small step forward makes the day.", "Cut off a piece you can finish by lunch.", "Ask one colleague what got further today."]
@@ -706,7 +706,7 @@
         {"title": "Empty the whole basket", "text": "If some of the apples are rotten and the rot may spread, tip them all out, look at each one, and put back the sound ones. Descartes said that whatever you have believed since childhood needs the same treatment."},
         {"title": "Or throw the sponge", "text": "Apelles couldn’t paint the foam on a horse’s mouth. He gave up and flung his sponge at the picture, and the mark it left was foam. Sextus Empiricus said that calm comes to sceptics like that, once they stop trying to settle things."},
         {"title": "Or go out to dinner", "text": "David Hume argued himself into despair, and no argument got him out again. Dinner with friends did, and a game of backgammon. Three or four hours later his doubts looked so cold and strained that he couldn’t go back to them."},
-        {"title": "Volume knob, not light switch", "text": "In a four-year forecasting tournament the best moved their estimates often and by very little, whenever there was news. The ones who hardly ever moved, and then lurched, did worse."},
+        {"title": "A volume knob, not a switch", "text": "In a four-year forecasting tournament the best moved their estimates often and by very little, whenever there was news. The ones who hardly ever moved, and then lurched, did worse."},
         {"title": "Then say so out loud", "text": "Karl Popper wanted theories that can be tested, and in 1976 he wrote that Darwinism couldn’t be. Two years later he told a lecture hall that he had changed his mind, and let them print it."},
         {"title": "So, when a doubt won’t go away", "text": "Ask what kind it is. If it could spread, empty the basket. If nobody can settle it, throw the sponge. If it is two in the morning, do neither, and see if it survives breakfast."}
       ],

@@ -487,6 +487,7 @@ class _Told extends StatelessWidget {
                   maxLines: alone ? 5 : 3,
                   minSize: 24,
                   balanced: true,
+                  savesLine: kGivesForALine,
                   style: AppText.display(
                     size: alone ? size * 1.24 : size,
                     height: 1.12,
@@ -500,8 +501,8 @@ class _Told extends StatelessWidget {
               const Gap.across(14),
               _Verdict(
                 right: right,
-                colour: stage.look.colour,
-                tick: stage.look.ink,
+                colour: screen.coloured ? inks.ink : stage.look.colour,
+                tick: screen.coloured ? stage.look.colour : stage.look.ink,
                 ink: inks.ink,
               ),
             ],
@@ -687,12 +688,20 @@ class _Figure extends StatelessWidget {
   /// Its one colour, on a page that wears the chapter's; null, it is lit.
   final Color? plain;
 
+  static final RegExp _tails = RegExp(r'[gjpqyQ,;]');
+
   @override
   Widget build(BuildContext context) {
-    // Letters this close together stand a little out of their own line: the
-    // last one would lose its edge to the light.
+    // Letters stand a little out of their own line, the foot of an A before
+    // it, the last one after, a tail under: what is out of it the light never
+    // reaches.
+    const double before = 8, after = 9;
     final Widget letters = Pad(
-      padding: const EdgeInsets.only(right: 9),
+      padding: EdgeInsets.only(
+        left: before,
+        right: after,
+        bottom: _tails.hasMatch(text) ? 16 : 0,
+      ),
       child: Text(
         text,
         maxLines: 1,
@@ -713,24 +722,27 @@ class _Figure extends StatelessWidget {
       child: FittedBox(
         fit: BoxFit.contain,
         alignment: Alignment.bottomLeft,
-        child: plain != null
-            ? letters
-            : ShaderMask(
-                blendMode: BlendMode.srcIn,
-                shaderCallback: (box) => LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  stops: const [0.1, 0.5, 1],
-                  colors: [
-                    Color.lerp(colour, Colors.white, 0.3)!,
-                    colour,
-                    own
-                        .withLightness(own.lightness * (day ? 0.66 : 0.46))
-                        .toColor(),
-                  ],
-                ).createShader(box),
-                child: letters,
-              ),
+        child: Transform.translate(
+          offset: const Offset(-before, 0),
+          child: plain != null
+              ? letters
+              : ShaderMask(
+                  blendMode: BlendMode.srcIn,
+                  shaderCallback: (box) => LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    stops: const [0.1, 0.5, 1],
+                    colors: [
+                      Color.lerp(colour, Colors.white, 0.3)!,
+                      colour,
+                      own
+                          .withLightness(own.lightness * (day ? 0.66 : 0.46))
+                          .toColor(),
+                    ],
+                  ).createShader(box),
+                  child: letters,
+                ),
+        ),
       ),
     );
   }

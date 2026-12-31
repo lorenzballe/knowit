@@ -13,6 +13,7 @@ import 'package:astuto/paths/acts.dart';
 import 'package:astuto/paths/path_steps.dart';
 import 'package:astuto/paths/paths.dart';
 import 'package:astuto/paths/play/spot_play.dart' show spotMarker;
+import 'package:astuto/paths/play/story_play.dart' show StoryPlay;
 import 'package:astuto/paths/story.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/paywall_screen.dart';
@@ -230,6 +231,25 @@ void main() {
       expect(readAct('x', spot, 'en'), isNull);
     });
 
+    test('a number is kept by its unit, and only by a unit', () {
+      final Json told = {
+        ..._copy(_examples['prices-anchor']! as Json),
+        'screens': [
+          {'title': 'At 140 °C, for \$288 million', 'text': '12 cm in 5 miles'},
+          {
+            'points': ['60 to 80 °C', '30 metres in 3 minutes'],
+          },
+        ],
+      };
+      final StoryAct act = readAct('x', told, 'en')! as StoryAct;
+      expect(act.screens.first.title, 'At 140\u00a0°C, for \$288\u00a0million');
+      expect(act.screens.first.text, ['12\u00a0cm in 5 miles']);
+      expect(act.screens.last.points, [
+        '60 to 80\u00a0°C',
+        '30 metres in 3 minutes',
+      ]);
+    });
+
     test('a talk without a best reply is no talk', () {
       final Json talk = _copy(_examples['prices-shop']! as Json);
       final Json turn = (talk['turns']! as List).first as Json;
@@ -431,6 +451,52 @@ void main() {
         next.id,
         reason: 'in its place, not over it',
       );
+    });
+
+    testWidgets('having had it right is seen on a page of the colour too', (
+      tester,
+    ) async {
+      for (final bool coloured in [false, true]) {
+        Remote.adopt(
+          _document({
+            'told': {
+              ..._copy(_examples['prices-anchor']! as Json),
+              'screens': [
+                {
+                  'ask': {
+                    'question': 'Which?',
+                    'answers': ['This', 'That'],
+                    'right': 0,
+                  },
+                },
+                {'title': 'So, this', 'text': 'It was.', 'coloured': coloured},
+                {'title': 'And so on'},
+              ],
+            },
+          }),
+        );
+        final AppState app = await readyApp({'knowit.plus': true});
+        await tester.pumpWidget(const SizedBox());
+        await _open(tester, app, 'told');
+        await _through(tester, _step('told').act as StoryAct, screens: 1);
+        final Finder tick = find.byIcon(Icons.check_rounded);
+        final BoxDecoration disc =
+            tester
+                    .widget<Container>(
+                      find
+                          .ancestor(of: tick, matching: find.byType(Container))
+                          .first,
+                    )
+                    .decoration!
+                as BoxDecoration;
+        final Color colour = tester
+            .widget<StoryPlay>(find.byType(StoryPlay))
+            .stage
+            .look
+            .colour;
+        expect(disc.color == colour, !coloured);
+        expect(tester.widget<Icon>(tick).color == colour, coloured);
+      }
     });
 
     testWidgets('nothing goes on past a question before it is answered', (

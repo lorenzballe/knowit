@@ -183,7 +183,7 @@ List<StoryScreen>? readPages(Map<Object?, Object?> raw, String language) {
 
 StoryScreen? _screen(Object? raw, String language) {
   if (raw is! Map) return null;
-  String? say(String key) => wordsOf(raw[key], language);
+  String? say(String key) => _said(raw[key], language);
   final Object? asked = raw['ask'];
   final StoryAsk? ask = readAsk(asked, language);
   final Object? card = raw['card'];
@@ -224,19 +224,30 @@ StoryScreen? _screen(Object? raw, String language) {
       : screen;
 }
 
+/// What [raw] says in [language], a number kept by its unit: no line ends in
+/// "140" and leaves the "°C" to the next.
+String? _said(Object? raw, String language) => wordsOf(
+  raw,
+  language,
+)?.replaceAllMapped(_unit, (m) => '${m[1]}\u00a0${m[2]}');
+
+final RegExp _unit = RegExp(
+  r'(\d) (°[CF]|[ckm]?m|[km]?g|lb|million|billion|trillion)(?![A-Za-z])',
+);
+
 /// One paragraph or several.
 List<String> _lines(Object? raw, String language) => [
   if (raw is List)
-    for (final Object? one in raw) ?wordsOf(one, language)
+    for (final Object? one in raw) ?_said(one, language)
   else
-    ?wordsOf(raw, language),
+    ?_said(raw, language),
 ];
 
 /// `["$170 camera", "22%", 22, true]`.
 StoryPart? _part(Object? raw, String language) {
   if (raw is! List || raw.length < 3 || raw[2] is! num) return null;
-  final String? label = wordsOf(raw[0], language);
-  final String? value = wordsOf(raw[1], language);
+  final String? label = _said(raw[0], language);
+  final String? value = _said(raw[1], language);
   return label == null || value == null
       ? null
       : (
@@ -251,11 +262,11 @@ StoryPart? _part(Object? raw, String language) {
 /// cannot ask.
 StoryAsk? readAsk(Object? raw, String language) {
   if (raw is! Map) return null;
-  final String? question = wordsOf(raw['question'], language);
+  final String? question = _said(raw['question'], language);
   final Object? list = raw['answers'], right = raw['right'];
   if (question == null || list is! List || right is! int) return null;
   final List<String> answers = [
-    for (final Object? a in list) ?wordsOf(a, language),
+    for (final Object? a in list) ?_said(a, language),
   ];
   if (answers.length != list.length ||
       answers.length < 2 ||
@@ -266,11 +277,11 @@ StoryAsk? readAsk(Object? raw, String language) {
   }
   return StoryAsk(
     question: question,
-    then: wordsOf(raw['then'], language),
+    then: _said(raw['then'], language),
     answers: answers,
     right: right,
-    why: wordsOf(raw['why'], language),
-    source: wordsOf(raw['source'], language),
+    why: _said(raw['why'], language),
+    source: _said(raw['source'], language),
   );
 }
 
