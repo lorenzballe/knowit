@@ -6834,7 +6834,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get storyToday => 'Aujourd\'hui';
 
   @override
-  String get storySeePath => 'Voir le parcours';
+  String get storySeePath => 'Voir le chemin';
 
   @override
   String exploreFreshCards(int n) {
@@ -9124,7 +9124,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String paywallFinishBy(String date) {
-    return 'Termine ton parcours d’ici le $date';
+    return 'Termine ton chemin d’ici le $date';
   }
 
   @override
@@ -10009,10 +10009,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get areaCanDo => 'Ce que tu sauras faire';
 
   @override
-  String get areaContinue => 'Continuer le parcours';
+  String get areaContinue => 'Continuer le chemin';
 
   @override
-  String get areaStart => 'Commencer le parcours';
+  String get areaStart => 'Commencer le chemin';
 
   @override
   String get areaStepDone => 'Fait';

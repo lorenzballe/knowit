@@ -6844,7 +6844,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get storyToday => 'Hoje';
 
   @override
-  String get storySeePath => 'Ver o percurso';
+  String get storySeePath => 'Ver o caminho';
 
   @override
   String exploreFreshCards(int n) {
@@ -8608,7 +8608,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get fiveIntroHead => 'Cinco perguntas. Cinco temas. Uma pontuação.';
+  String get fiveIntroHead => 'Cinco perguntas. Cinco temas. Uma pontuação.';
 
   @override
   String get fiveIntroLine =>
@@ -9129,7 +9129,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String paywallFinishBy(String date) {
-    return 'Conclui o teu percurso até $date';
+    return 'Conclui o teu caminho até $date';
   }
 
   @override

@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "23c8f5dafff50b2a",
+ "hash": "6607021ad691a772",
  "app": {
   "gate": null,
   "flags": {
@@ -804,17 +804,17 @@ const String kEmbeddedRemote = r'''
     "text": {
      "en": "Outside the path",
      "it": "Fuori dal percorso",
-     "de": "Abseits des Pfads",
-     "es": "Fuera de la ruta",
-     "fr": "Hors du parcours",
-     "pt": "Fora do percurso",
+     "de": "Abseits des Weges",
+     "es": "Fuera del camino",
+     "fr": "Hors du chemin",
+     "pt": "Fora do caminho",
      "nl": "Buiten het pad",
      "pl": "Poza ścieżką",
-     "ru": "Вне маршрута",
+     "ru": "В стороне от пути",
      "tr": "Yolun dışında",
-     "ja": "コースの外で",
+     "ja": "寄り道",
      "ko": "길 밖에서",
-     "zh": "路线之外"
+     "zh": "路径之外"
     },
     "line": {
      "en": "Something new every day. Take what you like, in any order.",

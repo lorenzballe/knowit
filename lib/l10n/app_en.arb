@@ -9518,7 +9518,7 @@
   "@tfRightShort": {"description": "Verdict when the reader's true-or-false call was right."},
   "tfWrongShort": "It's {side}.",
   "@tfWrongShort": {"description": "Verdict when it was wrong. {side} is the right side, True or False.", "placeholders": {"side": {"type": "String"}}},
- "fiveIntroHead": "Five questions. Five subjects. One score.",
+ "fiveIntroHead": "Five questions. Five subjects. One score.",
  "@fiveIntroHead": {"description": "Today's challenge, before it is played: the head on its card at the top of Explore. Short; says the game in one breath."},
  "fiveIntroLine": "The same five for everyone today. Answer, lock it in, and see where you stand.",
  "@fiveIntroLine": {"description": "Today's challenge, before it is played: the line under the head, what to do and what comes at the end (the score set among today's players)."},

@@ -9424,10 +9424,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get areaCanDo => '你将学会';
 
   @override
-  String get areaContinue => '继续路线';
+  String get areaContinue => '继续路径';
 
   @override
-  String get areaStart => '开始路线';
+  String get areaStart => '开始路径';
 
   @override
   String get areaStepDone => '已完成';

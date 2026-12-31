@@ -6801,7 +6801,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get storyToday => 'Heute';
 
   @override
-  String get storySeePath => 'Pfad ansehen';
+  String get storySeePath => 'Weg ansehen';
 
   @override
   String exploreFreshCards(int n) {
@@ -8572,7 +8572,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get fiveIntroHead => 'Fünf Fragen. Fünf Fächer. Ein Ergebnis.';
+  String get fiveIntroHead => 'Fünf Fragen. Fünf Fächer. Ein Ergebnis.';
 
   @override
   String get fiveIntroLine =>
@@ -9978,10 +9978,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get areaCanDo => 'Was du danach kannst';
 
   @override
-  String get areaContinue => 'Pfad fortsetzen';
+  String get areaContinue => 'Weg fortsetzen';
 
   @override
-  String get areaStart => 'Pfad starten';
+  String get areaStart => 'Weg beginnen';
 
   @override
   String get areaStepDone => 'Fertig';

@@ -11832,7 +11832,7 @@ abstract class AppLocalizations {
   /// Today's challenge, before it is played: the head on its card at the top of Explore. Short; says the game in one breath.
   ///
   /// In en, this message translates to:
-  /// **'Five questions. Five subjects. One score.'**
+  /// **'Five questions. Five subjects. One score.'**
   String get fiveIntroHead;
 
   /// Today's challenge, before it is played: the line under the head, what to do and what comes at the end (the score set among today's players).

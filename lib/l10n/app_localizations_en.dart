@@ -8499,7 +8499,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get fiveIntroHead => 'Five questions. Five subjects. One score.';
+  String get fiveIntroHead => 'Five questions. Five subjects. One score.';
 
   @override
   String get fiveIntroLine =>

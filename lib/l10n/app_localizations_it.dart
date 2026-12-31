@@ -8553,7 +8553,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get fiveIntroHead => 'Cinque domande. Cinque materie. Un punteggio.';
+  String get fiveIntroHead => 'Cinque domande. Cinque materie. Un punteggio.';
 
   @override
   String get fiveIntroLine =>

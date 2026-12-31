@@ -8120,7 +8120,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get fiveIntroHead => '5つの問い。5つの分野。スコアはひとつ。';
+  String get fiveIntroHead => '5つの問い。5つの分野。\nスコアは1つ。';
 
   @override
   String get fiveIntroLine => '今日は全員が同じ5問。答えて確定し、みんなの中での位置を確かめよう。';
@@ -9427,10 +9427,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get areaCanDo => 'できるようになること';
 
   @override
-  String get areaContinue => 'コースを続ける';
+  String get areaContinue => '道のりを続ける';
 
   @override
-  String get areaStart => 'コースを始める';
+  String get areaStart => '道のりを始める';
 
   @override
   String get areaStepDone => '完了';

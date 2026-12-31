@@ -9471,10 +9471,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get areaCanDo => '할 수 있게 될 것';
 
   @override
-  String get areaContinue => '경로 계속하기';
+  String get areaContinue => '길 계속 걷기';
 
   @override
-  String get areaStart => '경로 시작하기';
+  String get areaStart => '길 시작하기';
 
   @override
   String get areaStepDone => '완료';
