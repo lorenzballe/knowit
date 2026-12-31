@@ -54,7 +54,8 @@ The voice of the cards: a clever friend who has read the study.
   "Let’s explore", "In this lesson", "Remember:", "Congratulations".
 - No "It’s not X, it’s Y". No three adjectives in a row. No question asked only to be
   answered in the next sentence. No dash used as a comma: use a full stop.
-- Typographic marks: ’ “ ” and never ' ". Money and units as the card has them.
+- Typographic marks: ’ “ ” and never ' ". Money and units as the card has them, with a
+  plain space between a number and its unit: the app keeps the two on one line.
 - British spelling, as in the cards.
 - `title`: what the step is about, two to four words, in the thirteen languages (en it
   de es fr ja ko nl pl pt ru tr zh), informal, natural in each and not word for word.
