@@ -53,6 +53,9 @@ const RemoteNumber kActFoot = RemoteNumber(
 /// The margin a step keeps from the screen's edges.
 const double kActPad = 24;
 
+/// The step after this one: its name, and the way straight to it.
+typedef ActNext = ({String title, VoidCallback go});
+
 /// The place a step is played on, as its screen gives it (act_screen.dart).
 class ActStage {
   const ActStage({
@@ -64,6 +67,14 @@ class ActStage {
     required this.at,
     required this.done,
     required this.leave,
+    this.title,
+    this.place,
+    this.sign,
+    this.over,
+    this.free,
+    this.open,
+    this.next,
+    this.back,
   });
 
   final AppState app;
@@ -85,11 +96,36 @@ class ActStage {
   final void Function(num things) at;
 
   /// Says that all of it is done, and how many were right at the first try,
-  /// where that is told.
-  final void Function([int? right]) done;
+  /// where that is told; or [each] of them, in their order.
+  final void Function([int? right, List<bool>? each]) done;
 
   /// On to what stands after it.
   final VoidCallback leave;
+
+  /// The step's own name.
+  final String? title;
+
+  /// Where it stands in its chapter and how long it takes, for the first
+  /// thing it shows ("Step 1 of 5 · 6 min").
+  final String? place;
+
+  /// The chapter's own sign, for a first screen with nothing else to see.
+  final Widget? sign;
+
+  /// What stands over its questions, where they are no guess.
+  final String? over;
+
+  /// How many of its screens the reader's plan opens; null, all of them. What
+  /// is past them asks for the rest, and [open] is the way to it.
+  final int? free;
+  final VoidCallback? open;
+
+  /// What comes after this step, once it is done: for one that ends on its own
+  /// last screen, and not on the card that stands after the others.
+  final ActNext? Function()? next;
+
+  /// Back to the chapter.
+  final VoidCallback? back;
 
   /// Words of its own, under [key] in the document.
   String say(String key, String fallback) => actWord(key, language, fallback);

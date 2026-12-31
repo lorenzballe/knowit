@@ -1952,7 +1952,7 @@
   "tfWhy": "Neden",
   "tfRightShort": "Doğru.",
   "tfWrongShort": "Cevap: {side}.",
-  "fiveIntroHead": "Beş soru. Beş konu. Tek skor.",
+  "fiveIntroHead": "Beş soru. Beş konu. Tek skor.",
   "fiveIntroLine": "Bugün herkese aynı beş soru. Cevapla, onayla ve nerede durduğunu gör.",
   "fiveIntroMinutes": "Yaklaşık 2 dk",
   "fiveIntroPoints": "{max} puan",
@@ -2440,5 +2440,9 @@
   "nudgeAnswerTitle": "Cevap geldi",
   "trialEndEyebrow": "Ücretsiz günlerin bitti",
   "courseNextIn": "Sırada: {subject}",
-  "courseAnother": "Başka bir kurs seç"
+  "courseAnother": "Başka bir kurs seç",
+  "pathLabel": "Yol",
+  "chaptersCount": "{n, plural, other{{n} bölüm}}",
+  "pathStepOf": "Adım {at}/{of}",
+  "pathNextStep": "Sonraki adım"
 }

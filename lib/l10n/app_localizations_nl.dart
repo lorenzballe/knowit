@@ -8556,7 +8556,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get fiveIntroHead => 'Vijf vragen. Vijf vakken. Eén score.';
+  String get fiveIntroHead => 'Vijf vragen. Vijf vakken. Eén score.';
 
   @override
   String get fiveIntroLine =>
@@ -10620,4 +10620,26 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get courseAnother => 'Een andere kiezen';
+
+  @override
+  String get pathLabel => 'Pad';
+
+  @override
+  String chaptersCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hoofdstukken',
+      one: '1 hoofdstuk',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pathStepOf(int at, int of) {
+    return 'Stap $at van $of';
+  }
+
+  @override
+  String get pathNextStep => 'Volgende stap';
 }

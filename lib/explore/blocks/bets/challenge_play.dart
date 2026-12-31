@@ -208,18 +208,16 @@ class FiveIntro extends StatelessWidget {
                 ),
               ),
               const Gap.across(10),
-              // At the card's own right edge, over the end of the head.
-              Expanded(
-                child: Text(
-                  date,
-                  textAlign: TextAlign.end,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppText.body(
-                    size: 12,
-                    weight: FontWeight.w700,
-                    color: ink.sub,
-                  ),
+              // At the card's own right edge, over the end of the head. As
+              // wide as the day is and no wider: halving the line set a long
+              // name in German on two lines with room to spare beside it.
+              Text(
+                date,
+                maxLines: 1,
+                style: AppText.body(
+                  size: 12,
+                  weight: FontWeight.w700,
+                  color: ink.sub,
                 ),
               ),
             ],

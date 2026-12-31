@@ -16,6 +16,23 @@ A chapter of a subject may say its `shade`, `"#ffd100"`: the colour its cards
 wear in place of the subject's own. It is a shade of it, which its ink reads on
 (tool/paths/shades.py writes them all).
 
+`sign` is what a path, or a chapter of it, goes by: a thing of its own, lit
+from above, in a picture that is only light (`signs/<name>-<8 of its
+SHA-256>.webp`; tool/paths/signs/ makes them and names them). The app gives it
+the path's colour and stands it at the head of the chapter's page. A chapter
+without one goes by its path's.
+
+`walk` is what a chapter is walked by on the builds that can tell a step
+(remote/steps.json, `story`): the same kinds of step as `steps`, which the
+builds before them go on reading, and which this one falls back on where it
+can take none of `walk`. What is in `steps` and not in `walk` goes in "Go
+deeper" by itself. `beside` is the courses that go with a chapter, for who
+likes, each after one of its steps: they leave its line to the side.
+
+    "sign": "signs/economics-prices-1a2b3c4d.webp",
+    "walk": ["step:prices-first-number", "step:prices-tricks-told"],
+    "beside": [{"course": "economics-price-tricks", "after": 2}]
+
 A step is ten cards of a theme (`pricing_tricks`, the theme's first ten;
 `pricing_tricks/2`, the ten after them; in a skill the theme comes with its
 subject, `economics.pricing_tricks`), a course (`course:<id>`), something to
@@ -95,7 +112,15 @@ PARTS = 3
 # (lib/paths/path_chapter.dart).
 CHAPTER = 9
 
+# On its own page (lib/paths/chapter_page.dart) it may have more.
+WALK = 12
+
 LINE, TITLE, NAME = 90, 60, 60
+
+# A sign: its name, its width to its height, and its longer side at the least.
+SIGN = re.compile(r"signs/[a-z0-9-]+-([0-9a-f]{8})\.webp\Z")
+SIGN_SHAPE = (0.4, 2.2)
+SIGN_SIDE = 640
 
 # A path's picture: its name, and its width to its height, the least and the
 # most (lib/paths/path_road.dart sets the chapters on what is drawn in it).
@@ -195,6 +220,39 @@ def _art(ref, where: str) -> list[str]:
     return _pictures().check_picture(ref, where, named[1], ART_SHAPE)
 
 
+def _sign(ref, where: str) -> list[str]:
+    named = SIGN.match(ref) if isinstance(ref, str) else None
+    if named is None:
+        return [f"{where}: a sign, signs/<name>-<the first 8 of its SHA-256>.webp (tool/paths/signs/make.py names it)"]
+    return picture(ref, where, named[1], SIGN_SHAPE, SIGN_SIDE)
+
+
+def picture(ref: str, where: str, name: str, shape: tuple[float, float], side: int) -> list[str]:
+    """A picture that is only light: as any other, but for how small it may be
+    across, since what is in it is cut to its edges."""
+    path = kit.ROOT / "web" / "cards" / ref
+    if not path.exists():
+        return [f"{where}: web/cards/{ref} is not there"]
+    size = _pictures().webp_size(path.read_bytes())
+    out = [p for p in _pictures().check_picture(ref, where, name, shape) if "pixels across" not in p]
+    if size and max(size) < side:
+        out.append(f"{where}: {size[0]} by {size[1]}: its longer side is {side} pixels or more")
+    return out
+
+
+def _beside(beside, where: str, steps: int) -> list[str]:
+    if not isinstance(beside, list) or not 1 <= len(beside) <= 3:
+        return [f"{where}: is a list of 1 to 3 courses, {{\"course\": …, \"after\": how many steps stand before it}}"]
+    out = []
+    for i, b in enumerate(beside):
+        w = f"{where}[{i}]"
+        if not isinstance(b, dict) or set(b) - {"course", "after"} or b.get("course") not in courses():
+            out.append(f"{w}: is {{\"course\": one of tool/courses/src/, \"after\": how many steps stand before it}}")
+        elif "after" in b and (isinstance(b["after"], bool) or not isinstance(b["after"], int) or not 1 <= b["after"] <= steps):
+            out.append(f"{w}.after: is how many steps stand before it, 1 to {steps}")
+    return out
+
+
 def _tone(tone, where: str) -> list[str]:
     """The colours of a path's picture, from its top to its foot."""
     if isinstance(tone, list) and len(tone) == 6 and all(isinstance(c, str) and COLOUR.match(c) for c in tone):
@@ -266,22 +324,24 @@ def _road(road) -> list[str]:
 
 
 def _path(path, where: str, subject: str | None) -> list[str]:
-    keys = {"art", "tone", "line", "chapters"}
+    keys = {"art", "tone", "sign", "line", "chapters"}
     if not isinstance(path, dict) or set(path) - keys or not isinstance(path.get("chapters"), list):
-        return [f"{where}: is {{\"art\", \"tone\", \"line\", \"chapters\": […]}}"]
+        return [f"{where}: is {{\"art\", \"tone\", \"sign\", \"line\", \"chapters\": […]}}"]
     out = kit.words(path.get("line"), f"{where}.line", LINE, required=False)
     if "art" in path:
         out += _art(path["art"], f"{where}.art")
     if "tone" in path:
         out += _tone(path["tone"], f"{where}.tone")
+    if "sign" in path:
+        out += _sign(path["sign"], f"{where}.sign")
     chapters = path["chapters"]
     if not 1 <= len(chapters) <= 12:
         out.append(f"{where}.chapters: is 1 to 12 chapters")
-    ids, steps = set(), set()
+    ids, steps, walked = set(), set(), set()
     for i, c in enumerate(chapters):
         w = f"{where}.chapters[{i}]"
-        if not isinstance(c, dict) or set(c) - {"id", "title", "shade", "steps", "books"} or not kit.is_id(c.get("id")):
-            out.append(f"{w}: is an id, a title, a shade, steps and books")
+        if not isinstance(c, dict) or set(c) - {"id", "title", "sign", "shade", "steps", "walk", "beside", "books"} or not kit.is_id(c.get("id")):
+            out.append(f"{w}: is an id, a title, a sign, a shade, steps, a walk, what is beside it and books")
             continue
         w = f"{where}.{c['id']}"
         if c["id"] in ids or c["id"] == "deeper":
@@ -290,6 +350,22 @@ def _path(path, where: str, subject: str | None) -> list[str]:
         out += kit.words(c.get("title"), f"{w}.title", TITLE)
         if "shade" in c:
             out += _shade(c["shade"], f"{w}.shade", subject)
+        if "sign" in c:
+            out += _sign(c["sign"], f"{w}.sign")
+        # What this build walks it by: its walk, or its steps.
+        walk = c.get("walk", c.get("steps"))
+        if "walk" in c and (not isinstance(walk, list) or not 1 <= len(walk) <= WALK):
+            out.append(f"{w}.walk: is a list of 1 to {WALK} steps")
+        elif isinstance(walk, list):
+            for n, step in enumerate(walk):
+                bad, name = _step(step, f"{w}.walk[{n}]", subject)
+                if "walk" in c:
+                    out += bad
+                if name and name in walked:
+                    out.append(f"{w}.walk[{n}]: {name} is in the path twice")
+                walked.add(name)
+            if "beside" in c:
+                out += _beside(c["beside"], f"{w}.beside", len(walk))
         if not isinstance(c.get("steps"), list) or not 1 <= len(c["steps"]) <= CHAPTER:
             out.append(f"{w}.steps: is a list of 1 to {CHAPTER} steps")
         elif not any(isinstance(s, dict) or not str(s).startswith("step:") for s in c["steps"]):
@@ -320,7 +396,7 @@ def _targets(doc) -> set[str]:
                 if not isinstance(c, dict):
                     continue
                 out.add(f"{prefix}{name}/{c.get('id')}")
-                for step in c.get("steps") or ():
+                for step in [*(c.get("steps") or ()), *(c.get("walk") or ())]:
                     if isinstance(step, dict):
                         out.add(f"thinking.{step.get('id')}")
                     elif isinstance(step, str) and not step.startswith("step:"):
@@ -332,7 +408,8 @@ def _targets(doc) -> set[str]:
 def _find(find, doc) -> list[str]:
     if not isinstance(find, dict):
         return ["find: is an object, words by language under each path, chapter, theme or course"]
-    out, known = [], _targets(doc)
+    # A course stands by the paths, and a search leads to it all the same.
+    out, known = [], _targets(doc) | {f"course:{c}" for c in courses()}
     for target, by in find.items():
         if target not in known:
             out.append(f"find: {target!r} is no path, chapter, theme or course of these paths")

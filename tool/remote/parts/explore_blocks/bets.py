@@ -548,6 +548,8 @@ SPEC: dict[str, dict] = {
     "three": {"limit": None, "tone": False, "subtitle": False, "fields": {
         # The room above it, in points: it opens Explore, close under the head.
         "gap": lambda s: _check_count(s, "gap", 0, 120),
+        # And on a subject's page, where the courses are what is over it.
+        "subjectGap": lambda s: _check_count(s, "subjectGap", 0, 120),
         # ── The top slot (daily_slot.dart): what the remote document plays
         # there per subject and per day. Checked in slot.py. ──
         "slot": lambda s: _slot().check(s),

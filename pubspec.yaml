@@ -212,6 +212,12 @@ flutter:
     # (tool/paths/pictures.py): a road for every subject and every skill
     # (lib/paths/path_road.dart).
     - web/cards/paths/
+    # Their signs, a thing of its own for each and for some of their chapters
+    # (tool/paths/signs/), and what a step that is told shows
+    # (tool/paths/signs/steps.py): only light, coloured by the app
+    # (lib/paths/sign.dart).
+    - web/cards/signs/
+    - web/cards/steps/
     # Listen's pause to think and its breath between cards, a few kilobytes
     # each (tool/media/listen_tones.py).
     - assets/audio/

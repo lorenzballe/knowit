@@ -9170,7 +9170,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get fiveIntroHead => 'Pięć pytań. Pięć tematów. Jeden wynik.';
+  String get fiveIntroHead => 'Pięć pytań. Pięć tematów. Jeden wynik.';
 
   @override
   String get fiveIntroLine =>
@@ -11299,4 +11299,28 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get courseAnother => 'Wybierz inny';
+
+  @override
+  String get pathLabel => 'Ścieżka';
+
+  @override
+  String chaptersCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n rozdziału',
+      many: '$n rozdziałów',
+      few: '$n rozdziały',
+      one: '1 rozdział',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pathStepOf(int at, int of) {
+    return 'Krok $at z $of';
+  }
+
+  @override
+  String get pathNextStep => 'Następny krok';
 }

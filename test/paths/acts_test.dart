@@ -13,6 +13,8 @@ import 'package:astuto/paths/acts.dart';
 import 'package:astuto/paths/path_steps.dart';
 import 'package:astuto/paths/paths.dart';
 import 'package:astuto/paths/play/spot_play.dart' show spotMarker;
+import 'package:astuto/paths/play/story_play.dart' show StoryPlay;
+import 'package:astuto/paths/story.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/paywall_screen.dart';
 import 'package:astuto/state/app_state.dart';
@@ -48,6 +50,8 @@ RemoteConfig _document(Json steps, {List<String>? names}) {
           for (final Object? s in own)
             if (s is! String || !s.startsWith('step:')) s,
         ];
+        // What the chapter is walked by, where it says so, would come first.
+        o.remove('walk');
         o['steps'] = o['id'] == 'prices'
             ? [
                 rest.first,
@@ -108,6 +112,62 @@ Future<void> _open(
   await _settle(tester);
 }
 
+/// Shows what [open] opens, over a page with nothing on it.
+Future<void> _under(
+  WidgetTester tester,
+  void Function(BuildContext context) open,
+) async {
+  tester.view.physicalSize = const Size(390, 844) * 3;
+  tester.view.devicePixelRatio = 3;
+  addTearDown(tester.view.reset);
+  late BuildContext here;
+  await tester.pumpWidget(
+    MaterialApp(
+      key: UniqueKey(),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      theme: buildAstutoTheme(Brightness.dark),
+      home: Builder(
+        builder: (context) {
+          here = context;
+          return const Scaffold();
+        },
+      ),
+    ),
+  );
+  open(here);
+  await _settle(tester);
+}
+
+/// Goes through the [screens] first screens of [act], all of them if it is
+/// not said, and answers what they ask: the first [wrong] times wrongly.
+Future<void> _through(
+  WidgetTester tester,
+  StoryAct act, {
+  int? screens,
+  int wrong = 0,
+}) async {
+  final int last = act.count - 1;
+  int asked = 0;
+  for (final (int i, StoryScreen s)
+      in act.screens.take(screens ?? act.count).indexed) {
+    expect(_key('story-$i'), findsOneWidget, reason: '${act.id}, screen $i');
+    final StoryAsk? ask = s.ask;
+    if (ask != null) {
+      final int said = asked++ < wrong
+          ? (ask.right + 1) % ask.answers.length
+          : ask.right;
+      await _tap(tester, 'story-answer-$said');
+      // It goes on by itself to the screen that tells.
+      if (ask.why == null) {
+        await _settle(tester, 6);
+        continue;
+      }
+    }
+    if (i < last) await _tap(tester, 'act-next');
+  }
+}
+
 void main() {
   test('what is found on a paper can be seen on it, in every subject', () {
     for (final t in kTopics.values) {
@@ -135,6 +195,7 @@ void main() {
       };
       expect(read.values.map((a) => a.kind).toSet(), {
         'read',
+        'story',
         'match',
         'order',
         'sort',
@@ -147,7 +208,7 @@ void main() {
       for (final PathAct act in read.values) {
         expect(act.title, isNotEmpty);
         expect(act.count, greaterThan(0), reason: act.id);
-        expect(act.minutes, inInclusiveRange(1, 5), reason: act.id);
+        expect(act.minutes, inInclusiveRange(1, 6), reason: act.id);
         expect(kStepSigns, contains(act.sign));
       }
     });
@@ -168,6 +229,25 @@ void main() {
       final Json spot = _copy(_examples['prices-sale']! as Json);
       (spot['marks']! as List).first = ['words that are not there', 'why'];
       expect(readAct('x', spot, 'en'), isNull);
+    });
+
+    test('a number is kept by its unit, and only by a unit', () {
+      final Json told = {
+        ..._copy(_examples['prices-anchor']! as Json),
+        'screens': [
+          {'title': 'At 140 °C, for \$288 million', 'text': '12 cm in 5 miles'},
+          {
+            'points': ['60 to 80 °C', '30 metres in 3 minutes'],
+          },
+        ],
+      };
+      final StoryAct act = readAct('x', told, 'en')! as StoryAct;
+      expect(act.screens.first.title, 'At 140\u00a0°C, for \$288\u00a0million');
+      expect(act.screens.first.text, ['12\u00a0cm in 5 miles']);
+      expect(act.screens.last.points, [
+        '60 to 80\u00a0°C',
+        '30 metres in 3 minutes',
+      ]);
     });
 
     test('a talk without a best reply is no talk', () {
@@ -232,42 +312,64 @@ void main() {
       }
     });
 
-    testWidgets('one of Astute+\'s opens the offer, not the step', (
+    Future<void> opened(WidgetTester tester, AppState app, PathStep step) =>
+        _under(tester, (context) => openStep(context, app, _path, step));
+
+    testWidgets('one of Astute+\'s to play opens the offer, not the step', (
       tester,
     ) async {
+      await opened(tester, await readyApp(), _step('prices-sale'));
+      expect(find.byType(ActScreen), findsNothing);
+      expect(find.byType(PaywallScreen), findsOneWidget);
+    });
+
+    testWidgets('one of Astute+\'s to read opens on its first screens, then on '
+        'the way to the rest of it', (tester) async {
       final AppState app = await readyApp();
-      final ActStep second = _path.steps.whereType<ActStep>().elementAt(1);
-      tester.view.physicalSize = const Size(390, 844) * 3;
-      tester.view.devicePixelRatio = 3;
-      addTearDown(tester.view.reset);
-      late BuildContext here;
-      await tester.pumpWidget(
-        MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          theme: buildAstutoTheme(Brightness.dark),
-          home: Builder(
-            builder: (context) {
-              here = context;
-              return const Scaffold();
-            },
-          ),
-        ),
+      final ActStep step = _step('prices-anchor');
+      final StoryAct act = step.act as StoryAct;
+      expect(PathReader(app).isLocked(_path, step), isTrue);
+      await opened(tester, app, step);
+      expect(find.byType(ActScreen), findsOneWidget);
+      expect(find.byType(PaywallScreen), findsNothing);
+      // The free ones, and the answer of what the last of them asks.
+      int open = kPathFreeScreens.value;
+      while (act.screens[open - 1].ask != null &&
+          act.screens[open - 1].ask!.why == null) {
+        open++;
+      }
+      expect(open, lessThan(act.count));
+      await _through(tester, act, screens: open);
+      expect(_key('story-more'), findsOneWidget);
+      expect(PathReader(app).isDone(step), isFalse);
+      expect(_key('path-back'), findsOneWidget);
+      await _tap(tester, 'story-open');
+      expect(find.byType(PaywallScreen), findsOneWidget);
+    });
+
+    testWidgets('where the document opens none of its screens, the offer '
+        'comes at once', (tester) async {
+      serverSays(numbers: {'path.freeScreens': 0});
+      final LearnPath path = _path;
+      expect(path.steps.whereType<ActStep>(), isNotEmpty);
+      await opened(
+        tester,
+        await readyApp(),
+        path.steps.whereType<ActStep>().last,
       );
-      openStep(here, app, _path, second);
-      await _settle(tester);
       expect(find.byType(ActScreen), findsNothing);
       expect(find.byType(PaywallScreen), findsOneWidget);
     });
   });
 
   group('played to its end', () {
-    /// Plays the step [id] with [play] and leaves it: what is kept of it.
+    /// Plays the step [id] with [play] and leaves it, by [leave] if it has an
+    /// end of its own after it: what is kept of it.
     Future<(PathReader, AppState)> played(
       WidgetTester tester,
       String id,
       Future<void> Function() play, {
-      String leave = 'act-next',
+      String? leave = 'act-next',
       Size size = const Size(390, 844),
     }) async {
       final AppState app = await readyApp({'knowit.plus': true});
@@ -276,24 +378,148 @@ void main() {
       await play();
       expect(PathReader(app).isDone(_step(id)), isTrue, reason: id);
       expect(find.byType(PathStepEnd), findsNothing);
-      await _tap(tester, leave);
-      expect(find.byType(PathStepEnd), findsOneWidget);
+      if (leave != null) {
+        await _tap(tester, leave);
+        expect(find.byType(PathStepEnd), findsOneWidget);
+      }
       return (PathReader(app), app);
     }
 
-    testWidgets('a read, page after page, there and back', (tester) async {
-      final ReadAct act = _step('prices-first-number').act as ReadAct;
+    testWidgets('a read, a screen at a time, there and back', (tester) async {
+      final StoryAct act = _step('prices-first-number').act as StoryAct;
+      final String first = act.screens.first.title!;
       final (PathReader reader, _) = await played(
         tester,
         'prices-first-number',
         () async {
-          expect(find.text(act.pages.first.title!), findsWidgets);
-          for (int i = 1; i < act.count; i++) {
-            await _tap(tester, 'act-next');
-          }
+          expect(find.text(first), findsOneWidget);
+          await _tap(tester, 'act-next');
+          expect(find.text(first), findsNothing);
+          // Its left edge goes back, as a story's does.
+          await tester.tapAt(const Offset(20, 300));
+          await _settle(tester);
+          expect(find.text(first), findsOneWidget);
+          await _through(tester, act, wrong: 1);
         },
+        leave: null,
       );
-      expect(reader.score(_step('prices-first-number')), isNull);
+      expect(act.outOf, greaterThan(1));
+      expect(reader.score(_step('prices-first-number')), (
+        right: act.outOf - 1,
+        of: act.outOf,
+      ));
+    });
+
+    testWidgets('a told step: what it asks is told on the next screen, or '
+        'where it is asked', (tester) async {
+      final StoryAct act = _step('prices-anchor').act as StoryAct;
+      expect(act.screens.where((s) => s.ask != null), isNotEmpty);
+      final (PathReader reader, _) = await played(
+        tester,
+        'prices-anchor',
+        () => _through(tester, act),
+        leave: null,
+      );
+      expect(reader.score(_step('prices-anchor')), (
+        right: act.outOf,
+        of: act.outOf,
+      ));
+    });
+
+    testWidgets('its last screen keeps what matters, and leads straight on to '
+        'the next step', (tester) async {
+      final AppState app = await readyApp({'knowit.plus': true});
+      final ActStep step = _step('prices-first-number');
+      final StoryAct act = step.act as StoryAct;
+      final List<PathStep> all = _path.steps.toList();
+      // Everything before it is done: what is next is the step after it.
+      for (final PathStep s in all.take(all.indexOf(step))) {
+        app.pathMarks['done:${s.id}'] = '1';
+      }
+      await _under(tester, (context) => openStep(context, app, _path, step));
+      await _through(tester, act);
+      for (final String point in act.screens.last.points) {
+        expect(find.text(point), findsOneWidget);
+      }
+      final ActStep next = all[all.indexOf(step) + 1] as ActStep;
+      expect(find.text('Next: ${next.act.title}'), findsOneWidget);
+      expect(_key('path-back'), findsOneWidget);
+      await _tap(tester, 'act-next');
+      await _settle(tester);
+      expect(
+        tester.widget<ActScreen>(find.byType(ActScreen)).step.id,
+        next.id,
+        reason: 'in its place, not over it',
+      );
+    });
+
+    testWidgets('having had it right is seen on a page of the colour too', (
+      tester,
+    ) async {
+      for (final bool coloured in [false, true]) {
+        Remote.adopt(
+          _document({
+            'told': {
+              ..._copy(_examples['prices-anchor']! as Json),
+              'screens': [
+                {
+                  'ask': {
+                    'question': 'Which?',
+                    'answers': ['This', 'That'],
+                    'right': 0,
+                  },
+                },
+                {'title': 'So, this', 'text': 'It was.', 'coloured': coloured},
+                {'title': 'And so on'},
+              ],
+            },
+          }),
+        );
+        final AppState app = await readyApp({'knowit.plus': true});
+        await tester.pumpWidget(const SizedBox());
+        await _open(tester, app, 'told');
+        await _through(tester, _step('told').act as StoryAct, screens: 1);
+        final Finder tick = find.byIcon(Icons.check_rounded);
+        final BoxDecoration disc =
+            tester
+                    .widget<Container>(
+                      find
+                          .ancestor(of: tick, matching: find.byType(Container))
+                          .first,
+                    )
+                    .decoration!
+                as BoxDecoration;
+        final Color colour = tester
+            .widget<StoryPlay>(find.byType(StoryPlay))
+            .stage
+            .look
+            .colour;
+        expect(disc.color == colour, !coloured);
+        expect(tester.widget<Icon>(tick).color == colour, coloured);
+      }
+    });
+
+    testWidgets('nothing goes on past a question before it is answered', (
+      tester,
+    ) async {
+      final StoryAct act = _step('prices-anchor').act as StoryAct;
+      final int at = act.screens.indexWhere((s) => s.ask != null);
+      await _open(
+        tester,
+        await readyApp({'knowit.plus': true}),
+        'prices-anchor',
+      );
+      await _through(tester, act, screens: at);
+      expect(_key('story-$at'), findsOneWidget);
+      await tester.tapAt(const Offset(350, 300));
+      await _settle(tester);
+      await tester.fling(_key('act-play'), const Offset(-200, 0), 900);
+      await _settle(tester);
+      expect(_key('story-$at'), findsOneWidget);
+      // Back is always open.
+      await tester.fling(_key('act-play'), const Offset(200, 0), 900);
+      await _settle(tester);
+      expect(_key('story-${at - 1}'), findsOneWidget);
     });
 
     testWidgets('a match, with one wrong try', (tester) async {

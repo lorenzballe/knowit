@@ -9132,7 +9132,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get fiveIntroHead => 'Пять вопросов. Пять тем. Один счёт.';
+  String get fiveIntroHead => 'Пять вопросов. Пять тем. Один счёт.';
 
   @override
   String get fiveIntroLine =>
@@ -11261,4 +11261,28 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get courseAnother => 'Выбрать другой';
+
+  @override
+  String get pathLabel => 'Путь';
+
+  @override
+  String chaptersCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n главы',
+      many: '$n глав',
+      few: '$n главы',
+      one: '$n глава',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pathStepOf(int at, int of) {
+    return 'Шаг $at из $of';
+  }
+
+  @override
+  String get pathNextStep => 'Следующий шаг';
 }

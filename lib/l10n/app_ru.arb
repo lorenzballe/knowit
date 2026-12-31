@@ -1952,7 +1952,7 @@
   "tfWhy": "Почему",
   "tfRightShort": "Верно.",
   "tfWrongShort": "Это {side}.",
-  "fiveIntroHead": "Пять вопросов. Пять тем. Один счёт.",
+  "fiveIntroHead": "Пять вопросов. Пять тем. Один счёт.",
   "fiveIntroLine": "Сегодня у всех одни и те же пять. Отвечай, фиксируй и смотри, где ты среди других.",
   "fiveIntroMinutes": "Около 2 мин",
   "fiveIntroPoints": "{max} очков",
@@ -2440,5 +2440,9 @@
   "nudgeAnswerTitle": "Ответ готов",
   "trialEndEyebrow": "Твои бесплатные дни закончились",
   "courseNextIn": "Дальше: {subject}",
-  "courseAnother": "Выбрать другой"
+  "courseAnother": "Выбрать другой",
+  "pathLabel": "Путь",
+  "chaptersCount": "{n, plural, one{{n} глава} few{{n} главы} many{{n} глав} other{{n} главы}}",
+  "pathStepOf": "Шаг {at} из {of}",
+  "pathNextStep": "Следующий шаг"
 }

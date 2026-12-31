@@ -17,6 +17,7 @@ import 'package:astuto/courses/lesson_page.dart';
 import 'package:astuto/explore/blocks/core/books_block.dart' show SubjectChips;
 import 'package:astuto/explore/blocks/core/learn_block.dart';
 import 'package:astuto/l10n/app_localizations.dart';
+import 'package:astuto/paths/path_search.dart';
 import 'package:astuto/paths/paths.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/state/app_state.dart';
@@ -327,14 +328,16 @@ void main() {
     expect(find.text('Choose another'), findsNothing);
   });
 
-  test('every one of a subject is on its path, with no change to the '
-      'document', () {
+  test('none of them is a step of the subject\'s path, and a search finds '
+      'every one', () {
     final LearnPath path = pathById('history')!;
-    final Set<String> there = {
-      for (final PathChapter c in path.everyChapter)
-        for (final PathStep s in c.steps)
-          if (s is LessonsStep) s.course.id,
-    };
-    expect(there, containsAll(['history-1', 'history-2', 'history-4']));
+    expect(
+      path.everyChapter.expand((c) => c.steps).whereType<LessonsStep>(),
+      isEmpty,
+    );
+    expect(
+      {for (final PathFound f in coursesFound()) f.id},
+      containsAll(['course:history-1', 'course:history-2', 'course:history-4']),
+    );
   });
 }

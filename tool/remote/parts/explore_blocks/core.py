@@ -20,7 +20,7 @@ PHONE = 375
 ACROSS = PHONE - 40
 
 # What every section may carry, whatever its block.
-BASE = {"id", "block", "audience", "gap", "subjectPages", "replacedBy", "style", "quiet"}
+BASE = {"id", "block", "audience", "gap", "subjectGap", "subjectPages", "replacedBy", "style", "quiet"}
 WORDS = {"title", "subtitle"}
 
 

@@ -8499,7 +8499,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get fiveIntroHead => 'Five questions. Five subjects. One score.';
+  String get fiveIntroHead => 'Five questions. Five subjects. One score.';
 
   @override
   String get fiveIntroLine =>
@@ -10545,4 +10545,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get courseAnother => 'Choose another';
+
+  @override
+  String get pathLabel => 'Path';
+
+  @override
+  String chaptersCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n chapters',
+      one: '1 chapter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pathStepOf(int at, int of) {
+    return 'Step $at of $of';
+  }
+
+  @override
+  String get pathNextStep => 'Next step';
 }

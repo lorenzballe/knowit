@@ -81,6 +81,13 @@ class CommonFieldsTest(unittest.TestCase):
         self.assertTrue(one(got, "section 'd': `size` is a name"))
         self.assertEqual(problems({"id": "e", "block": "today", "gap": 0, "limit": 12}), [])
 
+    def test_a_section_may_stand_apart_on_a_subjects_page_alone(self):
+        # Today's three opens Explore, and follows the courses on a subject's page.
+        for block in ("three", "learn", "today"):
+            self.assertEqual(problems({"id": "a", "block": block, "gap": 8, "subjectGap": 24}), [], block)
+            got = problems({"id": "a", "block": block, "subjectGap": 121})
+            self.assertTrue(one(got, "subjectGap"), (block, got))
+
     def test_subject_pages_is_true_or_false_on_any_block(self):
         got = problems({"id": "a", "block": "promo", "subjectPages": "no"})
         self.assertTrue(one(got, "section 'a': `subjectPages` is true or false"))

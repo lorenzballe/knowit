@@ -81,8 +81,9 @@ void main() {
         final PathStep last = c.steps.last;
         if (last is! CheckStep) unasked.add(path.name);
         if (last is CheckStep) {
+          // Its own questions, or the cards' of its themes.
           expect(
-            last.cards.length,
+            last.own > 0 ? last.own : last.cards.length,
             greaterThanOrEqualTo(kPathQuestions.value),
             reason: '${path.id} ${c.id}',
           );
@@ -124,10 +125,14 @@ void main() {
     }
   });
 
-  test('the first step of every path is the best of it, made by hand, and its '
-      'cards do not come back', () {
+  test('the first step of every path is told, or the best of it, made by hand, '
+      'whose cards do not come back', () {
     int again = 0;
     for (final LearnPath path in [...everySubjectPath(), ...everySkillPath()]) {
+      if (path.steps.first case ActStep(:final act)) {
+        expect(act.kind, 'story', reason: path.id);
+        continue;
+      }
       final List<CardsStep> steps = path.steps.whereType<CardsStep>().toList();
       final CardsStep first = steps.first;
       expect(first.title, isNotNull, reason: path.id);
@@ -229,7 +234,8 @@ void main() {
       }
     }
     expect(reader.isFinished(path), isTrue);
-    expect(reader.next(path)!.id, path.deeper!.steps.first.id);
+    // On to what goes deeper, where the subject has more than its chapters.
+    expect(reader.next(path)?.id, path.deeper?.steps.firstOrNull?.id);
   });
 
   test('on the free plan the first step is whole, the others open', () async {
@@ -493,6 +499,22 @@ void main() {
       'food',
       'space',
     ]);
+  });
+
+  test('a chapter on two paths is answered once', () async {
+    final PathReader reader = PathReader(await _reader());
+    const CheckStep here = CheckStep('economics/prices', [], own: 9);
+    const CheckStep there = CheckStep('skill.money/prices', [], own: 9);
+    reader.answered(here, [true, true, false, true, true]);
+    expect(reader.isDone(there), isTrue);
+    expect(reader.score(there), (right: 4, of: 5));
+    // Taken again on the other, it is the last time that counts, on both.
+    reader.answered(there, [true, true, true, true, true]);
+    expect(reader.score(here), (right: 5, of: 5));
+
+    // Asked from the cards, the questions are each path's own.
+    reader.answered(const CheckStep('economics/odds', []), [true]);
+    expect(reader.isDone(const CheckStep('maths/odds', [])), isFalse);
   });
 
   test('the marks come back, on this phone and on another', () async {

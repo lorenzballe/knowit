@@ -445,7 +445,8 @@ class AppState extends ChangeNotifier {
   /// What the reader did on the paths (lib/paths/paths.dart), by name: a
   /// path they took up (`follow:economics`, and when), a step read to its
   /// end (`done:economics.pricing_tricks/1`), a chapter's questions and how
-  /// they went (`check:economics/prices`, "4/5"). On the phone and in the
+  /// they went (`check:economics/prices`, "4/5"), the steps they went past to
+  /// answer them first (`past:economics/prices`). On the phone and in the
   /// account's backup.
   Map<String, String> pathMarks = {};
 
@@ -5337,7 +5338,7 @@ class AppState extends ChangeNotifier {
   List<Reminder> reminderPlan({DateTime? now}) {
     final l = _strings;
     final (int hour, int minute) = _notifyClock;
-    final DateTime clock = now ?? DateTime.now();
+    final DateTime clock = now ?? _clock();
     final DateTime? lastDone = dayClosed
         ? DateTime(today.year, today.month, today.day)
         : _dateOf(lastCompletionDate);

@@ -9471,10 +9471,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get areaCanDo => '할 수 있게 될 것';
 
   @override
-  String get areaContinue => '경로 계속하기';
+  String get areaContinue => '길 계속 걷기';
 
   @override
-  String get areaStart => '경로 시작하기';
+  String get areaStart => '길 시작하기';
 
   @override
   String get areaStepDone => '완료';
@@ -10069,4 +10069,25 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get courseAnother => '다른 코스 고르기';
+
+  @override
+  String get pathLabel => '길';
+
+  @override
+  String chaptersCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '총 $n장',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pathStepOf(int at, int of) {
+    return '$at/$of단계';
+  }
+
+  @override
+  String get pathNextStep => '다음 단계';
 }

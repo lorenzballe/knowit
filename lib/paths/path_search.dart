@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 
 import '../courses/course_box.dart' show CourseMini;
 import '../courses/courses.dart';
+import '../courses/courses_screen.dart' show openCourse;
 import '../courses/lesson_stops.dart' show CourseObject;
 import '../data/genre_names.dart';
 import '../data/topics.dart';
@@ -199,6 +200,13 @@ List<PathFound> _foundFor(_Asked what, AppState app, AppLocalizations l) {
       }
     }
   }
+  // The courses stand by the paths, not on them.
+  for (final PathFound course in coursesFound()) {
+    final PathStep step = course.step!;
+    if (step is LessonsStep) {
+      look(course, 1, [step.course.title], target: step.id);
+    }
+  }
   // What only begins as something typed whole does is in the way of what it
   // names: "legge" is the law, and no reading of anything.
   if (hits.any((h) => h.fit < 2)) hits.removeWhere((h) => h.fit == 4);
@@ -220,13 +228,12 @@ List<PathFound> _foundFor(_Asked what, AppState app, AppLocalizations l) {
   ];
 }
 
-/// Every course, as the search shows one: on the path of its subject, in the
-/// subjects' order.
+/// Every course, as the search shows one: with its subject, in the subjects'
+/// order. A course is free of the path, unless the document makes a step of it.
 List<PathFound> coursesFound() => [
   for (final LearnPath path in everySubjectPath())
-    for (final PathChapter chapter in path.everyChapter)
-      for (final PathStep step in chapter.steps)
-        if (step is LessonsStep) PathFound(path, chapter: chapter, step: step),
+    for (final Course c in coursesOf(path.name))
+      PathFound(path, step: LessonsStep(c)),
 ];
 
 /// Every path: those the reader took up, the latest first, those they asked
@@ -720,7 +727,9 @@ class PathFoundRow extends StatelessWidget {
       },
       title: title,
       line: line,
-      onTap: () => step != null
+      onTap: () => step is LessonsStep
+          ? openCourse(context, step.course)
+          : step != null
           ? openStep(context, app, path, step, from: 'search')
           : openPathPage(
               context,

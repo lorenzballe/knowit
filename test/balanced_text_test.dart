@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:astuto/widgets/balanced_text.dart';
+import 'package:astuto/widgets/fit_text.dart';
 
 /// In the test face every letter and space is a square as wide as the type
 /// is tall, so a width is a count of characters.
@@ -84,6 +85,53 @@ void main() {
     final Size set = _set(tester);
     expect(set.height, 40);
     expect(set.width, lessThanOrEqualTo(300));
+  });
+
+  group('a title that may give of its size for a line', () {
+    Future<Size> set(
+      WidgetTester tester,
+      String text, {
+      double saves = 1,
+      double least = 5,
+    }) async {
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Align(
+            alignment: Alignment.topLeft,
+            child: SizedBox(
+              width: 220,
+              child: FitText(
+                text,
+                style: _style,
+                maxLines: 4,
+                minSize: least,
+                balanced: true,
+                savesLine: saves,
+              ),
+            ),
+          ),
+        ),
+      );
+      return _set(tester);
+    }
+
+    testWidgets('comes down where that saves one, and no further than it '
+        'must', (tester) async {
+      // 24 characters in 22 at ten: at nine they are 216 across.
+      const String text = 'aaaa bbbb cccc dddd eeee';
+      expect((await set(tester, text)).height, 20);
+      expect((await set(tester, text, saves: .88)).height, 9);
+      // 26 of them would want eight, and that would be seen.
+      expect((await set(tester, '$text ff', saves: .88)).height, 20);
+      expect((await set(tester, '$text ff', saves: .8)).height, 8);
+    });
+
+    testWidgets('and never under the least there is', (tester) async {
+      const String text = 'aaaa bbbb cccc dddd eeee';
+      expect((await set(tester, text, saves: .5, least: 9.5)).height, 20);
+      expect((await set(tester, 'aaaa bbbb', saves: .5)).height, 10);
+    });
   });
 
   group('ProseText', () {

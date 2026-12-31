@@ -8120,7 +8120,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get fiveIntroHead => '5つの問い。5つの分野。スコアはひとつ。';
+  String get fiveIntroHead => '5つの問い。5つの分野。\nスコアは1つ。';
 
   @override
   String get fiveIntroLine => '今日は全員が同じ5問。答えて確定し、みんなの中での位置を確かめよう。';
@@ -9427,10 +9427,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get areaCanDo => 'できるようになること';
 
   @override
-  String get areaContinue => 'コースを続ける';
+  String get areaContinue => '道のりを続ける';
 
   @override
-  String get areaStart => 'コースを始める';
+  String get areaStart => '道のりを始める';
 
   @override
   String get areaStepDone => '完了';
@@ -10025,4 +10025,21 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get courseAnother => 'ほかのコースを選ぶ';
+
+  @override
+  String get pathLabel => '道のり';
+
+  @override
+  String chaptersCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '全$n章');
+    return '$_temp0';
+  }
+
+  @override
+  String pathStepOf(int at, int of) {
+    return 'ステップ $at/$of';
+  }
+
+  @override
+  String get pathNextStep => '次のステップ';
 }

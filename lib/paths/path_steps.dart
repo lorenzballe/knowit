@@ -15,8 +15,6 @@ import '../data/topics.dart';
 import '../explore/blocks/core/paths_block.dart' show PathMore, kPathFree;
 import '../l10n/l10n.dart';
 import '../analytics.dart';
-import '../books/dock_foot.dart' show DockFootless;
-import '../measure/screens.dart';
 import '../models/pill.dart';
 import '../screens/deck_viewer_screen.dart';
 import '../state/app_state.dart';
@@ -27,7 +25,8 @@ import '../widgets/premium.dart';
 import '../widgets/scaled_text.dart';
 import '../widgets/subject_icon.dart';
 import 'act_screen.dart';
-import 'acts.dart' show PageAct, actWord;
+import 'acts.dart' show PageAct, PathAct, StoryAct, actWord, asksOf;
+import 'chapter_end.dart' show PathCheckEnd;
 import 'path_rows.dart' show openPathPage;
 import 'paths.dart';
 
@@ -42,6 +41,13 @@ PathLook lookOf(BuildContext context, LearnPath path, [PathChapter? chapter]) {
   if (skill != null) return (colour: skill.colour, ink: inkOn(skill.colour));
   final TopicStyle style = kTopics[path.name]!;
   return (colour: shadeOf(path, chapter) ?? style.color, ink: style.ink);
+}
+
+/// The colour of [path] on what is dark by day as by night: the one it has by
+/// night. Thinking is graphite on paper, and would be black on black.
+Color nightOf(BuildContext context, LearnPath path, [PathChapter? chapter]) {
+  final Color c = lookOf(context, path, chapter).colour;
+  return c == DayGround.colour(kThinkingWhite) ? kThinkingWhite : c;
 }
 
 /// The shade of its subject's colour that [chapter]'s cards wear, as much of
@@ -156,7 +162,7 @@ String stepKind(BuildContext context, PathStep step) => switch (step) {
     '${act.kind}.kind',
     languageOf(context.l10n),
     switch (act.kind) {
-      'read' => 'Read',
+      'read' || 'story' => 'Read',
       'match' => 'Match',
       'order' => 'Put in order',
       'sort' => 'Sort',
@@ -250,20 +256,29 @@ Future<void> openStep(
       } else {
         await _ask(context, app, path, step, home: atHome);
       }
-    case ActStep():
-      Future<void> play() async {
+    case ActStep(:final PathAct act):
+      Future<void> play([int? free]) async {
         reader.follow(path);
         await Navigator.of(context).push(
           AstuteRoute<void>(
-            builder: (_) =>
-                ActScreen(app: app, path: path, step: step, home: atHome),
+            builder: (_) => ActScreen(
+              app: app,
+              path: path,
+              step: step,
+              free: free,
+              home: atHome,
+            ),
           ),
         );
       }
-      if (locked) {
-        await requirePlus(context, app, play, source: 'path');
-      } else {
+      if (!locked) {
         await play();
+      } else if (act is StoryAct && kPathFreeScreens.value > 0) {
+        // What is told opens on its first screens, then on the way to the
+        // rest; there is always some of it left to open.
+        await play(math.min(kPathFreeScreens.value, act.count - 1));
+      } else {
+        await requirePlus(context, app, play, source: 'path');
       }
     case CardsStep():
       reader.follow(path);
@@ -326,6 +341,19 @@ Future<void> _ask(
   required bool home,
 }) {
   final PathReader reader = PathReader(app)..follow(path);
+  if (check.own > 0) {
+    return Navigator.of(context).push(
+      AstuteRoute<void>(
+        builder: (_) => ActScreen(
+          app: app,
+          path: path,
+          step: check,
+          turn: reader.score(check) == null ? 0 : _turn++,
+          home: home,
+        ),
+      ),
+    );
+  }
   final List<Pill> asked = shaded(
     path,
     reader.chapterOf(path, check),
@@ -348,7 +376,7 @@ Future<void> _ask(
             for (final Pill p in asked) said[p.id] ?? false,
           ];
           final int good = right.where((r) => r).length;
-          app.markPaths({'check:${check.id}': '$good/${right.length}'});
+          reader.answered(check, right);
           Analytics.capture('path check taken', {
             'path': path.id,
             'chapter': reader.chapterOf(path, check).id,
@@ -588,6 +616,10 @@ String stepAsks(AppState app, PathStep step) => switch (step) {
         .question,
   LessonsStep(:final Course course) => course.line,
   ActStep() => step.inLanguage(app.remoteHere.language).ask,
+  CheckStep(:final int own, :final String chapter) when own > 0 => asksOf(
+    chapter,
+    app.remoteHere.language,
+  ).first.question,
   CheckStep() => PathReader(app).questions(step).first.question,
 };
 
@@ -639,7 +671,7 @@ class PathGo extends StatelessWidget {
         const Gap(16),
         ChunkyButton(
           key: const ValueKey('path-next'),
-          label: context.l10n.nextStep,
+          label: context.l10n.pathNextStep,
           fill: look.ink,
           ink: look.colour,
           height: 54,
@@ -663,6 +695,22 @@ class PathGo extends StatelessWidget {
 /// Back to the path's contents: the page under this one, or, where the step
 /// was taken from elsewhere (Explore's row, the card after the fifth), the
 /// path's own page in its place.
+void backToPath(
+  BuildContext context,
+  AppState app,
+  LearnPath path, {
+  required bool home,
+}) {
+  final NavigatorState nav = Navigator.of(context);
+  if (home) {
+    nav.maybePop();
+    return;
+  }
+  nav.pop();
+  openPathPage(nav.context, app, path, from: 'step done');
+}
+
+/// [backToPath], in words.
 class _Back extends StatelessWidget {
   const _Back({
     required this.app,
@@ -676,22 +724,12 @@ class _Back extends StatelessWidget {
   final bool home;
   final Color ink;
 
-  void _go(BuildContext context) {
-    final NavigatorState nav = Navigator.of(context);
-    if (home) {
-      nav.maybePop();
-      return;
-    }
-    nav.pop();
-    openPathPage(nav.context, app, path, from: 'step done');
-  }
-
   @override
   Widget build(BuildContext context) => _Quiet(
     key: const ValueKey('path-back'),
     label: context.l10n.pathBack,
     ink: ink,
-    onTap: () => _go(context),
+    onTap: () => backToPath(context, app, path, home: home),
   );
 }
 
@@ -725,362 +763,4 @@ class _Quiet extends StatelessWidget {
       ),
     ),
   );
-}
-
-/// A chapter's questions, answered: how many were right, which, and the way
-/// on.
-class PathCheckEnd extends StatelessWidget implements NamedScreen {
-  const PathCheckEnd({
-    super.key,
-    required this.app,
-    required this.path,
-    required this.check,
-    required this.asked,
-    required this.right,
-    this.home = true,
-  });
-
-  final AppState app;
-  final LearnPath path;
-  final CheckStep check;
-
-  /// Whether the path is the page under this one.
-  final bool home;
-
-  /// The questions, in order, and whether each was right.
-  final List<Pill> asked;
-  final List<bool> right;
-
-  @override
-  String get screenName => 'path check done';
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final PathReader reader = PathReader(app);
-    final PathChapter chapter = reader.chapterOf(path, check);
-    final PathLook look = lookOf(context, path, chapter);
-    final PathStep? next = reader.next(path);
-    final int good = right.where((r) => r).length;
-    final bool passed = good * 100 >= right.length * kPathPass.value;
-    void again() {
-      final NavigatorState nav = Navigator.of(context);
-      nav.pop();
-      openStep(nav.context, app, path, check, home: home);
-    }
-
-    return ScreenView(
-      name: 'path check done',
-      child: Scaffold(
-        backgroundColor: look.colour,
-        body: DockFootless(
-          child: Builder(
-            builder: (context) => SafeArea(
-              child: Pad(
-                padding: const EdgeInsets.fromLTRB(24, 20, 24, 4),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _head(context, reader, chapter, look, good),
-                    const Gap(14),
-                    Expanded(
-                      child: _Answers(
-                        app: app,
-                        asked: asked,
-                        right: right,
-                        look: look,
-                      ),
-                    ),
-                    const Gap(14),
-                    if (passed && next != null) ...[
-                      PathGo(
-                        app: app,
-                        path: path,
-                        step: next,
-                        look: look,
-                        home: home,
-                      ),
-                      // The way on with few of them right, as the server may
-                      // have it ([kPathPass]): the words over it ask for
-                      // others to try, so they are here too.
-                      if (!_mostRight(good))
-                        _Quiet(
-                          key: const ValueKey('path-again'),
-                          label: l.pathCheckAgain,
-                          ink: look.ink,
-                          onTap: again,
-                        ),
-                    ] else
-                      ChunkyButton(
-                        key: const ValueKey('path-again'),
-                        label: l.pathCheckAgain,
-                        fill: look.ink,
-                        ink: look.colour,
-                        height: 54,
-                        onPressed: again,
-                      ),
-                    _Back(app: app, path: path, home: home, ink: look.ink),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  /// Whether [good] of them right is most of them, as the words say it.
-  bool _mostRight(int good) => good * 5 >= right.length * 3;
-
-  Widget _head(
-    BuildContext context,
-    PathReader reader,
-    PathChapter chapter,
-    PathLook look,
-    int good,
-  ) {
-    final l = context.l10n;
-    final bool most = _mostRight(good);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        PathMark(path: path, size: 26, ink: look.ink),
-        const Gap(14),
-        Semantics(
-          header: true,
-          child: FitText(
-            reader.isFinished(path)
-                ? l.pathWalked
-                : reader.isWhole(chapter)
-                ? l.pathChapterDone
-                : l.gameShareScore(good, right.length),
-            maxLines: 2,
-            minSize: 26,
-            style: AppText.display(
-              size: 44,
-              weight: FontWeight.w600,
-              height: 1.04,
-              spacing: -1.4,
-              color: look.ink,
-            ),
-          ),
-        ),
-        const Gap(12),
-        Text(
-          [
-            // Said once: where the title is not the score already.
-            if (reader.isFinished(path) || reader.isWhole(chapter))
-              '${l.gameShareScore(good, right.length)}.',
-            good == right.length
-                ? l.pathCheckAll
-                : most
-                ? l.pathCheckMost
-                : l.pathCheckSome,
-          ].join(' '),
-          key: const ValueKey('path-score'),
-          style: AppText.body(
-            size: 17,
-            weight: FontWeight.w500,
-            height: 1.4,
-            color: look.ink,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// The questions one under the other, all of them in view: as large as the
-/// room allows, cut to three lines and then to two where they must be (a tap
-/// opens the card), and the room left over shared between them. Only where
-/// even that does not fit, a small phone at a large text size, they move
-/// under the finger.
-class _Answers extends StatelessWidget {
-  const _Answers({
-    required this.app,
-    required this.asked,
-    required this.right,
-    required this.look,
-  });
-
-  final AppState app;
-  final List<Pill> asked;
-  final List<bool> right;
-  final PathLook look;
-
-  /// The sizes tried, the largest first, and the lines each may take.
-  static const List<(double, int)> _tries = [
-    (15, 4),
-    (14.5, 4),
-    (14, 4),
-    (13.5, 4),
-    (13.5, 3),
-    (13, 3),
-    (14, 2),
-    (13, 2),
-  ];
-
-  static TextStyle _style(double size, Color ink) => AppText.body(
-    size: size,
-    weight: FontWeight.w600,
-    height: 1.3,
-    color: ink,
-  );
-
-  /// How tall the questions stand at [size] in [width], none of them over
-  /// [lines], the rules between them counted and no room around them.
-  double _tall(BuildContext context, double size, int lines, double width) {
-    final TextStyle style = DefaultTextStyle.of(context).style
-        .merge(_style(size, look.ink));
-    double sum = asked.length - 1;
-    for (final Pill q in asked) {
-      final TextPainter painter = TextPainter(
-        text: TextSpan(text: q.question, style: style),
-        textDirection: Directionality.of(context),
-        textScaler: MediaQuery.textScalerOf(context),
-        maxLines: lines,
-      )..layout(maxWidth: width);
-      sum += math.max(_Answered.disc, painter.height);
-      painter.dispose();
-    }
-    return sum;
-  }
-
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) {
-      final double width = box.maxWidth - _Answered.disc - _Answered.gap;
-      double size = 0, room = 0;
-      int lines = 0;
-      for (final (double s, int most) in _tries) {
-        (size, lines) = (s, most);
-        room =
-            (box.maxHeight - _tall(context, s, most, width)) /
-            (asked.length * 2);
-        if (room >= 8) break;
-      }
-      return SingleChildScrollView(
-        child: Column(
-          children: [
-            for (final (int i, Pill q) in asked.indexed)
-              _Answered(
-                app: app,
-                pill: q,
-                right: right[i],
-                look: look,
-                at: i,
-                last: i == asked.length - 1,
-                style: _style(size, look.ink),
-                lines: lines,
-                room: room.clamp(7, 20).toDouble(),
-              ),
-          ],
-        ),
-      );
-    },
-  );
-}
-
-/// One of the questions: a full disc with its tick when right, a faint one
-/// when not, each landing in its turn; a tap opens its card, to see why.
-class _Answered extends StatelessWidget {
-  const _Answered({
-    required this.app,
-    required this.pill,
-    required this.right,
-    required this.look,
-    required this.at,
-    required this.last,
-    required this.style,
-    required this.lines,
-    required this.room,
-  });
-
-  /// The disc's side, and the gap to the words.
-  static const double disc = 30, gap = 14;
-
-  final AppState app;
-  final Pill pill;
-  final bool right;
-  final PathLook look;
-  final TextStyle style;
-  final int lines;
-
-  /// The room over it and under it.
-  final double room;
-  final int at;
-  final bool last;
-
-  @override
-  Widget build(BuildContext context) {
-    final Widget mark = Container(
-      width: disc,
-      height: disc,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: right ? look.ink : look.ink.withValues(alpha: 0.16),
-      ),
-      child: Icon(
-        right ? Icons.check_rounded : Icons.close_rounded,
-        size: 19,
-        color: right ? look.colour : look.ink,
-      ),
-    );
-    final int wait = 200 + at * 140;
-    return Semantics(
-      button: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () => Navigator.of(context).push(
-          AstuteRoute<void>(
-            builder: (context) => DeckViewerScreen(
-              app: app,
-              deck: [pill],
-              title: context.l10n.pathCheck,
-              source: 'path check',
-            ),
-          ),
-        ),
-        child: Container(
-          padding: margins(context, EdgeInsets.symmetric(vertical: room)),
-          decoration: BoxDecoration(
-            border: last
-                ? null
-                : Border(
-                    bottom: BorderSide(color: look.ink.withValues(alpha: 0.16)),
-                  ),
-          ),
-          child: Row(
-            children: [
-              if (MediaQuery.disableAnimationsOf(context))
-                mark
-              else
-                TweenAnimationBuilder<double>(
-                  tween: Tween(begin: 0, end: 1),
-                  duration: Duration(milliseconds: wait + 420),
-                  curve: Interval(
-                    wait / (wait + 420),
-                    1,
-                    curve: Curves.easeOutBack,
-                  ),
-                  builder: (_, v, child) =>
-                      Transform.scale(scale: v, child: child),
-                  child: mark,
-                ),
-              const SizedBox(width: gap),
-              Expanded(
-                child: Text(
-                  pill.question,
-                  maxLines: lines,
-                  overflow: TextOverflow.ellipsis,
-                  style: style,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
 }

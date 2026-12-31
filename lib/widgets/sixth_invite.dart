@@ -135,7 +135,7 @@ class SixthInviteCard extends StatelessWidget {
             (wide) => _stepFace(context, path, s, wide, behind: i + 1),
         ],
       ),
-      action: context.l10n.nextStep,
+      action: context.l10n.pathNextStep,
       onAction: () {
         _went('path', id: step.id);
         openStep(context, app, path, step, from: 'sixth card');

@@ -1,19 +1,21 @@
 /// The two shapes a path is offered in where there are several, both made of
-/// its own picture: a card with the next thing to do on the foot of it, and
-/// a poster with its name.
+/// its own picture, its sign (sign.dart) or its road: a card with the next
+/// thing to do on the foot of it, and a poster with its name.
 library;
 
 import 'package:flutter/material.dart';
 
+import '../data/topics.dart' show legibleOn;
 import '../l10n/l10n.dart';
 import '../remote/knobs.dart';
 import '../theme.dart';
 import '../widgets/fit_text.dart';
 import '../widgets/picture_card.dart';
-import 'path_chapter.dart' show pathLine;
 import 'path_road.dart' show PathCrop;
 import 'path_steps.dart';
 import 'paths.dart';
+import 'sign.dart' show SignPicture;
+import 'sign_card.dart' show wearsSign;
 
 /// How far down its picture a card and a poster start, in hundredths of the
 /// picture's height (`path.cardTop`, `path.posterTop`), so that the sun is
@@ -71,7 +73,14 @@ String stepFar(BuildContext context, PathReader reader, PathStep step) {
   };
 }
 
-/// A path the reader is on, or could be: its road, what comes next, and the
+/// The colour of a path's bars on its card, which is dark by day as by night:
+/// the path's own, or white where the card would swallow it.
+Color _barsOf(BuildContext context, LearnPath path) {
+  final Color c = nightOf(context, path);
+  return legibleOn(c, Colors.black, min: 2.6) == c ? c : Colors.white;
+}
+
+/// A path the reader is on, or could be: its sign, what comes next, and the
 /// way straight on to it.
 class PathCard extends StatelessWidget {
   const PathCard({
@@ -93,13 +102,20 @@ class PathCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => PictureCard(
-    picture: PathCrop(path, top: kPathCardTop.value / 100),
+    picture: wearsSign(reader.app, path)
+        ? SignPicture(
+            path,
+            chapter: reader.chapterNow(path),
+            room: const EdgeInsets.fromLTRB(124, 14, 14, 98),
+            alignment: Alignment.centerRight,
+          )
+        : PathCrop(path, top: kPathCardTop.value / 100),
     kicker: pathName(context, path),
     title: stepTitle(context, step),
     line: stepWhere(context, reader, path, step),
     short: stepFar(context, reader, step),
     shares: [for (final PathChapter c in path.chapters) reader.shareOf(c)],
-    colour: pathLine(context, path),
+    colour: _barsOf(context, path),
     onTap: onTap,
     onGo: onGo,
     goKey: ValueKey('your-path-go-${path.id}'),
@@ -139,7 +155,14 @@ class PathPoster extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            PathCrop(path, top: kPathPosterTop.value / 100, zoom: 1.25),
+            if (wearsSign(reader.app, path))
+              SignPicture(
+                path,
+                chapter: reader.isBegun(path) ? reader.chapterNow(path) : null,
+                room: const EdgeInsets.fromLTRB(20, 18, 20, 72),
+              )
+            else
+              PathCrop(path, top: kPathPosterTop.value / 100, zoom: 1.25),
             const DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
@@ -181,7 +204,7 @@ class PathPoster extends StatelessWidget {
                         for (final PathChapter c in path.chapters)
                           reader.shareOf(c),
                       ],
-                      colour: pathLine(context, path),
+                      colour: _barsOf(context, path),
                       track: const Color(0x47FFFFFF),
                       height: 3.5,
                     ),

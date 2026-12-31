@@ -9518,7 +9518,7 @@
   "@tfRightShort": {"description": "Verdict when the reader's true-or-false call was right."},
   "tfWrongShort": "It's {side}.",
   "@tfWrongShort": {"description": "Verdict when it was wrong. {side} is the right side, True or False.", "placeholders": {"side": {"type": "String"}}},
- "fiveIntroHead": "Five questions. Five subjects. One score.",
+ "fiveIntroHead": "Five questions. Five subjects. One score.",
  "@fiveIntroHead": {"description": "Today's challenge, before it is played: the head on its card at the top of Explore. Short; says the game in one breath."},
  "fiveIntroLine": "The same five for everyone today. Answer, lock it in, and see where you stand.",
  "@fiveIntroLine": {"description": "Today's challenge, before it is played: the line under the head, what to do and what comes at the end (the score set among today's players)."},
@@ -10497,5 +10497,13 @@
   "courseNextIn": "Next in {subject}",
   "@courseNextIn": {"description": "Over the next course of the same subject, on the page at the end of a course.", "placeholders": {"subject": {"type": "String"}}},
   "courseAnother": "Choose another",
-  "@courseAnother": {"description": "At the end of a course, under the next of its subject: the way to all the courses, to choose another."}
+  "@courseAnother": {"description": "At the end of a course, under the next of its subject: the way to all the courses, to choose another."},
+  "pathLabel": "Path",
+  "@pathLabel": {"description": "What a path is called on its card, before how many chapters it has: Path · 4 chapters"},
+  "chaptersCount": "{n, plural, =1{1 chapter} other{{n} chapters}}",
+  "@chaptersCount": {"description": "How many chapters a path has", "placeholders": {"n": {"type": "int"}}},
+  "pathStepOf": "Step {at} of {of}",
+  "@pathStepOf": {"description": "A path: which step of its chapter this is. The word is the one the other lines on paths use.", "placeholders": {"at": {"type": "int"}, "of": {"type": "int"}}},
+  "pathNextStep": "Next step",
+  "@pathNextStep": {"description": "A path: the way on to its next step, as a button or over its name."}
 }

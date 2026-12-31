@@ -1952,7 +1952,7 @@
   "tfWhy": "Perché",
   "tfRightShort": "Esatto.",
   "tfWrongShort": "È {side}.",
-  "fiveIntroHead": "Cinque domande. Cinque materie. Un punteggio.",
+  "fiveIntroHead": "Cinque domande. Cinque materie. Un punteggio.",
   "fiveIntroLine": "Le stesse cinque per tutti, oggi. Rispondi, conferma e scopri come te la cavi rispetto agli altri.",
   "fiveIntroMinutes": "Circa 2 min",
   "fiveIntroPoints": "{max} punti",
@@ -2440,5 +2440,9 @@
   "nudgeAnswerTitle": "È arrivata la risposta",
   "trialEndEyebrow": "I tuoi giorni gratis sono finiti",
   "courseNextIn": "Il prossimo in {subject}",
-  "courseAnother": "Scegline un altro"
+  "courseAnother": "Scegline un altro",
+  "pathLabel": "Percorso",
+  "chaptersCount": "{n, plural, =1{1 capitolo} other{{n} capitoli}}",
+  "pathStepOf": "Tappa {at} di {of}",
+  "pathNextStep": "Prossima tappa"
 }

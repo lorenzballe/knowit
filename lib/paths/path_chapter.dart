@@ -27,10 +27,12 @@ import '../widgets/chunky.dart';
 import '../widgets/premium.dart';
 import '../widgets/sheet_actions.dart';
 import 'act_icon.dart';
+import 'chapter_page.dart';
 import 'path_order.dart';
 import 'path_road.dart' show PathCrop;
 import 'path_steps.dart';
 import 'paths.dart';
+import 'sign.dart';
 
 /// Whether a step of a chapter has what it is drawn on its mark: cards, a
 /// page to read, a match, an order (`path.signs`). Off, its number.
@@ -90,8 +92,10 @@ String chapterLine(
   return steps ? '${l.pathStepsCount(of)} · $takes' : takes;
 }
 
-/// Opens [chapter] of [path] over the page: what is in it, and the way into
-/// each of its steps. A step read to its end comes back here.
+/// Opens [chapter] of [path], what is in it and the way into each of its
+/// steps: on a page of its own (chapter_page.dart), or, for a path without a
+/// sign, on a sheet over the one it is taken from. A step read to its end
+/// comes back here.
 Future<void> openChapter(
   BuildContext context,
   AppState app,
@@ -106,6 +110,9 @@ Future<void> openChapter(
     'chapter': chapter.id,
     'is_plus': app.isPlus,
   });
+  if (hasSign(app, path)) {
+    return openChapterPage(context, app, path, chapter, note: note);
+  }
   return showAstuteSheet<void>(
     context,
     builder: dressed(

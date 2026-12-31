@@ -2273,8 +2273,8 @@
   "skillMoveNew": "아직 안 해봤어요",
   "skillTrain": "5분 훈련",
   "areaCanDo": "할 수 있게 될 것",
-  "areaContinue": "경로 계속하기",
-  "areaStart": "경로 시작하기",
+  "areaContinue": "길 계속 걷기",
+  "areaStart": "길 시작하기",
   "areaStepDone": "완료",
   "firstPairsTitle": "어느 쪽을 열어 볼까요?",
   "firstPairsBody": "끌리는 쪽을 누르세요. 네 번이면 됩니다.",
@@ -2440,5 +2440,9 @@
   "nudgeAnswerTitle": "정답이 나왔어요",
   "trialEndEyebrow": "무료 이용 기간이 끝났어요",
   "courseNextIn": "{subject}, 다음 코스",
-  "courseAnother": "다른 코스 고르기"
+  "courseAnother": "다른 코스 고르기",
+  "pathLabel": "길",
+  "chaptersCount": "{n, plural, other{총 {n}장}}",
+  "pathStepOf": "{at}/{of}단계",
+  "pathNextStep": "다음 단계"
 }

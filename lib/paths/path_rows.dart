@@ -145,7 +145,7 @@ class YourPathRow extends StatelessWidget {
               const Gap.across(18),
               Semantics(
                 button: true,
-                label: context.l10n.nextStep,
+                label: context.l10n.pathNextStep,
                 child: GestureDetector(
                   key: ValueKey('your-path-go-${path.id}'),
                   behavior: HitTestBehavior.opaque,

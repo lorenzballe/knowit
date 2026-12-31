@@ -1,6 +1,12 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import 'balanced_text.dart';
+
+/// What a title gives of its size to stand on a line less: too little to be
+/// seen, enough for its last word not to be alone ([FitText.savesLine]).
+const double kGivesForALine = 0.88;
 
 /// Text that takes the largest size, down from [style]'s, at which it fits
 /// the width it is given in at most [maxLines] lines.
@@ -25,6 +31,7 @@ class FitText extends StatelessWidget {
     this.ellipsis = false,
     this.wholeWords = false,
     this.balanced = false,
+    this.savesLine = 1,
   });
 
   final String text;
@@ -48,6 +55,12 @@ class FitText extends StatelessWidget {
   /// ([BalancedText]): a title that wraps by one word does not leave that
   /// word alone on the line under it. It never takes a line more.
   final bool balanced;
+
+  /// How far down the type may come, as a share of the size that fits, where
+  /// that saves a line. "Eight hospitals, then a hundred and one" on four
+  /// lines leaves "one" by itself; a little smaller it stands on three. At 1
+  /// the size is the largest that fits, however its lines fall.
+  final double savesLine;
 
   /// A character of a script whose lines break between any two of them.
   static final RegExp _breaksAnywhere = RegExp(
@@ -137,6 +150,29 @@ class FitText extends StatelessWidget {
           painter.dispose();
           if (fits) break;
           size -= 1;
+        }
+        if (savesLine < 1) {
+          int linesAt(double size) {
+            final painter = TextPainter(
+              text: TextSpan(
+                text: text,
+                style: base.copyWith(fontSize: size),
+              ),
+              textDirection: direction,
+              textScaler: scaler,
+            )..layout(maxWidth: width);
+            final int lines = painter.computeLineMetrics().length;
+            painter.dispose();
+            return lines;
+          }
+
+          final int lines = linesAt(size);
+          final double least = math.max(minSize, size * savesLine);
+          for (double s = size - 1; lines > 1 && s >= least; s -= 1) {
+            if (linesAt(s) >= lines) continue;
+            size = s;
+            break;
+          }
         }
         if (balanced && !ellipsis) {
           return BalancedText(

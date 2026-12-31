@@ -269,11 +269,14 @@ List<String> openingOf(String genre, int part) {
 }
 
 /// The cards that the steps made by hand of [path], a subject's or a skill's
-/// as the document writes it, name one by one.
+/// as the document writes it, name one by one. A chapter told by its `walk`
+/// has its cards there.
 Set<String> namedOn(Object? path) => {
   if (path case {'chapters': final List<Object?> chapters})
     for (final Object? chapter in chapters)
-      if (chapter case {'steps': final List<Object?> steps})
+      if (chapter
+          case {'walk': final List<Object?> steps && [_, ...]} ||
+              {'steps': final List<Object?> steps})
         for (final Object? step in steps)
           if (step case {'cards': final List<Object?> cards})
             ...cards.whereType<String>(),

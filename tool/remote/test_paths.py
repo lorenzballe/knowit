@@ -111,6 +111,52 @@ class PathsTest(unittest.TestCase):
         cover = next((paths.kit.ROOT / "web" / "cards" / "courses" / "covers").glob("*-front-*.webp"))
         self.assertIn("a picture, paths/", said(CHAPTER, art=f"courses/covers/{cover.name}"))
 
+    def test_every_path_goes_by_a_sign_of_its_own(self):
+        signs = {}
+        for group in ("subjects", "skills"):
+            for name, path in LIVE[group].items():
+                self.assertIn("sign", path, name)
+                signs[f"{group}.{name}"] = path["sign"]
+        self.assertEqual(len(signs), len(set(signs.values())))
+        # A chapter in two paths is one chapter, and wears one sign.
+        worn = {}
+        for group in ("subjects", "skills"):
+            for path in LIVE[group].values():
+                for c in path["chapters"]:
+                    self.assertEqual(worn.setdefault(c["id"], c.get("sign")), c.get("sign"), c["id"])
+
+    def test_what_a_sign_is(self):
+        sign = LIVE["subjects"]["economics"]["sign"]
+        self.assertEqual(said({**CHAPTER, "sign": sign}, sign=sign), "")
+        self.assertIn("is not there", said(CHAPTER, sign="signs/economics-00000000.webp"))
+        for bad in ("economics.webp", "signs/economics.webp", LIVE["subjects"]["economics"]["art"], 3):
+            self.assertIn("a sign, signs/", said({**CHAPTER, "sign": bad}), bad)
+
+    def test_the_way_a_chapter_is_walked(self):
+        walk = ["step:prices-shop", "step:prices-anchor"]
+        self.assertEqual(said({**CHAPTER, "walk": walk}), "")
+        # Made of these alone, which `steps` may not be: what a build before
+        # them walks is there underneath.
+        self.assertIn("steps", said({**CHAPTER, "steps": walk}))
+        self.assertIn("no-such-step", said({**CHAPTER, "walk": ["step:no-such-step"]}))
+        self.assertIn("in the path twice", said({**CHAPTER, "walk": [walk[0]] * 2}))
+        for bad in ([], "prices-shop", ["pricing_tricks"] * 13):
+            self.assertIn("is a list of 1 to 12 steps", said({**CHAPTER, "walk": bad}))
+
+    def test_what_stands_beside_a_chapter(self):
+        course = "economics-price-tricks"
+        self.assertEqual(said({**CHAPTER, "beside": [{"course": course}]}), "")
+        self.assertEqual(said({**CHAPTER, "beside": [{"course": course, "after": 1}]}), "")
+        self.assertIn("1 to 1", said({**CHAPTER, "beside": [{"course": course, "after": 2}]}))
+        self.assertEqual(said({**CHAPTER, "walk": ["step:prices-shop", "step:prices-anchor"], "beside": [{"course": course, "after": 2}]}), "")
+        self.assertIn("one of tool/courses/src/", said({**CHAPTER, "beside": [{"course": "none"}]}))
+        for bad in ([], [{"course": course}] * 4, course):
+            self.assertIn("is a list of 1 to 3 courses", said({**CHAPTER, "beside": bad}))
+
+    def test_every_course_stands_beside_a_chapter(self):
+        beside = {b["course"] for p in LIVE["subjects"].values() for c in p["chapters"] for b in c.get("beside", ())}
+        self.assertEqual(paths.courses() - beside, set())
+
     def test_where_the_road_is(self):
         def road(points):
             return " ".join(paths.check({"subjects": {"economics": {"chapters": [CHAPTER]}}, "road": points}))

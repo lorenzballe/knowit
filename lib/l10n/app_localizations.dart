@@ -11832,7 +11832,7 @@ abstract class AppLocalizations {
   /// Today's challenge, before it is played: the head on its card at the top of Explore. Short; says the game in one breath.
   ///
   /// In en, this message translates to:
-  /// **'Five questions. Five subjects. One score.'**
+  /// **'Five questions. Five subjects. One score.'**
   String get fiveIntroHead;
 
   /// Today's challenge, before it is played: the line under the head, what to do and what comes at the end (the score set among today's players).
@@ -14756,6 +14756,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose another'**
   String get courseAnother;
+
+  /// What a path is called on its card, before how many chapters it has: Path · 4 chapters
+  ///
+  /// In en, this message translates to:
+  /// **'Path'**
+  String get pathLabel;
+
+  /// How many chapters a path has
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 chapter} other{{n} chapters}}'**
+  String chaptersCount(int n);
+
+  /// A path: which step of its chapter this is. The word is the one the other lines on paths use.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {at} of {of}'**
+  String pathStepOf(int at, int of);
+
+  /// A path: the way on to its next step, as a button or over its name.
+  ///
+  /// In en, this message translates to:
+  /// **'Next step'**
+  String get pathNextStep;
 }
 
 class _AppLocalizationsDelegate

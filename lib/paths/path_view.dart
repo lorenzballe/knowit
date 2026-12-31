@@ -1,6 +1,7 @@
 /// A path as the reader sees it, the same on a subject's page in Explore, on
-/// the subject's own page and on a skill's: its picture (path_road.dart), or,
-/// where it has none, in words: what they will be able to do at its end, how
+/// the subject's own page and on a skill's: on the card of its sign
+/// (sign_card.dart), as its road (path_road.dart), or, where it has neither,
+/// in words: what they will be able to do at its end, how
 /// far they are, the one thing to do next, and its contents, chapter by
 /// chapter, the one they are in open.
 library;
@@ -19,6 +20,7 @@ import 'path_chapter.dart';
 import 'path_road.dart';
 import 'path_steps.dart';
 import 'paths.dart';
+import 'sign_card.dart';
 
 /// The size of what a path promises, over it (`path.titleSize`): a
 /// chapter's of Explore, which it opens the page as.
@@ -114,6 +116,18 @@ class _PathViewState extends State<PathView> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _reader.settle(path);
     });
+    if (wearsSign(widget.app, path)) {
+      return Pad(
+        padding: EdgeInsets.symmetric(horizontal: widget.side),
+        child: SignCard(
+          key: ValueKey('path-sign-${path.id}'),
+          app: widget.app,
+          path: path,
+          note: widget.note,
+          chapter: widget.chapter,
+        ),
+      );
+    }
     if (hasRoad(context, widget.app, path)) {
       return Pad(
         padding: EdgeInsets.symmetric(horizontal: widget.side),
@@ -247,7 +261,7 @@ class _NextStep extends StatelessWidget {
     final String verb = reader.read(step) > 0 && step is! CheckStep
         ? l.pathContinue
         : reader.isBegun(path)
-        ? l.nextStep
+        ? l.pathNextStep
         : l.goalStart;
     return Semantics(
       button: true,

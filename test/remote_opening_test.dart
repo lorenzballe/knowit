@@ -51,6 +51,8 @@ RemoteConfig _doc(List<Json> messages, {Json app = const {}}) {
     if (o is Json) {
       final Object? own = o['steps'];
       if (own is List && own.any((s) => s is String)) {
+        // A chapter's own walk would be read before its steps.
+        o.remove('walk');
         o['steps'] = [
           if (o['id'] == 'prices') 'step:$_kStep',
           for (final Object? s in own)
@@ -80,7 +82,7 @@ Json _window({
   'place': place,
   'style': 'window',
   'subject': 'psychology',
-  'title': {'en': 'Paths are not only cards any more'},
+  'title': {'en': 'Learn one thing from start to finish'},
   'points': [
     {
       'title': {'en': 'Short lessons'},

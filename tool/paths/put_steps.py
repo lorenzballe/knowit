@@ -5,10 +5,14 @@
 
 The file says the steps, as remote/steps.json has them, and where in their
 chapters they go: after how many of the chapter's other steps (its cards and
-its courses).
+its courses). It may say what a chapter is walked by on the builds that tell a
+step a screen at a time (`walks`, whole and in order: a `story` goes there),
+and the questions it ends on (`asks`).
 
-    {"steps": {"prices-tricks": {"kind": "match", …}},
-     "chapters": {"prices": {"prices-tricks": 1}}}
+    {"steps": {"prices-tricks": {"kind": "match", …}, "prices-shop": {"kind": "story", …}},
+     "chapters": {"prices": {"prices-tricks": 1}},
+     "walks": {"prices": ["step:prices-shop", "pricing_tricks"]},
+     "asks": {"prices": [{"question": "…", …}, …]}}
 
 A chapter in two paths gets them in both; where one of the two has fewer
 steps than that, the step stands last in it. A step already there is written
@@ -41,7 +45,9 @@ def told(doc: dict) -> str:
             else:
                 rows.append(f"      {j(k)}: {j(v)}")
         steps.append(f"    {j(name)}: {{\n" + ",\n".join(rows) + "\n    }")
-    text = "{\n" + f'  "_": {j(doc["_"])},\n' + '  "words": {\n' + words + "\n  },\n" + '  "steps": {\n' + ",\n".join(steps) + "\n  }\n}\n"
+    asks = [f"    {j(name)}: [\n" + ",\n".join("      " + j(q) for q in all_) + "\n    ]" for name, all_ in (doc.get("asks") or {}).items()]
+    text = "{\n" + f'  "_": {j(doc["_"])},\n' + '  "words": {\n' + words + "\n  },\n" + '  "steps": {\n' + ",\n".join(steps) + "\n  }"
+    text += (',\n  "asks": {\n' + ",\n".join(asks) + "\n  }" if asks else "") + "\n}\n"
     if json.loads(text) != doc:
         raise ValueError("the steps written out are not the steps")
     return text
@@ -79,6 +85,28 @@ def placed(steps: list, where: dict[str, int]) -> list:
     return out + [f"step:{n}" for n, at in where.items() if at > met]
 
 
+def walked(text: str, walks: dict[str, list]) -> str:
+    """[text], the paths' document, with each chapter's `walk` as told: on a
+    line of its own over its `steps`, or taken away where it is empty."""
+    for name, walk in walks.items():
+        found = [m.end() for m in re.finditer(rf'"id": "{re.escape(name)}",\s*"title": \{{[^}}]*\}},', text)]
+        if not found:
+            raise ValueError(f"no chapter is called {name}")
+        for at in reversed(found):
+            steps = text.index('"steps":', at)
+            start = text.rindex("\n", 0, steps) + 1
+            old = text.find('"walk":', at, steps)
+            if old >= 0:
+                start = text.rindex("\n", 0, old) + 1
+                end = text.index("\n", _end(text, text.index("[", old))) + 1
+                text = text[:start] + text[end:]
+            if walk:
+                pad = re.match(r" *", text[text.rindex("\n", 0, text.index('"steps":', at)) + 1:])[0]
+                text = text[:start] + f'{pad}"walk": {json.dumps(walk, ensure_ascii=False)},\n' + text[start:]
+    json.loads(text)
+    return text
+
+
 def put(text: str, chapters: dict[str, dict[str, int]]) -> str:
     """[text], the paths' document, with the steps in their chapters."""
     for name, where in chapters.items():
@@ -112,7 +140,10 @@ def main() -> int:
     for name in sys.argv[1:]:
         new = json.loads(Path(name).read_text(encoding="utf-8"))
         doc["steps"].update(new.get("steps") or {})
+        if new.get("asks"):
+            doc["asks"] = {**(doc.get("asks") or {}), **new["asks"]}
         paths = put(paths, new.get("chapters") or {})
+        paths = walked(paths, new.get("walks") or {})
     STEPS.write_text(told(doc), encoding="utf-8")
     PATHS.write_text(paths, encoding="utf-8")
     print(f"{len(doc['steps'])} steps in remote/steps.json")

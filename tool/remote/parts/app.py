@@ -39,6 +39,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent.parent
 KNOBS = HERE / "app_knobs.json"
 SERVER_KNOBS = HERE / "server_knobs.json"
+# What a build may have that the ones before it did not, by name, for an
+# audience's `has`: `kBuildHas` of lib/remote/remote.dart, told in a line.
+HAS = HERE / "app_has.json"
 LANGUAGES = sorted(p.stem[len("app_"):] for p in (ROOT / "lib" / "l10n").glob("app_*.arb"))
 
 PARTS = ("gate", "flags", "tunables", "experiments")
@@ -72,7 +75,7 @@ AUDIENCE_KEYS = (
     "platforms", "minBuild", "maxBuild", "languages", "plus", "trial", "minDays", "maxDays",
     "from", "until", "weekdays", "hours", "rollout", "salt", "all", "any", "not",
     "gift", "lapsed", "doneToday", "freeLeft", "doneDays", "streak", "read",
-    "joinedFrom", "joinedBefore",
+    "joinedFrom", "joinedBefore", "has",
 )
 # What the app counts of its reader, and the most each can be: at least so
 # many, `3`, or from so many to so many, `[3, 7]`.
@@ -84,6 +87,11 @@ _TIME = re.compile(r"^(\d{2}):(\d{2})$")
 def knobs() -> dict:
     """What the app reads: the switches, numbers and experiments, by name."""
     return json.loads(KNOBS.read_text(encoding="utf-8"))
+
+
+def builds_have() -> dict:
+    """What a build may have, by name: what an audience's `has` can ask."""
+    return json.loads(HAS.read_text(encoding="utf-8"))
 
 
 def server_knobs() -> dict:
@@ -188,6 +196,9 @@ def check_audience(rule, where: str) -> list[str]:
         elif key in ("from", "until", "joinedFrom", "joinedBefore"):
             if _day(value) is None:
                 problems.append(f"{at}: is a date, like \"2026-10-20\"")
+        elif key == "has":
+            if not isinstance(value, list) or not value or any(v not in builds_have() for v in value):
+                problems.append(f"{at}: is a list of what a build may have, by the names of app_has.json ({_listed(builds_have())})")
         elif key == "weekdays":
             if not isinstance(value, list) or not value or any(not _whole(d) or not 1 <= d <= 7 for d in value):
                 problems.append(f"{at}: is a list of weekdays, Monday 1 to Sunday 7")

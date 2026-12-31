@@ -72,7 +72,7 @@ class GateTest(unittest.TestCase):
             "suggestBuild": {"ios": 9}, "again": 5, "times": 2,
             "title": {"soft": {"en": "Astute 1.1 is here"}},
             "news": [line, {"title": {"en": "Questions that settle later"}}],
-            "picture": "https://astutetheapp.com/remote/pictures/paths-do.webp",
+            "picture": "https://astutetheapp.com/remote/pictures/paths-lessons.webp",
         }
         self.assertEqual(problems({"gate": good}), [])
         self.assertTrue(problems({"gate": {**good, "news": [line] * 4}}), "a fourth line has no room")
@@ -190,11 +190,17 @@ class AudienceTest(unittest.TestCase):
         self.assertEqual(app.check_audience({"joinedFrom": "2026-12-01", "joinedBefore": "2027-01-10"}, "a"), [])
         self.assertTrue(app.check_audience({"joinedBefore": 20270110}, "a"))
 
+    def test_what_a_build_has(self):
+        self.assertEqual(app.check_audience({"has": ["lessons"]}, "a"), [])
+        for bad in ([], ["not yet made"], "lessons", ["lessons", 3]):
+            with self.subTest(bad=bad):
+                self.assertTrue(app.check_audience({"has": bad}, "a"))
+
     def test_a_window_s_picture_is_on_the_site(self):
         ours = "https://astutetheapp.com/remote/pictures/"
-        self.assertEqual(app.our_picture(ours + "paths-do.webp", "p"), [])
+        self.assertEqual(app.our_picture(ours + "paths-lessons.webp", "p"), [])
         for bad in (ours + "not-there.webp", ours + "../config.json", "https://example.com/a.webp",
-                    "http://astutetheapp.com/remote/pictures/paths-do.webp", 3,
+                    "http://astutetheapp.com/remote/pictures/paths-lessons.webp", 3,
                     # The document itself is there, but no window waits for it.
                     "https://astutetheapp.com/remote/config.json"):
             with self.subTest(bad=bad):

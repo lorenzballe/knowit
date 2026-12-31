@@ -29,10 +29,18 @@ mixin SectionLayout on ExploreBlock {
 }
 
 /// The room above [section], drawn by [block]: the section's own `gap`, in
-/// points from 0 to 120, or its block's.
-double sectionGap(ExploreSection section, ExploreBlock block) {
-  final Object? own = section.json['gap'];
-  if (own is num && own >= 0 && own <= 120) return own.toDouble();
+/// points from 0 to 120, or its block's. On a subject's page ([subjectPage])
+/// `subjectGap` goes before it, for a section that has another neighbour
+/// there.
+double sectionGap(
+  ExploreSection section,
+  ExploreBlock block, {
+  bool subjectPage = false,
+}) {
+  for (final String key in [if (subjectPage) 'subjectGap', 'gap']) {
+    final Object? own = section.json[key];
+    if (own is num && own >= 0 && own <= 120) return own.toDouble();
+  }
   return block is SectionLayout ? block.gap : kSectionGap;
 }
 

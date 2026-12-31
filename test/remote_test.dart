@@ -198,6 +198,21 @@ void main() {
       expect(Audience.allows({'joinedFrom': '2026-10-17'}, _at()), isTrue);
       expect(Audience.allows({'joinedFrom': '2026-10-18'}, _at()), isFalse);
       expect(Audience.allows({'joinedBefore': 'soon'}, _at()), isFalse);
+      // What this build has, by name, whatever its number.
+      expect(
+        Audience.allows({
+          'has': ['lessons'],
+        }, _at()),
+        isTrue,
+      );
+      for (final Object? not in [
+        ['lessons', 'not yet made'],
+        <String>[],
+        'lessons',
+        null,
+      ]) {
+        expect(Audience.allows({'has': not}, _at()), isFalse, reason: '$not');
+      }
     });
 
     test('dates, weekdays and hours, on the phone\'s calendar', () {

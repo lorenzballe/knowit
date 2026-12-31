@@ -36,7 +36,7 @@ LANGUAGES = {"en", "it", "de", "es", "fr", "ja", "ko", "nl", "pl", "pt", "ru", "
 # What every section may say, whatever its block (lib/explore/explore_block.dart,
 # and `gap`, read by the engine). A key starting with "_" is a note for whoever
 # reads the document, and the app passes over it.
-COMMON = {"id", "block", "title", "subtitle", "source", "size", "style", "limit", "audience", "gap", "subjectPages", "replacedBy"}
+COMMON = {"id", "block", "title", "subtitle", "source", "size", "style", "limit", "audience", "gap", "subjectGap", "subjectPages", "replacedBy"}
 
 # Where a section's cards can come from (ExploreHost.cardsFor).
 SHELVES = {"today", "asking", "topWeek", "topMonth", "loved", "mine", "forYou", "local"}
@@ -435,10 +435,10 @@ def check_common(section: dict, where: str) -> list[str]:
         n = section["limit"]
         if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= MOST_CARDS:
             problems.append(f"{where}: `limit` is a whole number from 1 to {MOST_CARDS}")
-    if "gap" in section:
-        g = section["gap"]
+    for key, place in (("gap", ""), ("subjectGap", " on a subject's page")):
+        g = section.get(key, 0)
         if not isinstance(g, (int, float)) or isinstance(g, bool) or not 0 <= g <= 120:
-            problems.append(f"{where}: `gap` is the room above the section, 0 to 120 points")
+            problems.append(f"{where}: `{key}` is the room above the section{place}, 0 to 120 points")
     if "replacedBy" in section:
         problems += check_replaced(section["replacedBy"], where)
     if "subjectPages" in section and not isinstance(section["subjectPages"], bool):

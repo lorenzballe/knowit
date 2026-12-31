@@ -2273,8 +2273,8 @@
   "skillMoveNew": "还没试过",
   "skillTrain": "训练 5 分钟",
   "areaCanDo": "你将学会",
-  "areaContinue": "继续路线",
-  "areaStart": "开始路线",
+  "areaContinue": "继续路径",
+  "areaStart": "开始路径",
   "areaStepDone": "已完成",
   "firstPairsTitle": "你会打开哪一张？",
   "firstPairsBody": "点你更想看的那张，一共四次。",
@@ -2440,5 +2440,9 @@
   "nudgeAnswerTitle": "答案揭晓",
   "trialEndEyebrow": "你的免费试用已结束",
   "courseNextIn": "{subject}的下一门课",
-  "courseAnother": "选择其他课程"
+  "courseAnother": "选择其他课程",
+  "pathLabel": "路径",
+  "chaptersCount": "{n, plural, other{{n} 章}}",
+  "pathStepOf": "第 {at}/{of} 步",
+  "pathNextStep": "下一步"
 }

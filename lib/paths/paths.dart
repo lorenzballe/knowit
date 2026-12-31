@@ -38,6 +38,7 @@ import '../remote/remote.dart';
 import '../remote/remote_screens.dart' show remoteText;
 import '../state/app_state.dart';
 import 'acts.dart';
+import 'story.dart' show storyPictures;
 
 /// How many steps of a path, from its first, the free plan reads whole
 /// (`path.freeSteps`). The others open on their first cards
@@ -71,6 +72,17 @@ const RemoteNumber kPathAhead = RemoteNumber(
   max: 40,
 );
 
+/// How many screens of a step that is told are open on the free plan where
+/// the step is Astute+'s (`path.freeScreens`); at none, the step itself is
+/// behind the plan. What a question asks is always told: it never stops
+/// between the two.
+const RemoteNumber kPathFreeScreens = RemoteNumber(
+  'path.freeScreens',
+  fallback: 4,
+  min: 0,
+  max: 40,
+);
+
 /// How much of its shade a chapter's cards wear, in hundredths
 /// (`path.shade`): at 0 every card of a path is its subject's own colour.
 const RemoteNumber kPathShade = RemoteNumber(
@@ -99,9 +111,10 @@ const RemoteNumber kPathQuestions = RemoteNumber(
 );
 
 /// How many of them, in a hundred, must be right for the way on to be the
-/// button at their end (`path.passPct`); fewer, and it offers others to try.
-/// At nought the way on is always there. The words over it stay true
-/// whatever this says: most of it stayed, or some of it slipped away.
+/// button at their end (`path.passPct`); fewer, and it offers others to try,
+/// with the way on under it in words alone. At nought the way on is always
+/// the button. The words over it stay true whatever this says: most of it
+/// stayed, or some of it slipped away.
 const RemoteNumber kPathPass = RemoteNumber(
   'path.passPct',
   fallback: 60,
@@ -167,18 +180,34 @@ class ActStep extends PathStep {
   int get minutes => act.minutes;
 }
 
-/// The questions a chapter ends on, asked from [cards].
+/// The questions a chapter ends on: its own, written for it, or asked from
+/// [cards].
 class CheckStep extends PathStep {
-  const CheckStep(super.id, this.cards);
+  const CheckStep(super.id, this.cards, {this.own = 0});
 
   final List<Pill> cards;
 
+  /// How many of its own the document has for it (`asks` of
+  /// `remote/steps.json`, [asksOf]); at none, it asks from the cards.
+  final int own;
+
+  /// How many there are to take from.
+  int get many => own > 0 ? own : cards.length;
+
+  /// The chapter it ends, by which the document keeps its questions: the same
+  /// in every path that has it.
+  String get chapter => id.substring(id.lastIndexOf('/') + 1);
+
   @override
-  int get minutes => _minutes(math.min(cards.length, kPathQuestions.value));
+  int get minutes => _minutes(math.min(many, kPathQuestions.value));
 }
 
 int _minutes(int cards) =>
     math.max(1, (cards * kPathCardSeconds.value / 60).round());
+
+/// A course that goes with a chapter, for who likes: it is no step of it, and
+/// holds nothing back. It leaves the chapter's line after its [after]th step.
+typedef PathAside = ({Course course, int after});
 
 class PathChapter {
   const PathChapter({
@@ -186,7 +215,9 @@ class PathChapter {
     required this.title,
     required this.steps,
     this.books = const [],
+    this.beside = const [],
     this.shade,
+    this.sign,
   });
 
   final String id;
@@ -195,6 +226,11 @@ class PathChapter {
   final Object? title;
   final List<PathStep> steps;
   final List<CardBook> books;
+  final List<PathAside> beside;
+
+  /// Its own sign, under the site's folder of pictures
+  /// (`signs/economics-prices-1a2b3c4d.webp`); null, its path's (sign.dart).
+  final String? sign;
 
   /// The shade of its subject's colour its cards wear (`shade`); null where
   /// they wear the colour itself: the first chapter, and a skill's path,
@@ -214,6 +250,7 @@ class LearnPath {
     this.line,
     this.art,
     this.tone,
+    this.sign,
     required this.chapters,
     this.deeper,
   });
@@ -233,6 +270,10 @@ class LearnPath {
   /// pictures (`paths/economics-1a2b3c4d.webp`); null, it is told in words
   /// (path_road.dart).
   final String? art;
+
+  /// Its sign, a thing of its own, lit from above (sign.dart); null, it is
+  /// told by its picture.
+  final String? sign;
 
   /// The colours of that picture, from its sky to its foot, which stand in
   /// its place until it is there; null, the path's own colour does.
@@ -412,16 +453,30 @@ _Picture? _pictureIn(RemoteConfig config, String group, String name) {
   return _pictureOf(all is Map ? all[name] : null);
 }
 
-/// The pictures the build ships with, every path's.
+/// The pictures the build ships with: every path's, its signs, and those of
+/// the steps that are told (story.dart).
 Iterable<String> pathArtCarried() sync* {
   for (final String group in const ['subjects', 'skills']) {
     final Object? all = Remote.embedded.part('paths')[group];
     if (all is! Map) continue;
     for (final Object? path in all.values) {
-      if (path is Map) yield* [?pathArtRef(path['art'])];
+      if (path is! Map) continue;
+      yield* [?pathArtRef(path['art']), ?signRef(path['sign'])];
+      if (path['chapters'] case final List<Object?> chapters) {
+        for (final Object? c in chapters) {
+          if (c is Map) yield* [?signRef(c['sign'])];
+        }
+      }
     }
   }
+  yield* storyPictures(Remote.embedded.part('steps'));
 }
+
+/// A sign as the document names it, or null for anything else.
+String? signRef(Object? raw) =>
+    raw is String && _sign.hasMatch(raw) ? raw : null;
+
+final RegExp _sign = RegExp(r'^signs/[a-z0-9-]+\.webp$');
 
 /// A picture of a path as the document names it, or null for anything else.
 String? pathArtRef(Object? raw) =>
@@ -461,19 +516,35 @@ LearnPath? _read(Skill? skill, String name, Object? raw, _Picture? carried) {
   final List<PathChapter> chapters = [];
   for (final Object? c in raw['chapters'] as List) {
     if (c is! Map || c['id'] is! String || c['steps'] is! List) continue;
+    // What it is walked by on the builds that know how to tell a step
+    // (`walk`); the others, and this one where it can take none of it, go by
+    // its `steps`.
+    List<PathStep> read(Object? list) => [
+      if (list is List)
+        for (final Object? s in list)
+          if (_step(skill == null ? name : null, s, named)
+              case final PathStep step when !taken.contains(step.id))
+            step,
+    ];
+    final List<PathStep> walk = read(c['walk']);
+    final Set<String> mine = {};
     final List<PathStep> steps = [
-      for (final Object? s in c['steps'] as List)
-        if (_step(skill == null ? name : null, s, named)
-            case final PathStep step when taken.add(step.id))
-          step,
+      for (final PathStep s in walk.isEmpty ? read(c['steps']) : walk)
+        if (mine.add(s.id)) s,
     ];
     if (steps.isEmpty) continue;
+    taken.addAll(mine);
     chapters.add(
       PathChapter(
         id: c['id'] as String,
         title: c['title'],
         steps: [...steps, ?_check('$id/${c['id']}', steps)],
         shade: skill == null ? _colourOf(c['shade']) : null,
+        sign: signRef(c['sign']),
+        beside: [
+          if (c['beside'] case final List<Object?> beside)
+            for (final Object? b in beside) ?_aside(b, steps.length),
+        ],
         books: [
           if (c['books'] case final List<Object?> books)
             for (final Object? b in books)
@@ -492,9 +563,30 @@ LearnPath? _read(Skill? skill, String name, Object? raw, _Picture? carried) {
     line: raw['line'],
     art: picture?.art,
     tone: picture?.tone,
+    sign: signRef(raw['sign']) ?? _signIn(Remote.embedded, skill, name),
     chapters: chapters,
     deeper: _deeper(skill, name, chapters, taken, shelved, named),
   );
+}
+
+/// The sign [config] gives a path, or null.
+String? _signIn(RemoteConfig config, Skill? skill, String name) {
+  final Object? all = config.part(
+    'paths',
+  )[skill == null ? 'subjects' : 'skills'];
+  final Object? path = all is Map ? all[name] : null;
+  return path is Map ? signRef(path['sign']) : null;
+}
+
+/// A course beside a chapter of [steps] steps, as the document writes it:
+/// `{"course": "economics-price-tricks", "after": 3}`.
+PathAside? _aside(Object? raw, int steps) {
+  if (raw is! Map || raw['course'] is! String) return null;
+  final Course? course = courseById(raw['course'] as String);
+  final Object? after = raw['after'];
+  return course == null
+      ? null
+      : (course: course, after: after is int ? after.clamp(1, steps) : steps);
 }
 
 /// A step as the document writes it: `pricing_tricks`, `pricing_tricks/2`,
@@ -543,11 +635,14 @@ PathStep? _step(String? topicKey, Object? raw, Set<String> named) {
   return part >= 1 && part <= parts.length ? CardsStep(parts[part - 1]) : null;
 }
 
-/// The questions of a chapter: its steps' cards that have a right answer,
-/// and, where they are fewer than asked, others of the same themes.
+/// The questions of a chapter: its own, where the document has some for it;
+/// else its steps' cards that have a right answer, and, where they are fewer
+/// than asked, others of the same themes.
 CheckStep? _check(String id, List<PathStep> steps) {
   final int ask = kPathQuestions.value;
   if (ask == 0) return null;
+  final int own = asksOf(id.substring(id.lastIndexOf('/') + 1), 'en').length;
+  if (own >= math.min(3, ask)) return CheckStep(id, const [], own: own);
   final List<Pill> cards = [], more = [];
   for (final PathStep s in steps) {
     if (s is! CardsStep) continue;
@@ -585,9 +680,6 @@ PathChapter? _deeper(
   final Set<String> seen = {};
   themes.retainWhere((g) => seen.add(g.id));
   final List<PathStep> steps = [
-    if (skill == null)
-      for (final Course c in coursesOf(name))
-        if (taken.add('course:${c.id}')) LessonsStep(c),
     for (int part = 0; part < kPathParts; part++)
       for (final Genre g in themes)
         if (_parts(g, named) case final List<CardPath> parts
@@ -660,7 +752,7 @@ class PathReader {
     CardsStep(:final cards) => cards.length,
     LessonsStep(:final course) => course.lessons.length,
     ActStep(:final act) => act.count,
-    CheckStep(:final cards) => math.min(cards.length, kPathQuestions.value),
+    CheckStep(:final int many) => math.min(many, kPathQuestions.value),
   };
 
   /// A step read to its end stays done, though the bank changes its cards
@@ -670,12 +762,21 @@ class PathReader {
     _ => app.pathMarks.containsKey('done:${step.id}') || read(step) == of(step),
   };
 
+  /// The mark of [kind] on [check]. A chapter with questions of its own asks
+  /// the same ones on every path it stands on: answered on one, answered on
+  /// all.
+  String? _markOf(String kind, CheckStep check) =>
+      (check.own > 0 ? app.pathMarks['$kind:${check.chapter}'] : null) ??
+      app.pathMarks['$kind:${check.id}'];
+
   /// How the reader did on [step], the last time: a chapter's questions, or
   /// something to do that has right answers. Null before they took it, and on
   /// what has none.
   PathScore? score(PathStep step) {
-    final String key = step is CheckStep ? 'check:${step.id}' : step.id;
-    final List<String>? said = app.pathMarks[key]?.split('/');
+    final String? mark = step is CheckStep
+        ? _markOf('check', step)
+        : app.pathMarks[step.id];
+    final List<String>? said = mark?.split('/');
     if (said == null || said.length != 2) return null;
     final int? right = int.tryParse(said[0]), of = int.tryParse(said[1]);
     return right == null || of == null ? null : (right: right, of: of);
@@ -700,11 +801,17 @@ class PathReader {
       chapter.steps.every((s) => isDone(s) || cameLater(chapter, s));
 
   /// Whether [step] was put in [chapter] after the reader had walked it to
-  /// its questions: it is there for them, and holds nothing back.
+  /// its questions: it is there for them, and holds nothing back. One they
+  /// went past to answer first ([answered]) is still to take.
   bool cameLater(PathChapter chapter, PathStep step) =>
       step is ActStep &&
       !isDone(step) &&
-      chapter.steps.any((s) => s is CheckStep && isDone(s));
+      chapter.steps.any(
+        (s) =>
+            s is CheckStep &&
+            isDone(s) &&
+            !(_markOf('past', s)?.split(' ').contains(step.id) ?? false),
+      );
 
   /// Whether the path is walked to its end, [LearnPath.deeper] aside.
   bool isFinished(LearnPath path) => path.chapters.every(isWhole);
@@ -818,6 +925,31 @@ class PathReader {
     'done:${step.id}': '1',
     if (score != null) step.id: '${score.right}/${score.of}',
   });
+
+  /// Writes down how the questions of [check] went, one after the other; and,
+  /// the first time, the steps of the chapter the reader went past to get to
+  /// them, as one with Astute+ can.
+  void answered(CheckStep check, List<bool> right) {
+    final int cut = math.max(0, check.id.lastIndexOf('/'));
+    final String past = [
+      if (score(check) == null)
+        for (final PathChapter c
+            in pathById(check.id.substring(0, cut))?.chapters ??
+                const <PathChapter>[])
+          if (c.id == check.chapter)
+            for (final PathStep s in c.steps)
+              if (s is ActStep && !isDone(s)) s.id,
+    ].join(' ');
+    app.markPaths({
+      for (final (String kind, String said) in [
+        ('check', '${right.where((r) => r).length}/${right.length}'),
+        if (past.isNotEmpty) ('past', past),
+      ]) ...{
+        '$kind:${check.id}': said,
+        if (check.own > 0) '$kind:${check.chapter}': said,
+      },
+    });
+  }
 
   /// Writes down the steps of [path] read to their end.
   void settle(LearnPath path) => app.markPaths({

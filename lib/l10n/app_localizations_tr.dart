@@ -8378,7 +8378,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get fiveIntroHead => 'Beş soru. Beş konu. Tek skor.';
+  String get fiveIntroHead => 'Beş soru. Beş konu. Tek skor.';
 
   @override
   String get fiveIntroLine =>
@@ -10369,4 +10369,25 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get courseAnother => 'Başka bir kurs seç';
+
+  @override
+  String get pathLabel => 'Yol';
+
+  @override
+  String chaptersCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n bölüm',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pathStepOf(int at, int of) {
+    return 'Adım $at/$of';
+  }
+
+  @override
+  String get pathNextStep => 'Sonraki adım';
 }

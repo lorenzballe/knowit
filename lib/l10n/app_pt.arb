@@ -1536,7 +1536,7 @@
   "storyBestStreak": "{n, plural, =0{Melhor sequência: {n} dias} =1{Melhor sequência: 1 dia} other{Melhor sequência: {n} dias}}",
   "storyCardsRead": "{n, plural, =0{{n} cartas lidas} =1{1 carta lida} other{{n} cartas lidas}}",
   "storyToday": "Hoje",
-  "storySeePath": "Ver o percurso",
+  "storySeePath": "Ver o caminho",
   "exploreFreshCards": "{n, plural, =0{{n} cartas novas no topo} =1{1 carta nova no topo} other{{n} cartas novas no topo}}",
   "exploreUpToDate": "Estás em dia: por agora nada de novo.",
   "deeperTitle": "Aprofundar",
@@ -1952,7 +1952,7 @@
   "tfWhy": "Porquê",
   "tfRightShort": "Certo.",
   "tfWrongShort": "É {side}.",
-  "fiveIntroHead": "Cinco perguntas. Cinco temas. Uma pontuação.",
+  "fiveIntroHead": "Cinco perguntas. Cinco temas. Uma pontuação.",
   "fiveIntroLine": "As mesmas cinco para todos hoje. Responde, confirma e vê onde ficas.",
   "fiveIntroMinutes": "Cerca de 2 min",
   "fiveIntroPoints": "{max} pontos",
@@ -2077,7 +2077,7 @@
   "paywallHeroTitle": "Mais afiado até {month}",
   "paywallHeroPlan": "O teu plano: {subjects} · 5 cartas por dia",
   "paywallHeroPlanPlain": "O teu plano: 5 cartas por dia, ao teu nível",
-  "paywallFinishBy": "Conclui o teu percurso até {date}",
+  "paywallFinishBy": "Conclui o teu caminho até {date}",
   "paywallBilledMonthly": "cobrado todos os meses",
   "paywallCancelBefore": "Cancela 24 horas antes de {date} e não pagas",
   "paywallTryFor": "Experimenta por {price}",
@@ -2440,5 +2440,9 @@
   "nudgeAnswerTitle": "Já há resposta",
   "trialEndEyebrow": "Os teus dias grátis terminaram",
   "courseNextIn": "A seguir em {subject}",
-  "courseAnother": "Escolher outro"
+  "courseAnother": "Escolher outro",
+  "pathLabel": "Caminho",
+  "chaptersCount": "{n, plural, =1{1 capítulo} other{{n} capítulos}}",
+  "pathStepOf": "Passo {at} de {of}",
+  "pathNextStep": "Passo seguinte"
 }

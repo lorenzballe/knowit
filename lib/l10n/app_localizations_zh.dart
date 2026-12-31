@@ -9424,10 +9424,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get areaCanDo => '你将学会';
 
   @override
-  String get areaContinue => '继续路线';
+  String get areaContinue => '继续路径';
 
   @override
-  String get areaStart => '开始路线';
+  String get areaStart => '开始路径';
 
   @override
   String get areaStepDone => '已完成';
@@ -10020,4 +10020,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get courseAnother => '选择其他课程';
+
+  @override
+  String get pathLabel => '路径';
+
+  @override
+  String chaptersCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 章');
+    return '$_temp0';
+  }
+
+  @override
+  String pathStepOf(int at, int of) {
+    return '第 $at/$of 步';
+  }
+
+  @override
+  String get pathNextStep => '下一步';
 }

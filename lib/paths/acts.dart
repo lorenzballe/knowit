@@ -17,6 +17,7 @@ import '../explore/blocks/core/daily_card_block.dart' show DailyItem, wordsOf;
 import '../remote/remote.dart';
 import '../remote/remote_pages.dart';
 import 'act_icon.dart' show kStepSigns;
+import 'story.dart';
 
 /// Something a step has the reader read or do.
 sealed class PathAct {
@@ -40,57 +41,38 @@ sealed class PathAct {
   /// The sign it goes by in its chapter (act_icon.dart).
   String get sign => kind;
 
-  /// Whether how it went is told at its end ("5 of 6 right").
+  /// Whether how it went is told at its end ("5 of 6 right"), and of how many.
   bool get scored => true;
+  int get outOf => count;
 
   int get minutes => math.max(1, (seconds / 60).round());
 }
 
-/// A page of a short read: a headline and a few lines; or a figure as large
-/// as the page and what it is; or somebody's own words. A drawing can stand
-/// over any of them.
-typedef ReadPage = ({
-  String? title,
-  String? text,
-  String? figure,
-  String? quote,
-  String? by,
-  String? art,
-});
-
-/// A few pages, one idea on each, none longer than the screen.
-class ReadAct extends PathAct {
-  const ReadAct({
+/// A step that is told, a screen at a time, with what it asks on the way
+/// (story.dart): written screen by screen, or as the pages of a short read.
+class StoryAct extends PathAct {
+  const StoryAct({
     required super.id,
     required super.title,
     required super.ask,
-    required this.pages,
-    this.source,
+    required this.screens,
+    this.kind = 'story',
   });
 
-  final List<ReadPage> pages;
-
-  /// Where what it says can be checked.
-  final String? source;
+  final List<StoryScreen> screens;
 
   @override
-  String get kind => 'read';
+  final String kind;
   @override
-  int get count => pages.length;
+  String get sign => 'read';
   @override
-  bool get scored => false;
-
+  int get count => screens.length;
   @override
-  int get seconds {
-    int words = 0;
-    for (final ReadPage p in pages) {
-      for (final String? said in [p.title, p.text, p.quote]) {
-        words += said?.split(' ').length ?? 0;
-      }
-    }
-    // Two hundred words a minute, and a breath at each page.
-    return words * 60 ~/ 200 + pages.length * 5;
-  }
+  bool get scored => outOf > 0;
+  @override
+  int get outOf => screens.where((s) => s.ask != null).length;
+  @override
+  int get seconds => screens.fold(0, (sum, s) => sum + s.seconds);
 }
 
 /// Two things that go together, and why.
@@ -299,6 +281,55 @@ PathAct? actById(String id, String language) {
   });
 }
 
+/// The questions the document has for the end of [chapter] (`asks` of
+/// `remote/steps.json`), in [language]: its own, or the build's where the
+/// server's has none that can be asked. A chapter in two paths has the same.
+List<StoryAsk> asksOf(String chapter, String language) {
+  final RemoteConfig config = Remote.config;
+  if (!identical(config, _askedFrom)) {
+    _asked.clear();
+    _askedFrom = config;
+  }
+  return _asked.putIfAbsent((chapter, language), () {
+    for (final RemoteConfig c in {config, Remote.embedded}) {
+      final Object? all = c.part('steps')['asks'];
+      if (all is! Map || all[chapter] is! List) continue;
+      final List<StoryAsk> asks = [
+        for (final Object? one in all[chapter]! as List<Object?>)
+          ?readAsk(one, language),
+      ];
+      if (asks.isNotEmpty) return asks;
+    }
+    return const [];
+  });
+}
+
+/// [count] of the questions [chapter] has of its own, as a step to be played:
+/// the first ones the first time, and at each [turn] after it others.
+StoryAct askedAct(
+  String chapter,
+  String language, {
+  required String title,
+  required int count,
+  int turn = 0,
+}) {
+  final List<StoryAsk> all = asksOf(chapter, language);
+  final int n = math.min(count, all.length);
+  return StoryAct(
+    id: chapter,
+    title: title,
+    ask: all.first.question,
+    kind: 'check',
+    screens: [
+      for (int i = 0; i < n; i++)
+        StoryScreen(ask: all[(turn * n + i) % all.length]),
+    ],
+  );
+}
+
+final Map<(String, String), List<StoryAsk>> _asked = {};
+RemoteConfig? _askedFrom;
+
 /// The steps read so far, from the document they were read in: a chapter's
 /// rows ask for theirs on every frame.
 final Map<(String, String), PathAct?> _read = {};
@@ -340,32 +371,21 @@ PathAct? readAct(String id, Object? raw, String language) {
       row is List && i < row.length ? row[i] : null;
 
   switch (raw['kind']) {
-    case 'read':
-      final List<ReadPage>? pages = all('pages', 2, (one) {
-        if (one is! Map) return null;
-        final ReadPage page = (
-          title: say(one['title']),
-          text: say(one['text']),
-          figure: say(one['figure']),
-          quote: say(one['quote']),
-          by: say(one['by']),
-          art: switch (one['art']) {
-            final String svg when svg.startsWith('<svg') => svg,
-            _ => null,
-          },
-        );
-        return (page.title ?? page.text ?? page.figure ?? page.quote) == null
-            ? null
-            : page;
-      });
-      return pages == null
+    case 'story':
+      final List<StoryScreen>? screens = readScreens(raw['screens'], language);
+      return screens == null
           ? null
-          : ReadAct(
+          : StoryAct(id: id, title: title, ask: ask, screens: screens);
+    case 'read':
+      final List<StoryScreen>? screens = readPages(raw, language);
+      return screens == null
+          ? null
+          : StoryAct(
               id: id,
               title: title,
               ask: ask,
-              pages: pages,
-              source: say(raw['source']),
+              screens: screens,
+              kind: 'read',
             );
     case 'match':
       final List<MatchPair>? pairs = all('pairs', 3, (one) {

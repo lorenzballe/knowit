@@ -348,7 +348,7 @@ class _BookCard extends StatelessWidget {
                                       child: FitText(
                                         book.book.title,
                                         maxLines: 4,
-                                        minSize: 15,
+                                        minSize: 13.5,
                                         ellipsis: true,
                                         wholeWords: true,
                                         style: AppText.display(

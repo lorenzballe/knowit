@@ -3,9 +3,15 @@
 // own page it stands on, and the list of every one.
 //
 //   OUT=/some/dir WHO=economics,skill.money STATE=start,first,mid,end \
-//     ONLY=view,step,check,poor,page,every PAPER=true PLUS=true TONGUE=it \
-//     TALL=1900 WIDE=390 DPR=3 OPEN=<chapter ids> TAP=<keys> \
+//     ONLY=view,step,chapter,check,poor,ahead,page,every PAPER=true PLUS=true \
+//     TONGUE=it TALL=1900 WIDE=390 DPR=3 TEXT=1.3 OPEN=<chapter ids> \
+//     TAP=<keys> OFF=<switches of the document to turn off> \
 //     flutter test tool/path_shots.dart --update-goldens
+//
+// `chapter` is the page of each of the chapters of OPEN, or of the first
+// (AT=<step> has the reader at that step of it, from 0). `check` is how its
+// questions end, `poor` with few of them right, `ahead` answered before the
+// steps.
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -22,6 +28,8 @@ import 'package:astuto/courses/courses.dart';
 import 'package:astuto/courses/lesson_page.dart' show courseReader;
 import 'package:astuto/data/topics.dart';
 import 'package:astuto/l10n/app_localizations.dart';
+import 'package:astuto/paths/chapter_end.dart';
+import 'package:astuto/paths/chapter_page.dart';
 import 'package:astuto/paths/path_rows.dart' show EveryPathScreen;
 import 'package:astuto/paths/path_steps.dart';
 import 'package:astuto/paths/path_view.dart';
@@ -38,6 +46,29 @@ import 'package:astuto/widgets/web/card_thumb.dart' show CardThumb;
 String _asked(String name, String fallback) =>
     Platform.environment[name] ?? fallback;
 
+/// The build's own document, with the switches `OFF` names turned off:
+/// `OFF=path.signCards` is the drawn road back on the paths' cards.
+RemoteConfig _document() {
+  final List<String> off = _asked('OFF', '').split(',')..remove('');
+  if (off.isEmpty) return Remote.embedded;
+  final Map<String, Object?> app =
+      Remote.embedded['app']! as Map<String, Object?>;
+  return RemoteConfig(
+    hash: 'with-switches-off',
+    schema: kRemoteSchema,
+    parts: {
+      ...Remote.embedded.parts,
+      'app': {
+        ...app,
+        'flags': {
+          ...app['flags']! as Map<String, Object?>,
+          for (final String name in off) name: false,
+        },
+      },
+    },
+  );
+}
+
 final String out = _asked('OUT', 'shots');
 final String who = _asked('WHO', 'economics,skill.money');
 final String states = _asked('STATE', 'start,mid');
@@ -48,6 +79,7 @@ final String tongue = _asked('TONGUE', 'en');
 final int tall = int.parse(_asked('TALL', '844'));
 final int wide = int.parse(_asked('WIDE', '390'));
 final int dpr = int.parse(_asked('DPR', '2'));
+final double text = double.parse(_asked('TEXT', '1'));
 final String all = _asked('OPEN', '');
 
 final Map<String, ImageProvider> _pictures = {};
@@ -77,7 +109,7 @@ void main() {
       );
       await loader.load();
     }
-    Remote.adopt(Remote.embedded);
+    Remote.adopt(_document());
     CourseCatalog.adopt(
       CoursesDoc.parse(File('web/courses/courses.json').readAsStringSync()),
     );
@@ -123,6 +155,8 @@ void main() {
       }
     }
   }
+
+  final List<String> kinds = only.split(',');
 
   Future<void> shot(
     WidgetTester tester,
@@ -172,6 +206,7 @@ void main() {
                 padding: tall < 700
                     ? const EdgeInsets.only(top: 20)
                     : const EdgeInsets.only(top: 47, bottom: 34),
+                textScaler: TextScaler.linear(text),
               ),
               child: page(app, path),
             ),
@@ -180,7 +215,16 @@ void main() {
       );
     });
     await settle(tester);
-    for (final String c in all.split(',').where((c) => c.isNotEmpty)) {
+    // What a chapter ends on comes in: its sign lights, then a disc for each
+    // question. The picture is of it all there.
+    if (['-check-', '-poor-', '-ahead-'].any(name.contains)) {
+      await settle(tester);
+      await tester.pump(const Duration(seconds: 3));
+    }
+    for (final String c
+        in kinds.contains('chapter')
+            ? const <String>[]
+            : all.split(',').where((c) => c.isNotEmpty)) {
       final Finder open = find.byKey(ValueKey('path-open-$c'));
       if (open.evaluate().isEmpty) continue;
       await tester.tap(open);
@@ -217,7 +261,6 @@ void main() {
   }
 
   final String ground = paper ? 'light' : 'dark';
-  final List<String> kinds = only.split(',');
   for (final String id in who.split(',')) {
     String named(String kind) =>
         '$id-$kind-$ground${plus ? '-plus' : ''}${tongue == 'en' ? '' : '-$tongue'}';
@@ -240,6 +283,40 @@ void main() {
             ),
             id,
             state,
+          );
+        });
+      }
+    }
+    if (kinds.contains('chapter')) {
+      for (final String c
+          in all.isEmpty ? [pathById(id)!.chapters.first.id] : all.split(',')) {
+        testWidgets('$id chapter $c', (t) async {
+          await shot(
+            t,
+            named('chapter-$c'),
+            (app, path) {
+              // The chapters before it are behind, and AT of its own steps.
+              final List<PathChapter> chapters = path.everyChapter.toList();
+              final int here = chapters.indexWhere((x) => x.id == c);
+              final int at = int.parse(_asked('AT', '1'));
+              for (final (int i, PathChapter x) in chapters.indexed) {
+                if (i > here) break;
+                for (final (int n, PathStep s) in x.steps.indexed) {
+                  if (i == here && n >= at) break;
+                  if (s is CardsStep) {
+                    app.seenIds.addAll(s.cards.map((p) => p.id));
+                  }
+                  app.pathMarks['done:${s.id}'] = '1';
+                  if (s is CheckStep) app.pathMarks['check:${s.id}'] = '4/5';
+                  if (s is ActStep && s.act.scored) {
+                    app.pathMarks[s.id] = '${s.act.outOf}/${s.act.outOf}';
+                  }
+                }
+              }
+              return ChapterPage(app: app, path: path, chapter: c);
+            },
+            id,
+            'start',
           );
         });
       }
@@ -300,6 +377,7 @@ void main() {
     for (final (String kind, List<bool> right) in [
       ('check', [true, true, false, true, true]),
       ('poor', [true, false, false, true, false]),
+      ('ahead', [true, true, true, true, true]),
     ]) {
       if (!kinds.contains(kind)) continue;
       testWidgets('$id $kind', (t) async {
@@ -308,15 +386,17 @@ void main() {
           named(kind),
           (app, path) {
             final CheckStep check = path.chapters.first.steps.last as CheckStep;
+            final PathReader reader = PathReader(app);
             for (final PathStep s in path.chapters.first.steps) {
-              if (s is CardsStep) app.seenIds.addAll(s.cards.map((p) => p.id));
+              if (kind == 'ahead' || s is CheckStep) continue;
+              app.pathMarks['done:${s.id}'] = '1';
             }
-            app.pathMarks['check:${check.id}'] = '4/5';
+            reader.answered(check, right);
             return PathCheckEnd(
               app: app,
               path: path,
               check: check,
-              asked: PathReader(app).questions(check),
+              asked: reader.questions(check),
               right: right,
             );
           },

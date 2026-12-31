@@ -48,7 +48,7 @@ ONLY = {"later": "window", "points": "window", "picture": "window", "page": "pag
 # The parts of an audience a build before these cannot read, and so lets
 # nobody in by: what keeps such a build from showing the braces themselves.
 SINCE = ("gift", "lapsed", "freeLeft", "doneToday", "doneDays", "streak", "read",
-         "joinedFrom", "joinedBefore")
+         "joinedFrom", "joinedBefore", "has")
 _NAMED = re.compile(r"\{([^{}]*)\}")
 # A banner's room: a title and a line in two lines each.
 BANNER = {"title": 70, "body": 120}
