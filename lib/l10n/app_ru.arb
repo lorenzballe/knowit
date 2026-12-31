@@ -1952,7 +1952,7 @@
   "tfWhy": "Почему",
   "tfRightShort": "Верно.",
   "tfWrongShort": "Это {side}.",
-  "fiveIntroHead": "Пять вопросов. Пять тем. Один счёт.",
+  "fiveIntroHead": "Пять вопросов. Пять тем. Один счёт.",
   "fiveIntroLine": "Сегодня у всех одни и те же пять. Отвечай, фиксируй и смотри, где ты среди других.",
   "fiveIntroMinutes": "Около 2 мин",
   "fiveIntroPoints": "{max} очков",

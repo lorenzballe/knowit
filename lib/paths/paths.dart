@@ -765,8 +765,16 @@ class PathReader {
   /// something to do that has right answers. Null before they took it, and on
   /// what has none.
   PathScore? score(PathStep step) {
-    final String key = step is CheckStep ? 'check:${step.id}' : step.id;
-    final List<String>? said = app.pathMarks[key]?.split('/');
+    final String? mark = switch (step) {
+      // A chapter with questions of its own asks the same ones on every path
+      // it stands on: answered on one, answered on all.
+      CheckStep(own: > 0) =>
+        app.pathMarks['check:${step.chapter}'] ??
+            app.pathMarks['check:${step.id}'],
+      CheckStep() => app.pathMarks['check:${step.id}'],
+      _ => app.pathMarks[step.id],
+    };
+    final List<String>? said = mark?.split('/');
     if (said == null || said.length != 2) return null;
     final int? right = int.tryParse(said[0]), of = int.tryParse(said[1]);
     return right == null || of == null ? null : (right: right, of: of);
@@ -911,9 +919,13 @@ class PathReader {
   });
 
   /// Writes down how the questions of [check] went, one after the other.
-  void answered(CheckStep check, List<bool> right) => app.markPaths({
-    'check:${check.id}': '${right.where((r) => r).length}/${right.length}',
-  });
+  void answered(CheckStep check, List<bool> right) {
+    final String score = '${right.where((r) => r).length}/${right.length}';
+    app.markPaths({
+      'check:${check.id}': score,
+      if (check.own > 0) 'check:${check.chapter}': score,
+    });
+  }
 
   /// Writes down the steps of [path] read to their end.
   void settle(LearnPath path) => app.markPaths({

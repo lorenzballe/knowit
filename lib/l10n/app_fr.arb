@@ -1952,7 +1952,7 @@
   "tfWhy": "Pourquoi",
   "tfRightShort": "Exact.",
   "tfWrongShort": "C'est {side}.",
-  "fiveIntroHead": "Cinq questions. Cinq sujets. Un score.",
+  "fiveIntroHead": "Cinq questions. Cinq sujets. Un score.",
   "fiveIntroLine": "Les mêmes cinq pour tout le monde aujourd’hui. Réponds, valide, et vois où tu te situes.",
   "fiveIntroMinutes": "Environ 2 min",
   "fiveIntroPoints": "{max} points",

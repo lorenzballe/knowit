@@ -9170,7 +9170,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get fiveIntroHead => 'Pięć pytań. Pięć tematów. Jeden wynik.';
+  String get fiveIntroHead => 'Pięć pytań. Pięć tematów. Jeden wynik.';
 
   @override
   String get fiveIntroLine =>

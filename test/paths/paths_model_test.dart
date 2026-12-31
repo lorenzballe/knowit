@@ -501,6 +501,22 @@ void main() {
     ]);
   });
 
+  test('a chapter on two paths is answered once', () async {
+    final PathReader reader = PathReader(await _reader());
+    const CheckStep here = CheckStep('economics/prices', [], own: 9);
+    const CheckStep there = CheckStep('skill.money/prices', [], own: 9);
+    reader.answered(here, [true, true, false, true, true]);
+    expect(reader.isDone(there), isTrue);
+    expect(reader.score(there), (right: 4, of: 5));
+    // Taken again on the other, it is the last time that counts, on both.
+    reader.answered(there, [true, true, true, true, true]);
+    expect(reader.score(here), (right: 5, of: 5));
+
+    // Asked from the cards, the questions are each path's own.
+    reader.answered(const CheckStep('economics/odds', []), [true]);
+    expect(reader.isDone(const CheckStep('maths/odds', [])), isFalse);
+  });
+
   test('the marks come back, on this phone and on another', () async {
     final AppState app = await _reader();
     await app.markPaths({'check:economics/prices': '4/5'});

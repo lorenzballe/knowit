@@ -8556,7 +8556,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get fiveIntroHead => 'Vijf vragen. Vijf vakken. Eén score.';
+  String get fiveIntroHead => 'Vijf vragen. Vijf vakken. Eén score.';
 
   @override
   String get fiveIntroLine =>

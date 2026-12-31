@@ -8608,7 +8608,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get fiveIntroHead => 'Cinco perguntas. Cinco temas. Uma pontuação.';
+  String get fiveIntroHead => 'Cinco perguntas. Cinco temas. Uma pontuação.';
 
   @override
   String get fiveIntroLine =>

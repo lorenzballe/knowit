@@ -9132,7 +9132,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get fiveIntroHead => 'Пять вопросов. Пять тем. Один счёт.';
+  String get fiveIntroHead => 'Пять вопросов. Пять тем. Один счёт.';
 
   @override
   String get fiveIntroLine =>

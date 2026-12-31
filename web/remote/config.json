@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "hash": "25f0ead2922a8225",
+ "hash": "b611bf2b4d8cc415",
  "app": {
   "gate": null,
   "flags": {
@@ -21157,7 +21157,7 @@
     "screens": [
      {
       "title": "Tricks of the shop",
-      "text": "Three cameras, three prices. One of them isn’t really there to be bought. By the end you’ll know which, and why it works.",
+      "text": "Three cameras, three prices. One of them isn’t really there to be bought. By the end you’ll know which, and why.",
       "picture": "steps/shop-cameras-677dcc7c.webp"
      },
      {

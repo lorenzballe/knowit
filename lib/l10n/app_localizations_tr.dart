@@ -8378,7 +8378,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get fiveIntroHead => 'Beş soru. Beş konu. Tek skor.';
+  String get fiveIntroHead => 'Beş soru. Beş konu. Tek skor.';
 
   @override
   String get fiveIntroLine =>

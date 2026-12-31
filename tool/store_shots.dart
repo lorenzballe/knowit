@@ -490,28 +490,27 @@ Map<String, Object> _day(List<String> deck, {int read = 0}) => {
 /// The path photographed.
 const String _path = 'economics';
 
-/// A reader on Astute+ in the first chapter of [path]: two steps done, and
-/// four cards into the third.
-Map<String, Object> _onPath(LearnPath path) {
-  final List<CardsStep> steps = [
-    for (final PathStep s in path.chapters.first.steps)
-      if (s is CardsStep) s,
-  ];
-  final Map<String, Object> day = _day(_five, read: 2);
-  return {
-    ...day,
-    'knowit.plus': true,
-    'knowit.pathMarks': jsonEncode({
-      'follow:${path.id}':
-          '${_now.subtract(const Duration(days: 6)).millisecondsSinceEpoch ~/ 1000}',
-    }),
-    'knowit.seenIds': [
-      ...day['knowit.seenIds']! as List<String>,
-      for (final CardsStep s in steps.take(2)) ...s.cards.map((p) => p.id),
-      ...steps[2].cards.take(4).map((p) => p.id),
-    ],
-  };
-}
+/// Every message of the document put away: the pictures are the app's pages,
+/// and not a window that rises over them that week.
+Map<String, Object> get _putAway => {
+  'knowit.messages': jsonEncode({
+    for (final Object? m
+        in (Remote.config['messages']! as Map)['messages']! as List)
+      (m! as Map)['id']! as String: const {'days': 1, 'gone': true},
+  }),
+};
+
+/// A reader on Astute+ in the first chapter of [path], two steps done.
+Map<String, Object> _onPath(LearnPath path) => {
+  ..._day(_five, read: 2),
+  'knowit.plus': true,
+  'knowit.pathMarks': jsonEncode({
+    'follow:${path.id}':
+        '${_now.subtract(const Duration(days: 6)).millisecondsSinceEpoch ~/ 1000}',
+    for (final PathStep s in path.chapters.first.steps.take(2))
+      'done:${s.id}': '1',
+  }),
+};
 
 /// [config] with no row of what founders read on Explore's pages.
 RemoteConfig _withoutFounders(RemoteConfig config) {
@@ -716,7 +715,7 @@ void main() {
   Future<void> open(WidgetTester tester, Map<String, Object> prefs) async {
     _hold(tester);
     _drawnPages();
-    SharedPreferences.setMockInitialValues(prefs);
+    SharedPreferences.setMockInitialValues({..._putAway, ...prefs});
     await tester.pumpWidget(_onPhone(const AstutoApp()));
     await _settle(tester, 20);
   }

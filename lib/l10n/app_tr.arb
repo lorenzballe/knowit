@@ -1952,7 +1952,7 @@
   "tfWhy": "Neden",
   "tfRightShort": "Doğru.",
   "tfWrongShort": "Cevap: {side}.",
-  "fiveIntroHead": "Beş soru. Beş konu. Tek skor.",
+  "fiveIntroHead": "Beş soru. Beş konu. Tek skor.",
   "fiveIntroLine": "Bugün herkese aynı beş soru. Cevapla, onayla ve nerede durduğunu gör.",
   "fiveIntroMinutes": "Yaklaşık 2 dk",
   "fiveIntroPoints": "{max} puan",

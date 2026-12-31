@@ -8572,7 +8572,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get fiveIntroHead => 'Fünf Fragen. Fünf Fächer. Ein Ergebnis.';
+  String get fiveIntroHead => 'Fünf Fragen. Fünf Fächer. Ein Ergebnis.';
 
   @override
   String get fiveIntroLine =>

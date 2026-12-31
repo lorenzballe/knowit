@@ -5,7 +5,7 @@
 //   OUT=/some/dir WHO=economics,skill.money STATE=start,first,mid,end \
 //     ONLY=view,step,chapter,check,poor,page,every PAPER=true PLUS=true \
 //     TONGUE=it TALL=1900 WIDE=390 DPR=3 TEXT=1.3 OPEN=<chapter ids> \
-//     TAP=<keys> \
+//     TAP=<keys> OFF=<switches of the document to turn off> \
 //     flutter test tool/path_shots.dart --update-goldens
 //
 // `chapter` is the page of each of the chapters of OPEN, or of the first
@@ -43,6 +43,29 @@ import 'package:astuto/widgets/web/card_thumb.dart' show CardThumb;
 /// test tool/path_shots.dart --update-goldens`.
 String _asked(String name, String fallback) =>
     Platform.environment[name] ?? fallback;
+
+/// The build's own document, with the switches `OFF` names turned off:
+/// `OFF=path.signCards` is the drawn road back on the paths' cards.
+RemoteConfig _document() {
+  final List<String> off = _asked('OFF', '').split(',')..remove('');
+  if (off.isEmpty) return Remote.embedded;
+  final Map<String, Object?> app =
+      Remote.embedded['app']! as Map<String, Object?>;
+  return RemoteConfig(
+    hash: 'with-switches-off',
+    schema: kRemoteSchema,
+    parts: {
+      ...Remote.embedded.parts,
+      'app': {
+        ...app,
+        'flags': {
+          ...app['flags']! as Map<String, Object?>,
+          for (final String name in off) name: false,
+        },
+      },
+    },
+  );
+}
 
 final String out = _asked('OUT', 'shots');
 final String who = _asked('WHO', 'economics,skill.money');
@@ -84,7 +107,7 @@ void main() {
       );
       await loader.load();
     }
-    Remote.adopt(Remote.embedded);
+    Remote.adopt(_document());
     CourseCatalog.adopt(
       CoursesDoc.parse(File('web/courses/courses.json').readAsStringSync()),
     );
