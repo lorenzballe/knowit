@@ -3,10 +3,10 @@
   {"id": "paths-do", "place": "open", "style": "window",
    "subject": "psychology",
    "kicker": {"en": "New in paths", "it": "Novità nei percorsi"},
-   "title": {"en": "Paths are not only cards any more", "it": "I percorsi non sono più solo carte"},
+   "title": {"en": "Learn one thing from start to finish", "it": "Impara una cosa dall’inizio alla fine"},
    "points": [
-    {"title": {"en": "Short lessons", "it": "Lezioni brevi"}, "line": {"en": "Five pages, two minutes, one idea you keep.", "it": "Cinque pagine, due minuti, un'idea che resta."}},
-    {"title": {"en": "Things to do", "it": "Cose da fare"}, "line": {"en": "Spot what is wrong in an ad, put a story in order, say where you stand.", "it": "Trova cosa non va in una pubblicità, metti in ordine una storia, di' da che parte stai."}}
+    {"title": {"en": "Lessons you tap through", "it": "Lezioni da sfogliare"}, "line": {"en": "A few screens, a real case, one idea you keep.", "it": "Poche schermate, un caso vero, un’idea che resta."}},
+    {"title": {"en": "Questions that make you think", "it": "Domande che fanno pensare"}, "line": {"en": "On the way, and at the end of every chapter.", "it": "Lungo la strada, e alla fine di ogni capitolo."}}
    ],
    "button": {"en": "See the paths", "it": "Guarda i percorsi"},
    "later": {"en": "Later", "it": "Dopo"},
