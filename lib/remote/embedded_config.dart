@@ -6,10 +6,11 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "f5b0dc49b0c94963",
+ "hash": "6b4951ca72417b4e",
  "app": {
   "gate": null,
   "flags": {
+   "path.signCards": false,
    "trial.firstRun": true,
    "firstRun.skips": false,
    "firstRun.skills": false,

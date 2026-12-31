@@ -701,6 +701,7 @@ void main() {
     testWidgets('a step says which one comes first, and leads there', (
       tester,
     ) async {
+      _with({'path.signCards': true});
       final AppState app = await readyApp();
       final LearnPath path = _path;
       final [PathStep first, PathStep second, ...] = path.steps.toList();

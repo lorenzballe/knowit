@@ -1,6 +1,7 @@
 {
  "gate": null,
  "flags": {
+    "path.signCards": false,
   "trial.firstRun": true,
   "firstRun.skips": false, "firstRun.skills": false,
   "trial.late": true,
