@@ -59,7 +59,21 @@ def ring(first: np.ndarray, second: np.ndarray) -> np.ndarray:
     return first * held + second * (1 - held)
 
 
+def clear(im: np.ndarray) -> np.ndarray:
+    """The grain taken out of what is glass: where the cover is neither all nor
+    nothing, and is not an edge."""
+    import cv2
+    cover = im[..., 1]
+    glass = ((cover > .015) & (cover < .97)).astype(np.float32)
+    glass = cv2.GaussianBlur((cv2.erode(glass, np.ones((9, 9))) > 0).astype(np.float32), (0, 0), 2)[..., None]
+    if glass.mean() < .02:
+        return im
+    calm = np.dstack([cv2.bilateralFilter(cv2.medianBlur(im[..., i].copy(), 5), 11, .16, 6) for i in (0, 1)])
+    return im * (1 - glass) + calm * glass
+
+
 def finish(im: np.ndarray) -> Image.Image:
+    im = clear(im)
     light, cover = im[..., 0], im[..., 1]
     ys, xs = np.nonzero(cover > .02)
     light, cover = (a[ys.min():ys.max() + 1, xs.min():xs.max() + 1] for a in (light, cover))

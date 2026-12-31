@@ -34,6 +34,15 @@ const RemoteNumber kPathSignGlow = RemoteNumber(
   max: 50,
 );
 
+/// How bright the light is on a card that is a sign, in hundredths of its
+/// colour (`path.signLight`): Your paths, and every path.
+const RemoteNumber kPathSignLight = RemoteNumber(
+  'path.signLight',
+  fallback: 30,
+  min: 0,
+  max: 80,
+);
+
 /// The sign [chapter] goes by, or its path's where it has none of its own.
 String? signOf(LearnPath path, [PathChapter? chapter]) =>
     chapter?.sign ?? path.sign;
@@ -60,9 +69,19 @@ ColorFilter _tinge(Color colour, bool day) {
       : own.hue < 250
       ? 14
       : -10;
+  final double low = own.lightness * (day ? 0.6 : 0.36);
+  // As much colour in the shade as in the light, and a third more: a pale
+  // peach goes down to terracotta, not to a red of its own.
+  double most(double lightness) => 1 - (2 * lightness - 1).abs();
   final Color shade = own
       .withHue((own.hue + lean) % 360)
-      .withLightness(own.lightness * (day ? 0.6 : 0.36))
+      .withLightness(low)
+      .withSaturation(
+        math.min(
+          own.saturation,
+          own.saturation * most(own.lightness) * 1.35 / most(low),
+        ),
+      )
       .toColor();
   // A channel goes up with the light on a straight line, through its shade
   // and its own, or to the pale one where that is steeper.
@@ -93,17 +112,21 @@ class TingedPrint extends StatelessWidget {
     required this.colour,
     this.alignment = Alignment.center,
     this.fit = BoxFit.contain,
+    this.night = false,
   });
 
   final String ref;
   final Color colour;
+
+  /// Whether what it stands on is dark, whatever the theme.
+  final bool night;
   final Alignment alignment;
   final BoxFit fit;
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
     child: ColorFiltered(
-      colorFilter: tinged(colour, day: !context.p.isDark),
+      colorFilter: tinged(colour, day: !night && !context.p.isDark),
       child: CoverPrint(ref, shape: 1, alignment: alignment, fit: fit),
     ),
   );
@@ -118,6 +141,7 @@ class PathSign extends StatelessWidget {
     this.chapter,
     this.colour,
     this.alignment = Alignment.center,
+    this.night = false,
   });
 
   final LearnPath path;
@@ -127,15 +151,78 @@ class PathSign extends StatelessWidget {
   final Color? colour;
   final Alignment alignment;
 
+  /// Whether what it stands on is dark, whatever the theme.
+  final bool night;
+
   @override
   Widget build(BuildContext context) => switch (signOf(path, chapter)) {
     final String ref => TingedPrint(
       ref,
       colour: colour ?? lookOf(context, path, chapter).colour,
       alignment: alignment,
+      night: night,
     ),
     null => const SizedBox.shrink(),
   };
+}
+
+/// A path's sign as the picture of a card, edge to edge, in both themes: in
+/// the dark, in the light of its own colour.
+class SignPicture extends StatelessWidget {
+  const SignPicture(
+    this.path, {
+    super.key,
+    this.chapter,
+    required this.room,
+    this.alignment = Alignment.center,
+  });
+
+  final LearnPath path;
+  final PathChapter? chapter;
+
+  /// How far in from the edges the sign stands: the words have the rest.
+  final EdgeInsets room;
+  final Alignment alignment;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color colour = glowOf(lookOf(context, path, chapter).colour);
+    final double bright = kPathSignLight.value / 100;
+    const Color dark = Color(0xFF0B0B0D);
+    return ColoredBox(
+      color: dark,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: RadialGradient(
+            center: Alignment(alignment.x * 0.6, -0.55),
+            radius: 1.15,
+            colors: [
+              Color.lerp(dark, colour, bright)!,
+              Color.lerp(dark, colour, bright * 0.42)!,
+              dark,
+            ],
+            stops: const [0, 0.52, 1],
+          ),
+        ),
+        child: Pad(
+          padding: room,
+          child: PathSign(
+            path,
+            chapter: chapter,
+            alignment: alignment,
+            night: true,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// [colour] as light: a little yellow over black is olive, and it is lit
+/// amber.
+Color glowOf(Color colour) {
+  final HSLColor own = HSLColor.fromColor(colour);
+  return own.hue > 44 && own.hue < 72 ? own.withHue(40).toColor() : colour;
 }
 
 /// The light a sign stands in: its colour, from above, going out before the
@@ -158,6 +245,7 @@ class SignGlow extends StatelessWidget {
   Widget build(BuildContext context) {
     final double bright =
         kPathSignGlow.value / 100 * (context.p.isDark ? 1 : 1.3);
+    final Color colour = glowOf(this.colour);
     return IgnorePointer(
       child: DecoratedBox(
         decoration: BoxDecoration(

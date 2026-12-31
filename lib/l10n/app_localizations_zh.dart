@@ -10020,4 +10020,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get courseAnother => '选择其他课程';
+
+  @override
+  String get pathLabel => '路径';
+
+  @override
+  String chaptersCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 章');
+    return '$_temp0';
+  }
 }

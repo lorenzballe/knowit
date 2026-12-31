@@ -10025,4 +10025,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get courseAnother => 'ほかのコースを選ぶ';
+
+  @override
+  String get pathLabel => '道のり';
+
+  @override
+  String chaptersCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '全$n章');
+    return '$_temp0';
+  }
 }

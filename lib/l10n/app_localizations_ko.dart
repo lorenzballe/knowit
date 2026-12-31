@@ -10069,4 +10069,17 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get courseAnother => '다른 코스 고르기';
+
+  @override
+  String get pathLabel => '길';
+
+  @override
+  String chaptersCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '총 $n장',
+    );
+    return '$_temp0';
+  }
 }

@@ -10620,4 +10620,18 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get courseAnother => 'Een andere kiezen';
+
+  @override
+  String get pathLabel => 'Pad';
+
+  @override
+  String chaptersCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hoofdstukken',
+      one: '1 hoofdstuk',
+    );
+    return '$_temp0';
+  }
 }

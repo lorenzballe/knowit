@@ -2440,5 +2440,7 @@
   "nudgeAnswerTitle": "Cevap geldi",
   "trialEndEyebrow": "Ücretsiz günlerin bitti",
   "courseNextIn": "Sırada: {subject}",
-  "courseAnother": "Başka bir kurs seç"
+  "courseAnother": "Başka bir kurs seç",
+  "pathLabel": "Yol",
+  "chaptersCount": "{n, plural, other{{n} bölüm}}"
 }

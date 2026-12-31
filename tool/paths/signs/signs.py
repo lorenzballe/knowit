@@ -1,6 +1,8 @@
 """The signs, one a path and one a chapter that has its own, each made in its
-own way (a head in threads, a flask in rings, a maze, a trolley all wire): never two in a row alike. A new one is a new function
-here and its name in SIGNS; `make.py <name>` does the rest.
+own way (a fern still rolled up, a flask cut like a stone, a maze, a trolley all
+wire): never two in a row alike, and none of them a thing cut in slices. A new
+one is a new function here and its name in SIGNS; `make.py <name>` does the
+rest.
 """
 from __future__ import annotations
 
@@ -117,20 +119,32 @@ def _bend(P, n=16):
 
 
 def science(s):
-    """A flask: rings where it is empty, plates where it is full."""
-    o = side([(10, 48), (9.5, 30), (10, 16), (17, 4), (28, -14), (38, -32), (41, -42), (36, -48)])
-    y = 48.0
-    while y > -48:
-        r = wide_at(o, y) or 36
-        if y > -8:
-            s.ring(r, 1.0, s.light, at=(0, y, 0), turn=(90, 0, 0))
-        else:
-            s.lathe(plate(r, y - 2.6, 3.2), s.light, at=(0, 0, 0))
-        y -= 4.7
-    s.ring(12.6, 1.7, s.light, at=(0, 50, 0), turn=(90, 0, 0))
-    for x, y, z, r in ((4, 2, 4, 2.6), (-5, 8, 2, 1.8), (2, 17, 0, 1.4)):
-        s.ball((x, y, z), r, s.glow)
-    s.turn = (19, 0, 9)
+    """A flask cut like a stone: its edges where it is empty, all of it where
+    it is full."""
+    n, R = 9, [(9.6, 41), (8.6, 20), (18.5, 3), (31, -14), (43, -34), (36, -47)]
+
+    def at(j, i, k=1.0):
+        t = 2 * math.pi * (i + j / 2) / n
+        return R[j][0] * k * math.cos(t), R[j][1], R[j][0] * k * math.sin(t)
+    for j in range(3):
+        for i in range(n):
+            if j:
+                s.tube([at(j, i), at(j, i + 1)], .72, s.light)
+            if j < 2:
+                s.tube([at(j, i), at(j + 1, i)], .72, s.light)
+                s.tube([at(j, i), at(j + 1, i - 1)], .72, s.light)
+    s.tube([at(0, i) for i in range(n)], 2.0, s.light, closed=True)
+    V = [at(j, i, .985) for j in range(2, 6) for i in range(n)] + [(0, R[2][1], 0), (0, R[5][1], 0)]
+    F = []
+    for j in range(3):
+        for i in range(n):
+            a, b, c, d = j * n + i, j * n + (i + 1) % n, (j + 1) * n + i, (j + 1) * n + (i - 1) % n
+            F += [(a, b, c), (a, c, d)]
+    F += [(4 * n, (i + 1) % n, i) for i in range(n)] + [(4 * n + 1, 3 * n + i, 3 * n + (i + 1) % n) for i in range(n)]
+    s.mesh(V, F, s.light)
+    for x, y, z, r in ((3, 12, 2, 3.4), (-3.5, 21, 0, 2.6), (2, 31, 1, 2.0), (-1, 47, 0, 3.0), (6, 55, 0, 1.9)):
+        s.stone((x, y, z), r, s.glow, turn=(20 * r, 31 * r, 0))
+    s.turn, s.at, s.fill = (15, 8, 9), (0, -3, 0), .8
 
 
 def maths(s):
@@ -206,19 +220,29 @@ def technology(s):
 
 
 def history(s):
-    """A column, a drum of it out of its place."""
-    y = 28.0
-    for i, (h, x, z, t) in enumerate(((15, 5.5, 2, 9), (19, -1.5, 0, 0), (21, 0, 0, 0))):
-        r = 18.5 + i * 1.1
-        s.lathe([(.02, y), (r * .96, y), (r, y - 1), (r + .5, y - h + 1), ((r + .5) * .96, y - h), (.02, y - h)], s.light, at=(x, 0, z), turn=(0, t, -2.2 if i == 0 else 0), flutes=16, steps=384, sharp=24)
-        y -= h + .9
-    s.lathe(side([(20, 44), (24, 40), (24, 35), (18, 30.5)], 8), s.light, at=(6.5, 0, 2), turn=(0, 0, -3))
-    sq = bar(0, 0, 54, 54, 1)
-    s.slab(sq, 6, s.light, at=(6.8, 47.4, 2), turn=(90, 9, 0))
-    s.lathe(side([(20, -28.6), (25, -31), (25, -35), (22, -37)], 8), s.light)
-    s.slab(sq, 6, s.light, at=(0, -40.6, 0), turn=(90, 0, 0))
-    s.slab(bar(0, 0, 68, 68, 1), 6, s.light, at=(0, -47, 0), turn=(90, 0, 0))
-    s.turn = (13, 27, 0)
+    """What was held up is gone; the column is there."""
+    s.lathe(side([(15.2, 20), (15.6, 12), (16.8, -12), (17.8, -33)], 10), s.light, flutes=20, steps=480, sharp=24)
+    s.lathe(side([(16.4, 25.4), (20.4, 23.4), (20.6, 20.6), (16.2, 18.6)], 8), s.light)
+    s.lathe(side([(17.6, -33), (22.6, -35.6), (22.6, -38.6), (19.4, -40.4), (24.4, -42.6), (24.4, -45.4), (21, -47)], 8), s.light)
+    s.slab(bar(0, 0, 53, 53, 1), 5, s.light, at=(0, -49.4, 0), turn=(90, 0, 0), bevel=1)
+    # The two scrolls, and what goes from one to the other.
+    for k in (-1, 1):
+        s.slab(disc(0, 0, 12.4), 31, s.light, at=(k * 20.4, 27, 0), bevel=1.2)
+        line = []
+        for i in range(261):
+            u = i / 260
+            r, a = 12.2 * (.24 ** u), math.pi / 2 - k * 2 * math.pi * 3.1 * u
+            line.append((r * math.cos(a), r * math.sin(a), 0, 1 - .45 * u))
+        for z in (-15.6, 15.6):
+            s.tube(line, 1.2, s.light, at=(k * 20.4, 27, z))
+            s.ball((k * 20.4, 27, z), 2.6, s.pearl)
+    band = sh.path("M -20 39.4 L 20 39.4 L 20 33 C 11 33 8 29.4 0 29.4 C -8 29.4 -11 33 -20 33 Z")
+    s.slab(band, 30, s.light, bevel=.8)
+    s.slab(bar(0, 28, 34, 10, 1), 25, s.light, bevel=.8)
+    for z in (-15.4, 15.4):
+        s.tube([(-20.4, 39.2, z), (20.4, 39.2, z)], 1.2, s.light)
+    s.slab(bar(0, 0, 50, 38, 1), 4.6, s.light, at=(0, 42.8, 0), turn=(90, 0, 0), bevel=1.1)
+    s.turn, s.at = (10, 25, 0), (0, 2, 0)
 
 
 def human_body(s):
@@ -272,33 +296,81 @@ def pop_culture(s):
 
 
 def nature(s):
-    """A leaf, blade by blade."""
-    L = sh.path("M 0 -44 C -34 -30 -36 16 0 52 C 36 16 34 -30 0 -44 Z")
-    for side_ in (-1, 1):
-        y = -52.0
-        while y < 46:
-            band = poly((side_ * 1.3, y), (side_ * 60, y + 46), (side_ * 60, y + 50.4), (side_ * 1.3, y + 4.4))
-            s.slab(soft(L & band, .5), 1.7, s.light, turn=(0, side_ * -17, 0), bevel=.5)
-            y += 6.0
-    s.tube(_bend([(0, 53, 0), (0, 10, 1), (0, -30, 1), (3, -46, 0), (9, -58, -2)]), 1.35, s.light)
-    s.turn, s.at = (-4, -22, -27), (0, 2, 0)
+    """A fern before it opens."""
+    cx, cy, R, turns = 3.0, 8.0, 41.0, 2.95
+
+    def curl(u):  # the frond, from where it leaves the stem to its eye
+        a = math.pi - 2 * math.pi * turns * u
+        r = 1.6 + (R - 1.6) * (1 - u) ** 1.12
+        return cx + r * math.cos(a), cy + r * math.sin(a)
+    stem = _bend([(-13, -66, 0), (-24, -47, 0), (-34, -22, 0), (cx - R, cy, 0)], 24)
+    line = [(x, y) for x, y, _ in stem[:-1]] + [curl(i / 320) for i in range(321)]
+    n = len(line)
+    thick = lambda i: 4.1 - 3.0 * (i / n) ** .75
+    s.tube([(x, y, 0, thick(i)) for i, (x, y) in enumerate(line)], 1, s.light)
+    # Its leaves, two by two, each still rolled up on itself.
+    far, last = [0.0], line[0]
+    for p in line[1:]:
+        far.append(far[-1] + math.hypot(p[0] - last[0], p[1] - last[1]))
+        last = p
+    at, i = 22.0, 0
+    while at < far[-1] - 3:
+        while far[i] < at:
+            i += 1
+        (x0, y0), (x1, y1) = line[i - 1], line[min(n - 1, i + 1)]
+        d = math.hypot(x1 - x0, y1 - y0)
+        tx, ty = (x1 - x0) / d, (y1 - y0) / d
+        nx, ny = -ty, tx  # out of the curl
+        u = at / far[-1]
+        long = 17.5 * (1 - u) ** .62 * min(1, .34 + u * 3.4) + 1.6
+        for z in (-1, 1):
+            P = []
+            for j in range(34):
+                v = j / 33
+                turn = 5.8 * v ** 1.9  # it goes straight, and then in
+                step = long / 33 * (1 - .55 * v)
+                if not P:
+                    q = [line[i][0], line[i][1], z * thick(i) * .5]
+                else:
+                    c, e = math.cos(turn), math.sin(turn)
+                    q = [q[0] + step * (nx * c + tx * e), q[1] + step * (ny * c + ty * e), q[2] + z * step * .62 * (1 - v)]
+                P.append((*q, max(.16, (1 - .7 * v) * thick(i) * .42)))
+            s.tube(P, 1, s.light)
+        at += 2.0 + 3.0 * (1 - u)
+    s.ball((*curl(1), 0), 2.7, s.pearl)
+    s.turn, s.at, s.fill = (-8, -30, -6), (-1, 4, -4), .8
 
 
 def language(s):
-    """The tower they were building when they stopped understanding each other."""
+    """The tower they were building when they stopped understanding each other:
+    one street that goes round it to the top."""
     arch = lambda w, h: sh.join(box(-w, 0, w, h - w), disc(0, h - w, w))
-    y, n = -50.0, 7
-    for i in range(n):
-        r, h = 43 - i * 5.3, 15.4 - i * .9
-        e = s.empty(s.root, at=(0, y, 0), turn=(0, i * 23, 3.4 if i else 0))
-        s.lathe([(.02, h), (r - .4, h), (r + .9, h - .8), (r + .9, h - 2.2), (r - .5, h - 2.8), (r, 0), (.02, 0)], s.light, parent=e, sharp=30)
-        k = max(8, int(2 * math.pi * r / 11.5))
-        for j in range(k):
-            a = 360 * j / k
-            t = math.radians(a)
-            s.slab(arch(2.9 - i * .16, 9.4 - i * .6), 1.4, s.dark, parent=e, at=((r - .35) * math.sin(t), 1.2, (r - .35) * math.cos(t)), turn=(0, a, 0), bevel=.2)
-        y += h - .4
-    s.turn, s.at = (22, 0, -4), (0, 2, 0)
+    n, turns = 120, 6.0
+
+    def way(i):  # how far out it is there, and how high
+        u = i / n
+        return 45.5 - 6.1 * u, -50 + 15.8 * u - .42 * u * u
+    P = lambda r, y, i: (r * math.sin(2 * math.pi * i / n), y, r * math.cos(2 * math.pi * i / n))
+    V, F, m = [], [], int(n * turns)
+    for i in range(-n, m + 1):  # its first turn comes up out of the ground
+        (r, y), (r1, y1) = way(i), way(i + n)
+        V += [P(r, max(y, -50) - 2, i), P(r, y1, i), P(r1 - 1.5, y1, i)]
+    for i in range(m + n):
+        a, b = 3 * i, 3 * i + 3
+        F += [(a, b, b + 1, a + 1), (a + 1, b + 1, b + 2, a + 2)]
+    s.mesh(V, F, s.light)
+    s.tube([P(way(i)[0] + .25, way(i + n)[1], i) for i in range(-n, m + 1)], 1.15, s.light)
+    r, y = way(m)
+    s.lathe([(.02, way(m + n)[1]), (r - .4, way(m + n)[1]), (r - .4, y - 4), (.02, y - 4)], s.mid)
+    i = -n * .62
+    while i < m - 3:
+        r, y = way(i)
+        y = max(y, -50)
+        t = 360 * i / n
+        tall = way(i + n)[1] - y
+        s.slab(arch(2.7 - max(0, i) / m, tall * .6), 1.4, s.dark, at=P(r - .3, y + 1.4, i), turn=(0, t, 1.2), bevel=.2)
+        i += 11.0 / (2 * math.pi * r) * n
+    s.turn, s.at = (19, 34, -3), (0, 10.5, -14)
 
 
 def weird_facts(s):
@@ -374,26 +446,29 @@ def art(s):
 
 
 def medicine(s):
-    """A capsule, one half of it open."""
-    r = 20.0
+    """A capsule, and what is in it: grain by grain."""
+    r, d = 20.0, 5.7
     cap = [(r * math.sin(math.radians(a)), 32 + r * math.cos(math.radians(a))) for a in range(0, 91, 5)]
-    s.lathe([(max(.02, x), y) for x, y in cap] + [(r, 2.5), (r - .8, 1.6), (.02, 1.6)], s.light)
-    y = -2.0
-    while y > -52:
-        d = max(0.0, -32 - y)
-        q = math.sqrt(max(0, (r - 1.4) ** 2 - d * d))
-        if q > 2:
-            s.ring(q, .75, s.light, at=(0, y, 0), turn=(90, 0, 0))
-        y -= 3.6
-    pts, tries = [], 0
-    while len(pts) < 46 and tries < 6000:
-        tries += 1
-        x, y, z = (s.random.uniform(-15, 15), s.random.uniform(-49, -20), s.random.uniform(-15, 15))
-        lim = 15.2 if y > -32 else math.sqrt(max(0, 15.2 ** 2 - (y + 32) ** 2))
-        if x * x + z * z < lim * lim and all((x - a) ** 2 + (y - b) ** 2 + (z - c) ** 2 > 24 for a, b, c in pts):
-            pts.append((x, y, z))
-            s.ball((x, y, z), 2.5, s.glow if len(pts) % 5 == 0 else s.light)
-    s.turn = (14, 0, -31)
+    s.lathe([(max(.02, x), y) for x, y in cap] + [(r, -2.2), (r - .9, -3.2), (.02, -3.2)], s.light)
+    core = [(13.4 * math.cos(math.radians(a)), -30 - 13.4 * math.sin(math.radians(a))) for a in range(0, 91, 6)]
+    s.lathe([(.02, -3), (13.4, -3), *core[:-1], (.02, core[-1][1])], s.dark)
+    rows, y = [], -5.6
+    while y > -30:
+        rows.append((r - 2.9, y))
+        y -= d * .87
+    a = 7.0
+    while a < 88:
+        rows.append(((r - 2.9) * math.cos(math.radians(a)), -30 - (r - 2.9) * math.sin(math.radians(a))))
+        a += math.degrees(d * .87 / (r - 2.9))
+    for j, (q, y) in enumerate(rows):
+        k = max(1, int(2 * math.pi * q / d))
+        for i in range(k):
+            t = 2 * math.pi * (i + .5 * (j % 2)) / k
+            away = max(0, j - 5) * s.random.uniform(0, .55)
+            s.ball((q * math.cos(t) * (1 + away * .06), y - away * 1.2, q * math.sin(t) * (1 + away * .06)), 2.75, s.glow if s.random.random() < .1 else s.light)
+    for x, y, z, b in ((-4, -58, 4, 2.7), (5, -61, 2, 2.4), (-1, -67, 5, 2.2), (9, -70, 0, 1.9), (2, -76, 3, 1.6)):
+        s.ball((x, y, z), b, s.light)
+    s.turn, s.at = (14, 0, -31), (-3, 4, 0)
 
 
 def food(s):
@@ -416,21 +491,19 @@ def food(s):
 
 
 def life(s):
-    """An hourglass: rings for the glass, and the sand."""
-    o = side([(29, 42), (29, 30), (19, 13), (3.4, 0), (19, -13), (29, -30), (29, -42)])
-    y = 40.0
-    while y > -41:
-        s.ring(wide_at(o, y), .62, s.light, at=(0, y, 0), turn=(90, 0, 0))
-        y -= 3.7
-    s.lathe([(.02, 17), (15, 18.4), (17, 17), (9.5, 7.6), (2.2, .4), (.02, 0)], s.glow)
-    s.lathe(side([(.02, -20), (6, -23.5), (17, -33), (26, -39.4), (26.4, -41), (.02, -41)], 8), s.glow)
-    s.tube([(0, 0, 0), (0, -22, 0)], .55, s.glow)
-    for y in (45.6, -45.6):
-        s.lathe(plate(36, y - 3, 6, 1.4), s.light)
-    for a in (35, 155, 275):
-        x, z = 32 * math.cos(math.radians(a)), 32 * math.sin(math.radians(a))
-        s.tube([(x, 43, z), (x, -43, z)], 1.5, s.light)
-    s.turn = (13, 12, 13)
+    """An hourglass, with most of it still to come."""
+    o = side([(27, 42), (28, 31), (19, 12), (3.2, 0), (19, -12), (28, -31), (27, -42)])
+    s.lathe(o, s.glass(), sharp=60)
+    s.lathe([(.02, 22.6), (10, 23.6), (22.6, 21.4), (23, 19.6), (16.6, 10.4), (8, 4.6), (1.4, .4), (.02, 0)], s.glow, sharp=60)
+    s.lathe(side([(.02, -29), (5, -31), (13, -36.6), (22, -41), (22, -42), (.02, -42)], 8), s.glow)
+    s.tube([(0, 0, 0), (0, -30, 0)], .6, s.glow)
+    for k in (-1, 1):
+        s.lathe([(q, k * y) for q, y in side([(.02, 50), (30, 50), (35.6, 48.4), (35.6, 45.6), (31, 44.4), (31, 42.4), (.02, 42.4)], 8)][::k], s.light)
+    for a in (28, 148, 268):
+        x, z = 31 * math.cos(math.radians(a)), 31 * math.sin(math.radians(a))
+        for h in (0, math.pi):  # two strands, one round the other
+            s.tube([(x + 1.25 * math.cos(h + y * .28), y, z + 1.25 * math.sin(h + y * .28)) for y in [v * .8 for v in range(-55, 56)]], 1.25, s.light)
+    s.turn = (11, 12, 13)
 
 
 def thinking(s):
@@ -599,17 +672,28 @@ def lead(s):
 
 
 def culture(s):
-    """An amphora, band by band."""
-    o = side([(11, 47), (10, 42), (8, 34), (9, 27), (18, 18), (25.5, 4), (24.5, -12), (15, -33), (8.4, -42)])
-    marks = [48, 41, 30, 21, 12, 8, -1, -5, -14, -26, -30, -43]
-    for i, (hi, lo) in enumerate(zip(marks, marks[1:])):
-        inside = [(r, y) for r, y in o if lo + .3 < y < hi - .3]
-        if inside:
-            s.lathe([(.02, inside[0][1]), *inside, (.02, inside[-1][1])], s.light if i % 2 == 0 else s.dark, sharp=50)
-    s.ring(12, 1.8, s.light, at=(0, 48, 0), turn=(90, 0, 0))
-    s.lathe(plate(13.5, -49, 6, 1.6), s.light)
+    """An amphora, and the line that goes round it."""
+    o = side([(11, 47), (9.6, 42), (7.6, 34), (9.4, 27), (18, 19), (26.5, 5), (25.5, -12), (15.5, -33), (8.4, -43)])
+    s.lathe([(.02, 47), *o, (.02, -43)], s.matter(.5, .3, .5), sharp=60)
+    s.ring(12, 1.9, s.light, at=(0, 48, 0), turn=(90, 0, 0))
+    s.lathe(side([(8.6, -42), (13.6, -46), (14, -49), (.02, -49)], 8), s.light)
+    out = lambda u, y, up=.35: ((wide_at(o, y) + up) * math.sin(u), y, (wide_at(o, y) + up) * math.cos(u))
+    for y in (15.2, -13.4):
+        s.tube([out(2 * math.pi * i / 160, y) for i in range(160)], .62, s.glow, closed=True)
+    n, tall, foot = 12, 4.6, -9.8
+    key = [(0, 0), (0, 4.6), (4.1, 4.6), (4.1, 1.35), (1.45, 1.35), (1.45, 3.1), (2.75, 3.1)]
+    for i in range(n):
+        P = []
+        for (a, b), (c, d) in zip(key, key[1:]):
+            k = max(2, int(math.hypot(c - a, d - b) * 6))
+            P += [(a + (c - a) * j / k, b + (d - b) * j / k) for j in range(k + 1)]
+        s.tube([out(2 * math.pi * (i + u / 5.2) / n, foot + v * tall) for u, v in P], .95, s.glow)
+    s.tube([out(2 * math.pi * i / 160, foot) for i in range(160)], .95, s.glow, closed=True)
+    for i in range(22):  # leaves on its shoulder
+        u = 2 * math.pi * i / 22
+        s.tube([(*out(u, y), .25 + 1.0 * math.sin(math.pi * (27.4 - y) / 9.6)) for y in [27 - j * .55 for j in range(17)]], .95, s.light)
     for k in (-1, 1):
-        s.tube(_bend([(k * 9, 40, 0), (k * 17, 42, 0), (k * 25, 35, 0), (k * 25, 25, 0), (k * 17, 17, 0)]), 2.0, s.light)
+        s.tube(_bend([(k * 8.6, 41, 0), (k * 17, 43.4, 0), (k * 25.6, 36, 0), (k * 26, 25, 0), (k * 18.6, 17, 0)]), 2.1, s.light)
     s.turn = (13, 24, -9)
 
 
@@ -640,25 +724,45 @@ def prices(s):
 
 
 def money(s):
-    """Coins put on coins."""
-    def pile(x, z, n, m, top=None):
-        for i in range(n):
-            e = s.empty(s.root, at=(x + s.random.uniform(-1.3, 1.3), -47 + i * 6.3, z + s.random.uniform(-1.3, 1.3)), turn=(90, 0, s.random.uniform(0, 40)))
-            mm = top if top and i == n - 1 else m
-            s.slab(coin_edge(19, 60, .7), 5.2, mm, parent=e, bevel=.35)
-            s.slab(disc(0, 0, 18) - disc(0, 0, 15.6), .9, mm, parent=e, at=(0, 0, -2.8), bevel=.3)
-    pile(20, -4, 14, s.light, s.glow)
-    pile(-22, -10, 9, s.light)
-    pile(-6, 26, 4, s.light)
-    s.turn, s.at = (24, 0, 0), (0, 6, -8)
+    """A safe."""
+    s.slab(bar(0, 0, 88, 88, 11), 44, s.light, at=(0, 0, -24), bevel=2.6)
+    s.slab(bar(0, 0, 76, 76, 6) - disc(0, 0, 33.4), 3, s.light, at=(0, 0, -1.4), bevel=1.2)
+    s.slab(disc(0, 0, 32), 7, s.light, at=(0, 0, 1), bevel=2)
+    s.slab(disc(0, 0, 27.4) - disc(0, 0, 25.4), 2, s.light, at=(0, 0, 4.6), bevel=.8)
+    for i in range(24):  # the numbers of its lock, as strokes
+        a = 2 * math.pi * i / 24
+        s.tube([(k * math.cos(a), k * math.sin(a), 4.9) for k in ((19.4 if i % 6 else 17.6), 22.6)], .62, s.pearl)
+    for i in range(3):
+        t = math.radians(90 + 120 * i)
+        c, d = math.cos(t), math.sin(t)
+        s.tube([(0, 0, 12, 1.3), (6 * c, 6 * d, 13, 1.1), (15.4 * c, 15.4 * d, 14, .9)], 1.9, s.light)
+        s.ball((17 * c, 17 * d, 14.2), 3.1, s.light)
+    s.lathe(plate(5.4, 4, 9, 1.4), s.light, turn=(90, 0, 0))
+    s.ball((0, 0, 12.6), 3.7, s.glow)
+    for y in (-19, 19):  # its hinges
+        s.lathe(plate(3.3, y - 6, 12, 1), s.light, at=(-37.4, 0, 2.6))
+    for x in (-30, 30):
+        for z in (-8, -40):
+            s.lathe(plate(5, -51, 9, 1), s.light, at=(x, 0, z))
+    s.turn, s.at, s.fill = (12, -31, 0), (2, 3, 4), .7
 
 
 def news(s):
-    """Up, up, up: and then."""
-    high = [9, 9.6, 11, 11, 12.6, 14, 15, 18, 20, 24, 29, 35, 43, 54, 68, 84, 96, 71, 40, 22, 15, 13]
-    for i, h in enumerate(high):
-        s.slab(bar(0, 0, 2.7, h, .8), 34, s.glow if i == 16 else s.light, at=(-52 + i * 5, -48 + h / 2, 0), bevel=.6)
-    s.turn, s.at = (17, 33, 0), (2, 2, 0)
+    """A bubble with the money in it, and a pin."""
+    x, y = -9, 7
+    s.ball((x, y, 0), 38, s.glass(.92, .035))
+    e = s.empty(s.root, at=(x - 1, y - 2, 0), turn=(-10, 34, -12))
+    s.slab(coin_edge(17.6, 64, .7), 4.4, s.light, parent=e, bevel=.4)
+    for z in (2.5, -2.5):
+        s.slab(disc(0, 0, 16.6) - disc(0, 0, 14), 1.1, s.light, at=(0, 0, z), parent=e, bevel=.4)
+        s.slab(bar(0, 0, 9.4, 9.4, 1, 45), 1.2, s.glow, at=(0, 0, z), parent=e, bevel=.4)
+    t = math.radians(-41)
+    at = lambda d, z=0: (x + d * math.cos(t), y + d * math.sin(t), z)
+    s.tube([(*at(40.4), .12), (*at(44), .55), (*at(52), 1), (*at(77), 1)], 1.25, s.light)
+    s.ball(at(80), 6.2, s.pearl)
+    for a, b, r in ((35, 40, 6.4), (45, 27, 3.4), (-47, -34, 4.4)):
+        s.ball((a, b, 4), r, s.glass(.92, .05))
+    s.turn, s.at, s.fill = (0, 0, 0), (-6, 3, 0), .5
 
 
 def works(s):

@@ -595,7 +595,8 @@ class _Told extends StatelessWidget {
     );
   }
 
-  /// What stands over the words: a picture, a drawing, or a figure.
+  /// What stands over the words: a picture, a drawing, or a figure; on the
+  /// first of them, where there is none of these, the chapter's sign.
   Widget? _shown(BuildContext context, Color struck) {
     if (screen.picture case final StoryPicture picture) {
       return NoHeight(child: StoryPrint(picture, colour: stage.look.colour));
@@ -617,6 +618,14 @@ class _Told extends StatelessWidget {
             colour: stage.look.colour,
             plain: screen.coloured ? stage.look.ink : null,
           ),
+        ),
+      );
+    }
+    if (stage.sign case final Widget sign when first) {
+      return NoHeight(
+        child: Pad(
+          padding: const EdgeInsets.fromLTRB(30, 10, 30, 20),
+          child: sign,
         ),
       );
     }

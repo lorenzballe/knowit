@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "36db5090dc2e16af",
+ "hash": "ee3147dca5a69a3d",
  "app": {
   "gate": null,
   "flags": {
@@ -5345,7 +5345,7 @@ const String kEmbeddedRemote = r'''
      "#083d32",
      "#021916"
     ],
-    "sign": "signs/science-46b885ba.webp",
+    "sign": "signs/science-758535a0.webp",
     "line": {
      "en": "Explain the world around you.",
      "it": "Spiega il mondo che hai intorno.",
@@ -6082,7 +6082,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Paran daha uzun dayansın",
        "zh": "让你的钱更经花"
       },
-      "sign": "signs/economics-money-04e0f20c.webp",
+      "sign": "signs/economics-money-c598c6ce.webp",
       "shade": "#ffd100",
       "steps": [
        "money_and_banks",
@@ -6109,7 +6109,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Balonlar, çöküşler ve manşetler",
        "zh": "泡沫、崩盘与头条"
       },
-      "sign": "signs/economics-ec-news-78cc458e.webp",
+      "sign": "signs/economics-ec-news-8450294b.webp",
       "shade": "#fff529",
       "steps": [
        "read_money_news",
@@ -6323,7 +6323,7 @@ const String kEmbeddedRemote = r'''
      "#4b1b08",
      "#200903"
     ],
-    "sign": "signs/history-e6023331.webp",
+    "sign": "signs/history-88686f85.webp",
     "line": {
      "en": "See how we got here.",
      "it": "Guarda come siamo arrivati fin qui.",
@@ -6969,7 +6969,7 @@ const String kEmbeddedRemote = r'''
      "#083825",
      "#031d14"
     ],
-    "sign": "signs/nature-5d3d5d2f.webp",
+    "sign": "signs/nature-2a5eb9d5.webp",
     "line": {
      "en": "Understand the living world.",
      "it": "Capisci il mondo vivente.",
@@ -7128,7 +7128,7 @@ const String kEmbeddedRemote = r'''
      "#08454b",
      "#021e22"
     ],
-    "sign": "signs/language-004cb33b.webp",
+    "sign": "signs/language-69e854c6.webp",
     "line": {
      "en": "Know where your words come from.",
      "it": "Scopri da dove vengono le tue parole.",
@@ -7940,7 +7940,7 @@ const String kEmbeddedRemote = r'''
      "#4d0c0f",
      "#210407"
     ],
-    "sign": "signs/medicine-21aa6822.webp",
+    "sign": "signs/medicine-b7d7f180.webp",
     "line": {
      "en": "Understand your doctor, and your choices.",
      "it": "Capisci il tuo medico e le tue scelte.",
@@ -8264,7 +8264,7 @@ const String kEmbeddedRemote = r'''
      "#5a2228",
      "#270c14"
     ],
-    "sign": "signs/life-34368993.webp",
+    "sign": "signs/life-c730311a.webp",
     "line": {
      "en": "Small skills for better days.",
      "it": "Piccole abilità per giorni migliori.",
@@ -9345,7 +9345,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Paran daha uzun dayansın",
        "zh": "让你的钱更经花"
       },
-      "sign": "signs/economics-money-04e0f20c.webp",
+      "sign": "signs/economics-money-c598c6ce.webp",
       "steps": [
        "life.money_and_time",
        "economics.your_money_decisions"
@@ -10397,7 +10397,7 @@ const String kEmbeddedRemote = r'''
      "#0a2e5b",
      "#021128"
     ],
-    "sign": "signs/skill-culture-0e6ce37f.webp",
+    "sign": "signs/skill-culture-ebb12b77.webp",
     "chapters": [
      {
       "id": "cu-art",
@@ -21517,6 +21517,35 @@ const String kEmbeddedRemote = r'''
        "Where no rule helps you, bring your own number. Decide what the thing is worth to you before you look at the tag. Then the first number in the room is yours."
       ]
      }
+    ],
+    "asks": [
+     {
+      "before": 2,
+      "question": "In 2012 the American chain J.C. Penney dropped its endless sales for steady, fair prices.",
+      "then": "What did shoppers do?",
+      "answers": [
+       "Bought about the same",
+       "Left",
+       "Bought more"
+      ],
+      "right": 1
+     },
+     {
+      "before": 3,
+      "question": "Estate agents walk through the same house. Each is handed a different list price.",
+      "then": "Does it move what they say it’s worth?",
+      "answers": [
+       "No: they know houses",
+       "Yes, and they admit it",
+       "Yes, and most say they ignored it"
+      ],
+      "right": 2
+     }
+    ],
+    "points": [
+     "Decide what a thing is worth before you see the tag.",
+     "Find three reasons the price might be wrong.",
+     "Ask what it cost last month."
     ]
    },
    "prices-sale": {
@@ -21680,6 +21709,35 @@ const String kEmbeddedRemote = r'''
       "title": "Try it on somebody you like",
       "text": "Name three things you admire in them. Which of the three had you seen before you liked them? The rest may be the halo."
      }
+    ],
+    "asks": [
+     {
+      "before": 2,
+      "question": "Students watch the same lecturer on video. For some he acts warm, for others cold.",
+      "then": "What do they say of his accent?",
+      "answers": [
+       "Appealing if he was warm, irritating if cold",
+       "The same in both: an accent is an accent",
+       "Only the cold group noticed he had one"
+      ],
+      "right": 0
+     },
+     {
+      "before": 5,
+      "question": "People see six seconds of three finalists in a music contest, and pick the winner.",
+      "then": "When do they do best?",
+      "answers": [
+       "With the sound on",
+       "With the sound off",
+       "It makes no difference"
+      ],
+      "right": 1
+     }
+    ],
+    "points": [
+     "One thing you like improves all the others.",
+     "When profits fall, the same boss looks reckless.",
+     "Ask what you noticed first. The rest may be the halo."
     ]
    },
    "ps-mind-sure": {
@@ -21844,6 +21902,35 @@ const String kEmbeddedRemote = r'''
       "title": "Ask for the one in the middle",
       "text": "When somebody gives you an average pay, price or age, ask what the person in the middle gets. If the two are far apart, somebody at one end is pulling hard."
      }
+    ],
+    "asks": [
+     {
+      "before": 2,
+      "question": "In 1950 the US Air Force measured 4,063 pilots on ten body sizes.",
+      "then": "How many were average on all ten?",
+      "answers": [
+       "About 1,000",
+       "About 200",
+       "None"
+      ],
+      "right": 2
+     },
+     {
+      "before": 4,
+      "question": "In 2022 American households were worth $1.06 million on average.",
+      "then": "What did the one in the middle have?",
+      "answers": [
+       "About $190,000",
+       "About $500,000",
+       "About $900,000"
+      ],
+      "right": 0
+     }
+    ],
+    "points": [
+     "An average can describe a crowd and nobody in it.",
+     "Ask what the person in the middle gets.",
+     "If the two are far apart, somebody at one end is pulling."
     ]
    },
    "catch-worked": {
@@ -22014,6 +22101,35 @@ const String kEmbeddedRemote = r'''
       "title": "Tomorrow, pretend it is tomorrow",
       "text": "The next time somebody asks for an hour next month, imagine it is tomorrow morning. If the answer would be no, that is the answer for next month as well."
      }
+    ],
+    "asks": [
+     {
+      "before": 3,
+      "question": "You say yes to a dinner next month. The same dinner this week, you’d refuse.",
+      "then": "Why was yes so easy?",
+      "answers": [
+       "You’ll want to see them more by then",
+       "Next month looks empty: nobody has filled it in yet",
+       "It’s ruder to say no a month ahead"
+      ],
+      "right": 1
+     },
+     {
+      "before": 4,
+      "question": "Americans watch about 2.7 hours of television a day.",
+      "then": "Put a year of it end to end, nights included. How long is it?",
+      "answers": [
+       "About 10 days",
+       "About 20 days",
+       "About 41 days"
+      ],
+      "right": 2
+     }
+    ],
+    "points": [
+     "Guard your hours the way you guard your money.",
+     "Next month only looks empty.",
+     "Would you do it tomorrow? That’s the answer for next month too."
     ]
    },
    "li-time-minute": {
@@ -22234,6 +22350,35 @@ const String kEmbeddedRemote = r'''
       "title": "Before you forward it",
       "text": "Imagine it said the reverse, with the same source and the same numbers. If that version would send you looking for holes, look for them in this one."
      }
+    ],
+    "asks": [
+     {
+      "before": 2,
+      "question": "Five fingerprint experts are shown a match each had made years before. They’re told it was a famous mistake.",
+      "then": "How many still call it a match?",
+      "answers": [
+       "One",
+       "Three",
+       "All five"
+      ],
+      "right": 0
+     },
+     {
+      "before": 5,
+      "question": "You want people to judge a study fairly.",
+      "then": "What has been shown to help?",
+      "answers": [
+       "Telling them to be unbiased",
+       "Asking them: and if it had found the opposite?",
+       "Picking the cleverest of them"
+      ],
+      "right": 1
+     }
+    ],
+    "points": [
+     "From the inside, bias feels like a good argument.",
+     "Neither brains nor money cures it.",
+     "Ask: would I believe it if it said the opposite?"
     ]
    },
    "cr-bias-wrong": {
@@ -22471,6 +22616,35 @@ const String kEmbeddedRemote = r'''
       "title": "Two columns, until Sunday",
       "text": "Put down both sides of the thing you can’t decide, and leave the page on the kitchen table until Sunday. Then cross out one for with one against of the same weight, and go on until you see which way it tips."
      }
+    ],
+    "asks": [
+     {
+      "before": 3,
+      "question": "On long ballots, the same question stood higher on some papers and lower on others.",
+      "then": "What did people do with it further down?",
+      "answers": [
+       "They voted for more change",
+       "They left it blank, or voted to change nothing",
+       "They voted just as they did higher up"
+      ],
+      "right": 1
+     },
+     {
+      "before": 4,
+      "question": "A pupil asks Sartre whether to join the Free French or stay with his mother.",
+      "then": "What does Sartre tell him?",
+      "answers": [
+       "Join the Free French",
+       "Stay with your mother",
+       "Choose"
+      ],
+      "right": 2
+     }
+    ],
+    "points": [
+     "See what is leaning on the scale: blame, a tired head, who you asked.",
+     "A tired head votes for no change.",
+     "Write two columns, and leave them open for days."
     ]
    },
    "de-before-gut": {
@@ -22672,6 +22846,35 @@ const String kEmbeddedRemote = r'''
       "title": "Tonight, say your guess out loud",
       "text": "Take something you’re certain of: what they would do with a free year, which of your friends they can’t stand. Tell them your guess. Then ask, and let them finish."
      }
+    ],
+    "asks": [
+     {
+      "before": 2,
+      "question": "Couples predict each other’s answers to 20 opinions. First they imagine a day in the other’s life.",
+      "then": "How many do they get exactly right?",
+      "answers": [
+       "About 16",
+       "About 10",
+       "About 4"
+      ],
+      "right": 2
+     },
+     {
+      "before": 3,
+      "question": "Other couples spend five minutes asking each other questions first.",
+      "then": "What does it do to their score?",
+      "answers": [
+       "Next to nothing",
+       "It about doubles",
+       "They get nearly all 20"
+      ],
+      "right": 1
+     }
+    ],
+    "points": [
+     "With people you love, you stop asking and guess.",
+     "A wrong guess feels just like a right one.",
+     "Say your guess out loud. Then ask."
     ]
    },
    "ta-ask-echo": {
@@ -22845,6 +23048,35 @@ const String kEmbeddedRemote = r'''
       "title": "Put your thumb over the crowd",
       "text": "Next time you read “bestseller” or “most people choose this”, cover the words and look again. If you still want it, the wanting is yours."
      }
+    ],
+    "asks": [
+     {
+      "before": 2,
+      "question": "British tax letters told late payers that nine in ten people pay on time. Some had one more line: you’re one of the few who don’t.",
+      "then": "How much better did those work?",
+      "answers": [
+       "No better: it annoyed people",
+       "About twice as well",
+       "About four times as well"
+      ],
+      "right": 2
+     },
+     {
+      "before": 3,
+      "question": "On a news site, comments picked at random get one false thumbs-up.",
+      "then": "Where do they stand in the end?",
+      "answers": [
+       "About 25% higher",
+       "About where they’d have been",
+       "Lower: readers notice"
+      ],
+      "right": 0
+     }
+    ],
+    "points": [
+     "When you aren’t sure, you copy the crowd.",
+     "Whoever shows you a crowd has done half the choosing.",
+     "Cover the word “bestseller”, and look again."
     ]
    },
    "pe-how-pushes": {
@@ -23064,6 +23296,35 @@ const String kEmbeddedRemote = r'''
       "title": "The next time somebody cries",
       "text": "You don’t need the right sentence. Put the phone away, sit down next to them and stay until it’s over. Being there is most of what they were asking for."
      }
+    ],
+    "asks": [
+     {
+      "before": 3,
+      "question": "97 women kept a diary of about 1,000 cries.",
+      "then": "After how many did they feel better?",
+      "answers": [
+       "Nearly all",
+       "About two in three",
+       "About one in three"
+      ],
+      "right": 2
+     },
+     {
+      "before": 4,
+      "question": "Photos of crying faces are retouched until the tears have gone.",
+      "then": "What do many people see in them now?",
+      "answers": [
+       "Sadness, just as clearly",
+       "Puzzlement, worry, even awe",
+       "Relief"
+      ],
+      "right": 1
+     }
+    ],
+    "points": [
+     "Tears don’t drain anything. They send a message.",
+     "A cry helps more when somebody comforts you.",
+     "Put the phone away, sit down, and stay."
     ]
    },
    "pp-feel-names": {
@@ -23230,6 +23491,35 @@ const String kEmbeddedRemote = r'''
       "title": "First, the end of the line",
       "text": "When the phone buzzes, finish the sentence, the column, the shoelace. Then look. The message will still be there, and you won’t have a place to lose."
      }
+    ],
+    "asks": [
+     {
+      "before": 2,
+      "question": "People working through a series of steps are broken off for 2.8 seconds.",
+      "then": "What happens to their mistakes?",
+      "answers": [
+       "Nothing: it’s too short",
+       "They roughly double",
+       "They go up by a tenth"
+      ],
+      "right": 1
+     },
+     {
+      "before": 5,
+      "question": "You’re holding a row of digits in your head.",
+      "then": "Which sound does more harm?",
+      "answers": [
+       "A loud fan",
+       "They’re the same",
+       "A quiet voice, in a language you don’t know"
+      ],
+      "right": 2
+     }
+    ],
+    "points": [
+     "What you lose isn’t the time. It’s your place.",
+     "Talk does more harm than noise.",
+     "Finish the line. Then look at the phone."
     ]
    },
    "fc-back-sharp": {
@@ -23453,6 +23743,35 @@ const String kEmbeddedRemote = r'''
       "title": "Tomorrow, ask what moved",
       "text": "Before you go home, ask one colleague what got a step further today. If the answer is “nothing”, ask what was in the way. Then see if you can shift that."
      }
+    ],
+    "asks": [
+     {
+      "before": 2,
+      "question": "669 managers put five things that drive people at work in order.",
+      "then": "How many put making progress first?",
+      "answers": [
+       "About 350",
+       "About 150",
+       "35"
+      ],
+      "right": 2
+     },
+     {
+      "before": 5,
+      "question": "The people who first measured burnout count six causes.",
+      "then": "How many of them are about having too much work?",
+      "answers": [
+       "One",
+       "Three",
+       "All six"
+      ],
+      "right": 0
+     }
+    ],
+    "points": [
+     "A small step forward makes the day.",
+     "Cut off a piece you can finish by lunch.",
+     "Ask one colleague what got further today."
     ]
    },
    "le-work-lead": {
@@ -23641,6 +23960,35 @@ const String kEmbeddedRemote = r'''
       "title": "One bottle at a time",
       "text": "Tomorrow, vinegar on the limescale round the tap, and nothing else. Bicarbonate on the greasy pan, and nothing else. Apart, each does a job the foam never did."
      }
+    ],
+    "asks": [
+     {
+      "before": 4,
+      "question": "You want alcohol that kills bacteria.",
+      "then": "Which does it better?",
+      "answers": [
+       "Pure alcohol",
+       "About 70%, the rest water",
+       "It makes no difference"
+      ],
+      "right": 1
+     },
+     {
+      "before": 5,
+      "question": "Researchers compare 14 used kitchen sponges. Some had been boiled or microwaved regularly.",
+      "then": "Which held fewer bacteria?",
+      "answers": [
+       "The boiled and microwaved ones",
+       "The ones left alone",
+       "Neither: about as many"
+      ],
+      "right": 2
+     }
+    ],
+    "points": [
+     "Two cleaners together can do less than one.",
+     "Alcohol kills bacteria best at about 70%.",
+     "Don’t boil the sponge. Buy a new one."
     ]
    },
    "sc-home-energy": {
@@ -23801,6 +24149,35 @@ const String kEmbeddedRemote = r'''
       "title": "Say it before you look it up",
       "text": "Tomorrow, say one number out loud before you check it: the bill, the distance, the weight of your suitcase. Half or double is a fair start. Fermi did no better."
      }
+    ],
+    "asks": [
+     {
+      "before": 4,
+      "question": "At a fair in 1906, 787 people guess what an ox will weigh. It comes to 1,198 lb.",
+      "then": "How far off is the guess in the middle?",
+      "answers": [
+       "9 lb",
+       "About 100 lb",
+       "About 300 lb"
+      ],
+      "right": 0
+     },
+     {
+      "before": 5,
+      "question": "You guess, leave it three weeks, guess again, and take the average.",
+      "then": "Does that beat your guesses?",
+      "answers": [
+       "No: it’s the same head",
+       "Only the first one",
+       "Yes, either one alone"
+      ],
+      "right": 2
+     }
+    ],
+    "points": [
+     "Cut it into pieces you can picture.",
+     "Guess twice, weeks apart, and take the average.",
+     "Say a number before you look it up. Half or double will do."
     ]
    },
    "ma-day-paper": {
@@ -23965,6 +24342,35 @@ const String kEmbeddedRemote = r'''
       "title": "Next clear night, look along the edge",
       "text": "Unless it is full, the Moon has a line where the light stops. The Sun is low there, and every crater throws a long shadow. All the Apollo crews landed by that light, because under a high Sun the ground looks flat."
      }
+    ],
+    "asks": [
+     {
+      "before": 3,
+      "question": "There is no wind on the Moon. After sunset, three landers saw a bright thread along the horizon.",
+      "then": "What was it?",
+      "answers": [
+       "Starlight in the lens",
+       "Dust, hovering over the ground",
+       "Gas leaking out of the rock"
+      ],
+      "right": 1
+     },
+     {
+      "before": 5,
+      "question": "At two landing sites the ground went on warming for years after everybody had left.",
+      "then": "Why?",
+      "answers": [
+       "Machines had been left running",
+       "The Sun was getting stronger",
+       "Boots and wheels had turned up darker grains"
+      ],
+      "right": 2
+     }
+    ],
+    "points": [
+     "With no wind or water, nothing rubs dust smooth.",
+     "Sunlight charges the ground, and the charge lifts it.",
+     "Look along the edge of the light, not at a full Moon."
     ]
    },
    "sp-home-universe": {
@@ -24130,6 +24536,35 @@ const String kEmbeddedRemote = r'''
       "title": "Ask what it beats",
       "text": "Robert Fogel reckoned that without a single railway, on canals and wagons, the US of 1890 would have been a few per cent poorer. So when you are shown the next big thing, ask what you’d use without it."
      }
+    ],
+    "asks": [
+     {
+      "before": 3,
+      "question": "From 1992 to 2016 a lithium-ion cell got about 13% cheaper every year.",
+      "then": "How much cheaper is that in the end?",
+      "answers": [
+       "About 3 times",
+       "About 8 times",
+       "About 30 times"
+      ],
+      "right": 2
+     },
+     {
+      "before": 5,
+      "question": "Two things raised trade among rich countries.",
+      "then": "Which did more, over 20 years?",
+      "answers": [
+       "Trade deals",
+       "A steel box with doors",
+       "About the same"
+      ],
+      "right": 1
+     }
+    ],
+    "points": [
+     "A clever thing wins when it gets cheap.",
+     "A little less every year ends up as a lot.",
+     "Ask what you’d use without it."
     ]
    },
    "te-wins-made": {
@@ -24293,6 +24728,35 @@ const String kEmbeddedRemote = r'''
       "title": "Tonight, feel your pulse breathe",
       "text": "Two fingers on your wrist, and slow breaths. In a healthy person at rest the beat quickens on the way in and eases on the way out, most of all if you are young and fit. Steady as a metronome sounds better, and isn’t."
      }
+    ],
+    "asks": [
+     {
+      "before": 2,
+      "question": "Your heart pushes out about 5 litres of blood a minute.",
+      "then": "Which part of you takes the most?",
+      "answers": [
+       "The brain",
+       "The muscles",
+       "The lungs"
+      ],
+      "right": 2
+     },
+     {
+      "before": 4,
+      "question": "The heart needs blood too.",
+      "then": "When does it get most of its own?",
+      "answers": [
+       "While it squeezes",
+       "While it lets go",
+       "All the time, the same"
+      ],
+      "right": 1
+     }
+    ],
+    "points": [
+     "It’s the same blood, coming round again.",
+     "All of it crosses the lungs.",
+     "At rest, a healthy pulse quickens as you breathe in."
     ]
    },
    "bo-brain-eyes": {
@@ -24507,6 +24971,35 @@ const String kEmbeddedRemote = r'''
       "title": "Water it further out than you think",
       "text": "A tree’s roots reach 1.7 to 3.8 times as far as its branches, nearly all of them in the top metre of soil. So tomorrow, take the can past the edge of the shade. And look up before you dig a trench."
      }
+    ],
+    "asks": [
+     {
+      "before": 3,
+      "question": "In a New Zealand forest a kauri stump without a leaf is still alive.",
+      "then": "How?",
+      "answers": [
+       "It lives on what it had stored",
+       "Its roots are joined to its neighbours’",
+       "It feeds on dead wood"
+      ],
+      "right": 1
+     },
+     {
+      "before": 5,
+      "question": "You may have heard that trees feed their neighbours through the fungi on their roots.",
+      "then": "How sure is that?",
+      "answers": [
+       "Shaky: it rests on a few studies",
+       "Proven many times over",
+       "As sure as the link with the fungi"
+      ],
+      "right": 0
+     }
+    ],
+    "points": [
+     "Neighbouring trees often grow their roots into one.",
+     "The same pipes carry water, and disease.",
+     "Water a tree past the edge of its shade."
     ]
    },
    "na-living-fastest": {
@@ -24719,6 +25212,35 @@ const String kEmbeddedRemote = r'''
       "title": "Before the next needle",
       "text": "Tomorrow, write down everything you swallow, with the dose, vitamins and hair pills too. Take the list to your next blood test and show it first. No doctor can allow for a pill they haven’t heard of."
      }
+    ],
+    "asks": [
+     {
+      "before": 3,
+      "question": "Something you can buy in any chemist’s can hide a heart attack from a blood test.",
+      "then": "What is it?",
+      "answers": [
+       "Cough syrup",
+       "A pill for hair and nails",
+       "Eye drops"
+      ],
+      "right": 1
+     },
+     {
+      "before": 5,
+      "question": "An X-ray shows one obvious thing, and a fainter one somewhere else.",
+      "then": "What does the obvious one do?",
+      "answers": [
+       "It makes the faint one easier to miss",
+       "It makes the radiologist look harder",
+       "Nothing: they check it all"
+      ],
+      "right": 0
+     }
+    ],
+    "points": [
+     "A test describes one drop, on one morning.",
+     "Say every pill you take, vitamins too.",
+     "Found something? Go over it a second time."
     ]
    },
    "me-doctor-hurts": {
@@ -24897,6 +25419,35 @@ const String kEmbeddedRemote = r'''
       "title": "Paper first, then the pan",
       "text": "Next time, pat the steak dry with kitchen paper, or salt it hours ahead. Either way the crust comes minutes sooner, because the pan can get straight on with it."
      }
+    ],
+    "asks": [
+     {
+      "before": 2,
+      "question": "A steak goes straight from its wet packet into a hot pan.",
+      "then": "Why does it turn grey?",
+      "answers": [
+       "The pan is too hot",
+       "The heat goes into boiling off the water",
+       "The meat isn’t fresh"
+      ],
+      "right": 1
+     },
+     {
+      "before": 3,
+      "question": "Bakers fill the oven with steam for the first few minutes.",
+      "then": "What does it do for the loaf?",
+      "answers": [
+       "It keeps the skin stretchy, so the loaf can grow",
+       "It browns the crust sooner",
+       "It cooks the middle faster"
+      ],
+      "right": 0
+     }
+    ],
+    "points": [
+     "No crust until the water has gone.",
+     "Golden begins at about 140 °C.",
+     "Pat the steak dry before it meets the pan."
     ]
    },
    "fo-kitchen-past": {
@@ -25067,6 +25618,35 @@ const String kEmbeddedRemote = r'''
       "title": "Three words to carry about",
       "text": "“Compared with what?” Try them tomorrow, on something a friend swears by, or on your own cupboard. If nobody went without, what you have is a story: enjoy it, and keep your money."
      }
+    ],
+    "asks": [
+     {
+      "before": 2,
+      "question": "Over 90% of people who had bought a straw against hiccups said it worked.",
+      "then": "What does that prove?",
+      "answers": [
+       "That the straw works",
+       "Very little: hiccups stop by themselves",
+       "That it works for most people"
+      ],
+      "right": 1
+     },
+     {
+      "before": 3,
+      "question": "Men are all on the same prostate drug. Only some are told that it might cause trouble in bed.",
+      "then": "Who has more of it?",
+      "answers": [
+       "The ones who weren’t told",
+       "Both, about the same",
+       "The ones who were told, about three times as many"
+      ],
+      "right": 2
+     }
+    ],
+    "points": [
+     "“I took it and got better” is two things in a row.",
+     "What you’re told to expect can come true.",
+     "Ask: compared with what?"
     ]
    },
    "fa-health-table": {
@@ -25232,6 +25812,35 @@ const String kEmbeddedRemote = r'''
       "title": "At the next “study finds”",
       "text": "See whether anybody has done it again, with other people. If they have, tell your friends. If they haven’t, start with “one study says”: three words, and you won’t have to take them back."
      }
+    ],
+    "asks": [
+     {
+      "before": 3,
+      "question": "A checklist before operations roughly halved deaths in eight closely watched hospitals. Then every hospital in Ontario had to use one.",
+      "then": "What happened to deaths there?",
+      "answers": [
+       "They halved again",
+       "They hardly moved",
+       "They went up"
+      ],
+      "right": 1
+     },
+     {
+      "before": 5,
+      "question": "Critics said the textbook case, birds picking off the moths that show up best, was staged.",
+      "then": "How did Michael Majerus settle it?",
+      "answers": [
+       "He let thousands of moths go in his garden",
+       "He asked the experts to vote",
+       "He went back to the old photos"
+      ],
+      "right": 0
+     }
+    ],
+    "points": [
+     "A first result is an invitation to look again.",
+     "What works under watch may not work everywhere.",
+     "Until it’s been done again, say “one study says”."
     ]
    },
    "sc-knows-news": {
@@ -25406,6 +26015,35 @@ const String kEmbeddedRemote = r'''
       "title": "So, ring the oldest person you know",
       "text": "Pick a habit of theirs that makes no sense to you: the good room nobody sits in, the drawer full of string. Ask what it would have cost them, back then, to do without it."
      }
+    ],
+    "asks": [
+     {
+      "before": 3,
+      "question": "In medieval England a farthing loaf always cost a farthing.",
+      "then": "What happened when wheat was dear?",
+      "answers": [
+       "The baker made a loss",
+       "The loaf got smaller",
+       "The crown paid the difference"
+      ],
+      "right": 1
+     },
+     {
+      "before": 4,
+      "question": "In the 1700s the cities of Europe couldn’t get rid of their excrement.",
+      "then": "And Japan’s?",
+      "answers": [
+       "They tipped it in the sea",
+       "They paid to have it taken away",
+       "They sold it to farmers"
+      ],
+      "right": 2
+     }
+    ],
+    "points": [
+     "Put the prices back, and odd habits add up.",
+     "Ask who paid, and who got paid.",
+     "Ask what it would have cost to do without it."
     ]
    },
    "hi-lived-older": {
@@ -25568,6 +26206,35 @@ const String kEmbeddedRemote = r'''
       "title": "So, tonight",
       "text": "Find the one word for how the day went. “Fine” and “tired” don’t count. Once you have it, ask what it wants from you: a call, an apology, an early night."
      }
+    ],
+    "asks": [
+     {
+      "before": 2,
+      "question": "The Pirahã of Brazil can’t name any exact number. They’re shown a row of things, and asked to copy it.",
+      "then": "When do they go wrong?",
+      "answers": [
+       "From the start",
+       "Once the row is hidden",
+       "Never"
+      ],
+      "right": 1
+     },
+     {
+      "before": 5,
+      "question": "Some young drinkers can tell “disappointed” from “embarrassed” from “lonely”. To others it’s all just “bad”.",
+      "then": "Who drinks less on their worst days?",
+      "answers": [
+       "The ones who can tell them apart",
+       "The ones who just feel bad",
+       "There’s no difference"
+      ],
+      "right": 0
+     }
+    ],
+    "points": [
+     "A word lets you pick a thing up and hand it on.",
+     "What has a name can be counted.",
+     "“Bad” leads nowhere. Find the exact word."
     ]
    },
    "la-from-nice-story": {
@@ -25746,6 +26413,35 @@ const String kEmbeddedRemote = r'''
       "title": "So, find an odd corner near you",
       "text": "A road that bends round nothing, a street where the bins go out on another day, a rule at work that stops at one door. Ask what the line was drawn for. If nobody knows any more, somebody could move it."
      }
+    ],
+    "asks": [
+     {
+      "before": 3,
+      "question": "The American Midwest was laid out in squares. Every 39 km or so, its roads jog sideways.",
+      "then": "Why?",
+      "answers": [
+       "To slow the wagons down",
+       "On a round Earth, squares shrink as you go north",
+       "Two teams of surveyors never met"
+      ],
+      "right": 1
+     },
+     {
+      "before": 4,
+      "question": "The Mason–Dixon line parted free states from slave ones.",
+      "then": "What was it first drawn for?",
+      "answers": [
+       "A quarrel between two families",
+       "A railway",
+       "The same thing, from the start"
+      ],
+      "right": 0
+     }
+    ],
+    "points": [
+     "Somebody drew every line, for a reason.",
+     "The reason goes. The line stays.",
+     "If nobody knows what it’s for, it could be moved."
     ]
    },
    "we-places-numbers": {
@@ -25908,6 +26604,35 @@ const String kEmbeddedRemote = r'''
       "title": "So, before you call them fools",
       "text": "Work out what the rule was paying them for. Try it on Monday with one odd habit at work: somewhere there is a target that rewards it."
      }
+    ],
+    "asks": [
+     {
+      "before": 2,
+      "question": "In 1988 some backstrokers swam most of an Olympic length under water.",
+      "then": "What did they gain?",
+      "answers": [
+       "A longer rest",
+       "There are no waves to push against",
+       "The others couldn’t see them"
+      ],
+      "right": 1
+     },
+     {
+      "before": 5,
+      "question": "In volleyball only the serving side could score. In 1999 every rally became worth a point.",
+      "then": "Who was that for?",
+      "answers": [
+       "The players’ knees",
+       "The referees",
+       "Television, which needed to know when it would end"
+      ],
+      "right": 2
+     }
+    ],
+    "points": [
+     "When a match looks absurd, start with the rule.",
+     "Players find the cheapest way to what counts.",
+     "An odd habit at work? Look for the target that rewards it."
     ]
    },
    "sp-read-your-call": {
@@ -26078,6 +26803,35 @@ const String kEmbeddedRemote = r'''
       "title": "So, before you count on a bonus",
       "text": "Ask what it is a share of, and who does the sum. If the answers are “the profit” and “we do”, ask for less of something you can count yourself."
      }
+    ],
+    "asks": [
+     {
+      "before": 2,
+      "question": "Coming to America took in about $288 million.",
+      "then": "How much net profit did it show?",
+      "answers": [
+       "About $90 million",
+       "About $20 million",
+       "None"
+      ],
+      "right": 2
+     },
+     {
+      "before": 3,
+      "question": "Before Star Wars was shot, Fox let George Lucas keep the sequels and the toys.",
+      "then": "Why?",
+      "answers": [
+       "He threatened to walk out",
+       "It saw little value in them",
+       "He had paid for the film"
+      ],
+      "right": 1
+     }
+    ],
+    "points": [
+     "Profit is what the contract says it is.",
+     "Rights that nobody wants can turn out to be worth a lot.",
+     "Ask for a share of something you can count yourself."
     ]
    },
    "ci-made-how-long": {
@@ -26245,6 +26999,35 @@ const String kEmbeddedRemote = r'''
       "title": "So, to get one out",
       "text": "Chew gum. In a 2015 experiment it cut how often a tune came back, and tapping a finger did not. Singing in your head seems to need the muscles you speak with, and now they are busy."
      }
+    ],
+    "asks": [
+     {
+      "before": 5,
+      "question": "People hear catchy hits before bed, some with the singing and some without.",
+      "then": "Which come back more in the night?",
+      "answers": [
+       "The ones with the words",
+       "The ones without",
+       "Both, about the same"
+      ],
+      "right": 1
+     },
+     {
+      "before": 6,
+      "question": "A tune won’t leave your head.",
+      "then": "What helped in a 2015 experiment?",
+      "answers": [
+       "Chewing gum",
+       "Tapping a finger",
+       "Neither"
+      ],
+      "right": 0
+     }
+    ],
+    "points": [
+     "A tune sticks when you half know it, with one odd thing in it.",
+     "It comes when your hands are busy and your head isn’t.",
+     "To get one out, chew gum."
     ]
    },
    "mu-works-behind": {
@@ -26410,6 +27193,35 @@ const String kEmbeddedRemote = r'''
       "title": "So, start with the last room",
       "text": "People stop less and less as they go round, and by the end their eyes are tired. Go there first. And if you must take a photo, zoom in: in one study, photos of whole things made people forget them, and close-ups didn’t."
      }
+    ],
+    "asks": [
+     {
+      "before": 2,
+      "question": "Some Roman portraits have blank eyes. In others the pupils are drilled into the marble.",
+      "then": "What do drilled ones tell you?",
+      "answers": [
+       "He was an emperor",
+       "It’s from about AD 130, or later",
+       "A Greek carved it"
+      ],
+      "right": 1
+     },
+     {
+      "before": 4,
+      "question": "A statue’s horse has one hoof raised. People say that its rider was wounded.",
+      "then": "Is it a code?",
+      "answers": [
+       "Yes, and two mean he fell in battle",
+       "Only in Rome",
+       "No: a sculptor chose what looked good and stayed up"
+      ],
+      "right": 2
+     }
+    ],
+    "points": [
+     "A tree stump by the leg: a marble copy of a bronze.",
+     "Drilled pupils: from about AD 130 on.",
+     "Start with the last room, while your eyes are fresh."
     ]
    },
    "ar-look-made-of": {
@@ -26576,6 +27388,35 @@ const String kEmbeddedRemote = r'''
       "title": "So, when something looks odd",
       "text": "Leave what it means for later. Ask first what was going wrong that day: too long, too dear, too loud, somebody’s feet in the way."
      }
+    ],
+    "asks": [
+     {
+      "before": 3,
+      "question": "In films from around 1929 the camera hardly moves.",
+      "then": "Why?",
+      "answers": [
+       "Cameras had got heavier",
+       "The new microphones could hear it whirr",
+       "Directors came from the theatre"
+      ],
+      "right": 1
+     },
+     {
+      "before": 5,
+      "question": "Since the 2000s a great many films have looked orange and blue.",
+      "then": "What does it do for them?",
+      "answers": [
+       "It makes the actors stand out",
+       "It hides bad lighting",
+       "It looks like evening"
+      ],
+      "right": 0
+     }
+    ],
+    "points": [
+     "Many styles began as a way out of trouble.",
+     "Ask first what was going wrong that day.",
+     "Leave what it means for later."
     ]
    },
    "cu-art-still-real": {
@@ -26747,6 +27588,35 @@ const String kEmbeddedRemote = r'''
       "title": "So, this weekend",
       "text": "Pour two of anything, a cheap one and a dear one, and have somebody else hide the labels. Choose first. Look afterwards."
      }
+    ],
+    "asks": [
+     {
+      "before": 2,
+      "question": "Ten soloists try six old Italian violins and six new ones. They can’t see which is which.",
+      "then": "Which do most of them want to take on tour?",
+      "answers": [
+       "An old Italian",
+       "A new one",
+       "They can’t choose"
+      ],
+      "right": 1
+     },
+     {
+      "before": 3,
+      "question": "In 2017 Salvator Mundi, with Leonardo’s own name on it, made $450 million.",
+      "then": "What had it made in 1958, as the work of a follower?",
+      "answers": [
+       "About £45",
+       "About £45,000",
+       "About £4.5 million"
+      ],
+      "right": 0
+     }
+    ],
+    "points": [
+     "You taste the name along with the drink.",
+     "Take the label off, and experts are often guessing.",
+     "Hide the labels, choose, and only then look."
     ]
    },
    "catch-on-everyone": {
@@ -26916,6 +27786,35 @@ const String kEmbeddedRemote = r'''
       "title": "So, when a doubt won’t go away",
       "text": "Ask what kind it is. If it could spread, empty the basket. If nobody can settle it, throw the sponge. If it is two in the morning, do neither, and see if it survives breakfast."
      }
+    ],
+    "asks": [
+     {
+      "before": 3,
+      "question": "David Hume argued himself into despair.",
+      "then": "What got him out again?",
+      "answers": [
+       "A better argument",
+       "A year in the country",
+       "Dinner with friends, and backgammon"
+      ],
+      "right": 2
+     },
+     {
+      "before": 4,
+      "question": "In a forecasting tournament that lasted four years, some people were best by far.",
+      "then": "How did they change their minds?",
+      "answers": [
+       "Often, and by very little",
+       "Rarely, and by a lot",
+       "They didn’t: they held firm"
+      ],
+      "right": 0
+     }
+    ],
+    "points": [
+     "If a doubt could spread, tip out the whole basket.",
+     "If nobody can settle it, let it go.",
+     "Change your mind often, and by a little."
     ]
    },
    "ph-through-tortoise": {

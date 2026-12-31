@@ -10369,4 +10369,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get courseAnother => 'Başka bir kurs seç';
+
+  @override
+  String get pathLabel => 'Yol';
+
+  @override
+  String chaptersCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n bölüm',
+    );
+    return '$_temp0';
+  }
 }

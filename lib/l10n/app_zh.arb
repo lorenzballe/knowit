@@ -2440,5 +2440,7 @@
   "nudgeAnswerTitle": "答案揭晓",
   "trialEndEyebrow": "你的免费试用已结束",
   "courseNextIn": "{subject}的下一门课",
-  "courseAnother": "选择其他课程"
+  "courseAnother": "选择其他课程",
+  "pathLabel": "路径",
+  "chaptersCount": "{n, plural, other{{n} 章}}"
 }

@@ -2440,5 +2440,7 @@
   "nudgeAnswerTitle": "Ответ готов",
   "trialEndEyebrow": "Твои бесплатные дни закончились",
   "courseNextIn": "Дальше: {subject}",
-  "courseAnother": "Выбрать другой"
+  "courseAnother": "Выбрать другой",
+  "pathLabel": "Путь",
+  "chaptersCount": "{n, plural, one{{n} глава} few{{n} главы} many{{n} глав} other{{n} главы}}"
 }

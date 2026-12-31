@@ -14756,6 +14756,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose another'**
   String get courseAnother;
+
+  /// What a path is called on its card, before how many chapters it has: Path · 4 chapters
+  ///
+  /// In en, this message translates to:
+  /// **'Path'**
+  String get pathLabel;
+
+  /// How many chapters a path has
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 chapter} other{{n} chapters}}'**
+  String chaptersCount(int n);
 }
 
 class _AppLocalizationsDelegate

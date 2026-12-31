@@ -5,7 +5,7 @@
     "science": {
       "art": "paths/science-ba85b874.webp",
       "tone": ["#040e0f", "#497368", "#6cc2a9", "#7acaaf", "#083d32", "#021916"],
-      "sign": "signs/science-46b885ba.webp",
+      "sign": "signs/science-758535a0.webp",
       "line": {"en": "Explain the world around you.", "it": "Spiega il mondo che hai intorno.", "de": "Erklär dir die Welt um dich herum.", "es": "Explica el mundo que te rodea.", "fr": "Explique le monde qui t’entoure.", "ja": "身のまわりの世界を説明できるようになる。", "ko": "내 주변의 세상을 설명한다.", "nl": "Verklaar de wereld om je heen.", "pl": "Wyjaśnij świat wokół siebie.", "pt": "Explica o mundo à tua volta.", "ru": "Объясни мир вокруг себя.", "tr": "Çevrendeki dünyayı açıkla.", "zh": "解释你身边的世界。"},
       "chapters": [
         {
@@ -169,7 +169,7 @@
         {
           "id": "money",
           "title": {"en": "Make your money last", "it": "Fai durare i tuoi soldi", "de": "Mach mehr aus deinem Geld", "es": "Haz que tu dinero dure", "fr": "Fais durer ton argent", "ja": "お金を長持ちさせる", "ko": "돈을 오래 쓰는 법", "nl": "Doe langer met je geld", "pl": "Spraw, by pieniądze starczały na dłużej", "pt": "Faz o teu dinheiro durar", "ru": "Пусть денег хватает дольше", "tr": "Paran daha uzun dayansın", "zh": "让你的钱更经花"},
-          "sign": "signs/economics-money-04e0f20c.webp",
+          "sign": "signs/economics-money-c598c6ce.webp",
           "shade": "#ffd100",
           "steps": ["money_and_banks", "your_money_decisions"],
           "books": ["the-psychology-of-money"]
@@ -177,7 +177,7 @@
         {
           "id": "ec-news",
           "title": {"en": "Bubbles, crashes and headlines", "it": "Bolle, crolli e titoli di giornale", "de": "Blasen, Crashs und Schlagzeilen", "es": "Burbujas, desplomes y titulares", "fr": "Bulles, krachs et gros titres", "ja": "バブルと暴落とニュース", "ko": "거품, 폭락, 그리고 뉴스", "nl": "Bubbels, crashes en krantenkoppen", "pl": "Bańki, krachy i nagłówki", "pt": "Bolhas, quedas e manchetes", "ru": "Пузыри, обвалы и заголовки", "tr": "Balonlar, çöküşler ve manşetler", "zh": "泡沫、崩盘与头条"},
-          "sign": "signs/economics-ec-news-78cc458e.webp",
+          "sign": "signs/economics-ec-news-8450294b.webp",
           "shade": "#fff529",
           "steps": ["read_money_news", "markets_and_hype", "crises"],
           "books": ["the-little-book-of-common-sense-investing"]
@@ -232,7 +232,7 @@
     "history": {
       "art": "paths/history-04d65bd2.webp",
       "tone": ["#1a0804", "#926438", "#b17641", "#cf8f4a", "#4b1b08", "#200903"],
-      "sign": "signs/history-e6023331.webp",
+      "sign": "signs/history-88686f85.webp",
       "line": {"en": "See how we got here.", "it": "Guarda come siamo arrivati fin qui.", "de": "Sieh, wie wir hierher gekommen sind.", "es": "Descubre cómo hemos llegado hasta aquí.", "fr": "Vois comment on en est arrivés là.", "ja": "私たちがどう今にたどり着いたかを知る。", "ko": "우리가 어떻게 여기까지 왔는지 본다.", "nl": "Zie hoe we hier gekomen zijn.", "pl": "Zobacz, jak doszliśmy do dziś.", "pt": "Vê como chegámos até aqui.", "ru": "Узнай, как мы сюда пришли.", "tr": "Buraya nasıl geldiğimizi gör.", "zh": "看看我们如何走到今天。"},
       "chapters": [
         {
@@ -364,7 +364,7 @@
     "nature": {
       "art": "paths/nature-028ea15e.webp",
       "tone": ["#04140e", "#4c6b4d", "#4c8d68", "#66b76a", "#083825", "#031d14"],
-      "sign": "signs/nature-5d3d5d2f.webp",
+      "sign": "signs/nature-2a5eb9d5.webp",
       "line": {"en": "Understand the living world.", "it": "Capisci il mondo vivente.", "de": "Versteh die lebendige Welt.", "es": "Entiende el mundo vivo.", "fr": "Comprends le monde vivant.", "ja": "生きものの世界がわかる。", "ko": "살아 있는 세계를 이해한다.", "nl": "Begrijp de levende wereld.", "pl": "Zrozum świat żywy.", "pt": "Compreende o mundo vivo.", "ru": "Пойми живой мир.", "tr": "Canlılar dünyasını anla.", "zh": "理解生命的世界。"},
       "chapters": [
         {
@@ -400,7 +400,7 @@
     "language": {
       "art": "paths/language-189ed306.webp",
       "tone": ["#041215", "#607a73", "#9bc7b5", "#78cac1", "#08454b", "#021e22"],
-      "sign": "signs/language-004cb33b.webp",
+      "sign": "signs/language-69e854c6.webp",
       "line": {"en": "Know where your words come from.", "it": "Scopri da dove vengono le tue parole.", "de": "Finde heraus, woher deine Wörter kommen.", "es": "Descubre de dónde vienen tus palabras.", "fr": "Découvre d’où viennent tes mots.", "ja": "自分の言葉がどこから来たかを知る。", "ko": "내가 쓰는 말이 어디서 왔는지 안다.", "nl": "Ontdek waar je woorden vandaan komen.", "pl": "Dowiedz się, skąd biorą się twoje słowa.", "pt": "Descobre de onde vêm as tuas palavras.", "ru": "Узнай, откуда взялись твои слова.", "tr": "Sözcüklerinin nereden geldiğini öğren.", "zh": "知道你的词语从哪里来。"},
       "chapters": [
         {
@@ -578,7 +578,7 @@
     "medicine": {
       "art": "paths/medicine-aa2e856f.webp",
       "tone": ["#180506", "#82453f", "#eaa798", "#d46e5f", "#4d0c0f", "#210407"],
-      "sign": "signs/medicine-21aa6822.webp",
+      "sign": "signs/medicine-b7d7f180.webp",
       "line": {"en": "Understand your doctor, and your choices.", "it": "Capisci il tuo medico e le tue scelte.", "de": "Versteh deinen Arzt und deine Möglichkeiten.", "es": "Entiende a tu médico y tus opciones.", "fr": "Comprends ton médecin et tes choix.", "ja": "医師の話と、自分の選択肢がわかる。", "ko": "의사의 말과 내 선택지를 이해한다.", "nl": "Begrijp je arts en je keuzes.", "pl": "Zrozum swojego lekarza i swoje wybory.", "pt": "Compreende o teu médico e as tuas escolhas.", "ru": "Пойми своего врача и свой выбор.", "tr": "Doktorunu ve seçeneklerini anla.", "zh": "听懂医生的话，看清自己的选择。"},
       "chapters": [
         {
@@ -647,7 +647,7 @@
     "life": {
       "art": "paths/life-df000197.webp",
       "tone": ["#1c0a0e", "#895f53", "#edc1a6", "#daa080", "#5a2228", "#270c14"],
-      "sign": "signs/life-34368993.webp",
+      "sign": "signs/life-c730311a.webp",
       "line": {"en": "Small skills for better days.", "it": "Piccole abilità per giorni migliori.", "de": "Kleine Fähigkeiten für bessere Tage.", "es": "Pequeñas habilidades para días mejores.", "fr": "De petits savoir-faire pour de meilleurs jours.", "ja": "よりよい毎日のための小さな力。", "ko": "더 나은 하루를 위한 작은 기술.", "nl": "Kleine vaardigheden voor betere dagen.", "pl": "Małe umiejętności na lepsze dni.", "pt": "Pequenas competências para dias melhores.", "ru": "Маленькие умения для хороших дней.", "tr": "Daha iyi günler için küçük beceriler.", "zh": "让每天更好的小本领。"},
       "chapters": [
         {
@@ -828,7 +828,7 @@
         {
           "id": "money",
           "title": {"en": "Make your money last", "it": "Fai durare i tuoi soldi", "de": "Mach mehr aus deinem Geld", "es": "Haz que tu dinero dure", "fr": "Fais durer ton argent", "ja": "お金を長持ちさせる", "ko": "돈을 오래 쓰는 법", "nl": "Doe langer met je geld", "pl": "Spraw, by pieniądze starczały na dłużej", "pt": "Faz o teu dinheiro durar", "ru": "Пусть денег хватает дольше", "tr": "Paran daha uzun dayansın", "zh": "让你的钱更经花"},
-          "sign": "signs/economics-money-04e0f20c.webp",
+          "sign": "signs/economics-money-c598c6ce.webp",
           "steps": ["life.money_and_time", "economics.your_money_decisions"],
           "books": ["the-psychology-of-money"]
         },
@@ -1071,7 +1071,7 @@
     "culture": {
       "art": "paths/skill-culture-4d5561a7.webp",
       "tone": ["#071022", "#777c76", "#81949d", "#84b2c8", "#0a2e5b", "#021128"],
-      "sign": "signs/skill-culture-0e6ce37f.webp",
+      "sign": "signs/skill-culture-ebb12b77.webp",
       "chapters": [
         {
           "id": "cu-art",

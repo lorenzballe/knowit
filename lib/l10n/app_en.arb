@@ -10497,5 +10497,9 @@
   "courseNextIn": "Next in {subject}",
   "@courseNextIn": {"description": "Over the next course of the same subject, on the page at the end of a course.", "placeholders": {"subject": {"type": "String"}}},
   "courseAnother": "Choose another",
-  "@courseAnother": {"description": "At the end of a course, under the next of its subject: the way to all the courses, to choose another."}
+  "@courseAnother": {"description": "At the end of a course, under the next of its subject: the way to all the courses, to choose another."},
+  "pathLabel": "Path",
+  "@pathLabel": {"description": "What a path is called on its card, before how many chapters it has: Path · 4 chapters"},
+  "chaptersCount": "{n, plural, =1{1 chapter} other{{n} chapters}}",
+  "@chaptersCount": {"description": "How many chapters a path has", "placeholders": {"n": {"type": "int"}}}
 }

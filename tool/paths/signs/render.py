@@ -41,6 +41,7 @@ class Stage:
         self.dark = self.matter(.05, .3, .6)
         self.mid = self.matter(.22, .34, .4)
         self.glow = self.matter(.95, .5, 0, .55)
+        self.pearl = self.matter(.92, .2, .6, .1)
         self.root = self.empty()
         self.key = (-1.2, 6.4, 2.9)
         self.rim = 1.0
@@ -64,6 +65,23 @@ class Stage:
         if lit:
             b.inputs["Emission Color"].default_value = (1, 1, 1, 1)
             b.inputs["Emission Strength"].default_value = lit
+        return m
+
+    def glass(self, edge=.95, clear=.05):
+        """What is seen at its edges, and through in its middle."""
+        m = self.matter(.9, .06, 1)
+        t = m.node_tree
+        body, end = t.nodes["Principled BSDF"], t.nodes["Material Output"]
+        side, bend = t.nodes.new("ShaderNodeLayerWeight"), t.nodes.new("ShaderNodeMapRange")
+        side.inputs["Blend"].default_value = .32
+        bend.interpolation_type = "SMOOTHERSTEP"
+        bend.inputs["To Min"].default_value, bend.inputs["To Max"].default_value = clear, edge
+        see, mix = t.nodes.new("ShaderNodeBsdfTransparent"), t.nodes.new("ShaderNodeMixShader")
+        t.links.new(side.outputs["Facing"], bend.inputs["Value"])
+        t.links.new(bend.outputs["Result"], mix.inputs["Fac"])
+        t.links.new(see.outputs[0], mix.inputs[1])
+        t.links.new(body.outputs[0], mix.inputs[2])
+        t.links.new(mix.outputs[0], end.inputs["Surface"])
         return m
 
     def empty(self, parent=None, at=(0, 0, 0), turn=(0, 0, 0)):
@@ -105,6 +123,7 @@ class Stage:
         return out
 
     def tube(self, points, r=1.2, m=None, closed=False, parent=None, at=(0, 0, 0), turn=(0, 0, 0)):
+        """A line made round; a point's fourth number is how thick it is there."""
         cu = bpy.data.curves.new("t", "CURVE")
         cu.dimensions = "3D"
         cu.bevel_depth, cu.bevel_resolution, cu.use_fill_caps = r * K, 5, True
@@ -113,6 +132,7 @@ class Stage:
         s.use_cyclic_u, s.use_smooth = closed, True
         for q, p in zip(s.points, points):
             q.co = (p[0] * K, p[1] * K, (p[2] if len(p) > 2 else 0) * K, 1)
+            q.radius = p[3] if len(p) > 3 else 1
         o = bpy.data.objects.new("t", cu)
         self.sc.collection.objects.link(o)
         cu.materials.append(m or self.light)
@@ -160,6 +180,13 @@ class Stage:
         bpy.ops.object.mode_set(mode="OBJECT")
         bpy.ops.object.shade_smooth_by_angle(angle=math.radians(sharp))
         o.select_set(False)
+        return self.place(o, parent, at, turn)
+
+    def stone(self, at, r, m=None, parent=None, turn=(0, 0, 0)):
+        """A ball cut in flat faces."""
+        bpy.ops.mesh.primitive_ico_sphere_add(radius=r * K, subdivisions=1)
+        o = bpy.context.object
+        o.data.materials.append(m or self.light)
         return self.place(o, parent, at, turn)
 
     def mesh(self, verts, faces, m=None, parent=None, at=(0, 0, 0), turn=(0, 0, 0), smooth=False):
@@ -273,7 +300,7 @@ class Stage:
         r.film_transparent = True
         r.image_settings.color_mode, r.image_settings.color_depth = "RGBA", "16"
         c = self.sc.cycles
-        c.samples, c.use_denoising, c.max_bounces = SM, True, 5
+        c.samples, c.use_denoising, c.max_bounces, c.transparent_max_bounces = SM, True, 5, 16
         r.threads_mode, r.threads = "FIXED", int(os.environ.get("THREADS", 4))
         self.sc.view_settings.view_transform = "Standard"
         self.sc.view_settings.exposure = -.2

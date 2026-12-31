@@ -69,6 +69,7 @@ class ActStage {
     required this.leave,
     this.title,
     this.place,
+    this.sign,
     this.over,
     this.free,
     this.open,
@@ -107,6 +108,9 @@ class ActStage {
   /// Where it stands in its chapter and how long it takes, for the first
   /// thing it shows ("Step 1 of 5 · 6 min").
   final String? place;
+
+  /// The chapter's own sign, for a first screen with nothing else to see.
+  final Widget? sign;
 
   /// What stands over its questions, where they are no guess.
   final String? over;

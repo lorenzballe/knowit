@@ -2440,5 +2440,7 @@
   "nudgeAnswerTitle": "Het antwoord is er",
   "trialEndEyebrow": "Je gratis dagen zijn voorbij",
   "courseNextIn": "Hierna in {subject}",
-  "courseAnother": "Een andere kiezen"
+  "courseAnother": "Een andere kiezen",
+  "pathLabel": "Pad",
+  "chaptersCount": "{n, plural, =1{1 hoofdstuk} other{{n} hoofdstukken}}"
 }

@@ -124,22 +124,38 @@ def _twice(values, where: str, what: str) -> list[str]:
     return [f"{where}: {v!r} is there twice, and {what}" for v in sorted({s for s in said if s and said.count(s) > 1})]
 
 
+# What a page of a read may have.
+PAGE = {"title", "text", "figure", "quote", "by", "art", "more", "picture", "light", "own", "kicker", "yes", "no", "coloured"}
+
+
 def _read(step: dict, where: str) -> list[str]:
+    """A short read: its pages, each a screen; what it asks, each question
+    `before` the page that tells; and what there is to keep of it."""
     pages = step.get("pages")
     out = _many(pages, f"{where}.pages", 3, 7, "pages")
     if out:
         return out
     for i, page in enumerate(pages):
         at = f"{where}.pages[{i}]"
-        if not isinstance(page, dict) or set(page) - {"title", "text", "figure", "quote", "by", "art", "more"}:
+        if not isinstance(page, dict) or set(page) - PAGE:
             out.append(f"{at}: is a title and a text; a figure and what it is; or a quote and who said it")
             continue
         out += kit.words(page.get("title"), f"{at}.title", 62, required=False)
         out += kit.words(page.get("figure"), f"{at}.figure", 9, required=False)
         out += kit.words(page.get("quote"), f"{at}.quote", 170, required=False)
         out += kit.words(page.get("by"), f"{at}.by", 60, required=False)
-        # A page with a figure or a drawing on it has less room for words.
-        most = 170 if "figure" in page or "quote" in page or "art" in page else 240
+        for key in ("kicker", "yes", "no"):
+            out += kit.words(page.get(key), f"{at}.{key}", SCREEN[key], required=False)
+        for key in ("picture", "light"):
+            if key in page:
+                out += _light(page[key], f"{at}.{key}")
+        for key in ("own", "coloured"):
+            if key in page and not isinstance(page[key], bool):
+                out.append(f"{at}.{key}: is true or false")
+        if sum(k in page for k in ("picture", "art", "figure")) > 1:
+            out.append(f"{at}: shows one thing, a picture, a drawing or a figure")
+        # A page with something to look at has less room for words.
+        most = 170 if {"figure", "quote", "art", "picture"} & set(page) else 240
         out += kit.words(page.get("text"), f"{at}.text", most, required=False)
         out += _art(page.get("art"), f"{at}.art")
         # What the page read down goes on to say; the short pages leave it out.
@@ -161,7 +177,22 @@ def _read(step: dict, where: str) -> list[str]:
             out.append(f"{at}: needs a `title` or a `figure`")
     if isinstance(pages[0], dict) and "title" not in pages[0]:
         out.append(f"{where}.pages[0]: the first page has a title")
-    return out
+    if "points" in step:
+        out += _lines(step["points"], f"{where}.points", 130, 5)
+    asks = step.get("asks", [])
+    many = _many(asks, f"{where}.asks", 1, 6, "questions, each `before` the page that tells") if "asks" in step else []
+    told = []
+    for i, ask in enumerate([] if many else asks):
+        at = f"{where}.asks[{i}]"
+        before = ask.get("before") if isinstance(ask, dict) else None
+        if not isinstance(before, int) or isinstance(before, bool) or not 1 <= before <= len(pages):
+            many.append(f"{at}.before: is the page that tells, 1 to {len(pages)}")
+            continue
+        many += _ask({k: v for k, v in ask.items() if k != "before"}, at)
+        if "why" not in ask:
+            told.append(before)
+    many += [f"{where}.asks: page {n} is asked for twice, and tells one of them" for n in sorted({n for n in told if told.count(n) > 1})]
+    return out + many
 
 
 def _match(step: dict, where: str) -> list[str]:
@@ -534,7 +565,7 @@ def _chapters() -> frozenset[str]:
 FIELDS = {
     "story": {"screens"},
     "page": {"page", "count", "minutes", "says", "sign", "scored"},
-    "read": {"pages", "source"}, "match": {"pairs"}, "order": {"items", "from", "to", "why"}, "sort": {"sides", "items"},
+    "read": {"pages", "source", "asks", "points"}, "match": {"pairs"}, "order": {"items", "from", "to", "why"}, "sort": {"sides", "items"},
     "guess": {"items"}, "side": {"items"}, "spot": {"look", "from", "head", "lines", "marks"}, "talk": {"who", "turns"},
 }
 

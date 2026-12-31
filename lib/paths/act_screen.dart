@@ -31,6 +31,7 @@ import 'play/spot_play.dart';
 import 'play/stage.dart';
 import 'play/story_play.dart';
 import 'play/talk_play.dart';
+import 'sign.dart';
 
 class ActScreen extends StatefulWidget implements NamedScreen {
   const ActScreen({
@@ -222,6 +223,9 @@ class _ActScreenState extends State<ActScreen> {
       leave: _leave,
       title: stepTitle(context, widget.step),
       place: _place(chapter),
+      sign: hasSign(widget.app, widget.path)
+          ? PathSign(widget.path, chapter: chapter, colour: look.colour)
+          : null,
       over: widget.step is CheckStep ? context.l10n.pathCheck : null,
       free: widget.app.isPlus ? null : _free,
       open: _open,

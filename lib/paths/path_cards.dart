@@ -1,6 +1,6 @@
 /// The two shapes a path is offered in where there are several, both made of
-/// its own picture: a card with the next thing to do on the foot of it, and
-/// a poster with its name.
+/// its own picture, its sign (sign.dart) or its road: a card with the next
+/// thing to do on the foot of it, and a poster with its name.
 library;
 
 import 'package:flutter/material.dart';
@@ -14,6 +14,8 @@ import 'path_chapter.dart' show pathLine;
 import 'path_road.dart' show PathCrop;
 import 'path_steps.dart';
 import 'paths.dart';
+import 'sign.dart' show SignPicture;
+import 'sign_card.dart' show wearsSign;
 
 /// How far down its picture a card and a poster start, in hundredths of the
 /// picture's height (`path.cardTop`, `path.posterTop`), so that the sun is
@@ -93,7 +95,14 @@ class PathCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => PictureCard(
-    picture: PathCrop(path, top: kPathCardTop.value / 100),
+    picture: wearsSign(reader.app, path)
+        ? SignPicture(
+            path,
+            chapter: reader.chapterNow(path),
+            room: const EdgeInsets.fromLTRB(124, 14, 14, 98),
+            alignment: Alignment.centerRight,
+          )
+        : PathCrop(path, top: kPathCardTop.value / 100),
     kicker: pathName(context, path),
     title: stepTitle(context, step),
     line: stepWhere(context, reader, path, step),
@@ -139,7 +148,14 @@ class PathPoster extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            PathCrop(path, top: kPathPosterTop.value / 100, zoom: 1.25),
+            if (wearsSign(reader.app, path))
+              SignPicture(
+                path,
+                chapter: reader.isBegun(path) ? reader.chapterNow(path) : null,
+                room: const EdgeInsets.fromLTRB(20, 18, 20, 72),
+              )
+            else
+              PathCrop(path, top: kPathPosterTop.value / 100, zoom: 1.25),
             const DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(

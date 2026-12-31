@@ -37,6 +37,7 @@ import 'path_order.dart';
 import 'path_steps.dart';
 import 'paths.dart';
 import 'sign.dart';
+import 'thread.dart';
 
 /// How tall the sign of a chapter stands, in points: at the most, where its
 /// steps are few, and at the least, where they are many (`path.signTall`,
@@ -198,9 +199,9 @@ class ChapterPage extends StatelessWidget implements NamedScreen {
               ).parts(context),
               foot: Pad(
                 padding: EdgeInsets.fromLTRB(
-                  kChapterSide,
+                  kThreadSide,
                   10,
-                  kChapterSide,
+                  kThreadSide,
                   math.max(safe.bottom, 16) + 4,
                 ),
                 child: note && !app.isPlus && !reader.isWhole(c)
@@ -223,11 +224,8 @@ class ChapterPage extends StatelessWidget implements NamedScreen {
   }
 }
 
-/// The page's own margin, the width of a step's disc, and where the words
-/// beside it begin.
-const double kChapterSide = 24;
-const double _kDisc = 30;
-const double _kWords = 74;
+/// Where the words beside the thread begin.
+const double _kWords = kThreadSide + kThreadWords;
 
 /// The chapter's name, and all that is in it.
 class _Walk {
@@ -275,17 +273,18 @@ class _Walk {
         ? path.chapters[at + 1]
         : null;
     final Color line = look.colour;
-    final Color rest = p.isDark ? const Color(0xFF3B3A36) : p.lineStrong;
+    final Color rest = threadAhead(p);
     final double size = kPathChapterTitle.value.toDouble();
     final List<PathAside> beside = chapter.beside;
     final List<Widget> rows = [
       for (final (int i, PathStep s) in steps.indexed) ...[
         if (s.id == now?.id)
-          _Open(
+          ThreadCard(
             key: ValueKey('path-step-${s.id}'),
             name: 'path-sheet-go',
             look: look,
             number: chapter.isDeeper ? null : i + 1,
+            sign: Icons.arrow_downward_rounded,
             kicker: [
               if (!chapter.isDeeper) l.stepOf(i + 1, count),
               _takes(context, s, begun: true),
@@ -294,6 +293,7 @@ class _Walk {
             ask: s is ActStep && kPathStepAsk.on(app.remoteHere)
                 ? s.act.ask
                 : null,
+            size: kPathStepTitle.value.toDouble(),
             shut: reader.isWaiting(path, s),
             above: i == 0 ? null : line,
             below: i == count - 1 ? null : rest,
@@ -303,7 +303,7 @@ class _Walk {
           )
         else
           SpareRow(
-            child: _Row(
+            child: ThreadRow(
               key: ValueKey('path-step-${s.id}'),
               title: stepTitle(context, s),
               done: reader.isDone(s),
@@ -337,7 +337,7 @@ class _Walk {
             ),
       ],
       if (after != null)
-        _Open(
+        ThreadCard(
           key: const ValueKey('path-next-chapter'),
           name: 'path-next-chapter-go',
           look: lookOf(context, path, after),
@@ -346,6 +346,8 @@ class _Walk {
             l.minutesLabel(after.minutes),
           ].join(' · '),
           title: chapterTitle(context, after),
+          sign: Icons.arrow_downward_rounded,
+          size: kPathStepTitle.value.toDouble(),
           above: line,
           onTap: () => Navigator.of(context).pushReplacement(
             AstuteRoute<void>(
@@ -357,7 +359,7 @@ class _Walk {
     ];
     return [
       Pad(
-        padding: const EdgeInsets.symmetric(horizontal: kChapterSide),
+        padding: const EdgeInsets.symmetric(horizontal: kThreadSide),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -453,299 +455,6 @@ class _Walk {
   }
 }
 
-/// The thread the steps are on, as far as a row goes: down to its disc in one
-/// colour, and on from it in another.
-class _Thread extends CustomPainter {
-  const _Thread({this.above, this.below, this.disc});
-
-  final Color? above, below;
-
-  /// How far down the row its disc stands; null, half way.
-  final double? disc;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const double x = kChapterSide + _kDisc / 2;
-    final double y = disc ?? size.height / 2;
-    final Paint paint = Paint()..strokeWidth = 2.5;
-    if (above case final Color c) {
-      canvas.drawLine(
-        Offset.zero.translate(x, 0),
-        Offset(x, y),
-        paint..color = c,
-      );
-    }
-    if (below case final Color c) {
-      canvas.drawLine(Offset(x, y), Offset(x, size.height), paint..color = c);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_Thread old) =>
-      old.above != above || old.below != below || old.disc != disc;
-}
-
-/// A step's disc: full with its tick once it is done, its number until then.
-class _Disc extends StatelessWidget {
-  const _Disc({
-    this.number,
-    this.sign,
-    this.fill,
-    required this.ink,
-    this.ring,
-  });
-
-  final int? number;
-  final IconData? sign;
-  final Color? fill, ring;
-  final Color ink;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: _kDisc,
-    height: _kDisc,
-    alignment: Alignment.center,
-    decoration: BoxDecoration(
-      shape: BoxShape.circle,
-      color: fill ?? context.p.surface,
-      border: ring == null ? null : Border.all(color: ring!, width: 1.6),
-    ),
-    child: sign != null
-        ? Icon(sign, size: 18, color: ink)
-        : Text(
-            number == null ? '' : '$number',
-            textScaler: TextScaler.noScaling,
-            style: AppText.display(size: 14.5, height: 1, color: ink),
-          ),
-  );
-}
-
-/// A step that is behind, or ahead: on one line, a tap from being taken.
-class _Row extends StatelessWidget {
-  const _Row({
-    super.key,
-    required this.title,
-    required this.done,
-    required this.look,
-    required this.number,
-    required this.end,
-    required this.above,
-    required this.below,
-    required this.onTap,
-  });
-
-  final String title;
-  final bool done;
-  final PathLook look;
-  final int number;
-  final Widget? end;
-  final Color? above, below;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final Palette p = context.p;
-    final Color ink = done ? p.ink : p.ink.withValues(alpha: 0.72);
-    return Semantics(
-      button: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: CustomPaint(
-          painter: _Thread(above: above, below: below),
-          child: Row(
-            children: [
-              const SizedBox(width: kChapterSide),
-              _Disc(
-                number: number,
-                sign: done ? Icons.check_rounded : null,
-                fill: done ? look.colour : null,
-                ink: done ? look.ink : p.inkMuted,
-                ring: done ? null : p.inkFaint,
-              ),
-              const SizedBox(width: _kWords - kChapterSide - _kDisc),
-              Expanded(
-                child: Pad(
-                  padding: const EdgeInsets.symmetric(vertical: 6),
-                  child: BalancedText(
-                    title,
-                    style: AppText.display(
-                      size: 21,
-                      height: 1.16,
-                      spacing: -0.4,
-                      color: ink,
-                    ),
-                  ),
-                ),
-              ),
-              if (end != null) ...[const Gap.across(12), end!],
-              const SizedBox(width: kChapterSide),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// The step to take now, open: a card in the chapter's colour, lit from above
-/// as its sign is, and all of it is the way on.
-class _Open extends StatelessWidget {
-  const _Open({
-    super.key,
-    required this.name,
-    required this.look,
-    this.number,
-    required this.kicker,
-    required this.title,
-    this.ask,
-    this.shut = false,
-    this.above,
-    this.below,
-    required this.onTap,
-  });
-
-  final String name;
-  final PathLook look;
-  final int? number;
-  final String kicker, title;
-
-  /// What it answers: the reason to take it.
-  final String? ask;
-
-  /// Whether it waits for the ones before it.
-  final bool shut;
-  final Color? above, below;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final double size = kPathStepTitle.value.toDouble();
-    const double side = 12;
-    return CustomPaint(
-      painter: _Thread(above: above, below: below, disc: 60),
-      child: Pad(
-        padding: const EdgeInsets.fromLTRB(side, 8, side, 12),
-        child: Semantics(
-          button: true,
-          child: PressScale(
-            live: true,
-            child: GestureDetector(
-              key: ValueKey(name),
-              behavior: HitTestBehavior.opaque,
-              onTap: onTap,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: litCard(look.colour),
-                  borderRadius: rounded(26),
-                ),
-                child: Pad(
-                  padding: const EdgeInsets.fromLTRB(
-                    kChapterSide - side,
-                    18,
-                    16,
-                    20,
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                _Disc(
-                                  number: number,
-                                  sign: number == null
-                                      ? Icons.arrow_downward_rounded
-                                      : null,
-                                  fill: look.ink,
-                                  ink: look.colour,
-                                ),
-                                const SizedBox(
-                                  width: _kWords - kChapterSide - _kDisc,
-                                ),
-                                Expanded(
-                                  child: Text(
-                                    kicker,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: AppText.body(
-                                      size: 15,
-                                      weight: FontWeight.w600,
-                                      height: 1.3,
-                                      color: look.ink,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const Gap(5),
-                            Pad(
-                              padding: const EdgeInsetsDirectional.only(
-                                start: _kWords - kChapterSide,
-                              ),
-                              child: FitText(
-                                title,
-                                maxLines: 2,
-                                minSize: size * 0.82,
-                                balanced: true,
-                                style: AppText.display(
-                                  size: size,
-                                  height: 1.12,
-                                  spacing: -0.024 * size,
-                                  color: look.ink,
-                                ),
-                              ),
-                            ),
-                            if (ask case final String ask)
-                              Pad(
-                                padding: const EdgeInsetsDirectional.only(
-                                  start: _kWords - kChapterSide,
-                                  top: 5,
-                                ),
-                                child: Text(
-                                  countsHeld(ask),
-                                  style: AppText.body(
-                                    size: 16,
-                                    height: 1.32,
-                                    color: look.ink.withValues(alpha: .8),
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                      const Gap.across(12),
-                      ExcludeSemantics(
-                        child: Container(
-                          width: 46,
-                          height: 46,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: look.ink,
-                          ),
-                          child: Icon(
-                            shut
-                                ? Icons.lock_rounded
-                                : Icons.arrow_forward_rounded,
-                            size: shut ? 20 : 23,
-                            color: look.colour,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 /// A course that goes with the chapter: it leaves the thread on a line of its
 /// own colour, and holds nothing back.
 class _Aside extends StatelessWidget {
@@ -772,7 +481,7 @@ class _Aside extends StatelessWidget {
         child: CustomPaint(
           painter: _Branch(thread: thread, own: course.color),
           child: Pad(
-            padding: const EdgeInsets.fromLTRB(_kWords, 8, kChapterSide, 8),
+            padding: const EdgeInsets.fromLTRB(_kWords, 8, kThreadSide, 8),
             child: Row(
               children: [
                 CourseMini(
@@ -833,7 +542,7 @@ class _Branch extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    const double x = kChapterSide + _kDisc / 2;
+    const double x = kThreadSide + kThreadDisc / 2;
     final double y = size.height / 2;
     if (thread case final Color c) {
       canvas.drawLine(
@@ -881,15 +590,15 @@ class _Book extends StatelessWidget {
         onTap: () => openBookPage(context, app, book, from: 'path'),
         child: Pad(
           padding: EdgeInsets.fromLTRB(
-            kChapterSide,
+            kThreadSide,
             first ? 16 : 6,
-            kChapterSide,
+            kThreadSide,
             6,
           ),
           child: Row(
             children: [
               SizedBox(
-                width: _kWords - kChapterSide,
+                width: _kWords - kThreadSide,
                 child: Align(
                   alignment: AlignmentDirectional.centerStart,
                   child: BookCover(book: book, width: 34),

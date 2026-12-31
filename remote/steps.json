@@ -144,7 +144,12 @@
         {"title": "Experts fall for it too", "text": "Estate agents walked through the same house. The higher the list price they were handed, the higher they valued it. Then most of them said they had ignored it.", "more": ["Students did the same exercise, and the number pulled them about as much. The difference came afterwards. The students admitted that the list price had swayed them. The agents, who value houses for a living, mostly did not.", "So feeling unmoved is no proof that you were. An anchor doesn’t feel like pressure. It feels like your own opinion, arrived at calmly."]},
         {"title": "Knowing is not enough", "text": "Being warned hardly helps. This does: before you look at the price again, find three reasons it might be wrong. Car dealers who did were pulled far less.", "more": ["The dealers and mechanics were looking at a used car with the seller’s price in hand. Asking them for reasons against that price made them do what an anchor quietly prevents: look for what doesn’t fit. The tyres, the mileage, the same car for less down the road.", "You can do it in half a minute, and it works better out loud. Say a different number, then defend it as if it were yours."]},
         {"title": "So, at the next sale", "text": "Ask what it cost last month. In the EU a shop that announces a discount must show its lowest price of the last 30 days. That is your first number.", "more": ["Take a jacket that sells for €80. The shop puts it up to €100 for two weeks, then cuts it to €70 and would love to write “30% off”. Under the EU rule it has to count from €80, and the discount is 12.5%. It is the same jacket at the same €70, and it is a good deal less exciting.", "Where no rule helps you, bring your own number. Decide what the thing is worth to you before you look at the tag. Then the first number in the room is yours."]}
-      ]
+      ],
+      "asks": [
+        {"before": 2, "question": "In 2012 the American chain J.C. Penney dropped its endless sales for steady, fair prices.", "then": "What did shoppers do?", "answers": ["Bought about the same", "Left", "Bought more"], "right": 1},
+        {"before": 3, "question": "Estate agents walk through the same house. Each is handed a different list price.", "then": "Does it move what they say it’s worth?", "answers": ["No: they know houses", "Yes, and they admit it", "Yes, and most say they ignored it"], "right": 2}
+      ],
+      "points": ["Decide what a thing is worth before you see the tag.", "Find three reasons the price might be wrong.", "Ask what it cost last month."]
     },
     "prices-sale": {
       "kind": "spot",
@@ -188,7 +193,12 @@
         {"figure": "£90,000", "title": "What a plain face can cost", "text": "Plain-looking workers earn roughly 5 to 10% less. Take 7.5% off a salary of £30,000, and this is the gap after 40 years."},
         {"title": "Juries that listen with their eyes", "text": "Shown six silent seconds of three finalists in a music contest, people picked the winner better than chance. With the sound on, they did no better than a guess. It works with some clips and not others, a later study found."},
         {"title": "Try it on somebody you like", "text": "Name three things you admire in them. Which of the three had you seen before you liked them? The rest may be the halo."}
-      ]
+      ],
+      "asks": [
+        {"before": 2, "question": "Students watch the same lecturer on video. For some he acts warm, for others cold.", "then": "What do they say of his accent?", "answers": ["Appealing if he was warm, irritating if cold", "The same in both: an accent is an accent", "Only the cold group noticed he had one"], "right": 0},
+        {"before": 5, "question": "People see six seconds of three finalists in a music contest, and pick the winner.", "then": "When do they do best?", "answers": ["With the sound on", "With the sound off", "It makes no difference"], "right": 1}
+      ],
+      "points": ["One thing you like improves all the others.", "When profits fall, the same boss looks reckless.", "Ask what you noticed first. The rest may be the halo."]
     },
     "ps-mind-sure": {
       "kind": "guess",
@@ -230,7 +240,12 @@
         {"title": "The average household is a millionaire", "text": "American households were worth $1.06 million on average in 2022. The one in the middle had about $190,000. A few very rich ones had lifted the figure for all the rest."},
         {"title": "The school says 30, the pupils say 57", "text": "Take three classes of 10, 10 and 70. The average class has 30 pupils in it. Ask the pupils instead and you get about 57, because most of them sit in the big one."},
         {"title": "Ask for the one in the middle", "text": "When somebody gives you an average pay, price or age, ask what the person in the middle gets. If the two are far apart, somebody at one end is pulling hard."}
-      ]
+      ],
+      "asks": [
+        {"before": 2, "question": "In 1950 the US Air Force measured 4,063 pilots on ten body sizes.", "then": "How many were average on all ten?", "answers": ["About 1,000", "About 200", "None"], "right": 2},
+        {"before": 4, "question": "In 2022 American households were worth $1.06 million on average.", "then": "What did the one in the middle have?", "answers": ["About $190,000", "About $500,000", "About $900,000"], "right": 0}
+      ],
+      "points": ["An average can describe a crowd and nobody in it.", "Ask what the person in the middle gets.", "If the two are far apart, somebody at one end is pulling."]
     },
     "catch-worked": {
       "kind": "sort",
@@ -270,7 +285,12 @@
         {"figure": "41 days", "title": "The hours nobody asked you for", "text": "Americans watch about 2.7 hours of television a day, on average. Put a year of it end to end, nights included, and this is what it comes to."},
         {"title": "Time given on purpose makes the day feel bigger", "text": "People who spent minutes on somebody else, writing to a sick child for instance, felt less pressed for time than people who had been let go early."},
         {"title": "Tomorrow, pretend it is tomorrow", "text": "The next time somebody asks for an hour next month, imagine it is tomorrow morning. If the answer would be no, that is the answer for next month as well."}
-      ]
+      ],
+      "asks": [
+        {"before": 3, "question": "You say yes to a dinner next month. The same dinner this week, you’d refuse.", "then": "Why was yes so easy?", "answers": ["You’ll want to see them more by then", "Next month looks empty: nobody has filled it in yet", "It’s ruder to say no a month ahead"], "right": 1},
+        {"before": 4, "question": "Americans watch about 2.7 hours of television a day.", "then": "Put a year of it end to end, nights included. How long is it?", "answers": ["About 10 days", "About 20 days", "About 41 days"], "right": 2}
+      ],
+      "points": ["Guard your hours the way you guard your money.", "Next month only looks empty.", "Would you do it tomorrow? That’s the answer for next month too."]
     },
     "li-time-minute": {
       "kind": "talk",
@@ -311,7 +331,12 @@
         {"title": "Paying people doesn’t cure it", "text": "American football fans forecast their own team’s game every week, for money if they got it right. After a whole season of results they were still too hopeful."},
         {"title": "One question does help", "text": "Told to be unbiased, people judged a study much as they had before. What worked was asking them: would you rate it the same if it had found the opposite?"},
         {"title": "Before you forward it", "text": "Imagine it said the reverse, with the same source and the same numbers. If that version would send you looking for holes, look for them in this one."}
-      ]
+      ],
+      "asks": [
+        {"before": 2, "question": "Five fingerprint experts are shown a match each had made years before. They’re told it was a famous mistake.", "then": "How many still call it a match?", "answers": ["One", "Three", "All five"], "right": 0},
+        {"before": 5, "question": "You want people to judge a study fairly.", "then": "What has been shown to help?", "answers": ["Telling them to be unbiased", "Asking them: and if it had found the opposite?", "Picking the cleverest of them"], "right": 1}
+      ],
+      "points": ["From the inside, bias feels like a good argument.", "Neither brains nor money cures it.", "Ask: would I believe it if it said the opposite?"]
     },
     "cr-bias-wrong": {
       "kind": "talk",
@@ -349,7 +374,12 @@
         {"title": "Who you ask is half the answer", "text": "A pupil asked Sartre whether to join the Free French or stay with his mother. Choose, said Sartre. The young man had come to him and not to a priest, so he knew what he would hear. He had chosen on the way there."},
         {"figure": "3–4 days", "title": "How long Franklin would leave a list open", "text": "In a letter of 1772 he advised two columns, for and against, and going on adding to them all that time. One mood alone writes a lopsided list."},
         {"title": "Two columns, until Sunday", "text": "Put down both sides of the thing you can’t decide, and leave the page on the kitchen table until Sunday. Then cross out one for with one against of the same weight, and go on until you see which way it tips."}
-      ]
+      ],
+      "asks": [
+        {"before": 3, "question": "On long ballots, the same question stood higher on some papers and lower on others.", "then": "What did people do with it further down?", "answers": ["They voted for more change", "They left it blank, or voted to change nothing", "They voted just as they did higher up"], "right": 1},
+        {"before": 4, "question": "A pupil asks Sartre whether to join the Free French or stay with his mother.", "then": "What does Sartre tell him?", "answers": ["Join the Free French", "Stay with your mother", "Choose"], "right": 2}
+      ],
+      "points": ["See what is leaning on the scale: blame, a tired head, who you asked.", "A tired head votes for no change.", "Write two columns, and leave them open for days."]
     },
     "de-before-gut": {
       "kind": "sort",
@@ -390,7 +420,12 @@
         {"title": "A wrong guess feels like a right one", "text": "So nothing in you says that it’s time to ask. You find out later, halfway through the surprise party, from the look on their face."},
         {"title": "Friends get half the sentence", "text": "To a stranger you explain. To a friend you give the short version, sure that the rest has arrived. Put to the test, friends and couples often understood no better than strangers."},
         {"title": "Tonight, say your guess out loud", "text": "Take something you’re certain of: what they would do with a free year, which of your friends they can’t stand. Tell them your guess. Then ask, and let them finish."}
-      ]
+      ],
+      "asks": [
+        {"before": 2, "question": "Couples predict each other’s answers to 20 opinions. First they imagine a day in the other’s life.", "then": "How many do they get exactly right?", "answers": ["About 16", "About 10", "About 4"], "right": 2},
+        {"before": 3, "question": "Other couples spend five minutes asking each other questions first.", "then": "What does it do to their score?", "answers": ["Next to nothing", "It about doubles", "They get nearly all 20"], "right": 1}
+      ],
+      "points": ["With people you love, you stop asking and guess.", "A wrong guess feels just like a right one.", "Say your guess out loud. Then ask."]
     },
     "ta-ask-echo": {
       "kind": "sort",
@@ -436,7 +471,12 @@
         {"title": "A crowd at $5 a head", "text": "In 1942 Frank Sinatra’s press agent is said to have paid teenage girls to scream at his concerts. Others copied them. Two years later the crowds in Times Square came for nothing."},
         {"title": "Bad jokes need company", "text": "In London, researchers played people 40 terrible jokes. With posed laughter added, the same jokes were rated about 5% funnier. With laughter that somebody couldn’t hold back, about 13%."},
         {"title": "Put your thumb over the crowd", "text": "Next time you read “bestseller” or “most people choose this”, cover the words and look again. If you still want it, the wanting is yours."}
-      ]
+      ],
+      "asks": [
+        {"before": 2, "question": "British tax letters told late payers that nine in ten people pay on time. Some had one more line: you’re one of the few who don’t.", "then": "How much better did those work?", "answers": ["No better: it annoyed people", "About twice as well", "About four times as well"], "right": 2},
+        {"before": 3, "question": "On a news site, comments picked at random get one false thumbs-up.", "then": "Where do they stand in the end?", "answers": ["About 25% higher", "About where they’d have been", "Lower: readers notice"], "right": 0}
+      ],
+      "points": ["When you aren’t sure, you copy the crowd.", "Whoever shows you a crowd has done half the choosing.", "Cover the word “bestseller”, and look again."]
     },
     "pe-how-pushes": {
       "kind": "match",
@@ -477,7 +517,12 @@
         {"title": "Without tears, nobody is sure", "text": "Photos of crying faces were retouched until the tears had gone. People no longer saw plain sadness. Many saw puzzlement, worry, even awe. The wet cheeks had been doing the talking."},
         {"title": "You don’t look weak", "text": "In 41 countries people saw the same faces with and without tears. With them, the face looked warmer and more helpless, and they were readier to step in. It didn’t, as a rule, look less capable."},
         {"title": "The next time somebody cries", "text": "You don’t need the right sentence. Put the phone away, sit down next to them and stay until it’s over. Being there is most of what they were asking for."}
-      ]
+      ],
+      "asks": [
+        {"before": 3, "question": "97 women kept a diary of about 1,000 cries.", "then": "After how many did they feel better?", "answers": ["Nearly all", "About two in three", "About one in three"], "right": 2},
+        {"before": 4, "question": "Photos of crying faces are retouched until the tears have gone.", "then": "What do many people see in them now?", "answers": ["Sadness, just as clearly", "Puzzlement, worry, even awe", "Relief"], "right": 1}
+      ],
+      "points": ["Tears don’t drain anything. They send a message.", "A cry helps more when somebody comforts you.", "Put the phone away, sit down, and stay."]
     },
     "pp-feel-names": {
       "kind": "match",
@@ -516,7 +561,12 @@
         {"title": "A small toll, paid all day", "text": "At every switch your head has to load the rules of the next job. That is a fraction of a second, more if the job is hard. It would be nothing, if you didn’t do it hundreds of times a day."},
         {"title": "A quiet voice beats a loud fan", "text": "People tried to hold a row of digits in their heads. What broke it was sound that keeps changing, speech above all, even in a language they didn’t know. Steady noise did little harm."},
         {"title": "First, the end of the line", "text": "When the phone buzzes, finish the sentence, the column, the shoelace. Then look. The message will still be there, and you won’t have a place to lose."}
-      ]
+      ],
+      "asks": [
+        {"before": 2, "question": "People working through a series of steps are broken off for 2.8 seconds.", "then": "What happens to their mistakes?", "answers": ["Nothing: it’s too short", "They roughly double", "They go up by a tenth"], "right": 1},
+        {"before": 5, "question": "You’re holding a row of digits in your head.", "then": "Which sound does more harm?", "answers": ["A loud fan", "They’re the same", "A quiet voice, in a language you don’t know"], "right": 2}
+      ],
+      "points": ["What you lose isn’t the time. It’s your place.", "Talk does more harm than noise.", "Finish the line. Then look at the phone."]
     },
     "fc-back-sharp": {
       "kind": "sort",
@@ -558,7 +608,12 @@
         {"title": "Too big to start", "text": "A huge problem makes people freeze. Cut off a piece that can be finished by lunch and there is something to look at, a next step, and somebody who comes over to help."},
         {"title": "A week off won’t mend an unfair job", "text": "The people who first measured burnout count six causes, and too much work is only one. A nurse with a heavy load, a fair boss and a good team may outlast an office worker with a light load and no say."},
         {"title": "Tomorrow, ask what moved", "text": "Before you go home, ask one colleague what got a step further today. If the answer is “nothing”, ask what was in the way. Then see if you can shift that."}
-      ]
+      ],
+      "asks": [
+        {"before": 2, "question": "669 managers put five things that drive people at work in order.", "then": "How many put making progress first?", "answers": ["About 350", "About 150", "35"], "right": 2},
+        {"before": 5, "question": "The people who first measured burnout count six causes.", "then": "How many of them are about having too much work?", "answers": ["One", "Three", "All six"], "right": 0}
+      ],
+      "points": ["A small step forward makes the day.", "Cut off a piece you can finish by lunch.", "Ask one colleague what got further today."]
     },
     "le-work-lead": {
       "kind": "side",
@@ -597,7 +652,12 @@
         {"title": "Water makes alcohol deadlier", "text": "Thinned to about 70%, alcohol kills bacteria better than the pure stuff does. It unravels their proteins, and that goes faster with water about. The pure stuff mainly dries things out."},
         {"title": "All that boiling, for the same sponge", "text": "In a German study of 14 used sponges, those regularly boiled or microwaved held about as many bacteria as the rest. The few that survive fill the place again within days. Buy a new one every week, said the authors."},
         {"title": "One bottle at a time", "text": "Tomorrow, vinegar on the limescale round the tap, and nothing else. Bicarbonate on the greasy pan, and nothing else. Apart, each does a job the foam never did."}
-      ]
+      ],
+      "asks": [
+        {"before": 4, "question": "You want alcohol that kills bacteria.", "then": "Which does it better?", "answers": ["Pure alcohol", "About 70%, the rest water", "It makes no difference"], "right": 1},
+        {"before": 5, "question": "Researchers compare 14 used kitchen sponges. Some had been boiled or microwaved regularly.", "then": "Which held fewer bacteria?", "answers": ["The boiled and microwaved ones", "The ones left alone", "Neither: about as many"], "right": 2}
+      ],
+      "points": ["Two cleaners together can do less than one.", "Alcohol kills bacteria best at about 70%.", "Don’t boil the sponge. Buy a new one."]
     },
     "sc-home-energy": {
       "kind": "guess",
@@ -633,7 +693,12 @@
         {"title": "The middle of 787 guesses", "text": "At a fair in 1906, people wrote down what they thought an ox would weigh. The guess in the middle was 1,207 lb, and the ox, dressed, came to 1,198. Most had missed by more, some over and some under."},
         {"title": "You can be your own crowd", "text": "Guess, leave it three weeks, guess again and take the average. In a 2008 study that beat either guess alone. You are wrong in a slightly different way each time, and part of it cancels out."},
         {"title": "Say it before you look it up", "text": "Tomorrow, say one number out loud before you check it: the bill, the distance, the weight of your suitcase. Half or double is a fair start. Fermi did no better."}
-      ]
+      ],
+      "asks": [
+        {"before": 4, "question": "At a fair in 1906, 787 people guess what an ox will weigh. It comes to 1,198 lb.", "then": "How far off is the guess in the middle?", "answers": ["9 lb", "About 100 lb", "About 300 lb"], "right": 0},
+        {"before": 5, "question": "You guess, leave it three weeks, guess again, and take the average.", "then": "Does that beat your guesses?", "answers": ["No: it’s the same head", "Only the first one", "Yes, either one alone"], "right": 2}
+      ],
+      "points": ["Cut it into pieces you can picture.", "Guess twice, weeks apart, and take the average.", "Say a number before you look it up. Half or double will do."]
     },
     "ma-day-paper": {
       "kind": "spot",
@@ -680,7 +745,12 @@
         {"title": "The probe that was sandblasted", "text": "Apollo 12 came down less than 200 metres from an old probe. When the crew walked over, the side that had faced them was pitted and scoured. Their own engine had fired the dust at it."},
         {"title": "Warmed by footprints", "text": "At two landing sites the ground went on warming for years after everybody had left. Boots and wheels had turned up darker grains, and dark ground takes in more sunlight."},
         {"title": "Next clear night, look along the edge", "text": "Unless it is full, the Moon has a line where the light stops. The Sun is low there, and every crater throws a long shadow. All the Apollo crews landed by that light, because under a high Sun the ground looks flat."}
-      ]
+      ],
+      "asks": [
+        {"before": 3, "question": "There is no wind on the Moon. After sunset, three landers saw a bright thread along the horizon.", "then": "What was it?", "answers": ["Starlight in the lens", "Dust, hovering over the ground", "Gas leaking out of the rock"], "right": 1},
+        {"before": 5, "question": "At two landing sites the ground went on warming for years after everybody had left.", "then": "Why?", "answers": ["Machines had been left running", "The Sun was getting stronger", "Boots and wheels had turned up darker grains"], "right": 2}
+      ],
+      "points": ["With no wind or water, nothing rubs dust smooth.", "Sunlight charges the ground, and the charge lifts it.", "Look along the edge of the light, not at a full Moon."]
     },
     "sp-home-universe": {
       "kind": "match",
@@ -724,7 +794,12 @@
         {"title": "The famous law was about the bill", "text": "In 1965 Gordon Moore asked how many parts a chip should hold for each to come out cheapest. The answer was doubling every year, and in 1975 he made it every two. Moore’s law began as a hunt for the lowest price."},
         {"title": "The box that beat the trade deals", "text": "A shipping container is a steel box with doors. Among rich countries it raised trade by several hundred per cent over 20 years, several times what trade deals did. It also needs only a fraction of the dockers."},
         {"title": "Ask what it beats", "text": "Robert Fogel reckoned that without a single railway, on canals and wagons, the US of 1890 would have been a few per cent poorer. So when you are shown the next big thing, ask what you’d use without it."}
-      ]
+      ],
+      "asks": [
+        {"before": 3, "question": "From 1992 to 2016 a lithium-ion cell got about 13% cheaper every year.", "then": "How much cheaper is that in the end?", "answers": ["About 3 times", "About 8 times", "About 30 times"], "right": 2},
+        {"before": 5, "question": "Two things raised trade among rich countries.", "then": "Which did more, over 20 years?", "answers": ["Trade deals", "A steel box with doors", "About the same"], "right": 1}
+      ],
+      "points": ["A clever thing wins when it gets cheap.", "A little less every year ends up as a lot.", "Ask what you’d use without it."]
     },
     "te-wins-made": {
       "kind": "match",
@@ -762,7 +837,12 @@
         {"figure": "0.3 mm", "title": "Slow where it matters", "text": "About how far your blood gets in a second in the finest vessels. It left the heart at about 33 cm a second. Down there it takes its time, and swaps oxygen for waste."},
         {"title": "The heart feeds between beats", "text": "A squeezing heart pinches its own vessels almost shut, so most of its blood gets in while it lets go. When it races, that pause shrinks, just when it needs more. It is one reason exertion can bring chest pain."},
         {"title": "Tonight, feel your pulse breathe", "text": "Two fingers on your wrist, and slow breaths. In a healthy person at rest the beat quickens on the way in and eases on the way out, most of all if you are young and fit. Steady as a metronome sounds better, and isn’t."}
-      ]
+      ],
+      "asks": [
+        {"before": 2, "question": "Your heart pushes out about 5 litres of blood a minute.", "then": "Which part of you takes the most?", "answers": ["The brain", "The muscles", "The lungs"], "right": 2},
+        {"before": 4, "question": "The heart needs blood too.", "then": "When does it get most of its own?", "answers": ["While it squeezes", "While it lets go", "All the time, the same"], "right": 1}
+      ],
+      "points": ["It’s the same blood, coming round again.", "All of it crosses the lungs.", "At rest, a healthy pulse quickens as you breathe in."]
     },
     "bo-brain-eyes": {
       "kind": "page",
@@ -815,7 +895,12 @@
         {"title": "The same pipes carry the disease", "text": "Oak wilt travels through roots that have grown together, so the dead trees appear in widening rings. Crews stop it by ploughing a trench more than a metre deep between the sick and the healthy."},
         {"title": "The famous part is the shakiest", "text": "You may have heard that trees feed their neighbours through the fungi. The link with the fungi is certain. The feeding rests on a few studies, and several of those, read again, don’t show it."},
         {"title": "Water it further out than you think", "text": "A tree’s roots reach 1.7 to 3.8 times as far as its branches, nearly all of them in the top metre of soil. So tomorrow, take the can past the edge of the shade. And look up before you dig a trench."}
-      ]
+      ],
+      "asks": [
+        {"before": 3, "question": "In a New Zealand forest a kauri stump without a leaf is still alive.", "then": "How?", "answers": ["It lives on what it had stored", "Its roots are joined to its neighbours’", "It feeds on dead wood"], "right": 1},
+        {"before": 5, "question": "You may have heard that trees feed their neighbours through the fungi on their roots.", "then": "How sure is that?", "answers": ["Shaky: it rests on a few studies", "Proven many times over", "As sure as the link with the fungi"], "right": 0}
+      ],
+      "points": ["Neighbouring trees often grow their roots into one.", "The same pipes carry water, and disease.", "Water a tree past the edge of its shade."]
     },
     "na-living-fastest": {
       "kind": "order",
@@ -858,7 +943,12 @@
         {"figure": "25 times", "title": "The doctor’s uneasy feeling", "text": "How much commoner it was with seriously ill children than with the rest, give or take a lot, in a Belgian study. Often it began with a parent: “This time it’s different.”"},
         {"title": "Finding one thing ends the search", "text": "Put something obvious on an X-ray, and radiologists get worse at spotting a fainter thing elsewhere on it. They have found what they were looking for. The usual cure is dull: go over it a second time, on purpose."},
         {"title": "Before the next needle", "text": "Tomorrow, write down everything you swallow, with the dose, vitamins and hair pills too. Take the list to your next blood test and show it first. No doctor can allow for a pill they haven’t heard of."}
-      ]
+      ],
+      "asks": [
+        {"before": 3, "question": "Something you can buy in any chemist’s can hide a heart attack from a blood test.", "then": "What is it?", "answers": ["Cough syrup", "A pill for hair and nails", "Eye drops"], "right": 1},
+        {"before": 5, "question": "An X-ray shows one obvious thing, and a fainter one somewhere else.", "then": "What does the obvious one do?", "answers": ["It makes the faint one easier to miss", "It makes the radiologist look harder", "Nothing: they check it all"], "right": 0}
+      ],
+      "points": ["A test describes one drop, on one morning.", "Say every pill you take, vitamins too.", "Found something? Go over it a second time."]
     },
     "me-doctor-hurts": {
       "kind": "sort",
@@ -902,7 +992,12 @@
         {"title": "And then it sings", "text": "Put your ear to a crusty loaf fresh out of the oven. The shell cools and shrinks faster than the hot crumb inside, so it splits into a web of fine cracks. A pale one, taken out too soon, says nothing."},
         {"title": "The same brown, in slow motion", "text": "Keep whole garlic at about 60 to 80 °C in damp heat, for weeks, and it comes out black and sweet. It is often sold as fermented, though no microbe took part. It is what happens on your steak, with nobody in a hurry."},
         {"title": "Paper first, then the pan", "text": "Next time, pat the steak dry with kitchen paper, or salt it hours ahead. Either way the crust comes minutes sooner, because the pan can get straight on with it."}
-      ]
+      ],
+      "asks": [
+        {"before": 2, "question": "A steak goes straight from its wet packet into a hot pan.", "then": "Why does it turn grey?", "answers": ["The pan is too hot", "The heat goes into boiling off the water", "The meat isn’t fresh"], "right": 1},
+        {"before": 3, "question": "Bakers fill the oven with steam for the first few minutes.", "then": "What does it do for the loaf?", "answers": ["It keeps the skin stretchy, so the loaf can grow", "It browns the crust sooner", "It cooks the middle faster"], "right": 0}
+      ],
+      "points": ["No crust until the water has gone.", "Golden begins at about 140 °C.", "Pat the steak dry before it meets the pan."]
     },
     "fo-kitchen-past": {
       "kind": "match",
@@ -947,7 +1042,12 @@
         {"title": "The moderate drinkers who looked so well", "text": "They seemed to outlive people who drank nothing. But many of those had given up because they were ill. In 2016 a review of 87 studies put that right, and their lead was largely gone."},
         {"title": "Sore legs last a week, cream or no cream", "text": "After a hard run they are at their worst one to three days later, and fine within about a week, whatever you do. You reach for the cream on the bad day. From then on it can only look good."},
         {"title": "Three words to carry about", "text": "“Compared with what?” Try them tomorrow, on something a friend swears by, or on your own cupboard. If nobody went without, what you have is a story: enjoy it, and keep your money."}
-      ]
+      ],
+      "asks": [
+        {"before": 2, "question": "Over 90% of people who had bought a straw against hiccups said it worked.", "then": "What does that prove?", "answers": ["That the straw works", "Very little: hiccups stop by themselves", "That it works for most people"], "right": 1},
+        {"before": 3, "question": "Men are all on the same prostate drug. Only some are told that it might cause trouble in bed.", "then": "Who has more of it?", "answers": ["The ones who weren’t told", "Both, about the same", "The ones who were told, about three times as many"], "right": 2}
+      ],
+      "points": ["“I took it and got better” is two things in a row.", "What you’re told to expect can come true.", "Ask: compared with what?"]
     },
     "fa-health-table": {
       "kind": "sort",
@@ -992,7 +1092,12 @@
         {"title": "The first instant of time was dust", "text": "In 2014 a telescope seemed to have caught ripples from the very start of the universe. A year later the signal was read again beside a better map of the dust in our own galaxy. The dust was enough to explain it."},
         {"figure": "4,864", "title": "Moths, to settle an argument", "text": "Critics said the textbook case, birds picking off the moths that show up best, was staged. Michael Majerus let this many go in his garden. The birds did it."},
         {"title": "At the next “study finds”", "text": "See whether anybody has done it again, with other people. If they have, tell your friends. If they haven’t, start with “one study says”: three words, and you won’t have to take them back."}
-      ]
+      ],
+      "asks": [
+        {"before": 3, "question": "A checklist before operations roughly halved deaths in eight closely watched hospitals. Then every hospital in Ontario had to use one.", "then": "What happened to deaths there?", "answers": ["They halved again", "They hardly moved", "They went up"], "right": 1},
+        {"before": 5, "question": "Critics said the textbook case, birds picking off the moths that show up best, was staged.", "then": "How did Michael Majerus settle it?", "answers": ["He let thousands of moths go in his garden", "He asked the experts to vote", "He went back to the old photos"], "right": 0}
+      ],
+      "points": ["A first result is an invitation to look again.", "What works under watch may not work everywhere.", "Until it’s been done again, say “one study says”."]
     },
     "sc-knows-news": {
       "kind": "spot",
@@ -1038,7 +1143,12 @@
         {"title": "Europe had a sewage crisis. Japan had buyers", "text": "In the 1700s farmers paid Japanese cities for their excrement, in cash or in vegetables, and carted it off to the fields. In Osaka the landlord could sell a building’s faeces. The urine was the tenants’ to sell."},
         {"figure": "2,000", "title": "Jobs that hung on a rule for widows", "text": "Etiquette kept a Victorian widow in dull black crape for a year or more. One firm, Courtaulds, grew rich on it. By 1850 its Essex mills had over that many workers."},
         {"title": "So, ring the oldest person you know", "text": "Pick a habit of theirs that makes no sense to you: the good room nobody sits in, the drawer full of string. Ask what it would have cost them, back then, to do without it."}
-      ]
+      ],
+      "asks": [
+        {"before": 3, "question": "In medieval England a farthing loaf always cost a farthing.", "then": "What happened when wheat was dear?", "answers": ["The baker made a loss", "The loaf got smaller", "The crown paid the difference"], "right": 1},
+        {"before": 4, "question": "In the 1700s the cities of Europe couldn’t get rid of their excrement.", "then": "And Japan’s?", "answers": ["They tipped it in the sea", "They paid to have it taken away", "They sold it to farmers"], "right": 2}
+      ],
+      "points": ["Put the prices back, and odd habits add up.", "Ask who paid, and who got paid.", "Ask what it would have cost to do without it."]
     },
     "hi-lived-older": {
       "kind": "order",
@@ -1082,7 +1192,12 @@
         {"title": "The feeling was there all along", "text": "Amae is Japanese for wanting to be indulged, the way a child leans on a parent. In 1971 a psychiatrist built a theory of Japan on it. The feeling, he said, is everybody’s. All English lacks is an everyday noun for it."},
         {"title": "“Bad” leads nowhere", "text": "Disappointed, embarrassed, lonely: each one suggests what to do next. “Bad” suggests nothing. Among young drinkers in a 2010 study, the ones who told such feelings apart drank less on their worst days."},
         {"title": "So, tonight", "text": "Find the one word for how the day went. “Fine” and “tired” don’t count. Once you have it, ask what it wants from you: a call, an apology, an early night."}
-      ]
+      ],
+      "asks": [
+        {"before": 2, "question": "The Pirahã of Brazil can’t name any exact number. They’re shown a row of things, and asked to copy it.", "then": "When do they go wrong?", "answers": ["From the start", "Once the row is hidden", "Never"], "right": 1},
+        {"before": 5, "question": "Some young drinkers can tell “disappointed” from “embarrassed” from “lonely”. To others it’s all just “bad”.", "then": "Who drinks less on their worst days?", "answers": ["The ones who can tell them apart", "The ones who just feel bad", "There’s no difference"], "right": 0}
+      ],
+      "points": ["A word lets you pick a thing up and hand it on.", "What has a name can be counted.", "“Bad” leads nowhere. Find the exact word."]
     },
     "la-from-nice-story": {
       "kind": "sort",
@@ -1126,7 +1241,12 @@
         {"title": "A quarrel between neighbours", "text": "Mason and Dixon were hired in the 1760s because the Penns and the Calverts couldn’t agree where one family’s land stopped. They set stones with both coats of arms. Only later did the same line part free states from slave ones."},
         {"title": "A note on the church door", "text": "The villagers of Tyneham, in Dorset, left in December 1943 so that troops could train for D-Day. They pinned up a note: please treat the houses kindly until we are back. The army kept the land. It is still a firing range."},
         {"title": "So, find an odd corner near you", "text": "A road that bends round nothing, a street where the bins go out on another day, a rule at work that stops at one door. Ask what the line was drawn for. If nobody knows any more, somebody could move it."}
-      ]
+      ],
+      "asks": [
+        {"before": 3, "question": "The American Midwest was laid out in squares. Every 39 km or so, its roads jog sideways.", "then": "Why?", "answers": ["To slow the wagons down", "On a round Earth, squares shrink as you go north", "Two teams of surveyors never met"], "right": 1},
+        {"before": 4, "question": "The Mason–Dixon line parted free states from slave ones.", "then": "What was it first drawn for?", "answers": ["A quarrel between two families", "A railway", "The same thing, from the start"], "right": 0}
+      ],
+      "points": ["Somebody drew every line, for a reason.", "The reason goes. The line stays.", "If nobody knows what it’s for, it could be moved."]
     },
     "we-places-numbers": {
       "kind": "guess",
@@ -1162,7 +1282,12 @@
         {"title": "Ten out of ten was a ceiling", "text": "With 10 as the top mark, a safe routine done perfectly could beat a harder one with a wobble. In 2006 gymnastics took the lid off: difficulty now counts up from zero, with no end."},
         {"title": "Rewritten for television", "text": "In volleyball only the serving side could score, so nobody could say when a match would end. In 1999 every rally became worth a point. Now a match had a length, and television could buy it."},
         {"title": "So, before you call them fools", "text": "Work out what the rule was paying them for. Try it on Monday with one odd habit at work: somewhere there is a target that rewards it."}
-      ]
+      ],
+      "asks": [
+        {"before": 2, "question": "In 1988 some backstrokers swam most of an Olympic length under water.", "then": "What did they gain?", "answers": ["A longer rest", "There are no waves to push against", "The others couldn’t see them"], "right": 1},
+        {"before": 5, "question": "In volleyball only the serving side could score. In 1999 every rally became worth a point.", "then": "Who was that for?", "answers": ["The players’ knees", "The referees", "Television, which needed to know when it would end"], "right": 2}
+      ],
+      "points": ["When a match looks absurd, start with the rule.", "Players find the cheapest way to what counts.", "An odd habit at work? Look for the target that rewards it."]
     },
     "sp-read-your-call": {
       "kind": "side",
@@ -1200,7 +1325,12 @@
         {"title": "Paid for a film nobody made", "text": "Shirley MacLaine’s contract promised her $750,000 for a musical, shot or not. Fox dropped it and proposed a western, to be shot in Australia. She said no. In 1970 a court agreed that this was no fair swap, and that the money was hers."},
         {"title": "The peach in the credits", "text": "Since 2008 the US state of Georgia has taken 20% of what a film spends there off its tax, and 10% more for showing its peach at the end. A film with no tax to pay can sell the discount to somebody who has some. No ticket has to be sold."},
         {"title": "So, before you count on a bonus", "text": "Ask what it is a share of, and who does the sum. If the answers are “the profit” and “we do”, ask for less of something you can count yourself."}
-      ]
+      ],
+      "asks": [
+        {"before": 2, "question": "Coming to America took in about $288 million.", "then": "How much net profit did it show?", "answers": ["About $90 million", "About $20 million", "None"], "right": 2},
+        {"before": 3, "question": "Before Star Wars was shot, Fox let George Lucas keep the sequels and the toys.", "then": "Why?", "answers": ["He threatened to walk out", "It saw little value in them", "He had paid for the film"], "right": 1}
+      ],
+      "points": ["Profit is what the contract says it is.", "Rights that nobody wants can turn out to be worth a lot.", "Ask for a share of something you can count yourself."]
     },
     "ci-made-how-long": {
       "kind": "order",
@@ -1245,7 +1375,12 @@
         {"title": "It waits for the washing-up", "text": "Hundreds of people told researchers when it began. Mostly they had heard the song lately, and their hands were busy and their head wasn’t: a walk, a shower, the housework."},
         {"title": "Take the words out and it gets worse", "text": "In a 2021 study people heard catchy hits before bed, either as recorded or without the singing. The ones without words came back more often in the night, and cost more sleep."},
         {"title": "So, to get one out", "text": "Chew gum. In a 2015 experiment it cut how often a tune came back, and tapping a finger did not. Singing in your head seems to need the muscles you speak with, and now they are busy."}
-      ]
+      ],
+      "asks": [
+        {"before": 5, "question": "People hear catchy hits before bed, some with the singing and some without.", "then": "Which come back more in the night?", "answers": ["The ones with the words", "The ones without", "Both, about the same"], "right": 1},
+        {"before": 6, "question": "A tune won’t leave your head.", "then": "What helped in a 2015 experiment?", "answers": ["Chewing gum", "Tapping a finger", "Neither"], "right": 0}
+      ],
+      "points": ["A tune sticks when you half know it, with one odd thing in it.", "It comes when your hands are busy and your head isn’t.", "To get one out, chew gum."]
     },
     "mu-works-behind": {
       "kind": "match",
@@ -1289,7 +1424,12 @@
         {"title": "The hooves say nothing", "text": "One raised, the rider was wounded; two, he fell in battle. So people say. In Rome Marcus Aurelius rides a horse with a foreleg up, and he died of illness, in camp. A sculptor chose what looked good and stayed standing."},
         {"title": "The museum can miss one too", "text": "Mondrian’s New York City I hung upside down for decades, until somebody looked at a photo of his studio. It is upside down still. Turn it now, and the old tape might come away."},
         {"title": "So, start with the last room", "text": "People stop less and less as they go round, and by the end their eyes are tired. Go there first. And if you must take a photo, zoom in: in one study, photos of whole things made people forget them, and close-ups didn’t."}
-      ]
+      ],
+      "asks": [
+        {"before": 2, "question": "Some Roman portraits have blank eyes. In others the pupils are drilled into the marble.", "then": "What do drilled ones tell you?", "answers": ["He was an emperor", "It’s from about AD 130, or later", "A Greek carved it"], "right": 1},
+        {"before": 4, "question": "A statue’s horse has one hoof raised. People say that its rider was wounded.", "then": "Is it a code?", "answers": ["Yes, and two mean he fell in battle", "Only in Rome", "No: a sculptor chose what looked good and stayed up"], "right": 2}
+      ],
+      "points": ["A tree stump by the leg: a marble copy of a bronze.", "Drilled pupils: from about AD 130 on.", "Start with the last room, while your eyes are fresh."]
     },
     "ar-look-made-of": {
       "kind": "match",
@@ -1328,7 +1468,12 @@
         {"title": "The feet were in the way", "text": "Mantegna painted Christ dead, seen from the soles. By the rules of perspective the feet should be huge and hide his face. So they are too small, and the head is too big. It’s wrong, and it lets you see him."},
         {"title": "The faces had to jump out", "text": "Skin is more or less orange, and teal is the colour furthest from it. Push the shadows that way and the actor comes forward. In the 2000s computers made it cheap and instant, and it became the default."},
         {"title": "So, when something looks odd", "text": "Leave what it means for later. Ask first what was going wrong that day: too long, too dear, too loud, somebody’s feet in the way."}
-      ]
+      ],
+      "asks": [
+        {"before": 3, "question": "In films from around 1929 the camera hardly moves.", "then": "Why?", "answers": ["Cameras had got heavier", "The new microphones could hear it whirr", "Directors came from the theatre"], "right": 1},
+        {"before": 5, "question": "Since the 2000s a great many films have looked orange and blue.", "then": "What does it do for them?", "answers": ["It makes the actors stand out", "It hides bad lighting", "It looks like evening"], "right": 0}
+      ],
+      "points": ["Many styles began as a way out of trouble.", "Ask first what was going wrong that day.", "Leave what it means for later."]
     },
     "cu-art-still-real": {
       "kind": "side",
@@ -1366,7 +1511,12 @@
         {"title": "Berlin’s favourite Rembrandt", "text": "Critics saw his whole genius in The Man with the Golden Helmet. In 1985 researchers studied the brushwork and gave it to somebody else in his circle. Nothing on the canvas had moved. Much of the praise had."},
         {"title": "The painter nobody had met", "text": "In 1998 the novelist William Boyd wrote the life of Nat Tate, and drew his surviving pictures too. Tate had never existed. At the launch in New York David Bowie read aloud, and guests claimed to remember the paintings."},
         {"title": "So, this weekend", "text": "Pour two of anything, a cheap one and a dear one, and have somebody else hide the labels. Choose first. Look afterwards."}
-      ]
+      ],
+      "asks": [
+        {"before": 2, "question": "Ten soloists try six old Italian violins and six new ones. They can’t see which is which.", "then": "Which do most of them want to take on tour?", "answers": ["An old Italian", "A new one", "They can’t choose"], "right": 1},
+        {"before": 3, "question": "In 2017 Salvator Mundi, with Leonardo’s own name on it, made $450 million.", "then": "What had it made in 1958, as the work of a follower?", "answers": ["About £45", "About £45,000", "About £4.5 million"], "right": 0}
+      ],
+      "points": ["You taste the name along with the drink.", "Take the label off, and experts are often guessing.", "Hide the labels, choose, and only then look."]
     },
     "catch-on-everyone": {
       "kind": "spot",
@@ -1407,7 +1557,12 @@
         {"title": "Volume knob, not light switch", "text": "In a four-year forecasting tournament the best moved their estimates often and by very little, whenever there was news. The ones who hardly ever moved, and then lurched, did worse."},
         {"title": "Then say so out loud", "text": "Karl Popper wanted theories that can be tested, and in 1976 he wrote that Darwinism couldn’t be. Two years later he told a lecture hall that he had changed his mind, and let them print it."},
         {"title": "So, when a doubt won’t go away", "text": "Ask what kind it is. If it could spread, empty the basket. If nobody can settle it, throw the sponge. If it is two in the morning, do neither, and see if it survives breakfast."}
-      ]
+      ],
+      "asks": [
+        {"before": 3, "question": "David Hume argued himself into despair.", "then": "What got him out again?", "answers": ["A better argument", "A year in the country", "Dinner with friends, and backgammon"], "right": 2},
+        {"before": 4, "question": "In a forecasting tournament that lasted four years, some people were best by far.", "then": "How did they change their minds?", "answers": ["Often, and by very little", "Rarely, and by a lot", "They didn’t: they held firm"], "right": 0}
+      ],
+      "points": ["If a doubt could spread, tip out the whole basket.", "If nobody can settle it, let it go.", "Change your mind often, and by a little."]
     },
     "ph-through-tortoise": {
       "kind": "match",

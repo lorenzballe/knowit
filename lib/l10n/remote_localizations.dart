@@ -10688,4 +10688,13 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get courseAnother =>
       _words.text('courseAnother') ?? _base.courseAnother;
+
+  @override
+  String get pathLabel => _words.text('pathLabel') ?? _base.pathLabel;
+
+  @override
+  String chaptersCount(int n) => elided(
+    _words.format('chaptersCount', localeName, {'n': n}) ??
+        _base.chaptersCount(n),
+  );
 }

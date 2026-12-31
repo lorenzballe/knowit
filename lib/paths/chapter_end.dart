@@ -28,6 +28,7 @@ import 'path_steps.dart';
 import 'paths.dart';
 import 'play/stage.dart' show ActButton;
 import 'sign.dart';
+import 'thread.dart';
 
 class PathCheckEnd extends StatefulWidget implements NamedScreen {
   const PathCheckEnd({
@@ -155,7 +156,7 @@ class _PathCheckEndState extends State<PathCheckEnd>
               ),
               body: [
                 Pad(
-                  padding: const EdgeInsets.symmetric(horizontal: kChapterSide),
+                  padding: const EdgeInsets.symmetric(horizontal: kThreadSide),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [

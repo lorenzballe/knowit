@@ -2440,5 +2440,7 @@
   "nudgeAnswerTitle": "La réponse est là",
   "trialEndEyebrow": "Tes jours gratuits sont terminés",
   "courseNextIn": "La suite en {subject}",
-  "courseAnother": "En choisir un autre"
+  "courseAnother": "En choisir un autre",
+  "pathLabel": "Chemin",
+  "chaptersCount": "{n, plural, =1{1 chapitre} other{{n} chapitres}}"
 }
