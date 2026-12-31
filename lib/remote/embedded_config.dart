@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "7151c44302808f22",
+ "hash": "a5c1d76e9d7825f8",
  "app": {
   "gate": null,
   "flags": {
@@ -12724,83 +12724,142 @@ const String kEmbeddedRemote = r'''
      "savings",
      "budget",
      "pension",
-     "retirement"
+     "retirement",
+     "house",
+     "home",
+     "buy a house",
+     "rent",
+     "bills",
+     "groceries"
     ],
     "it": [
      "risparmiare",
      "risparmi",
      "spese",
      "pensione",
-     "budget"
+     "budget",
+     "casa",
+     "comprare casa",
+     "affitto",
+     "bollette"
     ],
     "de": [
      "sparen",
      "ersparnisse",
      "haushalt",
      "rente",
-     "budget"
+     "budget",
+     "haus",
+     "wohnung",
+     "haus kaufen",
+     "miete",
+     "rechnungen"
     ],
     "es": [
      "ahorrar",
      "ahorro",
      "ahorros",
      "presupuesto",
-     "jubilación"
+     "jubilación",
+     "casa",
+     "comprar casa",
+     "piso",
+     "alquiler",
+     "facturas"
     ],
     "fr": [
      "épargner",
      "épargne",
      "économiser",
      "budget",
-     "retraite"
+     "retraite",
+     "maison",
+     "acheter une maison",
+     "appartement",
+     "loyer",
+     "factures"
     ],
     "ja": [
      "貯金",
      "節約",
      "家計",
-     "年金"
+     "年金",
+     "家",
+     "家を買う",
+     "家賃",
+     "光熱費"
     ],
     "ko": [
      "저축",
      "절약",
      "연금",
-     "예산"
+     "예산",
+     "집",
+     "집 사기",
+     "월세",
+     "생활비"
     ],
     "nl": [
      "sparen",
      "spaargeld",
      "budget",
-     "pensioen"
+     "pensioen",
+     "huis",
+     "huis kopen",
+     "huur",
+     "rekeningen"
     ],
     "pl": [
      "oszczędzać",
      "oszczędności",
      "budżet",
-     "emerytura"
+     "emerytura",
+     "dom",
+     "mieszkanie",
+     "kupno mieszkania",
+     "czynsz",
+     "rachunki"
     ],
     "pt": [
      "poupar",
      "poupança",
      "orçamento",
-     "reforma"
+     "reforma",
+     "casa",
+     "comprar casa",
+     "renda",
+     "contas"
     ],
     "ru": [
      "сбережения",
      "экономить",
      "бюджет",
-     "пенсия"
+     "пенсия",
+     "дом",
+     "квартира",
+     "купить квартиру",
+     "аренда",
+     "счета"
     ],
     "tr": [
      "tasarruf",
      "birikim",
      "bütçe",
-     "emeklilik"
+     "emeklilik",
+     "ev",
+     "ev almak",
+     "kira",
+     "faturalar"
     ],
     "zh": [
      "存钱",
      "储蓄",
      "省钱",
-     "预算"
+     "预算",
+     "房子",
+     "买房",
+     "房租",
+     "账单"
     ]
    },
    "skill.money/prices": {

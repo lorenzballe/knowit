@@ -182,7 +182,16 @@ class ThreadRow extends StatelessWidget {
                   ),
                 ),
               ),
-              if (end != null) ...[const Gap.across(12), end!],
+              if (end != null) ...[
+                const Gap.across(12),
+                // Large type goes on two lines there, not over the name.
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: MediaQuery.sizeOf(context).width * 0.34,
+                  ),
+                  child: end,
+                ),
+              ],
               SizedBox(width: side),
             ],
           ),

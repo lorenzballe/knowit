@@ -14,6 +14,7 @@ import 'package:astuto/data/topics.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/l10n/l10n.dart';
 import 'package:astuto/models/pill.dart';
+import 'package:astuto/paths/chapter_page.dart';
 import 'package:astuto/paths/path_search.dart';
 import 'package:astuto/paths/path_steps.dart';
 import 'package:astuto/paths/path_view.dart';
@@ -57,6 +58,32 @@ void _adoptFinders(Map<String, Object?> find, {Map<String, Object?>? small}) =>
         },
       ),
     );
+
+/// The themes a chapter was made of before it was walked another way
+/// (`walk`): the builds that came before still find them there, and their
+/// words in the document are for those builds.
+Set<String> _before() {
+  final Object? paths = Remote.embedded.parts['paths'];
+  return {
+    if (paths case {
+      'subjects': final Map<String, Object?> subjects,
+      'skills': final Map<String, Object?> skills,
+    })
+      for (final MapEntry(key: name, value: path) in {
+        ...subjects,
+        ...skills,
+      }.entries)
+        if (path case {'chapters': final List<Object?> chapters})
+          for (final Object? chapter in chapters)
+            if (chapter case {
+              'walk': List<Object?> _,
+              'steps': final List<Object?> steps,
+            })
+              for (final Object? step in steps)
+                if (step is String && !step.contains(':'))
+                  step.contains('.') ? step : '$name.$step',
+  };
+}
 
 /// Explore, its search open, with [asked] typed in it.
 Future<void> _search(
@@ -397,6 +424,7 @@ void main() {
               if (s is CardsStep) s.path.genre.id,
           },
         },
+        ..._before(),
       };
       for (final MapEntry(key: target, value: by) in finders.entries) {
         // A course is on a path of the build's own courses, not the tests'.
@@ -495,11 +523,15 @@ void main() {
         find.byKey(ValueKey('search-path-${path.id}/${last.id}')),
       );
       await _settle(tester);
-      expect(find.byType(SubjectHomeScreen), findsOneWidget);
-      final PathView view = tester.widget(find.byType(PathView));
+      final PathView view = tester.widget(
+        find.byType(PathView, skipOffstage: false),
+      );
       expect(view.path.id, path.id);
       expect(view.chapter, last.id);
-      // Its steps are shown, and those of the chapter they are in are not.
+      // The chapter's own page, with its steps and nobody else's...
+      final ChapterPage page = tester.widget(find.byType(ChapterPage));
+      expect(page.path.id, path.id);
+      expect(page.chapter, last.id);
       expect(
         find.byKey(
           ValueKey('path-step-${last.steps.first.id}'),
@@ -514,6 +546,12 @@ void main() {
         ),
         findsNothing,
       );
+      // ...and behind it the subject's, where going back leads.
+      expect(find.byType(SubjectHomeScreen), findsNothing);
+      Navigator.of(tester.element(find.byType(ChapterPage))).pop();
+      await _settle(tester);
+      expect(find.byType(ChapterPage), findsNothing);
+      expect(find.byType(SubjectHomeScreen), findsOneWidget);
     });
 
     testWidgets('a skill opens its page', (tester) async {

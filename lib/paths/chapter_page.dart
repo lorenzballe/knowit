@@ -89,19 +89,31 @@ const RemoteNumber kPathStepLeast = RemoteNumber(
 /// (`path.stepAsk`).
 const RemoteFlag kPathStepAsk = RemoteFlag('path.stepAsk', fallback: true);
 
-/// Opens the page of [chapter] of [path].
+/// What the page of a chapter is known by among those open.
+const Object _route = 'path chapter';
+
+/// Opens the page of [chapter] of [path]: over the page there is, or in the
+/// place of another chapter's, so that back is always the path.
 Future<void> openChapterPage(
   BuildContext context,
   AppState app,
   LearnPath path,
   PathChapter chapter, {
   bool note = true,
-}) => Navigator.of(context).push(
-  AstuteRoute<void>(
+}) {
+  final NavigatorState nav = Navigator.of(context);
+  final AstuteRoute<void> page = AstuteRoute<void>(
+    settings: const RouteSettings(arguments: _route),
     builder: (_) =>
         ChapterPage(app: app, path: path, chapter: chapter.id, note: note),
-  ),
-);
+  );
+  Object? over;
+  nav.popUntil((top) {
+    over = top.settings.arguments;
+    return true;
+  });
+  return over == _route ? nav.pushReplacement(page) : nav.push(page);
+}
 
 class ChapterPage extends StatelessWidget implements NamedScreen {
   const ChapterPage({
@@ -160,7 +172,7 @@ class ChapterPage extends StatelessWidget implements NamedScreen {
           children: [
             SparePage(
               least: safe.top + kPathSignLeast.value,
-              tight: safe.top + kPathSignLeast.value * .66,
+              tight: safe.top + kPathSignLeast.value * .55,
               most: safe.top + kPathSignTall.value,
               rowLeast: kPathStepLeast.value.toDouble(),
               // Many steps leave some of it to the sign.
@@ -208,6 +220,8 @@ class ChapterPage extends StatelessWidget implements NamedScreen {
                     ? PathFreeNote(app: app, slim: true)
                     : const SizedBox(width: double.infinity),
               ),
+              // The padlocks say it too, where a long chapter needs the room.
+              bare: Gap(math.max(safe.bottom, 16) + 4),
             ),
             Positioned(
               left: 17,
@@ -283,8 +297,10 @@ class _Walk {
         : null;
     final Color line = look.colour;
     final Color rest = threadAhead(p);
-    final double size = kPathChapterTitle.value.toDouble();
     final List<PathAside> beside = chapter.beside;
+    // The more there is under it, the less of the page its name takes.
+    final int parts = count + beside.length + chapter.books.length;
+    final double size = kPathChapterTitle.value * (parts > 7 ? 0.8 : 1);
     final List<Widget> rows = [
       for (final (int i, PathStep s) in steps.indexed) ...[
         if (s.id == now?.id)
@@ -356,12 +372,7 @@ class _Walk {
           sign: Icons.arrow_downward_rounded,
           size: kPathStepTitle.value.toDouble(),
           above: line,
-          onTap: () => Navigator.of(context).pushReplacement(
-            AstuteRoute<void>(
-              builder: (_) =>
-                  ChapterPage(app: app, path: path, chapter: after.id),
-            ),
-          ),
+          onTap: () => openChapterPage(context, app, path, after),
         ),
     ];
     return [
@@ -449,9 +460,12 @@ class _Walk {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          _takes(context, s),
-          style: AppText.body(size: 14.5, color: p.inkFaint),
+        Flexible(
+          child: Text(
+            _takes(context, s),
+            textAlign: TextAlign.end,
+            style: AppText.body(size: 14.5, color: p.inkFaint),
+          ),
         ),
         if (reader.isLocked(path, s)) ...[
           const Gap.across(7),

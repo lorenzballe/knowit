@@ -227,6 +227,7 @@ class _SignCardState extends State<SignCard> {
       now && done > 0
           ? '$done/${chapter.steps.length}'
           : chapterLine(context, reader, chapter, steps: false),
+      textAlign: TextAlign.end,
       style: AppText.body(
         size: 14.5,
         height: 1.3,

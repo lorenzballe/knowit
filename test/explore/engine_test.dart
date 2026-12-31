@@ -298,6 +298,23 @@ void main() {
       expect(top('c') - top('b'), 100 + kSectionGap);
     });
 
+    testWidgets('and on a subject\'s page, where another section is over it, '
+        'the gap it has there', (tester) async {
+      final AppState app = await readyApp();
+      final List<ExploreSection> sections = sectionsOf([
+        {..._tall('a', height: 100), 'gap': 0},
+        {..._tall('b', height: 100), 'gap': 8, 'subjectGap': 24},
+        {..._tall('c', height: 100), 'gap': 12},
+      ]);
+      double top(String id) =>
+          tester.getTopLeft(find.byKey(ValueKey('tall-$id'))).dy;
+      await pumpSections(tester, CoreHost(app), sections);
+      expect(top('b') - top('a'), 100 + 8);
+      await pumpSections(tester, CoreHost(app, subject: 'Sport'), sections);
+      expect(top('b') - top('a'), 100 + 24);
+      expect(top('c') - top('b'), 100 + 12);
+    });
+
     testWidgets('a subject\'s page leaves out what is not about a subject: '
         'its block says so, or the section', (tester) async {
       final AppState app = await readyApp();
