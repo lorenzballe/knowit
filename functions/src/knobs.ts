@@ -86,6 +86,8 @@ export const TUNABLES = {
   'voice.trialPerDay': { default: VOICE_TRIAL_PER_DAY, min: 0, max: 1000 },
   /** The same on Astute+. */
   'voice.plusPerDay': { default: VOICE_PLUS_PER_DAY, min: 0, max: 2000 },
+  /** Fewer stories than this in the morning's paper, and the next hours' runs add to it, three runs a day in all (newsMorning); 1, only an empty one is tried again. */
+  'news.least': { default: 5, min: 1, max: 8 },
   /** New characters read aloud in a day, Listen and books together, for every account on one network address. */
   'audio.perAddressDayChars': { default: 30_000, min: 0, max: 10_000_000 },
   /** Gifts the server opens in a calendar month for accounts first seen on one network address. */

@@ -143,21 +143,26 @@ export const SUBJECT_PICTURES: Record<string, string[]> = {
   life: ['City', 'Street', 'Tokyo'],
 };
 
-const subjectHeld = new Map<string, NewsPicture | null>();
+/** The photographs found for the articles above, by title. */
+const held = new Map<string, NewsPicture>();
 
-/** The picture a story of [topic] is shown by when it has none of its own,
- * found once and kept; null when none of the subject's articles gave a
- * photograph the paper may show. A failed look is asked again later. */
-export async function subjectPicture(get: FetchText, topic: string): Promise<NewsPicture | null> {
-  const key = topic in SUBJECT_PICTURES ? topic : 'world';
-  const held = subjectHeld.get(key);
-  if (held) return held;
-  for (const title of SUBJECT_PICTURES[key]) {
-    const picture = await findPicture(get, title);
-    if (picture) {
-      subjectHeld.set(key, picture);
-      return picture;
-    }
+/** A picture for a story of [topic] that has none of its own: the first of
+ * its subject's that is not among [shown], so that two stories do not stand
+ * under one picture; when all are, the first. Each is found once and kept;
+ * null when none of the subject's articles gave a photograph the paper may
+ * show. A failed look is asked again later. */
+export async function subjectPicture(
+  get: FetchText,
+  topic: string,
+  shown: ReadonlySet<string> = new Set(),
+): Promise<NewsPicture | null> {
+  let first: NewsPicture | null = null;
+  for (const title of SUBJECT_PICTURES[topic in SUBJECT_PICTURES ? topic : 'world']) {
+    const picture = held.get(title) ?? (await findPicture(get, title));
+    if (!picture) continue;
+    held.set(title, picture);
+    if (!shown.has(picture.url)) return picture;
+    first ??= picture;
   }
-  return null;
+  return first;
 }

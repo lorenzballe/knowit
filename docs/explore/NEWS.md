@@ -34,7 +34,21 @@ The flow prototyped in `tool/news_flow_shots.dart`
   field stands as before. Only pictures the paper may show: Wikimedia
   Commons and public bodies' own, never an outlet's. Knobs:
   `news.pictures`, `news.pictureScrim`, `news.pictureLift`,
-  `news.storyPicture`. The server does not send pictures yet.
+  `news.pictureTint`, `news.pictureFade`, `news.pictureTop`,
+  `news.storyPicture`, `news.storyPictureAt`.
+- **The photograph is seen (31 December 2026)**: the card stood on a foot
+  tinted with a fifth of the subject's colour from its middle down, which
+  hid the face of the story behind its headline and turned a yellow desk's
+  photographs olive. Now the words bring their dark foot with them
+  (`NewsFoot`): above them the picture is left as it was taken, whatever the
+  card's height and the headline's lines. The foot is near black, and a card
+  with a photograph stands taller, in a row, alone and on the news page.
+- **The server's pictures** (`functions/src/newsPicture.ts`): the writer
+  names up to three Wikipedia articles, the best first (never a country: its
+  article opens on its flag), and the first whose lead photograph may be
+  shown is the story's. None stands on two stories of a paper. A story with
+  none takes one of its subject's, another than its neighbours' while there
+  is one.
 
 Not built from the proposal below: the map, the region bar of outlets.
 
@@ -53,8 +67,22 @@ Most of the machine is built and running:
   NYT, NPR, DW, France 24, Le Monde, Al Jazeera, Sky, Euronews, ANSA, Il
   Post) for the last 36 hours, keeps stories at least two outlets report,
   reads up to three articles per story, writes it, then a checker lists
-  every claim and drops or rewrites any the articles do not carry. Up to 8
-  stories, 5 on the front page. Model: `claude-haiku-5-5`, the cheapest.
+  every claim, in the story's own words, and what the articles say of it. Up
+  to 8 stories, 5 on the front page. Model: `claude-haiku-5-5`, the cheapest.
+- **What a fault is (31 December 2026)**: two stories of eight were printed
+  that morning, most of the others turned back for something they left out or
+  never said. A fault now counts only where the story has the words it is
+  laid to (`readCheck`), and the code, not the checker, works out whether a
+  story passes. Lengths are brought to measure by whole sentences before the
+  check (`fitted`, `functions/src/newsMend.ts`). The writer mends a story
+  once; from the second try on, the faults still there are cut out where they
+  stand (`cutOut`) and what is left is checked again as it stands. Nothing
+  unchecked is printed. The day's log says of each story: kept, cut (which
+  parts), out of shape, or dropped and why.
+- **A thin paper** (fewer stories than the server's `news.least`, 5) is added
+  to by the next hours' runs, three a day in all; a story is told once: the
+  editor is given the paper's headlines, and those of the last days, which
+  it chooses again only for something new.
 - **The story** (`lib/models/scenes/news.dart`): headline, two-line summary,
   3-4 points, the why, two sides when contested, "it happened before",
   sources with links, outlets counted. Also dealt as a news card in Today,

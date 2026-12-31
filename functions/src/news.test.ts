@@ -15,10 +15,12 @@ import {
   WRITE_SYSTEM,
   articleText,
   askModel,
+  added,
   cardProblems,
   dayAfter,
   makePaper,
   readArticles,
+  picturedOf,
   readCheck,
   readFeed,
   readPapers,
@@ -363,23 +365,39 @@ test('a length may run over by the slack given, and no further', () => {
   assert.ok(cardProblems(card, 0.2).some((p) => p.startsWith('summary')));
 });
 
-test('the checker passes a card only with nothing unsupported; a failed pass with no claim named is still a problem', () => {
-  assert.deepEqual(readCheck(JSON.stringify({ claims: [{ claim: 'Rate is 2%', verdict: 'supported', note: '' }], pass: true })), {
-    pass: true,
-    problems: [],
+/** A checker's reply: what it calls unsupported, and what it calls misleading. */
+const verdict = (unsupported: Array<[string, string]>, misleading: Array<[string, string]> = []) =>
+  JSON.stringify({
+    claims: [
+      { words: 'cut its main rate by half a point', verdict: 'supported', note: '' },
+      ...unsupported.map(([words, note]) => ({ words, verdict: 'unsupported', note })),
+    ],
+    misleading: misleading.map(([words, why]) => ({ words, why })),
   });
-  const one = readCheck(
-    JSON.stringify({ claims: [{ claim: 'First cut in ten years', verdict: 'unsupported', note: 'the article says two' }], pass: false }),
+
+test("a fault counts only where the story has the words it is laid to, and says which part has them", () => {
+  const card = toCard(JSON.stringify(GOOD), STORY, ARTICLES, '2026-11-18')!;
+  assert.deepEqual(readCheck(verdict([]), card), { faults: [], over: 0 });
+  // Its own words, in other capitals: found in every part that has them.
+  const one = readCheck(verdict([['Shops report fewer customers', 'The article says sales were flat.']]), card)!;
+  assert.deepEqual(one.faults, [
+    { words: 'Shops report fewer customers', at: ['points[2]', 'answer', 'panels[1]'], why: 'The article says sales were flat.' },
+  ]);
+  const how = readCheck(verdict([], [['falls under its goal', 'It reads as the goal met; prices still rise.']]), card)!;
+  assert.deepEqual(how.faults, [{ words: 'falls under its goal', at: ['headline'], why: 'misleads: It reads as the goal met; prices still rise.' }]);
+  // What the story leaves out, and what it never says, named all the same
+  // (both from the morning of 31 December 2026): passed over, and counted.
+  const none = readCheck(
+    verdict(
+      [["Peru's Huancavelica landslide killed 25 people", "Not in the card's text, so it is not a claim of the story as written."]],
+      [['', "The story omits the government's own account."]],
+    ),
+    card,
   );
-  assert.equal(one.pass, false);
-  // Misleading says how, for the writer to mend.
-  const how = readCheck(
-    JSON.stringify({ claims: [{ claim: 'Rate is 2%', verdict: 'supported', note: '' }], misleading: 'It reads as decided; it is a proposal.', pass: false }),
-  );
-  assert.deepEqual(how, { pass: false, problems: ['misleading: It reads as decided; it is a proposal.'] });
-  assert.deepEqual(one.problems, ['First cut in ten years (the article says two)']);
-  assert.deepEqual(readCheck(JSON.stringify({ claims: [], pass: false })).problems, ['the checker found the card misleading']);
-  assert.equal(readCheck('nope').pass, false);
+  assert.deepEqual(none, { faults: [], over: 2 });
+  // A reply that is not a list says nothing about the story.
+  assert.equal(readCheck('nope', card), null);
+  assert.equal(readCheck('{}', card), null);
 });
 
 /** The papers and articles of a morning, offline. */
@@ -403,13 +421,19 @@ const MORNING: FetchText = async (url) => {
   return null;
 };
 
-function morningAsk(checks: boolean[]): { ask: Ask; calls: string[] } {
+/** Asks the model nothing: the editor picks one story, the writer gives
+ * [GOOD], and the checker finds nothing (true) or [fault]'s words at fault. */
+function morningAsk(
+  checks: boolean[],
+  fault: string | ((shown: { points: string[] }) => string) = 'Freedonia cuts interest rates',
+): { ask: Ask; calls: string[] } {
   const calls: string[] = [];
   const ask: Ask = async (system, user, _schema, step) => {
     if (system === PICK_SYSTEM) {
       calls.push('pick');
       assert.equal(step, STEPS.pick);
       assert.match(user, /<papers>/);
+      assert.ok(!/<(today|lately)>/.test(user), 'nothing told yet, nothing said of it');
       const lines = user.split('\n');
       const bbc = lines.findIndex((l) => l.includes('Freedonia cuts rates to 2%')) - 1;
       const guardian = lines.findIndex((l) => l.includes('Freedonia cuts rates as inflation falls')) - 1;
@@ -428,13 +452,8 @@ function morningAsk(checks: boolean[]): { ask: Ask; calls: string[] } {
     assert.equal(step, STEPS.check);
     calls.push('check');
     const pass = checks.shift() ?? false;
-    return {
-      text: JSON.stringify({
-        claims: pass ? [] : [{ claim: 'The first cut in two years', verdict: 'unsupported', note: '' }],
-        pass,
-      }),
-      cost: 0.001,
-    };
+    const shown = JSON.parse(/<card>\n([^]*?)\n<\/card>/.exec(user)![1]) as { points: string[] };
+    return { text: verdict(pass ? [] : [[typeof fault === 'string' ? fault : fault(shown), '']]), cost: 0.001 };
   };
   return { ask, calls };
 }
@@ -499,7 +518,7 @@ test("a morning within the AI's budget counts what it spent; once the budget is 
   assert.equal(asked.length, 2);
   assert.equal(paper.cards.length, 0);
   assert.equal(paper.spent, true);
-  assert.ok(paper.log.some((l) => l.includes('not checked')));
+  assert.ok(paper.log.some((l) => l.includes('not finished')));
   // What the two calls cost is counted, with their tokens, under the news; nothing is left held.
   assert.equal(day.calls, 2);
   assert.equal(day.input, 8000);
@@ -525,10 +544,112 @@ test('a card the checker turns back is written once more from what was wrong, an
   assert.deepEqual(again.calls, ['pick', 'write', 'check', 'rewrite', 'check']);
   assert.equal(kept.cards.length, 1);
 
-  const twice = morningAsk([false, false]);
-  const dropped = await makePaper(twice.ask, MORNING, NOW, '2026-11-18');
+  // In its headline, a fault cannot be cut out: four tries, then dropped.
+  const never = morningAsk([]);
+  const dropped = await makePaper(never.ask, MORNING, NOW, '2026-11-18');
   assert.equal(dropped.cards.length, 0);
-  assert.ok(dropped.log.some((l) => l.includes('dropped')));
+  assert.equal(never.calls.filter((c) => c === 'check').length, 4);
+  assert.ok(dropped.log.some((l) => l.includes('dropped ("Freedonia cuts interest rates" (headline): the articles do not say it)')));
+});
+
+test('a fault still there on the second try is cut out where it stands, and what is left is checked again before it is printed', async () => {
+  const { ask, calls } = morningAsk([false, false, true], 'shops report fewer customers');
+  const paper = await makePaper(ask, MORNING, NOW, '2026-11-18');
+  assert.deepEqual(calls, ['pick', 'write', 'check', 'rewrite', 'check', 'check']);
+  const card = paper.cards[0];
+  assert.ok(!JSON.stringify(card).toLowerCase().includes('fewer customers'));
+  assert.equal(card.scene.points.length, 2);
+  assert.equal(card.scene.panels[1].text, 'A cheaper loan is meant to bring spending back.');
+  assert.match(card.answer, /^Because prices have stopped rising fast\. A lower rate makes/);
+  assert.ok(paper.log.some((l) => l.includes('kept, cut (points[2], answer, panels[1])')));
+  // What the next check finds is cut in its turn, for as long as there is a
+  // story left; when there is none, the writer is asked again, four times.
+  const worse = morningAsk([], (shown) => shown.points.at(-1)!);
+  assert.equal((await makePaper(worse.ask, MORNING, NOW, '2026-11-18')).cards.length, 0);
+  assert.equal(worse.calls.filter((c) => c === 'rewrite').length, 3);
+  assert.equal(worse.calls.filter((c) => c === 'check').length, 1 + 3 * 2);
+});
+
+test('a photograph is the first of those the story names that the paper may show, and none stands on two stories', async () => {
+  const asked: string[] = [];
+  const wiki: FetchText = async (url) => {
+    const title = decodeURIComponent(url.split('titles=')[1]);
+    asked.push(title);
+    if (url.includes('en.wikipedia.org')) {
+      const name = { Cuba: 'Flag.svg', Havana: 'Havana.jpg', 'José Martí': 'Havana.jpg', Malecón: 'Malecon.jpg' }[title];
+      return JSON.stringify({ query: { pages: { 1: name ? { pageimage: name } : {} } } });
+    }
+    const file = title.replace('File:', '');
+    const info = {
+      mime: 'image/jpeg',
+      width: 3000,
+      height: 2000,
+      thumburl: `https://upload.wikimedia.org/${file}`,
+      descriptionurl: `https://commons.wikimedia.org/wiki/File:${file}`,
+      extmetadata: { LicenseShortName: { value: 'CC BY 4.0' }, Artist: { value: 'Jane' } },
+    };
+    return JSON.stringify({ query: { pages: { 2: { imageinfo: [info] } } } });
+  };
+  // Two stories: one names a country, whose article opens on its flag.
+  const named = [['Cuba', 'Havana'], ['José Martí', 'Malecón']];
+  let written = 0;
+  const { ask } = morningAsk([true, true]);
+  const two: Ask = async (system, user, schema, step) => {
+    if (system === PICK_SYSTEM) {
+      const story = (items: number[], question: string) => ({ items, topic: 'economics', world: true, question });
+      return { text: JSON.stringify({ stories: [story([1, 8], 'Why one?'), story([2, 9], 'Why two?')] }), cost: 0 };
+    }
+    if (system !== WRITE_SYSTEM) return ask(system, user, schema, step);
+    const n = written++;
+    return { text: JSON.stringify({ ...GOOD, headline: `Story number ${n + 1} of the morning`, pictured: named[n] }), cost: 0 };
+  };
+  const article = `<article>${'<p>The central bank cut its main rate by half a point, to 2%, its first cut in two years.</p>'.repeat(6)}</article>`;
+  const get: FetchText = async (url) => (await MORNING(url)) ?? (/example\/\d$/.test(url) ? article : null);
+  const paper = await makePaper(two, get, NOW, '2026-11-18', wiki);
+  assert.deepEqual(
+    paper.cards.map((c) => c.scene.picture?.url),
+    ['https://upload.wikimedia.org/Havana.jpg', 'https://upload.wikimedia.org/Malecon.jpg'],
+  );
+  assert.ok(asked.includes('Cuba'));
+  // A paper before the list named one, as a word.
+  assert.deepEqual(picturedOf('{"pictured":"Havana"}'), ['Havana']);
+  assert.deepEqual(picturedOf('{"pictured":["A","B","C","D"]}'), ['A', 'B', 'C']);
+  assert.deepEqual(picturedOf('{"pictured":""}'), []);
+});
+
+test("a thin paper is added to: its own reports are not chosen from again, no story is told twice, the front page stays first", async () => {
+  const { ask } = morningAsk([true]);
+  const [first] = (await makePaper(ask, MORNING, NOW, '2026-11-18')).cards;
+  // The same story picked an hour later has nothing left to be picked from.
+  const later: Ask = async (system, user) => {
+    assert.equal(system, PICK_SYSTEM);
+    const [papers, told] = user.split('</papers>');
+    assert.ok(!papers.includes('Freedonia'));
+    // From other outlets it could still be chosen again: the editor is told
+    // what the paper has, and what the last days told.
+    assert.ok(told.includes(`<today>\n${first.scene.headline}\n</today>`));
+    assert.ok(told.includes('<lately>\nA truce holds\nA record broken\n</lately>'));
+    return { text: '{"stories":[]}', cost: 0.001 };
+  };
+  const before = ['A truce holds', 'A record broken'];
+  assert.deepEqual((await makePaper(later, MORNING, NOW, '2026-11-18', undefined, [first], before)).cards, []);
+  const story = (id: string, world: boolean, link: string) => ({
+    ...first,
+    id,
+    scene: { ...first.scene, world, sources: [{ outlet: 'BBC News', title: id, link }] },
+  });
+  const now = added(
+    [story('a', false, 'https://bbc.example/a')],
+    [story('b', true, 'https://bbc.example/b'), story('a2', true, 'https://bbc.example/a'), story('c', false, 'https://bbc.example/c')],
+  );
+  assert.deepEqual(
+    now.map((c) => [c.id, c.scene.rank]),
+    [
+      ['b', 1],
+      ['a', 2],
+      ['c', 3],
+    ],
+  );
 });
 
 test('a thin morning, with fewer than ten stories in the papers, asks the model nothing', async () => {

@@ -370,7 +370,7 @@ class _NewsTodayPageState extends State<NewsTodayPage> {
       Pad(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: SizedBox(
-          height: _grown(context, 300),
+          height: _grown(context, 300) + NewsField.liftOf([lead]),
           child: NewsRowCard(
             pill: lead,
             read: widget.isRead(lead),
@@ -453,7 +453,7 @@ class _NewsTodayPageState extends State<NewsTodayPage> {
         Pad(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
           child: SizedBox(
-            height: _grown(context, 210),
+            height: _grown(context, 210) + NewsField.liftOf([s]),
             child: NewsRowCard(
               pill: s,
               read: widget.isRead(s),
@@ -626,7 +626,7 @@ class _NewsDeskPageState extends State<NewsDeskPage> {
           Pad(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
             child: SizedBox(
-              height: _grown(context, 210),
+              height: _grown(context, 210) + NewsField.liftOf([s]),
               child: NewsRowCard(
                 pill: s,
                 read: widget.isRead(s),

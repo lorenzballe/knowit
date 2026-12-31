@@ -82,3 +82,27 @@ test('a subject has a picture of its own, and an unknown one the world\'s', asyn
   assert.ok(await subjectPicture(get(wiki('X.jpg'), commons()), 'no-such-subject'));
   for (const titles of Object.values(SUBJECT_PICTURES)) assert.ok(titles.length >= 2);
 });
+
+test("two stories of one subject stand under two pictures, while it has them", async () => {
+  // Each article leads with a photograph of its own.
+  const asked: string[] = [];
+  const own = async (url: string): Promise<string> => {
+    const u = new URL(url);
+    if (u.hostname === 'en.wikipedia.org') {
+      const name = `${(u.searchParams.get('titles') ?? '').replace(/\W+/g, '_')}.jpg`;
+      asked.push(name);
+      return wiki(name);
+    }
+    const file = (u.searchParams.get('titles') ?? '').replace(/^File:/, '');
+    return commons({ thumburl: `https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/${file}/1200px-${file}` });
+  };
+  const shown = new Set<string>();
+  for (let i = 0; i < SUBJECT_PICTURES.space.length; i++) {
+    const p = await subjectPicture(own, 'space', shown);
+    assert.ok(p && !shown.has(p.url), `the picture of story ${i + 1} is on another story`);
+    shown.add(p.url);
+  }
+  const asks = asked.length;
+  assert.ok(shown.has((await subjectPicture(own, 'space', shown))?.url ?? ''), 'all shown: one of them again');
+  assert.equal(asked.length, asks, 'a picture found is not looked for again');
+});
