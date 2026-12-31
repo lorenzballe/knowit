@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "b611bf2b4d8cc415",
+ "hash": "23c8f5dafff50b2a",
  "app": {
   "gate": null,
   "flags": {
@@ -4319,7 +4319,7 @@ const String kEmbeddedRemote = r'''
   ]
  },
  "messages": {
-  "_": "On Sundays, under the finished day, a reader on Astute+ with a week behind them is told that the week's note is there to ask for: it is written in Your journey, by Claude, only when asked. Take it down (null) if app.json's cardAi goes off. paths-do: what is new, said once over the app as it is opened, only to who had it before joinedBefore (put there the day after the build came out) and only by the builds that know the place `open`; take it off once a month has passed. gift-line: three days before the reader's gift ends, under the finished day, once; its last two days the app says by itself.",
+  "_": "On Sundays, under the finished day, a reader on Astute+ with a week behind them is told that the week's note is there to ask for: it is written in Your journey, by Claude, only when asked. Take it down (null) if app.json's cardAi goes off. paths-lessons: what is new, said once over the app as it is opened, only to who had it before joinedBefore (put there the day after the build came out) and only by the builds that have what it tells of (`has`); take it off once a month has passed. gift-line: three days before the reader's gift ends, under the finished day, once; its last two days the app says by itself.",
   "messages": [
    {
     "id": "sunday-note",
@@ -4369,11 +4369,11 @@ const String kEmbeddedRemote = r'''
     "dismissible": false
    },
    {
-    "id": "paths-do",
+    "id": "paths-lessons",
     "place": "open",
     "style": "window",
     "subject": "psychology",
-    "picture": "https://astutetheapp.com/remote/pictures/paths-do.webp",
+    "picture": "https://astutetheapp.com/remote/pictures/paths-lessons.webp",
     "kicker": {
      "en": "New in paths",
      "it": "Novità nei percorsi",
@@ -4504,6 +4504,9 @@ const String kEmbeddedRemote = r'''
      "open": "paths"
     },
     "audience": {
+     "has": [
+      "lessons"
+     ],
      "joinedBefore": "2027-01-10",
      "minDays": 3
     },

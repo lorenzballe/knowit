@@ -86,6 +86,7 @@ know makes the rule false.
 |---|---|
 | `platforms` | the platform is listed: `ios`, `android`, `web` |
 | `minBuild`, `maxBuild` | the build number is in range, inclusive |
+| `has` | the build has all that is listed, by name (`tool/remote/parts/app_has.json`, `kBuildHas` in `lib/remote/remote.dart`): `lessons`, the paths told in lessons. For what tells of something new: the two stores number their builds apart, so `minBuild` cannot say it for both. A build that brings something worth telling adds its name in both places |
 | `languages` | the app's language is listed: `it`, `en`, … |
 | `plus` | `true`: Astute+ only; `false`: free plan only |
 | `trial` | `true`: in a free trial or the gift now; `false`: not (builds with the screens kit) |
@@ -102,7 +103,7 @@ know makes the rule false.
 | `rollout` | the phone is in the first n% (0–100), split by `salt` or the thing's own name |
 | `all`, `any`, `not` | lists of rules, and one rule negated |
 
-The seven from `gift` on, and `joinedFrom` and `joinedBefore`, are read by builds
+The seven from `gift` on, `joinedFrom`, `joinedBefore` and `has` are read by builds
 from January 2027; an older one does not know them, and so leaves out what
 carries them.
 

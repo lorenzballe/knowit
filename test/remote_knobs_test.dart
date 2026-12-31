@@ -831,6 +831,13 @@ void main() {
       }
     });
 
+    test('what a build has, by name, is the checker\'s too', () {
+      final Map<String, Object?> told = jsonDecode(
+        File('tool/remote/parts/app_has.json').readAsStringSync(),
+      ) as Map<String, Object?>;
+      expect(kBuildHas, told.keys.toSet());
+    });
+
     test('and no knob is declared in lib/ that the list above leaves out', () {
       final RegExp declaration = RegExp(
         r"\b(?:RemoteFlag|RemoteNumber|RemoteNames|RemoteParts|RemoteCardList|RemoteTimes|RemoteExperiment)\(\s*'([^']+)'",

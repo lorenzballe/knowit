@@ -1,4 +1,4 @@
-{"_": "On Sundays, under the finished day, a reader on Astute+ with a week behind them is told that the week's note is there to ask for: it is written in Your journey, by Claude, only when asked. Take it down (null) if app.json's cardAi goes off. paths-do: what is new, said once over the app as it is opened, only to who had it before joinedBefore (put there the day after the build came out) and only by the builds that know the place `open`; take it off once a month has passed. gift-line: three days before the reader's gift ends, under the finished day, once; its last two days the app says by itself.",
+{"_": "On Sundays, under the finished day, a reader on Astute+ with a week behind them is told that the week's note is there to ask for: it is written in Your journey, by Claude, only when asked. Take it down (null) if app.json's cardAi goes off. paths-lessons: what is new, said once over the app as it is opened, only to who had it before joinedBefore (put there the day after the build came out) and only by the builds that have what it tells of (`has`); take it off once a month has passed. gift-line: three days before the reader's gift ends, under the finished day, once; its last two days the app says by itself.",
  "messages": [
   {"id": "sunday-note", "place": "today", "style": "banner",
    "subject": "thinking",
@@ -7,9 +7,9 @@
    "action": {"open": "journey"},
    "audience": {"plus": true, "weekdays": [7], "minDays": 6},
    "dismissible": false},
-  {"id": "paths-do", "place": "open", "style": "window",
+  {"id": "paths-lessons", "place": "open", "style": "window",
    "subject": "psychology",
-   "picture": "https://astutetheapp.com/remote/pictures/paths-do.webp",
+   "picture": "https://astutetheapp.com/remote/pictures/paths-lessons.webp",
    "kicker": {"en": "New in paths", "it": "Novità nei percorsi", "de": "Neu auf den Wegen", "es": "Nuevo en los caminos", "fr": "Du nouveau sur les chemins", "ja": "道のりに新しいこと", "ko": "길에 새로 생긴 것", "nl": "Nieuw op de paden", "pl": "Nowość na ścieżkach", "pt": "Novo nos caminhos", "ru": "Новое на путях", "tr": "Yollarda yeni", "zh": "路径上新"},
    "title": {"en": "Learn one thing from start to finish", "it": "Impara una cosa dall’inizio alla fine", "de": "Lerne eine Sache von Anfang bis Ende", "es": "Aprende una cosa de principio a fin", "fr": "Apprends une chose du début à la fin", "ja": "ひとつのことを、最初から最後まで", "ko": "한 가지를 처음부터 끝까지", "nl": "Leer één ding van begin tot eind", "pl": "Naucz się jednej rzeczy od początku do końca", "pt": "Aprende uma coisa do princípio ao fim", "ru": "Изучи одну тему от начала до конца", "tr": "Bir şeyi baştan sona öğren", "zh": "把一件事从头学到尾"},
    "points": [
@@ -21,7 +21,7 @@
    "button": {"en": "See the paths", "it": "Guarda i percorsi", "de": "Wege ansehen", "es": "Ver los caminos", "fr": "Voir les chemins", "ja": "道のりを見る", "ko": "길 보기", "nl": "Bekijk de paden", "pl": "Zobacz ścieżki", "pt": "Ver os caminhos", "ru": "Смотреть пути", "tr": "Yolları gör", "zh": "查看路径"},
    "later": {"en": "Later", "it": "Dopo", "de": "Später", "es": "Luego", "fr": "Plus tard", "ja": "あとで", "ko": "나중에", "nl": "Later", "pl": "Później", "pt": "Mais tarde", "ru": "Позже", "tr": "Sonra", "zh": "以后再说"},
    "action": {"open": "paths"},
-   "audience": {"joinedBefore": "2027-01-10", "minDays": 3},
+   "audience": {"has": ["lessons"], "joinedBefore": "2027-01-10", "minDays": 3},
    "times": 1,
    "priority": 10},
   {"id": "gift-line", "place": "today", "style": "banner",

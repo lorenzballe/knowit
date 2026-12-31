@@ -1,6 +1,6 @@
 {"_": "Three things that need the build of January 2027 (the first two are in remote/messages.json since the 30th of December 2026, with their thirteen languages and a picture): a window over the app as it is opened, once; the line under the finished day while the gift lasts, with its last day written by the app; and a whole page of ours, one Sunday. Older builds pass over all three. Copy any of them into remote/messages.json, check and bundle.",
  "messages": [
-  {"id": "paths-do", "place": "open", "style": "window",
+  {"id": "paths-lessons", "place": "open", "style": "window",
    "subject": "psychology",
    "kicker": {"en": "New in paths", "it": "Novità nei percorsi"},
    "title": {"en": "Learn one thing from start to finish", "it": "Impara una cosa dall’inizio alla fine"},

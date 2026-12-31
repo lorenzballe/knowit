@@ -376,6 +376,12 @@ class Remote {
   }
 }
 
+/// What this build can show that the builds before it could not, by name, for
+/// an audience's `has`: a window that tells of something new is for the
+/// builds that have it, and the two stores number theirs apart, so a number
+/// cannot say it for both. tool/remote/parts/app_has.json tells the checker.
+const Set<String> kBuildHas = {'lessons'};
+
 /// Who a thing in the document is for, and when: the one rule every part
 /// shares, so a shelf, a look and a switch are aimed the same way.
 ///
@@ -383,6 +389,8 @@ class Remote {
 ///
 /// * `platforms`: `["ios", "android", "web"]`
 /// * `minBuild`, `maxBuild`: the build number, inclusive
+/// * `has`: `["lessons"]`, what this build can show that the ones before it
+///   could not, by name ([kBuildHas]): a build before it is not told of it
 /// * `languages`: `["it", "en"]`
 /// * `plus`: true for Astute+ only, false for the free plan only
 /// * `trial`: true for a reader whose Astute+ is a trial or a gift, false
@@ -430,6 +438,10 @@ abstract final class Audience {
         // taking it for one dealt a new phone the rows kept for builds 54
         // and older (Pick a side every day among them).
         return value is num && at.build > 0 && at.build <= value;
+      case 'has':
+        return value is List &&
+            value.isNotEmpty &&
+            value.every(kBuildHas.contains);
       case 'languages':
         return value is List && value.contains(at.language);
       case 'plus':
