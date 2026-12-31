@@ -111,7 +111,7 @@
     "psychology": {
       "art": "paths/psychology-86bf7dd4.webp",
       "tone": ["#160d25", "#7b4f7f", "#905fa3", "#a96ed9", "#260d65", "#0e042c"],
-      "sign": "signs/psychology-dca56e4b.webp",
+      "sign": "signs/psychology-1103c61d.webp",
       "line": {"en": "Know your mind, and use it better.", "it": "Conosci la tua mente e usala meglio.", "de": "Versteh deinen Kopf und nutze ihn besser.", "es": "Conoce tu mente y úsala mejor.", "fr": "Comprends ton esprit et sers-t’en mieux.", "ja": "自分の心を知り、うまく使う。", "ko": "내 마음을 알고 더 잘 쓴다.", "nl": "Ken je brein en gebruik het beter.", "pl": "Poznaj swój umysł i używaj go lepiej.", "pt": "Conhece a tua mente e usa-a melhor.", "ru": "Узнай свой ум и пользуйся им лучше.", "tr": "Zihnini tanı, onu daha iyi kullan.", "zh": "了解你的大脑，用得更好。"},
       "chapters": [
         {

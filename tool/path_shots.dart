@@ -3,13 +3,15 @@
 // own page it stands on, and the list of every one.
 //
 //   OUT=/some/dir WHO=economics,skill.money STATE=start,first,mid,end \
-//     ONLY=view,step,chapter,check,poor,page,every PAPER=true PLUS=true \
+//     ONLY=view,step,chapter,check,poor,ahead,page,every PAPER=true PLUS=true \
 //     TONGUE=it TALL=1900 WIDE=390 DPR=3 TEXT=1.3 OPEN=<chapter ids> \
 //     TAP=<keys> OFF=<switches of the document to turn off> \
 //     flutter test tool/path_shots.dart --update-goldens
 //
 // `chapter` is the page of each of the chapters of OPEN, or of the first
-// (AT=<step> has the reader at that step of it, from 0).
+// (AT=<step> has the reader at that step of it, from 0). `check` is how its
+// questions end, `poor` with few of them right, `ahead` answered before the
+// steps.
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -215,7 +217,7 @@ void main() {
     await settle(tester);
     // What a chapter ends on comes in: its sign lights, then a disc for each
     // question. The picture is of it all there.
-    if (name.contains('-check-') || name.contains('-poor-')) {
+    if (['-check-', '-poor-', '-ahead-'].any(name.contains)) {
       await settle(tester);
       await tester.pump(const Duration(seconds: 3));
     }
@@ -375,6 +377,7 @@ void main() {
     for (final (String kind, List<bool> right) in [
       ('check', [true, true, false, true, true]),
       ('poor', [true, false, false, true, false]),
+      ('ahead', [true, true, true, true, true]),
     ]) {
       if (!kinds.contains(kind)) continue;
       testWidgets('$id $kind', (t) async {
@@ -383,15 +386,17 @@ void main() {
           named(kind),
           (app, path) {
             final CheckStep check = path.chapters.first.steps.last as CheckStep;
+            final PathReader reader = PathReader(app);
             for (final PathStep s in path.chapters.first.steps) {
-              if (s is CardsStep) app.seenIds.addAll(s.cards.map((p) => p.id));
+              if (kind == 'ahead' || s is CheckStep) continue;
+              app.pathMarks['done:${s.id}'] = '1';
             }
-            app.pathMarks['check:${check.id}'] = '4/5';
+            reader.answered(check, right);
             return PathCheckEnd(
               app: app,
               path: path,
               check: check,
-              asked: PathReader(app).questions(check),
+              asked: reader.questions(check),
               right: right,
             );
           },

@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "6607021ad691a772",
+ "hash": "756e9c32ec0e3925",
  "app": {
   "gate": null,
   "flags": {
@@ -5845,7 +5845,7 @@ const String kEmbeddedRemote = r'''
      "#260d65",
      "#0e042c"
     ],
-    "sign": "signs/psychology-dca56e4b.webp",
+    "sign": "signs/psychology-1103c61d.webp",
     "line": {
      "en": "Know your mind, and use it better.",
      "it": "Conosci la tua mente e usala meglio.",

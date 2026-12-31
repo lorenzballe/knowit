@@ -529,6 +529,58 @@ void main() {
       },
     );
 
+    test('answered before the steps are taken they leave the chapter open; a '
+        'step put there since does not', () async {
+      final AppState app = await readyApp({'knowit.plus': true});
+      final PathReader reader = PathReader(app);
+      final ActStep last = _one.steps.whereType<ActStep>().last;
+      for (final PathStep s in _one.steps) {
+        if (s is! CheckStep && s.id != last.id) {
+          await app.markPaths({'done:${s.id}': '1'});
+        }
+      }
+      // Straight to the questions, past the last thing to read.
+      reader.answered(check(), const [true, false, false, false, false]);
+      expect(reader.isDone(check()), isTrue);
+      expect(reader.isWhole(_one), isFalse);
+      expect(reader.next(_path)!.id, last.id);
+      // Others tried, it is still to take; taken, the chapter is whole.
+      reader.answered(check(), List.filled(5, true));
+      expect(reader.isWhole(_one), isFalse);
+      reader.finish(last);
+      expect(reader.isWhole(_one), isTrue);
+      expect(reader.chapterOf(_path, reader.next(_path)!).id, 'two');
+
+      // Who had walked the chapter to its questions finds a step there since.
+      final AppState other = await readyApp();
+      final PathReader since = PathReader(other);
+      await other.markPaths({'check:${check().id}': '4/5'});
+      for (final PathStep s in _one.steps) {
+        if (s is CardsStep) await other.markPaths({'done:${s.id}': '1'});
+      }
+      expect(since.isDone(last), isFalse);
+      expect(since.cameLater(_one, last), isTrue);
+      expect(since.isWhole(_one), isTrue);
+    });
+
+    testWidgets('answered before the steps are taken: how it went, and the '
+        'step still to take', (tester) async {
+      final AppState app = await readyApp({'knowit.plus': true});
+      await end(tester, app, List.filled(5, true));
+      await _settle(tester, 20);
+      final BuildContext at = tester.element(_key('path-score'));
+      expect(find.text(at.l10n.pathChapterDone), findsNothing);
+      expect(find.text(at.l10n.gameShareScore(5, 5)), findsOneWidget);
+      expect(
+        find.descendant(
+          of: _key('path-next'),
+          matching: find.text('The first number you see'),
+        ),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('most of them right: how it went, and the next chapter’s '
         'first step', (tester) async {
       final AppState app = await readyApp({'knowit.plus': true});

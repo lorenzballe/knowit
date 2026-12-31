@@ -111,9 +111,10 @@ const RemoteNumber kPathQuestions = RemoteNumber(
 );
 
 /// How many of them, in a hundred, must be right for the way on to be the
-/// button at their end (`path.passPct`); fewer, and it offers others to try.
-/// At nought the way on is always there. The words over it stay true
-/// whatever this says: most of it stayed, or some of it slipped away.
+/// button at their end (`path.passPct`); fewer, and it offers others to try,
+/// with the way on under it in words alone. At nought the way on is always
+/// the button. The words over it stay true whatever this says: most of it
+/// stayed, or some of it slipped away.
 const RemoteNumber kPathPass = RemoteNumber(
   'path.passPct',
   fallback: 60,
@@ -761,19 +762,20 @@ class PathReader {
     _ => app.pathMarks.containsKey('done:${step.id}') || read(step) == of(step),
   };
 
+  /// The mark of [kind] on [check]. A chapter with questions of its own asks
+  /// the same ones on every path it stands on: answered on one, answered on
+  /// all.
+  String? _markOf(String kind, CheckStep check) =>
+      (check.own > 0 ? app.pathMarks['$kind:${check.chapter}'] : null) ??
+      app.pathMarks['$kind:${check.id}'];
+
   /// How the reader did on [step], the last time: a chapter's questions, or
   /// something to do that has right answers. Null before they took it, and on
   /// what has none.
   PathScore? score(PathStep step) {
-    final String? mark = switch (step) {
-      // A chapter with questions of its own asks the same ones on every path
-      // it stands on: answered on one, answered on all.
-      CheckStep(own: > 0) =>
-        app.pathMarks['check:${step.chapter}'] ??
-            app.pathMarks['check:${step.id}'],
-      CheckStep() => app.pathMarks['check:${step.id}'],
-      _ => app.pathMarks[step.id],
-    };
+    final String? mark = step is CheckStep
+        ? _markOf('check', step)
+        : app.pathMarks[step.id];
     final List<String>? said = mark?.split('/');
     if (said == null || said.length != 2) return null;
     final int? right = int.tryParse(said[0]), of = int.tryParse(said[1]);
@@ -799,11 +801,17 @@ class PathReader {
       chapter.steps.every((s) => isDone(s) || cameLater(chapter, s));
 
   /// Whether [step] was put in [chapter] after the reader had walked it to
-  /// its questions: it is there for them, and holds nothing back.
+  /// its questions: it is there for them, and holds nothing back. One they
+  /// went past to answer first ([answered]) is still to take.
   bool cameLater(PathChapter chapter, PathStep step) =>
       step is ActStep &&
       !isDone(step) &&
-      chapter.steps.any((s) => s is CheckStep && isDone(s));
+      chapter.steps.any(
+        (s) =>
+            s is CheckStep &&
+            isDone(s) &&
+            !(_markOf('past', s)?.split(' ').contains(step.id) ?? false),
+      );
 
   /// Whether the path is walked to its end, [LearnPath.deeper] aside.
   bool isFinished(LearnPath path) => path.chapters.every(isWhole);
@@ -918,12 +926,28 @@ class PathReader {
     if (score != null) step.id: '${score.right}/${score.of}',
   });
 
-  /// Writes down how the questions of [check] went, one after the other.
+  /// Writes down how the questions of [check] went, one after the other; and,
+  /// the first time, the steps of the chapter the reader went past to get to
+  /// them, as one with Astute+ can.
   void answered(CheckStep check, List<bool> right) {
-    final String score = '${right.where((r) => r).length}/${right.length}';
+    final int cut = math.max(0, check.id.lastIndexOf('/'));
+    final String past = [
+      if (score(check) == null)
+        for (final PathChapter c
+            in pathById(check.id.substring(0, cut))?.chapters ??
+                const <PathChapter>[])
+          if (c.id == check.chapter)
+            for (final PathStep s in c.steps)
+              if (s is ActStep && !isDone(s)) s.id,
+    ].join(' ');
     app.markPaths({
-      'check:${check.id}': score,
-      if (check.own > 0) 'check:${check.chapter}': score,
+      for (final (String kind, String said) in [
+        ('check', '${right.where((r) => r).length}/${right.length}'),
+        if (past.isNotEmpty) ('past', past),
+      ]) ...{
+        '$kind:${check.id}': said,
+        if (check.own > 0) '$kind:${check.chapter}': said,
+      },
     });
   }
 
