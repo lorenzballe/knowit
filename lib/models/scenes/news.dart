@@ -318,7 +318,11 @@ class NewsScene extends Scene {
         NewsPanel(
           need(p, 'label', 'panels[$i].'),
           need(p, 'text', 'panels[$i].'),
-          figure: (figure as String? ?? '').trim(),
+          // A fall is written with the minus, not with a hyphen: "−3%".
+          figure: (figure as String? ?? '').trim().replaceFirst(
+            RegExp(r'^[-–](?=\D?\d)'),
+            '−',
+          ),
         ),
       );
     }

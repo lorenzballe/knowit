@@ -311,6 +311,8 @@ class ServerKnobsTest(unittest.TestCase):
         for name, flag in spec["flags"].items():
             self.assertIsInstance(flag["default"], bool, name)
         for name, t in spec["tunables"].items():
+            if t["type"] == "photos":
+                continue
             self.assertEqual(t["type"], "count", name)
             self.assertTrue(t["min"] <= t["default"] <= t["max"], name)
         mine = app.knobs()
@@ -326,6 +328,12 @@ class ServerKnobsTest(unittest.TestCase):
         for bad in (-1, 100_001, 2.5, "300", True):
             with self.subTest(bad=bad):
                 self.assertTrue(problems({"tunables": {"ai.dayCents": bad}}))
+
+    def test_a_document_may_name_a_subjects_photographs(self):
+        self.assertEqual(problems({"tunables": {"news.photos": {"nature": ["Snow", "Glacier"]}}}), [])
+        for bad in (["Snow"], {"gossip": ["Crown"]}, {"nature": []}, {"nature": ["Snow", "Snow"]}, {"nature": [""]}, {"nature": [3]}, {"nature": "Snow"}):
+            with self.subTest(bad=bad):
+                self.assertTrue(problems({"tunables": {"news.photos": bad}}))
 
     def test_a_server_switch_has_no_audience(self):
         said = problems({"flags": {"appCheck.enforce": {"on": True, "audience": {"platforms": ["android"]}}}})

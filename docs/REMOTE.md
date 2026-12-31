@@ -578,8 +578,12 @@ The knobs this build reads:
 | `inside.tileHeight` | number | 104 | 80 to 200 | a theme tile's height on that shelf, in points | `InsideBlock.kHeight` |
 | `news.pictures` | number | 1 | 0 to 1 | 1: a story with a photograph the paper may show stands on it; 0: the drawn fields alone | `NewsField.kPictures` (lib/widgets/news/news_field.dart) |
 | `news.pictureScrim` | number | 94 | 60 to 100 | How solid the foot of a story's photograph goes under its words, in hundredths | `NewsField.kScrim` (lib/widgets/news/news_field.dart) |
-| `news.pictureLift` | number | 56 | 0 to 160 | How much taller the row of stories stands when one has a photograph, in points | `NewsField.kLift` (lib/widgets/news/news_field.dart) |
+| `news.pictureLift` | number | 140 | 0 to 160 | How much taller the row of stories stands when one has a photograph, in points | `NewsField.kLift` (lib/widgets/news/news_field.dart) |
+| `news.pictureTint` | number | 3 | 0 to 40 | How much of the subject's colour the foot of a photograph has, in hundredths; the rest is near black | `NewsField.kTint` (lib/widgets/news/news_field.dart) |
+| `news.pictureFade` | number | 72 | 0 to 200 | Over how many points above its words a story's photograph darkens into its foot; higher up it is as it was taken | `NewsField.kFade` (lib/widgets/news/news_field.dart) |
+| `news.pictureTop` | number | 60 | 0 to 100 | How dark a story's photograph goes at its top edge, under the subject's name, in hundredths | `NewsField.kTop` (lib/widgets/news/news_field.dart) |
 | `news.storyPicture` | number | 210 | 120 to 360 | The height of the photograph at the head of a story's page, in points | `NewsStoryPicture.kHeight` (lib/widgets/news/news_field.dart) |
+| `news.storyPictureAt` | number | 7 | 0 to 100 | Which part of a tall photograph the story's page keeps, in hundredths from its top | `NewsStoryPicture.kAt` (lib/widgets/news/news_field.dart) |
 | `daily.height` | number | 512 | 420 to 640 | How tall the large card of the day stands on Explore, in points; it grows with the reader's text | `kDailyHeight` (lib/explore/blocks/core/daily_card_block.dart) |
 | `daily.title` | number | 30 | 24 to 40 | The size of its headline, in points | `kDailyTitle` (same file) |
 | `daily.motion` | number | 1 | 0 or 1 | Whether its pictures move: 0 stands them still | `kDailyMotion` (same file) |
@@ -774,6 +778,8 @@ paid for.
 | `voice.freePerDay` | number | 5 | 0 to 500 | clips of the news and the courses (a story, a desk's stories, the week's briefing, a lesson) an account on the free plan, or one the server cannot tell, may ask to hear in a UTC day; past it the app's "today's listening is used" sheet offers Astute+ (paywall source `voice limit`) |
 | `voice.trialPerDay` | number | 30 | 0 to 1000 | the same on a trial; past it the sheet says when listening is back, with no offer |
 | `voice.plusPerDay` | number | 60 | 0 to 2000 | the same on Astute+ |
+| `news.least` | number | 5 | 1 to 8 | stories in the morning's paper under which the next hours' runs add to it, three runs a day in all (functions/src/index.ts, newsMorning); 1: only a paper with no story is tried again |
+| `news.photos` | titles by subject | the table in functions/src/newsPicture.ts | one to eight titles a subject | what a story of the news without a photograph of its own stands under, a subject at a time: the titles of English Wikipedia articles, tried in order, none on two stories while there is another. `{"nature": ["Snow", "Glacier"]}` changes that subject alone. A title is taken only when its article opens on a photograph free to show |
 | `audio.perAddressDayChars` | number | 30000 | 0 to 10000000 | new characters read aloud in a day, Listen and books together, for every account on one network address |
 | `gift.perAddressMonth` | number | 5 | 0 to 10000 | gift windows the server opens in a month for accounts first seen on one network address (0: none) |
 | `deal.serverTaste` | number | 12 | 0 to 30 | how far what a reader likes and throws down moves the cards the server deals them (functions/src/taste.ts): 0 learns nothing; set it with the phone's `deal.taste` |

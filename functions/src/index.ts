@@ -90,7 +90,7 @@
 // Explore or the day's games' counts: what the server dealt is what the
 // server dealt, and what it counted is what it judged.
 
-import { fetchWiki, subjectPicture } from './newsPicture.js';
+import { fetchWiki, standIns, wikiReader } from './newsPicture.js';
 import Anthropic from '@anthropic-ai/sdk';
 import { initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
@@ -135,7 +135,7 @@ import {
   storageShelf,
 } from './listen.js';
 import { ENABLE_URL, GOOGLE_VOICE, type GoogleLog, adcToken, googleVoice } from './tts.js';
-import { NEWS_LATEST_DAYS, NEWS_MODEL, askModel, fetchText, makePaper } from './news.js';
+import { NEWS_LATEST_DAYS, NEWS_MODEL, added, askModel, fetchText, makePaper, type NewsCard } from './news.js';
 import { search as searchBank } from './search.js';
 import { type Presence, setTastePower } from './profile.js';
 import { currentCrowd } from './crowd.js';
@@ -439,7 +439,9 @@ function romeNow(nowMs: number): { day: string; hour: number } {
 // Every hour from six in the morning, Rome time, until the day has its paper
 // (news.ts): the first run after six makes it, and a run that fails or
 // finds nothing to keep is tried again the next hour, three times at most.
-// A day's paper is made once, whatever the hour.
+// A day whose paper came out thin (fewer stories than `news.least`) has the
+// next hours' runs add to it, within the same three. Otherwise a day's paper
+// is made once, whatever the hour.
 export const newsMorning = onSchedule(
   { schedule: 'every 60 minutes', timeoutSeconds: 540, memory: '512MiB', maxInstances: 1, secrets: [anthropicKey] },
   async () => {
@@ -448,15 +450,32 @@ export const newsMorning = onSchedule(
     if (hour < 6) return;
     const paper = db.collection('news').doc(day);
     const before = await paper.get();
-    const made = before.get('cards');
-    if ((Array.isArray(made) && made.length > 0) || (before.get('tries') ?? 0) >= 3) return;
+    const made: unknown = before.get('cards');
+    const had = Array.isArray(made) ? (made as NewsCard[]) : [];
+    if (had.length >= (await knobs()).number('news.least') || (before.get('tries') ?? 0) >= 3) return;
     await paper.set({ date: day, tries: FieldValue.increment(1) }, { merge: true });
     try {
       const client = new Anthropic({ apiKey: anthropicKey.value() });
-      const out = await makePaper(askModel(client, { ledger, day: spendDay(now) }), fetchText, now, day);
+      // The headlines Explore still shows from the days before.
+      const past = await db
+        .collection('news')
+        .where('date', '<', day)
+        .orderBy('date', 'desc')
+        .limit(NEWS_LATEST_DAYS - 1)
+        .get();
+      const lately = past.docs
+        .flatMap((d) => (d.get('cards') ?? []) as NewsCard[])
+        .map((c) => c?.scene?.headline)
+        .filter((h): h is string => typeof h === 'string' && h.length > 0);
+      const ask = askModel(client, { ledger, day: spendDay(now) });
+      // A minute and a half to wait on Wikipedia in all, when it is busy.
+      const wiki = wikiReader(90_000);
+      const out = await makePaper(ask, fetchText, now, day, wiki, had, lately);
+      const cards = added(had, out.cards);
+      await standIns(wiki, cards, (await knobs()).photos);
       await paper.set(
         {
-          cards: out.cards,
+          cards,
           model: NEWS_MODEL,
           cost: FieldValue.increment(out.cost),
           log: out.log,
@@ -468,7 +487,7 @@ export const newsMorning = onSchedule(
         },
         { merge: true },
       );
-      logger.info('news', { day, cards: out.cards.length, cost: out.cost, spent: out.spent, log: out.log });
+      logger.info('news', { day, cards: cards.length, had: had.length, cost: out.cost, spent: out.spent, log: out.log });
     } catch (e) {
       // A key the API turns away spends nothing and says nothing about the
       // day: the hour is not counted, so a key put right makes the day's
@@ -529,16 +548,8 @@ async function latestNews(): Promise<{ date: string | null; cards: unknown[] }> 
       cards.push(fitSteps(card));
     }
   }
-  // Every story is shown by a photograph: one with none of its own takes
-  // its subject's (owner, 21 December 2026).
-  await Promise.all(
-    cards.map(async (card) => {
-      const c = card as { topic?: unknown; scene?: { picture?: unknown } };
-      if (!c?.scene || typeof c.scene !== 'object' || c.scene.picture) return;
-      const picture = await subjectPicture(fetchWiki, typeof c.topic === 'string' ? c.topic : 'world');
-      if (picture) c.scene.picture = picture;
-    }),
-  );
+  // The papers from before the morning gave them.
+  await standIns(fetchWiki, cards, (await knobs()).photos);
   newsHeld = { at: nowMs, value: { date, cards } };
   return newsHeld.value;
 }

@@ -440,6 +440,23 @@ def _cards_problem(value) -> str | None:
     return None
 
 
+def _photos_problem(value, spec: dict) -> str | None:
+    """What a subject's news stands under without a photograph of its own:
+    by subject, titles of English Wikipedia's articles, tried in order."""
+    if not isinstance(value, dict):
+        return 'is lists of Wikipedia titles by subject, like {"nature": ["Snow", "Glacier"]}'
+    for topic, titles in value.items():
+        if topic not in spec["default"]:
+            return f"{topic!r} is not a subject ({_listed(spec['default'])})"
+        if not isinstance(titles, list) or not 1 <= len(titles) <= 8:
+            return f"{topic} is a list of one to eight titles"
+        if any(not isinstance(t, str) or not t.strip() or len(t) > 120 for t in titles):
+            return f"{topic}: a title is the name of an English Wikipedia article"
+        if len(set(titles)) != len(titles):
+            return f"{topic} names one twice"
+    return None
+
+
 def check_tunables(tunables, known: dict) -> list[str]:
     if tunables is None:
         return []
@@ -472,6 +489,10 @@ def check_tunables(tunables, known: dict) -> list[str]:
                 problems.append(f"{where}: {said}")
         elif kind == "cards":
             said = _cards_problem(value)
+            if said:
+                problems.append(f"{where}: {said}")
+        elif kind == "photos":
+            said = _photos_problem(value, spec)
             if said:
                 problems.append(f"{where}: {said}")
         else:

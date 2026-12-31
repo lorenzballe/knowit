@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "c3c07f03fcd7b5fe",
+ "hash": "f5b0dc49b0c94963",
  "app": {
   "gate": null,
   "flags": {
@@ -46,6 +46,7 @@ const String kEmbeddedRemote = r'''
    "consent.offerDay": 2,
    "crowd.minAnswers": 30,
    "crowd.dailyMin": 5,
+   "news.pictureLift": 140,
    "done.tallMost": 125,
    "done.flipLift": 10,
    "done.fillMost": 100,

@@ -192,4 +192,39 @@ void main() {
       expect(_set(tester).width, 220);
     });
   });
+
+  testWidgets(
+    'a headline kept to its lines is broken evenly while it is whole, '
+    'and keeps the width where it must be cut',
+    (tester) async {
+      Future<Size> set(String text) async {
+        await tester.pumpWidget(
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: SizedBox(
+                width: 220,
+                child: FitText(
+                  text,
+                  style: _style,
+                  minSize: 8,
+                  ellipsis: true,
+                  balanced: true,
+                ),
+              ),
+            ),
+          ),
+        );
+        return _set(tester);
+      }
+
+      final Size even = await set('aaaa bbbb cccc dddd eeee');
+      expect(even.height, 20);
+      expect(even.width, lessThanOrEqualTo(150));
+      final Size cut = await set(List.filled(20, 'aaaa').join(' '));
+      expect(cut.height, 16, reason: 'two lines of the smallest type');
+      expect(cut.width, greaterThan(200));
+    },
+  );
 }

@@ -35,6 +35,7 @@ import {
   VOICE_TRIAL_PER_DAY,
 } from './limits.js';
 import { BEST_WEIGHT, DRAWN_WEIGHT, GOOD_WEIGHT, RULES } from './deal.js';
+import { SUBJECT_PICTURES, type SubjectPictures } from './newsPicture.js';
 import { TASTE_POWER } from './profile.js';
 import { type SayKeys, sayKeysOf } from './says.js';
 
@@ -86,6 +87,8 @@ export const TUNABLES = {
   'voice.trialPerDay': { default: VOICE_TRIAL_PER_DAY, min: 0, max: 1000 },
   /** The same on Astute+. */
   'voice.plusPerDay': { default: VOICE_PLUS_PER_DAY, min: 0, max: 2000 },
+  /** Fewer stories than this in the morning's paper, and the next hours' runs add to it, three runs a day in all (newsMorning); 1, only an empty one is tried again. */
+  'news.least': { default: 5, min: 1, max: 8 },
   /** New characters read aloud in a day, Listen and books together, for every account on one network address. */
   'audio.perAddressDayChars': { default: 30_000, min: 0, max: 10_000_000 },
   /** Gifts the server opens in a calendar month for accounts first seen on one network address. */
@@ -126,6 +129,21 @@ function whole(v: unknown): v is number {
   return typeof v === 'number' && Number.isInteger(v);
 }
 
+/** The server's own photographs by subject, with those [set] in the document
+ * in place of a subject's: a list with anything but titles is not taken. */
+function photosOf(set: unknown): SubjectPictures {
+  if (!set || typeof set !== 'object') return SUBJECT_PICTURES;
+  const good = Object.entries(set).filter(
+    ([topic, titles]) =>
+      topic in SUBJECT_PICTURES &&
+      Array.isArray(titles) &&
+      titles.length > 0 &&
+      titles.length <= 8 &&
+      titles.every((t) => typeof t === 'string' && t.trim() !== '' && t.length <= 120),
+  );
+  return { ...SUBJECT_PICTURES, ...Object.fromEntries(good) };
+}
+
 /** The knobs as one document sets them. */
 export class Knobs {
   private constructor(
@@ -139,12 +157,18 @@ export class Knobs {
      * followed here, so that raising it is one number and not two.
      */
     readonly freeParts: number,
+    /**
+     * What a story of the news without a photograph of its own is shown by,
+     * a subject at a time: titles of English Wikipedia's articles, tried in
+     * order (`news.photos`; newsPicture.ts has the server's own).
+     */
+    readonly photos: SubjectPictures,
     /** The document's own name (its hash), or null for none. */
     readonly hash: string | null,
   ) {}
 
   /** Every knob as declared here: no document at all. */
-  static readonly built = new Knobs(new Map(), new Map(), new Map(), 1, null);
+  static readonly built = new Knobs(new Map(), new Map(), new Map(), 1, SUBJECT_PICTURES, null);
 
   number(name: TunableName): number {
     return this.numbers.get(name) ?? TUNABLES[name].default;
@@ -180,7 +204,7 @@ export class Knobs {
     }
     const parts = tunables['books.freeParts'];
     const freeParts = whole(parts) && parts >= 1 && parts <= 8 ? parts : 1;
-    return new Knobs(numbers, switches, sayKeysOf(doc), freeParts, typeof d.hash === 'string' ? d.hash : null);
+    return new Knobs(numbers, switches, sayKeysOf(doc), freeParts, photosOf(tunables['news.photos']), typeof d.hash === 'string' ? d.hash : null);
   }
 }
 

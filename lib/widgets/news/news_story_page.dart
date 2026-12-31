@@ -41,6 +41,7 @@ import '../../theme.dart';
 import '../../courses/mini_dock.dart' show voiceDockRoom;
 import '../../utils/share_text.dart';
 import '../colour_panel.dart';
+import '../fit_text.dart';
 import '../press_scale.dart';
 import '../quick_return.dart';
 import '../segmented.dart';
@@ -378,8 +379,12 @@ class _StoryState extends State<_Story> {
         NewsStoryPicture(pill: pill),
         NewsEyebrow(pill: pill, size: 12, outlets: true),
         const Gap(14),
-        Text(
+        FitText(
           s.headline,
+          maxLines: 6,
+          minSize: 22,
+          balanced: true,
+          savesLine: kGivesForALine,
           style: AppText.display(
             size: 30,
             weight: FontWeight.w600,

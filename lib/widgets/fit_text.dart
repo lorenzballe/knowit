@@ -53,7 +53,8 @@ class FitText extends StatelessWidget {
 
   /// Whether, once the size is found, the lines are broken evenly
   /// ([BalancedText]): a title that wraps by one word does not leave that
-  /// word alone on the line under it. It never takes a line more.
+  /// word alone on the line under it. It never takes a line more. With
+  /// [ellipsis], where the text is whole; one that is cut keeps its width.
   final bool balanced;
 
   /// How far down the type may come, as a share of the size that fits, where
@@ -126,6 +127,7 @@ class FitText extends StatelessWidget {
         final TextScaler scaler = MediaQuery.textScalerOf(context);
         final TextDirection direction = Directionality.of(context);
         double size = base.fontSize ?? 14;
+        bool whole = false;
         while (size > minSize) {
           final painter = TextPainter(
             text: TextSpan(
@@ -148,7 +150,10 @@ class FitText extends StatelessWidget {
                     width,
                   ));
           painter.dispose();
-          if (fits) break;
+          if (fits) {
+            whole = true;
+            break;
+          }
           size -= 1;
         }
         if (savesLine < 1) {
@@ -174,7 +179,7 @@ class FitText extends StatelessWidget {
             break;
           }
         }
-        if (balanced && !ellipsis) {
+        if (balanced && (whole || !ellipsis)) {
           return BalancedText(
             text,
             textAlign: textAlign,

@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import { FRESH_MS, Knobs, REMOTE_URL, REMOTE_VERSION_URL, SWITCHES, TUNABLES, bundledKnobs, knobsReader } from './knobs.js';
+import { SUBJECT_PICTURES } from './newsPicture.js';
 import { BOOK_AUDIO_MONTH_CHARS, DAY_BUDGET_USD, LISTEN_CARDS_PER_DAY, LISTEN_DAY_CHARS, LISTEN_MONTH_CHARS, MONTH_BUDGET_USD } from './limits.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -18,6 +19,10 @@ const doc = (app: unknown, hash = 'h1') => ({ schema: 1, hash, app, strings: {},
 
 test('every knob the server reads is the one the checker holds documents to: the same names, values and ranges', () => {
   const list = listed();
+  // The photographs of the news by subject are the one list among numbers.
+  const { 'news.photos': photos, ...numbers } = list.tunables;
+  assert.deepEqual(photos, { type: 'photos', default: SUBJECT_PICTURES });
+  list.tunables = numbers;
   assert.deepEqual(Object.keys(TUNABLES).sort(), Object.keys(list.tunables).sort());
   for (const [name, spec] of Object.entries(TUNABLES)) {
     assert.deepEqual({ type: 'count', ...spec }, list.tunables[name], name);
@@ -60,6 +65,16 @@ test('a document sets a number in its range as a whole number, and anything else
   // Past the top of its range it is not taken either.
   assert.equal(Knobs.of(doc({ tunables: { 'ai.dayCents': 100_001 } })).number('ai.dayCents'), 100);
   assert.equal(Knobs.of(doc({ tunables: { 'ai.dayCents': 100_000 } })).number('ai.dayCents'), 100_000);
+});
+
+test("a document names the photographs a subject's news stands under, one subject at a time", () => {
+  assert.equal(Knobs.built.photos, SUBJECT_PICTURES);
+  const set = Knobs.of(doc({ tunables: { 'news.photos': { nature: ['Snow', 'Iceberg'], sport: [], art: ['Louvre', 3], gossip: ['Crown'] } } })).photos;
+  assert.deepEqual(set.nature, ['Snow', 'Iceberg']);
+  assert.deepEqual(set.sport, SUBJECT_PICTURES.sport, 'an empty list is no list');
+  assert.deepEqual(set.art, SUBJECT_PICTURES.art, 'nor is one with anything but titles');
+  assert.ok(!('gossip' in set));
+  assert.deepEqual(Knobs.of(doc({ tunables: { 'news.photos': 'Snow' } })).photos, SUBJECT_PICTURES);
 });
 
 test("the parts of a book everybody hears are the app's own number of those everybody reads", () => {
