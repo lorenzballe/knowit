@@ -24,6 +24,6 @@ for i,x in enumerate(d):
 print('still for more than 1.5 s from:',fr or 'nowhere')
 a=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',F,'-f','f32le','-ac','1','-ar','48000','-'],capture_output=True).stdout,np.float32)
 e=np.sqrt(np.convolve(a**2,np.ones(480)/480,'same'))[::480]
-for t in(1.,3.5,15,24.5,28.02,31,31.5,32,33,35,39,45.5,46.86,49,49.5,51,55,61,61.5,62.5,63,69):
+for t in(1.,3.5,15,24.5,31,33,35.02,37,39,39.98,41,42.5,43,44,45,45.5,46,47.5,48.86,51,51.5,53,57,62,63,65,65.5,66.5,67,73):
     w=e[int((t-.12)*100):int((t+.14)*100)];g=np.diff(w);print(t,'strongest rise at',round(t-.12+np.argmax(g)*.01,2),end=' | ')
 print()

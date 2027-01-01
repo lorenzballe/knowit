@@ -1,6 +1,6 @@
 gsap.registerPlugin(CustomEase,DrawSVGPlugin,MotionPathPlugin);
 CustomEase.create('snap','M0,0 C0.16,1 0.3,1 1,1');CustomEase.create('glide','M0,0 C0.2,0 0,1 1,1');
-const DUR=74,film=document.getElementById('film'),tl=gsap.timeline({paused:true});
+const DUR=78,film=document.getElementById('film'),tl=gsap.timeline({paused:true});
 const SUB=[['economics','Economics','#FFE600',1],['sport','Sport','#A6FF00',1],['nature','Nature','#00D451',1],['science','Science','#00E5A0',1],['maths','Maths','#0E9A70',0],['language','Language','#00D9D9',1],['technology','Technology','#00A6FF',1],['space','Space','#2B5CFF',0],['philosophy','Philosophy','#4C6FFF',0],['cinema','Cinema','#6E3AFF',0],['psychology','Psychology','#9B5CFF',0],['music','Music','#C13AFF',0],['weird_facts','Weird facts','#E040FB',0],['art','Art','#FF00A8',0],['pop_culture','Pop culture','#FF3D7F',0],['human_body','Human body','#FF2D5F',0],['medicine','Medicine','#FF3B30',0],['food','Food','#FF7A1A',1],['history','History','#FFB000',1],['life','Life','#FFC49B',1]];
 const INK='#10100c',CREAM='#F2F1EC';
 const icon=(name,size,col,sw=1.9,css='')=>`<svg class="ic" viewBox="0 0 24 24" width="${size}" height="${size}" style="${css}"><path d="${ICONS[name]}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -331,18 +331,18 @@ const ROWS=[{"n": "paths", "y": 542.0, "h": 236.0, "W": 8452.0, "t": [[20, 300],
 /* ═══ "Scroll this instead": the whole of Explore in one phone. then its rows come out of the glass on both sides, one on every beat ═══
    the numbers here are the film's own seconds */
 // the middle of the glass, its top, pixels a point: it stands in the middle, comes a little nearer, and at the end opens over everything
-const PHS=t=>{const s=Math.exp(lerp(Math.log(.9756*(1+.06*E.sine(part(t,29,33.8)))),Math.log(6.2),E.io(part(t,34.93,35.62))))*lerp(.90,1,E.out(part(t,27.5,28.5)))*PUSH(t);return[960,540-478*s,s]};
+const PHS=t=>{const s=Math.exp(lerp(Math.log(.9756*(1+.06*E.sine(part(t,29,35.8)))),Math.log(6.2),E.io(part(t,36.93,37.62))))*lerp(.90,1,E.out(part(t,27.5,28.5)))*PUSH(t);return[960,540-478*s,s]};
 // it gives a small push for every row that comes out
 const PUSH=t=>[31,31.5,32].reduce((v,a)=>v+.018*Math.sin(Math.PI*E.out(part(t,a,a+.34))),1);
 // how far a page has been scrolled, in its own points. fifty of them are under the hour at the start
 const via=k=>t=>{let p=-50;for(const[a,d,v,e]of k)p=lerp(p,v,e(part(t,a,a+d)));return p};
-const EXP0=via([[29,.95,455,E.glide],[33,.95,1490,E.glide]]),EXPL=t=>{const u=cl(t-34,0,.9);return EXP0(t)+836*(u-.25*(1-Math.exp(-4*u)))};
+const EXP0=via([[29,.95,455,E.glide],[33,.95,1490,E.glide],[34.55,.95,2262,E.glide]]),EXPL=t=>{const u=cl(t-36,0,.9);return EXP0(t)+836*(u-.25*(1-Math.exp(-4*u)))};
 // ── one finger, for every tap
 window.FINGER=(s,A,B,TAPS,tk=tick)=>{const f=el(s,'','position:absolute;left:-62px;top:-62px;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.36);box-shadow:0 0 0 4px rgba(255,255,255,.95),0 10px 40px rgba(0,0,0,.45)');
  tk(A,B,t=>{const q=TAPS.findLast(a=>t>=a[2]);if(!q||t>q[5]+.18){show(f,0);return}const e=E.io(part(t,q[2],q[3])),a=q[0](t),b=q[1](t),l=q[6];
   tr(f,`translate(${lerp(a[0],b[0],e)}px,${lerp(a[1],b[1],e)}px) scale(${1-.26*Math.sin(Math.PI*part(t,q[4]-.09,q[4]+.13))})`);show(f,(l?1:part(t,q[2],q[2]+.15))*(1-part(t,q[5],q[5]+.18)))})};
 ((tick,scene,inn,out,tl,clip,small)=>{
-const s=scene(27.5,35.8,'none'),out_=el(s,'','position:absolute;left:960px;top:540px;width:0;height:0;isolation:isolate'),D=device(s);D.ov.style.zIndex=2;
+const s=scene(27.5,37.8,'none'),out_=el(s,'','position:absolute;left:960px;top:540px;width:0;height:0;isolation:isolate'),D=device(s);D.ov.style.zIndex=2;
 el(D.o,'','inset:0;border-radius:76px;box-shadow:0 0 130px 34px rgba(0,0,0,.85)');D.o.prepend(D.o.lastChild);
 const X=el(D.sn,'<img src="a/pg/explore_E.jpg" style="position:absolute;left:0;top:0;width:440px;height:3800px">','position:absolute;left:0;top:0;width:440px;height:3800px');
 // each row: how far it has slid, and how much of it is out of the phone (0 to 1)
@@ -353,17 +353,17 @@ for(const R of ROWS){const[slide,free]=MOVE[R.n],url=`a/pg/row_${R.n}.jpg`,x0=R.
   hole=el(X,'',`position:absolute;left:0;top:${R.y}px;width:440px;height:${R.h}px;overflow:hidden;background:#000`),
   run=el(hole,[-1,0,1].map(q=>`<i style="position:absolute;left:${x0+q*R.p}px;top:0;width:${R.p}px;height:${R.h}px;background:url(${url}) -${x0}px 0/${R.W}px ${R.h}px no-repeat"></i>`).join(''),'position:absolute;left:0;top:0;width:0;height:0'),
   pool=new Map(),tile=m=>{if(pool.has(m))return pool.get(m);const i=((m%n)+n)%n,[x,w]=R.t[i],d=el(out_,'',`position:absolute;left:${-w/2}px;top:${-R.h/2}px;width:${w}px;height:${R.h}px;border-radius:${R.r}px;background:url(${url}) -${x}px 0/${R.W}px ${R.h}px no-repeat;backface-visibility:hidden`);d._c=Math.floor(m/n)*R.p+x+w/2;d._w=w;pool.set(m,d);return d};
- tick(27.5,35.8,t=>{const o=slide(t),e=free(t),[,top,k]=PHS(t),y=(R.y+R.h/2-EXPL(t))*k+top-540,shut=((o%R.p)+R.p)%R.p;tr(run,`translateX(${-shut}px)`);run.firstChild.style.display=Math.abs(o)<.5?'none':'';   // at rest a row starts with its first tile, as in the app
+ tick(27.5,37.8,t=>{const o=slide(t),e=free(t),[,top,k]=PHS(t),y=(R.y+R.h/2-EXPL(t))*k+top-540,shut=((o%R.p)+R.p)%R.p;tr(run,`translateX(${-shut}px)`);run.firstChild.style.display=Math.abs(o)<.5?'none':'';   // at rest a row starts with its first tile, as in the app
  
-  const far=e>0&&t<34.9&&Math.abs(y)<540+R.h*k,m0=Math.floor((o-1150)/R.p*n)-1,m1=m0+Math.ceil(2700/R.p*n)+2;for(const[m,d]of pool)if(!far||m<m0||m>m1)d.style.display='none';if(!far)return;
+  const far=e>0&&t<36.9&&Math.abs(y)<540+R.h*k,m0=Math.floor((o-1150)/R.p*n)-1,m1=m0+Math.ceil(2700/R.p*n)+2;for(const[m,d]of pool)if(!far||m<m0||m>m1)d.style.display='none';if(!far)return;
   for(let m=m0;m<=m1;m++){const d=tile(m),u=d._c-o-220,g=Math.sign(u),v0=Math.abs(u),v=Math.min(v0,HID)+Math.max(0,v0-HID)*e;if(v>1150){d.style.display='none';continue}
    const a=Math.max(0,v-FLAT)*TURN,x=g*(Math.min(v,FLAT)+Math.sin(a)/TURN),z=(1-Math.cos(a))/TURN;if(a>1.25){d.style.display='none';continue}
    d.style.display='block';d.style.zIndex=2000-Math.round(v0);tr(d,`perspective(${DEEP}px) translate3d(${x*k}px,${y}px,${z*k}px) rotateY(${-g*a}rad) scale(${k})`)}})}
 el(D.sn,'','position:absolute;left:0;top:0;width:440px;height:74px;background:linear-gradient(180deg,rgba(0,0,0,.94) 46%,rgba(0,0,0,0))');
 const tabs=el(D.sn,'<div style="position:absolute;left:0;bottom:0;width:440px;height:128px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.92) 62%)"></div><img src="a/pg/tabs.png" style="position:absolute;left:18px;bottom:16px;width:404px">','position:absolute;left:0;bottom:0;width:440px;height:128px');
-tick(27.5,35.8,t=>{const p=PHS(t),lit=part(t,27.54,27.76);D.at(...p);tr(X,`translateY(${-EXPL(t)}px)`);tr(tabs,`translateY(${150*E.io(part(t,29.05,29.55))}px)`);
+tick(27.5,37.8,t=>{const p=PHS(t),lit=part(t,27.54,27.76);D.at(...p);tr(X,`translateY(${-EXPL(t)}px)`);tr(tabs,`translateY(${150*E.io(part(t,29.05,29.55))}px)`);
  // the pages in depth come up in the glass while it runs, and then the glass opens over everything
- const q=GL.cv.style,on=t>33.99&&t<35.75;q.zIndex=on?1:'';q.opacity=on?part(t,34.08,34.24):1;q.clipPath=on?`inset(${p[1]}px ${960-220*p[2]}px ${1080-p[1]-956*p[2]}px ${960-220*p[2]}px round ${62*p[2]}px)`:'none';show(D.sn,t<34.3?1:0);show(D.ov,lit*(1-part(t,34.93,35.05)));show(D.o,lit*(1-part(t,35.35,35.62)))});
+ const q=GL.cv.style,on=t>35.99&&t<37.75;q.zIndex=on?1:'';q.opacity=on?part(t,36.08,36.24):1;q.clipPath=on?`inset(${p[1]}px ${960-220*p[2]}px ${1080-p[1]-956*p[2]}px ${960-220*p[2]}px round ${62*p[2]}px)`:'none';show(D.sn,t<36.3?1:0);show(D.ov,lit*(1-part(t,36.93,37.05)));show(D.o,lit*(1-part(t,37.35,37.62)))});
 const l=H(s,'Scroll this',0,470,112,'left:auto;right:1258px'),r=H(s,'instead.',1258,470,112);inn(l,27.96,{s:.09});inn(r,28.46,{s:.09});tl.to([l,r],{opacity:0,duration:.18},30.76);
 })(...moved(6));
 
@@ -450,14 +450,14 @@ void main(){vec3 N=normalize(vN);bool fr=dot(N,eyeR-vP)>0.;vec2 u=vU;if(!fr)u.x=
   STEPS.forEach(([k,i,t,s],n)=>{SG[n]=[row(t,s,'#6f6e6a','#4c4b48'),row(t,s,'#f7f5ee','#a3a19a')];DC[n]=[N[i],ok]})}
  // ── the lens: it falls, runs at two steps a second, and stops in front of the last book
  const ZB=ZL-2.6,ZH=ZB-6.9,lg=(...k)=>{const f=smooth(...k.map(([a,b])=>[a,Math.log(b)]));return t=>Math.exp(f(t))},z1=Z0+4.6;
- const hgt=lg([64.95,F/(440*PHS(34.5)[2])],[65.45,5.2],[66.05,11.6],[66.6,16.6],[67.0,15.2],[67.45,8.4],[67.95,3.4],[68.45,2.05],[69.2,1.62],[70.2,1.46],[73.6,1.46],[75.4,1.5]),
+ const hgt=lg([64.95,F/(440*PHS(36.5)[2])],[65.45,5.2],[66.05,11.6],[66.6,16.6],[67.0,15.2],[67.45,8.4],[67.95,3.4],[68.45,2.05],[69.2,1.62],[70.2,1.46],[73.6,1.46],[75.4,1.5]),
   pit=smooth([65,-90],[65.6,-88],[66.3,-80],[66.85,-70],[67.3,-52],[67.75,-25],[68.15,-10],[68.7,-5.2],[69.6,-4.2],[73.6,-4.2],[75.4,-.6],[76.7,.2],[77.5,5.0],[79,5.2]),
   rol=smooth([65,0],[65.5,-3.2],[66.3,-6.5],[66.9,-5],[67.5,3],[68.1,2.2],[68.9,0],[69.8,-2.6],[70.6,0],[71.6,3.0],[72.7,.4],[73.6,0]),
   bnd=smooth([68.4,0],[69.6,.015],[70.6,0],[71.6,-.018],[72.8,-.003],[73.7,0]),
   xx=smooth([66.6,0],[67.6,.3],[68.7,1.25],[73.4,1.42],[74.6,.35],[75.4,0]),
   fz=smooth([65.2,0],[66.4,.2],[67.1,-.35],[67.7,-1.9],[68.3,-3.7],[69,z1],[70,z1-4],[71,z1-8],[72,z1-12],[73,z1-16],[73.8,z1-19.2],[74.5,ZH+11.0],[75.2,ZH+8.3],[75.9,ZH+7.0],[76.9,ZH+6.65],[77.6,ZH+6.75],[79,ZH+6.45]);
  // where the pages are, in points of the app: the middle one by the finger, the others by themselves
- const scroll=t=>EXPL(t-30),slide=t=>{const u=Math.max(0,t-64.9);return 1.9*u+1.05*u**2.2};
+ const scroll=t=>EXPL(t-28),slide=t=>{const u=Math.max(0,t-64.9);return 1.9*u+1.05*u**2.2};
  // a big flat thing standing up: it hits the upright, passes it by a hair, and settles
  const stand=(u,q)=>u<q?1.018*Math.pow(u/q,1.7):1+.018*Math.cos((u-q)/(1-q)*Math.PI*3)*Math.pow(1-(u-q)/(1-q),2);
  // ── the book that opens
@@ -473,7 +473,7 @@ void main(){vec3 N=normalize(vN);bool fr=dot(N,eyeR-vP)>0.;vec2 u=vU;if(!fr)u.x=
    const plank=side=>{const u=use(PLANK,0);g.uniform1f(u.side,side);g.uniform1f(u.solo,t<65.3?1:0);g.uniform4fv(u.tw,tw);g.uniform2f(u.zz,eye[2]+(t<67.6?y*.75+3:3),eye[2]-60);g.uniform1f(u.fogk,fogk);
     if(side){g.uniform4fv(u.L,La);g.uniform1f(u.done,done)}else{const r=new Float32Array(33),sl=slide(t);for(let i=0;i<33;i++){const q=i-16;r[i]=q===0?478/440+scroll(t)/PT+sl*.9:(q*3.7+40)%11+(q%2?-1:1)*sl*(1+.16*Math.sin(q*2.3))+(q%2?14:0)}g.uniform1fv(u.run,r);tex(PLANK,'all',1,g.TEXTURE_2D,ALL);tex(PLANK,'pg',0,g.TEXTURE_2D_ARRAY,PG.t)}
     g.bindVertexArray(strip.v);g.drawArraysInstanced(g.TRIANGLE_STRIP,0,strip.n,33)};
-   const still=1-E.in(part(t,73.5,74.0));const dots=mr=>still>0&&soft(0,()=>{const u=use(DOTS,mr);g.uniform4fv(u.tw,tw);g.uniform4fv(u.L,La);g.uniform4f(u.st,Z0+2*D,D,.115*still,.16);g.uniform1f(u.fogk,fogk*.8);g.uniform1f(u.clr,pick);g.bindVertexArray(quad.v);g.drawArraysInstanced(g.TRIANGLE_STRIP,0,4,33*NS)});
+   const still=0;const dots=mr=>still>0&&soft(0,()=>{const u=use(DOTS,mr);g.uniform4fv(u.tw,tw);g.uniform4fv(u.L,La);g.uniform4f(u.st,Z0+2*D,D,.115*still,.16);g.uniform1f(u.fogk,fogk*.8);g.uniform1f(u.clr,pick);g.bindVertexArray(quad.v);g.drawArraysInstanced(g.TRIANGLE_STRIP,0,4,33*NS)});
    const signs=mr=>soft(0,()=>{const u=use(SIGN,mr);g.bindVertexArray(quad.v);const one=(x,yy,z,ax,ay,w,h,S,mm,dim,al)=>{g.uniform1f(u.al,al);g.uniform4f(u.b,x,yy,z,0);g.uniform4f(u.c,ax,ay,w,h);g.uniform1f(u.m,mm);g.uniform1f(u.dim,dim);tex(SIGN,'B',1,g.TEXTURE_2D,S[1].t);tex(SIGN,'A',0,g.TEXTURE_2D,S[0].t);g.drawArrays(g.TRIANGLE_STRIP,0,4)};
     for(let n=STEPS.length-1;n>=0;n--){const z=zS(n),dz=eye[2]-z,a=TK(n),b=TW+.7+(ZT-z)/WV*.8,pop=E.back(part(t,b,b+.5));if(dz<1.56||pop<=.01)continue;const w=part(t,a-.03,a+.10),j=Math.max(0,1-Math.abs(t-a-.11)/.16),f=t<a-.03?0:Math.exp(-Math.max(0,t-a)*7),q=Math.exp(-Math.max(0,dz-4.4)*.16),nr=cl((dz-1.55)/1.3);
      one(0,.245,z,.5,.5,.44*pop*(1+.26*j),.44*pop*(1+.26*j),DC[n],w,q*(1+1.1*f),nr);one(.36,.02,z,0,0,1500/333*pop,176/333*pop,SG[n],w,q*(1+.6*f),cl((dz-2.6)/.8)*cl((7.4-dz)/2.2))}});
@@ -493,17 +493,77 @@ void main(){vec3 N=normalize(vN);bool fr=dot(N,eyeR-vP)>0.;vec2 u=vU;if(!fr)u.x=
    if(bn){g.bindBuffer(g.ARRAY_BUFFER,boxM.ib);g.bufferSubData(g.ARRAY_BUFFER,0,inst,0,bn*16)}
    const books=mr=>{if(!bn)return;const u=use(BOX,mr);g.uniform3fv(u.SC,SC);tex(BOX,'spi',1,g.TEXTURE_2D_ARRAY,SPI.t);tex(BOX,'cov',0,g.TEXTURE_2D_ARRAY,COV.t);g.bindVertexArray(boxM.v);g.drawElementsInstanced(g.TRIANGLES,boxM.n,g.UNSIGNED_SHORT,0,bn);
     if(!leaves.length)return;const l=use(LEAF,mr);tex(LEAF,'tx',0,g.TEXTURE_2D_ARRAY,PAP.t);g.bindVertexArray(leafM.v);for(const[x,z,yw,a,k,off,l1,l2,in2]of leaves){g.uniform4f(l.h,x,.05,z,yw);g.uniform4f(l.l,a,k,off,0);g.uniform4f(l.w,BW-.06,BH-.10,in2,0);g.uniform4f(l.f,l1,l2,1,0);g.drawArrays(g.TRIANGLE_STRIP,0,leafM.n)}};
-   if(t<69.2)plank(0);if(t<TW)return;const all=t>67.2&&t<76;
-   if(m){books(1);dots(1);if(all)signs(1)}soft(1,()=>{plank(1);rings()});books(0);dots(0);if(all)signs(0)}}})();
+   if(t<69.2)plank(0);if(t<TW)return;const all=false;
+   if(m){books(1);dots(1);if(all)signs(1)}books(0);dots(0);if(all)signs(0)}}})();
+/* ═══ one road. it builds itself, hill after hill, up to its sun; then the world around it changes and the road stays: the hour
+   that comes back, the thing to aim at, the piece that was missing. the last stretch is made of books ═══
+   the numbers here are the film's own seconds. roads.cjs takes the app's own pictures of the paths apart (a/rd) */
+const RD=(()=>{const I={},KL=1.1,KS=1.4,FAR=['skill.focus','life','music','cinema','skill.culture','sport'],HY=[482,548,628,722,832,960],HC=[];
+ const pic=u=>new Promise((r,x)=>{const i=new Image();i.onload=()=>i.decode().then(()=>r(i),x);i.onerror=()=>x(Error(u));i.src='a/rd/'+u});
+ const sheet=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));return c};
+ // the line of a hill that stands at y
+ const wave=(y,k)=>{const a=(y-400)*.085,p=new Path2D();p.moveTo(-10,1300);for(let i=0;i<=96;i++){const u=i/96*1920,d=(u-960)/960;p.lineTo(u,y+a*(Math.sin(d*3.1+k*2.1)*.9+Math.sin(d*6.3+k*1.3)*.35)-a*(Math.sin(k*2.1)*.9+Math.sin(k*1.3)*.35)+d*d*a*.6)}p.lineTo(1930,1300);p.closePath();return p};
+ // whatever f draws, on a hill: it throws a shade on what is behind it, and its edge is lit
+ const hill=(g,y,k,f)=>{const p=wave(y,k),q=Math.max(.5,y/700);g.save();g.shadowColor='rgba(0,0,0,.75)';g.shadowBlur=34*q;g.shadowOffsetY=-10*q;g.fillStyle='#000';g.fill(p);g.restore();
+  g.save();g.clip(p);f();const l=g.createLinearGradient(0,y-20,0,y+150);l.addColorStop(0,'rgba(255,244,220,.20)');l.addColorStop(.35,'rgba(255,244,220,.05)');l.addColorStop(1,'rgba(0,0,0,.0)');g.fillStyle=l;g.fillRect(0,0,1920,1080);g.restore();
+  g.save();g.lineWidth=2.4*q;const e=g.createLinearGradient(0,0,1920,0);e.addColorStop(.1,'rgba(255,246,225,0)');e.addColorStop(.5,'rgba(255,246,225,.6)');e.addColorStop(.9,'rgba(255,246,225,0)');g.strokeStyle=e;g.stroke(p);g.restore()};
+ // the same for a ground that arrives: it is cut apart, because above its own hills one must go on seeing the sky
+ let O=null;const roll=(g,y,k,f)=>{O??=sheet(1920,1080,()=>{}).getContext('2d');const p=wave(y,k),q=Math.max(.5,y/700);O.setTransform(1,0,0,1,0,0);O.globalCompositeOperation='source-over';O.clearRect(0,0,1920,1080);f(O);O.globalCompositeOperation='destination-in';O.fillStyle='#000';O.fill(p);O.globalCompositeOperation='source-atop';
+  const e=O.createLinearGradient(0,0,1920,0);e.addColorStop(.1,'rgba(255,246,225,0)');e.addColorStop(.5,'rgba(255,246,225,.6)');e.addColorStop(.9,'rgba(255,246,225,0)');O.strokeStyle=e;O.lineWidth=5*q;O.stroke(p);g.save();g.shadowColor='rgba(0,0,0,.75)';g.shadowBlur=34*q;g.shadowOffsetY=-10*q;g.drawImage(O.canvas,0,0);g.restore()};
+ // the frames of the running road: the second of the first one, and how many there are
+ const RUN={life:[40.6,64],focus:[42.1,64],critical:[43.6,70]},got=new Map(),road=(w,t)=>{const[a,n]=RUN[w],u=`${w}/r${String(Math.round(cl((t-a)*30,0,n-1))).padStart(3,'0')}.webp`;if(!got.has(u)){got.set(u,pic(u));if(got.size>40)got.delete(got.keys().next().value)}return got.get(u)};
+ const SV={life:460,focus:446,critical:468};
+ return{async load(){await Promise.all([...['life','focus','critical'].flatMap(w=>['sky.jpg','land.webp','sun.webp'].map(f=>[w,f])),['culture','land.webp'],['culture','road.webp'],['culture','near.webp'],['focus','arrow.webp'],['critical','piece.webp'],...FAR.map(i=>['hero',i+'.jpg'])].map(async([w,f])=>{(I[w]??={})[f.replace(/\.\w+$/,'')]=await pic(w+'/'+f)}));
+   FAR.forEach((n,k)=>HC[k]=sheet(1920,1080,g=>hill(g,HY[k],k+1,()=>{const im=I.hero[n];g.drawImage(im,(1920-im.naturalWidth)/2,0);const l=g.createLinearGradient(0,HY[k]-20,0,HY[k]+150);l.addColorStop(0,'rgba(0,0,0,0)');l.addColorStop(1,'rgba(0,0,0,.34)');g.fillStyle=l;g.fillRect(0,0,1920,1080)})));
+   const vig=(f)=>sheet(960,540,g=>{g.scale(.5,.5);f(g);g.fillRect(0,0,1920,1080)});
+   I.v0=vig(g=>{const v=g.createRadialGradient(960,470,160,960,470,1060);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(.42,'rgba(0,0,0,.18)');v.addColorStop(.75,'rgba(0,0,0,.72)');v.addColorStop(1,'#000');g.fillStyle=v});
+   I.v1=vig(g=>{g.save();g.translate(960,454);g.scale(1,929/1152);const v=g.createRadialGradient(0,0,0,0,0,1152);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(.16,'rgba(0,0,0,0)');v.addColorStop(.58,'rgba(0,0,0,.50)');v.addColorStop(.98,'#000');g.fillStyle=v;g.fillRect(-960,-700,1920,1700);g.restore();g.fillStyle='rgba(0,0,0,0)'})},
+  I,HC,HY,roll,road,SV,KL,KS}})();
+((tick,scene,inn,out,tl,clip,small)=>{
+const A=38.8,Z=46.35,s=scene(A,Z,'none'),cv=el(s,'<canvas width="1920" height="1080" style="display:block"></canvas>','position:absolute;inset:0').firstChild,g=cv.getContext('2d'),{I,HC,HY,roll,road,SV,KL,KS}=RD;
+const LAND=['life','focus','critical'],AT=[41,42.5,44],BOOK=45.5;                                    // the beat on which each world is there
+// the lens: u,v of the picture stand at x,y; s pixels a unit. it goes on along the road, and at the end dives on to it
+const cs=smooth([39,.83],[40.55,.855],[41.12,1.07],[42.3,1.10],[42.62,1.13],[43.85,1.16],[44.15,1.19],[45.4,1.23]),cy=smooth([39,431],[40.55,431],[41.12,415],[45.4,418]);
+const kick=t=>AT.reduce((v,a)=>v+(t>a?.022*Math.exp(-7*(t-a)):0),0);
+const cam=t=>{const e=E.io(part(t,BOOK,46.2)),q=e*e*.35+e*.65;return{u:lerp(400,412,q),v:lerp(520,1090,q),x:960,y:lerp(cy(t),600,q),s:cs(t)*(1+kick(t))*Math.pow(2.55,e)}};
+const put=(im,c,x0,y0,k,G=g)=>G.drawImage(im,c.x+(x0-c.u)*c.s,c.y+(y0-c.v)*c.s,im.naturalWidth/k*c.s,im.naturalHeight/k*c.s);
+// the hour that went by on the phone goes back: one minute to ten, and then nine again
+const MIN=t=>lerp(59,0,E.io(part(t,41.2,42.2))),HIT=43,CLICK=45;
+const sun=(w,c,t,fx,dy=0)=>{const V=SV[w],hit={life:0,focus:HIT,critical:CLICK}[w],b=hit&&t>hit?1+.055*Math.exp(-9*(t-hit))*Math.cos(26*(t-hit)):1;g.save();g.translate(c.x+(400-c.u)*c.s,c.y+(V-c.v)*c.s+dy);const z={life:1,focus:.92,critical:.96}[w];g.scale(c.s*fx*b*z,c.s*b*z);const sp=(im,x0,y0)=>g.drawImage(im,x0-400,y0-V,im.naturalWidth/KS,im.naturalHeight/KS);
+ sp(I[w].sun,180,230);
+ if(w==='life'){const m=MIN(t),hand=(a,l,wd)=>{g.beginPath();g.moveTo(0,0);g.lineTo(Math.sin(a)*l,-Math.cos(a)*l);g.lineWidth=wd;g.lineCap='round';g.strokeStyle='#3A1018';g.stroke()};hand((9+m/60)/12*2*Math.PI,70,12);hand(m/60*2*Math.PI,106,8);g.fillStyle='#FF5B3A';g.beginPath();g.arc(0,0,13,0,7);g.fill()}
+ if(w==='focus'&&t>HIT-.22){const d=1150*(1-part(t,HIT-.22,HIT)),q=t>HIT?.085*Math.exp(-7*(t-HIT))*Math.sin(44*(t-HIT)):0,a=-38*Math.PI/180;g.translate(Math.cos(a)*d,Math.sin(a)*d);g.rotate(q);sp(I.focus.arrow,360,230)}
+ if(w==='critical'){const e=E.in(part(t,CLICK-.34,CLICK)),f=1-e,bob=7*Math.sin(t*3.1)*f;g.save();g.translate(lerp(196,41.6,e),lerp(-128,-41.6,e)+bob);g.rotate((24+3*Math.sin(t*2.3))*f*Math.PI/180);g.translate(-41.6,41.6);sp(I.critical.piece,360,350);g.restore();
+  const l=t>CLICK?Math.exp(-7*(t-CLICK)):0;if(l>.02){const r=g.createRadialGradient(41.6,-41.6,10,41.6,-41.6,250);r.addColorStop(0,`rgba(255,250,232,${.9*l})`);r.addColorStop(1,'rgba(255,250,232,0)');g.fillStyle=r;g.fillRect(-220,-300,520,520)}}
+ g.restore()};
+const sky=(w,c,al=1)=>{if(al<=0)return;g.globalAlpha=al;put(I[w].sky,c,-780,0,KL);g.globalAlpha=1};
+// the sun turns over on the beat, as a card does: on its back there is the sun of the next world
+const turn=(p,w,c,t,a,dy=0)=>{const b=E.io(part(t,a-.16,a+.20)),f=Math.cos(Math.PI*b);sun(b<.5?p:w,c,t,Math.abs(f),dy)};
+tick(A,Z,async t=>{const c=cam(t),first=t<41.3,n=first?0:t<AT[1]-.45?0:t<AT[2]-.45?1:2,use=first?['critical','life']:n?[LAND[n-1],LAND[n]]:['life'],R=Object.fromEntries(await Promise.all(use.map(async w=>[w,await road(w,t)])));
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,1920,1080);
+ const ground=(w,G=g)=>{put(I[w].land,c,-780,0,KL,G);put(R[w],c,60,500,KL,G)};
+ if(first){ // it builds itself: one hill every quarter of a beat, from the nearest to the farthest, and then the sun. then we go: the near ones run under us
+  sky('critical',c,E.sine(part(t,39.62,40.1)));sky('life',c,part(t,40.90,41.14));const r=part(t,39.66,40.16);if(r>0)turn('critical','life',c,t,41,340*(1-E.back(r)));
+  const f=part(t,39.60,39.95);if(f>0){g.save();g.translate(0,150*(1-E.back(f)));ground('critical');g.restore()}
+  for(let k=0;k<6;k++){const a=part(t,38.86+.125*(5-k),39.24+.125*(5-k));if(a<=0)continue;if(k===1&&t>40.66){const y=lerp(HY[1],300,E.io(part(t,40.66,41.08)));y<=300?ground('life'):roll(g,y,2,G=>ground('life',G));continue}if(k===0&&t>40.95)continue;
+   const v=k>1?part(t,40.62+.035*(5-k),40.96+.035*(5-k))**2.2:0;if(v>=1)continue;const z=c.s/.83*(1+1.5*v),dy=((HY[k+1]??1100)-HY[k]+70)*(1-(k===5?E.out(a):E.back(a)))+760*v;
+   g.save();g.translate(960,cy(t)+dy);g.scale(z,z);g.translate(-960,-431);g.drawImage(HC[k],0,0);g.restore()}}
+ else{const w=LAND[n],p=LAND[n-1],a=AT[n],y=n?lerp(1180,300,E.io(part(t,a-.40,a+.02))):300;
+  // the new ground has run from our feet to the horizon by the time the sky and the sun change
+  if(n){sky(p,c);sky(w,c,part(t,a-.10,a+.14));turn(p,w,c,t,a)}else{sky(w,c);sun(w,c,t,1)}
+  if(y>300)ground(p);y<=300?ground(w):y<1170&&roll(g,y,n+2,G=>ground(w,G))}
+ if(t>BOOK-.1){const y=lerp(1180,240,E.io(part(t,BOOK-.1,BOOK+.34))),f=G=>{put(I.culture.land,c,-780,0,KL,G);put(I.culture.road,c,60,500,KL,G);if(c.s>1.5)put(I.culture.near,c,60,760,2.4,G)};y<=240?f(g):roll(g,y,5,f)}
+ const v=part(t,40.7,41.1);g.globalAlpha=1-v;if(v<1)g.drawImage(I.v0,0,0,1920,1080);g.globalAlpha=v;if(v)g.drawImage(I.v1,0,0,1920,1080);g.globalAlpha=1;show(cv,1-E.sine(part(t,45.96,46.3)))});
+// what is said on its two sides. only what changes changes
+const L=(x,a,b)=>{const e=H(s,x,0,262,112,'left:auto;right:1182px');inn(e,a,{s:.07,d:.5,y:54});tl.to(e,{opacity:0,duration:.12},b)},Q=(x,a,b)=>{const e=H(s,x,1182,262,112);inn(e,a,{s:.07,d:.5,y:54});tl.to(e,{opacity:0,duration:.12},b)};
+{const a=H(s,'Pick',0,262,112,'left:auto;right:1222px'),b=H(s,'a path.',1222,262,112);inn(a,39.55,{d:.5});inn(b,39.80,{d:.5,s:.07});tl.to([a,b],{opacity:0,duration:.14},40.84)}
+L('Take back',40.98,43.84);Q('your time.',41.10,42.36);Q('your attention.',42.50,43.84);L('Make up',43.98,45.52);Q('your own mind.',44.10,45.52);
+[['Life',40.98,42.40],['Focus',42.48,43.90],['Critical thinking',43.98,45.5]].forEach(([n,a,b])=>{const e=el(s,n,'position:absolute;left:0;width:1920px;top:44px;text-align:center;font:600 42px Figtree;letter-spacing:-.01em;color:#F2F1EC');tl.fromTo(e,{y:18,opacity:0},{y:0,opacity:1,duration:.3,ease:'snap'},a);tl.to(e,{opacity:0,duration:.1},b)});
+})(...moved(6));
 
 ((tick,scene,inn,out,tl,clip,small)=>{
-/* ═══ the paths, the books, and the hour again. the numbers here are thirty seconds more than the film's ═══ */
-{const s=scene(62.86,79.3,'none'),out2=(e,a)=>tl.to(e,{opacity:0,duration:.16},a);
- // the paths
- const w1=H(s,'Pick a path.',null,150,170);inn(w1,67.62,{s:.09,d:.6});out2(w1,68.82);
- const nm=el(s,`<svg viewBox="0 0 22 22" width="46" height="46" style="position:static;overflow:visible"><path d="M16.4 9.600A6.800 6.800 0 1 1 2.800 9.600a6.800 6.800 0 0 1 13.600 0zM14.600 14.600L19.600 19.600" fill="none" stroke="${ROADS[16][1]}" stroke-width="2.100"/></svg><span>${ROADS[16][0]}</span>`,'position:absolute;left:0;width:1920px;top:96px;display:flex;justify-content:center;align-items:center;gap:18px;font:600 46px Figtree;letter-spacing:-.01em;color:#F2F1EC');
- tl.fromTo(nm,{y:26,opacity:0},{y:0,opacity:1,duration:.5,ease:'snap'},68.95);out2(nm,73.86);
- let n0=0;CHAPTERS.forEach(([c,st],k)=>{const a=69+.5*n0,z=k<2?a+.5*st.length:74.0;n0+=st.length;const e=H(s,c+'.',null,176,142);inn(e,a-.02,{s:.05,d:.45,y:50});out2(e,z-.14)});
+/* ═══ the books, and the hour again. the numbers here are twenty-eight seconds more than the film's ═══ */
+{const s=scene(73.9,79.3,'none'),out2=(e,a)=>tl.to(e,{opacity:0,duration:.16},a);
  // the books
  const w2=H(s,'Big books.',null,96,152);inn(w2,74.0,{s:.10,d:.5});out2(w2,75.26);
  const pl=[['read','#f2f1ec',1002],['listen','#1b1b1a',786]].map(([i,c,w],k)=>el(s,`<img src="a/pg/${i}.png" style="height:92px;display:block">`,`left:${k?1000:396}px;top:930px;width:${k?524:568}px;height:92px;background:${c}`,'pill'));
@@ -514,22 +574,34 @@ void main(){vec3 N=normalize(vN);bool fr=dot(N,eyeR-vP)>0.;vec2 u=vU;if(!fr)u.x=
  tick(76,79.2,t=>{const m=Math.round(15*part(t,REST.TO+.16,REST.TC+.04)),e=E.out(part(t,77.05,77.6));ck.textContent=`9:${String(4+m).padStart(2,'0')}`;show(ck,part(t,77.05,77.25)*(1-part(t,79,79.12)));tr(ck,`translateY(${(1-e)*-40}px)`)});
  }
 
-})(...moved(-24));
+})(...moved(-22));
 /* ═══ your journey: the app's own sun, a ring for every level. it comes out of the book that has just shut, and at the end takes its place on the page.
-   the numbers here are twenty-two seconds less than the film's ═══ */
+   the numbers here are twenty-four seconds less than the film's ═══ */
 const SUNF=[.1759,.0019,.0002,.0476,0,0];   // the score in the sun: size, spacing and place of its digits and of its two words, for a sun one wide
 ((tick,scene,inn,out,tl,clip,small)=>{
-const JRN=via([[34.55,.95,474,E.glide],[36.5,.95,1319,E.glide],[38.5,.95,2190,E.glide]]),OFF=40.5;
-{const s=scene(32.9,41.02,'none'),D=device(s);D.ov.style.zIndex=2;D.ov.querySelector('.tm').textContent='9:19';
- const J=el(D.sn,'<img src="a/pg/journey.jpg" style="position:absolute;left:0;top:0;width:440px;height:2940px">','position:absolute;left:0;top:0;width:440px;height:2940px'),hole=el(J,'','position:absolute;left:74px;top:113px;width:292px;height:292px;border-radius:50%;background:#000');
+const JRN=via([[34.55,.95,474,E.glide],[36.5,.95,1319,E.glide],[40.5,.95,2190,E.glide]]),OFF=42.5;
+{const s=scene(32.9,43.02,'none'),D=device(s);D.ov.style.zIndex=2;D.ov.querySelector('.tm').textContent='9:19';
+ const J=el(D.sn,'<img src="a/pg/journey.jpg" style="position:absolute;left:0;top:0;width:440px;height:2940px">','position:absolute;left:0;top:0;width:440px;height:2940px'),hole=el(J,'','position:absolute;left:74px;top:113px;width:292px;height:292px;border-radius:50%;background:#000'),well=el(J,'','position:absolute;left:60px;top:1452px;width:320px;height:308px;background:#000'),AWAY=t=>E.sine(part(t,37.42,37.72))*(1-E.sine(part(t,40.02,40.34)));
  el(D.sn,'','position:absolute;left:0;top:0;width:440px;height:74px;background:linear-gradient(180deg,rgba(0,0,0,.94) 46%,rgba(0,0,0,0))');
  // it is put to sleep, as one does with a phone: the picture goes first, then the metal
- tick(32.9,41.02,t=>{D.at(1400,84+1130*(1-E.out(part(t,33.0,33.75))),800/440);show(hole,t<33.76?1:0);tr(J,`translateY(${-JRN(t)}px)`);show(D.sn,1-part(t,OFF,OFF+.07));show(D.ov,part(t,33.42,33.7)*(1-part(t,OFF,OFF+.07)));show(D.o,1-E.sine(part(t,OFF+.12,OFF+.44)))});
+ tick(32.9,43.02,t=>{D.at(1400,84+1130*(1-E.out(part(t,33.0,33.75))),800/440);show(hole,t<33.76?1:0);tr(J,`translateY(${-JRN(t)}px)`);const on=1-AWAY(t);show(well,t>37.38&&t<40.36?1:0);show(D.sn,1-part(t,OFF,OFF+.07));show(D.ov,on*part(t,33.42,33.7)*(1-part(t,OFF,OFF+.07)));show(D.o,on*(1-E.sine(part(t,OFF+.12,OFF+.44))))});
  // the phone comes out of the dark at the foot of the picture, instead of being cut by its edge
- const f=el(s,'','position:absolute;left:0;top:1000px;width:1920px;height:80px;background:linear-gradient(180deg,rgba(0,0,0,0),#000 78%);z-index:3');tick(32.9,41.02,t=>show(f,part(t,33.0,33.5)));
+ const f=el(s,'','position:absolute;left:0;top:1000px;width:1920px;height:80px;background:linear-gradient(180deg,rgba(0,0,0,0),#000 78%);z-index:3');tick(32.9,43.02,t=>show(f,part(t,33.0,33.5)));
  // what the page holds, said beside it
  const w=(x,a,b,Z=124,y=411)=>{const e=H(s,x,130,y,Z);inn(e,a,{s:.06,d:.5});tl.to(e,{opacity:0,y:-26,duration:.2,ease:'power2.in'},b)};
- w('How far|you’ve come.',33.55,34.74);w('What|you’re training.',35.0,36.72);w('What|you know.',37.0,38.72);w('68% sure.',39.0,40.74,152,374);w('56% right.',39.5,40.74,152,540)}
+ w('How far|you’ve come.',33.55,34.74);w('What|you’re training.',35.0,36.72);w('What|you know.',37.0,40.66);w('68% sure.',41.0,42.74,152,374);w('56% right.',41.5,42.74,152,540);
+ // the app's own wheel of the twenty-one subjects comes out of the page, empties, and fills again one subject after the other
+ const cv=el(s,'<canvas width="1920" height="1080"></canvas>','position:absolute;inset:0;z-index:4').firstChild,g=cv.getContext('2d'),N=21,F0=38.0,ST=.05,
+  WH=[['Economics','#FFE600',.82,1],['Sport','#AAFF00',.31,1],['Nature','#00D84A',.74,1],['Science','#00E8A0',.45,1],['Maths','#0F9D6E',0,0],['Language','#00DEDE',.39,1],['Technology','#00A6FF',.69,1],['Space','#2B5CFF',1,0],['Philosophy','#4B6BFF',.5,0],['Cinema','#6C35FF',.53,0],['Psychology','#9B5CFF',.9,0],['Music','#BE35FF',.36,0],['Weird facts','#E43CFF',.36,0],['Art','#FF00A8',.42,0],['Pop culture','#FF3C82',.59,0],['Human body','#FF2C60',.78,0],['Medicine','#FF3530',.55,0],['Food','#FF7A1A',.47,0],['History','#FFB000',.95,1],['Life','#FFC29C',.27,1],['Thinking','#F2F1EC',.67,1]],IP=WH.map(w=>new Path2D(ICONS[w[0]]));
+ tick(37.36,40.4,t=>{g.clearRect(0,0,1920,1080);if(t<37.38||t>=40.36)return;const e=E.io(part(t,37.4,37.95))*(1-E.io(part(t,39.85,40.36))),X=lerp(1400,1294,e),Y=lerp(84+(1606-1319)*800/440,544,e),R=lerp(206.4,312,e),big=part(e,.8,1);
+  const P=(i,r)=>[X+Math.sin(i/N*2*Math.PI)*r,Y-Math.cos(i/N*2*Math.PI)*r],at=i=>F0+ST*i,val=i=>{const b=WH[i][2];return t<F0-.05?b*(1-E.io(part(t,37.42,37.80))):b*E.back(part(t,at(i)-.03,at(i)+.30))},path=f=>{g.beginPath();for(let i=0;i<N;i++){const q=P(i,f(i));i?g.lineTo(...q):g.moveTo(...q)}g.closePath()};
+  g.lineWidth=R*.0052;g.strokeStyle='#2b2b28';for(const q of[.25,.5,.75,1]){path(()=>R*q);g.stroke()}for(let i=0;i<N;i++){g.beginPath();g.moveTo(X,Y);g.lineTo(...P(i,R));g.stroke()}
+  const c=g.createConicGradient(-Math.PI/2,X,Y);WH.forEach((w,i)=>c.addColorStop(i/N,w[1]));c.addColorStop(1,WH[0][1]);path(i=>Math.max(0,val(i))*R);g.globalAlpha=.72;g.fillStyle=c;g.fill();g.globalAlpha=1;g.strokeStyle='#fff';g.lineWidth=R*.0168;g.lineJoin='round';g.stroke();
+  // the hand that goes round
+  const u=(t-F0)/ST;if(u>-.5&&u<N+3){const a=Math.min(u,N)/N*2*Math.PI,l=g.createLinearGradient(X,Y,X+Math.sin(a)*R,Y-Math.cos(a)*R),k=.9*part(u,-.5,.5)*(1-part(u,N,N+3));l.addColorStop(0,'rgba(255,255,255,0)');l.addColorStop(1,`rgba(255,255,255,${k})`);g.strokeStyle=l;g.lineWidth=5;g.beginPath();g.moveTo(X,Y);g.lineTo(X+Math.sin(a)*R*1.07,Y-Math.cos(a)*R*1.07);g.stroke()}
+  for(let i=0;i<N;i++){const[,col,,dk]=WH[i],[x,y]=P(i,val(i)*R),[a,b]=P(i,R*1.203),on=t<F0-.05?1-.66*part(t,37.5,37.8):lerp(.34,1,part(t,at(i)-.02,at(i)+.06)),pop=t<F0-.05?1:1+.30*Math.sin(Math.PI*part(t,at(i)-.02,at(i)+.24)),r=R*.108*pop;
+   g.fillStyle=col;g.beginPath();g.arc(x,y,R*.036,0,7);g.fill();g.globalAlpha=on;g.beginPath();g.arc(a,b,r,0,7);g.fill();g.save();g.translate(a,b);g.scale(r/21.6,r/21.6);g.translate(-12,-12);g.strokeStyle=dk?'#10100c':'#fff';g.lineWidth=1.9;g.lineCap='round';g.stroke(IP[i]);g.restore();
+   const nm=big*(t<F0-.05?0:part(t,at(i)-.02,at(i)+.08));if(nm>0){const sn=Math.sin(i/N*2*Math.PI),cs=Math.cos(i/N*2*Math.PI);g.globalAlpha=nm;g.fillStyle='#F2F1EC';g.font='600 30px Figtree';g.textAlign=i?sn>0?'left':'right':'center';g.textBaseline='alphabetic';g.fillText(WH[i][0],a+sn*58,b+10-cs*(54-24*Math.abs(sn)))}g.globalAlpha=1}})}
 {const s=scene(27.0,33.9,'none'),dark=el(s,'','position:absolute;inset:0;background:#000'),cv=el(s,'<canvas width="1920" height="1080"></canvas>','position:absolute;inset:0').firstChild,g=cv.getContext('2d'),SW=286*800/440,SY=84+(259+50)*800/440;
  const LV=[['Curiosity',0],['Observation',25],['Method',75],['Judgement',150],['Insight',250],['Discernment',375],['Acumen',536]],C=['#FFA62B','#FF6A3D','#F0347F','#B02BD0','#6E3AFF','#2456F5'],TL=i=>29+.5*i;
  const dk=(h,k)=>'rgb('+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*(1-k)))+')';
@@ -547,22 +619,22 @@ const JRN=via([[34.55,.95,474,E.glide],[36.5,.95,1319,E.glide],[38.5,.95,2190,E.
   g.globalAlpha=part(t,27.62,27.8);g.fillStyle='#3A0E2E';g.textAlign='center';g.textBaseline='alphabetic';g.font=`600 ${W*SUNF[0]}px Fraunces`;g.letterSpacing=W*SUNF[1]+'px';g.fillText(Math.round(sc),X+W*SUNF[2],Y+W*.0297);g.font=`600 ${W*SUNF[3]}px Figtree`;g.letterSpacing=W*SUNF[4]+'px';g.fillText('Astute score',X+W*SUNF[5],Y+W*.1014);g.globalAlpha=1});
  const a=H(s,'Your journey.',130,318,72,'color:#a9a79f');inn(a,28.3,{s:.08,d:.5});const gone=(e,t,d=.2)=>tl.to(e,{opacity:0,duration:d},t);
  LV.forEach(([n],i)=>{const e=H(s,n+'.',130,418,140);inn(e,TL(i)-.02,{d:.42,y:64});gone(e,i<6?TL(i+1)-.10:33.0,i<6?.09:.22)});gone(a,33.0,.22)}
-})(...moved(28));
+})(...moved(30));
 ((tick,scene,inn,out,tl,clip,small)=>{
 /* ═══ the picture in depth: from the moment the glass is about to open, to the last book ═══ */
-window.GLS=async(t,k,n,M,shut)=>{const on=t>=34&&t<49.5;GL.cv.style.display=on?'block':'none';if(on)return GL.frame(t,k,n,M,shut,ts=>REST.draw(ts+30))};
-/* ═══ the hour of the start, and what became of a quarter of it. the numbers here are four seconds more than the film's ═══ */
+window.GLS=async(t,k,n,M,shut)=>{const on=t>=36&&t<39.72||t>=45.9&&t<51.5;GL.cv.style.display=on?'block':'none';if(on)return GL.frame(t,k,n,M,shut,ts=>REST.draw(ts+28))};
+/* ═══ the hour of the start, and what became of a quarter of it. the numbers here are the film's own seconds ═══ */
 {const s=scene(66.98,69),w=H(s,'Fifteen minutes *went* *by.*',null,455,150,'color:#fff');inn(w,67.0,{s:.08,d:.5});tl.to(w,{opacity:0,duration:.22},68.66)}
 /* ═══ the same question as at the start, and another answer ═══ */
 {const s=scene(68.9,73.02),a=H(s,'Name one thing|you learned.',null,230,150);inn(a,69.1,{s:.08});tl.to(a,{opacity:0,y:-30,duration:.26,ease:'power2.in'},72.66);
- const say='Which subject?',at=typing(say,69.98,70.5,5);window.ONEK=at.map(x=>x-4);answer(s,say,at,69.6,72.66,68.9,73.02,tick)}
+ const say='Which subject?',at=typing(say,69.98,70.5,5);window.ONEK=at;answer(s,say,at,69.6,72.66,68.9,73.02,tick)}
 /* ═══ the letter, the name ═══ */
-{const s=scene(72.98,DUR+5),D1=DUR+5,m=el(s,'<i style="position:absolute;inset:0;border-radius:23%;background:linear-gradient(180deg,#2b2b2e,#151517 62%);box-shadow:inset 0 3px 1px -1px rgba(255,255,255,.30),inset 0 0 0 2px rgba(255,255,255,.10)"></i><img src="a/mark-a.png" style="position:absolute;left:50%;top:50%;height:64.6%;transform:translate(-50%,-50%)">','position:absolute;left:627px;top:207px;width:666px;height:666px');
+{const s=scene(72.98,DUR+1),D1=DUR+1,m=el(s,'<i style="position:absolute;inset:0;border-radius:23%;background:linear-gradient(180deg,#2b2b2e,#151517 62%);box-shadow:inset 0 3px 1px -1px rgba(255,255,255,.30),inset 0 0 0 2px rgba(255,255,255,.10)"></i><img src="a/mark-a.png" style="position:absolute;left:50%;top:50%;height:64.6%;transform:translate(-50%,-50%)">','position:absolute;left:627px;top:207px;width:666px;height:666px');
  tick(72.98,D1,t=>{const a=E.back(part(t,73.0,73.5)),e=E.io(part(t,73.62,74.32));show(m,part(t,73.0,73.12));tr(m,`translateY(${-250*e}px) scale(${lerp(.62,1,a)*lerp(.80,.45,e)})`)});
  const n=H(s,'Astute',null,475,190,'line-height:1.2');inn(n,74.0);const l=H(s,'Don’t just be sure. Be astute.',null,712,60,'color:#e6e2d8');inn(l,74.9,{s:.06});
  ['app-store','google-play'].forEach((b,i)=>{const d=el(s,`<svg width="100%" height="100%" style="position:static;display:block"><use href="#badge-${b}"/></svg>`,`position:absolute;left:${[624,978][i]}px;top:868px;width:318px;height:94px`);tl.fromTo(d,{y:50,opacity:0},{y:0,opacity:1,duration:.7,ease:'snap'},75.8+i*.12)});
- const z=el(s,'','position:absolute;inset:0;background:#000;z-index:99');tick(72.98,D1,t=>show(z,part(t,DUR+3.4,DUR+3.95)))}
-})(...moved(2));
+ const z=el(s,'','position:absolute;inset:0;background:#000;z-index:99');tick(72.98,D1,t=>show(z,part(t,DUR-.6,DUR-.05)))}
+})(...moved(6));
 
 /* ═══ grain, and the clock ═══ */
 {const c=document.createElement('canvas');c.id='grain';c.width=1200;c.height=750;const g=c.getContext('2d'),d=g.createImageData(1200,750),r=rnd(1);for(let i=0;i<d.data.length;i+=4){const v=r()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0);film.appendChild(c)}
@@ -572,4 +644,4 @@ const WARP=[[0,0],[13.5,13.5],[13.5,15.5],[17.5,21.5],[24.5,29.5],[27.5,33.5],[9
   await Promise.all(wait);await Promise.all(clips.map(async c=>{if(t<c.a||t>=c.b)return;const n=Math.round(c.map(t));if(c.last===n)return;c.g.imageSmoothingQuality='high';c.g.drawImage(await frame(c.src?c.src(t):c.id,n),0,0,c.w,c.h);c.last=n}))};
 window.ready=(async()=>{await Promise.all([document.fonts.load('600 40px Fraunces'),document.fonts.load('600 40px Figtree'),document.fonts.load('800 40px Figtree'),...[...document.images].map(i=>i.decode().catch(()=>{}))]);
  // every picture that is only a style's background or an image inside a scene is in the page already: they are decoded above
- await REST.load();window.TIMES={cat:CATK,one:ONEK}})();
+ await Promise.all([REST.load(),RD.load()]);window.TIMES={cat:CATK,one:ONEK}})();
