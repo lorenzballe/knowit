@@ -17,6 +17,7 @@ import 'package:astuto/explore/blocks/core/paths_block.dart'
     show PathMore, kPathFree;
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/models/pill.dart';
+import 'package:astuto/paths/chapter_page.dart';
 import 'package:astuto/paths/chapter_end.dart';
 import 'package:astuto/paths/path_rows.dart';
 import 'package:astuto/paths/path_steps.dart';
@@ -530,9 +531,36 @@ void main() {
     });
   });
 
+  group('the way on under the road', () {
+    testWidgets('says the chapter the road says, and opens its page, where '
+        'the steps are', (tester) async {
+      final AppState app = await readyApp();
+      await _page(tester, app, _path);
+      final PathChapter first = _path.chapters.first;
+      final String title = pathWords(first.title, 'en')!;
+      final Finder go = _key('path-go');
+      expect(find.descendant(of: go, matching: find.text(title)), findsOne);
+      expect(
+        find.descendant(
+          of: go,
+          matching: find.textContaining(
+            en.pathChapterOf(1, _path.chapters.length),
+          ),
+        ),
+        findsOne,
+      );
+      await _tap(tester, 'path-go');
+      expect(
+        tester.widget<ChapterPage>(find.byType(ChapterPage)).chapter,
+        first.id,
+      );
+    });
+  });
+
   group('a step', () {
     testWidgets('the first is free whole: read to its end, it says so and '
         'leads on to the next', (tester) async {
+      _with({'path.byChapter': false});
       final AppState app = await readyApp();
       final LearnPath path = _path;
       final CardsStep first = path.chapters.first.steps.first as CardsStep;
@@ -933,7 +961,7 @@ void main() {
     });
 
     testWidgets('your paths: three, none with another’s next step; the arrow '
-        'goes straight on, the row opens the path', (tester) async {
+        'opens the chapter the reader is in, the row the path', (tester) async {
       final AppState app = await readyApp({
         'knowit.skills': <String>['money'],
       });
@@ -958,12 +986,17 @@ void main() {
       await _tap(tester, 'your-path-${subject.id}');
       expect(host.subjects, [kTopics[subject.name]!.name]);
       await _tap(tester, 'your-path-go-${subject.id}');
-      expect(find.byType(DeckViewerScreen), findsOneWidget);
-      expect(PathReader(app).isBegun(subject), isTrue);
+      final PathReader reader = PathReader(app);
+      expect(
+        tester.widget<ChapterPage>(find.byType(ChapterPage)).chapter,
+        reader.chapterOf(subject, reader.next(subject)!).id,
+      );
+      expect(find.byType(DeckViewerScreen), findsNothing);
     });
 
     testWidgets('a step taken from there and read to its end goes back to the '
         'path, not to Explore; so does the one after it', (tester) async {
+      _with({'path.byChapter': false});
       final AppState app = await readyApp({
         'knowit.plus': true,
         'knowit.skills': <String>['money'],

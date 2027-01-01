@@ -368,8 +368,10 @@ class _PathSceneState extends State<PathScene>
     final _Onward onward = _Onward(
       line: next == null
           ? context.l10n.pathWalked
+          : kPathByChapter.on(widget.app.remoteHere)
+          ? chapterWhere(context, _reader, path, next)
           : nextLine(context, _reader, path, next),
-      title: next == null ? null : stepTitle(context, next),
+      title: next == null ? null : wayTitle(context, _reader, path, next),
     );
     final double foot = onward.heightFor(context, size.width - 24);
     final double floor = size.height - 12 - foot;
@@ -483,7 +485,13 @@ class _PathSceneState extends State<PathScene>
               behavior: HitTestBehavior.opaque,
               onTap: next == null
                   ? null
-                  : () => openStep(context, widget.app, path, next),
+                  : () => goOnPath(
+                      context,
+                      widget.app,
+                      path,
+                      next,
+                      note: widget.note,
+                    ),
               child: onward,
             ),
           ),

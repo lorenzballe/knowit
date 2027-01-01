@@ -17,10 +17,10 @@ import 'package:astuto/explore/blocks/core/books_block.dart';
 import 'package:astuto/explore/blocks/core/continue_block.dart';
 import 'package:astuto/explore/blocks/core/going_block.dart';
 import 'package:astuto/explore/explore_block.dart';
+import 'package:astuto/paths/chapter_page.dart';
 import 'package:astuto/paths/path_rows.dart';
 import 'package:astuto/paths/paths.dart';
 import 'package:astuto/remote/remote.dart';
-import 'package:astuto/screens/deck_viewer_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/widgets/explore/explore_engine.dart' show isReplaced;
 import 'package:astuto/widgets/picture_card.dart';
@@ -184,8 +184,8 @@ void main() {
       expect(find.byType(EveryPathScreen), findsOneWidget);
     });
 
-    testWidgets('a path\'s card opens its page, its disc goes straight on to '
-        'its next step', (tester) async {
+    testWidgets('a path\'s card opens its page, its disc the chapter the '
+        'reader is in', (tester) async {
       final AppState app = await _reader();
       final CoreHost host = CoreHost(app);
       await pumpSections(tester, host, _row());
@@ -204,7 +204,7 @@ void main() {
       await pumpSections(tester, host, _row());
       await tester.tap(find.byKey(ValueKey('your-path-go-${first.id}')));
       await _settle(tester);
-      expect(find.byType(DeckViewerScreen), findsOneWidget);
+      expect(find.byType(ChapterPage), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 2));
     });

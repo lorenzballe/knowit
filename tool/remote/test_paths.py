@@ -84,7 +84,10 @@ class PathsTest(unittest.TestCase):
         bank = {c["id"]: c for c in served["cards"]}
         for group in ("subjects", "skills"):
             for name, path in LIVE[group].items():
-                first = path["chapters"][0]["steps"][0]
+                steps = path["chapters"][0]["steps"]
+                # A step that is told comes first, where there is one in
+                # the builds' order; the first cards are right behind it.
+                first = next(s for s in steps[:2] if not (isinstance(s, str) and s.startswith("step:")))
                 # The step everybody reads whole: cards chosen by hand, all
                 # of them judged good, none unfit for a first day.
                 self.assertIsInstance(first, dict, name)

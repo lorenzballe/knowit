@@ -28,6 +28,7 @@ import '../../../goals/goals_screens.dart' show GoalPicture, goalCount;
 import '../../../l10n/l10n.dart';
 import '../../../paths/path_cards.dart';
 import '../../../paths/path_rows.dart';
+import '../../../paths/path_chapter.dart' show goOnPath;
 import '../../../paths/path_steps.dart';
 import '../../../paths/paths.dart';
 import '../../../screens/skills_hub_screen.dart' show SkillScreen;
@@ -140,7 +141,7 @@ class GoingBlock extends ExploreBlock with SectionLayout {
             host.openSubject(kTopics[path.name]!.name);
           }
         },
-        onGo: () => openStep(context, app, path, step, from: 'your paths'),
+        onGo: () => goOnPath(context, app, path, step, from: 'your paths'),
       );
     }
 
@@ -148,7 +149,10 @@ class GoingBlock extends ExploreBlock with SectionLayout {
       title:
           section.title(host.language) ??
           (begun ? l.pathContinue : l.yourPaths),
-      line: section.subtitle(host.language),
+      // What a path is, said only where nothing else stands among them.
+      line: items.every((x) => x is LearnPath)
+          ? section.subtitle(host.language)
+          : null,
       trailing: paths
           ? ShelfLink(
               key: const ValueKey('your-paths-all'),
