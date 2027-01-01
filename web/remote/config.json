@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "hash": "6b4951ca72417b4e",
+ "hash": "479955eed8a95ece",
  "app": {
   "gate": null,
   "flags": {
@@ -873,7 +873,22 @@
     "block": "going",
     "gap": 24,
     "limit": 5,
-    "books": 2
+    "books": 2,
+    "subtitle": {
+     "en": "A whole subject, one step at a time.",
+     "it": "Una materia intera, un passo alla volta.",
+     "de": "Ein ganzes Thema, Schritt für Schritt.",
+     "es": "Un tema entero, paso a paso.",
+     "fr": "Tout un sujet, une étape à la fois.",
+     "pt": "Um tema inteiro, um passo de cada vez.",
+     "nl": "Een heel onderwerp, stap voor stap.",
+     "pl": "Cały temat, krok po kroku.",
+     "ru": "Целая тема, шаг за шагом.",
+     "tr": "Koca bir konu, adım adım.",
+     "ja": "ひとつの分野を、一歩ずつ。",
+     "ko": "한 분야 전체를, 한 걸음씩.",
+     "zh": "一整个领域，一步一步来。"
+    }
    },
    {
     "id": "continue",
@@ -5411,6 +5426,7 @@
        "zh": "家里的科学"
       },
       "steps": [
+       "step:sc-home-less",
        {
         "id": "start-science",
         "title": {
@@ -5442,7 +5458,6 @@
         ]
        },
        "chemistry_at_home",
-       "step:sc-home-less",
        "cold_and_heat",
        "light_and_colour"
       ]
@@ -5577,6 +5592,7 @@
        }
       ],
       "steps": [
+       "step:ma-day-roughly",
        {
         "id": "start-maths",
         "title": {
@@ -5608,7 +5624,6 @@
         ]
        },
        "everyday_maths",
-       "step:ma-day-roughly",
        "estimation"
       ]
      },
@@ -5711,6 +5726,7 @@
        "zh": "离家不远"
       },
       "steps": [
+       "step:sp-home-dust",
        {
         "id": "start-space",
         "title": {
@@ -5742,7 +5758,6 @@
         ]
        },
        "the_moon",
-       "step:sp-home-dust",
        "space_and_life_on_earth",
        "think_at_scale"
       ]
@@ -5876,6 +5891,7 @@
        "zh": "大脑如何骗过你"
       },
       "steps": [
+       "step:ps-mind-halo",
        {
         "id": "start-psychology",
         "title": {
@@ -5907,7 +5923,6 @@
         ]
        },
        "bias",
-       "step:ps-mind-halo",
        "know_your_own_mind"
       ],
       "books": [
@@ -6258,6 +6273,7 @@
        "zh": "为什么有些发明会赢"
       },
       "steps": [
+       "step:te-wins-cheap",
        {
         "id": "start-technology",
         "title": {
@@ -6289,7 +6305,6 @@
         ]
        },
        "old_machines",
-       "step:te-wins-cheap",
        "old_machines/2"
       ],
       "books": [
@@ -6419,6 +6434,7 @@
        "zh": "人们过去真实的生活"
       },
       "steps": [
+       "step:hi-lived-money",
        {
         "id": "start-history",
         "title": {
@@ -6450,7 +6466,6 @@
         ]
        },
        "everyday_life",
-       "step:hi-lived-money",
        "ancient_rome",
        "middle_ages"
       ],
@@ -6609,6 +6624,7 @@
        "zh": "你的身体如何运作"
       },
       "steps": [
+       "step:bo-works-blood",
        {
         "id": "start-body",
         "title": {
@@ -6640,7 +6656,6 @@
         ]
        },
        "blood_and_heart",
-       "step:bo-works-blood",
        "skin_and_bone",
        "gut"
       ],
@@ -6775,6 +6790,7 @@
        "zh": "把问题想透"
       },
       "steps": [
+       "step:ph-through-doubt",
        {
         "id": "start-philosophy",
         "title": {
@@ -6806,7 +6822,6 @@
         ]
        },
        "knowledge",
-       "step:ph-through-doubt",
        "paradoxes",
        "arguments"
       ]
@@ -6934,6 +6949,7 @@
        "zh": "事物为何流行"
       },
       "steps": [
+       "step:catch-on-label",
        {
         "id": "start-pop",
         "title": {
@@ -6965,7 +6981,6 @@
         ]
        },
        "behind_the_hype",
-       "step:catch-on-label",
        "logos_and_brands",
        "fashion"
       ],
@@ -7071,6 +7086,7 @@
        "zh": "动物与植物"
       },
       "steps": [
+       "step:na-living-trees",
        {
         "id": "start-nature",
         "title": {
@@ -7102,7 +7118,6 @@
         ]
        },
        "animal_senses",
-       "step:na-living-trees",
        "insects",
        "trees_and_forests"
       ]
@@ -7230,6 +7245,7 @@
        "zh": "词语从哪里来"
       },
       "steps": [
+       "step:la-from-name-it",
        {
         "id": "start-language",
         "title": {
@@ -7261,7 +7277,6 @@
         ]
        },
        "word_origins",
-       "step:la-from-name-it",
        "slang",
        "untranslatable_words"
       ]
@@ -7365,6 +7380,7 @@
        "zh": "奇怪的地方和规矩"
       },
       "steps": [
+       "step:we-places-line",
        {
         "id": "start-weird",
         "title": {
@@ -7396,7 +7412,6 @@
         ]
        },
        "odd_places",
-       "step:we-places-line",
        "records",
        "strange_laws"
       ]
@@ -7498,6 +7513,7 @@
        "zh": "看懂比赛"
       },
       "steps": [
+       "step:sp-read-rule",
        {
         "id": "start-sport",
         "title": {
@@ -7529,7 +7545,6 @@
         ]
        },
        "olympics",
-       "step:sp-read-rule",
        "rules_and_why",
        "tactics"
       ]
@@ -7636,6 +7651,7 @@
        "zh": "镜头背后"
       },
       "steps": [
+       "step:ci-made-share",
        {
         "id": "start-cinema",
         "title": {
@@ -7667,7 +7683,6 @@
         ]
        },
        "how_films_are_made",
-       "step:ci-made-share",
        "special_effects",
        "sound_design"
       ],
@@ -7773,6 +7788,7 @@
        "zh": "一首歌为何动听"
       },
       "steps": [
+       "step:mu-works-sticks",
        {
         "id": "start-music",
         "title": {
@@ -7804,7 +7820,6 @@
         ]
        },
        "why_songs_work",
-       "step:mu-works-sticks",
        "sound_itself",
        "studio_tricks"
       ]
@@ -7907,6 +7922,7 @@
        "zh": "学会观看"
       },
       "steps": [
+       "step:ar-look-clues",
        {
         "id": "start-art",
         "title": {
@@ -7936,7 +7952,6 @@
         ]
        },
        "look_closer",
-       "step:ar-look-clues",
        "colour_and_pigment"
       ],
       "books": [
@@ -8042,6 +8057,7 @@
        "zh": "看医生时"
       },
       "steps": [
+       "step:me-doctor-miss",
        {
         "id": "start-medicine",
         "title": {
@@ -8073,7 +8089,6 @@
         ]
        },
        "talk_to_your_doctor",
-       "step:me-doctor-miss",
        "diagnosis",
        "pain"
       ]
@@ -8229,6 +8244,7 @@
        "zh": "把饭做得更好"
       },
       "steps": [
+       "step:fo-kitchen-crust",
        {
         "id": "start-food",
         "title": {
@@ -8260,7 +8276,6 @@
         ]
        },
        "bread_and_baking",
-       "step:fo-kitchen-crust",
        "cooking_science",
        "fermentation"
       ],
@@ -8366,6 +8381,7 @@
        "zh": "夺回你的时间"
       },
       "steps": [
+       "step:li-time-hours",
        {
         "id": "start-life",
         "title": {
@@ -8397,7 +8413,6 @@
         ]
        },
        "time_and_attention",
-       "step:li-time-hours",
        "habits",
        "money_and_time"
       ],
@@ -8552,6 +8567,7 @@
        "zh": "发现自己的错误"
       },
       "steps": [
+       "step:catch-average",
        {
         "id": "first-ideas",
         "title": {
@@ -8610,7 +8626,6 @@
          "thinking-z3"
         ]
        },
-       "step:catch-average",
        {
         "id": "costly-choices",
         "title": {
@@ -9067,6 +9082,7 @@
        "zh": "发现自己的偏见"
       },
       "steps": [
+       "step:cr-bias-opposite",
        {
         "id": "start-critical",
         "title": {
@@ -9098,7 +9114,6 @@
         ]
        },
        "psychology.bias",
-       "step:cr-bias-opposite",
        "psychology.change_your_mind"
       ],
       "books": [
@@ -9193,6 +9208,7 @@
        }
       ],
       "steps": [
+       "step:de-before-stuck",
        {
         "id": "start-decisions",
         "title": {
@@ -9224,7 +9240,6 @@
         ]
        },
        "life.decisions",
-       "step:de-before-stuck",
        "life.clear_thinking"
       ]
      },
@@ -9504,6 +9519,7 @@
        }
       ],
       "steps": [
+       "step:ma-day-roughly",
        {
         "id": "start-numbers",
         "title": {
@@ -9535,7 +9551,6 @@
         ]
        },
        "maths.everyday_maths",
-       "step:ma-day-roughly",
        "maths.estimation"
       ]
      },
@@ -9623,6 +9638,7 @@
        "zh": "提问与倾听"
       },
       "steps": [
+       "step:ta-ask-close",
        {
         "id": "start-talk",
         "title": {
@@ -9654,7 +9670,6 @@
         ]
        },
        "life.ask_better_questions",
-       "step:ta-ask-close",
        "life.people"
       ]
      },
@@ -9739,6 +9754,7 @@
        "zh": "看清别人如何说服你"
       },
       "steps": [
+       "step:pe-how-crowd",
        {
         "id": "start-persuade",
         "title": {
@@ -9770,7 +9786,6 @@
         ]
        },
        "psychology.resist_persuasion",
-       "step:pe-how-crowd",
        "economics.pricing_tricks"
       ],
       "books": [
@@ -9861,6 +9876,7 @@
        "zh": "人们的感受"
       },
       "steps": [
+       "step:pp-feel-tears",
        {
         "id": "start-people",
         "title": {
@@ -9892,7 +9908,6 @@
         ]
        },
        "psychology.emotions",
-       "step:pp-feel-tears",
        "psychology.motivation"
       ],
       "books": [
@@ -9983,6 +9998,7 @@
        "zh": "健康和食品的说法"
       },
       "steps": [
+       "step:fa-health-without",
        {
         "id": "start-fakes",
         "title": {
@@ -10014,7 +10030,6 @@
         ]
        },
        "human_body.health_claims",
-       "step:fa-health-without",
        "food.food_claims",
        "medicine.medical_myths"
       ],
@@ -10126,6 +10141,7 @@
        "zh": "从直觉到证据"
       },
       "steps": [
+       "step:sc-knows-again",
        {
         "id": "start-proof",
         "title": {
@@ -10157,7 +10173,6 @@
         ]
        },
        "science.how_science_knows",
-       "step:sc-knows-again",
        "science.read_a_study",
        "science.spot_bad_science"
       ],
@@ -10253,6 +10268,7 @@
        "zh": "找回你的注意力"
       },
       "steps": [
+       "step:fc-back-seconds",
        {
         "id": "start-focus",
         "title": {
@@ -10284,7 +10300,6 @@
         ]
        },
        "psychology.attention",
-       "step:fc-back-seconds",
        "life.time_and_attention"
       ],
       "books": [
@@ -10400,6 +10415,7 @@
        "zh": "与人好好共事"
       },
       "steps": [
+       "step:le-work-day",
        {
         "id": "start-lead",
         "title": {
@@ -10431,7 +10447,6 @@
         ]
        },
        "life.work_and_career",
-       "step:le-work-day",
        "economics.think_in_incentives"
       ],
       "books": [
@@ -10520,6 +10535,7 @@
        "zh": "艺术、电影与音乐"
       },
       "steps": [
+       "step:cu-art-quick-fix",
        {
         "id": "start-culture",
         "title": {
@@ -10551,7 +10567,6 @@
         ]
        },
        "art.look_closer",
-       "step:cu-art-quick-fix",
        "cinema.how_films_are_made",
        "music.why_songs_work"
       ],

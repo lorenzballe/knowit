@@ -292,7 +292,8 @@
       "block": "going",
       "gap": 24,
       "limit": 5,
-      "books": 2
+      "books": 2,
+      "subtitle": {"en": "A whole subject, one step at a time.", "it": "Una materia intera, un passo alla volta.", "de": "Ein ganzes Thema, Schritt für Schritt.", "es": "Un tema entero, paso a paso.", "fr": "Tout un sujet, une étape à la fois.", "pt": "Um tema inteiro, um passo de cada vez.", "nl": "Een heel onderwerp, stap voor stap.", "pl": "Cały temat, krok po kroku.", "ru": "Целая тема, шаг за шагом.", "tr": "Koca bir konu, adım adım.", "ja": "ひとつの分野を、一歩ずつ。", "ko": "한 분야 전체를, 한 걸음씩.", "zh": "一整个领域，一步一步来。"}
     },
     {
       "id": "continue",

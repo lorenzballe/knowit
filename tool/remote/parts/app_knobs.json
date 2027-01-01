@@ -35,6 +35,7 @@
   "path.signs": {"default": true},
   "path.sign": {"default": true},
   "path.signCards": {"default": true},
+  "path.byChapter": {"default": true},
   "path.stepAsk": {"default": true},
   "act.readColour": {"default": true, "retired": true},
   "courses.serif": {"default": true},

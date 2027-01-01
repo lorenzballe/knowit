@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 import '../../../data/topics.dart';
 import '../../../l10n/l10n.dart';
 import '../../../paths/path_rows.dart';
-import '../../../paths/path_steps.dart' show openStep;
+import '../../../paths/path_chapter.dart' show goOnPath;
 import '../../../paths/path_view.dart';
 import '../../../paths/paths.dart';
 import '../../../screens/skills_hub_screen.dart' show SkillScreen;
@@ -111,7 +111,7 @@ class YourPathsBlock extends ExploreBlock with SectionLayout {
                 path: path,
                 onTap: () => open(path),
                 onGo: (step) =>
-                    openStep(context, app, path, step, from: 'your paths'),
+                    goOnPath(context, app, path, step, from: 'your paths'),
               ),
             ],
           ],

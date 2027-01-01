@@ -136,7 +136,7 @@ import 'package:astuto/paths/chapter_page.dart'
 import 'package:astuto/paths/path_cards.dart'
     show kPathCardTop, kPathPosterTall, kPathPosterTop;
 import 'package:astuto/paths/path_chapter.dart'
-    show kPathRoomy, kPathSheetHead, kPathSigns;
+    show kPathByChapter, kPathRoomy, kPathSheetHead, kPathSigns;
 import 'package:astuto/paths/path_road.dart'
     show kPathRoad, kPathRoadRoom, kPathRoadTall, kPathRoadTitle;
 import 'package:astuto/paths/path_view.dart'
@@ -270,6 +270,7 @@ final List<Object> _declared = [
   kPathSheetHead,
   kPathRoomy,
   kPathSigns,
+  kPathByChapter,
   kPathFreeActs,
   kPathFreeScreens,
   kPathSign,

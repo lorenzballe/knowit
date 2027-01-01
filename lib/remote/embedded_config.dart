@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "6b4951ca72417b4e",
+ "hash": "479955eed8a95ece",
  "app": {
   "gate": null,
   "flags": {
@@ -879,7 +879,22 @@ const String kEmbeddedRemote = r'''
     "block": "going",
     "gap": 24,
     "limit": 5,
-    "books": 2
+    "books": 2,
+    "subtitle": {
+     "en": "A whole subject, one step at a time.",
+     "it": "Una materia intera, un passo alla volta.",
+     "de": "Ein ganzes Thema, Schritt für Schritt.",
+     "es": "Un tema entero, paso a paso.",
+     "fr": "Tout un sujet, une étape à la fois.",
+     "pt": "Um tema inteiro, um passo de cada vez.",
+     "nl": "Een heel onderwerp, stap voor stap.",
+     "pl": "Cały temat, krok po kroku.",
+     "ru": "Целая тема, шаг за шагом.",
+     "tr": "Koca bir konu, adım adım.",
+     "ja": "ひとつの分野を、一歩ずつ。",
+     "ko": "한 분야 전체를, 한 걸음씩.",
+     "zh": "一整个领域，一步一步来。"
+    }
    },
    {
     "id": "continue",
@@ -5417,6 +5432,7 @@ const String kEmbeddedRemote = r'''
        "zh": "家里的科学"
       },
       "steps": [
+       "step:sc-home-less",
        {
         "id": "start-science",
         "title": {
@@ -5448,7 +5464,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "chemistry_at_home",
-       "step:sc-home-less",
        "cold_and_heat",
        "light_and_colour"
       ]
@@ -5583,6 +5598,7 @@ const String kEmbeddedRemote = r'''
        }
       ],
       "steps": [
+       "step:ma-day-roughly",
        {
         "id": "start-maths",
         "title": {
@@ -5614,7 +5630,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "everyday_maths",
-       "step:ma-day-roughly",
        "estimation"
       ]
      },
@@ -5717,6 +5732,7 @@ const String kEmbeddedRemote = r'''
        "zh": "离家不远"
       },
       "steps": [
+       "step:sp-home-dust",
        {
         "id": "start-space",
         "title": {
@@ -5748,7 +5764,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "the_moon",
-       "step:sp-home-dust",
        "space_and_life_on_earth",
        "think_at_scale"
       ]
@@ -5882,6 +5897,7 @@ const String kEmbeddedRemote = r'''
        "zh": "大脑如何骗过你"
       },
       "steps": [
+       "step:ps-mind-halo",
        {
         "id": "start-psychology",
         "title": {
@@ -5913,7 +5929,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "bias",
-       "step:ps-mind-halo",
        "know_your_own_mind"
       ],
       "books": [
@@ -6264,6 +6279,7 @@ const String kEmbeddedRemote = r'''
        "zh": "为什么有些发明会赢"
       },
       "steps": [
+       "step:te-wins-cheap",
        {
         "id": "start-technology",
         "title": {
@@ -6295,7 +6311,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "old_machines",
-       "step:te-wins-cheap",
        "old_machines/2"
       ],
       "books": [
@@ -6425,6 +6440,7 @@ const String kEmbeddedRemote = r'''
        "zh": "人们过去真实的生活"
       },
       "steps": [
+       "step:hi-lived-money",
        {
         "id": "start-history",
         "title": {
@@ -6456,7 +6472,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "everyday_life",
-       "step:hi-lived-money",
        "ancient_rome",
        "middle_ages"
       ],
@@ -6615,6 +6630,7 @@ const String kEmbeddedRemote = r'''
        "zh": "你的身体如何运作"
       },
       "steps": [
+       "step:bo-works-blood",
        {
         "id": "start-body",
         "title": {
@@ -6646,7 +6662,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "blood_and_heart",
-       "step:bo-works-blood",
        "skin_and_bone",
        "gut"
       ],
@@ -6781,6 +6796,7 @@ const String kEmbeddedRemote = r'''
        "zh": "把问题想透"
       },
       "steps": [
+       "step:ph-through-doubt",
        {
         "id": "start-philosophy",
         "title": {
@@ -6812,7 +6828,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "knowledge",
-       "step:ph-through-doubt",
        "paradoxes",
        "arguments"
       ]
@@ -6940,6 +6955,7 @@ const String kEmbeddedRemote = r'''
        "zh": "事物为何流行"
       },
       "steps": [
+       "step:catch-on-label",
        {
         "id": "start-pop",
         "title": {
@@ -6971,7 +6987,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "behind_the_hype",
-       "step:catch-on-label",
        "logos_and_brands",
        "fashion"
       ],
@@ -7077,6 +7092,7 @@ const String kEmbeddedRemote = r'''
        "zh": "动物与植物"
       },
       "steps": [
+       "step:na-living-trees",
        {
         "id": "start-nature",
         "title": {
@@ -7108,7 +7124,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "animal_senses",
-       "step:na-living-trees",
        "insects",
        "trees_and_forests"
       ]
@@ -7236,6 +7251,7 @@ const String kEmbeddedRemote = r'''
        "zh": "词语从哪里来"
       },
       "steps": [
+       "step:la-from-name-it",
        {
         "id": "start-language",
         "title": {
@@ -7267,7 +7283,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "word_origins",
-       "step:la-from-name-it",
        "slang",
        "untranslatable_words"
       ]
@@ -7371,6 +7386,7 @@ const String kEmbeddedRemote = r'''
        "zh": "奇怪的地方和规矩"
       },
       "steps": [
+       "step:we-places-line",
        {
         "id": "start-weird",
         "title": {
@@ -7402,7 +7418,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "odd_places",
-       "step:we-places-line",
        "records",
        "strange_laws"
       ]
@@ -7504,6 +7519,7 @@ const String kEmbeddedRemote = r'''
        "zh": "看懂比赛"
       },
       "steps": [
+       "step:sp-read-rule",
        {
         "id": "start-sport",
         "title": {
@@ -7535,7 +7551,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "olympics",
-       "step:sp-read-rule",
        "rules_and_why",
        "tactics"
       ]
@@ -7642,6 +7657,7 @@ const String kEmbeddedRemote = r'''
        "zh": "镜头背后"
       },
       "steps": [
+       "step:ci-made-share",
        {
         "id": "start-cinema",
         "title": {
@@ -7673,7 +7689,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "how_films_are_made",
-       "step:ci-made-share",
        "special_effects",
        "sound_design"
       ],
@@ -7779,6 +7794,7 @@ const String kEmbeddedRemote = r'''
        "zh": "一首歌为何动听"
       },
       "steps": [
+       "step:mu-works-sticks",
        {
         "id": "start-music",
         "title": {
@@ -7810,7 +7826,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "why_songs_work",
-       "step:mu-works-sticks",
        "sound_itself",
        "studio_tricks"
       ]
@@ -7913,6 +7928,7 @@ const String kEmbeddedRemote = r'''
        "zh": "学会观看"
       },
       "steps": [
+       "step:ar-look-clues",
        {
         "id": "start-art",
         "title": {
@@ -7942,7 +7958,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "look_closer",
-       "step:ar-look-clues",
        "colour_and_pigment"
       ],
       "books": [
@@ -8048,6 +8063,7 @@ const String kEmbeddedRemote = r'''
        "zh": "看医生时"
       },
       "steps": [
+       "step:me-doctor-miss",
        {
         "id": "start-medicine",
         "title": {
@@ -8079,7 +8095,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "talk_to_your_doctor",
-       "step:me-doctor-miss",
        "diagnosis",
        "pain"
       ]
@@ -8235,6 +8250,7 @@ const String kEmbeddedRemote = r'''
        "zh": "把饭做得更好"
       },
       "steps": [
+       "step:fo-kitchen-crust",
        {
         "id": "start-food",
         "title": {
@@ -8266,7 +8282,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "bread_and_baking",
-       "step:fo-kitchen-crust",
        "cooking_science",
        "fermentation"
       ],
@@ -8372,6 +8387,7 @@ const String kEmbeddedRemote = r'''
        "zh": "夺回你的时间"
       },
       "steps": [
+       "step:li-time-hours",
        {
         "id": "start-life",
         "title": {
@@ -8403,7 +8419,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "time_and_attention",
-       "step:li-time-hours",
        "habits",
        "money_and_time"
       ],
@@ -8558,6 +8573,7 @@ const String kEmbeddedRemote = r'''
        "zh": "发现自己的错误"
       },
       "steps": [
+       "step:catch-average",
        {
         "id": "first-ideas",
         "title": {
@@ -8616,7 +8632,6 @@ const String kEmbeddedRemote = r'''
          "thinking-z3"
         ]
        },
-       "step:catch-average",
        {
         "id": "costly-choices",
         "title": {
@@ -9073,6 +9088,7 @@ const String kEmbeddedRemote = r'''
        "zh": "发现自己的偏见"
       },
       "steps": [
+       "step:cr-bias-opposite",
        {
         "id": "start-critical",
         "title": {
@@ -9104,7 +9120,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "psychology.bias",
-       "step:cr-bias-opposite",
        "psychology.change_your_mind"
       ],
       "books": [
@@ -9199,6 +9214,7 @@ const String kEmbeddedRemote = r'''
        }
       ],
       "steps": [
+       "step:de-before-stuck",
        {
         "id": "start-decisions",
         "title": {
@@ -9230,7 +9246,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "life.decisions",
-       "step:de-before-stuck",
        "life.clear_thinking"
       ]
      },
@@ -9510,6 +9525,7 @@ const String kEmbeddedRemote = r'''
        }
       ],
       "steps": [
+       "step:ma-day-roughly",
        {
         "id": "start-numbers",
         "title": {
@@ -9541,7 +9557,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "maths.everyday_maths",
-       "step:ma-day-roughly",
        "maths.estimation"
       ]
      },
@@ -9629,6 +9644,7 @@ const String kEmbeddedRemote = r'''
        "zh": "提问与倾听"
       },
       "steps": [
+       "step:ta-ask-close",
        {
         "id": "start-talk",
         "title": {
@@ -9660,7 +9676,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "life.ask_better_questions",
-       "step:ta-ask-close",
        "life.people"
       ]
      },
@@ -9745,6 +9760,7 @@ const String kEmbeddedRemote = r'''
        "zh": "看清别人如何说服你"
       },
       "steps": [
+       "step:pe-how-crowd",
        {
         "id": "start-persuade",
         "title": {
@@ -9776,7 +9792,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "psychology.resist_persuasion",
-       "step:pe-how-crowd",
        "economics.pricing_tricks"
       ],
       "books": [
@@ -9867,6 +9882,7 @@ const String kEmbeddedRemote = r'''
        "zh": "人们的感受"
       },
       "steps": [
+       "step:pp-feel-tears",
        {
         "id": "start-people",
         "title": {
@@ -9898,7 +9914,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "psychology.emotions",
-       "step:pp-feel-tears",
        "psychology.motivation"
       ],
       "books": [
@@ -9989,6 +10004,7 @@ const String kEmbeddedRemote = r'''
        "zh": "健康和食品的说法"
       },
       "steps": [
+       "step:fa-health-without",
        {
         "id": "start-fakes",
         "title": {
@@ -10020,7 +10036,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "human_body.health_claims",
-       "step:fa-health-without",
        "food.food_claims",
        "medicine.medical_myths"
       ],
@@ -10132,6 +10147,7 @@ const String kEmbeddedRemote = r'''
        "zh": "从直觉到证据"
       },
       "steps": [
+       "step:sc-knows-again",
        {
         "id": "start-proof",
         "title": {
@@ -10163,7 +10179,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "science.how_science_knows",
-       "step:sc-knows-again",
        "science.read_a_study",
        "science.spot_bad_science"
       ],
@@ -10259,6 +10274,7 @@ const String kEmbeddedRemote = r'''
        "zh": "找回你的注意力"
       },
       "steps": [
+       "step:fc-back-seconds",
        {
         "id": "start-focus",
         "title": {
@@ -10290,7 +10306,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "psychology.attention",
-       "step:fc-back-seconds",
        "life.time_and_attention"
       ],
       "books": [
@@ -10406,6 +10421,7 @@ const String kEmbeddedRemote = r'''
        "zh": "与人好好共事"
       },
       "steps": [
+       "step:le-work-day",
        {
         "id": "start-lead",
         "title": {
@@ -10437,7 +10453,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "life.work_and_career",
-       "step:le-work-day",
        "economics.think_in_incentives"
       ],
       "books": [
@@ -10526,6 +10541,7 @@ const String kEmbeddedRemote = r'''
        "zh": "艺术、电影与音乐"
       },
       "steps": [
+       "step:cu-art-quick-fix",
        {
         "id": "start-culture",
         "title": {
@@ -10557,7 +10573,6 @@ const String kEmbeddedRemote = r'''
         ]
        },
        "art.look_closer",
-       "step:cu-art-quick-fix",
        "cinema.how_films_are_made",
        "music.why_songs_work"
       ],

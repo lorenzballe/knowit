@@ -92,6 +92,62 @@ String chapterLine(
   return steps ? '${l.pathStepsCount(of)} · $takes' : takes;
 }
 
+/// Whether a path is always gone into by its chapter (`path.byChapter`): the
+/// button under the road and the arrow on Explore name the chapter the reader
+/// is in, the one the road names, and open its page, where the steps are.
+/// Off, they name the next step and go straight into it.
+const RemoteFlag kPathByChapter = RemoteFlag('path.byChapter', fallback: true);
+
+/// What the way on with [next] is called: its chapter, or the step itself.
+String wayTitle(
+  BuildContext context,
+  PathReader reader,
+  LearnPath path,
+  PathStep next,
+) => kPathByChapter.on(reader.app.remoteHere)
+    ? chapterTitle(context, reader.chapterOf(path, next))
+    : stepTitle(context, next);
+
+/// Where the chapter of [next] is on the path and how far the reader is in
+/// it: "Chapter 1 of 4 · 1 of 5 done".
+String chapterWhere(
+  BuildContext context,
+  PathReader reader,
+  LearnPath path,
+  PathStep next,
+) {
+  final PathChapter chapter = reader.chapterOf(path, next);
+  return [
+    if (chapter.isDeeper)
+      context.l10n.deeperTitle
+    else
+      context.l10n.pathChapterOf(
+        path.chapters.indexOf(chapter) + 1,
+        path.chapters.length,
+      ),
+    chapterLine(context, reader, chapter, steps: false),
+  ].join(' · ');
+}
+
+/// On with [path]: the page of the chapter [next] is in, or [next] itself.
+Future<void> goOnPath(
+  BuildContext context,
+  AppState app,
+  LearnPath path,
+  PathStep next, {
+  bool note = true,
+  String from = 'path',
+}) => kPathByChapter.on(app.remoteHere)
+    ? openChapter(
+        context,
+        app,
+        path,
+        PathReader(app).chapterOf(path, next),
+        note: note,
+        from: from,
+      )
+    : openStep(context, app, path, next, from: from);
+
 /// Opens [chapter] of [path], what is in it and the way into each of its
 /// steps: on a page of its own (chapter_page.dart), or, for a path without a
 /// sign, on a sheet over the one it is taken from. A step read to its end

@@ -16,7 +16,7 @@ import '../courses/courses.dart' show CourseCatalog;
 import '../theme.dart';
 import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart' show BackCircle;
-import 'path_chapter.dart' show pathLine;
+import 'path_chapter.dart' show pathLine, wayTitle;
 import '../widgets/segmented.dart';
 import 'path_cards.dart';
 import 'path_steps.dart';
@@ -119,7 +119,7 @@ class YourPathRow extends StatelessWidget {
                     ),
                     const Gap(5),
                     Text(
-                      stepTitle(context, next),
+                      wayTitle(context, reader, path, next),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppText.display(

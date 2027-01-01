@@ -12,6 +12,8 @@ import '../theme.dart';
 import '../widgets/fit_text.dart';
 import '../widgets/picture_card.dart';
 import 'path_road.dart' show PathCrop;
+import 'path_chapter.dart'
+    show chapterLine, chapterWhere, kPathByChapter, wayTitle;
 import 'path_steps.dart';
 import 'paths.dart';
 import 'sign.dart' show SignPicture;
@@ -111,9 +113,18 @@ class PathCard extends StatelessWidget {
           )
         : PathCrop(path, top: kPathCardTop.value / 100),
     kicker: pathName(context, path),
-    title: stepTitle(context, step),
-    line: stepWhere(context, reader, path, step),
-    short: stepFar(context, reader, step),
+    title: wayTitle(context, reader, path, step),
+    line: kPathByChapter.on(reader.app.remoteHere)
+        ? chapterWhere(context, reader, path, step)
+        : stepWhere(context, reader, path, step),
+    short: kPathByChapter.on(reader.app.remoteHere)
+        ? chapterLine(
+            context,
+            reader,
+            reader.chapterOf(path, step),
+            steps: false,
+          )
+        : stepFar(context, reader, step),
     shares: [for (final PathChapter c in path.chapters) reader.shareOf(c)],
     colour: _barsOf(context, path),
     onTap: onTap,

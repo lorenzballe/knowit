@@ -150,10 +150,9 @@ void main() {
       final AppState app = await readyApp();
       for (final String language in const ['en', 'it', 'de', 'ja']) {
         final AppLocalizations l = _in(language);
-        final LearnPath path = everySubjectPath().firstWhere(
-          (p) => p.steps.first is CardsStep,
-        );
-        final CardsStep step = path.steps.first as CardsStep;
+        final CardsStep step = everySubjectPath().first.steps
+            .whereType<CardsStep>()
+            .first;
         final String theme = l.themeOf(step.path.genre);
         expect(
           pathsFound(theme, app, l).map((f) => f.step?.id),
