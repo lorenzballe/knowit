@@ -90,10 +90,7 @@ class StartBig extends StatelessWidget {
           : i == picked
           ? inside == null
                 ? math.min(open, box.maxHeight)
-                : math.max(
-                    each,
-                    box.maxHeight - (n - 1) * (shut + gap) - foot,
-                  )
+                : math.max(each, box.maxHeight - (n - 1) * (shut + gap) - foot)
           : shut;
       double top = 0;
       final List<(double, double)> at = [
@@ -239,10 +236,8 @@ class _BigCardState extends State<_BigCard>
                       left: 0,
                       right: 0,
                       height: head,
-                      child: ClipRect(
-                        child: RepaintBoundary(
-                          child: CustomPaint(painter: a.drawing(_shown)),
-                        ),
+                      child: RepaintBoundary(
+                        child: CustomPaint(painter: a.drawing(_shown)),
                       ),
                     ),
                     if (widget.inside case final Widget inside)
@@ -251,28 +246,25 @@ class _BigCardState extends State<_BigCard>
                         left: 0,
                         right: 0,
                         height: widget.under,
-                        child: ColoredBox(
-                          color: const Color(0x1F000000),
-                          child: TweenAnimationBuilder<double>(
-                            key: inside.key,
-                            tween: Tween(begin: 0, end: 1),
-                            duration: const Duration(milliseconds: 620),
-                            builder: (context, k, child) {
-                              final double v = const Interval(
-                                0.3,
-                                1,
-                                curve: Curves.easeOutCubic,
-                              ).transform(k);
-                              return Opacity(
-                                opacity: v,
-                                child: Transform.translate(
-                                  offset: Offset(0, 14 * (1 - v)),
-                                  child: child,
-                                ),
-                              );
-                            },
-                            child: inside,
-                          ),
+                        child: TweenAnimationBuilder<double>(
+                          key: inside.key,
+                          tween: Tween(begin: 0, end: 1),
+                          duration: const Duration(milliseconds: 620),
+                          builder: (context, k, child) {
+                            final double v = const Interval(
+                              0.3,
+                              1,
+                              curve: Curves.easeOutCubic,
+                            ).transform(k);
+                            return Opacity(
+                              opacity: v,
+                              child: Transform.translate(
+                                offset: Offset(0, 14 * (1 - v)),
+                                child: child,
+                              ),
+                            );
+                          },
+                          child: inside,
                         ),
                       ),
                     // The ones not picked step back into the dark.

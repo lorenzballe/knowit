@@ -8,6 +8,7 @@
 library;
 
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
@@ -16,22 +17,27 @@ import 'start_flame.dart'
     show flamePath, heartPath, kFlame, kFlameHeart, kFlameMiddle, middlePath;
 
 class BrakePainter extends CustomPainter {
-  BrakePainter(this.brake, this.shown) : super(repaint: shown);
+  BrakePainter(this.brake, this.shown, {this.open = false})
+    : super(repaint: shown);
 
   final Brake brake;
   final Animation<double> shown;
 
-  /// One flat colour each, and none of them the reasons'.
+  /// Whether the card goes on under the drawing: what stood on its foot then
+  /// fades into the card's colour rather than end in the middle of it.
+  final bool open;
+
+  /// One flat colour each, the reasons' own four (ReasonPainter.grounds).
   static const Map<Brake, Color> grounds = {
-    Brake.time: Color(0xFFFFB31A),
-    Brake.where: Color(0xFF00808C),
-    Brake.stop: Color(0xFF3B22C4),
-    Brake.forget: Color(0xFFCB1B7C),
+    Brake.time: Color(0xFF079A6B),
+    Brake.where: Color(0xFF2563FF),
+    Brake.stop: Color(0xFF7A3DFF),
+    Brake.forget: Color(0xFFFF2E6E),
   };
 
   /// What is written on each.
   static const Map<Brake, Color> inks = {
-    Brake.time: Color(0xFF2A1400),
+    Brake.time: Color(0xFFFFFFFF),
     Brake.where: Color(0xFFFFFFFF),
     Brake.stop: Color(0xFFFFFFFF),
     Brake.forget: Color(0xFFFFFFFF),
@@ -64,6 +70,15 @@ class BrakePainter extends CustomPainter {
 
   static Paint _fill(int c) => Paint()..color = Color(c);
 
+  /// A match's stick, lost in the card's colour at its foot where the card
+  /// goes on.
+  Paint _wood(int colour, double foot, double u) => Paint()
+    ..shader = ui.Gradient.linear(
+      Offset(0, foot - 34 * u),
+      Offset(0, foot - 4 * u),
+      [Color(colour), open ? grounds[Brake.stop]! : Color(colour)],
+    );
+
   void _clock(
     Canvas canvas,
     Offset c,
@@ -72,11 +87,11 @@ class BrakePainter extends CustomPainter {
   ) {
     final double in_ = part(0, 3);
     canvas
-      ..drawCircle(c, 84 * u * in_, _fill(0xFFFFC145))
-      ..drawCircle(c, 68 * u * in_, _fill(0xFFFFD06B));
+      ..drawCircle(c, 84 * u * in_, _fill(0xFF12AE7B))
+      ..drawCircle(c, 68 * u * in_, _fill(0xFF35C894));
     final double r = 53 * u * (0.7 + 0.3 * in_);
     canvas
-      ..drawCircle(c, r, _fill(0xFF2A1400))
+      ..drawCircle(c, r, _fill(0xFF06281D))
       ..drawCircle(c, r - 6 * u, _fill(0xFFFFF7E2));
     // The two minutes, lit from the top of the hour.
     final double swept = part(1, 3);
@@ -103,7 +118,7 @@ class BrakePainter extends CustomPainter {
         c + d * (lit - 4 * u),
         c + d * (lit - (main ? 11 : 8) * u),
         Paint()
-          ..color = const Color(0xFF2A1400)
+          ..color = const Color(0xFF06281D)
           ..strokeWidth = (main ? 3.4 : 2) * u,
       );
     }
@@ -114,7 +129,7 @@ class BrakePainter extends CustomPainter {
         c - d * (5 * u),
         c + d * long,
         Paint()
-          ..color = const Color(0xFF2A1400)
+          ..color = const Color(0xFF06281D)
           ..strokeWidth = wide
           ..strokeCap = StrokeCap.round,
       );
@@ -123,7 +138,7 @@ class BrakePainter extends CustomPainter {
     hand(0.79, 23 * u, 5.2 * u);
     hand(two / (2 * math.pi) * swept, 36 * u, 4 * u);
     canvas
-      ..drawCircle(c, 5.4 * u, _fill(0xFF2A1400))
+      ..drawCircle(c, 5.4 * u, _fill(0xFF06281D))
       ..drawCircle(c, 2 * u, _fill(0xFFFF4B1F));
   }
 
@@ -137,17 +152,25 @@ class BrakePainter extends CustomPainter {
     final double in_ = part(0, 4);
     final Offset sun = c + Offset(0, -6 * u);
     canvas
-      ..drawCircle(sun, 78 * u * in_, _fill(0xFF0A909C))
-      ..drawCircle(sun, 57 * u * in_, _fill(0xFF27A9B3));
+      ..drawCircle(sun, 78 * u * in_, _fill(0xFF4C83FF))
+      ..drawCircle(sun, 57 * u * in_, _fill(0xFF7CA6FF));
     // The ground it stands on, a hill over another.
     final double foot = size.height;
+    Paint hill(int colour, double top) => !open
+        ? _fill(colour)
+        : (Paint()
+            ..shader = ui.Gradient.linear(
+              Offset(0, foot - top * u),
+              Offset(0, foot + 12 * u),
+              [Color(colour), grounds[Brake.where]!],
+            ));
     canvas.drawOval(
       Rect.fromCenter(
         center: Offset(c.dx + 46 * u, foot + 18 * u),
         width: 190 * u,
         height: 78 * u * in_,
       ),
-      _fill(0xFF036470),
+      hill(0xFF1A4BD6, 21),
     );
     canvas.drawOval(
       Rect.fromCenter(
@@ -155,7 +178,7 @@ class BrakePainter extends CustomPainter {
         width: 200 * u,
         height: 76 * u * in_,
       ),
-      _fill(0xFF04505B),
+      hill(0xFF153DB3, 12),
     );
     // The post.
     final double up = part(1, 4);
@@ -171,7 +194,7 @@ class BrakePainter extends CustomPainter {
         ),
         Radius.circular(3 * u),
       ),
-      _fill(0xFF062C33),
+      _fill(0xFF0A1B52),
     );
     // Three ways at once, and no two the same.
     void board(double y, double long, int way, int colour, int i, double lean) {
@@ -210,21 +233,16 @@ class BrakePainter extends CustomPainter {
     final double in_ = part(0, 4);
     final Offset light = c + Offset(-34 * u, -22 * u);
     canvas
-      ..drawCircle(light, 70 * u * in_, _fill(0xFF4A30DA))
-      ..drawCircle(light, 46 * u * in_, _fill(0xFF6246F0));
+      ..drawCircle(light, 70 * u * in_, _fill(0xFF8E59FF))
+      ..drawCircle(light, 46 * u * in_, _fill(0xFFA47BFF));
     void stick(double x, double top, int wood, int head, int i) {
       final double k = part(i, 4);
       final double foot = c.dy + 76 * u;
       final double y = foot - (foot - (c.dy + top * u)) * k;
       canvas
         ..drawRect(
-          Rect.fromLTRB(
-            c.dx + (x - 3.3) * u,
-            y,
-            c.dx + (x + 3.3) * u,
-            foot,
-          ),
-          _fill(wood),
+          Rect.fromLTRB(c.dx + (x - 3.3) * u, y, c.dx + (x + 3.3) * u, foot),
+          _wood(wood, foot, u),
         )
         ..drawOval(
           Rect.fromCenter(
@@ -280,7 +298,7 @@ class BrakePainter extends CustomPainter {
         canvas.drawPath(
           m.extractPath(0, m.length * smoke),
           Paint()
-            ..color = const Color(0xFFC9BEFF)
+            ..color = const Color(0xFFE6DCFF)
             ..style = PaintingStyle.stroke
             ..strokeWidth = 4.2 * u
             ..strokeCap = StrokeCap.round,
@@ -298,7 +316,7 @@ class BrakePainter extends CustomPainter {
       canvas.drawLine(
         Offset(x, foot),
         Offset(x, foot - 34 * u * last),
-        line..color = const Color(_cream),
+        line..shader = _wood(_cream, foot, u).shader,
       );
       final Path bent = Path()
         ..moveTo(x, foot - 33 * u)
@@ -332,8 +350,8 @@ class BrakePainter extends CustomPainter {
     final double in_ = part(0, 4);
     final Offset air = c + Offset(2 * u, -14 * u);
     canvas
-      ..drawCircle(air, 76 * u * in_, _fill(0xFFDA2F8E))
-      ..drawCircle(air, 53 * u * in_, _fill(0xFFEB57A8));
+      ..drawCircle(air, 76 * u * in_, _fill(0xFFFF5388))
+      ..drawCircle(air, 53 * u * in_, _fill(0xFFFF7EA7));
     // The book, open at the foot of the card.
     final double up = part(1, 4);
     final double y = c.dy + 30 * u + 44 * u * (1 - up);
@@ -361,7 +379,7 @@ class BrakePainter extends CustomPainter {
       canvas
         ..save()
         ..translate(0, 6 * u)
-        ..drawPath(half(side, 61, 32), _fill(0xFF5A0637))
+        ..drawPath(half(side, 61, 32), _fill(0xFF7A0B36))
         ..restore()
         ..drawPath(half(side, 55, 29), _fill(side < 0 ? 0xFFFFF7E2 : _cream));
       // Its lines, fewer and fewer: what was on them is in the air.
@@ -373,7 +391,7 @@ class BrakePainter extends CustomPainter {
           Offset(c.dx + side * from * u, y + (1 + i * 7) * u),
           Offset(c.dx + side * to * u, y + (0 + i * 7) * u),
           Paint()
-            ..color = const Color(0xFFE79AC0)
+            ..color = const Color(0xFFF29AB6)
             ..strokeWidth = 2.6 * u
             ..strokeCap = StrokeCap.round,
         );

@@ -24,6 +24,7 @@ import '../widgets/fit_text.dart';
 import '../data/skills.dart' show SkillGlyph;
 import 'start_big.dart';
 import 'start_flame.dart';
+import 'start_lines.dart';
 import 'start_icons.dart';
 import 'start_look.dart';
 import 'start_model.dart';
@@ -33,10 +34,9 @@ import 'start_tastes.dart';
 
 // ── What to train ───────────────────────────────────────────────────────
 
-/// What do you want to train? A list to go down, a line each: the sign, the
-/// name and what it is for, on the skill's own colour held back; picked, the
-/// colour is whole and a tick comes at its end, as on the page of the
-/// subjects.
+/// What do you want to train? The twelve on one page, two by two as the
+/// subjects are: each in its whole colour, its sign over its name; picked, a
+/// tick comes at its right, and the others step back into the dark.
 class StartSkills extends StatefulWidget {
   const StartSkills({super.key, required this.model});
 
@@ -73,60 +73,65 @@ class _StartSkillsState extends State<StartSkills>
   Widget build(BuildContext context) {
     final l = context.l10n;
     final StartGeo geo = StartGeo.of(context);
-    final double under = geo.foot + geo.button;
+    final List<Skill> all = startSkills();
+    final int rows = (all.length + 1) ~/ 2;
+    final double gap = geo.pick(10, middle: 9, small: 7);
     return StartPageFrame(
       title: StartTitle(l.startSkillsTitle),
       sub: StartSub(l.startSkillsLine),
-      needs: 300,
-      bottom: 0,
+      needs: geo.pick(440, middle: 400, small: 330),
       child: AnimatedBuilder(
         animation: _no,
         builder: (context, child) => Transform.translate(
           offset: Offset(math.sin(_no.value * math.pi * 3) * 5, 0),
           child: child,
         ),
-        child: ShaderMask(
-          blendMode: BlendMode.dstIn,
-          // Lost under the title as it goes up, and under the button.
-          shaderCallback: (r) => LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: const [
-              Color(0x00000000),
-              Colors.black,
-              Colors.black,
-              Color(0x00000000),
-            ],
-            stops: [
-              0,
-              geo.pick(20, small: 12) / r.height,
-              1 - (under + 52) / r.height,
-              1 - (under + 2) / r.height,
-            ],
-          ).createShader(r),
-          child: ListView(
-            key: const ValueKey('start-skills'),
-            padding: EdgeInsets.only(
-              top: geo.pick(24, middle: 20, small: 14),
-              bottom: under + 30,
-            ),
-            physics: const BouncingScrollPhysics(),
-            children: [
-              for (final (int i, Skill s) in startSkills().indexed)
-                Padding(
-                  padding: EdgeInsets.only(top: i == 0 ? 0 : 8),
-                  child: Rise(
-                    1,
-                    after: math.min(i, 8) * 42,
-                    child: _SkillLine(
-                      key: ValueKey('start-skill-${s.name}'),
-                      skill: s,
-                      on: widget.model.skills.contains(s.name),
-                      onTap: () => _pick(s.name),
+        child: Padding(
+          padding: EdgeInsets.only(top: geo.pick(22, middle: 16, small: 10)),
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final double w = (box.maxWidth - gap) / 2;
+              final double h = (box.maxHeight - gap * (rows - 1)) / rows;
+              return Column(
+                key: const ValueKey('start-skills'),
+                children: [
+                  for (int r = 0; r < rows; r++) ...[
+                    if (r > 0) SizedBox(height: gap),
+                    SizedBox(
+                      height: math.min(h, 96),
+                      child: Rise(
+                        1,
+                        after: r * 46,
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            for (int c = 0; c < 2; c++) ...[
+                              if (c > 0) SizedBox(width: gap),
+                              SizedBox(
+                                width: w,
+                                child: r * 2 + c < all.length
+                                    ? _SkillTile(
+                                        key: ValueKey(
+                                          'start-skill-${all[r * 2 + c].name}',
+                                        ),
+                                        skill: all[r * 2 + c],
+                                        on: widget.model.skills.contains(
+                                          all[r * 2 + c].name,
+                                        ),
+                                        any: widget.model.skills.isNotEmpty,
+                                        onTap: () => _pick(all[r * 2 + c].name),
+                                      )
+                                    : null,
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-            ],
+                  ],
+                ],
+              );
+            },
           ),
         ),
       ),
@@ -134,16 +139,20 @@ class _StartSkillsState extends State<StartSkills>
   }
 }
 
-class _SkillLine extends StatelessWidget {
-  const _SkillLine({
+class _SkillTile extends StatelessWidget {
+  const _SkillTile({
     super.key,
     required this.skill,
     required this.on,
+    required this.any,
     required this.onTap,
   });
 
   final Skill skill;
   final bool on;
+
+  /// Whether one is picked, this or another.
+  final bool any;
   final VoidCallback onTap;
 
   @override
@@ -151,87 +160,68 @@ class _SkillLine extends StatelessWidget {
     final l = context.l10n;
     final StartGeo geo = StartGeo.of(context);
     final Color full = skill.colour;
-    final Color ink = on ? inkOn(full) : Colors.white;
+    final bool off = any && !on;
+    final Color ink = off ? Colors.white.withValues(alpha: 0.86) : inkOn(full);
     final String name = l.skillName(skill.name);
-    final String line = l.skillLine(skill.name);
     return StartTap(
       onTap: onTap,
       picked: on,
-      label: '$name. $line',
+      label: '$name. ${l.skillLine(skill.name)}',
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 260),
         curve: Curves.easeOutCubic,
-        height: geo.pick(76, middle: 72, small: 64),
-        padding: const EdgeInsets.fromLTRB(18, 0, 16, 0),
         decoration: BoxDecoration(
-          color: on ? full : Color.lerp(full, Colors.black, 0.6),
-          borderRadius: BorderRadius.circular(22),
+          color: off ? Color.lerp(full, Colors.black, 0.56) : full,
+          borderRadius: BorderRadius.circular(geo.pick(20, small: 16)),
         ),
-        child: Row(
-          children: [
-            CustomPaint(
-              size: Size.square(geo.pick(32, small: 28)),
+        child: LayoutBuilder(
+          builder: (context, box) {
+            // Its sign over its name, or beside it where there is no room.
+            final bool tall = box.maxHeight >= 72;
+            final Widget sign = CustomPaint(
+              size: Size.square(tall ? 22 : 21),
               painter: SkillGlyph(skill, ink),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  FitText(
-                    name,
-                    maxLines: 1,
-                    minSize: 14,
-                    style: AppText.display(
-                      size: geo.pick(19, small: 17),
-                      weight: FontWeight.w600,
-                      height: 1.2,
-                      spacing: -0.35,
-                      color: ink,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  FitText(
-                    line,
-                    maxLines: 2,
-                    minSize: 12,
-                    balanced: true,
-                    style: AppText.body(
-                      size: 13,
-                      height: 1.25,
-                      color: ink.withValues(alpha: 0.76),
-                    ),
-                  ),
-                ],
+            );
+            final Widget words = FitText(
+              name,
+              maxLines: 2,
+              minSize: 12,
+              wholeWords: true,
+              style: AppText.display(
+                size: tall ? 15.5 : 14.5,
+                weight: FontWeight.w600,
+                height: 1.1,
+                spacing: -0.3,
+                color: ink,
               ),
-            ),
-            const SizedBox(width: 12),
-            SizedBox.square(
-              dimension: 26,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  AnimatedOpacity(
-                    opacity: on ? 0 : 1,
-                    duration: const Duration(milliseconds: 160),
-                    child: Container(
-                      width: 24,
-                      height: 24,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.32),
-                          width: 1.4,
-                        ),
+            );
+            return Stack(
+              children: [
+                if (tall) ...[
+                  Positioned(left: 13, top: 9, child: sign),
+                  Positioned(left: 14, right: 8, bottom: 9, child: words),
+                ] else
+                  Positioned.fill(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(13, 0, 12, 0),
+                      child: Row(
+                        children: [
+                          sign,
+                          const SizedBox(width: 10),
+                          Expanded(child: words),
+                          if (on) const SizedBox(width: 24),
+                        ],
                       ),
                     ),
                   ),
-                  StartTick(on: on, size: 26, disc: ink, ink: full),
-                ],
-              ),
-            ),
-          ],
+                Positioned(
+                  right: 11,
+                  top: tall ? 10 : (box.maxHeight - 22) / 2,
+                  child: StartTick(on: on, size: 22, disc: ink, ink: full),
+                ),
+              ],
+            );
+          },
         ),
       ),
     );
@@ -277,7 +267,8 @@ class StartBrake extends StatelessWidget {
                 line: words(b).$2,
                 ground: BrakePainter.grounds[b]!,
                 ink: BrakePainter.inks[b]!,
-                drawing: (shown) => BrakePainter(b, shown),
+                drawing: (shown) =>
+                    BrakePainter(b, shown, open: model.brake == b),
               ),
           ],
           picked: at < 0 ? null : at,
@@ -323,51 +314,52 @@ class _BrakeAnswer extends StatelessWidget {
       ),
     };
     final Color ink = BrakePainter.inks[brake]!;
-    return LayoutBuilder(
-      builder: (context, box) => FittedBox(
-        fit: BoxFit.scaleDown,
-        child: SizedBox(
-          width: box.maxWidth,
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(
-              22,
-              geo.pick(16, small: 10),
-              22,
-              geo.pick(18, small: 12),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _BrakeScene(brake: brake, model: model),
-                SizedBox(height: geo.pick(18, middle: 14, small: 10)),
-                FitText(
-                  said,
-                  maxLines: 1,
-                  minSize: 15,
-                  style: AppText.display(
-                    size: geo.pick(21, small: 18),
-                    height: 1.25,
-                    spacing: -0.3,
-                    color: ink,
-                  ),
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        22,
+        geo.pick(8, small: 4),
+        22,
+        geo.pick(22, middle: 18, small: 12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, box) => FittedBox(
+                fit: BoxFit.scaleDown,
+                child: SizedBox(
+                  width: box.maxWidth,
+                  child: _BrakeScene(brake: brake, model: model),
                 ),
-                const SizedBox(height: 2),
-                FitText(
-                  why,
-                  maxLines: 2,
-                  minSize: 13,
-                  style: AppText.body(
-                    size: geo.pick(15.5, small: 14),
-                    height: 1.35,
-                    weight: FontWeight.w500,
-                    color: ink.withValues(alpha: 0.82),
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
-        ),
+          SizedBox(height: geo.pick(10, small: 6)),
+          FitText(
+            said,
+            maxLines: 1,
+            minSize: 15,
+            style: AppText.display(
+              size: geo.pick(22, small: 18),
+              height: 1.25,
+              spacing: -0.3,
+              color: ink,
+            ),
+          ),
+          const SizedBox(height: 2),
+          FitText(
+            why,
+            maxLines: 2,
+            minSize: 13,
+            style: AppText.body(
+              size: geo.pick(16, small: 14),
+              height: 1.35,
+              weight: FontWeight.w500,
+              color: ink.withValues(alpha: 0.9),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -948,14 +940,7 @@ class StartGoal extends StatelessWidget {
               child: Transform.scale(
                 scale: 1 + 0.16 * k,
                 alignment: _foot,
-                child: SizedBox.square(
-                  dimension: 300,
-                  child: EmberFlame(
-                    days: model.goal,
-                    centre: const Alignment(0, 0.03),
-                    size: 208,
-                  ),
-                ),
+                child: LineFlame(days: model.goal, size: 236, held: k),
               ),
             ),
           ),

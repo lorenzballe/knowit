@@ -465,6 +465,14 @@ final List<_Shot> _shots = [
       m.touch();
     },
   ),
+  _Shot(
+    '09-skills-none',
+    StartPage.skills,
+    say: (model) {
+      _all(model);
+      model.skills = [];
+    },
+  ),
   const _Shot('09-skills', StartPage.skills, say: _all),
   const _Shot('10-brake', StartPage.brake, say: _all),
   for (final Brake b in Brake.values)
