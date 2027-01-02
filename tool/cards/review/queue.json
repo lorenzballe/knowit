@@ -6,10 +6,34 @@
    "question": "Attributed to a follower of Leonardo, what did today's Salvator Mundi fetch at a London sale in 1958?",
    "score": 0,
    "why": [
-    "the re-check proposes a correction: £45 (Sotheby's London, 1958) and the $450.3m Christie's sale both check out, but the cited Irish Times piece predates the sale and gives only a $100m estimate, leaving the answer's $450 million unsourced and the open-the-original reader confused; reference swapped for the report of the sale that states both figures."
+    "the re-check proposes a correction: Both figures hold (£45, Sotheby's London 1958; $450.3m, Christie's New York 2017), but the cited Irish Times page predates the sale and gives only the $100m estimate, so the card's $450 million had no source behind it; reference and source moved to the page that states both."
    ],
    "audit": false,
-   "since": "2026-12-03",
+   "since": "2027-01-02",
+   "from": "recheck"
+  },
+  {
+   "id": "space-perseverance-6",
+   "topic": "space",
+   "question": "Is bringing Perseverance's sealed samples back to Earth worth the billions it would cost?",
+   "score": 0,
+   "why": [
+    "the re-check proposes a correction: The cost figure holds, but the counterpoint's \"in 2025 the White House proposed cancelling it\" is now out of date: Congress gave MSR no money in the FY2026 law signed 23 January 2026 (joint explanatory statement: the agreement does not support the existing MSR program), so that sentence and the reference are updated."
+   ],
+   "audit": false,
+   "since": "2027-01-02",
+   "from": "recheck"
+  },
+  {
+   "id": "medicine-online-diagnosis-3",
+   "topic": "medicine",
+   "question": "Should people with new symptoms ask an AI chatbot before deciding whether to see a doctor?",
+   "score": 0,
+   "why": [
+    "the re-check proposes a correction: All figures still check out (1,298 participants, 94.9% LLMs alone, under 34.5% for users, no better than controls), but the preprint has since been peer-reviewed and published, so the reference now points to Nature Medicine 2026."
+   ],
+   "audit": false,
+   "since": "2027-01-02",
    "from": "recheck"
   }
  ]

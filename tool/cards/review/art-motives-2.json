@@ -20,6 +20,7 @@
   "move": "Ask how much of a price is the thing and how much the name.",
   "ask": "How much of what I pay is for the thing and how much for the name on it?",
   "trap": "Letting the $450 million pull the guess into the thousands or millions.",
+  "why": "Reputation is priced separately from the object, in art, wine, brands or degrees. When a valuation leans on a name, ask what evidence stands behind the name itself.",
   "keywords": [
     "salvator mundi",
     "leonardo",
@@ -36,10 +37,13 @@
   "shelf_life": "evergreen",
   "mature": false,
   "language": "en",
+  "skills": [
+    "culture"
+  ],
   "figure": "none",
-  "source": "ARTnews, Salvator Mundi sale, 2017",
+  "source": "ARTnews, Salvator Mundi record sale, 2017",
   "source_kind": "news_archive",
   "reference": "https://www.artnews.com/art-news/news/leonardo-da-vincis-salvator-mundi-sells-450-3-m-christies-new-york-9334/",
   "written": "2026-09-26",
-  "checked": "2026-12-03"
+  "checked": "2027-01-02"
 }
