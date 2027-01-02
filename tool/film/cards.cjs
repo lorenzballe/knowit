@@ -246,7 +246,8 @@ async function film(browser, dir, card, v) {
   const frame = async () => { await page.clock.runFor(1000 / FPS); await page.screenshot({path: path.join(dir, `f${String(n++).padStart(5, '0')}.jpg`), type:'jpeg', quality:93}); };
   const hold = async seconds => { for (let i = Math.round(seconds * FPS); i > 0; i--) await frame(); };
   // Its entrance, then a moment to read the question on it.
-  await hold(2.3);
+  const slides = process.env.HAND === 'slide';   // the finger moves a slider to 6, then says 70%: the film starts with the card already there
+  if (slides) for (let i = 0; i < 50; i++) await page.clock.runFor(1000 / FPS); else await hold(2.3);
   const playAt = n;
   if (process.env.HAND) {
     // A real finger: it presses, drags and taps with the browser's own pointer, a frame at a time.
@@ -254,6 +255,18 @@ async function film(browser, dir, card, v) {
     const at = (x, y, o, k) => page.evaluate(([x, y, o, k]) => { const f = document.getElementById('__f'); f.style.opacity = o; f.style.transform = `translate(${x}px,${y}px) scale(${k})`; }, [x, y, o, k]);
     const mid = q => page.evaluate(q => { const b = document.querySelector(q).getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }, q);
     const io = u => u < .5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2;
+    if (slides) {
+      const marks = {},box=await page.evaluate(()=>{const b=document.getElementById('slide').getBoundingClientRect();return[b.left,b.top+b.height/2,b.width]}),X=v=>box[0]+14+(box[2]-28)*v/13,Y=box[1];
+      const go = async (n, f) => { for (let i = 1; i <= n; i++) { const [x, y, o, k] = f(i / n); await at(x, y, o, k); await page.mouse.move(x, y); await frame(); } };
+      await hold(.2);marks.in = n; await go(12, u => [X(0) + 70 * (1 - io(u)), Y + 150 * (1 - io(u)), Math.min(1, u * 2), 1.15]);
+      marks.press = n; await page.mouse.down(); await go(4, u => [X(0), Y, 1, 1.15 - .25 * u]);
+      await go(20, u => [X(8.2*io(u)), Y, 1, .9]); await go(4, () => [X(8.2), Y, 1, .9]); await go(9, u => [X(8.2-2.2*io(u)), Y, 1, .9]); await go(4, () => [X(6), Y, 1, .9]);
+      await page.mouse.up(); marks.up = n; await go(3, u => [X(6), Y, 1, .9 + .25 * u]);
+      const [cx, cy] = await mid('#sure [data-v="70"]');
+      await go(11, u => [X(6) + (cx - X(6)) * io(u), Y + (cy - Y) * io(u), 1, 1.15]);
+      marks.tap = n; await go(3, u => [cx, cy, 1, 1.15 - .3 * u]); await page.mouse.down(); await page.mouse.up(); marks.back = n; await go(8, u => [cx, cy, 1 - u, .85 + .5 * u]);
+      fs.writeFileSync(path.join(dir, 'marks.json'), JSON.stringify(marks)); await hold(2.2);
+    } else {
     const [hx, hy] = await mid('.hint'); const marks = {};
     const go = async (n, f) => { for (let i = 1; i <= n; i++) { const [x, y, o, k] = f(i / n); await at(x, y, o, k); await page.mouse.move(x, y); await frame(); } };
     marks.in = n; await go(16, u => [hx + 90 * (1 - io(u)), hy + 160 * (1 - io(u)), Math.min(1, u * 2), 1.15]);
@@ -266,6 +279,7 @@ async function film(browser, dir, card, v) {
     marks.tap = n; await go(4, u => [cx, cy, 1, 1.15 - .3 * u]); await page.mouse.down(); await page.mouse.up(); await go(10, u => [cx, cy, 1 - u, .85 + .5 * u]);
     fs.writeFileSync(path.join(dir, 'marks.json'), JSON.stringify(marks));
     await hold(.5);
+    }
   } else {
   await page.evaluate(() => { const f = typeof Kit !== 'undefined' && Kit.play && Kit.play[document.querySelector('.card')?.id]; window.__played = f ? 'playing' : 'none'; if (f) Promise.resolve(f()).then(() => { window.__played = 'done'; }, e => { window.__played = 'failed: ' + e; }); });
   for (let i = 0; i < 60 * FPS; i++) {

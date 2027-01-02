@@ -6,13 +6,15 @@
 | --- | --- |
 | `onboarding_film.dart` | the real welcome, frame by frame: `FILM_OUT=dir flutter test tool/film/onboarding_film.dart` |
 | `new_cards/make.py` | the bank the film is shot from: the app's cards, six drawn for the film (`new_cards/*.js`) and a slower gesture for eight |
-| `cards.cjs` | one card playing itself, frame by frame: `BANK=<that bank> SHORT=1 SC=3.5 PRE=h_ node cards.cjs <card id>` |
+| `cards.cjs` | one card playing itself, frame by frame: `BANK=<that bank> SHORT=1 SC=3.5 PRE=h_ node cards.cjs <card id>`; with `HAND=slide` a finger moves its slider, then says how sure |
 | `faces.dart`, `faces.py` | the app's own card, both sides, tap by tap: `FILM_OUT=faces flutter test tool/film/faces.dart`, then `python faces.py` in the working folder |
 | `pages.patch` | the cameras for Explore, the twenty pages, the paths and a book's page, and the deal without delicate cards. Never commit it applied: `git worktree add ../shots && cd ../shots && git apply tool/film/pages.patch`, then `SHOTS=<working folder>/pg MODE=all R=2 H=4000 flutter test --no-pub tool/film_pages.dart --update-goldens --dart-define=SEED=b` for Explore, `MODE=subjects SUBJ=space,art,... R=0.8 H=5120` and `SEED=film` for the pages, `MODE=paths` for `paths.json`; `tool/film_book.dart` with `SHOTS=<working folder>/pg/book` for the book |
 | `rows.py` | `python rows.py <folder of the photographs>`: the rows of Explore at their full length, cut into tiles, and the page they stand on (`a/pg/row_*.jpg`, `a/pg/explore_E.jpg`, `a/pg/all_E.jpg`, and `rows.js`: the line `ROWS` of `film.js`), from `MODE=rows H=5200 FOLLOW=<paths in order> LIMIT=27` of the patched `film_pages.dart`, with `KEPT=true`. It leaves out the coins, which the owner does not like |
 | `rest.py` | those photographs, the paths and the covers made ready for the film (`a/pg/`, `a/bk/`), and `rest_data.js`: the lines `ROADS`, `CHAPTERS`, `BOOKS`, `SWAN` of `film.js` |
 | `roads.cjs` | the app's own drawn roads taken apart in layers, so that they can move (`a/rd/`): `APP=<a checkout of main, where tool/paths/art is> node roads.cjs <working folder>/a/rd`, a few minutes; a last word such as `money` makes only the files that match it. It runs the app's drawing code and stops if that code has changed where it is cut |
 | `reels.py` | the real films of the opening, fetched and cut to the shape of a phone (`r/`) |
+| `phone.cjs` | what the phone of the opening shows, as clear pictures over the films (`a/ph/`): `node phone.cjs` in the working folder, once `film.html` is there |
+| `ideas/` | the ideas of 2 January 2027, filmed apart and not in the film yet (below) |
 | `film.js`, `film.css` | the film itself: scenes, words, the wall of cards, and the picture in depth (`GL`, WebGL2 in plain Chromium) |
 | `build.py` | puts icons, sprite and scripts into `film.html` |
 | `score.py` | the music and sounds, written on the film's own cuts: `python score.py <folder of sound effects> F`, after `shot.cjs`, which writes the film's own times in `times.json` |
@@ -37,6 +39,35 @@ film goes out. The Language one he has not judged yet: the word for crisis taken
 bank (`language-chinese-characters-9`), its characters are outlines of Noto Serif SC Black (open licence).
 
 What the film says must stay true: every question comes from a card of the app.
+
+## The cut of 2 January 2027, evening (82 s): the opening made again
+
+The owner asked for the opening to be refined, and for Persuasion to leave the road: it stood next to another violet. To go
+back, take `film.js`, `score.py` and `roads.cjs` from 67ef8e5ad. What is different:
+
+| From | What happens |
+| --- | --- |
+| 0 | the phone is a solid one (`PH3`: metal, glass, lamps): a line of light turns and is the phone, it wakes for a notice, it is opened and swiped, and its films go on outside the glass |
+| 3.4 | the films are thirteen turning drums (`COL`: laid out so that no two alike touch where they stop), and the clock runs through the hour over them |
+| 5.2 | the drums stop one after the other, and at 5.86 so does the music: only a room and a clock are left |
+| 8.4 | under "Name one thing you learned." the films turn away one by one; the cat stays |
+| 10.7 | the cat turns on its edge and is a line; the line writes "So we built an app that makes you think."; then it is the edge of the deck that opens into the fan. Nothing is cut away |
+| 38.9 | the road has eight hills: Persuasion is out, and Space and Food stand where Cinema and Music were, two more violets side by side. Six worlds instead of seven, with more time each |
+
+### Ideas, still to be decided
+
+Filmed apart so that the owner could choose by number; none of them is in the film. `ideas/ideas.js` and `ideas/cats.js` go
+into `film.js` before its last lines (`window.DUR`), with a longer `DUR`; they write their seconds as the film's own.
+
+1. The cat of the phone is grey and the one that is left at the end of the hour is orange (`ideas/greycat.py` makes `r/cat2/`
+   out of `r/cat/`; the phone takes it in `look`). After the name: "What colour was the cat?", "Orange.", the two cats, "Did
+   you notice?", and the line with which the film begins, so that it can start again without a cut.
+2. The last question over the cards, which light up where the films went out.
+3. One card played for real: `psychology-spotlight`, filmed with `PRE=q_ HAND=slide node cards.cjs psychology-spotlight`.
+4. The first joke of `middle.js` (below).
+5. The message on the lock screen, "Call me when you can", gets its answer after "Fifteen minutes went by."
+
+`ideas/score_cats.py` and `ideas/score_ideas.py` write their sound with the instruments of `score.py`.
 
 ## The cut of 2 January 2027 (82 s): the skills on top, a world for each
 

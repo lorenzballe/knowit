@@ -73,12 +73,61 @@ const BARS=`<svg class="ic3" viewBox="0 0 80 15"><g fill="#fff"><rect x="0" y="9
 function device(p,q=p){const bt=(l,y,h)=>`<i class="bt" style="${l?'left':'right'}:-2.600px;top:${y}px;width:5px;height:${h}px"></i>`;
  const o=el(p,bt(1,172,34)+bt(1,236,64)+bt(1,314,64)+bt(0,258,104)+`<div class="fr"></div><div class="gl"></div><div class="sn"></div>`,'','dv'),ov=el(q,`<div class="re"></div><div class="tm">9:04</div>${BARS}<div class="is"><i></i></div>`,'','dv');
  return{o,ov,sn:o.querySelector('.sn'),at(cx,top,s){const m=`translate(${cx-234*s}px,${top-14*s}px) scale(${s})`;tr(o,m);tr(ov,m)}}}
+/* ═══ the phone of the first three seconds: a real solid, metal and glass, in a black room with a few lamps.
+   Points of the app (468 by 984, 52 thick). It adds up several looks a frame, as gl.js does, in linear light ═══ */
+const PH3=(()=>{
+ const Q=Math.max(1,window.devicePixelRatio||1),W=Math.round(1920*Q),H=Math.round(1080*Q),cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.style.cssText='position:absolute;left:0;top:0;width:1920px;height:1080px';
+ const g=cv.getContext('webgl2',{antialias:false,alpha:false,preserveDrawingBuffer:true});g.getExtension('EXT_color_buffer_float');g.getExtension('EXT_float_blend');const AN=g.getExtension('EXT_texture_filter_anisotropic');
+ const sh=(k,s)=>{const o=g.createShader(k);g.shaderSource(o,'#version 300 es\nprecision highp float;\n'+s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw new Error(g.getShaderInfoLog(o));return o};
+ const prog=(v,f)=>{const p=g.createProgram();g.attachShader(p,sh(g.VERTEX_SHADER,v));g.attachShader(p,sh(g.FRAGMENT_SHADER,f));g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw new Error(g.getProgramInfoLog(p));return new Proxy({p},{get:(o,n)=>n==='p'?p:o[n]??(o[n]=g.getUniformLocation(p,n))})};
+ const BODY=prog(`layout(location=0)in vec3 a;layout(location=1)in vec3 n;uniform mat3 R;uniform vec3 sc;uniform vec2 at,jit;out vec3 P,N,G;const float D=2600.;
+void main(){P=a;N=R*n;G=R*a;float w=(D+26.-G.z)/D;gl_Position=vec4((G.xy*sc.x+at)/vec2(960.,540.)+jit*w,(.5-G.z/1400.)*w,w);}`,
+`in vec3 P,N,G;out vec4 o;uniform sampler2D tx;uniform float on,wet;uniform vec4 L[8];uniform vec3 C[4];
+float rr(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return min(max(q.x,q.y),0.)+length(max(q,0.))-r;}
+float bx(float x,float h,float s){return smoothstep(-h-s,-h+s,x)*(1.-smoothstep(h-s,h+s,x));}
+vec3 env(vec3 r,float s){float a=atan(r.x,r.z),e=asin(clamp(r.y,-1.,1.));vec3 c=vec3(0);for(int i=0;i<4;i++){float d=a-L[2*i].x;d-=6.28318*floor(d/6.28318+.5);vec2 h=L[2*i].zw;c+=C[i]*bx(d,h.x,s+L[2*i+1].x)*bx(e-L[2*i].y,h.y,s+L[2*i+1].x);}return c;}
+void main(){vec3 V=normalize(vec3(0.,0.,2626.)-G),n=normalize(N);float nv=max(dot(n,V),0.);vec3 r=reflect(-V,n);float d=-rr(P.xy,vec2(234.,492.),76.);
+ bool front=P.z>25.9&&d>6.6;vec3 c;
+ if(front){float F=.035+.965*pow(1.-nv,5.);c=env(r,.075)*F*wet;float s=rr(P.xy,vec2(220.,478.),62.),px=fwidth(s);vec2 uv=vec2(P.x/440.+.5,.5-P.y/956.);c+=texture(tx,uv).rgb*on*(1.-smoothstep(-px,px,s));}
+ else{float band=abs(P.x)>233.&&abs(abs(P.y)-372.)<3.?.35:1.;vec3 T=vec3(.86,.83,.79);c=T*band*(env(r,.06)*.62+env(r,.34)*.30)+T*.006;}
+ o=vec4(c,1.);}`);
+ const QUAD=`const vec2 q[4]=vec2[4](vec2(-1,-1),vec2(1,-1),vec2(-1,1),vec2(1,1));out vec2 uv;void main(){gl_Position=vec4(q[gl_VertexID],0.,1.);uv=q[gl_VertexID]*.5+.5;}`;
+ const ADD=prog(QUAD,`in vec2 uv;out vec4 o;uniform sampler2D tx;uniform float k;void main(){o=vec4(min(texture(tx,uv).rgb,vec3(1.6))*k,1.);}`);
+ const SHOW=prog(QUAD,`in vec2 uv;out vec4 o;uniform sampler2D tx;void main(){vec3 c=clamp(texture(tx,uv).rgb,0.,1.);o=vec4(mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c)),1.);}`);
+ // a flat shape with round corners, given a thickness and a round edge
+ const solid=(hw,hh,R,T,b,f=p=>p)=>{const ol=[],K=14;for(const [cx,cy,a0] of [[hw-R,hh-R,0],[R-hw,hh-R,90],[R-hw,R-hh,180],[hw-R,R-hh,270]])for(let i=0;i<=K;i++){const a=(a0+90*i/K)*Math.PI/180;ol.push([cx+R*Math.cos(a),cy+R*Math.sin(a),Math.cos(a),Math.sin(a)])}
+  const rows=[];for(let i=0;i<=8;i++){const a=Math.PI/2*i/8;rows.push([b*(1-Math.sin(a)),T/2-b+b*Math.cos(a),Math.sin(a),Math.cos(a)])}for(let i=8;i>=0;i--){const a=Math.PI/2*i/8;rows.push([b*(1-Math.sin(a)),-(T/2-b+b*Math.cos(a)),Math.sin(a),-Math.cos(a)])}
+  const v=[],ix=[],n=ol.length,add=(p,q)=>{v.push(...f(p),...f(q));return v.length/6-1};
+  for(const [d,z,s,c] of rows)for(const [x,y,nx,ny] of ol)add([x-nx*d,y-ny*d,z],[nx*s,ny*s,c]);
+  for(let j=0;j<rows.length-1;j++)for(let i=0;i<n;i++){const a=j*n+i,e=j*n+(i+1)%n;ix.push(a,a+n,e,e,a+n,e+n)}
+  for(const [j,c] of [[0,1],[rows.length-1,-1]]){const m=add([0,0,c*T/2],[0,0,c]),s=v.length/6;for(let i=0;i<n;i++){const [x,y,nx,ny]=ol[i],d=rows[j][0];add([x-nx*d,y-ny*d,c*T/2],[0,0,c])}for(let i=0;i<n;i++)ix.push(m,s+i,s+(i+1)%n)}
+  return[v,ix]};
+ const V=[],I=[],join=([v,ix])=>{const o=V.length/6;for(const x of v)V.push(x);for(const x of ix)I.push(x+o)};join(solid(234,492,76,52,7));
+ // the keys: four small pills on the sides
+ {const mk=(s,top,h)=>{const [v,ix]=solid(h/2,8.5,8.4,6.4,1.3);for(let i=0;i<v.length;i+=6){const [x,y,z,nx,ny,nz]=v.slice(i,i+6);v[i]=s*(z+233.4);v[i+1]=x+492-top-h/2;v[i+2]=-s*y;v[i+3]=s*nz;v[i+4]=nx;v[i+5]=-s*ny}join([v,ix])};mk(-1,172,34);mk(-1,236,64);mk(-1,314,64);mk(1,258,104)}
+ const va=g.createVertexArray();g.bindVertexArray(va);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(V),g.STATIC_DRAW);for(const i of[0,1]){g.enableVertexAttribArray(i);g.vertexAttribPointer(i,3,g.FLOAT,false,24,i*12)}g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),g.STATIC_DRAW);g.bindVertexArray(null);const e0=g.createVertexArray();
+ const tgt=dep=>{const t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.texStorage2D(g.TEXTURE_2D,1,g.RGBA16F,W,H);for(const k of[g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(g.TEXTURE_2D,k,g.NEAREST);const f=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,f);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,t,0);if(dep){const r=g.createRenderbuffer();g.bindRenderbuffer(g.RENDERBUFFER,r);g.renderbufferStorage(g.RENDERBUFFER,g.DEPTH_COMPONENT24,W,H);g.framebufferRenderbuffer(g.FRAMEBUFFER,g.DEPTH_ATTACHMENT,g.RENDERBUFFER,r)}return{t,f}},S=tgt(true),A=tgt(false);
+ // what the glass shows
+ const sc=document.createElement('canvas');sc.width=880;sc.height=1912;const x=sc.getContext('2d'),tx=g.createTexture();g.bindTexture(g.TEXTURE_2D,tx);g.texStorage2D(g.TEXTURE_2D,11,g.SRGB8_ALPHA8,880,1912);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);for(const k of[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,k,g.CLAMP_TO_EDGE);if(AN)g.texParameterf(g.TEXTURE_2D,AN.TEXTURE_MAX_ANISOTROPY_EXT,8);
+ const glass=()=>{g.bindTexture(g.TEXTURE_2D,tx);g.texSubImage2D(g.TEXTURE_2D,0,0,0,880,1912,g.RGBA,g.UNSIGNED_BYTE,sc);g.generateMipmap(g.TEXTURE_2D)};
+ const hal=(i,b)=>{let f=1,r=0;i++;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r};
+ // pose(t): {yaw,pitch,roll,s,x,y,on,wet,lamps:[[azimuth,height,half width,half height,softness,light,[r,g,b]]...]}
+ function draw(t,k,n,M,shut,pose){g.viewport(0,0,W,H);g.bindFramebuffer(g.FRAMEBUFFER,A.f);g.clearColor(0,0,0,1);g.clear(g.COLOR_BUFFER_BIT);
+  for(let m=0;m<M;m++){const i=k*M+m,p=pose(t+(m+.5)/M*shut),[a,b,c]=[p.yaw,p.pitch,p.roll||0].map(v=>v*Math.PI/180),[sa,ca,sb,cb,sc_,cc]=[Math.sin(a),Math.cos(a),Math.sin(b),Math.cos(b),Math.sin(c),Math.cos(c)];
+   // turned about its own height, then leaned, then tilted
+   const Y=[[ca,0,sa],[0,1,0],[-sa,0,ca]],X=[[1,0,0],[0,cb,-sb],[0,sb,cb]],Z=[[cc,-sc_,0],[sc_,cc,0],[0,0,1]],mul=(p,q)=>p.map((_,i)=>[0,1,2].map(j=>p[i][0]*q[0][j]+p[i][1]*q[1][j]+p[i][2]*q[2][j])),R=mul(Z,mul(X,Y));
+   g.bindFramebuffer(g.FRAMEBUFFER,S.f);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.enable(g.DEPTH_TEST);g.disable(g.BLEND);g.useProgram(BODY.p);g.uniformMatrix3fv(BODY.R,true,R.flat());g.uniform3f(BODY.sc,p.s,0,0);g.uniform2f(BODY.at,p.x||0,p.y||0);g.uniform2f(BODY.jit,(hal(i,5)-.5)*2/W,(hal(i,7)-.5)*2/H);g.uniform1f(BODY.on,p.on);g.uniform1f(BODY.wet,p.wet);
+   const l=[],c3=[];for(let q=0;q<4;q++){const e=p.lamps[q]||[0,0,0,0,0,0,[0,0,0]];l.push(e[0]*Math.PI/180,e[1]*Math.PI/180,e[2]*Math.PI/180,e[3]*Math.PI/180,e[4],0,0,0);c3.push(...e[6].map(v=>v*e[5]))}g.uniform4fv(BODY.L,l);g.uniform3fv(BODY.C,c3);
+   g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,tx);g.uniform1i(BODY.tx,0);g.bindVertexArray(va);g.drawElements(g.TRIANGLES,I.length,g.UNSIGNED_SHORT,0);
+   g.disable(g.DEPTH_TEST);g.bindFramebuffer(g.FRAMEBUFFER,A.f);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE);g.useProgram(ADD.p);g.bindTexture(g.TEXTURE_2D,S.t);g.uniform1i(ADD.tx,0);g.uniform1f(ADD.k,1/M);g.bindVertexArray(e0);g.drawArrays(g.TRIANGLE_STRIP,0,4);g.disable(g.BLEND)}
+  g.bindFramebuffer(g.FRAMEBUFFER,null);g.useProgram(SHOW.p);g.bindTexture(g.TEXTURE_2D,A.t);g.uniform1i(SHOW.tx,0);g.bindVertexArray(e0);g.drawArrays(g.TRIANGLE_STRIP,0,4)}
+ return{cv,sc,x,glass,draw}})();
 // a small copy of a filmed card, for when many play at once
 const small=(p,id,a,b,map,css)=>{const d=clip(p,id,a,b,map,css,520,861);clips[clips.length-1].id='s_'+id;return d};
 
 /* ═══ 1 · an hour of scrolling: real films, real colours ═══ */
-const s1=scene(0,8);
-const REEL=[['22732','juniper.the.cat','he knows what he did','412K'],['41859','slowbrew','first pour of the day','88K'],['51757','movesbyk','part 2 is even better','1.2M'],['51500','above.the.sea','take me back','640K'],['44007','sliceclub','wait for the pull','931K'],['4157','nightsky','sound on','2.1M'],['5111','sugarstudio','make a wish','77K'],['1479','biscuit.daily','POV: you said “walk”','1.8M'],['50433','neon.room','who else is still up','356K'],['10434','freshcut','so satisfying','504K'],['63','redline','one day','219K'],['1191','goldenhour','no filter','690K'],['4188','frontrow','I was there','1.4M'],['1168','bloom','colour of the week','45K'],['4447','2am.city','somewhere at 2 a.m.','810K'],['10429','citrus','oddly calming','98K'],['1545','those.eyes','look closer','2.4M'],['830','bpm','wait for the drop','377K'],['5107','sugarstudio','just one slice','1.1M'],['677','powderpaint','in slow motion','602K'],['4067','citylights','30 seconds of peace','143K'],['372','bigbite','rate this out of 10','720K'],['51283','movesbyk','part 47','3.3M'],['4035','northbound','it moved!!','905K'],['1548','goodboys','his name is Oreo','1.6M'],['50800','citrus','you can smell this','64K'],['4127','bpm','the crowd was wild','288K'],['2168','goldenhour','last day of summer','512K'],['371','glossed','the shade though','427K'],['4103','juniper.the.cat','if I fits','2.7M'],['10419','freshcut','market haul','39K'],['41108','sweet.tooth','watch till the end','866K'],['1778','those.eyes','5 more minutes','1.9M'],['4064','nightsky','happy new year','154K'],['10428','freshcut','day 12 of juice','58K'],['44001','sliceclub','last piece, who wants it','333K']];
+const s1=scene(0,10.98);
+const REEL=[['cat','juniper.the.cat','he knows what he did','412K'],['41859','slowbrew','first pour of the day','88K'],['51757','movesbyk','part 2 is even better','1.2M'],['51500','above.the.sea','take me back','640K'],['44007','sliceclub','wait for the pull','931K'],['4157','nightsky','sound on','2.1M'],['5111','sugarstudio','make a wish','77K'],['1479','biscuit.daily','POV: you said “walk”','1.8M'],['50433','neon.room','who else is still up','356K'],['10434','freshcut','so satisfying','504K'],['63','redline','one day','219K'],['1191','goldenhour','no filter','690K'],['4188','frontrow','I was there','1.4M'],['1168','bloom','colour of the week','45K'],['4447','2am.city','somewhere at 2 a.m.','810K'],['10429','citrus','oddly calming','98K'],['1545','those.eyes','look closer','2.4M'],['830','bpm','wait for the drop','377K'],['5107','sugarstudio','just one slice','1.1M'],['677','powderpaint','in slow motion','602K'],['4067','citylights','30 seconds of peace','143K'],['372','bigbite','rate this out of 10','720K'],['51283','movesbyk','part 47','3.3M'],['4035','northbound','it moved!!','905K'],['1548','goodboys','his name is Oreo','1.6M'],['50800','citrus','you can smell this','64K'],['4127','bpm','the crowd was wild','288K'],['2168','goldenhour','last day of summer','512K'],['371','glossed','the shade though','427K'],['4103','juniper.the.cat','if I fits','2.7M'],['10419','freshcut','market haul','39K'],['41108','sweet.tooth','watch till the end','866K'],['1778','those.eyes','5 more minutes','1.9M'],['4064','nightsky','happy new year','154K'],['10428','freshcut','day 12 of juice','58K'],['44001','sliceclub','last piece, who wants it','333K']];
 const heart=(c='#fff')=>`<svg viewBox="0 0 24 24" style="position:static;width:2.9em;height:2.9em"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.6A5 5 0 0 1 22 8c0 4-3 7.500-10 13z" fill="${c}"/></svg>`;
 function reel(p,k,w,css='',like=0){const [id,who,cap,n]=REEL[((k%36)+36)%36],h=w*16/9;const d=el(p,`<canvas width="576" height="1024" style="position:absolute;left:0;top:0;width:100%;height:100%"></canvas><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.16),transparent 18%,transparent 62%,rgba(0,0,0,.62))"></div>
 <div style="position:absolute;right:1em;bottom:9em;display:flex;flex-direction:column;align-items:center;gap:1.5em;filter:drop-shadow(0 .1em .4em rgba(0,0,0,.45))"><div style="text-align:center">${heart(like?'#FF2D5F':'#fff')}<div style="font:700 1.15em Figtree;margin-top:-.1em">${n}</div></div><svg viewBox="0 0 24 24" style="position:static;width:2.7em;height:2.7em"><path d="M12 3C6.500 3 2 6.700 2 11.300c0 2.500 1.300 4.700 3.400 6.200L4.800 21.500l4.400-2.200c.9.200 1.800.3 2.800.3 5.500 0 10-3.700 10-8.300S17.500 3 12 3z" fill="#fff"/></svg><svg viewBox="0 0 24 24" style="position:static;width:2.7em;height:2.7em"><path d="M13.500 4v4.300C6.500 9 3 13.500 2 20c3-4 6.500-5.600 11.500-5.600V19L22 11.500z" fill="#fff"/></svg></div>
@@ -86,45 +135,60 @@ function reel(p,k,w,css='',like=0){const [id,who,cap,n]=REEL[((k%36)+36)%36],h=w
  d._=[d.firstChild.getContext('2d'),id,-1,(k*37%150+150)%150];return d}
 const play=(d,t)=>{const [g,id,last,o]=d._;let n=(Math.floor(t*30)+o)%298;if(n>149)n=298-n;if(n===last)return;d._[2]=n;return rframe(id,n).then(i=>g.drawImage(i,0,0,576,1024))};
 const rc=new Map();async function rframe(id,n){const u=`r/${id}/${String(n+1).padStart(3,'0')}.jpg`;if(rc.has(u))return rc.get(u);const i=new Image();i.src=u;await i.decode();rc.set(u,i);if(rc.size>150)rc.delete(rc.keys().next().value);return i}
-{const TW=300,TH=TW*16/9,G=24,H0=TH+G,S0=.9756,Z0=PHH*S0/TH,RW=PHH*9/16,CR=(RW-PHW)/2;s1.style.isolation='isolate';
- // the wall: nine columns, each running its own way. the middle one begins with the film that is on the phone
- const COL=[[35,12,30,2,20],[18,20,32,26,13],[6,3,22,9,14],[24,21,11,16,33],[5,8,29,4,27],[1,14,7,12,25],[13,0,17,31,34],[34,26,2,30,6],[9,16,35,22,21]];
- const wall=el(s1,'','position:absolute;left:960px;top:540px;width:0;height:0;z-index:2'),cols=COL.map((q,j)=>[j-4,q.map((k,y)=>reel(wall,k,TW,'left:0;top:0;will-change:transform',(j-4+y)%4===0))]);
- // on the phone a film is wider than the glass, and there is a bar under it: where its signs stand depends on how much of that is left (c, 1 to 0)
- const fit=(r,c)=>{const e=c*CR/(RW/30),[,,a,b]=r.children;a.style.right=1+e+'em';a.style.bottom=9+2.6*c+'em';b.style.left=1.3+e+'em';b.style.bottom=1.7+4.4*c+'em'};
- // one phone, drawn by a line of light, then switched on
- const FS=[0,1,2,7,5],D=device(s1);D.o.style.zIndex=1;D.ov.style.zIndex=3;
- const feed=FS.map((k,i)=>{const r=reel(D.sn,k,RW,`left:${-CR}px;top:${i*PHH}px;border-radius:0`,i%2===0);fit(r,1);return r});
- const nav=`<svg viewBox="0 0 440 84" style="left:0;top:872px;width:440px;height:84px"><rect width="440" height="84" fill="#000"/><g fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M34 28.500L45 19l11 9.500V41h-7.500v-7.500h-7V41H34z" fill="#fff"/><circle cx="131" cy="29" r="8.500"/><path d="M137.500 35.500l6 6"/><rect x="198" y="17" width="44" height="26" rx="8" fill="#fff" stroke="none"/><path d="M220 24v12M214 30h12" stroke="#000" stroke-width="2.600"/><path d="M296 20h24v16h-13l-6 6v-6h-5z"/><circle cx="395" cy="24" r="5.500"/><path d="M384.500 42c1-7 6-9 10.500-9s9.500 2 10.500 9"/></g></svg><div style="position:absolute;left:0;width:440px;top:80px;text-align:center;font:600 17px Figtree;letter-spacing:-.01em;color:rgba(255,255,255,.62);text-shadow:0 1px 6px rgba(0,0,0,.35)">Following<span style="margin-left:22px;color:#fff">For you</span></div>`;
- const chrome=el(D.ov,nav,'left:14px;top:14px;width:440px;height:956px;border-radius:62px;overflow:hidden');D.ov.prepend(chrome);
- const ln=el(s1,'<svg width="468" height="984"><path d="M234 2H392a74 74 0 0 1 74 74V908a74 74 0 0 1-74 74H76a74 74 0 0 1-74-74V76a74 74 0 0 1 74-74Z" fill="none" stroke="#fff" stroke-width="4.500" style="filter:drop-shadow(0 0 12px #fff)"/></svg>','position:absolute;left:0;top:0;width:468px;height:984px;transform-origin:0 0;z-index:4'),L=ln.querySelector('path');
- const sw=[[1.75,1],[2.25,2],[2.625,3],[3.0,4]],zoom=t=>Math.exp(lerp(Math.log(Z0),Math.log(.78),E.io(part(t,3.5,5.3)))),turn=t=>-5*E.io(part(t,3.7,5.4));
- tick(0,3.8,async t=>{const e=50*E.sine(part(t,0,.96));gsap.set(L,{drawSVG:`${50-e}% ${50+e}%`});const on=E.o3(part(t,.98,1.14)),gone=1-part(t,3.5,3.72),s=S0*(t<3.5?lerp(.95,1,E.out(part(t,.9,1.6))):zoom(t)/Z0);
-  D.at(960,540-478*s,s);tr(ln,`translate(${960-234*s}px,${540-492*s}px) scale(${s})`);show(ln,1-part(t,1.02,1.5));show(D.o,on*gone);show(D.ov,on*(1-part(t,3.5,3.62)));show(D.sn,t<3.5?1:0);
-  let p=0;for(const [a,v] of sw)p=lerp(p,v,E.out(part(t,a,a+.5)));feed.forEach(r=>tr(r,`translateY(${-p*PHH}px)`));const z=Math.floor(p);await Promise.all(feed.map((r,i)=>i>=z&&i<=z+1&&on&&t<3.5?play(r,t):0))});
- const off=t0=>{const t=t0<5.4?t0:5.4+.25*E.o3(part(t0,5.4,6.15)),u=Math.max(0,t-3.5);return 560*u+300*u**2.7};
- tick(3.45,8,async t=>{const z=zoom(t),w=[],T=5*H0,far=950*(1-E.out(part(t,3.5,4.1)));tr(wall,`scale(${z}) rotate(${turn(t)}deg)`);
-  cols.forEach(([x,c])=>{const s=off(t)*(x?(1+.12*Math.sin(x*2.3))*(x%2?-1:1):E.sine(part(t,3.5,4.1))),X=x*(TW+G)+Math.sign(x)*far;
-   c.forEach((r,i)=>{let y=((i*H0-s+x*141)%T+T)%T;if(y>T-2*H0)y-=T;tr(r,`translate(${X-TW/2}px,${y-TH/2}px)`);const vis=Math.abs(X*z)<960+TW*z&&Math.abs(y*z)<620+TH*z/2;show(r,vis?1:0);if(vis)w.push(play(r,t));r._p=[X,y];
-    if(!x&&!i){const k=1-E.io(part(t,3.5,3.9));fit(r,k);r.style.clipPath=k>0?`inset(0 ${CR*TW/RW*k}px round ${lerp(TW*.085,62*TW/RW,k)}px)`:'none'}})});await Promise.all(w)});
- tick(0,8,t=>show(wall,t>=3.5?1:0));
- const l=H(s1,'You opened',0,470,112,'left:auto;right:1258px;z-index:4'),r=H(s1,'your phone.',1258,470,112,'z-index:4');inn(l,.95,{s:.09});inn(r,1.2,{s:.09});tl.to([l,r],{opacity:0,duration:.18},3.3);
- const shd=el(s1,'','position:absolute;inset:0;z-index:4;background:radial-gradient(760px 330px at 960px 540px,rgba(0,0,0,.80),rgba(0,0,0,.5) 48%,rgba(0,0,0,0) 100%)');tick(0,8,t=>show(shd,part(t,3.62,4.1)));
- const low=el(s1,'','position:absolute;inset:0;z-index:4;background:#000');tick(0,8,t=>show(low,.55*E.sine(part(t,5.95,6.4))));
- const ck=el(s1,'9:04','left:0;width:1920px;text-align:center;top:385px;font-size:270px;letter-spacing:.012em;font-variant-numeric:tabular-nums;color:#fff;z-index:5','h');
- tick(0,8,t=>{const m=Math.round(60*Math.pow(part(t,4,5.85),1.25)),h=9+Math.floor((4+m)/60),mm=(4+m)%60;ck.textContent=`${h}:${String(mm).padStart(2,'0')}`;show(ck,t<6?E.o3(part(t,3.62,3.95)):0);tr(ck,`scale(${lerp(.8,1,E.out(part(t,3.62,4.3)))+.1*part(t,4,6)})`)});
- // the hour is over: the films go out one by one, like windows at night, the farthest first
- const L2=H(s1,'An hour *went* *by.*',null,455,160,'color:#fff;z-index:5');inn(L2,6.05,{s:.08,d:.5});tl.to(L2,{opacity:0,duration:.25},7.72);
- const rr=rnd(9),all=cols.flatMap(([x,c])=>c.map(r=>[r,rr()]));
- tick(3.45,8,t=>all.forEach(([r,q])=>{const [x,y]=r._p||[0,0];if(t<6.2)r._o=6.35+1.15*cl(1-Math.hypot(x,y)/1500)*.8+q*.28;const v=1-part(t,r._o,r._o+.09);r.style.filter=v<1?`brightness(${v})`:''}))}
+{const TW=300,TH=TW*16/9,G=24,H0=TH+G,S0=.9756,Z0=PHH*S0/TH,RW=PHH*9/16,CR=(RW-PHW)/2,SWAP=2.98;s1.style.isolation='isolate';
+ // ── the phone: a line of light that turns and is a phone, wakes for a notice, is opened, is swiped. after SWAP its films go on outside the glass
+ const SW=[2,2.5,2.75],UP=1.5,imgs={};for(const n of['lock','note','nav','bar','time','r0','r1','r2','r3']){const i=new Image();i.src=`a/ph/${n}.png`;imgs[n]=i;el(s1,'','display:none').appendChild(i)}
+ const cv=PH3.cv;s1.appendChild(cv);cv.style.zIndex=1;
+ const fno=(k,t)=>{let n=(Math.floor(t*30)+(k*37%150+150)%150)%298;return n>149?298-n:n},feed=t=>{let p=0;for(const [i,a] of SW.entries())p=lerp(p,i+1,E.out(part(t,a,Math.min(a+.42,SW[i+1]||SWAP))));return p};
+ const kick=t=>[UP,...SW].reduce((s,a)=>s+Math.sin(Math.PI*part(t,a-.03,a+.24))**2,0);
+ const yaw=bend([0,-90],[.10,-89.6],[.46,-60],[.80,-17],[1.10,1],[1.55,6.5],[2.3,-2.5],[2.95,0]),lean=bend([0,0],[.5,5],[1.1,3],[1.9,1],[2.95,0]),far=bend([0,2.5],[.16,2.3],[.55,1.22],[1.05,.985],[1.6,.965],[2.95,S0]),roll=bend([0,-7],[.5,-2.5],[1.05,0],[2.95,0]);
+ const zoom=t=>Math.exp(smooth([2.9,Math.log(Z0)],[3.05,Math.log(Z0)],[3.45,Math.log(1.28)],[4.2,Math.log(.86)],[5.3,Math.log(.74)],[5.95,Math.log(.72)],[7.4,Math.log(.69)],[7.55,Math.log(.68)],[8.3,Math.log(.405)],[8.6,Math.log(.40)],[11,Math.log(.395)])(t));
+ const pose=t=>{const d=1-E.sine(part(t,3.06,3.4));return{roll:roll(t),yaw:yaw(t),pitch:lean(t)+3.4*kick(t),s:t<3?far(t):S0*zoom(t)/Z0,on:t<SWAP?E.o3(part(t,.66,.84)):0,wet:1.15,
+  lamps:[[-112,0,lerp(38,5,E.io(part(t,.14,.46))),lerp(.5,17,E.io(part(t,-.07,.34))),lerp(.02,.05,part(t,0,.4)),lerp(7,3.3,part(t,.2,.45))*d,[1,.99,.97]],[50,3,19,15,.07,1.5*d*part(t,.13,.28),[1,.98,.95]],[113,0,8,17,.05,2.9*part(t,.5,.95)*d,[.97,.985,1]],[180,66,180,13,.16,.5*d,[1,1,1]]]}};
+ const look=async t=>{const x=PH3.x,p=feed(t),u=E.out(part(t,UP,UP+.46)),n=Math.floor(p);x.save();x.scale(2,2);x.imageSmoothingQuality='high';x.fillStyle='#000';x.fillRect(0,0,440,956);
+  if(u>0)for(const i of[n,n+1]){if(i>3||i<p-1||i>=p+1)continue;const y=(i-p)*956;x.drawImage(await rframe(REEL[i][0],fno(i,t)),-CR,y,RW,956);x.drawImage(imgs['r'+i],0,y,440,956)}
+  if(u>0){x.drawImage(imgs.nav,0,0,440,956);x.drawImage(imgs.bar,0,0,440,956);x.drawImage(imgs.time,0,0,440,956)}
+  if(u<1){const y=-956*u;x.fillRect(0,y,440,956);x.drawImage(imgs.lock,0,y,440,956);const a=part(t,.86,1.0),e=E.back(part(t,.86,1.16));x.globalAlpha=a;x.translate(220,724+y+26*(1-e));x.scale(.9+.1*e,.9+.1*e);x.drawImage(imgs.note,-220,-724,440,956)}
+  x.restore();PH3.glass()};
+ window.PHONE=async(t,k,n,M,shut)=>{const on=t<3.42;cv.style.display=on?'block':'none';if(!on)return;if(t>.6&&t<SWAP)await look(t);PH3.draw(t,k,n,M,shut,pose)};
+ // the signs of the glass, for the moment the films leave it
+ const bars=el(s1,['nav','bar'].map(n=>`<img src="a/ph/${n}.png" style="position:absolute;left:0;top:0;width:440px;height:956px">`).join(''),`position:absolute;left:0;top:0;width:440px;height:956px;border-radius:62px;overflow:hidden;transform-origin:0 0;transform:translate(${960-220*S0}px,${540-478*S0}px) scale(${S0});z-index:3`);tick(0,3.4,t=>show(bars,t<SWAP?0:1-part(t,3.0,3.12)));
 
-/* ═══ 2 · the question that has no answer ═══ */
-const s2=scene(8,15.5);
-{const a=H(s2,'Name one thing|you learned.',null,230,150);inn(a,8.1,{s:.1});tl.to(a,{opacity:0,y:-30,duration:.26,ease:'power2.in'},10.68);
- // the one thing that comes to mind, typed at once. then nothing more comes: three dots, one at a time
- {const say='There was a cat...',n=say.length-3,at=[...typing(say.slice(0,n),8.94,9.5,12),9.75,10.0,10.25];window.CATK=at;answer(s2,say,at,8.55,10.70,8,13.5)}
- const b=typed(s2,'So we built an app|that makes you *think.*',null,390,150,10.95,12.3,15.5);b.classList.add('tk');
- tick(8,15.5,t=>{const k=E.sine(part(t,12.42,12.8));b.style.color=`rgb(${[242,241,236].map((v,i)=>Math.round(lerp(v,[92,91,87][i],k)))})`;show(b,t<10.9?0:1-part(t,13.24,13.46))})}
+ // ── the wall: thirteen drums of short films, spinning as in a slot machine. the middle one is the film that was on the phone
+ const COL=[[24,31,13,17,11,34],[20,8,6,4,3,5],[28,21,27,25,14,19],[9,33,12,22,23,1],[2,35,10,18,15,7],[13,30,24,17,34,31],[3,5,4,8,6,0],[26,19,11,25,21,28],[1,27,22,33,12,23],[9,35,20,7,14,2],[18,13,10,34,31,17],[4,3,30,8,5,24],[21,11,15,6,26,19]],RUN=[11,-12,9,-13,10,-14,11,-13,9,-12,8,-11,10],wall=el(s1,'','position:absolute;left:960px;top:540px;width:0;height:0;z-index:2'),all=COL.flatMap((q,j)=>q.map((k,i)=>({x:j-6,i,k,r:reel(wall,k,TW,'left:0;top:0;transform-origin:0 0;will-change:transform',j===6?i===1||k===0:(j+i)%4===0)})));
+ const fit=(r,c)=>{const e=c*CR/(RW/30),[,,a,b]=r.children;a.style.right=1+e+'em';a.style.bottom=9+2.6*c+'em';b.style.left=1.3+e+'em';b.style.bottom=1.7+4.4*c+'em'};
+ const stop=x=>5.86-.105*Math.abs(x);
+ // how many films have gone by on a drum: it gathers speed, is stopped dead and gives a little
+ const ran=(x,t)=>{const a=x?3.2:3.5,b=stop(x),S=RUN[x+6],g=Math.sign(S),z=x?0:2;if(!x&&t<a)return E.out(part(t,3,3.3))+E.out(part(t,3.25,3.6));const u=part(t,a,b),q=t-b;return z+(S-z)*u**2.1+(!x&&t<3.6?E.out(part(t,3.25,3.6))-1:0)+(q>0?g*.085*Math.exp(-13*q)*Math.sin(25*q):0)};
+ const ry=bend([3.2,0],[4.25,-27],[5.0,-19],[5.9,0]),rx=bend([3.2,0],[4.2,7],[5.0,5],[5.9,0]),rz=bend([3.2,0],[4.3,-5],[5.9,0]),round=t=>E.io(part(t,3.1,3.8))*(1-E.io(part(t,7.5,8.25))),yc=t=>80*E.io(part(t,7.5,8.3));
+ // at the question the films turn away one by one, a few at first, then all together; one is left
+ const rr=rnd(21);for(const o of all)o.q=rr();const vis=all.filter(o=>{const q=((o.i-RUN[o.x+6])%6+9)%6-3;o.end=q;return Math.abs(q)<1.5&&!(o.x===0&&q===0)}).sort((a,b)=>a.q-b.q);vis.forEach((o,i)=>o.off=8.42+.72*((i+.5)/vis.length)**.55);window.OFFS=vis.map(o=>+o.off.toFixed(3)).sort();window.STOPS=[6,5,4,3,2,1,0].map(stop);const CAT=all.find(o=>o.x===0&&o.end===0);
+ tick(0,10.98,t=>show(wall,t>=SWAP?1:0));
+ tick(SWAP-.01,10.98,async t=>{const z=zoom(t),c=round(t),w=[],P=2200,RY=ry(t),RX=rx(t),K=Math.PI/180,sy=Math.sin(RY*K),grow=E.io(part(t,8.98,9.32));tr(wall,`translateY(${yc(t)}px) scale(${z}) rotate(${rz(t)}deg)`);
+  for(const o of all){const {x,r,i}=o,ax=Math.abs(x),sp=x?E.out(part(t,3.22+.05*ax,4.15+.05*ax)):1,q=(((i-ran(x,t))%6)+9)%6-3,th=30*c,a=-q*th,R=c>.002?H0/(th*K):0,cat=o===CAT;
+   const y=R?R*Math.sin(q*th*K):q*H0,zz=(R?R*(Math.cos(q*th*K)-1):0)-120*ax*(1-sp),X=x*(TW+G)*sp,depth=-X*sy,sc=P/(P-depth);
+   let o1=x?part(t,3.2+.05*ax,3.34+.05*ax):q===0||Math.abs(q)<.5?1:part(t,3,3.1);o1*=Math.pow(Math.max(0,Math.cos(Math.min(90,Math.abs(q*th))*K)),.9)*cl(1+depth/2300,.22,1);if(c<1&&t>7)o1*=1-part(Math.abs(q),1.2,1.7)*(1-c);
+   const f=cat?0:E.in(part(t,o.off||99,(o.off||99)+.2)),turn=cat?90*E.in(part(t,10.72,10.9)):90*f*(x<0?-1:1);
+   const on=o1>.01&&f<1&&turn<90&&Math.abs(q*th)<82&&Math.abs(X*z*sc)<1130+TW*z*sc&&Math.abs(y*z)<640+TH*z;r.style.display=on?'block':'none';if(!on)continue;
+   r.style.zIndex=cat&&t>8.9?40:20-ax;show(r,o1);const g=cat?1+.98*grow+.06*part(t,9.3,10.7):1;
+   tr(r,`perspective(${P}px) rotateX(${RX}deg) rotateY(${RY}deg) translate3d(${X}px,${y}px,${zz}px) rotateX(${a}deg) rotateY(${turn}deg) scale(${g}) translate(${-TW/2}px,${-TH/2}px)`);r.style.filter=f>0||cat&&turn>0?`brightness(${1+.5*(cat?turn/90:f)})`:'';w.push(play(r,t));
+   if(!x&&t<4.2){const k=1-E.io(part(t,3.0,3.5));fit(r,k);r.style.clipPath=k>0?`inset(0 ${CR*TW/RW*k}px round ${lerp(TW*.085,62*TW/RW,k)}px)`:'none'}}await Promise.all(w)});
+ const l=H(s1,'You opened',0,470,112,'left:auto;right:1258px;z-index:4'),r=H(s1,'your phone.',1258,470,112,'z-index:4');inn(l,.95,{s:.09});inn(r,1.2,{s:.09});tl.to([l,r],{opacity:0,duration:.16},2.98);
+ // ── the hour: the little clock of the phone comes out of it and runs
+ const shd=el(s1,'','position:absolute;inset:0;z-index:30;background:radial-gradient(760px 330px at 960px 540px,rgba(0,0,0,.84),rgba(0,0,0,.55) 48%,rgba(0,0,0,0) 100%)');tick(0,8.2,t=>show(shd,part(t,3.12,3.5)*(1-part(t,7.5,7.9))));
+ const low=el(s1,'','position:absolute;inset:0;z-index:30;background:#000');tick(0,8.4,t=>show(low,.58*E.sine(part(t,5.95,6.4))*(1-E.sine(part(t,7.45,8.0)))));
+ const box='left:0;width:1920px;text-align:center;top:385px;font-size:270px;font-variant-numeric:tabular-nums;color:#fff;z-index:31;text-shadow:0 .02em .11em rgba(0,0,0,.34);',ck=el(s1,'9:04',box+'letter-spacing:.012em','h'),ca=el(s1,'9:04',box+'font-family:Figtree;letter-spacing:-.01em;line-height:1.04','h');
+ tick(0,8,t=>{const m=Math.round(60*Math.pow(part(t,4,5.85),1.25)),h=9+Math.floor((4+m)/60),mm=(4+m)%60;ck.textContent=`${h}:${String(mm).padStart(2,'0')}`;
+  const e=E.glide(part(t,3.0,3.66)),s=Math.exp(lerp(Math.log(17.5*S0/270),0,e))*(1+.1*part(t,4,6)),X=lerp(-142*S0,0,e),Y=lerp(-446*S0,0,e),m2=`translate(${X}px,${Y}px) scale(${s})`,v=t>=SWAP&&t<6?1:0,f=part(e,.04,.22);tr(ck,m2);tr(ca,m2);show(ck,v*f);show(ca,v*(1-f))});
+ const L2=H(s1,'An hour *went* *by.*',null,455,160,'color:#fff;z-index:31');inn(L2,6.05,{s:.08,d:.5});tl.to(L2,{opacity:0,duration:.22},7.5);
+ // ── the question that has no answer: of a whole hour, one thing is left
+ const Q=H(s1,'Name one thing you learned.',null,82,124,'z-index:31');inn(Q,8.05,{s:.07});tl.to(Q,{opacity:0,y:-24,duration:.24,ease:'power2.in'},10.66);
+ const say='There was a cat...',n=say.length-3,at=[...typing(say.slice(0,n),9.3,9.86,12),10.0,10.25,10.5];window.CATK=at;answer(el(s1,'','position:absolute;left:0;top:262px;width:1920px;height:0;z-index:31'),say,at,9.2,10.68,8,10.98)}
+
+/* ═══ 2 · so we built an app: the cat has turned into a line, the line writes ═══ */
+const s2=scene(10.9,15.5);
+{const b=typed(s2,'So we built an app|that makes you *think.*',null,390,150,11.08,12.3,15.5);b.classList.add('tk');window.THINK=b;
+ tick(10.9,15.5,t=>{const k=E.sine(part(t,12.42,12.8));b.style.color=`rgb(${[242,241,236].map((v,i)=>Math.round(lerp(v,[92,91,87][i],k)))})`;show(b,t<11.06?0:1-part(t,13.02,13.24));if(t>12.94)show(b.querySelector('.cu'),0)})}
 const LEN={"economics-home-or-office":172,"sport-ancient-2":169,"nature-longest-straw":184,"science-quasi-crystal-icosahedrons":148,"maths-knot-tricolorability":220,"language-boa":127,"technology-induction-magnetic-field":122,"space-graphene-space-elevator":216,"philosophy-zeno-4":523,"cinema-notorious":199,"psychology-e-on-forehead":213,"music-piano-1":339,"weird_facts-covered-ferris-wheel":116,"art-turn-the-ambassadors":201,"pop_culture-spaghetti":124,"human_body-dream-switch":207,"medicine-eclipse-blind-spot":185,"food-shark-fin-soup":223,"history-caesar-cipher-wheel":213,"life-jerks-dont-climb":211,
 "economics-4":0,"sport-kanakuri":121,"nature-glass-co2-savings":148,"science-knotted-molecule":172,"maths-stack-the-books":214,"new-crisis":296,"technology-rotor-sail":154,"space-gps-relativity-clocks":210,"philosophy-erase-the-dream":288,"new-cinema":400,"psychology-the-open-door":198,"music-koln":121,"weird_facts-air-holds-you-up":189,"art-daguerre":247,"new-pop":400,"human_body-radiation-breaks-dna":211,"medicine-headline-18-percent":208,"food-cut-the-farmland":183,"history-yamaguchi":125,"life-tail-end":127};
 const mapOf=(x,a)=>t=>Math.min(LEN[x[0]],keys(...x[1])(t-a));
@@ -132,14 +196,23 @@ const mapOf=(x,a)=>t=>Math.min(LEN[x[0]],keys(...x[1])(t-a));
 const FAN=[['economics-home-or-office',[[0,56],[1.4,69]]],['sport-ancient-2',[[0,84],[1.4,132]]],['nature-longest-straw',[[0,76],[1.4,150]]],['science-quasi-crystal-icosahedrons',[[0,56],[0.5,69],[0.7,84],[1.5,146]]],['maths-knot-tricolorability',[[0,62],[0.5,66],[1.1,86],[1.5,100]]],['language-boa',[[0,8],[0.35,12],[1.2,38]]],['technology-induction-magnetic-field',[[0,62],[0.9,82],[1.3,87]]],['space-graphene-space-elevator',[[0,69],[1.4,148]]],['philosophy-zeno-4',[[0,292],[1.4,402]]],['cinema-notorious',[[0,4],[1.4,42]]],['psychology-e-on-forehead',[[0,64],[0.4,84],[0.75,92],[1.4,132]]],['music-piano-1',[[0,76],[1.4,300]]],['weird_facts-covered-ferris-wheel',[[0,58],[0.6,74],[1.4,100]]],['art-turn-the-ambassadors',[[0,66],[1.4,126]]],['pop_culture-spaghetti',[[0,6],[1.4,38]]],['human_body-dream-switch',[[0,60],[1.4,106]]],['medicine-eclipse-blind-spot',[[0,56],[0.6,66],[1.4,73]]],['food-shark-fin-soup',[[0,58],[1.5,110]]],['history-caesar-cipher-wheel',[[0,66],[1.4,126]]],['life-jerks-dont-climb',[[0,72],[1.4,190]]]];
 const RIB=[['economics-4',[[0,0]]],['sport-kanakuri',[[0,4],[.45,14],[1.4,60]]],['nature-glass-co2-savings',[[0,56],[1.4,111]]],['science-knotted-molecule',[[0,46],[1.4,138]]],['maths-stack-the-books',[[0,66],[1.4,118]]],['new-crisis',[[0,112],[.35,120],[1.1,205],[1.45,214]]],['technology-rotor-sail',[[0,60],[1.4,112]]],['space-gps-relativity-clocks',[[0,52],[1.4,150]]],['philosophy-erase-the-dream',[[0,57],[1.4,112]]],['new-cinema',[[0,110],[1.3,280]]],['psychology-the-open-door',[[0,44],[1.4,132]]],['music-koln',[[0,4],[.4,14],[1.35,52]]],['weird_facts-air-holds-you-up',[[0,66],[1.4,150]]],['art-daguerre',[[0,8],[1.35,84]]],['new-pop',[[0,80],[1.3,266]]],['human_body-radiation-breaks-dna',[[0,62],[1.4,158]]],['medicine-headline-18-percent',[[0,50],[0.8,64],[1.4,82]]],['food-cut-the-farmland',[[0,46],[1.4,92]]],['history-yamaguchi',[[0,4],[.4,16],[1.35,74]]],['life-tail-end',[[0,7],[0.3,11],[1.3,40]]]];
 /* ═══ 3 · Astute: the app's own mark, a hand of twenty cards, made of the real ones ═══ */
-const s3=scene(15.5,21.5);
-{const O=el(s3,'','position:absolute;left:960px;top:1215px;width:0;height:0');
- const cs=FAN.map((x,i)=>small(O,x[0],15.5,21.5,mapOf(x,16.6+i*.09),'left:-150px;top:-1130px;width:300px;height:497px;border-radius:30px;transform-origin:150px 1130px;box-shadow:-14px 0 40px rgba(0,0,0,.45)'));
+const s3=scene(15.5,21.5),H3_=497;
+{const O=el(s3,'','position:absolute;left:960px;top:1215px;width:0;height:0'),W3=300,H3=497,CY=1130-H3/2,PP=2200;
+ // the pack is seen from its edge first: twenty thin lines, one a subject. it turns, and it opens
+ const cs=FAN.map((x,i)=>small(O,x[0],15.5,21.5,mapOf(x,16.6+i*.09),'left:-150px;top:-1130px;width:300px;height:497px;border-radius:30px;transform-origin:150px 1130px;box-shadow:-14px 0 40px rgba(0,0,0,.45)')),ed=FAN.map((x,i)=>el(O,'',`position:absolute;left:0;top:${-1130}px;height:${H3}px;width:1px;transform-origin:0 50%;background:linear-gradient(180deg,rgba(255,255,255,.0),rgba(255,255,255,.28) 12%,rgba(255,255,255,.0) 60%),${SUB[i][2]}`));
  const fl=el(s3,'','position:absolute;inset:0;background:radial-gradient(760px 430px at 960px 1010px,#000 52%,rgba(0,0,0,0))');
- tick(15.5,21.5,t=>{const e=E.glide(part(t,15.6,17.5)),u=t-15.5,x=E.in(part(t,20.9,21.45));cs.forEach((d,i)=>{const a=(i-9.5)*lerp(.25,8.6,e)+lerp(-10,0,e)+(u-2)*1.1+x*70,k=E.out(part(t,15.5+i*.012,16.2+i*.012));tr(d,`rotate(${a}deg) translateY(${(1-k)*900}px)`);show(d,k)})});
+ tick(15.5,21.5,t=>{const e=E.glide(part(t,15.94,17.62)),u=t-15.5,x=E.in(part(t,20.9,21.45)),ph=90*(1-E.io(part(t,15.60,16.04))),sp=Math.sin(ph*Math.PI/180),cp=Math.cos(ph*Math.PI/180),th=lerp(.25,3.6,E.out(part(t,15.5,15.78)))*sp,on=ph>.01;
+  cs.forEach((d,i)=>{const a=(i-9.5)*8.6*e+(u-2)*1.1*E.sine(part(t,15.94,17.4))+x*70,z=(i-19)*(on?lerp(.25,3.6,E.out(part(t,15.5,15.78))):0);
+   tr(d,on?`translateY(${-CY}px) perspective(${PP}px) rotateY(${ph}deg) translateZ(${z}px) translateY(${CY}px)`:`rotate(${a}deg)`);show(d,ph>89.5?0:1);
+   const l=ed[i];if(!on){l.style.display='none';return}l.style.display='block';const zl=150*sp+z*cp,k=PP/(PP-zl),xl=(-150*cp+z*sp-th)*k;tr(l,`translateX(${xl}px) scale(${th*k+.7},${k})`)})});
  const ii=H(s3,'Introducing',null,672,54,'font-family:Figtree;font-weight:500;letter-spacing:-.01em;color:#c9c8c3');inn(ii,16.3);
  const n=el(s3,[...'Astute'].map(c=>`<span class="w" style="margin:0">${c}</span>`).join(''),'left:0;width:1920px;text-align:center;top:715px;font-size:290px;letter-spacing:-.045em;color:#fff','h');tl.fromTo(n.querySelectorAll('.w'),{y:150,opacity:0,filter:'blur(18px)'},{y:0,opacity:1,filter:'blur(0px)',duration:1,ease:'snap',stagger:.06},16.75);
  tl.to([...ws(ii),...n.querySelectorAll('.w')],{opacity:0,y:-40,duration:.3,ease:'power2.in',stagger:.01},21.0)}
+
+{const LN=scene(10.8,15.72,'none');LN.style.zIndex=5;const ln=el(LN,'','position:absolute;left:0;top:0;width:100px;height:100px;border-radius:0;background:#fff;transform-origin:50% 50%'),at=()=>{const r=THINK.querySelector('.cu').getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r.height,r.width]};
+ tick(10.8,15.72,t=>{let p,o=1;const cat=[960,620,428,6],deck=[960,1215-1130+H3_/2,H3_*2200/2050,6];
+  if(t<11.08){const e=E.glide(part(t,10.92,11.08)),q=at();p=cat.map((v,i)=>lerp(v,q[i],e));o=part(t,10.86,10.9)}else if(t<12.95){o=0;p=cat}else{const q=at(),e=E.glide(part(t,12.98,13.42));p=q.map((v,i)=>lerp(v,deck[i],e));o=1-part(t,15.5,15.62)}
+  show(ln,o);tr(ln,`translate(${p[0]-50}px,${p[1]-50}px) scale(${p[3]/100},${p[2]/100})`)})}
 
 // the same scenes at another time: every clock in them moves by d seconds
 const moved=d=>[(a,b,f)=>tick(a+d,b+d,t=>f(t-d)),(a,b,bg)=>scene(a+d,b+d,bg),(e,t,o)=>inn(e,t+d,o),(e,t,o)=>out(e,t+d,o),{to:(e,v,p)=>tl.to(e,v,p+d),fromTo:(e,a,b,p)=>tl.fromTo(e,a,b,p+d),set:(e,v)=>tl.set(e,v)},(p,id,a,b,m,...r)=>clip(p,id,a+d,b+d,t=>m(t-d),...r),(p,id,a,b,m,...r)=>small(p,id,a+d,b+d,t=>m(t-d),...r)];
@@ -498,9 +571,9 @@ void main(){vec3 N=normalize(vN);bool fr=dot(N,eyeR-vP)>0.;vec2 u=vU;if(!fr)u.x=
    if(m){books(1);dots(1);if(all)signs(1)}books(0);dots(0);if(all)signs(0)}}})();
 /* ═══ one road. it builds itself, hill after hill, up to its sun: first what one can know, and above it what one can do. then the
    world around it changes and the road stays: the hour that comes back, the thing to aim at, the vault, two people who talk,
-   a heart, a spiral, the piece that was missing. the last stretch is made of books ═══
+   a heart, the piece that was missing. the last stretch is made of books ═══
    the numbers here are the film's own seconds. roads.cjs takes the app's own pictures of the paths apart (a/rd) */
-const RD=(()=>{const I={},KL=1.1,KS=1.4,FAR=['skill.persuade','skill.people','skill.talk','skill.money','skill.focus','life','music','cinema','sport'],HY=[468,506,548,595,648,709,780,862,956],HC=[];
+const RD=(()=>{const I={},KL=1.1,KS=1.4,FAR=['skill.people','skill.talk','skill.money','skill.focus','life','space','food','sport'],HY=[472,518,572,636,709,780,862,956],HC=[];
  const pic=u=>new Promise((r,x)=>{const i=new Image();i.onload=()=>i.decode().then(()=>r(i),x);i.onerror=()=>x(Error(u));i.src='a/rd/'+u});
  const sheet=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));return c};
  // the line of a hill that stands at y
@@ -513,9 +586,9 @@ const RD=(()=>{const I={},KL=1.1,KS=1.4,FAR=['skill.persuade','skill.people','sk
  let O=null;const roll=(g,y,k,f)=>{O??=sheet(1920,1080,()=>{}).getContext('2d');const p=wave(y,k),q=Math.max(.5,y/700);O.setTransform(1,0,0,1,0,0);O.globalCompositeOperation='source-over';O.clearRect(0,0,1920,1080);f(O);O.globalCompositeOperation='destination-in';O.fillStyle='#000';O.fill(p);O.globalCompositeOperation='source-atop';
   const e=O.createLinearGradient(0,0,1920,0);e.addColorStop(.1,'rgba(255,246,225,0)');e.addColorStop(.5,'rgba(255,246,225,.6)');e.addColorStop(.9,'rgba(255,246,225,0)');O.strokeStyle=e;O.lineWidth=5*q;O.stroke(p);g.save();g.shadowColor='rgba(0,0,0,.75)';g.shadowBlur=34*q;g.shadowOffsetY=-10*q;g.drawImage(O.canvas,0,0);g.restore()};
  // the frames of the running road: the second of the first one, and how many there are
- const RUN={life:[40.6,64],focus:[42.1,64],money:[43.6,46],talk:[44.6,46],people:[45.6,46],persuade:[46.6,46],critical:[47.6,70]},got=new Map(),road=(w,t)=>{const[a,n]=RUN[w],u=`${w}/r${String(Math.round(cl((t-a)*30,0,n-1))).padStart(3,'0')}.webp`;if(!got.has(u)){got.set(u,pic(u));if(got.size>40)got.delete(got.keys().next().value)}return got.get(u)};
- const SV={life:460,focus:446,money:462,talk:442,people:402,persuade:454,critical:468},SKY=['life','focus','money','talk','people','persuade','critical'];
- return{async load(){await Promise.all([...SKY.flatMap(w=>['sky.jpg','land.webp','sun.webp'].map(f=>[w,f])),['money','spin.webp'],['talk','him.webp'],['talk','her.webp'],['persuade','spiral.webp'],['persuade','gloss.webp'],['culture','land.webp'],['culture','road.webp'],['culture','near.webp'],['focus','arrow.webp'],['critical','piece.webp'],...FAR.map(i=>['hero',i+'.jpg'])].map(async([w,f])=>{(I[w]??={})[f.replace(/\.\w+$/,'')]=await pic(w+'/'+f)}));
+ const RUN={life:[40.6,64],focus:[42.1,64],money:[43.6,46],talk:[44.6,60],people:[46.1,60],critical:[47.6,70]},got=new Map(),road=(w,t)=>{const[a,n]=RUN[w],u=`${w}/r${String(Math.round(cl((t-a)*30,0,n-1))).padStart(3,'0')}.webp`;if(!got.has(u)){got.set(u,pic(u));if(got.size>40)got.delete(got.keys().next().value)}return got.get(u)};
+ const SV={life:460,focus:446,money:462,talk:442,people:402,critical:468},SKY=['life','focus','money','talk','people','critical'];
+ return{async load(){await Promise.all([...SKY.flatMap(w=>['sky.jpg','land.webp','sun.webp'].map(f=>[w,f])),['money','spin.webp'],['talk','him.webp'],['talk','her.webp'],['culture','land.webp'],['culture','road.webp'],['culture','near.webp'],['focus','arrow.webp'],['critical','piece.webp'],...FAR.map(i=>['hero',i+'.jpg'])].map(async([w,f])=>{(I[w]??={})[f.replace(/\.\w+$/,'')]=await pic(w+'/'+f)}));
    FAR.forEach((n,k)=>HC[k]=sheet(1920,1080,g=>hill(g,HY[k],k+1,()=>{const im=I.hero[n];g.drawImage(im,(1920-im.naturalWidth)/2,0);const l=g.createLinearGradient(0,HY[k]-20,0,HY[k]+150);l.addColorStop(0,'rgba(0,0,0,0)');l.addColorStop(1,'rgba(0,0,0,.34)');g.fillStyle=l;g.fillRect(0,0,1920,1080)})));
    const vig=(f)=>sheet(960,540,g=>{g.scale(.5,.5);f(g);g.fillRect(0,0,1920,1080)});
    I.v0=vig(g=>{const v=g.createRadialGradient(960,470,160,960,470,1060);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(.42,'rgba(0,0,0,.18)');v.addColorStop(.75,'rgba(0,0,0,.72)');v.addColorStop(1,'#000');g.fillStyle=v});
@@ -523,32 +596,31 @@ const RD=(()=>{const I={},KL=1.1,KS=1.4,FAR=['skill.persuade','skill.people','sk
   I,HC,HY,roll,road,SV,SKY,KL,KS}})();
 ((tick,scene,inn,out,tl,clip,small)=>{
 const A=38.8,Z=50.35,s=scene(A,Z,'none'),cv=el(s,'<canvas width="1920" height="1080" style="display:block"></canvas>','position:absolute;inset:0').firstChild,g=cv.getContext('2d'),{I,HC,HY,roll,road,SV,SKY:W,KL,KS}=RD;
-const AT=[41,42.5,44,45,46,47,48],BOOK=49.5,LAST=W.length-1,LIFE=5;                                // the beat on which each world is there
-// the small marks, as the app draws them: two hues, the ink, the lines, the dots, the turn
-const MARK={Focus:['#FFD500','#FF9F0A',1,'M'+[0,1,2,3].map(i=>{const q=a=>[11+8.2*Math.cos(a),11+8.2*Math.sin(a)].map(v=>v.toFixed(2)).join(' ');return q(i*Math.PI/2+.3)+'A8.2 8.2 0 0 1 '+q((i+1)*Math.PI/2-.3)}).join('M'),[[11,11,2.4]]],'Money and saving':['#FFD000','#FF9F0A',1,'M4.3 6H17.7A1.8 1.8 0 0 1 19.5 7.8V14.2A1.8 1.8 0 0 1 17.7 16H4.3A1.8 1.8 0 0 1 2.5 14.2V7.8A1.8 1.8 0 0 1 4.3 6ZM13.4 11A2.4 2.4 0 1 1 8.6 11A2.4 2.4 0 1 1 13.4 11Z',[[5.8,11,.75],[16.2,11,.75]]],Communication:['#00C2E0','#2F7BFF',0,'M3 19.2L4.3 14.9A8.2 8.2 0 1 1 7.6 18.1Z'],'Understanding people':['#8E5CFF','#FF5CB8',0,'M11.7 7.4A3.3 3.3 0 1 1 5.1 7.4A3.3 3.3 0 1 1 11.7 7.4ZM2.2 18.4C2.2 11.8 14.6 11.8 14.6 18.4M14.4 4.12A3.3 3.3 0 0 1 14.4 10.68M16.4 13.9C18.6 14.5 19.8 16 19.8 18.4'],Persuasion:['#FF4F9A','#B14DFF',0,'M3 9L18.6 4.2V16.4L3 12.6ZM6.2 13.6C6.2 18.6 12 18.8 12.4 15.1',[],-13.75],'Critical thinking':['#3A5BFF','#7A4DFF',0,'M16.4 9.6A6.8 6.8 0 1 1 2.8 9.6A6.8 6.8 0 1 1 16.4 9.6ZM14.6 14.6L19.6 19.6'],Life:['#FFC29C','#FFC29C',1],Music:['#BE35FF','#BE35FF',0],Cinema:['#6C35FF','#6C35FF',0],Sport:['#AAFF00','#AAFF00',1]};
+const AT=[41,42.5,44,45,46.5,48],BOOK=49.5,LAST=W.length-1,LIFE=4;                                // the beat on which each world is there
+// the small marks, as the app draws them: two hues, the ink, the lines, the dots
+const MARK={Focus:['#FFD500','#FF9F0A',1,'M'+[0,1,2,3].map(i=>{const q=a=>[11+8.2*Math.cos(a),11+8.2*Math.sin(a)].map(v=>v.toFixed(2)).join(' ');return q(i*Math.PI/2+.3)+'A8.2 8.2 0 0 1 '+q((i+1)*Math.PI/2-.3)}).join('M'),[[11,11,2.4]]],'Money and saving':['#FFD000','#FF9F0A',1,'M4.3 6H17.7A1.8 1.8 0 0 1 19.5 7.8V14.2A1.8 1.8 0 0 1 17.7 16H4.3A1.8 1.8 0 0 1 2.5 14.2V7.8A1.8 1.8 0 0 1 4.3 6ZM13.4 11A2.4 2.4 0 1 1 8.6 11A2.4 2.4 0 1 1 13.4 11Z',[[5.8,11,.75],[16.2,11,.75]]],Communication:['#00C2E0','#2F7BFF',0,'M3 19.2L4.3 14.9A8.2 8.2 0 1 1 7.6 18.1Z'],'Understanding people':['#8E5CFF','#FF5CB8',0,'M11.7 7.4A3.3 3.3 0 1 1 5.1 7.4A3.3 3.3 0 1 1 11.7 7.4ZM2.2 18.4C2.2 11.8 14.6 11.8 14.6 18.4M14.4 4.12A3.3 3.3 0 0 1 14.4 10.68M16.4 13.9C18.6 14.5 19.8 16 19.8 18.4'],'Critical thinking':['#3A5BFF','#7A4DFF',0,'M16.4 9.6A6.8 6.8 0 1 1 2.8 9.6A6.8 6.8 0 1 1 16.4 9.6ZM14.6 14.6L19.6 19.6'],Life:['#FFC29C','#FFC29C',1],Space:['#2B5CFF','#2B5CFF',0],Food:['#FF7A1A','#FF7A1A',1],Sport:['#AAFF00','#AAFF00',1]};
 // beside the road, each on its hill: from the farthest to the nearest, where it stands and how large
-const SIGN=[['Persuasion',1066,479,24],['Understanding people',880,523,26],['Communication',1034,567,28],['Money and saving',795,618,30],['Focus',1120,670,33],['Life',870,730,35],['Music',1220,798,38],['Cinema',1232,922,41],['Sport',746,999,44]];
+const SIGN=[['Understanding people',1052,484,25],['Communication',866,536,28],['Money and saving',1096,592,31],['Focus',786,660,33],['Life',870,730,35],['Space',1220,798,38],['Food',1232,922,41],['Sport',746,999,44]];
 const sign=([n,x,y,r],u)=>{if(u<=0)return;const m=MARK[n],q=m[3]?22:24;g.save();g.translate(x,y+r);g.fillStyle='rgba(0,0,0,.38)';g.beginPath();g.ellipse(0,r*.10,r*.95*u,r*.2*u,0,0,7);g.fill();g.translate(0,-r*u);g.scale(u,u);
- const l=g.createLinearGradient(-r,-r,r,r);l.addColorStop(0,m[0]);l.addColorStop(1,m[1]);g.fillStyle=l;g.beginPath();g.arc(0,0,r,0,7);g.fill();const k=r*1.21/q;g.scale(k,k);if(m[5])g.rotate(m[5]*Math.PI/180);g.translate(-q/2,-q/2);g.strokeStyle=g.fillStyle=m[2]?'#15130F':'#fff';g.lineWidth=m[3]?1.6:2;g.lineCap=m[3]?'butt':'round';g.lineJoin=m[3]?'miter':'round';g.stroke(new Path2D(m[3]||ICONS[n]));for(const[a,b,c]of m[4]||[]){g.beginPath();g.arc(a,b,c,0,7);g.fill()}g.restore()};
+ const l=g.createLinearGradient(-r,-r,r,r);l.addColorStop(0,m[0]);l.addColorStop(1,m[1]);g.fillStyle=l;g.beginPath();g.arc(0,0,r,0,7);g.fill();const k=r*1.21/q;g.scale(k,k);g.translate(-q/2,-q/2);g.strokeStyle=g.fillStyle=m[2]?'#15130F':'#fff';g.lineWidth=m[3]?1.6:2;g.lineCap=m[3]?'butt':'round';g.lineJoin=m[3]?'miter':'round';g.stroke(new Path2D(m[3]||ICONS[n]));for(const[a,b,c]of m[4]||[]){g.beginPath();g.arc(a,b,c,0,7);g.fill()}g.restore()};
 // the lens: u,v of the picture stand at x,y; s pixels a unit. it goes on along the road, and at the end dives on to it
 const cs=smooth([39,.83],[40.55,.855],[41.12,1.05],[49.4,1.21]),cy=smooth([39,431],[40.55,431],[41.12,415],[49.4,418]);
 const kick=t=>AT.reduce((v,a)=>v+(t>a?.022*Math.exp(-7*(t-a)):0),0);
 const cam=t=>{const e=E.io(part(t,BOOK,50.2)),q=e*e*.35+e*.65;return{u:lerp(400,412,q),v:lerp(520,1090,q),x:960,y:lerp(cy(t),600,q),s:cs(t)*(1+kick(t))*Math.pow(2.55,e)}};
 const put=(im,c,x0,y0,k,G=g)=>G.drawImage(im,c.x+(x0-c.u)*c.s,c.y+(y0-c.v)*c.s,im.naturalWidth/k*c.s,im.naturalHeight/k*c.s);
 // the hour that went by on the phone goes back: one minute to ten, and then nine again
-const MIN=t=>lerp(59,0,E.io(part(t,41.2,42.2))),HIT=43,LOCK=44.5,BEAT=[46.2,46.38,46.7,46.88],CLICK=49,hitAt={focus:HIT,money:LOCK,critical:CLICK},size={life:1,focus:.92,money:.92,talk:.92,people:.80,persuade:.88,critical:.94};
+const MIN=t=>lerp(59,0,E.io(part(t,41.2,42.2))),HIT=43,LOCK=44.5,BEAT=[47,47.18,47.5,47.68],CLICK=49,hitAt={focus:HIT,money:LOCK,critical:CLICK},size={life:1,focus:.92,money:.92,talk:.92,people:.80,critical:.94};
 const sun=(w,c,t,fx,dy=0)=>{const V=SV[w],hit=hitAt[w],b=(hit&&t>hit?1+.055*Math.exp(-9*(t-hit))*Math.cos(26*(t-hit)):1)+(w==='people'?BEAT.reduce((v,a,i)=>v+(t>a?(i%2?.11:.075)*Math.sin(Math.PI*Math.min(1,(t-a)/.17)):0),0):0);
  g.save();g.translate(c.x+(400-c.u)*c.s,c.y+(V-c.v)*c.s+dy);g.scale(c.s*fx*b*size[w],c.s*b*size[w]);const sp=(im,x0,y0,k=KS)=>g.drawImage(im,x0-400,y0-V,im.naturalWidth/k,im.naturalHeight/k);
  sp(I[w].sun,180,230);
  if(w==='life'){const m=MIN(t),hand=(a,l,wd)=>{g.beginPath();g.moveTo(0,0);g.lineTo(Math.sin(a)*l,-Math.cos(a)*l);g.lineWidth=wd;g.lineCap='round';g.strokeStyle='#3A1018';g.stroke()};hand((9+m/60)/12*2*Math.PI,70,12);hand(m/60*2*Math.PI,106,8);g.fillStyle='#FF5B3A';g.beginPath();g.arc(0,0,13,0,7);g.fill()}
  if(w==='focus'&&t>HIT-.22){const d=1150*(1-part(t,HIT-.22,HIT)),q=t>HIT?.085*Math.exp(-7*(t-HIT))*Math.sin(44*(t-HIT)):0,a=-38*Math.PI/180;g.translate(Math.cos(a)*d,Math.sin(a)*d);g.rotate(q);sp(I.focus.arrow,360,230)}
  if(w==='money'){const q=t>LOCK?.05*Math.exp(-8*(t-LOCK))*Math.sin(40*(t-LOCK)):0;g.rotate(-4.19*(1-E.io(part(t,44.02,LOCK)))+q);sp(I.money.spin,280,340)}
- if(w==='persuade'){g.save();g.rotate(-3.4*(t-46.8)-2.2*(1-Math.exp(-5*Math.max(0,t-46.9))));sp(I.persuade.spiral,210,264);g.restore();sp(I.persuade.gloss,210,264)}
  if(w==='critical'){const e=E.in(part(t,CLICK-.34,CLICK)),f=1-e,bob=7*Math.sin(t*3.1)*f;g.save();g.translate(lerp(196,41.6,e),lerp(-128,-41.6,e)+bob);g.rotate((24+3*Math.sin(t*2.3))*f*Math.PI/180);g.translate(-41.6,41.6);sp(I.critical.piece,360,350);g.restore();
   const l=t>CLICK?Math.exp(-7*(t-CLICK)):0;if(l>.02){const r=g.createRadialGradient(41.6,-41.6,10,41.6,-41.6,250);r.addColorStop(0,`rgba(255,250,232,${.9*l})`);r.addColorStop(1,'rgba(255,250,232,0)');g.fillStyle=r;g.fillRect(-220,-300,520,520)}}
  g.restore();
  // two people come up from behind the hills, one after the other, and look at each other
- if(w==='talk')[['him',20,178,-122,44.96,1],['her',400,604,118,45.2,-1]].forEach(([n,x0,ax,dx,a,d])=>{const u=E.back(part(t,a,a+.34))*(1-E.in(part(t,45.8,45.98))),im=I.talk[n],k=.7*c.s/1.2,nod=.02*Math.sin((t-a)*7)*d;if(u<=0)return;g.save();g.translate(c.x+(400+dx-c.u)*c.s,c.y+(572-c.v)*c.s+(1-u)*330);g.rotate(nod);g.scale(k,k);g.drawImage(im,(x0-ax)*1.2,(180-572)*1.2);g.restore()})};
+ if(w==='talk')[['him',20,178,-122,44.96,1],['her',400,604,118,45.2,-1]].forEach(([n,x0,ax,dx,a,d])=>{const u=E.back(part(t,a,a+.34))*(1-E.in(part(t,46.28,46.46))),im=I.talk[n],k=.7*c.s/1.2,nod=.02*Math.sin((t-a)*7)*d;if(u<=0)return;g.save();g.translate(c.x+(400+dx-c.u)*c.s,c.y+(572-c.v)*c.s+(1-u)*330);g.rotate(nod);g.scale(k,k);g.drawImage(im,(x0-ax)*1.2,(180-572)*1.2);g.restore()})};
 const sky=(w,c,al=1)=>{if(al<=0)return;g.globalAlpha=al;put(I[w].sky,c,-780,0,KL);g.globalAlpha=1};
 // the sun turns over on the beat, as a card does: on its back there is the sun of the next world
 const turn=(p,w,c,t,a,dy=0)=>{const b=E.io(part(t,a-.16,a+.20)),f=Math.cos(Math.PI*b);sun(b<.5?p:w,c,t,Math.abs(f),dy)};
@@ -571,12 +643,12 @@ tick(A,Z,async t=>{const c=cam(t),first=t<41.3,n=first?0:Math.max(0,AT.findLastI
 const L=(x,a,b,q=222,d=.5)=>{const e=H(s,x,0,262,112,`left:auto;right:${960+q}px`);inn(e,a,{s:.06,d,y:54});tl.to(e,{opacity:0,duration:.1},b)},Q=(x,a,b,q=222,d=.5)=>{const e=H(s,x,960+q,262,112);inn(e,a,{s:.06,d,y:54});tl.to(e,{opacity:0,duration:.1},b)};
 L('Pick',39.55,40.84,262);Q('a path.',39.80,40.84,262);
 L('Take back',40.98,44.86);Q('your time.',41.08,42.36);Q('your attention.',42.48,43.86);Q('your money.',43.96,44.86,222,.36);
-L('Choose',44.94,45.86,262,.36);Q('your words.',45.02,45.86,262,.36);L('Read',45.94,46.86,222,.36);Q('the room.',46.02,46.86,222,.36);L('Change',46.94,47.86,222,.36);Q('their mind.',47.02,47.86,222,.36);
+L('Choose',44.94,46.36,262,.4);Q('your words.',45.04,46.36,262,.4);L('Read',46.44,47.86,222,.4);Q('the room.',46.54,47.86,222,.4);
 L('Make up',47.96,49.52);Q('your own mind.',48.06,49.52);
 // its name at the top, with its mark
 const FLY=[-44.8,674.4];   // from its hill to the top
-const mark=n=>{const m=MARK[n];if(!m[3])return`<svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="#15130F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[n]}"/></svg>`;const k=m[2]?'#15130F':'#fff';return`<svg viewBox="0 0 22 22" width="46" height="46" fill="none" stroke="${k}" stroke-width="1.5"><g transform="rotate(${m[5]||0} 11 11)"><path d="${m[3]}"/>${(m[4]||[]).map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${k}" stroke="none"/>`).join('')}</g></svg>`};
-['Life','Focus','Money and saving','Communication','Understanding people','Persuasion','Critical thinking'].forEach((n,i)=>{const a=AT[i]-.02,b=(AT[i+1]??BOOK)-.1,m=MARK[n],e=el(s,`<span style="display:inline-flex;align-items:center;gap:20px"><i style="width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,${m[0]},${m[1]})">${mark(n)}</i><b style="font-weight:600">${n}</b></span>`,'position:absolute;left:0;width:1920px;top:28px;text-align:center;font:600 46px Figtree;letter-spacing:-.01em;color:#F2F1EC');
+const mark=n=>{const m=MARK[n];if(!m[3])return`<svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="#15130F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[n]}"/></svg>`;const k=m[2]?'#15130F':'#fff';return`<svg viewBox="0 0 22 22" width="46" height="46" fill="none" stroke="${k}" stroke-width="1.5"><path d="${m[3]}"/>${(m[4]||[]).map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${k}" stroke="none"/>`).join('')}</svg>`};
+['Life','Focus','Money and saving','Communication','Understanding people','Critical thinking'].forEach((n,i)=>{const a=AT[i]-.02,b=(AT[i+1]??BOOK)-.1,m=MARK[n],e=el(s,`<span style="display:inline-flex;align-items:center;gap:20px"><i style="width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,${m[0]},${m[1]})">${mark(n)}</i><b style="font-weight:600">${n}</b></span>`,'position:absolute;left:0;width:1920px;top:28px;text-align:center;font:600 46px Figtree;letter-spacing:-.01em;color:#F2F1EC');
  const[d,nm]=e.firstChild.children;tl.to(e,{opacity:0,duration:.08},b);if(i){tl.fromTo(e,{y:18,opacity:0},{y:0,opacity:1,duration:.24,ease:'snap'},a);tl.fromTo(d,{scale:.4},{scale:1,duration:.4,ease:'back.out(2.2)'},a);return}
  // the first one comes from its hill
  tl.fromTo(e,{opacity:0},{opacity:1,duration:.001},40.64);tl.fromTo(d,{x:FLY[0],y:FLY[1],scale:.953},{x:0,y:0,scale:1,duration:.38,ease:'power2.inOut'},40.64);tl.fromTo(nm,{opacity:0,x:-14},{opacity:1,x:0,duration:.24,ease:'snap'},a)});
@@ -643,7 +715,7 @@ const JRN=via([[34.55,.95,494,E.glide],[36.5,.95,1336,E.glide],[40.5,.95,2216,E.
 })(...moved(34));
 ((tick,scene,inn,out,tl,clip,small)=>{
 /* ═══ the picture in depth: from the moment the glass is about to open, to the last book ═══ */
-window.GLS=async(t,k,n,M,shut)=>{const on=t>=36&&t<39.72||t>=49.9&&t<55.5;GL.cv.style.display=on?'block':'none';if(on)return GL.frame(t,k,n,M,shut,ts=>REST.draw(ts+(ts<45?28:24)))};
+window.GLS=async(t,k,n,M,shut)=>{await PHONE(t,k,n,M,shut);const on=t>=36&&t<39.72||t>=49.9&&t<55.5;GL.cv.style.display=on?'block':'none';if(on)return GL.frame(t,k,n,M,shut,ts=>REST.draw(ts+(ts<45?28:24)))};
 /* ═══ the hour of the start, and what became of a quarter of it. the numbers here are four seconds less than the film's ═══ */
 {const s=scene(66.98,69),w=H(s,'Fifteen minutes *went* *by.*',null,455,150,'color:#fff');inn(w,67.0,{s:.08,d:.5});tl.to(w,{opacity:0,duration:.22},68.66)}
 /* ═══ the same question as at the start, and another answer ═══ */
@@ -665,4 +737,4 @@ const WARP=[[0,0],[13.5,13.5],[13.5,15.5],[17.5,21.5],[24.5,29.5],[27.5,33.5],[9
   await Promise.all(wait);await Promise.all(clips.map(async c=>{if(t<c.a||t>=c.b)return;const n=Math.round(c.map(t));if(c.last===n)return;c.g.imageSmoothingQuality='high';c.g.drawImage(await frame(c.src?c.src(t):c.id,n),0,0,c.w,c.h);c.last=n}))};
 window.ready=(async()=>{await Promise.all([document.fonts.load('600 40px Fraunces'),document.fonts.load('600 40px Figtree'),document.fonts.load('800 40px Figtree'),...[...document.images].map(i=>i.decode().catch(()=>{}))]);
  // every picture that is only a style's background or an image inside a scene is in the page already: they are decoded above
- await Promise.all([REST.load(),RD.load()]);window.TIMES={cat:CATK,one:ONEK}})();
+ await Promise.all([REST.load(),RD.load()]);window.TIMES={cat:CATK,one:ONEK,off:OFFS,stop:STOPS,ps:window.PSK}})();

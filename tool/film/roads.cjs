@@ -1,23 +1,22 @@
 // the one road of the film: the app's own pictures of the paths taken apart, so that they can move.
 // APP=<a checkout of main, where tool/paths/art is> node roads.cjs <working folder>/a/rd [only the files that match this]
 // It runs the app's own drawing code and only says which of its strokes are kept: sky, sun and its moving part (hands, arrow,
-// piece, spin, him, her, spiral, gloss), land, road.
+// piece, spin, him, her), land, road.
 // A change in that code that moves what is replaced below stops it: `<found> x <text>`
 const{chromium}=require('playwright');const fs=require('fs'),path=require('path');
 const APP=process.env.APP||path.join(__dirname,'../..'),out=process.argv[2],only=RegExp(process.argv[3]||'');
 // what is drawn. k: pixels a unit; ox: units added at each side; box: units; flow: how far the paving has run, in halves of
 // the road's width; home: the missing piece is in its place
-const jobs=(()=>{const k=1.1,box=[60,500,800,1300],all='sky sun hands arrow piece spin him her spiral gloss land road',J=[],io=u=>{u=Math.min(1,Math.max(0,u));return u<.5?4*u**3:1-(-2*u+2)**3/2},rush=x=>3*(1-Math.exp(-4*x));
-const WAY=['life','skill.focus','skill.money','skill.talk','skill.people','skill.persuade','skill.critical'];   // the worlds, in the order they come
+const jobs=(()=>{const k=1.1,box=[60,500,800,1300],all='sky sun hands arrow piece spin him her land road',J=[],io=u=>{u=Math.min(1,Math.max(0,u));return u<.5?4*u**3:1-(-2*u+2)**3/2},rush=x=>3*(1-Math.exp(-4*x));
+const WAY=['life','skill.focus','skill.money','skill.talk','skill.people','skill.critical'];   // the worlds, in the order they come
 for(const id of[...WAY,'skill.culture']){const n=id.split('.').pop();J.push({id,lay:'sky',k,ox:780,out:n+'/sky.jpg'},{id,lay:'land',k,ox:780,out:n+'/land.webp'});if(n!=='culture')J.push({id,lay:'sun',k:1.4,box:[180,230,620,690],out:n+'/sun.webp'})}
 J.push({id:'skill.focus',lay:'arrow',k:1.4,box:[360,230,680,500],out:'focus/arrow.webp'},{id:'skill.critical',lay:'piece',home:1,k:1.4,box:[360,350,560,520],out:'critical/piece.webp'},
  {id:'skill.money',lay:'spin',k:1.4,box:[280,340,520,584],out:'money/spin.webp'},{id:'skill.talk',lay:'him',k:1.2,box:[20,180,400,600],out:'talk/him.webp'},{id:'skill.talk',lay:'her',k:1.2,box:[400,180,780,600],out:'talk/her.webp'},
- {id:'skill.persuade',lay:'spiral',k:1.4,box:[210,264,590,644],out:'persuade/spiral.webp'},{id:'skill.persuade',lay:'gloss',k:1.4,box:[210,264,590,644],out:'persuade/gloss.webp'},
  {id:'skill.culture',lay:'road',k,box,out:'culture/road.webp'},{id:'skill.culture',lay:'land road',k:2.4,box:[60,760,800,1300],out:'culture/near.webp'});
-for(const id of['sport','cinema','music',...WAY.slice(0,-1)])J.push({id,lay:all,k:.83,ox:780,out:`hero/${id}.jpg`});
+for(const id of['sport','food','space',...WAY.slice(0,-1)])J.push({id,lay:all,k:.83,ox:780,out:`hero/${id}.jpg`});
 // a road for every frame of the film (RUN in film.js), from when its world comes up to when the next has covered it: the days
 // go back with the clock, the rest comes towards us
-const on=t=>2*t+rush(t);for(const[id,len,f]of WAY.map((id,i)=>[id,[2.1,2.1,1.5,1.5,1.5,1.5,2.3][i],i?on:t=>7.2-.8*t-5.2*io((t-.55)/1.1)]))
+const on=t=>2*t+rush(t);for(const[id,len,f]of WAY.map((id,i)=>[id,[2.1,2.1,1.5,2,2,2.3][i],i?on:t=>7.2-.8*t-5.2*io((t-.55)/1.1)]))
  for(let q=0;q<=Math.round(len*30);q++)J.push({id,lay:'road',flow:+f(q/30).toFixed(4),k,box,out:`${id.split('.').pop()}/r${String(q).padStart(3,'0')}.webp`,q:.9});return J.filter(j=>only.test(j.out))})();
 const work=async jobs=>{const b=await chromium.launch({args:['--no-sandbox']});const p=await b.newPage();p.on('pageerror',e=>{console.error(e.message);process.exitCode=1});
 const font=f=>`data:font/ttf;base64,${fs.readFileSync(path.join(APP,'assets/fonts',f)).toString('base64')}`;
@@ -48,7 +47,6 @@ const FIX={
   s=rep(s,'H.move(x, y, 1, 18, () => { for (let i = 0; i < 3; i++)',"H.ph('spin'); H.move(x, y, 1, 18, () => { for (let i = 0; i < 3; i++)");s=rep(s,'if (i < 40) {','if (i < 40 + FLOW / .33) {');
   s=rep(s,"H.move(10, 16, 1, 0, () => H.fill(R.band(-1.05, 1.05), 'rgba(2,16,10,.55)', { blur: 14 }));","H.ph('road'); H.move(10, 16, 1, 0, () => H.fill(R.band(-1.05, 1.05), 'rgba(2,16,10,.55)', { blur: 14 }));");
   s=rep(s,"head('mister',","H.ph('him'); head('mister',");s=rep(s,"head('miss',","H.ph('her'); head('miss',");s=rep(s,'const rr = rng(8); R.cuts(.7).map((c, i) => [c, i]).reverse().forEach(([[s0, s1], i]) => {','R.cuts(.7).map((c, i) => [c, i]).reverse().forEach(([[s0, s1], i]) => { const rr = rng(8 + i * 7919);');
-  s=rep(s,"for (const o of [0, Math.PI]) H.fill(arm(o), '#D90F55', { clip: d }); H.shade(d,","H.ph('spiral'); for (const o of [0, Math.PI]) H.fill(arm(o), '#D90F55', { clip: d }); H.ph('gloss'); H.shade(d,");
   s=rep(s,'at[Math.max(0, Math.min(at.length - 1, Math.round(t)))]','(c => at[c | 0] + (at[(c | 0) + 1] - at[c | 0]) * (c % 1))(Math.max(0, Math.min(at.length - 1.001, t)))');s=rep(s,'for (let i = -20, k = 0; i < at.length; i += 19, k++) chev(','for (let k = Math.floor(FLOW / .76), i; (i = 19 * k - 20 - FLOW / .04) < at.length; k++) chev(');
   s=s.split('if (m > R.len * .985) return;').join('if (m > R.len * .985 || s1 <= s0) return;');
   // the books have no bed: their road starts at its own shadow. and they run like the rest
