@@ -11310,4 +11310,8 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get startInEnglish =>
       _words.text('startInEnglish') ?? _base.startInEnglish;
+
+  @override
+  String get startOpenTwentyLine =>
+      _words.text('startOpenTwentyLine') ?? _base.startOpenTwentyLine;
 }

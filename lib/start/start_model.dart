@@ -122,9 +122,6 @@ class StartModel extends ChangeNotifier {
   /// are in English for now: [StartFlow] says so as it starts.
   bool inEnglish = false;
 
-  /// Whether that was said on a page already.
-  bool toldEnglish = false;
-
   /// How far into the page, 0 to 1, for the bar at the top.
   double within = 0.6;
 

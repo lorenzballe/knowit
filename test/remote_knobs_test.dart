@@ -687,7 +687,7 @@ final List<Object> _declared = [
   kStartLight,
   kStartWall,
   ...kStartWhyCards.values,
-  kStartLevelCards,
+  kStartOpenMs,
   kStartBookIds,
 ];
 

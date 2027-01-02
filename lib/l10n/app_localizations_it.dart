@@ -10646,7 +10646,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get startOpenTitle => 'Due minuti,\ne ne sai più di ieri.';
 
   @override
-  String get startOpenLine => 'Cinque carte al giorno, scelte per te.';
+  String get startOpenLine => 'Carte scelte per te, ogni giorno.';
 
   @override
   String get startWhyCuriosityLine => 'Sapere come funzionano le cose';
@@ -10701,7 +10701,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get startLevelTitle => 'Quanto ne sai già?';
 
   @override
-  String get startLevelLine => 'Tocca il livello: la domanda cambia.';
+  String get startLevelLine => 'Partiamo da lì.';
 
   @override
   String get startLevelZero => 'Da zero';
@@ -11157,4 +11157,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get startInEnglish => 'Per ora le carte sono in inglese.';
+
+  @override
+  String get startOpenTwentyLine => 'Tu scegli quelle che ami.';
 }

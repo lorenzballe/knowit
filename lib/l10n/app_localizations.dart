@@ -14826,7 +14826,7 @@ abstract class AppLocalizations {
   /// Under the welcome’s title
   ///
   /// In en, this message translates to:
-  /// **'Five cards a day, chosen for you.'**
+  /// **'Cards chosen for you, every day.'**
   String get startOpenLine;
 
   /// Under Out of curiosity
@@ -14895,10 +14895,10 @@ abstract class AppLocalizations {
   /// **'How much do you know?'**
   String get startLevelTitle;
 
-  /// Under it: each level shows a real question of it
+  /// Under it: the cards start at the level the reader says
   ///
   /// In en, this message translates to:
-  /// **'Tap a level: the question changes.'**
+  /// **'We’ll start from there.'**
   String get startLevelLine;
 
   /// The lowest level, on a switch of three
@@ -15596,6 +15596,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For now, the cards are in English.'**
   String get startInEnglish;
+
+  /// Under Twenty subjects, on the welcome: the reader picks theirs a moment later
+  ///
+  /// In en, this message translates to:
+  /// **'You pick the ones you love.'**
+  String get startOpenTwentyLine;
 }
 
 class _AppLocalizationsDelegate

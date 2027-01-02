@@ -2452,7 +2452,7 @@
   "startGoOn": "Continue",
   "startLater": "Later",
   "startOpenTitle": "Two minutes, and you know\nmore than yesterday.",
-  "startOpenLine": "Five cards a day, chosen for you.",
+  "startOpenLine": "Cards chosen for you, every day.",
   "startWhyCuriosityLine": "Know how things work",
   "startWhyWorkLine": "Think and decide better",
   "startWhySocial": "Instead of scrolling",
@@ -2464,7 +2464,7 @@
   "startThreeTitle": "{n, plural, =1{Pick the one you love} =2{Pick the two you love} other{Pick the three you love}}",
   "startThreeLeft": "{n, select, 1{One more} 2{Two more} 3{Pick three} other{Pick {n}}}",
   "startLevelTitle": "How much do you know?",
-  "startLevelLine": "Tap a level: the question changes.",
+  "startLevelLine": "We’ll start from there.",
   "startLevelZero": "From zero",
   "startLevelSome": "A little",
   "startLevelLots": "A lot",
@@ -2580,5 +2580,6 @@
   "startBackStreakSafe": "Safe",
   "startBackBooks": "Your books",
   "startBackBooksHere": "All here",
-  "startInEnglish": "For now, the cards are in English."
+  "startInEnglish": "For now, the cards are in English.",
+  "startOpenTwentyLine": "You pick the ones you love."
 }

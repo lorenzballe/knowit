@@ -686,8 +686,8 @@ The knobs this build reads:
 | `start.pages` | parts | `why`, `three`, `level`, `cards`, `kept`, `book`, `skills`, `brake`, `when`, `goal`, `ready`, `save`, `offer` | those | the start's pages and their order; one left out is not shown. A page with nothing for this reader is passed over whatever the list says (the level with no subject loved, the offer where the store has no free days). `promised` follows the goal when its button is held, and the gift the offer declined | `kStartPages` (lib/start/start_remote.dart) |
 | `start.reasons` | parts | `curiosity`, `work`, `impress`, `social` | those | the reasons to learn offered, in order | `kStartReasons` |
 | `start.cards.curiosity`, `start.cards.work`, `start.cards.impress`, `start.cards.social` | cards | three each | — | the three cards that come up with each reason | `kStartWhyCards` |
-| `start.wall` | cards | sixteen | — | the cards of the welcome's wall, four columns filled in turn from the left | `kStartWall` |
-| `start.levelCards` | cards | sixty | — | the questions of the level's page: three cards a subject, from zero to a lot, each with a question that stands without its picture | `kStartLevelCards` |
+| `start.wall` | cards | twenty | — | the welcome's twenty real cards, in the order of the wheel: the first is what Economics turns over to, the last what Life does. Each column of the wall keeps five of them, a quarter of the rainbow. The bank draws none for language, cinema and pop culture: a card of the next colour stands in | `kStartWall` |
+| `start.openMs` | number | 1500 | 0 to 8000 | how long each of the welcome's three pictures (the ring, the ribbon, the wall) is looked at before the next comes by itself, in milliseconds; 0, and only a swipe brings it | `kStartOpenMs` |
 | `start.bookIds` | parts | forty-two | those | the books the book's page chooses from, by the BOOK's id, two a subject: those of the subjects loved come first | `kStartBookIds` |
 | `start.books` | number | 6 | 3 to 6 | how many covers stand there | `kStartBooks` |
 | `start.skills` | parts | twelve of lib/data/skills.dart | those | the skills offered, in order | `kStartSkills` |

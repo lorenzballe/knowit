@@ -287,10 +287,9 @@ class _StartCardsState extends State<StartCards> {
     return switch (_step) {
       _Step.play => (
         _taps(card) ? l.startTurnTitle : l.startPlayTitle,
-        // Whoever passed over the page that says so reads it here.
-        widget.model.inEnglish && !widget.model.toldEnglish
-            ? l.startInEnglish
-            : chosen,
+        // The first page with a card's own words on it, and those are in
+        // English for everybody: said before the reader wonders.
+        widget.model.inEnglish ? l.startInEnglish : chosen,
       ),
       _Step.like => (l.startLikeTitle, l.startLikeLine),
       _Step.swipe => (l.startSwipeTitle, l.startSwipeLine),

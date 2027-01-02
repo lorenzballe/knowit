@@ -4,9 +4,7 @@
 /// document says nothing it can use, so the start is never broken by it.
 library;
 
-import '../data/pill_bank.dart';
 import '../data/skills.dart';
-import '../models/pill.dart';
 import '../remote/knobs.dart';
 import '../state/personal_answers.dart';
 
@@ -146,28 +144,42 @@ const RemoteNumber kStartLight = RemoteNumber(
   max: 60,
 );
 
-/// The cards of the welcome's wall, each shown as its picture: four columns,
-/// filled in order from the left.
+/// The welcome's twenty real cards, in the order of the wheel: the first is
+/// what Economics turns over to, the last what Life does. The bank draws none
+/// for language, cinema and pop culture: a card of the next colour stands in.
 const RemoteCardList kStartWall = RemoteCardList(
   'start.wall',
   fallback: [
-    'history-caesar-cipher-wheel',
-    'maths-stack-the-books',
-    'thinking-eyes-dont-tell',
-    'technology-induction-magnetic-field',
-    'philosophy-erase-the-dream',
-    'food-cut-the-farmland',
-    'music-piano-1',
     'economics-home-or-office',
-    'space-gravity-delay',
-    'art-turn-the-ambassadors',
-    'medicine-headline-18-percent',
-    'science-knotted-molecule',
-    'human_body-dream-switch',
     'sport-ancient-2',
-    'psychology-e-on-forehead',
     'nature-longest-straw',
+    'science-knotted-molecule',
+    'maths-stack-the-books',
+    'technology-louvre-blind-spots',
+    'technology-induction-magnetic-field',
+    'space-gravity-delay',
+    'philosophy-erase-the-dream',
+    'psychology-e-on-forehead',
+    'psychology-midas-touch',
+    'music-piano-1',
+    'weird_facts-marble-football-fields',
+    'art-turn-the-ambassadors',
+    'human_body-dream-switch',
+    'human_body-egg-breaks-spell',
+    'medicine-eclipse-blind-spot',
+    'food-cut-the-farmland',
+    'history-caesar-cipher-wheel',
+    'life-jerks-dont-climb',
   ],
+);
+
+/// How long each of the welcome's pictures is looked at before the next comes
+/// by itself, in milliseconds; 0, and only a swipe brings it.
+const RemoteNumber kStartOpenMs = RemoteNumber(
+  'start.openMs',
+  fallback: 1500,
+  min: 0,
+  max: 8000,
 );
 
 /// The three cards that come up with each reason.
@@ -205,44 +217,6 @@ const Map<LearnWhy, RemoteCardList> kStartWhyCards = {
     ],
   ),
 };
-
-/// The questions the level's page shows: three cards a subject, in the
-/// order of its three levels, from zero to a lot. Real cards of the app,
-/// each with a question that stands without its picture.
-const RemoteCardList kStartLevelCards = RemoteCardList(
-  'start.levelCards',
-  fallback: [
-    'economics-home-or-office', 'economics-4', 'economics-aid-3', //
-    'sport-scoring-4', 'sport-marathon-3', 'sport-book-moneyball-2',
-    'nature-longest-straw', 'nature-coral-4', 'nature-clouds-3',
-    'science-6', 'science-gravity-4', 'science-quasi-crystal-icosahedrons',
-    'maths-sandpile-any-size', 'maths-knot-tricolorability',
-    'maths-two-tiles-never',
-    'language-irregular-verbs-8', 'language-4',
-    'language-book-the-language-instinct-5',
-    'technology-2', 'technology-induction-magnetic-field', 'technology-3',
-    'space-3', 'space-distances-2', 'space-before-the-big-bang-2',
-    'philosophy-2', 'philosophy-3', 'philosophy-4',
-    'pop_culture-3', 'cinema-foley-6', 'cinema-new-wave-5',
-    'psychology-midas-touch', 'psychology-seven-percent',
-    'psychology-self-deception-3',
-    'music-techno-1', 'music-book-this-is-your-brain-on-music-3',
-    'music-piano-1',
-    'weird_facts-air-holds-you-up', 'weird_facts-tallest-1',
-    'weird_facts-twins-10',
-    'technology-4', 'art-marble-6', 'art-what-artists-hide-3',
-    'pop_culture-1', 'pop_culture-swooshes-1',
-    'pop_culture-book-amusing-ourselves-to-death-4',
-    'human_body-smell-1', 'human_body-dream-switch',
-    'human_body-circulation-7',
-    'medicine-book-the-immortal-life-of-henrietta-lacks-1', 'science-3',
-    'medicine-book-bad-science-4',
-    'food-chilli-5', 'food-yeast-2', 'food-meat-3',
-    'history-book-guns-germs-and-steel-4', 'history-daily-rome-2',
-    'history-the-fall-1',
-    'life-rest-1', 'life-family-3', 'life-kindness-2',
-  ],
-);
 
 /// The books the book's page chooses from, by id, two a subject: those of
 /// the subjects loved come first, in turn, and the others fill what is left,
@@ -294,32 +268,6 @@ const RemoteParts kStartBookIds = RemoteParts(
     'thinking-in-bets',
   ],
 );
-
-/// The card that asks a question of [subject] (by its name on the cards) at
-/// [level], 0 to 2: the list's own, or the shortest question the bank has of
-/// that difficulty, or of any.
-Pill? startLevelCard(String subject, int level) {
-  final List<Pill> of = [
-    for (final String id in kStartLevelCards.value)
-      if (PillBank.byId(id) case final Pill p when p.topic == subject) p,
-  ];
-  if (of.length > level) return of[level];
-  const List<Difficulty> steps = [
-    Difficulty.easy,
-    Difficulty.medium,
-    Difficulty.hard,
-  ];
-  Pill? best(bool Function(Pill p) where) {
-    Pill? short;
-    for (final Pill p in PillBank.live) {
-      if (p.topic != subject || p.question.length < 20 || !where(p)) continue;
-      if (short == null || p.question.length < short.question.length) short = p;
-    }
-    return short;
-  }
-
-  return best((p) => p.difficulty == steps[level]) ?? best((p) => true);
-}
 
 /// The skills the page offers, those this build knows.
 List<Skill> startSkills() => [

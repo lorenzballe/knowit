@@ -118,15 +118,15 @@ class _StartLightState extends State<StartLight>
   _Lit _aim() {
     final double colour = kStartColour.value / 100;
     final bool lit = widget.hues.length >= 3 && colour > 0;
-    return _Lit(kStartLight.value / 100 * widget.strength * (lit ? 0.3 : 1), [
+    return _Lit(kStartLight.value / 100 * widget.strength * (lit ? 0.45 : 1), [
       for (int i = 0; i < 3; i++)
         lit
             ? (
                 widget.hues[i].$1.withValues(
-                  alpha: (0.66 * colour * widget.strength).clamp(0, 1),
+                  alpha: (0.34 * colour * widget.strength).clamp(0, 1),
                 ),
                 widget.hues[i].$2.withValues(
-                  alpha: (0.36 * colour * widget.strength).clamp(0, 1),
+                  alpha: (0.16 * colour * widget.strength).clamp(0, 1),
                 ),
               )
             : null,
@@ -374,10 +374,11 @@ class StartTitle extends StatelessWidget {
 
 /// The line under it.
 class StartSub extends StatelessWidget {
-  const StartSub(this.text, {super.key, this.size});
+  const StartSub(this.text, {super.key, this.size, this.lines = 1});
 
   final String text;
   final double? size;
+  final int lines;
 
   @override
   Widget build(BuildContext context) {
@@ -385,7 +386,7 @@ class StartSub extends StatelessWidget {
     final double at = size ?? (small ? 15 : 16);
     return FitText(
       text,
-      maxLines: 1,
+      maxLines: lines,
       minSize: at - 2,
       balanced: true,
       textAlign: TextAlign.center,
@@ -456,17 +457,16 @@ class StartPageFrame extends StatelessWidget {
   }
 }
 
-/// The glass a choice stands on: a breath of white on the black, and lit
-/// from above once it is picked ([lit], 0 to 1), in the colour of what it is
-/// ([hue]) where it has one.
+/// The glass a choice stands on: a breath of white on the black, and, once it
+/// is picked ([lit], 0 to 1), a whole flat colour where it has one, as a
+/// subject's tile is, or the light from above where it has none.
 class StartGlass extends StatelessWidget {
   const StartGlass({
     super.key,
     this.lit = 0,
     this.radius = 20,
     this.strong = 1,
-    this.hue,
-    this.three,
+    this.colour,
     required this.child,
   });
 
@@ -477,27 +477,19 @@ class StartGlass extends StatelessWidget {
   /// than a whole row.
   final double strong;
 
-  /// The colour it lights in; white with none.
-  final StartHue? hue;
-
-  /// Three colours from above instead of one, for an answer that opens.
-  final List<StartHue>? three;
+  final Color? colour;
   final Widget child;
 
   @override
-  Widget build(BuildContext context) {
-    final bool colour = kStartColour.value > 0;
-    return CustomPaint(
-      painter: _GlassPainter(
-        lit: lit,
-        radius: radius,
-        strong: strong,
-        hue: colour ? hue : null,
-        three: colour ? three : null,
-      ),
-      child: child,
-    );
-  }
+  Widget build(BuildContext context) => CustomPaint(
+    painter: _GlassPainter(
+      lit: lit,
+      radius: radius,
+      strong: strong,
+      colour: kStartColour.value > 0 ? colour : null,
+    ),
+    child: child,
+  );
 }
 
 class _GlassPainter extends CustomPainter {
@@ -505,50 +497,32 @@ class _GlassPainter extends CustomPainter {
     required this.lit,
     required this.radius,
     required this.strong,
-    required this.hue,
-    required this.three,
+    required this.colour,
   });
 
   final double lit;
   final double radius;
   final double strong;
-  final StartHue? hue;
-  final List<StartHue>? three;
+  final Color? colour;
 
   @override
   void paint(Canvas canvas, Size size) {
     final Rect box = Offset.zero & size;
     final RRect shape = RRect.fromRectAndRadius(box, Radius.circular(radius));
-    final bool coloured = hue != null || three != null;
-    Color white(double rest, double on) => Color.fromRGBO(
+    final double white = colour == null ? lit : 0;
+    Color glass(double on) => Color.fromRGBO(
       255,
       255,
       255,
-      (rest + ((coloured ? rest : on * strong) - rest) * lit).clamp(0, 1),
+      (0.055 + (on * strong - 0.055) * white).clamp(0, 1),
     );
-    if (coloured && lit > 0) {
-      // What it throws under itself, never through itself.
-      final Color glow = hue?.$1 ?? three![1].$1;
-      canvas
-        ..save()
-        ..clipPath(
-          Path()
-            ..fillType = PathFillType.evenOdd
-            ..addRect(box.inflate(80))
-            ..addRRect(shape),
-        )
-        ..drawRRect(
-          shape
-              .shift(Offset(0, hue != null ? 20 : 30))
-              .deflate(hue != null ? 18 : 30),
-          Paint()
-            ..color = glow.withValues(alpha: (hue != null ? 0.66 : 0.8) * lit)
-            ..maskFilter = MaskFilter.blur(
-              BlurStyle.normal,
-              hue != null ? 20 : 27,
-            ),
-        )
-        ..restore();
+    if (colour case final Color c when lit > 0) {
+      canvas.drawRRect(
+        shape,
+        Paint()
+          ..color = c.withValues(alpha: 0.3 * lit)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 11),
+      );
     }
     canvas.drawRRect(
       shape,
@@ -556,48 +530,17 @@ class _GlassPainter extends CustomPainter {
         ..shader = ui.Gradient.linear(
           box.topCenter,
           box.bottomCenter,
-          [white(0.055, 0.15), white(0.055, 0.055), white(0.055, 0.055)],
+          [glass(0.15), glass(0.055), glass(0.055)],
           const [0, 0.62, 1],
         ),
     );
-    if (lit > 0) {
-      if (hue case final StartHue h) {
-        canvas.drawRRect(
-          shape,
-          Paint()
-            ..shader = ui.Gradient.linear(
-              box.topCenter,
-              box.bottomCenter,
-              [
-                h.$1.withValues(alpha: 0.74 * lit),
-                h.$2.withValues(alpha: 0.50 * lit),
-                h.$2.withValues(alpha: 0.38 * lit),
-              ],
-              const [0, 0.76, 1],
-            ),
-        );
-      }
-      if (three case final List<StartHue> t) {
-        canvas
-          ..save()
-          ..clipRRect(shape)
-          ..drawRect(
-            box,
-            Paint()..color = const Color(0xFF0D0D10).withValues(alpha: lit),
-          );
-        void glow(Offset at, double rx, double ry, StartHue h, double k) =>
-            _LightPainter._glow(canvas, at, rx, ry, [
-              h.$1.withValues(alpha: k * lit),
-              h.$2.withValues(alpha: k * 0.54 * lit),
-              h.$2.withValues(alpha: 0),
-            ], 0.49);
-        glow(Offset(size.width / 2, -50), size.width * 0.74, 200, t[1], 0.58);
-        glow(Offset(size.width, -30), size.width * 0.64, 190, t[2], 0.62);
-        glow(const Offset(0, -30), size.width * 0.64, 190, t[0], 0.62);
-        canvas.restore();
-      }
+    if (colour case final Color c when lit > 0) {
+      canvas.drawRRect(shape, Paint()..color = c.withValues(alpha: lit));
+      if (lit >= 1) return;
     }
-    // The edge, brightest where the light falls on it.
+    // The edge, brightest where the light falls on it; a whole colour has
+    // none.
+    final double edge = colour == null ? 1 : 1 - lit;
     canvas.drawRRect(
       shape.deflate(0.5),
       Paint()
@@ -607,22 +550,18 @@ class _GlassPainter extends CustomPainter {
           box.topCenter,
           Offset(box.center.dx, math.min(box.bottom, box.top + 40)),
           [
-            Color.lerp(
-              const Color(0x1CFFFFFF),
-              Color.fromRGBO(255, 255, 255, (0.56 * strong).clamp(0, 0.9)),
-              lit,
-            )!,
-            Color.lerp(
-              const Color(0x14FFFFFF),
-              hue?.$1.withValues(alpha: 0.78) ??
-                  Color.fromRGBO(
-                    255,
-                    255,
-                    255,
-                    three != null ? 0.2 : (0.32 * strong).clamp(0, 1),
-                  ),
-              lit,
-            )!,
+            Color.fromRGBO(
+              255,
+              255,
+              255,
+              ((0.11 + (0.56 * strong - 0.11) * white) * edge).clamp(0, 0.9),
+            ),
+            Color.fromRGBO(
+              255,
+              255,
+              255,
+              ((0.078 + (0.32 * strong - 0.078) * white) * edge).clamp(0, 1),
+            ),
           ],
         ),
     );
@@ -633,8 +572,7 @@ class _GlassPainter extends CustomPainter {
       old.lit != lit ||
       old.radius != radius ||
       old.strong != strong ||
-      old.hue != hue ||
-      !listEquals(old.three, three);
+      old.colour != colour;
 }
 
 /// The mark of what is picked: a light disc with a check, or its number.
@@ -733,6 +671,7 @@ class StartRow extends StatelessWidget {
     required this.picked,
     required this.dim,
     this.hue,
+    this.colour,
     required this.onTap,
   });
 
@@ -741,8 +680,9 @@ class StartRow extends StatelessWidget {
   final String line;
   final bool picked;
 
-  /// Its colour: its sign's while it waits, its glass's once picked.
+  /// Its sign's colour while it waits, and the whole row's once picked.
   final StartHue? hue;
+  final Color? colour;
 
   /// Whether another is the one.
   final bool dim;
@@ -762,7 +702,7 @@ class StartRow extends StatelessWidget {
           duration: const Duration(milliseconds: 320),
           curve: Curves.easeOut,
           builder: (context, lit, child) =>
-              StartGlass(lit: lit, hue: hue, child: child!),
+              StartGlass(lit: lit, colour: colour, child: child!),
           child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: geo.pick(72, small: 60)),
             child: Padding(
@@ -803,8 +743,8 @@ class StartRow extends StatelessWidget {
                           style: AppText.body(
                             size: 14,
                             height: 19 / 14,
-                            color: picked && hue != null
-                                ? const Color(0xD1FFFFFF)
+                            color: picked && colour != null
+                                ? const Color(0xD9FFFFFF)
                                 : kStartMuted,
                           ),
                         ),

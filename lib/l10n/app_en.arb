@@ -10520,7 +10520,7 @@
   "@startLater": {"description": "Passes over saving the start to an account"},
   "startOpenTitle": "Two minutes, and you know\nmore than yesterday.",
   "@startOpenTitle": {"description": "The welcome’s title, on two lines"},
-  "startOpenLine": "Five cards a day, chosen for you.",
+  "startOpenLine": "Cards chosen for you, every day.",
   "@startOpenLine": {"description": "Under the welcome’s title"},
   "startWhyCuriosityLine": "Know how things work",
   "@startWhyCuriosityLine": {"description": "Under Out of curiosity"},
@@ -10544,8 +10544,8 @@
   "@startThreeLeft": {"description": "On the button: how many subjects are left to pick", "placeholders": {"n": {"type": "String"}}},
   "startLevelTitle": "How much do you know?",
   "@startLevelTitle": {"description": "The page that asks the level in each loved subject"},
-  "startLevelLine": "Tap a level: the question changes.",
-  "@startLevelLine": {"description": "Under it: each level shows a real question of it"},
+  "startLevelLine": "We’ll start from there.",
+  "@startLevelLine": {"description": "Under it: the cards start at the level the reader says"},
   "startLevelZero": "From zero",
   "@startLevelZero": {"description": "The lowest level, on a switch of three"},
   "startLevelSome": "A little",
@@ -10777,5 +10777,7 @@
   "startBackBooksHere": "All here",
   "@startBackBooksHere": {"description": "Under \"Your books\""},
   "startInEnglish": "For now, the cards are in English.",
-  "@startInEnglish": {"description": "Said once to a reader whose app is not in English, before the first card they see"}
+  "@startInEnglish": {"description": "Said once to a reader whose app is not in English, before the first card they see"},
+  "startOpenTwentyLine": "You pick the ones you love.",
+  "@startOpenTwentyLine": {"description": "Under Twenty subjects, on the welcome: the reader picks theirs a moment later"}
 }

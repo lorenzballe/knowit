@@ -165,7 +165,6 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
   /// What has to be ready as [p] comes up.
   Future<void> _entering(StartPage p) async {
     unawaited(widget.app.sawFirstRunPage(p.name));
-    if (p == StartPage.level) model.toldEnglish = true;
     if (p == StartPage.cards && widget.app.todayIndex == 0) {
       // The cards played here are the day's own first ones, dealt again by
       // what was just said.
