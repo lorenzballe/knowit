@@ -11206,4 +11206,36 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get startLevelLotsDoes => 'Prima le cose meno ovvie.';
+
+  @override
+  String get startMinutesTitle => 'Quanto tempo al giorno?';
+
+  @override
+  String get startMinutesCards => 'Le tue cinque carte';
+
+  @override
+  String get startMinutesCardsLine => 'Due minuti e hai finito.';
+
+  @override
+  String get startMinutesBook => 'Cinque carte e un’idea da un libro';
+
+  @override
+  String get startMinutesBookLine => 'Un’idea al giorno, un libro a settimana.';
+
+  @override
+  String get startMinutesCourse => 'Cinque carte, un’idea, una lezione';
+
+  @override
+  String get startMinutesCourseLine =>
+      'Dieci minuti e una materia prende forma.';
+
+  @override
+  String startGoalEchoHours(int n, int h) {
+    return '*$n cose nuove*, in $h ore in tutto.';
+  }
+
+  @override
+  String startPromisedMinutes(int n, int m) {
+    return '$n giorni, $m minuti al giorno.';
+  }
 }

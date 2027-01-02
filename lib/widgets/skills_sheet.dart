@@ -487,11 +487,7 @@ class SkillRows extends StatelessWidget {
     required this.picked,
     required this.onTap,
     this.arrive = false,
-    this.tag = 'profile-skills',
   });
-
-  /// What its rows' keys begin with.
-  final String tag;
 
   /// Whether the rows come up one after the other, as the questions of the
   /// first run do.
@@ -591,7 +587,7 @@ class SkillRows extends StatelessWidget {
             come(
               i,
               SkillRow(
-                key: ValueKey('$tag-${s.name}'),
+                key: ValueKey('profile-skills-${s.name}'),
                 skill: s,
                 on: picked.contains(s.name),
                 onTap: () => onTap(s),

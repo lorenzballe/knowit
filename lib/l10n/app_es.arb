@@ -2593,5 +2593,14 @@
   "startTopics": "{n, plural, =1{1 topic of {subject}, in order} other{{n} topics of {subject}, in order}}",
   "startLevelZeroDoes": "We start from the basics.",
   "startLevelSomeDoes": "A bit of everything.",
-  "startLevelLotsDoes": "The less obvious first."
+  "startLevelLotsDoes": "The less obvious first.",
+  "startMinutesTitle": "How much time a day?",
+  "startMinutesCards": "Your five cards",
+  "startMinutesCardsLine": "Two minutes, and you’re done.",
+  "startMinutesBook": "Five cards and a book’s idea",
+  "startMinutesBookLine": "One idea a day, a book a week.",
+  "startMinutesCourse": "Five cards, an idea, a lesson",
+  "startMinutesCourseLine": "Ten minutes, and a subject takes shape.",
+  "startGoalEchoHours": "*{n} new things*, in {h} hours all told.",
+  "startPromisedMinutes": "{n} days, {m} minutes a day."
 }

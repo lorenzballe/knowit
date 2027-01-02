@@ -137,11 +137,12 @@ class PersonalAnswers {
     ReadWhen? when,
     int? goal,
     Brake? brake,
+    int? minutes,
   }) async {
     final LearnWhy? before = current.why;
     current = PersonalAnswers(
       why: why ?? current.why,
-      minutes: current.minutes,
+      minutes: minutes ?? current.minutes,
       when: when ?? current.when,
       goal: goal ?? current.goal,
       brake: brake ?? current.brake,
@@ -152,12 +153,14 @@ class PersonalAnswers {
       if (when != null) await prefs.setString(_kWhen, when.name);
       if (goal != null) await prefs.setInt(_kGoal, goal);
       if (brake != null) await prefs.setString(_kBrake, brake.name);
+      if (minutes != null) await prefs.setInt(_kMinutes, minutes);
     } catch (_) {}
     Analytics.capture('onboarding answered', {
       'why': ?why?.name,
       'when': ?when?.name,
       'goal': ?goal,
       'brake': ?brake?.name,
+      'minutes': ?minutes,
     });
     if (why != null && why != before) {
       final Map<String, double> weights = _base(app);

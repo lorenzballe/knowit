@@ -2593,5 +2593,14 @@
   "startTopics": "{n, plural, =1{1 argomento di {subject}, in ordine} other{{n} argomenti di {subject}, in ordine}}",
   "startLevelZeroDoes": "Partiamo dalle basi.",
   "startLevelSomeDoes": "Un po’ di tutto.",
-  "startLevelLotsDoes": "Prima le cose meno ovvie."
+  "startLevelLotsDoes": "Prima le cose meno ovvie.",
+  "startMinutesTitle": "Quanto tempo al giorno?",
+  "startMinutesCards": "Le tue cinque carte",
+  "startMinutesCardsLine": "Due minuti e hai finito.",
+  "startMinutesBook": "Cinque carte e un’idea da un libro",
+  "startMinutesBookLine": "Un’idea al giorno, un libro a settimana.",
+  "startMinutesCourse": "Cinque carte, un’idea, una lezione",
+  "startMinutesCourseLine": "Dieci minuti e una materia prende forma.",
+  "startGoalEchoHours": "*{n} cose nuove*, in {h} ore in tutto.",
+  "startPromisedMinutes": "{n} giorni, {m} minuti al giorno."
 }

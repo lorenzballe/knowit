@@ -363,15 +363,8 @@ class _Walk {
     await on(looked: 22);
 
     await wait(52);
-    await drag(
-      _on('start-level-history', 0.5, 0.42),
-      _on('start-level-history', 0.5, 0.06),
-    );
-    await wait(8);
-    await drag(
-      _on('start-level-space', 0.5, 0.42),
-      _on('start-level-space', 0.5, 0.76),
-    );
+    await tap('start-level-history-2', then: 16);
+    await tap('start-level-space-0', then: 16);
     await on(looked: 30);
 
     await wait(44);
@@ -482,6 +475,15 @@ final List<_Shot> _shots = [
       say: (m) {
         _all(m);
         m.sayBrake(b);
+      },
+    ),
+  for (final int m in const [2, 5, 10])
+    _Shot(
+      '10-minutes-$m',
+      StartPage.minutes,
+      say: (model) {
+        _all(model);
+        model.sayMinutes(m);
       },
     ),
   const _Shot('11-when', StartPage.when, say: _all),

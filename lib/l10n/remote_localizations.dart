@@ -11364,4 +11364,44 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get startLevelLotsDoes =>
       _words.text('startLevelLotsDoes') ?? _base.startLevelLotsDoes;
+
+  @override
+  String get startMinutesTitle =>
+      _words.text('startMinutesTitle') ?? _base.startMinutesTitle;
+
+  @override
+  String get startMinutesCards =>
+      _words.text('startMinutesCards') ?? _base.startMinutesCards;
+
+  @override
+  String get startMinutesCardsLine =>
+      _words.text('startMinutesCardsLine') ?? _base.startMinutesCardsLine;
+
+  @override
+  String get startMinutesBook =>
+      _words.text('startMinutesBook') ?? _base.startMinutesBook;
+
+  @override
+  String get startMinutesBookLine =>
+      _words.text('startMinutesBookLine') ?? _base.startMinutesBookLine;
+
+  @override
+  String get startMinutesCourse =>
+      _words.text('startMinutesCourse') ?? _base.startMinutesCourse;
+
+  @override
+  String get startMinutesCourseLine =>
+      _words.text('startMinutesCourseLine') ?? _base.startMinutesCourseLine;
+
+  @override
+  String startGoalEchoHours(int n, int h) => elided(
+    _words.format('startGoalEchoHours', localeName, {'n': n, 'h': h}) ??
+        _base.startGoalEchoHours(n, h),
+  );
+
+  @override
+  String startPromisedMinutes(int n, int m) => elided(
+    _words.format('startPromisedMinutes', localeName, {'n': n, 'm': m}) ??
+        _base.startPromisedMinutes(n, m),
+  );
 }

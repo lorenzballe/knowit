@@ -189,9 +189,8 @@ class _Ember {
     this.at,
     this.size,
     this.colour,
-    Offset? source, {
-    this.edge = false,
-  }) : phase = r.nextDouble() * 6.28,
+    Offset? source,
+  ) : phase = r.nextDouble() * 6.28,
        speed = 0.3 + r.nextDouble() * 0.5,
        wait = r.nextDouble() * 0.42,
        time = 0.62 + r.nextDouble() * 0.5,
@@ -206,16 +205,13 @@ class _Ember {
   final Offset at, from;
   final double size, phase, speed, wait, time, sway;
   final int colour;
-
-  /// One of an edge holds it; one inside the flame climbs a little, and is
-  /// lit again.
-  final bool edge;
 }
 
-/// The flame made of sparks, whole: its three shapes, each in its three
-/// colours and full of them, every one a clean disc, alive; the number of
-/// days in its heart is set as any number is (owner, 2 January 2027: "the
-/// fire all of particles, all full, the number the normal one").
+/// The flame made of sparks: full of them, every one a clean disc, alive,
+/// yellow at its heart, then orange, then red, and no line anywhere, neither
+/// round it nor between its colours; the number of days in its heart is set
+/// as any number is (owner, 2 January 2027: "the fire all of particles, all
+/// full, the number the normal one", and "without sharp borders").
 ///
 /// With [from] the sparks rise from where a finger held and come together;
 /// without, it is already there.
@@ -270,6 +266,15 @@ class _EmberFlameState extends State<EmberFlame>
   List<_Ember>? _embers;
   Object? _for;
 
+  /// Points along [path], close enough to measure from.
+  static List<Offset> _round(Path path) {
+    final ui.PathMetric m = path.computeMetrics().first;
+    return [
+      for (double l = 0; l < m.length; l += 0.45)
+        m.getTangentForOffset(l)!.position,
+    ];
+  }
+
   List<_Ember> _made(Size size) {
     final Object now = (size, widget.size, widget.centre, widget.from);
     if (_embers != null && _for == now) return _embers!;
@@ -279,70 +284,54 @@ class _EmberFlameState extends State<EmberFlame>
     final Offset c = widget.centre.alongSize(size);
     final Offset? source = widget.from?.alongSize(size);
     Offset at(Offset o) => c + Offset(o.dx - 12, o.dy - 12.5) * u;
-    final List<Path> shapes = [flamePath(), middlePath(), heartPath()];
     // A point is a point whatever the phone: on a small one there are fewer.
     final double k = (widget.size / 300).clamp(0.78, 1.2);
-    final double apart = 4.3 * k / u;
-    final List<_Ember> made = [];
-    for (int part = 0; part < 3; part++) {
-      final List<int> inks = [part * 3, part * 3 + 1, part * 3 + 2];
-      // Its edge: sparks of one size at one distance, so that it is a line.
-      final ui.PathMetric edge = shapes[part].computeMetrics().first;
-      final int round = (edge.length / (apart * 0.92)).round();
-      final Map<(int, int), List<Offset>> near = {};
-      void keep(Offset p) =>
-          (near[(p.dx ~/ apart, p.dy ~/ apart)] ??= []).add(p);
-      bool free(Offset p, double by) {
-        final int cx = p.dx ~/ apart, cy = p.dy ~/ apart;
-        for (int i = cx - 1; i <= cx + 1; i++) {
-          for (int j = cy - 1; j <= cy + 1; j++) {
-            for (final Offset o in near[(i, j)] ?? const <Offset>[]) {
-              if ((o - p).distanceSquared < by * by) return false;
-            }
-          }
-        }
-        return true;
+    final double apart = 4.1 * k / u;
+    final List<(Path, List<Offset>)> shapes = [
+      for (final Path p in [flamePath(), middlePath(), heartPath()])
+        (p, _round(p)),
+    ];
+    // How far inside a shape a point is, and below zero how far outside.
+    double deep((Path, List<Offset>) shape, Offset p) {
+      double near = double.infinity;
+      for (final Offset o in shape.$2) {
+        near = math.min(near, (o - p).distanceSquared);
       }
+      return math.sqrt(near) * (shape.$1.contains(p) ? 1 : -1);
+    }
 
-      for (int i = 0; i < round; i++) {
-        final Offset o = edge
-            .getTangentForOffset(edge.length * i / round)!
-            .position;
-        keep(o);
-        made.add(_Ember(r, at(o), 2.0 * k, inks[1], source, edge: true));
-      }
-      // And its fire, as far as the shape inside it: laid like the cells of
-      // a comb, each a little out of its place and of a size of its own, so
-      // that it is full and never a pattern.
-      final Path? inner = part < 2 ? shapes[part + 1] : null;
-      if (inner != null) {
-        final ui.PathMetric inside = inner.computeMetrics().first;
-        for (double l = 0; l < inside.length; l += apart * 0.8) {
-          keep(inside.getTangentForOffset(l)!.position);
-        }
-      }
-      int row = 0;
-      for (double y = 0; y < 25; y += apart * 0.866, row++) {
-        for (double x = row.isOdd ? apart / 2 : 0; x < 25; x += apart) {
-          final Offset p =
-              Offset(x, y) +
-              Offset(r.nextDouble() - 0.5, r.nextDouble() - 0.5) *
-                  (apart * 0.5);
-          if (!shapes[part].contains(p) ||
-              (inner?.contains(p) ?? false) ||
-              !free(p, apart * 0.72)) {
-            continue;
-          }
-          made.add(
-            _Ember(
-              r,
-              at(p),
-              (1.5 + r.nextDouble() * 1.05) * k,
-              inks[r.nextInt(3)],
-              source,
-            ),
-          );
-        }
+    final List<_Ember> made = [];
+    // Laid like the cells of a comb, each a little out of its place and of a
+    // size of its own, so that it is full and never a pattern. Nothing has a
+    // border: the flame's own edge frays into smaller sparks, a few of them
+    // already out of it, and where one colour meets the next the two mix.
+    int row = 0;
+    for (double y = -2; y < 27; y += apart * 0.866, row++) {
+      for (double x = row.isOdd ? apart / 2 : 0; x < 26; x += apart) {
+        final Offset p =
+            Offset(x, y) +
+            Offset(r.nextDouble() - 0.5, r.nextDouble() - 0.5) * (apart * 0.7);
+        final double out = deep(shapes[0], p);
+        if (out < -1.5) continue;
+        final double edge = ((out + 1.5) / 2.3).clamp(0, 1);
+        if (r.nextDouble() > edge * edge) continue;
+        final double toHeart = deep(shapes[2], p) / 1.5;
+        final double toMiddle = deep(shapes[1], p) / 1.5;
+        double mixed(double v) => v + (r.nextDouble() - 0.5) * 1.7;
+        final int part = mixed(toHeart) > 0
+            ? 2
+            : mixed(toMiddle) > 0
+            ? 1
+            : 0;
+        made.add(
+          _Ember(
+            r,
+            at(p),
+            (1.35 + r.nextDouble() * 1.15) * k * (0.55 + 0.45 * edge),
+            part * 3 + r.nextInt(3),
+            source,
+          ),
+        );
       }
     }
     return _embers = made;
@@ -361,6 +350,25 @@ class _EmberFlameState extends State<EmberFlame>
         return Stack(
           clipBehavior: Clip.none,
           children: [
+            Positioned.fill(
+              child: AnimatedBuilder(
+                animation: _time,
+                builder: (context, child) => Opacity(
+                  opacity: widget.from == null
+                      ? 1
+                      : ((_time.value - 0.75) / 0.6).clamp(0, 1),
+                  child: child,
+                ),
+                child: RepaintBoundary(
+                  child: CustomPaint(
+                    painter: _UnderPainter(
+                      widget.centre.alongSize(box.biggest),
+                      widget.size,
+                    ),
+                  ),
+                ),
+              ),
+            ),
             Positioned.fill(
               child: RepaintBoundary(
                 child: CustomPaint(
@@ -436,13 +444,6 @@ class _EmberPainter extends CustomPainter {
 
   final _Cloud _cloud = _Cloud();
 
-  /// What is between one spark and the next: the part's own fire, deep.
-  static const List<Color> _under = [
-    Color(0x80A3100F),
-    Color(0xB3C93C08),
-    Color(0xFFF09A14),
-  ];
-
   /// The ones that break away.
   static final List<(double, double, double, double, double, int)> _loose = () {
     final math.Random r = math.Random(5);
@@ -462,23 +463,6 @@ class _EmberPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size box) {
     final double t = time.value;
-    final double u = size / 24;
-    final double there = gathers ? ((t - 0.75) / 0.6).clamp(0, 1) : 1;
-    if (there > 0) {
-      canvas
-        ..save()
-        ..translate(centre.dx - 12 * u, centre.dy - 12.5 * u)
-        ..scale(u);
-      for (final (int i, Path shape)
-          in [flamePath(), middlePath(), heartPath()].indexed) {
-        canvas.drawPath(
-          shape,
-          Paint()
-            ..color = _under[i].withValues(alpha: _under[i].a * there),
-        );
-      }
-      canvas.restore();
-    }
     _cloud.clear();
     if (t > 1.1 || !gathers) {
       final double on = gathers ? ((t - 1.1) * 1.2).clamp(0, 1) : 1;
@@ -502,18 +486,10 @@ class _EmberPainter extends CustomPainter {
           ? ((t - o.wait - o.time) * 1.4).clamp(0, 1)
           : 1;
       final double f = (t * o.speed + o.phase) % 1;
-      // How it lives in its place: where to, and how large.
-      final (double dx, double dy, double grown) = o.edge
-          ? (
-              math.sin(t * 2.3 + o.phase) * 0.3,
-              math.cos(t * 1.9 + o.phase) * 0.3,
-              0.96 + 0.08 * math.sin(t * 3 + o.phase),
-            )
-          : (
-              math.sin(t * 2.1 + o.phase) * 0.7,
-              1.3 - f * 2.6,
-              0.76 + 0.34 * math.sin(f * math.pi),
-            );
+      // How it lives in its place: it climbs a little, and is lit again.
+      final double dx = math.sin(t * 2.1 + o.phase) * 0.8;
+      final double dy = 1.6 - f * 3.2;
+      final double grown = 0.74 + 0.36 * math.sin(f * math.pi);
       _cloud.add(
         o.from.dx +
             (o.at.dx - o.from.dx) * e +
@@ -533,6 +509,41 @@ class _EmberPainter extends CustomPainter {
   @override
   bool shouldRepaint(_EmberPainter old) =>
       old.embers != embers || old.size != size || old.centre != centre;
+}
+
+/// What is between one spark and the next: the fire's own light, out of
+/// focus, so that the flame is full and ends nowhere.
+class _UnderPainter extends CustomPainter {
+  const _UnderPainter(this.centre, this.size);
+
+  final Offset centre;
+  final double size;
+
+  @override
+  void paint(Canvas canvas, Size box) {
+    final double u = size / 24;
+    canvas
+      ..save()
+      ..translate(centre.dx - 12 * u, centre.dy - 12.5 * u)
+      ..scale(u);
+    for (final (Path shape, int colour, double soft) in [
+      (flamePath(), 0xB88E130D, 1.5),
+      (middlePath(), 0xCCCF4A0A, 1.3),
+      (heartPath(), 0xFFF5A51C, 1.0),
+    ]) {
+      canvas.drawPath(
+        shape,
+        Paint()
+          ..color = Color(colour)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, soft),
+      );
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_UnderPainter old) =>
+      old.centre != centre || old.size != size;
 }
 
 /// The sparks that rise from a button under the finger: as many, and as

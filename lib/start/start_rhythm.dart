@@ -11,7 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
-import '../data/topics.dart' show kTopics;
+import '../data/skills.dart' show Skill;
+import '../data/topics.dart' show inkOn, kTopics;
 import '../l10n/l10n.dart';
 import '../models/pill.dart' show Pill, kReviewLadder;
 import '../paths/path_road.dart' show PathCrop;
@@ -20,7 +21,7 @@ import '../paths/paths.dart';
 import '../state/personal_answers.dart';
 import '../theme.dart';
 import '../widgets/fit_text.dart';
-import '../widgets/skills_sheet.dart' show SkillRows;
+import '../data/skills.dart' show SkillGlyph;
 import 'start_big.dart';
 import 'start_flame.dart';
 import 'start_icons.dart';
@@ -32,10 +33,10 @@ import 'start_tastes.dart';
 
 // ── What to train ───────────────────────────────────────────────────────
 
-/// What do you want to train? The twelve as Profile lists them, each with its
-/// sign and its line in its own colour (SkillRows, lib/widgets/
-/// skills_sheet.dart): the list the app had before its new start, which the
-/// owner found the more serious of the two (2 January 2027).
+/// What do you want to train? A list to go down, a line each: the sign, the
+/// name and what it is for, on the skill's own colour held back; picked, the
+/// colour is whole and a tick comes at its end, as on the page of the
+/// subjects.
 class StartSkills extends StatefulWidget {
   const StartSkills({super.key, required this.model});
 
@@ -111,14 +112,126 @@ class _StartSkillsState extends State<StartSkills>
             ),
             physics: const BouncingScrollPhysics(),
             children: [
-              SkillRows(
-                tag: 'start-skill',
-                picked: widget.model.skills,
-                arrive: true,
-                onTap: (s) => _pick(s.name),
-              ),
+              for (final (int i, Skill s) in startSkills().indexed)
+                Padding(
+                  padding: EdgeInsets.only(top: i == 0 ? 0 : 8),
+                  child: Rise(
+                    1,
+                    after: math.min(i, 8) * 42,
+                    child: _SkillLine(
+                      key: ValueKey('start-skill-${s.name}'),
+                      skill: s,
+                      on: widget.model.skills.contains(s.name),
+                      onTap: () => _pick(s.name),
+                    ),
+                  ),
+                ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SkillLine extends StatelessWidget {
+  const _SkillLine({
+    super.key,
+    required this.skill,
+    required this.on,
+    required this.onTap,
+  });
+
+  final Skill skill;
+  final bool on;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final StartGeo geo = StartGeo.of(context);
+    final Color full = skill.colour;
+    final Color ink = on ? inkOn(full) : Colors.white;
+    final String name = l.skillName(skill.name);
+    final String line = l.skillLine(skill.name);
+    return StartTap(
+      onTap: onTap,
+      picked: on,
+      label: '$name. $line',
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 260),
+        curve: Curves.easeOutCubic,
+        height: geo.pick(76, middle: 72, small: 64),
+        padding: const EdgeInsets.fromLTRB(18, 0, 16, 0),
+        decoration: BoxDecoration(
+          color: on ? full : Color.lerp(full, Colors.black, 0.6),
+          borderRadius: BorderRadius.circular(22),
+        ),
+        child: Row(
+          children: [
+            CustomPaint(
+              size: Size.square(geo.pick(32, small: 28)),
+              painter: SkillGlyph(skill, ink),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  FitText(
+                    name,
+                    maxLines: 1,
+                    minSize: 14,
+                    style: AppText.display(
+                      size: geo.pick(19, small: 17),
+                      weight: FontWeight.w600,
+                      height: 1.2,
+                      spacing: -0.35,
+                      color: ink,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  FitText(
+                    line,
+                    maxLines: 2,
+                    minSize: 12,
+                    balanced: true,
+                    style: AppText.body(
+                      size: 13,
+                      height: 1.25,
+                      color: ink.withValues(alpha: 0.76),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
+            SizedBox.square(
+              dimension: 26,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  AnimatedOpacity(
+                    opacity: on ? 0 : 1,
+                    duration: const Duration(milliseconds: 160),
+                    child: Container(
+                      width: 24,
+                      height: 24,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.32),
+                          width: 1.4,
+                        ),
+                      ),
+                    ),
+                  ),
+                  StartTick(on: on, size: 26, disc: ink, ink: full),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -128,8 +241,8 @@ class _StartSkillsState extends State<StartSkills>
 // ── What stops them ─────────────────────────────────────────────────────
 
 /// Four things that stop people, each a card with its drawing, and the app's
-/// own answer to the one picked, shown rather than told: a piece of the app
-/// comes out under them.
+/// own answer to the one picked, shown rather than told: the card opens, and
+/// a piece of the app is in it, on its own colour.
 class StartBrake extends StatelessWidget {
   const StartBrake({super.key, required this.model});
 
@@ -172,8 +285,8 @@ class StartBrake extends StatelessWidget {
           open: geo.pick(112, middle: 96, small: 84),
           shut: geo.pick(50, middle: 44, small: 38),
           size: geo.pick(26, small: 22),
-          below: model.brake == null
-              ? const SizedBox.shrink()
+          inside: model.brake == null
+              ? null
               : _BrakeAnswer(
                   key: ValueKey(model.brake),
                   brake: model.brake!,
@@ -209,42 +322,46 @@ class _BrakeAnswer extends StatelessWidget {
         ),
       ),
     };
+    final Color ink = BrakePainter.inks[brake]!;
     return LayoutBuilder(
-      builder: (context, box) => OverflowBox(
-        minHeight: 0,
-        maxHeight: math.max(box.maxHeight, 40),
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: SizedBox(
-            width: box.maxWidth,
+      builder: (context, box) => FittedBox(
+        fit: BoxFit.scaleDown,
+        child: SizedBox(
+          width: box.maxWidth,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+              22,
+              geo.pick(16, small: 10),
+              22,
+              geo.pick(18, small: 12),
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _BrakeScene(brake: brake, model: model),
-                SizedBox(height: geo.pick(20, middle: 14, small: 10)),
+                SizedBox(height: geo.pick(18, middle: 14, small: 10)),
                 FitText(
                   said,
                   maxLines: 1,
                   minSize: 15,
-                  textAlign: TextAlign.center,
                   style: AppText.display(
-                    size: geo.pick(22, small: 18),
+                    size: geo.pick(21, small: 18),
                     height: 1.25,
                     spacing: -0.3,
-                    color: kStartInk,
+                    color: ink,
                   ),
                 ),
-                const SizedBox(height: 3),
+                const SizedBox(height: 2),
                 FitText(
                   why,
                   maxLines: 2,
                   minSize: 13,
-                  textAlign: TextAlign.center,
                   style: AppText.body(
-                    size: geo.pick(16, small: 14),
+                    size: geo.pick(15.5, small: 14),
                     height: 1.35,
-                    color: kStartMuted,
+                    weight: FontWeight.w500,
+                    color: ink.withValues(alpha: 0.82),
                   ),
                 ),
               ],
@@ -336,7 +453,7 @@ class _BrakeSceneState extends State<_BrakeScene>
                         size: geo.pick(50, small: 44),
                         height: 1.1,
                         spacing: -1.5,
-                        color: Colors.white,
+                        color: BrakePainter.inks[Brake.time],
                       ).copyWith(
                         fontFeatures: const [
                           ui.FontFeature.tabularFigures(),
@@ -753,7 +870,9 @@ class StartGoal extends StatelessWidget {
     final StartGeo geo = StartGeo.of(context);
     return StartPageFrame(
       title: StartTitle(l.personalGoalTitle),
-      sub: StartSub(l.startGoalLine),
+      sub: StartSub(
+        model.daily == 2 ? l.startGoalLine : l.personalGoalLine(model.daily),
+      ),
       needs: 360,
       bottom: _aboveScale(geo),
       child: Column(
@@ -932,7 +1051,12 @@ class StartPromised extends StatelessWidget {
               Rise(
                 2,
                 after: 1080,
-                child: StartSub(l.startPromisedLine('${model.goal}'), size: 17),
+                child: StartSub(
+                  model.daily == 2
+                      ? l.startPromisedLine('${model.goal}')
+                      : l.startPromisedMinutes(model.goal, model.daily),
+                  size: 17,
+                ),
               ),
             ],
           ),

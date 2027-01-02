@@ -31,6 +31,7 @@ enum StartPage {
   book(asks: true),
   skills(asks: true),
   brake(asks: true),
+  minutes(asks: true),
   when(asks: true),
   goal(asks: true),
 
@@ -65,6 +66,7 @@ class StartModel extends ChangeNotifier {
     final PersonalAnswers said = PersonalAnswers.current;
     why = said.why;
     brake = said.brake;
+    _minutes = said.minutes;
     when = said.when ?? ReadWhen.evening;
     goal = said.goal ?? kDefaultStreakGoal;
     pages = _pages();
@@ -89,6 +91,22 @@ class StartModel extends ChangeNotifier {
   String? lastSkill;
   Brake? brake;
   ReadWhen when = ReadWhen.evening;
+
+  /// How long a day they have: two minutes for who said they are short on
+  /// time, and five until they say otherwise.
+  int get minutes => _minutes ?? (brake == Brake.time ? 2 : 5);
+  int? _minutes;
+
+  /// The minutes a day the later pages speak of: two where it was not asked.
+  int get daily => pages.contains(StartPage.minutes) ? minutes : 2;
+
+  /// The new things of one day in them: the five, an idea from a book, a
+  /// lesson.
+  int get things => daily >= 10
+      ? 7
+      : daily >= 5
+      ? 6
+      : 5;
 
   /// Whether the reminder was turned on; null while it was not asked.
   bool? reminded;
@@ -264,6 +282,11 @@ class StartModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  void sayMinutes(int m) {
+    _minutes = m;
+    notifyListeners();
+  }
+
   void sayGoal(int g) {
     goal = g;
     notifyListeners();
@@ -292,6 +315,8 @@ class StartModel extends ChangeNotifier {
         await app.setSkills(skills);
       case StartPage.brake:
         if (brake case final Brake b) await PersonalAnswers.say(app, brake: b);
+      case StartPage.minutes:
+        await PersonalAnswers.say(app, minutes: minutes);
       case StartPage.when:
         await PersonalAnswers.say(app, when: when);
       case StartPage.goal:

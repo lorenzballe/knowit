@@ -34,6 +34,7 @@ import 'start_icons.dart';
 import 'start_hues.dart';
 import 'start_levels.dart';
 import 'start_look.dart';
+import 'start_minutes.dart';
 import 'start_model.dart';
 import 'start_open.dart';
 import 'start_phone.dart';
@@ -139,6 +140,8 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
 
   void _heard() {
     if (mounted) setState(() {});
+    // The three are in: the landscapes of the next page are asked for now.
+    if (mounted && model.loved.length == 3) startLands(context, model.loved);
   }
 
   // ── Going from page to page ──────────────────────────────────────────
@@ -456,6 +459,7 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
       StartPage.book => StartBook(model: model),
       StartPage.skills => StartSkills(model: model),
       StartPage.brake => StartBrake(model: model),
+      StartPage.minutes => StartMinutes(model: model),
       StartPage.when => StartWhen(model: model),
       StartPage.goal => StartGoal(model: model, hold: _hold),
       StartPage.promised => StartPromised(model: model),
@@ -526,9 +530,12 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
         null => null,
       },
       StartPage.goal =>
-        model.goal >= 30
-            ? l.startGoalEchoHour(model.goal * 5)
-            : l.startGoalEcho(model.goal * 5, model.goal * 2),
+        switch ((model.goal * model.things, model.goal * model.daily)) {
+          (final int n, final int m) when m < 60 => l.startGoalEcho(n, m),
+          (final int n, final int m) when m < 90 => l.startGoalEchoHour(n),
+          (final int n, final int m) =>
+            l.startGoalEchoHours(n, (m / 60).round()),
+        },
       StartPage.gift => giftEcho(context, model),
       _ => null,
     };

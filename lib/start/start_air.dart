@@ -56,11 +56,15 @@ class StartAir extends StatelessWidget {
             AnimatedOpacity(
               opacity: strength > 0 ? 1 : 0,
               duration: turn,
-              child: const Stack(
+              child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  Bokeh(),
-                  Align(
+                  AnimatedOpacity(
+                    opacity: asks ? 0.45 : 1,
+                    duration: turn,
+                    child: const Bokeh(),
+                  ),
+                  const Align(
                     alignment: Alignment.topCenter,
                     child: LightSweep(),
                   ),

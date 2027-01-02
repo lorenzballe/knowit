@@ -15674,6 +15674,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The less obvious first.'**
   String get startLevelLotsDoes;
+
+  /// Title of the page that asks how long the reader has each day
+  ///
+  /// In en, this message translates to:
+  /// **'How much time a day?'**
+  String get startMinutesTitle;
+
+  /// What two minutes a day hold
+  ///
+  /// In en, this message translates to:
+  /// **'Your five cards'**
+  String get startMinutesCards;
+
+  /// Under what two minutes a day hold
+  ///
+  /// In en, this message translates to:
+  /// **'Two minutes, and you’re done.'**
+  String get startMinutesCardsLine;
+
+  /// What five minutes a day hold
+  ///
+  /// In en, this message translates to:
+  /// **'Five cards and a book’s idea'**
+  String get startMinutesBook;
+
+  /// Under what five minutes a day hold
+  ///
+  /// In en, this message translates to:
+  /// **'One idea a day, a book a week.'**
+  String get startMinutesBookLine;
+
+  /// What ten minutes a day hold
+  ///
+  /// In en, this message translates to:
+  /// **'Five cards, an idea, a lesson'**
+  String get startMinutesCourse;
+
+  /// Under what ten minutes a day hold
+  ///
+  /// In en, this message translates to:
+  /// **'Ten minutes, and a subject takes shape.'**
+  String get startMinutesCourseLine;
+
+  /// What a goal of several days comes to, several hours in all
+  ///
+  /// In en, this message translates to:
+  /// **'*{n} new things*, in {h} hours all told.'**
+  String startGoalEchoHours(int n, int h);
+
+  /// Under the goal promised, where the minutes a day were said
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days, {m} minutes a day.'**
+  String startPromisedMinutes(int n, int m);
 }
 
 class _AppLocalizationsDelegate

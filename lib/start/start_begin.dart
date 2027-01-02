@@ -81,6 +81,7 @@ class StartReady extends StatelessWidget {
       child: ClipRRect(borderRadius: BorderRadius.circular(22), child: child),
     );
     Widget? of(String part) => switch (part) {
+      'cards' => Expanded(child: _Hand(model: model, open: true)),
       'hand' => Expanded(child: _Hand(model: model)),
       'five' => glass(_Five(model: model)),
       'picks' when book != null || path != null => SizedBox(
@@ -121,12 +122,15 @@ class StartReady extends StatelessWidget {
   }
 }
 
-/// Today's five, closed: a hand of cards, each in its subject's colour with
-/// its sign at the corner. What they ask is for Today to say.
+/// Today's five in a hand: as they are, or closed, each in its subject's
+/// colour with its sign at the corner.
 class _Hand extends StatefulWidget {
-  const _Hand({required this.model});
+  const _Hand({required this.model, this.open = false});
 
   final StartModel model;
+
+  /// The cards as they will be read, rather than from behind.
+  final bool open;
 
   @override
   State<_Hand> createState() => _HandState();
@@ -169,7 +173,7 @@ class _HandState extends State<_Hand> with SingleTickerProviderStateMixin {
               300,
               math.min(
                 box.maxHeight / 1.16,
-                (box.maxWidth + geo.side * 1.5) /
+                (box.maxWidth + geo.side * (widget.open ? 0.5 : 1.5)) /
                     (2 * (0.5 + below) * math.sin(apart * half) +
                         StartCardFace.ratio * math.cos(apart * half) +
                         math.sin(apart * half)),
@@ -200,7 +204,14 @@ class _HandState extends State<_Hand> with SingleTickerProviderStateMixin {
                             child: SizedBox(
                               width: w,
                               height: h,
-                              child: _Closed(card: p, model: widget.model),
+                              child: widget.open
+                                  ? StartPicture(
+                                      width: w,
+                                      height: h,
+                                      radius: w * 0.09,
+                                      child: StartCardFace(pill: p),
+                                    )
+                                  : _Closed(card: p, model: widget.model),
                             ),
                           ),
                         ),
@@ -307,7 +318,14 @@ class _Plan extends StatelessWidget {
         (model.reminded ?? model.app.notificationsAllowed) &&
         model.app.notificationsOn;
     final List<(String, String)> said = [
-      (l.startReadyEvery, l.startReadyDaily),
+      (
+        l.startReadyEvery,
+        model.daily >= 10
+            ? l.startMinutesCourse
+            : model.daily >= 5
+            ? l.startMinutesBook
+            : l.startReadyDaily,
+      ),
       (
         l.profileTipReminder,
         calls ? clockTime(context, model.at) : l.startReadySilent,

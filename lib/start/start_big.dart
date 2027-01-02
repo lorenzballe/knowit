@@ -10,7 +10,6 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../screens/personalize_screen.dart' show ColourTick;
 import '../theme.dart';
 import '../widgets/balanced_text.dart';
 import '../widgets/fit_text.dart';
@@ -46,7 +45,8 @@ class StartBig extends StatelessWidget {
     required this.onPick,
     required this.open,
     required this.shut,
-    required this.below,
+    this.below,
+    this.inside,
     this.foot = 0,
     this.size = 27,
   });
@@ -61,8 +61,12 @@ class StartBig extends StatelessWidget {
   final double open;
   final double shut;
 
-  /// What comes out under them.
-  final Widget below;
+  /// What comes out under them, on the page.
+  final Widget? below;
+
+  /// What comes out of the one picked, under its words, on its own colour:
+  /// the card then opens as far as the page goes.
+  final Widget? inside;
 
   /// What is left free at the foot once one is picked, for the line over the
   /// button.
@@ -84,7 +88,12 @@ class StartBig extends StatelessWidget {
       double tall(int i) => picked == null
           ? each
           : i == picked
-          ? math.min(open, box.maxHeight)
+          ? inside == null
+                ? math.min(open, box.maxHeight)
+                : math.max(
+                    each,
+                    box.maxHeight - (n - 1) * (shut + gap) - foot,
+                  )
           : shut;
       double top = 0;
       final List<(double, double)> at = [
@@ -129,6 +138,8 @@ class StartBig extends StatelessWidget {
                   order: i,
                   size: size,
                   rest: each,
+                  inside: picked == i ? inside : null,
+                  under: picked == i ? at[i].$2 - each : 0,
                   picked: picked == i,
                   shut: picked != null && picked != i,
                   onTap: () => onPick(i),
@@ -148,6 +159,8 @@ class _BigCard extends StatefulWidget {
     required this.order,
     required this.size,
     required this.rest,
+    required this.inside,
+    required this.under,
     required this.picked,
     required this.shut,
     required this.onTap,
@@ -159,6 +172,10 @@ class _BigCard extends StatefulWidget {
 
   /// How tall it is while nothing is picked: its words are set for that.
   final double rest;
+
+  /// What comes out of it once picked, and how tall that is.
+  final Widget? inside;
+  final double under;
   final bool picked;
   final bool shut;
   final VoidCallback onTap;
@@ -211,36 +228,87 @@ class _BigCardState extends State<_BigCard>
           borderRadius: BorderRadius.circular(28 - 10 * c),
           child: ColoredBox(
             color: a.ground,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                RepaintBoundary(child: CustomPaint(painter: a.drawing(_shown))),
-                // The ones not picked step back into the dark.
-                if (c > 0)
-                  ColoredBox(color: Colors.black.withValues(alpha: 0.46 * c)),
-                // Its words, as tall as the card was: they fade rather than
-                // squeeze as it becomes a line.
-                if (c < 0.5)
-                  Opacity(
-                    opacity: 1 - c * 2,
-                    child: OverflowBox(
-                      minHeight: 0,
-                      maxHeight: math.max(widget.rest, 96),
-                      child: _words(a),
+            child: LayoutBuilder(
+              builder: (context, box) {
+                // Its own part stays as it is when it opens.
+                final double head = math.min(box.maxHeight, widget.rest);
+                return Stack(
+                  children: [
+                    Positioned(
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      height: head,
+                      child: ClipRect(
+                        child: RepaintBoundary(
+                          child: CustomPaint(painter: a.drawing(_shown)),
+                        ),
+                      ),
                     ),
-                  ),
-                if (c > 0.5)
-                  Opacity(opacity: c * 2 - 1, child: _line(context, a)),
-                Positioned(
-                  top: 14,
-                  right: 14,
-                  child: ColourTick(
-                    shown: widget.picked,
-                    ink: a.ink,
-                    ground: a.ground,
-                  ),
-                ),
-              ],
+                    if (widget.inside case final Widget inside)
+                      Positioned(
+                        top: widget.rest,
+                        left: 0,
+                        right: 0,
+                        height: widget.under,
+                        child: ColoredBox(
+                          color: const Color(0x1F000000),
+                          child: TweenAnimationBuilder<double>(
+                            key: inside.key,
+                            tween: Tween(begin: 0, end: 1),
+                            duration: const Duration(milliseconds: 620),
+                            builder: (context, k, child) {
+                              final double v = const Interval(
+                                0.3,
+                                1,
+                                curve: Curves.easeOutCubic,
+                              ).transform(k);
+                              return Opacity(
+                                opacity: v,
+                                child: Transform.translate(
+                                  offset: Offset(0, 14 * (1 - v)),
+                                  child: child,
+                                ),
+                              );
+                            },
+                            child: inside,
+                          ),
+                        ),
+                      ),
+                    // The ones not picked step back into the dark.
+                    if (c > 0)
+                      Positioned.fill(
+                        child: ColoredBox(
+                          color: Colors.black.withValues(alpha: 0.46 * c),
+                        ),
+                      ),
+                    // Its words, as tall as the card was: they fade rather
+                    // than squeeze as it becomes a line.
+                    if (c < 0.5)
+                      Positioned(
+                        top: 0,
+                        left: 0,
+                        right: 0,
+                        height: head,
+                        child: Opacity(
+                          opacity: 1 - c * 2,
+                          child: OverflowBox(
+                            minHeight: 0,
+                            maxHeight: math.max(widget.rest, 96),
+                            child: _words(a),
+                          ),
+                        ),
+                      ),
+                    if (c > 0.5)
+                      Positioned.fill(
+                        child: Opacity(
+                          opacity: c * 2 - 1,
+                          child: _line(context, a),
+                        ),
+                      ),
+                  ],
+                );
+              },
             ),
           ),
         ),
@@ -269,6 +337,7 @@ class _BigCardState extends State<_BigCard>
                       maxLines: 2,
                       minSize: widget.size * 0.66,
                       wholeWords: true,
+                      balanced: true,
                       style: AppText.display(
                         size: widget.size,
                         weight: FontWeight.w600,
@@ -298,7 +367,7 @@ class _BigCardState extends State<_BigCard>
   );
 
   Widget _line(BuildContext context, BigAnswer a) => Padding(
-    padding: const EdgeInsets.fromLTRB(20, 0, 84, 0),
+    padding: const EdgeInsets.fromLTRB(20, 0, 112, 0),
     child: Align(
       alignment: Alignment.centerLeft,
       child: FitText(
@@ -306,7 +375,7 @@ class _BigCardState extends State<_BigCard>
         maxLines: 1,
         minSize: 14,
         style: AppText.display(
-          size: 18,
+          size: 17,
           weight: FontWeight.w600,
           height: 1.15,
           spacing: -0.3,

@@ -22,6 +22,7 @@ const RemoteParts kStartPages = RemoteParts(
     'level',
     'skills',
     'brake',
+    'minutes',
     'when',
     'goal',
     'ready',
@@ -37,6 +38,7 @@ const RemoteParts kStartPages = RemoteParts(
     'book',
     'skills',
     'brake',
+    'minutes',
     'when',
     'goal',
     'ready',
@@ -56,17 +58,17 @@ const RemoteParts kStartSkills = RemoteParts(
   'start.skills',
   fallback: [
     'decisions',
-    'critical',
-    'people',
-    'talk',
-    'money',
     'focus',
-    'fakes',
-    'persuade',
+    'money',
     'numbers',
     'science',
-    'lead',
+    'talk',
     'culture',
+    'critical',
+    'people',
+    'lead',
+    'persuade',
+    'fakes',
   ],
 );
 
@@ -83,12 +85,13 @@ const RemoteParts kStartPerks = RemoteParts(
   fallback: ['cards', 'books', 'ask', 'freezes', 'misses'],
 );
 
-/// What the page of the start made ready holds, in order: the day's five,
-/// closed, or open and small; a book and a path to begin with; the plan.
+/// What the page of the start made ready holds, in order: the day's five, as
+/// they are, or closed, or small in a row; a book and a path to begin with;
+/// the plan.
 const RemoteParts kStartReady = RemoteParts(
   'start.ready',
-  fallback: ['hand', 'plan'],
-  of: ['hand', 'five', 'picks', 'plan'],
+  fallback: ['cards', 'plan'],
+  of: ['cards', 'hand', 'five', 'picks', 'plan'],
 );
 
 /// How many of them it says.
