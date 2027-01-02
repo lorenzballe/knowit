@@ -10773,7 +10773,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get startLevelTitle => 'How much do you know?';
 
   @override
-  String get startLevelLine => 'Slide up or down. We’ll start from there.';
+  String get startLevelLine => 'We’ll start from where you are.';
 
   @override
   String get startLevelZero => 'From zero';
@@ -11256,4 +11256,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get lessonDraft => 'Cette leçon est encore en cours d’écriture.';
+
+  @override
+  String startTopics(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n topics of $subject, in order',
+      one: '1 topic of $subject, in order',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get startLevelZeroDoes => 'We start from the basics.';
+
+  @override
+  String get startLevelSomeDoes => 'A bit of everything.';
+
+  @override
+  String get startLevelLotsDoes => 'The less obvious first.';
 }

@@ -2464,7 +2464,7 @@
   "startThreeTitle": "{n, plural, =1{Scegli quella che ami} =2{Scegli le due che ami} other{Scegli le tre che ami}}",
   "startThreeLeft": "{n, select, 1{Ancora una} 2{Ancora due} 3{Scegline tre} other{Scegline {n}}}",
   "startLevelTitle": "Quanto ne sai già?",
-  "startLevelLine": "Fai scorrere su o giù. Partiamo da lì.",
+  "startLevelLine": "Partiamo da dove sei.",
   "startLevelZero": "Da zero",
   "startLevelSome": "Qualcosa",
   "startLevelLots": "Parecchio",
@@ -2589,5 +2589,9 @@
   "pathWhereYouAre": "Torna a dove sei",
   "pathNextTopic": "Prossimo argomento",
   "pathTopicOf": "Argomento {n} di {total}",
-  "lessonDraft": "Questa lezione è ancora da scrivere."
+  "lessonDraft": "Questa lezione è ancora da scrivere.",
+  "startTopics": "{n, plural, =1{1 argomento di {subject}, in ordine} other{{n} argomenti di {subject}, in ordine}}",
+  "startLevelZeroDoes": "Partiamo dalle basi.",
+  "startLevelSomeDoes": "Un po’ di tutto.",
+  "startLevelLotsDoes": "Prima le cose meno ovvie."
 }

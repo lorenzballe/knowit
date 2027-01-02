@@ -10,7 +10,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../theme.dart';
-import 'start_digits.dart';
 
 /// The flame's outline, on the 24-unit grid its parts are all drawn on: two
 /// tongues, a round foot, one clean line.
@@ -130,14 +129,18 @@ class _FlamePainter extends CustomPainter {
   bool shouldRepaint(_FlamePainter old) => false;
 }
 
-/// The sparks' colours, from the flame's edge to its heart.
+/// The sparks' colours, three of each part of the flame, from its edge to
+/// its heart, and the white ones that are in the air.
 const List<Color> _inks = [
+  Color(0xFFD9221F),
   Color(0xFFF5332B),
   Color(0xFFFF5526),
-  Color(0xFFFF7A1F),
-  Color(0xFFFFA22B),
-  Color(0xFFFFCF3A),
-  Color(0xFFFFE27A),
+  Color(0xFFFF6E1C),
+  Color(0xFFFF8526),
+  Color(0xFFFFA22E),
+  Color(0xFFFFBE2C),
+  Color(0xFFFFD23F),
+  Color(0xFFFFE680),
   Color(0xFFFFF6DF),
 ];
 
@@ -180,42 +183,49 @@ class _Cloud {
   }
 }
 
-/// What a spark does once it is in its place: one of an edge holds it, one
-/// inside the flame climbs a little and is lit again, one of the number only
-/// shimmers.
-enum _Of { edge, fire, number }
-
 class _Ember {
-  _Ember(math.Random r, this.at, this.size, this.colour, this.of, Offset source)
-    : phase = r.nextDouble() * 6.28,
-      speed = 0.3 + r.nextDouble() * 0.5,
-      wait = switch (of) {
-        _Of.number => 0.5 + r.nextDouble() * 0.5,
-        _ => r.nextDouble() * 0.55,
-      },
-      time = 0.75 + r.nextDouble() * 0.7,
-      sway = (r.nextDouble() - 0.5) * 190,
-      from = Offset(
-        source.dx + (r.nextDouble() - 0.5) * 220,
-        source.dy + (r.nextDouble() - 0.5) * 26,
-      );
+  _Ember(
+    math.Random r,
+    this.at,
+    this.size,
+    this.colour,
+    Offset? source, {
+    this.edge = false,
+  }) : phase = r.nextDouble() * 6.28,
+       speed = 0.3 + r.nextDouble() * 0.5,
+       wait = r.nextDouble() * 0.42,
+       time = 0.62 + r.nextDouble() * 0.5,
+       sway = (r.nextDouble() - 0.5) * 190,
+       from = source == null
+           ? at
+           : Offset(
+               source.dx + (r.nextDouble() - 0.5) * 220,
+               source.dy + (r.nextDouble() - 0.5) * 26,
+             );
 
   final Offset at, from;
   final double size, phase, speed, wait, time, sway;
   final int colour;
-  final _Of of;
+
+  /// One of an edge holds it; one inside the flame climbs a little, and is
+  /// lit again.
+  final bool edge;
 }
 
-/// The promise, made of sparks: they rise from where the finger held and come
-/// together into the flame's three shapes, each in its colour, and into the
-/// number of days at its heart; then they live, and a few break away.
+/// The flame made of sparks, whole: its three shapes, each in its three
+/// colours and full of them, every one a clean disc, alive; the number of
+/// days in its heart is set as any number is (owner, 2 January 2027: "the
+/// fire all of particles, all full, the number the normal one").
+///
+/// With [from] the sparks rise from where a finger held and come together;
+/// without, it is already there.
 class EmberFlame extends StatefulWidget {
   const EmberFlame({
     super.key,
     required this.days,
     required this.centre,
     required this.size,
-    required this.from,
+    this.from,
   });
 
   final int days;
@@ -227,7 +237,7 @@ class EmberFlame extends StatefulWidget {
   final double size;
 
   /// Where the sparks come from, in the same measure as [centre].
-  final Alignment from;
+  final Alignment? from;
 
   @override
   State<EmberFlame> createState() => _EmberFlameState();
@@ -238,13 +248,11 @@ class _EmberFlameState extends State<EmberFlame>
   late final Ticker _ticker = createTicker((t) => _time.value = _since(t));
   final ValueNotifier<double> _time = ValueNotifier(0);
   static double _since(Duration t) => t.inMicroseconds / 1e6;
-  bool _still = false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _still = MediaQuery.disableAnimationsOf(context);
-    if (_still) {
+    if (MediaQuery.disableAnimationsOf(context)) {
       _ticker.stop();
       _time.value = 9;
     } else if (!_ticker.isActive) {
@@ -263,90 +271,79 @@ class _EmberFlameState extends State<EmberFlame>
   Object? _for;
 
   List<_Ember> _made(Size size) {
-    final Object now = (size, widget.days, widget.size, widget.centre);
+    final Object now = (size, widget.size, widget.centre, widget.from);
     if (_embers != null && _for == now) return _embers!;
     _for = now;
     final math.Random r = math.Random(11);
     final double u = widget.size / 24;
     final Offset c = widget.centre.alongSize(size);
-    final Offset source = widget.from.alongSize(size);
+    final Offset? source = widget.from?.alongSize(size);
     Offset at(Offset o) => c + Offset(o.dx - 12, o.dy - 12.5) * u;
     final List<Path> shapes = [flamePath(), middlePath(), heartPath()];
     // A point is a point whatever the phone: on a small one there are fewer.
-    final double k = (widget.size / 328).clamp(0.72, 1.15);
+    final double k = (widget.size / 300).clamp(0.78, 1.2);
+    final double apart = 4.3 * k / u;
     final List<_Ember> made = [];
-    for (final (int part, List<int> inks) in const [
-      [0, 0, 1],
-      [2, 2, 3],
-      [4, 4, 5],
-    ].indexed) {
+    for (int part = 0; part < 3; part++) {
+      final List<int> inks = [part * 3, part * 3 + 1, part * 3 + 2];
       // Its edge: sparks of one size at one distance, so that it is a line.
       final ui.PathMetric edge = shapes[part].computeMetrics().first;
-      final int round = (edge.length * u / (4.9 * k)).round();
-      final List<Offset> line = [
-        for (int i = 0; i < round; i++)
-          edge.getTangentForOffset(edge.length * i / round)!.position,
-      ];
-      for (final Offset o in line) {
-        made.add(_Ember(r, at(o), 1.9 * k, inks.first, _Of.edge, source));
-      }
-      // And its fire, as far as the shape inside it: every size, never two
-      // one on the other. The heart is left to the number.
-      if (part == 2) continue;
-      final Path inner = shapes[part + 1];
-      final double apart = 5.9 * k / u;
+      final int round = (edge.length / (apart * 0.92)).round();
       final Map<(int, int), List<Offset>> near = {};
-      bool free(Offset p) {
+      void keep(Offset p) =>
+          (near[(p.dx ~/ apart, p.dy ~/ apart)] ??= []).add(p);
+      bool free(Offset p, double by) {
         final int cx = p.dx ~/ apart, cy = p.dy ~/ apart;
         for (int i = cx - 1; i <= cx + 1; i++) {
           for (int j = cy - 1; j <= cy + 1; j++) {
             for (final Offset o in near[(i, j)] ?? const <Offset>[]) {
-              if ((o - p).distanceSquared < apart * apart) return false;
+              if ((o - p).distanceSquared < by * by) return false;
             }
           }
         }
         return true;
       }
 
-      void keep(Offset p) =>
-          (near[(p.dx ~/ apart, p.dy ~/ apart)] ??= []).add(p);
-      line.forEach(keep);
-      final ui.PathMetric inside = inner.computeMetrics().first;
-      for (double l = 0; l < inside.length; l += apart * 0.8) {
-        keep(inside.getTangentForOffset(l)!.position);
+      for (int i = 0; i < round; i++) {
+        final Offset o = edge
+            .getTangentForOffset(edge.length * i / round)!
+            .position;
+        keep(o);
+        made.add(_Ember(r, at(o), 2.0 * k, inks[1], source, edge: true));
       }
-      for (int i = 0; i < 9000; i++) {
-        final Offset p = Offset(3 + r.nextDouble() * 18, r.nextDouble() * 24);
-        if (!shapes[part].contains(p) || inner.contains(p) || !free(p)) {
-          continue;
+      // And its fire, as far as the shape inside it: laid like the cells of
+      // a comb, each a little out of its place and of a size of its own, so
+      // that it is full and never a pattern.
+      final Path? inner = part < 2 ? shapes[part + 1] : null;
+      if (inner != null) {
+        final ui.PathMetric inside = inner.computeMetrics().first;
+        for (double l = 0; l < inside.length; l += apart * 0.8) {
+          keep(inside.getTangentForOffset(l)!.position);
         }
-        keep(p);
-        made.add(
-          _Ember(
-            r,
-            at(p),
-            (1.2 + r.nextDouble() * 1.6) * k,
-            inks[r.nextInt(3)],
-            _Of.fire,
-            source,
-          ),
-        );
       }
-    }
-    // The number, in the middle of the heart and as large as it holds.
-    final List<DotFigure> figures = [
-      for (final String d in '${widget.days}'.split(''))
-        dotFigure(int.parse(d)),
-    ];
-    final double set = u * (figures.length > 1 ? 8.1 : 10.2);
-    final double wide = figures.fold<double>(0, (w, f) => w + f.wide) * set;
-    Offset pen =
-        at(const Offset(12, 17.1)) - Offset(wide / 2, kDotsTall * set / 2);
-    for (final DotFigure f in figures) {
-      for (final Offset o in f.dots) {
-        made.add(_Ember(r, pen + o * set, 0.0127 * set, 6, _Of.number, source));
+      int row = 0;
+      for (double y = 0; y < 25; y += apart * 0.866, row++) {
+        for (double x = row.isOdd ? apart / 2 : 0; x < 25; x += apart) {
+          final Offset p =
+              Offset(x, y) +
+              Offset(r.nextDouble() - 0.5, r.nextDouble() - 0.5) *
+                  (apart * 0.5);
+          if (!shapes[part].contains(p) ||
+              (inner?.contains(p) ?? false) ||
+              !free(p, apart * 0.72)) {
+            continue;
+          }
+          made.add(
+            _Ember(
+              r,
+              at(p),
+              (1.5 + r.nextDouble() * 1.05) * k,
+              inks[r.nextInt(3)],
+              source,
+            ),
+          );
+        }
       }
-      pen += Offset(f.wide * set, 0);
     }
     return _embers = made;
   }
@@ -354,16 +351,70 @@ class _EmberFlameState extends State<EmberFlame>
   @override
   Widget build(BuildContext context) => Semantics(
     label: '${widget.days}',
+    excludeSemantics: true,
     child: LayoutBuilder(
-      builder: (context, box) => CustomPaint(
-        size: box.biggest,
-        painter: _EmberPainter(
-          _made(box.biggest),
-          time: _time,
-          centre: widget.centre.alongSize(box.biggest),
-          size: widget.size,
-        ),
-      ),
+      builder: (context, box) {
+        final double u = widget.size / 24;
+        final double set = u * (widget.days > 9 ? 7 : 7.8);
+        final Offset heart =
+            widget.centre.alongSize(box.biggest) + Offset(0, 4.7 * u);
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned.fill(
+              child: RepaintBoundary(
+                child: CustomPaint(
+                  painter: _EmberPainter(
+                    _made(box.biggest),
+                    time: _time,
+                    centre: widget.centre.alongSize(box.biggest),
+                    size: widget.size,
+                    gathers: widget.from != null,
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              left: heart.dx - 6 * u,
+              width: 12 * u,
+              top: heart.dy - set / 2,
+              child: AnimatedBuilder(
+                animation: _time,
+                builder: (context, child) {
+                  // Once the heart is there to hold it.
+                  final double k = widget.from == null
+                      ? 1
+                      : Curves.easeOutCubic.transform(
+                          ((_time.value - 1.05) / 0.42).clamp(0, 1),
+                        );
+                  return Opacity(
+                    opacity: k,
+                    child: Transform.scale(scale: 0.8 + 0.2 * k, child: child),
+                  );
+                },
+                child: Text(
+                  '${widget.days}',
+                  textAlign: TextAlign.center,
+                  textScaler: TextScaler.noScaling,
+                  style:
+                      AppText.display(
+                        size: set,
+                        height: 1,
+                        weight: FontWeight.w700,
+                        spacing: -0.035 * set,
+                        color: const Color(0xFF2B0906),
+                      ).copyWith(
+                        fontFeatures: const [
+                          ui.FontFeature.liningFigures(),
+                          ui.FontFeature.tabularFigures(),
+                        ],
+                      ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
     ),
   );
 }
@@ -374,14 +425,23 @@ class _EmberPainter extends CustomPainter {
     required this.time,
     required this.centre,
     required this.size,
+    required this.gathers,
   }) : super(repaint: time);
 
   final List<_Ember> embers;
   final ValueNotifier<double> time;
   final Offset centre;
   final double size;
+  final bool gathers;
 
   final _Cloud _cloud = _Cloud();
+
+  /// What is between one spark and the next: the part's own fire, deep.
+  static const List<Color> _under = [
+    Color(0x80A3100F),
+    Color(0xB3C93C08),
+    Color(0xFFF09A14),
+  ];
 
   /// The ones that break away.
   static final List<(double, double, double, double, double, int)> _loose = () {
@@ -394,7 +454,7 @@ class _EmberPainter extends CustomPainter {
           (r.nextDouble() - 0.5) * 0.62,
           r.nextDouble() * 6.28,
           0.9 + r.nextDouble() * 1.9,
-          const [4, 2, 1][r.nextInt(3)],
+          const [7, 4, 2][r.nextInt(3)],
         ),
     ];
   }();
@@ -402,8 +462,26 @@ class _EmberPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size box) {
     final double t = time.value;
+    final double u = size / 24;
+    final double there = gathers ? ((t - 0.75) / 0.6).clamp(0, 1) : 1;
+    if (there > 0) {
+      canvas
+        ..save()
+        ..translate(centre.dx - 12 * u, centre.dy - 12.5 * u)
+        ..scale(u);
+      for (final (int i, Path shape)
+          in [flamePath(), middlePath(), heartPath()].indexed) {
+        canvas.drawPath(
+          shape,
+          Paint()
+            ..color = _under[i].withValues(alpha: _under[i].a * there),
+        );
+      }
+      canvas.restore();
+    }
     _cloud.clear();
-    if (t > 1.1) {
+    if (t > 1.1 || !gathers) {
+      final double on = gathers ? ((t - 1.1) * 1.2).clamp(0, 1) : 1;
       for (final (double f, double v, double x, double w, double r, int ink)
           in _loose) {
         final double k = (t * v + f) % 1;
@@ -411,31 +489,31 @@ class _EmberPainter extends CustomPainter {
         _cloud.add(
           centre.dx + x * size * (0.42 + 0.3 * k) + math.sin(t * 1.7 + w) * 9,
           centre.dy - size * (0.24 + 0.5 * k),
-          r * math.sin(k * math.pi) * ((t - 1.1) * 1.2).clamp(0, 1),
+          r * math.sin(k * math.pi) * on,
           ink,
         );
       }
     }
     for (final _Ember o in embers) {
-      final double k = ((t - o.wait) / o.time).clamp(0, 1);
+      final double k = gathers ? ((t - o.wait) / o.time).clamp(0, 1) : 1;
       if (k <= 0) continue;
       final double e = 1 - math.pow(1 - k, 3.2).toDouble();
-      final double live = ((t - o.wait - o.time) * 1.4).clamp(0, 1);
+      final double live = gathers
+          ? ((t - o.wait - o.time) * 1.4).clamp(0, 1)
+          : 1;
       final double f = (t * o.speed + o.phase) % 1;
       // How it lives in its place: where to, and how large.
-      final (double dx, double dy, double grown) = switch (o.of) {
-        _Of.edge => (
-          math.sin(t * 2.3 + o.phase) * 0.35,
-          math.cos(t * 1.9 + o.phase) * 0.35,
-          0.94 + 0.1 * math.sin(t * 3 + o.phase),
-        ),
-        _Of.fire => (
-          math.sin(t * 2.1 + o.phase) * 0.9,
-          3 - f * 6,
-          0.42 + 0.72 * math.sin(f * math.pi),
-        ),
-        _Of.number => (0, 0, 0.97 + 0.06 * math.sin(t * 4 + o.phase)),
-      };
+      final (double dx, double dy, double grown) = o.edge
+          ? (
+              math.sin(t * 2.3 + o.phase) * 0.3,
+              math.cos(t * 1.9 + o.phase) * 0.3,
+              0.96 + 0.08 * math.sin(t * 3 + o.phase),
+            )
+          : (
+              math.sin(t * 2.1 + o.phase) * 0.7,
+              1.3 - f * 2.6,
+              0.76 + 0.34 * math.sin(f * math.pi),
+            );
       _cloud.add(
         o.from.dx +
             (o.at.dx - o.from.dx) * e +
@@ -519,7 +597,7 @@ class _RisingSparksState extends State<RisingSparks>
             -(90 + _r.nextDouble() * 330 * (0.4 + k)),
             0.7 + _r.nextDouble() * 0.9,
             1.1 + _r.nextDouble() * _r.nextDouble() * 3,
-            const [4, 3, 2, 1][_r.nextInt(4)],
+            const [7, 5, 3, 1][_r.nextInt(4)],
           ),
         );
       }

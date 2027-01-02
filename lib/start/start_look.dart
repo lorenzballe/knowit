@@ -1,11 +1,9 @@
 /// The pieces every page of the start is made of (lib/start/start_flow.dart):
 /// one grid, one title always in the same place, one button always in the
-/// same place, one light from above, and one glass to choose on. A page that
+/// same place, one air behind them (lib/start/start_air.dart). A page that
 /// needs something else is the exception and draws it itself.
 ///
-/// The start is black in both themes, as the first run always was: the light
-/// falls from above as on the logo, white at first and then in the colours of
-/// what the reader said (lib/start/start_hues.dart).
+/// The start is black in both themes, as the first run always was.
 library;
 
 import 'dart:math' as math;
@@ -90,197 +88,6 @@ class StartGeo {
   double get bottom => low + (small ? 84 : 92);
 }
 
-/// The one light of every page, from above as on the logo's A: white, and
-/// once the reader has said something, the three colours of what they said.
-class StartLight extends StatefulWidget {
-  const StartLight({
-    super.key,
-    this.strength = 1,
-    this.hues = const [],
-    this.colour = 0,
-  });
-
-  /// Dimmed where a page brings light of its own.
-  final double strength;
-
-  /// Its three colours, left to right, a null for one not there yet; none,
-  /// and it is white.
-  final List<StartHue?> hues;
-
-  /// How strong they are, in hundredths.
-  final int colour;
-
-  @override
-  State<StartLight> createState() => _StartLightState();
-}
-
-class _StartLightState extends State<StartLight>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _turn = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 1100),
-    value: 1,
-  );
-  late _Lit _from = _aim(), _to = _aim();
-
-  /// The light asked for now.
-  _Lit _aim() {
-    final double colour = widget.colour / 100;
-    final bool lit = colour > 0 && widget.hues.any((h) => h != null);
-    return _Lit(kStartLight.value / 100 * widget.strength * (lit ? 0.45 : 1), [
-      for (int i = 0; i < 3; i++)
-        if (lit && i < widget.hues.length)
-          if (widget.hues[i] case final StartHue h)
-            (
-              h.$1.withValues(
-                alpha: (0.34 * colour * widget.strength).clamp(0, 1),
-              ),
-              h.$2.withValues(
-                alpha: (0.16 * colour * widget.strength).clamp(0, 1),
-              ),
-            )
-          else
-            null
-        else
-          null,
-    ]);
-  }
-
-  _Lit get _now =>
-      _Lit.lerp(_from, _to, Curves.easeInOut.transform(_turn.value));
-
-  @override
-  void didUpdateWidget(StartLight old) {
-    super.didUpdateWidget(old);
-    final _Lit aim = _aim();
-    if (aim == _to) return;
-    _from = _now;
-    _to = aim;
-    _turn.forward(from: 0);
-  }
-
-  @override
-  void dispose() {
-    _turn.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => RepaintBoundary(
-    child: AnimatedBuilder(
-      animation: _turn,
-      builder: (context, _) =>
-          CustomPaint(size: Size.infinite, painter: _LightPainter(_now)),
-    ),
-  );
-}
-
-/// A light at one moment: how white, and its three colours.
-@immutable
-class _Lit {
-  const _Lit(this.white, this.hues);
-
-  final double white;
-  final List<StartHue?> hues;
-
-  /// From one light to another. A colour that was not there comes up in its
-  /// own hue, never through grey.
-  static _Lit lerp(_Lit a, _Lit b, double t) =>
-      _Lit(a.white + (b.white - a.white) * t, [
-        for (int i = 0; i < 3; i++)
-          if ((a.hues[i], b.hues[i]) case (final StartHue x, final StartHue y))
-            (Color.lerp(x.$1, y.$1, t)!, Color.lerp(x.$2, y.$2, t)!)
-          else if (b.hues[i] case final StartHue y)
-            _faint(y, t)
-          else if (a.hues[i] case final StartHue x)
-            _faint(x, 1 - t)
-          else
-            null,
-      ]);
-
-  static StartHue _faint(StartHue h, double k) =>
-      (h.$1.withValues(alpha: h.$1.a * k), h.$2.withValues(alpha: h.$2.a * k));
-
-  @override
-  bool operator ==(Object other) =>
-      other is _Lit && other.white == white && listEquals(other.hues, hues);
-
-  @override
-  int get hashCode => Object.hash(white, Object.hashAll(hues));
-}
-
-class _LightPainter extends CustomPainter {
-  const _LightPainter(this.lit);
-
-  final _Lit lit;
-
-  /// An ellipse of light: its heart, half its height, its edge.
-  static void _glow(
-    Canvas canvas,
-    Offset at,
-    double rx,
-    double ry,
-    List<Color> colours,
-    double half, {
-    BlendMode blend = BlendMode.srcOver,
-  }) {
-    canvas
-      ..save()
-      ..translate(at.dx, at.dy)
-      ..scale(rx / ry, 1)
-      ..drawCircle(
-        Offset.zero,
-        ry,
-        Paint()
-          ..blendMode = blend
-          ..shader = ui.Gradient.radial(Offset.zero, ry, colours, [0, half, 1]),
-      )
-      ..restore();
-  }
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (lit.white > 0) {
-      // Wider than the phone, its heart above the top edge.
-      _glow(
-        canvas,
-        Offset(size.width / 2, -50),
-        math.max(380, size.width * 0.97),
-        280,
-        [
-          Color.fromRGBO(255, 255, 255, lit.white),
-          Color.fromRGBO(255, 255, 255, lit.white * 0.35),
-          const Color(0x00FFFFFF),
-        ],
-        0.48,
-      );
-    }
-    final double tall = kStartLightTall.value.toDouble();
-    final double rx = math.max(280, size.width * 0.72);
-    final List<Offset> at = [
-      Offset(-50, 60 * tall / 310),
-      Offset(size.width / 2, 0),
-      Offset(size.width + 50, 60 * tall / 310),
-    ];
-    for (int i = 0; i < 3; i++) {
-      final StartHue? h = lit.hues[i];
-      if (h == null) continue;
-      _glow(
-        canvas,
-        at[i],
-        rx,
-        tall,
-        [h.$1, h.$2, h.$2.withValues(alpha: 0)],
-        0.46,
-        blend: BlendMode.screen,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_LightPainter old) => old.lit != lit;
-}
-
 /// How a page is coming in or going out, for the pieces on it ([Rise]).
 class StartMotion extends InheritedWidget {
   const StartMotion({
@@ -303,7 +110,11 @@ class StartMotion extends InheritedWidget {
   final Offset to;
 
   /// The whole of the way in, in milliseconds.
-  static const int span = 900;
+  static const int span = 1020;
+
+  /// How long a page coming in leaves to the one going, in milliseconds: two
+  /// titles are never on each other.
+  static const int clear = 120;
 
   static StartMotion? maybeOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<StartMotion>();
@@ -332,7 +143,9 @@ class Rise extends StatelessWidget {
     final StartMotion? m = StartMotion.maybeOf(context);
     if (m == null) return child;
     final double wait =
-        after + const [0.0, 30.0, 70.0, 110.0, 150.0][order.clamp(0, 4)];
+        StartMotion.clear +
+        after +
+        const [0.0, 30.0, 70.0, 110.0, 150.0][order.clamp(0, 4)];
     return AnimatedBuilder(
       animation: Listenable.merge([m.enter, m.leave]),
       child: child,
@@ -344,10 +157,11 @@ class Rise extends StatelessWidget {
         final double way = m.enter.isCompleted
             ? 0
             : 1 - kStartEase.transform((ms / 520).clamp(0, 1));
-        final double gone = m.leave.value;
-        final Offset at = m.from * way + m.to * Curves.easeIn.transform(gone);
+        // Going, the whole page fades at once (lib/start/start_flow.dart).
+        final Offset at =
+            m.from * way + m.to * Curves.easeIn.transform(m.leave.value);
         return Opacity(
-          opacity: shown * (1 - (gone * 1.3).clamp(0, 1)),
+          opacity: shown,
           child: Transform.translate(offset: at, child: child),
         );
       },

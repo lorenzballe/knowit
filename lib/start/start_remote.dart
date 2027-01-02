@@ -80,7 +80,7 @@ const RemoteParts kStartBrakes = RemoteParts(
 /// its own answer to the head of it.
 const RemoteParts kStartPerks = RemoteParts(
   'start.perks',
-  fallback: ['cards', 'books', 'paths', 'ask', 'freezes', 'misses'],
+  fallback: ['cards', 'books', 'ask', 'freezes', 'misses'],
 );
 
 /// What the page of the start made ready holds, in order: the day's five,
@@ -133,7 +133,7 @@ const RemoteNumber kStartHold = RemoteNumber(
 
 /// Whether why the reader wants to learn is four cards with their drawings,
 /// or four lines with three real cards under them.
-const RemoteFlag kStartWhyDrawn = RemoteFlag('start.whyDrawn', fallback: false);
+const RemoteFlag kStartWhyDrawn = RemoteFlag('start.whyDrawn', fallback: true);
 
 /// How large the A over the welcome's words is, in points.
 const RemoteNumber kStartLogo = RemoteNumber(
@@ -151,19 +151,20 @@ const RemoteNumber kStartShade = RemoteNumber(
   max: 80,
 );
 
-/// How long the notification stays in sight once an hour is picked.
-const RemoteNumber kStartNudge = RemoteNumber(
-  'start.nudgeMs',
-  fallback: 4200,
-  min: 1500,
-  max: 9000,
+/// How strong the three soft lights behind the welcome's pages are, in
+/// hundredths of what the opening gave them; at 0 they are black.
+const RemoteNumber kStartAir = RemoteNumber(
+  'start.air',
+  fallback: 100,
+  min: 0,
+  max: 220,
 );
 
-/// How strongly the pages are lit from above by the reader's own colours, in
-/// hundredths: at 0 they are black, and the colour is in what they hold.
+/// The same behind the questions, where they are the reader's own colours:
+/// the reason's, then the three subjects'.
 const RemoteNumber kStartColour = RemoteNumber(
   'start.colour',
-  fallback: 0,
+  fallback: 100,
   min: 0,
   max: 260,
 );
@@ -176,20 +177,13 @@ const RemoteNumber kStartThreeLight = RemoteNumber(
   max: 260,
 );
 
-/// How far down the coloured light reaches, in points.
-const RemoteNumber kStartLightTall = RemoteNumber(
-  'start.lightTall',
-  fallback: 310,
-  min: 40,
-  max: 420,
-);
-
-/// The light from above while it is white, in hundredths.
-const RemoteNumber kStartLight = RemoteNumber(
-  'start.light',
-  fallback: 0,
-  min: 0,
-  max: 60,
+/// How far down the lights behind a question are still seen, in hundredths
+/// of the screen's height.
+const RemoteNumber kStartAirTall = RemoteNumber(
+  'start.airTall',
+  fallback: 78,
+  min: 30,
+  max: 98,
 );
 
 /// The welcome's twenty real cards, in the order of the wheel: the first is

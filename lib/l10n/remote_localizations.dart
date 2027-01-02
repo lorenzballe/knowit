@@ -11346,4 +11346,22 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get lessonDraft => _words.text('lessonDraft') ?? _base.lessonDraft;
+
+  @override
+  String startTopics(int n, String subject) => elided(
+    _words.format('startTopics', localeName, {'n': n, 'subject': subject}) ??
+        _base.startTopics(n, subject),
+  );
+
+  @override
+  String get startLevelZeroDoes =>
+      _words.text('startLevelZeroDoes') ?? _base.startLevelZeroDoes;
+
+  @override
+  String get startLevelSomeDoes =>
+      _words.text('startLevelSomeDoes') ?? _base.startLevelSomeDoes;
+
+  @override
+  String get startLevelLotsDoes =>
+      _words.text('startLevelLotsDoes') ?? _base.startLevelLotsDoes;
 }

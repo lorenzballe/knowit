@@ -2464,7 +2464,7 @@
   "startThreeTitle": "{n, plural, =1{Pick the one you love} =2{Pick the two you love} other{Pick the three you love}}",
   "startThreeLeft": "{n, select, 1{One more} 2{Two more} 3{Pick three} other{Pick {n}}}",
   "startLevelTitle": "How much do you know?",
-  "startLevelLine": "Slide up or down. We’ll start from there.",
+  "startLevelLine": "We’ll start from where you are.",
   "startLevelZero": "From zero",
   "startLevelSome": "A little",
   "startLevelLots": "A lot",
@@ -2589,5 +2589,9 @@
   "pathWhereYouAre": "Voltar ao ponto onde estás",
   "pathNextTopic": "Próximo tema",
   "pathTopicOf": "Tema {n} de {total}",
-  "lessonDraft": "Esta lição ainda está a ser escrita."
+  "lessonDraft": "Esta lição ainda está a ser escrita.",
+  "startTopics": "{n, plural, =1{1 topic of {subject}, in order} other{{n} topics of {subject}, in order}}",
+  "startLevelZeroDoes": "We start from the basics.",
+  "startLevelSomeDoes": "A bit of everything.",
+  "startLevelLotsDoes": "The less obvious first."
 }

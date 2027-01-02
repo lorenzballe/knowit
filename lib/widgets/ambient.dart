@@ -121,10 +121,13 @@ const List<List<Color>> kSceneBlooms = [
 /// The three blooms behind the intro, each drifting on its own clock and
 /// crossfading to whatever the scene asks for.
 class AmbientBlooms extends StatelessWidget {
-  const AmbientBlooms({super.key, required this.colors});
+  const AmbientBlooms({super.key, required this.colors, this.strength = 1});
 
   /// Three, in the order they are painted: top left, top right, lower left.
   final List<Color> colors;
+
+  /// How strong they are against what the opening gave them.
+  final double strength;
 
   @override
   Widget build(BuildContext context) {
@@ -141,7 +144,11 @@ class AmbientBlooms extends StatelessWidget {
                   offset: Offset(34 * t, -30 * t),
                   child: Transform.scale(
                     scale: 1 + 0.18 * t,
-                    child: _Tinted(colors[0], alpha: 0.32, size: 360),
+                    child: _Tinted(
+                      colors[0],
+                      alpha: (0.32 * strength).clamp(0, 1),
+                      size: 360,
+                    ),
                   ),
                 ),
               ),
@@ -155,7 +162,11 @@ class AmbientBlooms extends StatelessWidget {
                   offset: Offset(-30 * t, 26 * t),
                   child: Transform.scale(
                     scale: 1.1 - 0.18 * t,
-                    child: _Tinted(colors[1], alpha: 0.36, size: 380),
+                    child: _Tinted(
+                      colors[1],
+                      alpha: (0.36 * strength).clamp(0, 1),
+                      size: 380,
+                    ),
                   ),
                 ),
               ),
@@ -171,7 +182,11 @@ class AmbientBlooms extends StatelessWidget {
                   offset: Offset(34 * t, -30 * t),
                   child: Transform.scale(
                     scale: 1 + 0.18 * t,
-                    child: _Tinted(colors[2], alpha: 0.28, size: 280),
+                    child: _Tinted(
+                      colors[2],
+                      alpha: (0.28 * strength).clamp(0, 1),
+                      size: 280,
+                    ),
                   ),
                 ),
               ),

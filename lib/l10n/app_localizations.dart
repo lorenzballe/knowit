@@ -14895,10 +14895,10 @@ abstract class AppLocalizations {
   /// **'How much do you know?'**
   String get startLevelTitle;
 
-  /// The start, under How much do you know?: each subject is a column the finger fills.
+  /// Under the title of the page where the reader says how much they know of each subject
   ///
   /// In en, this message translates to:
-  /// **'Slide up or down. We’ll start from there.'**
+  /// **'We’ll start from where you are.'**
   String get startLevelLine;
 
   /// The lowest level, on a switch of three
@@ -15650,6 +15650,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This lesson is still being written.'**
   String get lessonDraft;
+
+  /// Under the first parts of a subject's path, on the page of what stops the reader
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 topic of {subject}, in order} other{{n} topics of {subject}, in order}}'**
+  String startTopics(int n, String subject);
+
+  /// What the app does for a reader who knows nothing of a subject
+  ///
+  /// In en, this message translates to:
+  /// **'We start from the basics.'**
+  String get startLevelZeroDoes;
+
+  /// What the app does for a reader who knows a little of a subject
+  ///
+  /// In en, this message translates to:
+  /// **'A bit of everything.'**
+  String get startLevelSomeDoes;
+
+  /// What the app does for a reader who knows a lot of a subject
+  ///
+  /// In en, this message translates to:
+  /// **'The less obvious first.'**
+  String get startLevelLotsDoes;
 }
 
 class _AppLocalizationsDelegate
