@@ -11830,4 +11830,21 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get startReadyDaily => '5 cards, 2 minutes';
+
+  @override
+  String get pathWhole => 'Весь путь';
+
+  @override
+  String get pathWhereYouAre => 'Вернуться туда, где ты сейчас';
+
+  @override
+  String get pathNextTopic => 'Следующая тема';
+
+  @override
+  String pathTopicOf(int n, int total) {
+    return 'Тема $n из $total';
+  }
+
+  @override
+  String get lessonDraft => 'Этот урок ещё пишется.';
 }

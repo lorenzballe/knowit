@@ -51,10 +51,19 @@ typedef CoursesFetcher = Future<String?> Function(String url);
 /// that names it.
 @immutable
 class CoursesDoc {
-  const CoursesDoc({required this.hash, required this.courses});
+  const CoursesDoc({
+    required this.hash,
+    required this.courses,
+    this.topics = const {},
+  });
 
   final String hash;
   final List<Course> courses;
+
+  /// The lessons of the paths that are written, by their topic's key and by
+  /// the lesson's id (lib/paths/whole.dart). They are in a list of their own,
+  /// which the builds before the topics pass over.
+  final Map<String, Map<String, Lesson>> topics;
 
   /// No course at all.
   static const CoursesDoc none = CoursesDoc(hash: '', courses: []);
@@ -86,7 +95,19 @@ class CoursesDoc {
       if (c == null || !ids.add(c.id)) continue;
       courses.add(c);
     }
-    return CoursesDoc(hash: hash, courses: List.unmodifiable(courses));
+    return CoursesDoc(
+      hash: hash,
+      courses: List.unmodifiable(courses),
+      topics: {
+        if (doc['topics'] case final List<Object?> all)
+          for (final Object? t in all)
+            if (t is Map && t['id'] is String && t['lessons'] is List)
+              t['id'] as String: {
+                for (final Object? raw in t['lessons'] as List)
+                  if (lessonFromJson(raw) case final Lesson l) l.id: l,
+              },
+      },
+    );
   }
 }
 

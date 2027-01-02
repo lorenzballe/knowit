@@ -15620,6 +15620,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'5 cards, 2 minutes'**
   String get startReadyDaily;
+
+  /// Button on a path's map: opens the whole of its road, every topic with its lessons
+  ///
+  /// In en, this message translates to:
+  /// **'The whole path'**
+  String get pathWhole;
+
+  /// Button on the whole path: goes back to where the reader is on it
+  ///
+  /// In en, this message translates to:
+  /// **'Back to where you are'**
+  String get pathWhereYouAre;
+
+  /// Over the name of the topic that comes next, at the foot of a topic's last lesson
+  ///
+  /// In en, this message translates to:
+  /// **'Next topic'**
+  String get pathNextTopic;
+
+  /// Where a topic is on its subject's path: Topic 2 of 7
+  ///
+  /// In en, this message translates to:
+  /// **'Topic {n} of {total}'**
+  String pathTopicOf(int n, int total);
+
+  /// In a lesson that has its name and not yet its words
+  ///
+  /// In en, this message translates to:
+  /// **'This lesson is still being written.'**
+  String get lessonDraft;
 }
 
 class _AppLocalizationsDelegate

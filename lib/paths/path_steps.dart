@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 
 import '../courses/courses.dart';
 import '../courses/courses_screen.dart' show openCourse;
+import '../courses/lesson_page.dart' show openLesson;
 import '../data/genre_names.dart';
 import '../data/skills.dart';
 import '../data/topics.dart';
@@ -29,6 +30,8 @@ import 'acts.dart' show PageAct, PathAct, StoryAct, actWord, asksOf;
 import 'chapter_end.dart' show PathCheckEnd;
 import 'path_rows.dart' show openPathPage;
 import 'paths.dart';
+import 'whole.dart' show PathTopic;
+import 'whole_page.dart' show wholePathRoute;
 
 /// A path's colour and the ink that goes on it: its subject's, or its
 /// skill's.
@@ -149,6 +152,7 @@ String stepTitleIn(AppLocalizations l, PathStep step) => switch (step) {
   CardsStep() => l.themeOf(step.path.genre),
   LessonsStep() => step.course.title,
   ActStep() => step.inLanguage(languageOf(l)).title,
+  ReadStep(:final topic, :final at) => topic.titleOf(at, languageOf(l)),
   CheckStep() => l.pathCheck,
 };
 
@@ -206,6 +210,10 @@ String stepLine(
       if (!done) time,
       if (!done && !reader.app.isPlus && path.isFree(step)) l.pathFreeTag,
     ],
+    ReadStep(:final topic, :final at) => [
+      l.lessonOfTotal(at + 1, topic.lessons.length),
+      if (!done) time,
+    ],
     CheckStep() => [
       if (reader.score(step) case final PathScore s)
         l.gameShareScore(s.right, s.of)
@@ -245,6 +253,44 @@ Future<void> openStep(
     case LessonsStep(:final Course course):
       reader.follow(path);
       openCourse(context, course);
+    case ReadStep(:final PathTopic topic, :final int at):
+      if (!topic.opens(at)) return;
+      reader.follow(path);
+      final int place = path.chapters.indexOf(chapter);
+      final PathChapter? after = path.chapters.elementAtOrNull(place + 1);
+      final CheckStep? check = chapter.steps.whereType<CheckStep>().firstOrNull;
+      openLesson(
+        context,
+        topic.courseIn(languageOf(context.l10n)),
+        at,
+        // Read to its last lesson, a topic asks its questions where it has
+        // some; then the road goes on, on the page of the whole path.
+        end: (
+          line: check != null
+              ? context.l10n.pathQuestionsCount(reader.of(check))
+              : after == null
+              ? context.l10n.pathWalked
+              : context.l10n.pathNextTopic,
+          title: check != null
+              ? stepTitle(context, check)
+              : after == null
+              ? context.l10n.pathBack
+              : chapterTitle(context, after),
+          go: (context) {
+            final NavigatorState nav = Navigator.of(context);
+            if (check != null) {
+              nav.pop();
+              _ask(nav.context, app, path, check, home: atHome);
+            } else if (atHome) {
+              nav.pop();
+            } else {
+              nav.pushReplacement(
+                wholePathRoute(app: app, path: path, won: place),
+              );
+            }
+          },
+        ),
+      );
     case CheckStep():
       if (locked) {
         await requirePlus(
@@ -616,6 +662,10 @@ String stepAsks(AppState app, PathStep step) => switch (step) {
         .question,
   LessonsStep(:final Course course) => course.line,
   ActStep() => step.inLanguage(app.remoteHere.language).ask,
+  ReadStep(:final topic, :final at) => topic.titleOf(
+    at,
+    app.remoteHere.language,
+  ),
   CheckStep(:final int own, :final String chapter) when own > 0 => asksOf(
     chapter,
     app.remoteHere.language,

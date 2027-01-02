@@ -2584,5 +2584,10 @@
   "startOpenTwentyLine": "You pick the ones you love.",
   "startGoalSteady": "Steady",
   "startReadyEvery": "Every day",
-  "startReadyDaily": "5 cards, 2 minutes"
+  "startReadyDaily": "5 cards, 2 minutes",
+  "pathWhole": "길 전체 보기",
+  "pathWhereYouAre": "지금 있는 곳으로 돌아가기",
+  "pathNextTopic": "다음 주제",
+  "pathTopicOf": "주제 {n}/{total}",
+  "lessonDraft": "이 레슨은 아직 쓰는 중이에요."
 }

@@ -2584,5 +2584,10 @@
   "startOpenTwentyLine": "You pick the ones you love.",
   "startGoalSteady": "Steady",
   "startReadyEvery": "Every day",
-  "startReadyDaily": "5 cards, 2 minutes"
+  "startReadyDaily": "5 cards, 2 minutes",
+  "pathWhole": "完整路径",
+  "pathWhereYouAre": "回到你所在的位置",
+  "pathNextTopic": "下一个主题",
+  "pathTopicOf": "主题 {n}/{total}",
+  "lessonDraft": "这一课还在撰写中。"
 }

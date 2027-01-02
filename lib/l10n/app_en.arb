@@ -10785,5 +10785,15 @@
   "startReadyEvery": "Every day",
   "@startReadyEvery": {"description": "The start made ready: the label of how much a day"},
   "startReadyDaily": "5 cards, 2 minutes",
-  "@startReadyDaily": {"description": "The start made ready: how much a day, beside its label"}
+  "@startReadyDaily": {"description": "The start made ready: how much a day, beside its label"},
+  "pathWhole": "The whole path",
+  "@pathWhole": {"description": "Button on a path's map: opens the whole of its road, every topic with its lessons"},
+  "pathWhereYouAre": "Back to where you are",
+  "@pathWhereYouAre": {"description": "Button on the whole path: goes back to where the reader is on it"},
+  "pathNextTopic": "Next topic",
+  "@pathNextTopic": {"description": "Over the name of the topic that comes next, at the foot of a topic's last lesson"},
+  "pathTopicOf": "Topic {n} of {total}",
+  "@pathTopicOf": {"description": "Where a topic is on its subject's path: Topic 2 of 7", "placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "lessonDraft": "This lesson is still being written.",
+  "@lessonDraft": {"description": "In a lesson that has its name and not yet its words"}
 }

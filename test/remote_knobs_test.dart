@@ -110,7 +110,11 @@ import 'package:astuto/courses/lesson_page.dart'
         kLessonRound,
         kLessonRow,
         kLessonRule,
+        kLessonLead,
+        kLessonOver,
         kLessonScene,
+  kLessonOver,
+  kLessonLead,
         kLessonText,
         kLessonTitle;
 import 'package:astuto/explore/blocks/core/daily_card_play.dart';
@@ -148,6 +152,10 @@ import 'package:astuto/paths/play/story_play.dart'
 import 'package:astuto/paths/play/talk_play.dart' show kActTalk;
 import 'package:astuto/paths/path_search.dart'
     show kSearchBooks, kSearchHeld, kSearchPaths;
+import 'package:astuto/paths/whole.dart'
+    show kPathDrafts, kPathFreeLessons, kPathTopics;
+import 'package:astuto/paths/whole_page.dart'
+    show kPathGlideMs, kPathLessonSize, kPathTopicSize;
 import 'package:astuto/paths/paths.dart'
     show
         kPathAhead,
@@ -238,6 +246,12 @@ final List<Object> _declared = [
   kPathFreeCards,
   kPathOpeners,
   kPathQuestions,
+  kPathTopics,
+  kPathDrafts,
+  kPathFreeLessons,
+  kPathTopicSize,
+  kPathLessonSize,
+  kPathGlideMs,
   kSearchPaths,
   kSearchBooks,
   kSearchHeld,

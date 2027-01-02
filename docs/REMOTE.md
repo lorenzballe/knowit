@@ -298,7 +298,7 @@ The knobs this build reads:
 | `path.byChapter` | switch | on | — | a path is always gone into by its chapter: the button under the road and the arrow on Explore name the chapter the reader is in and open its page, where the steps are; off, they name the next step and go straight into it | `kPathByChapter` (lib/paths/path_chapter.dart) |
 | `path.stepAsk` | switch | on | — | the open step of a chapter's page says the question it answers (`ask`), under its name, in the reader's language; where the document has it in English alone, a reader of another language does not see it | `kPathStepAsk` (lib/paths/chapter_page.dart) |
 | `act.readColour` | switch | on | — | retired: every other page of a short read took the chapter's colour whole, in builds before steps were told a screen at a time | none |
-| `courses.serif` | switch | on | — | a lesson is set in the serif, as a book is; off, in the app’s own sans | `kLessonSerif` (lib/courses/lesson_page.dart) |
+| `courses.serif` | switch | off | — | a lesson is set in the serif, as a book is; off, in the app’s own sans | `kLessonSerif` (lib/courses/lesson_page.dart) |
 | `sheet.whole` | switch | on | — | a sheet that holds a page, as a chapter of a path does, stands on the foot of the screen, edge to edge. Off, it floats a little above it as the small ones do | `kSheetWhole` (lib/widgets/astute_sheet.dart) |
 | `deal.goodFirst` | switch | on | — | in the day the phone deals, a good card (`"pick"` in the bank) always comes before one nobody has judged, on the reader's mix; off, how good a card is only weighs on the draw (`deal.best`, `deal.good`), as it did | `kGoodFirst` (lib/data/day_rules.dart); set `deal.serverGoodFirst` with it |
 | `explore.forYou` | switch | on | — | Explore's endless feed, and the deck that goes on past a card opened there, are chosen for the reader one card at a time (docs/explore/core.md, the feed); off, both go by the day's order, the same for everybody | `kFlowForYou` (lib/data/next_cards.dart) |
@@ -397,14 +397,16 @@ The knobs this build reads:
 | `goals.head` | number | 412 | 280 to 520 | how tall the coloured head of a course's page is, status bar included, in points | `kCourseHead` (lib/courses/course_page.dart) |
 | `courses.free` | number | 1 | 0 to 20 | how many courses a reader on the free plan reads whole, the first ones they begin | `kCoursesFree` (lib/courses/lesson_page.dart) |
 | `courses.taste` | number | 1 | 0 to 20 | how many lessons of every other course are open on the free plan | `kCoursesTaste` (lib/courses/lesson_page.dart) |
-| `courses.scene` | number | 430 | 240 to 560 | how tall the scene at the top of a lesson is, status bar included, in points | `kLessonScene` (lib/courses/lesson_page.dart) |
+| `courses.scene` | number | 400 | 240 to 560 | how tall the scene at the top of a lesson is, status bar included, in points | `kLessonScene` (lib/courses/lesson_page.dart) |
 | `courses.title` | number | 40 | 28 to 52 | the size of a lesson's name at its head, in points | `kLessonTitle` (lib/courses/lesson_page.dart) |
-| `courses.heading` | number | 27 | 20 to 36 | the size of the headings inside a lesson, in points | `kLessonHeading` (lib/courses/lesson_page.dart) |
+| `courses.heading` | number | 30 | 20 to 36 | the size of the headings inside a lesson, in points | `kLessonHeading` (lib/courses/lesson_page.dart) |
 | `courses.rule` | number | 35 | 24 to 48 | the size of the line a lesson leaves, in points | `kLessonRule` (lib/courses/lesson_page.dart) |
 | `courses.row` | number | 104 | 72 to 140 | how wide a lesson's scene is in its course's contents, in points | `kLessonRow` (lib/courses/lesson_page.dart) |
-| `courses.round` | number | 26 | 0 to 60 | how round the lower corners of the scene at the top of a lesson are, in points | `kLessonRound` (lib/courses/lesson_page.dart) |
-| `courses.fog` | number | 0 | 0 to 100 | how much of a fade into the page lies over the foot of that scene, in hundredths; 0 shows the drawing whole | `kLessonFog` (lib/courses/lesson_page.dart) |
-| `courses.next` | number | 340 | 160 to 440 | how tall the next lesson's scene stands at the foot of a lesson, in points | `kLessonNext` (lib/courses/lesson_page.dart) |
+| `courses.round` | number | 0 | 0 to 60 | how round the lower corners of the scene at the top of a lesson are, in points | `kLessonRound` (lib/courses/lesson_page.dart) |
+| `courses.fog` | number | 100 | 0 to 100 | how much of a fade into the page lies over the foot of that scene, in hundredths; 0 shows the drawing whole | `kLessonFog` (lib/courses/lesson_page.dart) |
+| `courses.next` | number | 0 | 0 to 440 | how tall the next lesson's scene stands at the foot of a lesson, in points; under 100 there is none, only its name | `kLessonNext` (lib/courses/lesson_page.dart) |
+| `courses.over` | number | 74 | 0 to 160 | how far up on its scene a lesson's name begins, in points | `kLessonOver` (lib/courses/lesson_page.dart) |
+| `courses.lead` | number | 220 | 0 to 600 | up to how many characters a lesson's first paragraph is told large; 0, never | `kLessonLead` (lib/courses/lesson_page.dart) |
 | `courses.filters` | number | 2 | 2 to 200 | from how many courses the page of all of them has its subjects to narrow it by | `kCoursesFilters` (lib/explore/blocks/core/learn_block.dart) |
 | `courses.bySubject` | number | 12 | 2 to 400 | from how many courses the page of all of them has them by subject, a row each, the reader's own subjects first; under it, one after the other. 400, never by subject | `kCoursesBySubject` (lib/explore/blocks/core/learn_block.dart) |
 | `courses.turnDays` | number | 7 | 0 to 60 | how many days Explore's shelf of courses keeps its order: then another subject leads it, and a subject with many leads with another of them. 0, it never turns | `kCoursesTurn` (lib/explore/blocks/core/learn_block.dart) |
@@ -422,7 +424,7 @@ The knobs this build reads:
 | `books.free` | number | 3 | 1 to 6 | how many books everybody reads whole each week, the same for all, others every Monday; the server lets all six be heard, whatever the number says (functions/src/books.ts) | `kBooksFree` (lib/data/books.dart) |
 | `founders.photo` | number | 164 | 96 to 220 | how tall a person's photo stands on their tile in What founders read, in points | `kFounderPhoto` (lib/explore/blocks/core/founders_block.dart) |
 | `books.weekDark` | number | 58 | 45 to 85 | how dark the book of the week's panel is made over its cover's colours, in hundredths | `kBookWeekDark` (lib/explore/blocks/core/books_block.dart) |
-| `courses.text` | number | 19 | 16 to 24 | the size a lesson's words are set in, in points | `kLessonText` (lib/courses/lesson_page.dart) |
+| `courses.text` | number | 17 | 16 to 24 | the size a lesson's words are set in, in points | `kLessonText` (lib/courses/lesson_page.dart) |
 | `courses.decks` | number | 0 | 0 or 1 | 1 puts the themes in ten cards and the courses of cards with a goal back among the courses; 0 leaves only the courses of lessons | `kCourseDecks` (lib/explore/blocks/core/learn_block.dart) |
 | `goals.tall` | number | 238 | 150 to 320 | how tall a course stands on Explore, in points | `kCourseTall` (lib/courses/course_box.dart) |
 | `goals.wide` | number | 67 | 60 to 140 | how wide a course is, in hundredths of its height | `kCourseWide` (lib/courses/course_box.dart) |
@@ -482,6 +484,12 @@ The knobs this build reads:
 | `path.shade` | number | 100 | 0 to 100 | how much of its chapter's `shade` a card read on a subject's path wears, in hundredths; at 0 every card is its subject's own colour | `kPathShade` (lib/paths/paths.dart) |
 | `path.openers` | number | 2 | 0 to 5 | how many of its best cards (`"pick"` in the bank, none of the hard ones) every ten cards of a path opens on, before the others, which go from easy to hard; at 0 the best stand among them. A step whose cards `first` names opens on those (A path for everything, below) | `kPathOpeners` (lib/explore/blocks/core/paths_block.dart) |
 | `path.questions` | number | 5 | 0 to 10 | how many questions the check at a chapter's end asks; 0 leaves the checks out, and a chapter is done with its last step | `kPathQuestions` (lib/paths/paths.dart) |
+| `path.topics` | number | 1 | 0 or 1 | whether a subject's path is its topics and their lessons (`remote/topics.json`); 0, the chapters of `remote/paths.json`, as before | `kPathTopics` (lib/paths/whole.dart) |
+| `path.drafts` | number | 1 | 0 or 1 | whether a lesson that is not written yet opens, on its picture and its name | `kPathDrafts` (lib/paths/whole.dart) |
+| `path.freeLessons` | number | 1 | 0 to 60 | how many of a path's lessons, from its first, the free plan has whole | `kPathFreeLessons` (lib/paths/whole.dart) |
+| `path.topicSize` | number | 27 | 20 to 34 | the size of a topic's name beside the whole road, in points | `kPathTopicSize` (lib/paths/whole_page.dart) |
+| `path.lessonSize` | number | 16 | 14 to 20 | the size of a lesson's name beside the whole road, in points | `kPathLessonSize` (lib/paths/whole_page.dart) |
+| `path.glideMs` | number | 260 | 0 to 900 | how long, for each topic it passes, the whole path takes to go down to where the reader is the first time it is opened, in milliseconds; 0, it opens there | `kPathGlideMs` (lib/paths/whole_page.dart) |
 | `search.paths` | number | 3 | 0 to 8 | how many answers of the paths (a path, a chapter, a step, a course on one) stand over the books and the cards in Explore's search, in the reader's language and in English; 0, only books and cards | `kSearchPaths` (lib/paths/path_search.dart) |
 | `search.books` | number | 3 | 0 to 20 | how many books a search by a title or a writer shows, over the cards | `kSearchBooks` (lib/paths/path_search.dart) |
 | `search.held` | number | 80 | 0 to 200 | when the search asks for a page of Explore by its name ("books", "courses"), how many of its courses and books stand under its row, one by one; 0, the row alone | `kSearchHeld` (lib/paths/path_search.dart) |

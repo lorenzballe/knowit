@@ -11326,4 +11326,24 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get startReadyDaily =>
       _words.text('startReadyDaily') ?? _base.startReadyDaily;
+
+  @override
+  String get pathWhole => _words.text('pathWhole') ?? _base.pathWhole;
+
+  @override
+  String get pathWhereYouAre =>
+      _words.text('pathWhereYouAre') ?? _base.pathWhereYouAre;
+
+  @override
+  String get pathNextTopic =>
+      _words.text('pathNextTopic') ?? _base.pathNextTopic;
+
+  @override
+  String pathTopicOf(int n, int total) => elided(
+    _words.format('pathTopicOf', localeName, {'n': n, 'total': total}) ??
+        _base.pathTopicOf(n, total),
+  );
+
+  @override
+  String get lessonDraft => _words.text('lessonDraft') ?? _base.lessonDraft;
 }

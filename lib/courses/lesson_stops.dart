@@ -137,16 +137,14 @@ class StopView extends StatelessWidget {
   });
 }
 
-(Color ground, Color on) _button(Color ink) => ink.computeLuminance() > 0.5
-    ? (Colors.white, const Color(0xFF10100C))
-    : (const Color(0xFF10100C), Colors.white);
-
 Duration _time(BuildContext context) => MediaQuery.disableAnimationsOf(context)
     ? const Duration(milliseconds: 1)
     : const Duration(milliseconds: 280);
 
-/// The panel a stop with something to do stands on: the course's colour, the
+/// What a stop with something to do is set in: on the page itself, the
 /// question in its large face, and why, once it has been answered.
+///
+/// Owner, 1 January 2027: no boxes filled with one colour in a lesson.
 class _Panel extends StatelessWidget {
   const _Panel({
     super.key,
@@ -164,24 +162,23 @@ class _Panel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color ink = courseInk(course);
-    return Container(
-      padding: margins(context, const EdgeInsets.fromLTRB(20, 24, 20, 20)),
-      decoration: BoxDecoration(color: course.color, borderRadius: rounded(30)),
+    final Color ink = context.p.ink;
+    return Pad(
+      padding: const EdgeInsets.symmetric(vertical: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
             question,
             style: AppText.display(
-              size: 24,
+              size: 27,
               weight: FontWeight.w600,
-              height: 1.18,
-              spacing: -0.5,
+              height: 1.16,
+              spacing: -0.6,
               color: ink,
             ),
           ),
-          const Gap(20),
+          const Gap(16),
           child,
           AnimatedSize(
             duration: _time(context),
@@ -196,9 +193,8 @@ class _Panel extends StatelessWidget {
                       key: const ValueKey('lesson-why'),
                       style: AppText.body(
                         size: 17,
-                        weight: FontWeight.w500,
-                        height: 1.45,
-                        color: ink,
+                        height: 1.5,
+                        color: ink.withValues(alpha: 0.86),
                       ),
                     ),
                   ),
@@ -240,8 +236,8 @@ class _AskStopState extends State<AskStop> {
 
   @override
   Widget build(BuildContext context) {
-    final Color ink = courseInk(widget.course);
-    final (Color ground, Color on) = _button(ink);
+    final Palette p = context.p;
+    final Color ink = p.ink;
     final int? said = _said;
     Widget option(int i) {
       final bool right = said != null && i == widget.ask.answer;
@@ -253,42 +249,58 @@ class _AskStopState extends State<AskStop> {
         child: GestureDetector(
           key: ValueKey('${widget.name}-$i'),
           onTap: said == null ? () => _say(i) : null,
-          child: AnimatedContainer(
-            duration: _time(context),
-            constraints: const BoxConstraints(minHeight: 58),
-            padding: margins(
-              context,
-              const EdgeInsets.fromLTRB(18, 13, 14, 13),
-            ),
+          behavior: HitTestBehavior.opaque,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 62),
+            padding: const EdgeInsets.symmetric(vertical: 16),
             decoration: BoxDecoration(
-              color: rest || wrong ? ink.withValues(alpha: 0.12) : ground,
-              borderRadius: rounded(20),
+              border: Border(
+                top: BorderSide(color: p.lineStrong),
+                bottom: i == widget.ask.options.length - 1
+                    ? BorderSide(color: p.lineStrong)
+                    : BorderSide.none,
+              ),
             ),
             child: Row(
               children: [
+                AnimatedContainer(
+                  duration: _time(context),
+                  width: 28,
+                  height: 28,
+                  decoration: BoxDecoration(
+                    color: right ? widget.course.color : null,
+                    shape: BoxShape.circle,
+                    border: right
+                        ? null
+                        : Border.all(
+                            color: ink.withValues(alpha: rest ? 0.22 : 0.45),
+                            width: 1.7,
+                          ),
+                  ),
+                  child: right
+                      ? Icon(
+                          Icons.check_rounded,
+                          size: 19,
+                          color: courseInk(widget.course),
+                        )
+                      : wrong
+                      ? Icon(Icons.close_rounded, size: 17, color: ink)
+                      : null,
+                ),
+                const Gap.across(14),
                 Expanded(
                   child: Text(
                     widget.ask.options[i],
                     style: AppText.body(
-                      size: 17,
-                      weight: FontWeight.w600,
-                      height: 1.25,
-                      color: rest
-                          ? ink.withValues(alpha: 0.6)
-                          : wrong
-                          ? ink
-                          : on,
+                      size: 17.5,
+                      weight: right ? FontWeight.w700 : FontWeight.w500,
+                      height: 1.35,
+                      color: ink.withValues(
+                        alpha: rest || wrong ? 0.55 : 1,
+                      ),
                     ),
                   ),
                 ),
-                if (right || wrong) ...[
-                  const Gap.across(10),
-                  Icon(
-                    right ? Icons.check_rounded : Icons.close_rounded,
-                    size: 22,
-                    color: wrong ? ink : on,
-                  ),
-                ],
               ],
             ),
           ),
@@ -305,10 +317,7 @@ class _AskStopState extends State<AskStop> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (int i = 0; i < widget.ask.options.length; i++) ...[
-            if (i > 0) const Gap(8),
-            option(i),
-          ],
+          for (int i = 0; i < widget.ask.options.length; i++) option(i),
         ],
       ),
     );
@@ -376,7 +385,7 @@ class _GuessStopState extends State<GuessStop> {
             20,
             DecoratedBox(
               decoration: BoxDecoration(
-                color: widget.course.color,
+                color: context.p.surface,
                 shape: BoxShape.circle,
                 border: Border.all(color: ink, width: 3),
               ),
@@ -403,8 +412,9 @@ class _GuessStopState extends State<GuessStop> {
 
   @override
   Widget build(BuildContext context) {
-    final Color ink = courseInk(widget.course);
-    final (Color ground, Color on) = _button(ink);
+    final Color ink = context.p.ink;
+    final Color ground = legibleOn(widget.course.color, context.p.surface);
+    final Color on = inkOn(ground);
     final TextStyle large = AppText.display(
       size: 58,
       weight: FontWeight.w600,

@@ -187,6 +187,10 @@ List<PathFound> _foundFor(_Asked what, AppState app, AppLocalizations l) {
           ],
           LessonsStep(:final course) => [course.title],
           ActStep() => [step.inLanguage(language).title, step.act.title],
+          ReadStep(:final topic, :final at) => [
+            topic.titleOf(at, language),
+            topic.titleOf(at, 'en'),
+          ],
           _ => const [],
         };
         if (names.isNotEmpty) {

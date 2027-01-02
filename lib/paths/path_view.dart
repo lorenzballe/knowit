@@ -231,7 +231,7 @@ class _Where extends StatelessWidget {
         Text(
           at < 0 || reader.isFinished(path)
               ? l.pathWalked
-              : l.pathChapterOf(at + 1, path.chapters.length),
+              : chapterPlace(context, path, now),
           key: const ValueKey('path-where'),
           style: AppText.body(size: 14.5, height: 1.35, color: p.inkMuted),
         ),

@@ -2584,5 +2584,10 @@
   "startOpenTwentyLine": "You pick the ones you love.",
   "startGoalSteady": "Steady",
   "startReadyEvery": "Every day",
-  "startReadyDaily": "5 cards, 2 minutes"
+  "startReadyDaily": "5 cards, 2 minutes",
+  "pathWhole": "Het hele pad",
+  "pathWhereYouAre": "Terug naar waar je bent",
+  "pathNextTopic": "Volgend onderwerp",
+  "pathTopicOf": "Onderwerp {n} van {total}",
+  "lessonDraft": "Deze les wordt nog geschreven."
 }

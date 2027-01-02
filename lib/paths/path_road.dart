@@ -24,9 +24,11 @@ import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/balanced_text.dart';
 import '../widgets/fit_text.dart';
+import '../widgets/hand_glass.dart' show LiquidGlass;
 import 'path_chapter.dart';
 import 'path_steps.dart';
 import 'paths.dart';
+import 'whole_page.dart' show openWholePath, wholeLine;
 
 /// Whether a path is shown as its picture (`path.road`); off, in words.
 const RemoteFlag kPathRoad = RemoteFlag('path.road', fallback: true);
@@ -356,6 +358,9 @@ class _PathSceneState extends State<PathScene>
     final PathStep? next = _reader.next(path);
     final PathChapter now = _reader.chapterNow(path);
     final List<PathChapter> chapters = path.everyChapter.toList();
+    // The top of a longer road: its stops are dots, the one the reader is at
+    // alone has its name, and the whole of it is a touch away.
+    final bool whole = path.whole != null;
 
     // The picture is as wide as the card. What does not fit is cut from the
     // foot more than from the sky, where the promise stands over the sun.
@@ -365,8 +370,10 @@ class _PathSceneState extends State<PathScene>
     final double side = (size.width - wide) / 2;
     final double unit = size.width / 358;
 
-    final _Onward onward = _Onward(
-      line: next == null
+    final PathOnward onward = PathOnward(
+      line: whole
+          ? wholeLine(context, _reader, path, next)
+          : next == null
           ? context.l10n.pathWalked
           : kPathByChapter.on(widget.app.remoteHere)
           ? chapterWhere(context, _reader, path, next)
@@ -391,6 +398,7 @@ class _PathSceneState extends State<PathScene>
           unit: unit,
           y: stops[i],
           number: c.isDeeper ? null : i + 1,
+          dot: whole,
           words: chapterTitle(context, c),
           now: c.id == now.id,
           done: _reader.isWhole(c),
@@ -407,6 +415,21 @@ class _PathSceneState extends State<PathScene>
           height: tall,
           child: _picture(path),
         ),
+        if (whole)
+          Positioned.fill(
+            child: ExcludeSemantics(
+              child: GestureDetector(
+                key: const ValueKey('path-map'),
+                behavior: HitTestBehavior.opaque,
+                onTap: () => openWholePath(
+                  context,
+                  widget.app,
+                  path,
+                  from: 'map',
+                ),
+              ),
+            ),
+          ),
         for (final (int i, _Stop s) in placed.indexed) ...[
           Positioned(
             left: 0,
@@ -420,7 +443,7 @@ class _PathSceneState extends State<PathScene>
               button: true,
               label: [
                 if (!chapters[i].isDeeper)
-                  context.l10n.pathChapterOf(i + 1, path.chapters.length),
+                  chapterPlace(context, path, chapters[i]),
                 s.words,
                 chapterLine(context, _reader, chapters[i]),
                 if (s.shut) context.l10n.lessonLockedA11y,
@@ -451,9 +474,29 @@ class _PathSceneState extends State<PathScene>
             ),
           ),
         ],
+        if (whole)
+          Positioned(
+            right: 14,
+            top: 14,
+            child: Semantics(
+              button: true,
+              label: context.l10n.pathWhole,
+              child: GestureDetector(
+                key: const ValueKey('path-whole'),
+                behavior: HitTestBehavior.opaque,
+                onTap: () => openWholePath(
+                  context,
+                  widget.app,
+                  path,
+                  from: 'map button',
+                ),
+                child: const _Widen(),
+              ),
+            ),
+          ),
         Positioned(
           left: 22 * unit,
-          right: 22 * unit,
+          right: whole ? 74 : 22 * unit,
           top: 21 * unit - cut * 0.5,
           child: Semantics(
             header: true,
@@ -512,6 +555,7 @@ class _PathSceneState extends State<PathScene>
     required double unit,
     required double y,
     required int? number,
+    required bool dot,
     required String words,
     required bool now,
     required bool done,
@@ -533,7 +577,7 @@ class _PathSceneState extends State<PathScene>
     );
     // As it will be drawn: over the page's own words, which space theirs.
     final TextStyle base = DefaultTextStyle.of(context).style;
-    double font = math.max(12.5, 15.5 * far);
+    double font = math.max(12.5, (dot ? 17 : 15.5) * far);
     late double edge, room, high;
     while (true) {
       painter.text = TextSpan(text: words, style: base.merge(_name(font, now)));
@@ -559,8 +603,11 @@ class _PathSceneState extends State<PathScene>
     return _Stop(
       x: side + at.x * wide,
       y: top,
-      radius: (now ? 19 : 15.5) * far,
+      radius: dot
+          ? (now ? 18.8 : 8.06 + (y - 0.45) * 15.2) * unit
+          : (now ? 19 : 15.5) * far,
       number: number,
+      dot: dot,
       words: words,
       now: now,
       done: done,
@@ -597,6 +644,7 @@ class _Stop {
     required this.y,
     required this.radius,
     required this.number,
+    required this.dot,
     required this.words,
     required this.now,
     required this.done,
@@ -614,6 +662,10 @@ class _Stop {
 
   /// Its number in the path; null on what goes deeper, after the last.
   final int? number;
+
+  /// Whether it is a dot on the top of a longer road, its name kept for the
+  /// whole of it.
+  final bool dot;
   final String words;
   final bool now;
   final bool done;
@@ -659,7 +711,8 @@ class _StopView extends StatelessWidget {
               child: _disc(r),
             ),
           ),
-          Positioned(
+          if (!stop.dot || stop.now)
+            Positioned(
             left: stop.left ? null : stop.edge,
             right: stop.left ? stop.width - stop.edge : null,
             top: stop.y,
@@ -683,6 +736,32 @@ class _StopView extends StatelessWidget {
 
   Widget _disc(double r) {
     const Color night = Color(0xFF10100C);
+    if (stop.dot) {
+      return Container(
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: stop.done
+              ? look.colour
+              : stop.now
+              ? Colors.white
+              : night,
+          shape: BoxShape.circle,
+          border: stop.now ? Border.all(color: night, width: r * 0.17) : null,
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x59000000),
+              blurRadius: 7,
+              offset: Offset(0, 2),
+            ),
+          ],
+        ),
+        child: stop.now && !stop.done
+            ? Icon(Icons.play_arrow_rounded, size: r * 1.15, color: night)
+            : stop.done && r > 7
+            ? Icon(Icons.check_rounded, size: r * 1.3, color: look.ink)
+            : null,
+      );
+    }
     final (Color ground, Color ink) = stop.done
         ? (look.colour, look.ink)
         : stop.now
@@ -728,6 +807,25 @@ class _StopView extends StatelessWidget {
   }
 }
 
+/// The way to the whole of a path, over its picture.
+class _Widen extends StatelessWidget {
+  const _Widen();
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.square(
+    dimension: 48,
+    child: LiquidGlass(
+      circle: true,
+      tint: Color(0xFF101013),
+      strength: 2,
+      solid: BoxDecoration(color: Color(0xB3000000), shape: BoxShape.circle),
+      child: Center(
+        child: Icon(Icons.open_in_full_rounded, size: 21, color: Colors.white),
+      ),
+    ),
+  );
+}
+
 /// What the next step asks, short: where the reader is in it once begun, or
 /// how long it takes and whether it is free.
 String nextLine(
@@ -769,8 +867,8 @@ const Color kRoadInk = Color(0xFF10100C);
 
 /// The next step, at the foot of the picture: what it asks, its name, and
 /// the way on.
-class _Onward extends StatelessWidget {
-  const _Onward({required this.line, required this.title});
+class PathOnward extends StatelessWidget {
+  const PathOnward({super.key, required this.line, required this.title});
 
   final String line;
 

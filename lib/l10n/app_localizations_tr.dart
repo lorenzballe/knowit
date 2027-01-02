@@ -10935,4 +10935,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get startReadyDaily => '5 cards, 2 minutes';
+
+  @override
+  String get pathWhole => 'Yolun tamamı';
+
+  @override
+  String get pathWhereYouAre => 'Bulunduğun yere dön';
+
+  @override
+  String get pathNextTopic => 'Sonraki konu';
+
+  @override
+  String pathTopicOf(int n, int total) {
+    return 'Konu $n/$total';
+  }
+
+  @override
+  String get lessonDraft => 'Bu ders hâlâ yazılıyor.';
 }
