@@ -10,14 +10,18 @@
 // DPR     pixels a point (3)
 // OFF     switches the server turns off, by name, separated by commas
 // SET     numbers the server sets, name:value, separated by commas
+// WALK    a film of the whole start, a finger going through it from the
+//         welcome to the gift, as a new reader does: the file it is written
+//         to (.mp4; ONLY=walk makes nothing else). It needs ffmpeg.
 //
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:async';
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart' show debugDisableShadows;
+import 'package:flutter/rendering.dart' show OffsetLayer, debugDisableShadows;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
@@ -143,6 +147,7 @@ class _Shot {
     this.at,
     this.lay,
     this.film = 0,
+    this.walk = false,
     this.hold = false,
     this.tap,
   });
@@ -173,6 +178,233 @@ class _Shot {
   /// How many frames of it to keep, a twentieth of a second apart, as the
   /// phone goes by itself: FILM=1 makes them, for a video.
   final int film;
+
+  /// The whole start, walked by a finger and filmed: WALK says where to.
+  final bool walk;
+}
+
+/// Where the finger is in the film, and how much of it is there.
+final ValueNotifier<(Offset, double)> _finger = ValueNotifier((Offset.zero, 0));
+
+class _Finger extends StatelessWidget {
+  const _Finger();
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: ValueListenableBuilder(
+      valueListenable: _finger,
+      builder: (context, now, _) => CustomPaint(
+        size: Size.infinite,
+        painter: _FingerPainter(now.$1, now.$2),
+      ),
+    ),
+  );
+}
+
+class _FingerPainter extends CustomPainter {
+  const _FingerPainter(this.at, this.there);
+
+  final Offset at;
+  final double there;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (there <= 0) return;
+    final double r = 21 + 9 * (1 - there);
+    canvas
+      ..drawCircle(
+        at,
+        r,
+        Paint()..color = Colors.white.withValues(alpha: 0.34 * there),
+      )
+      ..drawCircle(
+        at,
+        r,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.5
+          ..color = Colors.black.withValues(alpha: 0.3 * there),
+      );
+  }
+
+  @override
+  bool shouldRepaint(_FingerPainter old) => old.at != at || old.there != there;
+}
+
+/// A finger going through the whole start. Every frame goes straight to
+/// ffmpeg: nothing is kept but the film.
+class _Walk {
+  _Walk(this.tester, this.decode, this.flow);
+
+  final WidgetTester tester;
+  final Future<void> Function() decode;
+  final StartFlowState flow;
+
+  static const int _fps = 30;
+  late final Process _to;
+  int _taken = 0;
+
+  Future<void> begin(String out) async {
+    final Size s = tester.view.physicalSize;
+    _to = (await tester.runAsync(
+      () => Process.start('ffmpeg', [
+        ...['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgba'],
+        ...['-s', '${s.width.round()}x${s.height.round()}', '-r', '$_fps'],
+        ...['-i', '-', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast'],
+        ...['-pix_fmt', 'yuv420p', '-movflags', '+faststart', out],
+      ]),
+    ))!;
+    unawaited(_to.stdout.drain<void>());
+    unawaited(_to.stderr.forEach((e) => debugPrint(String.fromCharCodes(e))));
+  }
+
+  Future<void> end() async {
+    await tester.runAsync(() async {
+      await _to.stdin.close();
+      debugPrint('WALK $_taken frames, ffmpeg said ${await _to.exitCode}');
+    });
+  }
+
+  /// The phone left alone for [frames].
+  Future<void> wait(int frames) async {
+    for (int i = 0; i < frames; i++) {
+      if (_taken % 15 == 0) await decode();
+      await tester.pump(const Duration(microseconds: 1000000 ~/ _fps));
+      final RenderObject all = tester.binding.renderViews.first;
+      await tester.runAsync(() async {
+        final ui.Image image = await (all.debugLayer! as OffsetLayer).toImage(
+          all.paintBounds,
+        );
+        final ByteData? raw = await image.toByteData();
+        image.dispose();
+        _to.stdin.add(raw!.buffer.asUint8List());
+        await _to.stdin.flush();
+      });
+      _taken++;
+    }
+  }
+
+  Offset _on(String key, double x, double y) {
+    final Rect box = tester.getRect(find.byKey(ValueKey(key)));
+    return Offset(box.left + box.width * x, box.top + box.height * y);
+  }
+
+  Future<void> _comes(Offset at) async {
+    for (int i = 1; i <= 4; i++) {
+      _finger.value = (at, i / 4);
+      await wait(1);
+    }
+  }
+
+  Future<void> _goes(Offset at) async {
+    for (int i = 5; i >= 0; i--) {
+      _finger.value = (at, i / 6);
+      await wait(1);
+    }
+  }
+
+  Future<void> tap(
+    String key, {
+    double x = 0.5,
+    double y = 0.5,
+    int held = 3,
+    int then = 0,
+  }) async {
+    final Offset at = _on(key, x, y);
+    await _comes(at);
+    final TestGesture finger = await tester.startGesture(at);
+    await wait(held);
+    await finger.up();
+    await _goes(at);
+    await wait(then);
+  }
+
+  Future<void> drag(Offset from, Offset to, {int over = 11}) async {
+    await _comes(from);
+    final TestGesture finger = await tester.startGesture(from);
+    Offset at = from;
+    for (int i = 1; i <= over; i++) {
+      at = Offset.lerp(from, to, Curves.easeInOut.transform(i / over))!;
+      _finger.value = (at, 1);
+      await finger.moveTo(at, timeStamp: Duration(milliseconds: 33 * i));
+      await wait(1);
+    }
+    await finger.up(timeStamp: Duration(milliseconds: 33 * over + 16));
+    await _goes(at);
+  }
+
+  Future<void> swipe() => drag(const Offset(312, 520), const Offset(96, 512));
+
+  /// On from a page, once it has been looked at.
+  Future<void> on({int looked = 34}) async {
+    await wait(looked);
+    await tap('start-go');
+  }
+
+  Future<void> whole() async {
+    // The welcome: the ring, the wall, the twenty subjects, and the rest.
+    await wait(178);
+    await swipe();
+    await wait(132);
+    for (final int looked in const [66, 62, 66]) {
+      await swipe();
+      await wait(looked);
+    }
+    await tap('intro-start');
+
+    await wait(44);
+    await tap('start-why-curiosity');
+    await on(looked: 46);
+
+    await wait(44);
+    for (final String k in ['history', 'space', 'psychology']) {
+      await tap('start-loves-$k', then: 6);
+    }
+    await on(looked: 22);
+
+    await wait(52);
+    await drag(
+      _on('start-level-history', 0.5, 0.42),
+      _on('start-level-history', 0.5, 0.06),
+    );
+    await wait(8);
+    await drag(
+      _on('start-level-space', 0.5, 0.42),
+      _on('start-level-space', 0.5, 0.76),
+    );
+    await on(looked: 30);
+
+    await wait(44);
+    for (final String k in ['decisions', 'people', 'focus']) {
+      await tap('start-skill-$k', then: 6);
+    }
+    await on(looked: 34);
+
+    await wait(44);
+    await tap('start-brake-time');
+    await on(looked: 66);
+
+    await wait(40);
+    await tap('start-when-evening');
+    await on(looked: 84);
+
+    await wait(44);
+    await tap('start-goal', x: 0.625, then: 34);
+    await tap('start-hold', held: 46);
+    await on(looked: 84);
+
+    // The first five are chosen by themselves.
+    for (int i = 0; i < 400 && flow.model.page == StartPage.making; i++) {
+      await wait(1);
+    }
+    await on(looked: 138);
+
+    await wait(84);
+    await tap('start-skip');
+    await wait(128);
+    await tap('start-skip');
+    await wait(120);
+  }
 }
 
 void _all(StartModel m) {
@@ -187,6 +419,8 @@ void _all(StartModel m) {
 }
 
 final List<_Shot> _shots = [
+  if (Platform.environment['WALK'] != null)
+    const _Shot('00-walk', null, wait: 0, walk: true),
   if (Platform.environment['FILM'] != null)
     const _Shot('00-film', null, film: 350),
   if (Platform.environment['FILM'] != null)
@@ -364,10 +598,13 @@ void main() {
           ),
         );
       }
-      await tester.runAsync(
-        () => app.setLoved(['history', 'space', 'psychology']),
-      );
-      await tester.runAsync(app.openFirstMorning);
+      // A walk begins as a phone does: nothing said yet.
+      if (!shot.walk) {
+        await tester.runAsync(
+          () => app.setLoved(['history', 'space', 'psychology']),
+        );
+        await tester.runAsync(app.openFirstMorning);
+      }
       for (int i = 0; i < shot.read; i++) {
         await tester.runAsync(() => app.advance());
       }
@@ -378,6 +615,12 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           theme: buildAstutoTheme(Brightness.dark),
           debugShowCheckedModeBanner: false,
+          builder: shot.walk
+              ? (context, child) => Stack(
+                  fit: StackFit.expand,
+                  children: [child!, const _Finger()],
+                )
+              : null,
           home: StartFlow(
             app: app,
             account: _Door(),
@@ -417,6 +660,12 @@ void main() {
         });
       }
 
+      if (shot.walk) {
+        final _Walk walk = _Walk(tester, decode, flow);
+        await walk.begin(_env['WALK']!);
+        await walk.whole();
+        await walk.end();
+      }
       TestGesture? held;
       for (int f = 0; f < shot.film; f++) {
         if (f % 40 == 0) await decode();
