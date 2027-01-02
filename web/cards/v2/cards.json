@@ -1,7 +1,7 @@
 {
  "format": 2,
- "version": 202701021047,
- "built": "2027-01-02T10:47:25Z",
+ "version": 202701021058,
+ "built": "2027-01-02T10:58:59Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -2067,54 +2067,6 @@
    "reference": "Michael Doran (ed.), Conversations with Cézanne, University of California Press, 2001",
    "written": "2026-09-27",
    "disabled": true
-  },
-  {
-   "id": "art-daguerre",
-   "topic": "art",
-   "genre": "art.photography",
-   "strand": "art.photography.first_photos",
-   "kind": "page",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "Paris, 1838. Louis Daguerre photographs a street full of people. Why does only one man show up?",
-   "answer": "He was the one who stood still. Daguerre's plate needed several minutes of light, so the carriages and walkers on the Boulevard du Temple moved on before they could leave a mark. One man had stopped to have his boots cleaned, and he stayed long enough to be recorded.",
-   "move": "A picture shows what stayed, not what was there.",
-   "simply": "Imagine painting a street very slowly. By the time you reach the running dog, it has gone. The man sitting on the bench is still there, so he is the only one who gets into your picture.",
-   "why": "Any record keeps what holds still for it. A survey catches people with time to answer, an archive keeps what somebody filed. When a street looks empty, ask how long the camera was open before deciding that nobody was there.",
-   "keywords": [
-    "daguerreotype",
-    "boulevard du temple",
-    "long exposure",
-    "paris"
-   ],
-   "era": "nineteenth",
-   "region": "europe",
-   "hook": "puzzle",
-   "mood": "wonder",
-   "numeracy": 0,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 2,
-    "touch": "drags",
-    "graded": false,
-    "label": "A street full of carriages and people in front of old houses. Hold it open.",
-    "page": "pages/art-daguerre.html?v=b76717a56531",
-    "bytes": 192912,
-    "thumbs": {
-     "front": "thumbs/art-daguerre-front.webp?v=de1b05ec236d",
-     "back": "thumbs/art-daguerre-back.webp?v=de1b05ec236d"
-    }
-   },
-   "source": "City of Paris, 2026",
-   "source_kind": "institution",
-   "reference": "https://www.paris.fr/pages/un-detail-imprevu-fait-revivre-un-cliche-historique-36437",
-   "quote": "Mais le temps de pose, long de plusieurs minutes, ne permet pas de capter l’agitation de la rue.",
-   "written": "2026-12-29",
-   "pick": 2
   },
   {
    "id": "art-darkroom-1",
@@ -225877,54 +225829,6 @@
    "reference": "https://www.nottingham.ac.uk/news/pressreleases/2016/october/there-are-at-least-two-trillion-galaxies-in-the-universe-ten-times-more-than-previously-thought.aspx (earlier counts of 100 to 200 billion; up to 2 trillion with those too faint to see)",
    "written": "2026-11-03",
    "disabled": true
-  },
-  {
-   "id": "space-krikalev",
-   "topic": "space",
-   "genre": "space.space_and_life_on_earth",
-   "strand": "space.space_and_life_on_earth.earth_from_above",
-   "kind": "page",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "In May 1991 Sergei Krikalev leaves the Soviet Union for a space station. Which country does he come back to?",
-   "answer": "Another one. Sergei Krikalev was up for 311 days and went round the Earth about 5,000 times. In December 1991, while he was there, the Soviet Union came to an end. In March 1992 his capsule landed in Kazakhstan, which was by then a country of its own.",
-   "move": "A country is an agreement. It can end while you are away.",
-   "simply": "You leave for a long summer camp. While you are away, your club splits up, and the clubhouse gets a new owner and a new name on the door. The house has not moved, but you come back to a different place.",
-   "why": "Borders, currencies and companies feel as solid as mountains, yet they last only as long as people keep to them. Seen from above there are no lines at all. What feels permanent today was usually agreed by someone, and can be agreed again.",
-   "keywords": [
-    "sergei krikalev",
-    "mir",
-    "soviet union",
-    "kazakhstan"
-   ],
-   "era": "twentieth",
-   "region": "asia",
-   "hook": "story",
-   "mood": "wonder",
-   "numeracy": 1,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 2,
-    "touch": "drags",
-    "graded": false,
-    "label": "A space station over a huge black Earth with the letters USSR standing on it. Drag the station.",
-    "page": "pages/space-krikalev.html?v=a77cfaffe0a2",
-    "bytes": 45095,
-    "thumbs": {
-     "front": "thumbs/space-krikalev-front.webp?v=604c4e307279",
-     "back": "thumbs/space-krikalev-back.webp?v=604c4e307279"
-    }
-   },
-   "source": "Spacefacts, Soyuz TM-12 and TM-13",
-   "source_kind": "reference_work",
-   "reference": "Spacefacts, mission reports of Soyuz TM-12 and Soyuz TM-13, http://www.spacefacts.de/mission/english/soyuz-tm13.htm",
-   "quote": "Launch from the Baikonur Cosmodrome and landing 64 km northeast of Arkalyk.",
-   "written": "2026-12-29",
-   "pick": 2
   },
   {
    "id": "space-lagrange-hilltops",
