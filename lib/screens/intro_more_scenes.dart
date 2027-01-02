@@ -1145,7 +1145,7 @@ class IntroTwentyChips extends StatelessWidget {
             // Never past the band's foot: under it are the title, the words
             // and the button, which stay clean.
             bottom: 0,
-            child: _CardRain(),
+            child: IntroCardRain(),
           ),
           Center(child: _grid(context)),
         ],
@@ -1348,14 +1348,14 @@ class _IntroFadeAwayState extends State<IntroFadeAway>
 
 /// Behind the twenty: cards in the subjects' colours, falling, always, at
 /// their own speeds and turns, dimmed well back so the names stay first.
-class _CardRain extends StatefulWidget {
-  const _CardRain();
+class IntroCardRain extends StatefulWidget {
+  const IntroCardRain({super.key});
 
   @override
-  State<_CardRain> createState() => _CardRainState();
+  State<IntroCardRain> createState() => _CardRainState();
 }
 
-class _CardRainState extends State<_CardRain>
+class _CardRainState extends State<IntroCardRain>
     with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,

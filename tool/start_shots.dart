@@ -10,6 +10,7 @@
 // DPR     pixels a point (3)
 //
 // ignore_for_file: invalid_use_of_visible_for_testing_member
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -138,6 +139,7 @@ class _Shot {
     this.wait = 30,
     this.read = 0,
     this.at,
+    this.lay,
     this.film = 0,
   });
 
@@ -153,9 +155,10 @@ class _Shot {
   /// The cards of today already read.
   final int read;
 
-  /// The welcome's picture: 0 the ring, 1 the ribbon, 2 the wall, and
-  /// between.
+  /// The welcome's page, and between; and, on the first, how far the ring has
+  /// become the wall.
   final double? at;
+  final double? lay;
 
   /// How many frames of it to keep, a twentieth of a second apart, as the
   /// phone goes by itself: FILM=1 makes them, for a video.
@@ -175,13 +178,18 @@ void _all(StartModel m) {
 
 final List<_Shot> _shots = [
   if (Platform.environment['FILM'] != null)
-    const _Shot('00-film', null, film: 224),
-  const _Shot('01-welcome-0-ring', null, wait: 24, at: 0),
-  const _Shot('01-welcome-1-half', null, wait: 24, at: 0.42),
-  const _Shot('01-welcome-2-ribbon', null, wait: 24, at: 1),
-  const _Shot('01-welcome-3-fly', null, wait: 24, at: 1.42),
-  const _Shot('01-welcome-4-turn', null, wait: 24, at: 1.8),
-  const _Shot('01-welcome-5-wall', null, wait: 24, at: 2),
+    const _Shot('00-film', null, film: 350),
+  const _Shot('01-welcome-0-ring', null, wait: 24, lay: 0),
+  const _Shot('01-welcome-1-open', null, wait: 24, lay: 0.42),
+  const _Shot('01-welcome-2-land', null, wait: 24, lay: 0.78),
+  const _Shot('01-welcome-3-wall', null, wait: 24, at: 0),
+  const _Shot('01-welcome-4-gather', null, wait: 24, at: 0.27),
+  const _Shot('01-welcome-5-ribbon', null, wait: 24, at: 0.5),
+  const _Shot('01-welcome-6-settle', null, wait: 24, at: 0.77),
+  const _Shot('01-welcome-7-names', null, wait: 24, at: 1),
+  const _Shot('01-welcome-8-sure', null, wait: 24, at: 2),
+  const _Shot('01-welcome-9-source', null, wait: 24, at: 3),
+  const _Shot('01-welcome-9-tomorrow', null, wait: 24, at: 4),
   const _Shot('02-back', null, wait: 46),
   _Shot('03-why', StartPage.why, say: (m) => m.sayWhy(LearnWhy.curiosity)),
   const _Shot('04-three', StartPage.three, say: _all),
@@ -362,7 +370,13 @@ void main() {
       }
 
       for (int f = 0; f < shot.film; f++) {
-        if (f == 0) await decode();
+        if (f % 40 == 0) await decode();
+        // The finger, page after page.
+        const Map<int, int> turns = {126: 1, 214: 2, 262: 3, 300: 4};
+        if (turns[f] case final int page) {
+          final StartWelcomeState w = tester.state(find.byType(StartWelcome));
+          unawaited(w.go(page));
+        }
         await tester.pump(const Duration(milliseconds: 50));
         await expectLater(
           find.byType(MaterialApp),
@@ -373,15 +387,26 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
         if (f == 2 || f == 12 || f == shot.wait - 3) await decode();
       }
-      if (shot.at case final double at) {
+      if (shot.lay != null || shot.at != null) {
         final StartWelcomeState w = tester.state(find.byType(StartWelcome));
         // By way of every moment before it, as the phone goes.
-        for (double k = 0; k < at; k += 0.05) {
+        for (double k = 0; k < (shot.lay ?? 1); k += 0.05) {
+          w.lay.value = k;
+          await tester.pump(const Duration(milliseconds: 60));
+        }
+        w.lay.value = shot.lay ?? 1;
+        for (double k = 0; k < (shot.at ?? 0); k += 0.05) {
           w.at.value = k;
           await tester.pump(const Duration(milliseconds: 60));
         }
-        w.at.value = at;
+        w.at.value = shot.at ?? 0;
         await tester.pump(const Duration(milliseconds: 16));
+        if (w.at.value >= 1) {
+          await decode();
+          for (int f = 0; f < 50; f++) {
+            await tester.pump(const Duration(milliseconds: 100));
+          }
+        }
       }
       // Said, or a page out of its room would pass for a page.
       final Object? wrong = tester.takeException();

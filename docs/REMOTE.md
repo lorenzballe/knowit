@@ -687,7 +687,8 @@ The knobs this build reads:
 | `start.reasons` | parts | `curiosity`, `work`, `impress`, `social` | those | the reasons to learn offered, in order | `kStartReasons` |
 | `start.cards.curiosity`, `start.cards.work`, `start.cards.impress`, `start.cards.social` | cards | three each | — | the three cards that come up with each reason | `kStartWhyCards` |
 | `start.wall` | cards | twenty | — | the welcome's twenty real cards, in the order of the wheel: the first is what Economics turns over to, the last what Life does. Each column of the wall keeps five of them, a quarter of the rainbow. The bank draws none for language, cinema and pop culture: a card of the next colour stands in | `kStartWall` |
-| `start.openMs` | number | 1500 | 0 to 8000 | how long each of the welcome's three pictures (the ring, the ribbon, the wall) is looked at before the next comes by itself, in milliseconds; 0, and only a swipe brings it | `kStartOpenMs` |
+| `start.openMs` | number | 600 | 0 to 8000 | how long the welcome's ring is looked at, once it has drawn itself, before it lets go and becomes the wall of cards, in milliseconds. No page of the welcome turns by itself: a finger turns them. Which pages come after the first, and in what order, is `intro.scenes` | `kStartOpenMs` |
+| `start.ribbonMs` | number | 700 | 0 to 8000 | how long the ribbon of the welcome's second page flows before it settles into the twenty subjects by name, in milliseconds | `kStartRibbonMs` |
 | `start.bookIds` | parts | forty-two | those | the books the book's page chooses from, by the BOOK's id, two a subject: those of the subjects loved come first | `kStartBookIds` |
 | `start.books` | number | 6 | 3 to 6 | how many covers stand there | `kStartBooks` |
 | `start.skills` | parts | twelve of lib/data/skills.dart | those | the skills offered, in order | `kStartSkills` |
