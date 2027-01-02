@@ -92,7 +92,8 @@ void main() {
           for (final FileSystemEntity f in Directory(
             'assets/welcome',
           ).listSync())
-            f.uri.pathSegments.last,
+            // The new start's wall is its own folder (lib/start/).
+            if (f is File) f.uri.pathSegments.last,
         },
         {for (final String id in kIntroCards) '$id.webp'},
       );
