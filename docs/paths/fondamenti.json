@@ -1,0 +1,4190 @@
+{
+ "_": "The foundations of each subject: one branch, in the order that makes most sense. Chapters, and the parts of each. have: 2 the cards exist, 1 in part, 0 to be written. Not in the app yet.",
+ "subjects": {
+  "economics": [
+   {
+    "id": "every-choice-costs",
+    "title": {
+     "en": "Every choice costs",
+     "it": "Scegliere è rinunciare"
+    },
+    "about": {
+     "it": "Scarsità, rinunce, incentivi"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "What scarce means",
+      "it": "Cosa vuol dire scarso"
+     },
+     {
+      "en": "The cost of what you give up",
+      "it": "Il costo di ciò che lasci"
+     },
+     {
+      "en": "Incentives move everyone",
+      "it": "Gli incentivi muovono tutti"
+     },
+     {
+      "en": "When incentives backfire",
+      "it": "Quando l’incentivo sbaglia"
+     }
+    ]
+   },
+   {
+    "id": "where-prices-come-from",
+    "title": {
+     "en": "Where prices come from",
+     "it": "Come nasce un prezzo"
+    },
+    "about": {
+     "it": "Domanda e offerta, trucchi dei prezzi"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "Who buys, who sells",
+      "it": "Chi compra e chi vende"
+     },
+     {
+      "en": "Why a price goes up",
+      "it": "Perché un prezzo sale"
+     },
+     {
+      "en": "Tricks of the shop",
+      "it": "I trucchi del negozio"
+     },
+     {
+      "en": "The first number wins",
+      "it": "Il primo numero vince"
+     }
+    ]
+   },
+   {
+    "id": "what-money-is",
+    "title": {
+     "en": "What money is",
+     "it": "Che cos’è il denaro"
+    },
+    "about": {
+     "it": "Banche, interessi, inflazione"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Why we trust a piece of paper",
+      "it": "Perché ci fidiamo di un foglio"
+     },
+     {
+      "en": "What a bank does",
+      "it": "Cosa fa una banca"
+     },
+     {
+      "en": "Interest, for you and against you",
+      "it": "Gli interessi, a favore e contro"
+     },
+     {
+      "en": "Inflation",
+      "it": "L’inflazione"
+     }
+    ]
+   },
+   {
+    "id": "work-and-business",
+    "title": {
+     "en": "Work and business",
+     "it": "Lavoro e imprese"
+    },
+    "about": {
+     "it": "Stipendi, profitti, concorrenza"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "What sets a salary",
+      "it": "Da cosa dipende uno stipendio"
+     },
+     {
+      "en": "Where a price goes",
+      "it": "Dove finisce un prezzo"
+     },
+     {
+      "en": "Competition and monopoly",
+      "it": "Concorrenza e monopolio"
+     },
+     {
+      "en": "Machines and jobs",
+      "it": "Macchine e lavoro"
+     }
+    ]
+   },
+   {
+    "id": "how-a-country-grows",
+    "title": {
+     "en": "How a country grows",
+     "it": "Come cresce un Paese"
+    },
+    "about": {
+     "it": "PIL, tasse, disuguaglianza"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "What GDP measures",
+      "it": "Cosa misura il PIL"
+     },
+     {
+      "en": "Why some countries are rich",
+      "it": "Perché alcuni Paesi sono ricchi"
+     },
+     {
+      "en": "What taxes are for",
+      "it": "A cosa servono le tasse"
+     },
+     {
+      "en": "Who has what",
+      "it": "Chi ha quanto"
+     }
+    ]
+   },
+   {
+    "id": "markets-bubbles-and-crashes",
+    "title": {
+     "en": "Markets, bubbles and crashes",
+     "it": "Mercati, bolle e crisi"
+    },
+    "about": {
+     "it": "Commercio, borsa, crolli"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Why countries trade",
+      "it": "Perché i Paesi commerciano"
+     },
+     {
+      "en": "What a share is",
+      "it": "Cos’è un’azione"
+     },
+     {
+      "en": "How a bubble grows",
+      "it": "Come si gonfia una bolla"
+     },
+     {
+      "en": "How a crisis arrives",
+      "it": "Come arriva una crisi"
+     }
+    ]
+   }
+  ],
+  "maths": [
+   {
+    "id": "a-feel-for-numbers",
+    "title": {
+     "en": "A feel for numbers",
+     "it": "Il senso dei numeri"
+    },
+    "about": {
+     "it": "Ordini di grandezza, stime"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "A million and a billion",
+      "it": "Un milione e un miliardo"
+     },
+     {
+      "en": "Good guesses",
+      "it": "Stimare a occhio"
+     },
+     {
+      "en": "Counting with ten digits",
+      "it": "Contare con dieci cifre"
+     },
+     {
+      "en": "Zero",
+      "it": "Lo zero"
+     }
+    ]
+   },
+   {
+    "id": "parts-and-proportions",
+    "title": {
+     "en": "Parts and proportions",
+     "it": "Parti e proporzioni"
+    },
+    "about": {
+     "it": "Frazioni, percentuali"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "Fractions",
+      "it": "Le frazioni"
+     },
+     {
+      "en": "Percentages",
+      "it": "Le percentuali"
+     },
+     {
+      "en": "Percentages that mislead",
+      "it": "Percentuali che ingannano"
+     },
+     {
+      "en": "Ratios",
+      "it": "Le proporzioni"
+     }
+    ]
+   },
+   {
+    "id": "find-whats-missing",
+    "title": {
+     "en": "Find what’s missing",
+     "it": "Trovare ciò che manca"
+    },
+    "about": {
+     "it": "Incognite, formule"
+    },
+    "have": 0,
+    "parts": [
+     {
+      "en": "A letter for a number",
+      "it": "Una lettera al posto del numero"
+     },
+     {
+      "en": "An equation is a scale",
+      "it": "L’equazione è una bilancia"
+     },
+     {
+      "en": "Reading a formula",
+      "it": "Leggere una formula"
+     }
+    ]
+   },
+   {
+    "id": "shapes-and-space",
+    "title": {
+     "en": "Shapes and space",
+     "it": "Forme e spazio"
+    },
+    "about": {
+     "it": "Angoli, aree, volumi"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "Angles and triangles",
+      "it": "Angoli e triangoli"
+     },
+     {
+      "en": "Pythagoras",
+      "it": "Pitagora"
+     },
+     {
+      "en": "The circle and pi",
+      "it": "Il cerchio e pi greco"
+     },
+     {
+      "en": "Areas and volumes",
+      "it": "Aree e volumi"
+     }
+    ]
+   },
+   {
+    "id": "how-things-grow",
+    "title": {
+     "en": "How things grow",
+     "it": "Come crescono le cose"
+    },
+    "about": {
+     "it": "Lineare, esponenziale"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Growing in equal steps",
+      "it": "Crescere a passi uguali"
+     },
+     {
+      "en": "Doubling",
+      "it": "Raddoppiare"
+     },
+     {
+      "en": "Compound interest",
+      "it": "L’interesse composto"
+     },
+     {
+      "en": "Reading a curve",
+      "it": "Leggere una curva"
+     }
+    ]
+   },
+   {
+    "id": "chance-and-data",
+    "title": {
+     "en": "Chance and data",
+     "it": "Caso e dati"
+    },
+    "about": {
+     "it": "Probabilità, medie, grafici"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "How likely is it",
+      "it": "Quanto è probabile"
+     },
+     {
+      "en": "Averages that hide",
+      "it": "Medie che nascondono"
+     },
+     {
+      "en": "Charts that mislead",
+      "it": "Grafici che ingannano"
+     },
+     {
+      "en": "Samples and polls",
+      "it": "Campioni e sondaggi"
+     }
+    ]
+   },
+   {
+    "id": "how-to-prove-it",
+    "title": {
+     "en": "How to prove it",
+     "it": "Come si dimostra"
+    },
+    "about": {
+     "it": "Perché in matematica è certo"
+    },
+    "have": 0,
+    "parts": [
+     {
+      "en": "An example isn’t enough",
+      "it": "Un esempio non basta"
+     },
+     {
+      "en": "Your first proof",
+      "it": "La prima dimostrazione"
+     },
+     {
+      "en": "Prime numbers",
+      "it": "I numeri primi"
+     },
+     {
+      "en": "Different infinities",
+      "it": "Infiniti diversi"
+     }
+    ]
+   }
+  ],
+  "science": [
+   {
+    "id": "how-we-know",
+    "title": {
+     "en": "How we know",
+     "it": "Come sappiamo una cosa"
+    },
+    "about": {
+     "it": "Ipotesi, prove, errore"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "A hypothesis can be wrong",
+      "it": "Un’ipotesi si può smentire"
+     },
+     {
+      "en": "The experiment",
+      "it": "L’esperimento"
+     },
+     {
+      "en": "Measuring and error",
+      "it": "Misurare e sbagliare"
+     },
+     {
+      "en": "When science changes its mind",
+      "it": "Quando la scienza cambia idea"
+     }
+    ]
+   },
+   {
+    "id": "what-its-all-made-of",
+    "title": {
+     "en": "What it’s all made of",
+     "it": "Di cosa è fatto tutto"
+    },
+    "about": {
+     "it": "Atomi, elementi, materiali"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "Atoms",
+      "it": "Gli atomi"
+     },
+     {
+      "en": "The periodic table",
+      "it": "La tavola periodica"
+     },
+     {
+      "en": "How they bond",
+      "it": "Come si legano"
+     },
+     {
+      "en": "Solid, liquid, gas",
+      "it": "Solido, liquido, gas"
+     }
+    ]
+   },
+   {
+    "id": "forces-and-motion",
+    "title": {
+     "en": "Forces and motion",
+     "it": "Forze e movimento"
+    },
+    "about": {
+     "it": "Gravità, attrito, inerzia"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "Why things stop",
+      "it": "Perché le cose si fermano"
+     },
+     {
+      "en": "Push and weight",
+      "it": "Spinta e peso"
+     },
+     {
+      "en": "Gravity",
+      "it": "La gravità"
+     },
+     {
+      "en": "Floating and flying",
+      "it": "Galleggiare e volare"
+     }
+    ]
+   },
+   {
+    "id": "energy-and-heat",
+    "title": {
+     "en": "Energy and heat",
+     "it": "Energia e calore"
+    },
+    "about": {
+     "it": "Come si trasforma, perché si disperde"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "Energy doesn’t vanish",
+      "it": "L’energia non sparisce"
+     },
+     {
+      "en": "What heat is",
+      "it": "Cos’è il calore"
+     },
+     {
+      "en": "Cold to the touch",
+      "it": "Cose fredde al tatto"
+     },
+     {
+      "en": "Why no machine is perfect",
+      "it": "Perché nessuna macchina è perfetta"
+     }
+    ]
+   },
+   {
+    "id": "light-waves-electricity",
+    "title": {
+     "en": "Light, waves, electricity",
+     "it": "Luce, onde, elettricità"
+    },
+    "about": {
+     "it": "Colori, suono, corrente"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "What a wave is",
+      "it": "Cos’è un’onda"
+     },
+     {
+      "en": "Colours",
+      "it": "I colori"
+     },
+     {
+      "en": "Electricity and magnets",
+      "it": "Elettricità e magneti"
+     },
+     {
+      "en": "Light you can’t see",
+      "it": "La luce che non vedi"
+     }
+    ]
+   },
+   {
+    "id": "when-matter-changes",
+    "title": {
+     "en": "When matter changes",
+     "it": "Quando la materia cambia"
+    },
+    "about": {
+     "it": "Reazioni, acidi, fuoco"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "What a reaction is",
+      "it": "Cos’è una reazione"
+     },
+     {
+      "en": "Fire",
+      "it": "Il fuoco"
+     },
+     {
+      "en": "Acids and bases",
+      "it": "Acidi e basi"
+     },
+     {
+      "en": "Chemistry at home",
+      "it": "La chimica in casa"
+     }
+    ]
+   },
+   {
+    "id": "good-science-bad-science",
+    "title": {
+     "en": "Good science, bad science",
+     "it": "Scienza buona e cattiva"
+    },
+    "about": {
+     "it": "Leggere uno studio"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "How a study works",
+      "it": "Come è fatto uno studio"
+     },
+     {
+      "en": "Cause or coincidence",
+      "it": "Causa o coincidenza"
+     },
+     {
+      "en": "Small numbers, big headlines",
+      "it": "Numeri piccoli, titoli grandi"
+     },
+     {
+      "en": "Spotting fake science",
+      "it": "Riconoscere la falsa scienza"
+     }
+    ]
+   }
+  ],
+  "space": [
+   {
+    "id": "earth-moon-and-sun",
+    "title": {
+     "en": "Earth, Moon and Sun",
+     "it": "Terra, Luna e Sole"
+    },
+    "about": {
+     "it": "Giorno, stagioni, maree"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "Day and night",
+      "it": "Giorno e notte"
+     },
+     {
+      "en": "The seasons",
+      "it": "Le stagioni"
+     },
+     {
+      "en": "The faces of the Moon",
+      "it": "Le facce della Luna"
+     },
+     {
+      "en": "Tides and eclipses",
+      "it": "Maree ed eclissi"
+     }
+    ]
+   },
+   {
+    "id": "gravity-and-orbits",
+    "title": {
+     "en": "Gravity and orbits",
+     "it": "Gravità e orbite"
+    },
+    "about": {
+     "it": "Perché niente cade e tutto cade"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "Falling without landing",
+      "it": "Cadere senza arrivare"
+     },
+     {
+      "en": "Why planets go round",
+      "it": "Perché i pianeti girano"
+     },
+     {
+      "en": "Weight and mass",
+      "it": "Peso e massa"
+     },
+     {
+      "en": "Satellites",
+      "it": "Satelliti"
+     }
+    ]
+   },
+   {
+    "id": "our-neighbours",
+    "title": {
+     "en": "Our neighbours",
+     "it": "I nostri vicini"
+    },
+    "about": {
+     "it": "Il sistema solare"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "The rocky planets",
+      "it": "I pianeti di roccia"
+     },
+     {
+      "en": "The giants",
+      "it": "I giganti"
+     },
+     {
+      "en": "Moons, comets, asteroids",
+      "it": "Lune, comete, asteroidi"
+     },
+     {
+      "en": "How big the emptiness is",
+      "it": "Quanto è grande il vuoto"
+     }
+    ]
+   },
+   {
+    "id": "the-light-of-stars",
+    "title": {
+     "en": "The light of stars",
+     "it": "La luce delle stelle"
+    },
+    "about": {
+     "it": "Come nascono, come muoiono"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Looking into the past",
+      "it": "Guardare nel passato"
+     },
+     {
+      "en": "What a colour tells",
+      "it": "Cosa dice un colore"
+     },
+     {
+      "en": "How a star is born",
+      "it": "Come nasce una stella"
+     },
+     {
+      "en": "How it dies",
+      "it": "Come muore"
+     }
+    ]
+   },
+   {
+    "id": "galaxies-and-black-holes",
+    "title": {
+     "en": "Galaxies and black holes",
+     "it": "Galassie e buchi neri"
+    },
+    "about": {
+     "it": "Quanto è grande tutto"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "The Milky Way",
+      "it": "La Via Lattea"
+     },
+     {
+      "en": "Other galaxies",
+      "it": "Altre galassie"
+     },
+     {
+      "en": "What a black hole is",
+      "it": "Cos’è un buco nero"
+     },
+     {
+      "en": "The matter we can’t see",
+      "it": "La materia che non si vede"
+     }
+    ]
+   },
+   {
+    "id": "how-it-began",
+    "title": {
+     "en": "How it began",
+     "it": "Come è cominciato"
+    },
+    "about": {
+     "it": "Big bang, universo che si allarga"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Everything is moving away",
+      "it": "Tutto si allontana"
+     },
+     {
+      "en": "The Big Bang",
+      "it": "Il Big Bang"
+     },
+     {
+      "en": "The first light",
+      "it": "La prima luce"
+     },
+     {
+      "en": "How it might end",
+      "it": "Come potrebbe finire"
+     }
+    ]
+   },
+   {
+    "id": "are-we-alone",
+    "title": {
+     "en": "Are we alone?",
+     "it": "Siamo soli?"
+    },
+    "about": {
+     "it": "Razzi, Marte, vita altrove"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Leaving the Earth",
+      "it": "Lasciare la Terra"
+     },
+     {
+      "en": "Mars",
+      "it": "Marte"
+     },
+     {
+      "en": "Worlds around other stars",
+      "it": "Mondi intorno ad altre stelle"
+     },
+     {
+      "en": "The great silence",
+      "it": "Il grande silenzio"
+     }
+    ]
+   }
+  ],
+  "psychology": [
+   {
+    "id": "your-brain-makes-it-up",
+    "title": {
+     "en": "Your brain makes it up",
+     "it": "Il cervello inventa"
+    },
+    "about": {
+     "it": "Percezione, illusioni"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "Seeing is guessing",
+      "it": "Vedere è indovinare"
+     },
+     {
+      "en": "Illusions",
+      "it": "Le illusioni"
+     },
+     {
+      "en": "What you don’t notice",
+      "it": "Cosa non noti"
+     },
+     {
+      "en": "Everyone’s own world",
+      "it": "Il mondo di ognuno"
+     }
+    ]
+   },
+   {
+    "id": "attention-and-memory",
+    "title": {
+     "en": "Attention and memory",
+     "it": "Attenzione e memoria"
+    },
+    "about": {
+     "it": "Cosa entra, cosa resta"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "One attention only",
+      "it": "Un’attenzione sola"
+     },
+     {
+      "en": "How a memory forms",
+      "it": "Come nasce un ricordo"
+     },
+     {
+      "en": "Why you forget",
+      "it": "Perché dimentichi"
+     },
+     {
+      "en": "Memories change",
+      "it": "I ricordi cambiano"
+     }
+    ]
+   },
+   {
+    "id": "what-emotions-are-for",
+    "title": {
+     "en": "What emotions are for",
+     "it": "A cosa servono le emozioni"
+    },
+    "about": {
+     "it": "Paura, rabbia, pianto"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Fear",
+      "it": "La paura"
+     },
+     {
+      "en": "Anger",
+      "it": "La rabbia"
+     },
+     {
+      "en": "Sadness and tears",
+      "it": "La tristezza e il pianto"
+     },
+     {
+      "en": "Naming what you feel",
+      "it": "Dare un nome a ciò che senti"
+     }
+    ]
+   },
+   {
+    "id": "habits-and-motivation",
+    "title": {
+     "en": "Habits and motivation",
+     "it": "Abitudini e motivazione"
+    },
+    "about": {
+     "it": "Perché facciamo ciò che facciamo"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "How a habit forms",
+      "it": "Come si forma un’abitudine"
+     },
+     {
+      "en": "Changing one",
+      "it": "Cambiarne una"
+     },
+     {
+      "en": "Rewards and wanting to",
+      "it": "Premi e voglia di fare"
+     },
+     {
+      "en": "Why you put things off",
+      "it": "Perché rimandi"
+     }
+    ]
+   },
+   {
+    "id": "how-thinking-goes-wrong",
+    "title": {
+     "en": "How thinking goes wrong",
+     "it": "Gli errori del pensiero"
+    },
+    "about": {
+     "it": "Scorciatoie e pregiudizi"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Thinking fast, thinking slow",
+      "it": "Pensare veloce, pensare piano"
+     },
+     {
+      "en": "Seeing only what fits",
+      "it": "Vedere solo conferme"
+     },
+     {
+      "en": "Losses weigh more",
+      "it": "Perdere pesa di più"
+     },
+     {
+      "en": "Sure and wrong",
+      "it": "Sicuri e sbagliati"
+     }
+    ]
+   },
+   {
+    "id": "us-and-other-people",
+    "title": {
+     "en": "Us and other people",
+     "it": "Noi e gli altri"
+    },
+    "about": {
+     "it": "Gruppo, fiducia, persuasione"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "First impressions",
+      "it": "La prima impressione"
+     },
+     {
+      "en": "The pull of the group",
+      "it": "La forza del gruppo"
+     },
+     {
+      "en": "How we get persuaded",
+      "it": "Come ci convincono"
+     },
+     {
+      "en": "Why we help, or don’t",
+      "it": "Perché aiutiamo, o no"
+     }
+    ]
+   },
+   {
+    "id": "living-well",
+    "title": {
+     "en": "Living well",
+     "it": "Stare bene"
+    },
+    "about": {
+     "it": "Sonno, stress, felicità"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Sleep",
+      "it": "Il sonno"
+     },
+     {
+      "en": "Stress",
+      "it": "Lo stress"
+     },
+     {
+      "en": "What makes us happy",
+      "it": "Cosa rende felici"
+     },
+     {
+      "en": "When to ask for help",
+      "it": "Quando chiedere aiuto"
+     }
+    ]
+   }
+  ],
+  "technology": [
+   {
+    "id": "why-inventions-win",
+    "title": {
+     "en": "Why inventions win",
+     "it": "Perché un’invenzione vince"
+    },
+    "about": {
+     "it": "Bisogni, costi, caso"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "A need isn’t enough",
+      "it": "Il bisogno non basta"
+     },
+     {
+      "en": "Price decides",
+      "it": "Il prezzo decide"
+     },
+     {
+      "en": "Inventing together",
+      "it": "Inventare in tanti"
+     },
+     {
+      "en": "Standards",
+      "it": "Gli standard"
+     }
+    ]
+   },
+   {
+    "id": "power-and-electricity",
+    "title": {
+     "en": "Power and electricity",
+     "it": "Energia ed elettricità"
+    },
+    "about": {
+     "it": "Corrente, batterie, motori"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "What a current is",
+      "it": "Cos’è la corrente"
+     },
+     {
+      "en": "From plant to socket",
+      "it": "Dalla centrale alla presa"
+     },
+     {
+      "en": "Batteries",
+      "it": "Le batterie"
+     },
+     {
+      "en": "Motors",
+      "it": "I motori"
+     }
+    ]
+   },
+   {
+    "id": "zeros-and-ones",
+    "title": {
+     "en": "Zeros and ones",
+     "it": "Zeri e uno"
+    },
+    "about": {
+     "it": "Cosa fa davvero un computer"
+    },
+    "have": 0,
+    "parts": [
+     {
+      "en": "Counting with two digits",
+      "it": "Contare con due cifre"
+     },
+     {
+      "en": "Inside a chip",
+      "it": "Dentro un chip"
+     },
+     {
+      "en": "Memory",
+      "it": "La memoria"
+     },
+     {
+      "en": "How a picture is made",
+      "it": "Come nasce un’immagine"
+     }
+    ]
+   },
+   {
+    "id": "programs-and-algorithms",
+    "title": {
+     "en": "Programs and algorithms",
+     "it": "Programmi e algoritmi"
+    },
+    "about": {
+     "it": "Dare istruzioni a una macchina"
+    },
+    "have": 0,
+    "parts": [
+     {
+      "en": "What a program is",
+      "it": "Cos’è un programma"
+     },
+     {
+      "en": "What an algorithm is",
+      "it": "Cos’è un algoritmo"
+     },
+     {
+      "en": "Sorting",
+      "it": "Mettere in ordine"
+     },
+     {
+      "en": "Why there are bugs",
+      "it": "Perché ci sono i bug"
+     }
+    ]
+   },
+   {
+    "id": "how-the-internet-works",
+    "title": {
+     "en": "How the internet works",
+     "it": "Come funziona internet"
+    },
+    "about": {
+     "it": "Reti, siti, ricerca"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "A message in pieces",
+      "it": "Un messaggio a pezzi"
+     },
+     {
+      "en": "Cables under the sea",
+      "it": "I cavi sotto il mare"
+     },
+     {
+      "en": "What happens when you open a site",
+      "it": "Cosa succede quando apri un sito"
+     },
+     {
+      "en": "How search finds",
+      "it": "Come trova la ricerca"
+     }
+    ]
+   },
+   {
+    "id": "how-ai-learns",
+    "title": {
+     "en": "How AI learns",
+     "it": "Come impara un’IA"
+    },
+    "about": {
+     "it": "Cosa sa, cosa sbaglia"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Learning from examples",
+      "it": "Imparare dagli esempi"
+     },
+     {
+      "en": "How AI writes",
+      "it": "Come scrive un’IA"
+     },
+     {
+      "en": "Why it gets things wrong",
+      "it": "Perché sbaglia"
+     },
+     {
+      "en": "Using it well",
+      "it": "Usarla bene"
+     }
+    ]
+   },
+   {
+    "id": "data-and-safety",
+    "title": {
+     "en": "Data and safety",
+     "it": "Dati e sicurezza"
+    },
+    "about": {
+     "it": "Password, privacy, scelte"
+    },
+    "have": 0,
+    "parts": [
+     {
+      "en": "Passwords",
+      "it": "Le password"
+     },
+     {
+      "en": "Scams",
+      "it": "Le truffe"
+     },
+     {
+      "en": "What they know about you",
+      "it": "Cosa sanno di te"
+     },
+     {
+      "en": "Encrypted messages",
+      "it": "I messaggi cifrati"
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "id": "traces-of-the-past",
+    "title": {
+     "en": "Traces of the past",
+     "it": "Le tracce del passato"
+    },
+    "about": {
+     "it": "Fonti, prove, versioni"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "What a source is",
+      "it": "Cos’è una fonte"
+     },
+     {
+      "en": "Who is telling",
+      "it": "Chi racconta"
+     },
+     {
+      "en": "Objects speak",
+      "it": "Gli oggetti parlano"
+     },
+     {
+      "en": "When history is corrected",
+      "it": "Quando la storia si corregge"
+     }
+    ]
+   },
+   {
+    "id": "the-first-cities",
+    "title": {
+     "en": "The first cities",
+     "it": "Le prime città"
+    },
+    "about": {
+     "it": "Campi, scrittura, leggi"
+    },
+    "have": 0,
+    "parts": [
+     {
+      "en": "Why we began to farm",
+      "it": "Perché abbiamo cominciato a coltivare"
+     },
+     {
+      "en": "Living in a city",
+      "it": "Vivere in città"
+     },
+     {
+      "en": "Writing",
+      "it": "La scrittura"
+     },
+     {
+      "en": "The first laws",
+      "it": "Le prime leggi"
+     }
+    ]
+   },
+   {
+    "id": "ancient-empires",
+    "title": {
+     "en": "Ancient empires",
+     "it": "Gli imperi antichi"
+    },
+    "about": {
+     "it": "Grecia, Roma, Persia, Cina"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "Persia and Greece",
+      "it": "Persia e Grecia"
+     },
+     {
+      "en": "Rome",
+      "it": "Roma"
+     },
+     {
+      "en": "China united",
+      "it": "La Cina unita"
+     },
+     {
+      "en": "Why an empire falls",
+      "it": "Perché un impero cade"
+     }
+    ]
+   },
+   {
+    "id": "the-world-connects",
+    "title": {
+     "en": "The world connects",
+     "it": "Il mondo si collega"
+    },
+    "about": {
+     "it": "Medioevo, commerci, viaggi"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "After Rome",
+      "it": "Dopo Roma"
+     },
+     {
+      "en": "The silk roads",
+      "it": "Le vie della seta"
+     },
+     {
+      "en": "The Islamic world",
+      "it": "Il mondo islamico"
+     },
+     {
+      "en": "The plague",
+      "it": "La peste"
+     }
+    ]
+   },
+   {
+    "id": "print-and-discovery",
+    "title": {
+     "en": "Print and discovery",
+     "it": "Stampa e scoperte"
+    },
+    "about": {
+     "it": "Come nasce il mondo moderno"
+    },
+    "have": 0,
+    "parts": [
+     {
+      "en": "The printing press",
+      "it": "La stampa"
+     },
+     {
+      "en": "Oceans and conquest",
+      "it": "Oceani e conquiste"
+     },
+     {
+      "en": "The slave trade",
+      "it": "La tratta degli schiavi"
+     },
+     {
+      "en": "The scientific revolution",
+      "it": "La rivoluzione scientifica"
+     }
+    ]
+   },
+   {
+    "id": "revolutions-and-machines",
+    "title": {
+     "en": "Revolutions and machines",
+     "it": "Rivoluzioni e macchine"
+    },
+    "about": {
+     "it": "Diritti, fabbriche, colonie"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "America and France",
+      "it": "America e Francia"
+     },
+     {
+      "en": "The factory",
+      "it": "La fabbrica"
+     },
+     {
+      "en": "Colonial empires",
+      "it": "Gli imperi coloniali"
+     },
+     {
+      "en": "Rights that were won",
+      "it": "Diritti conquistati"
+     }
+    ]
+   },
+   {
+    "id": "the-1900s-up-to-us",
+    "title": {
+     "en": "The 1900s, up to us",
+     "it": "Il Novecento, fino a noi"
+    },
+    "about": {
+     "it": "Guerre, confini, oggi"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "The Great War",
+      "it": "La Grande Guerra"
+     },
+     {
+      "en": "The Second World War",
+      "it": "La Seconda guerra mondiale"
+     },
+     {
+      "en": "The Cold War",
+      "it": "La guerra fredda"
+     },
+     {
+      "en": "The end of the colonies",
+      "it": "La fine delle colonie"
+     },
+     {
+      "en": "The world today",
+      "it": "Il mondo di oggi"
+     }
+    ]
+   }
+  ],
+  "human_body": [
+   {
+    "id": "the-bricks-cells",
+    "title": {
+     "en": "The bricks: cells",
+     "it": "I mattoni: le cellule"
+    },
+    "about": {
+     "it": "Di cosa sei fatto"
+    },
+    "have": 0,
+    "parts": [
+     {
+      "en": "What a cell is",
+      "it": "Cos’è una cellula"
+     },
+     {
+      "en": "DNA",
+      "it": "Il DNA"
+     },
+     {
+      "en": "Many cells, one body",
+      "it": "Cellule diverse, un corpo solo"
+     },
+     {
+      "en": "How you renew yourself",
+      "it": "Come ti rinnovi"
+     }
+    ]
+   },
+   {
+    "id": "bones-muscles-skin",
+    "title": {
+     "en": "Bones, muscles, skin",
+     "it": "Ossa, muscoli, pelle"
+    },
+    "about": {
+     "it": "Cosa ti tiene in piedi"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "Your skeleton is alive",
+      "it": "Lo scheletro è vivo"
+     },
+     {
+      "en": "How a muscle pulls",
+      "it": "Come tira un muscolo"
+     },
+     {
+      "en": "Skin",
+      "it": "La pelle"
+     },
+     {
+      "en": "What movement does",
+      "it": "Cosa fa il movimento"
+     }
+    ]
+   },
+   {
+    "id": "heart-and-breath",
+    "title": {
+     "en": "Heart and breath",
+     "it": "Cuore e respiro"
+    },
+    "about": {
+     "it": "Come viaggia l’ossigeno"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "The blood’s round trip",
+      "it": "Il giro del sangue"
+     },
+     {
+      "en": "Breath",
+      "it": "Il respiro"
+     },
+     {
+      "en": "What blood carries",
+      "it": "Cosa porta il sangue"
+     },
+     {
+      "en": "Blood pressure",
+      "it": "La pressione"
+     }
+    ]
+   },
+   {
+    "id": "food-and-energy",
+    "title": {
+     "en": "Food and energy",
+     "it": "Cibo ed energia"
+    },
+    "about": {
+     "it": "Cosa succede a un pasto"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "From mouth to stomach",
+      "it": "Dalla bocca allo stomaco"
+     },
+     {
+      "en": "The gut",
+      "it": "L’intestino"
+     },
+     {
+      "en": "Where sugar goes",
+      "it": "Dove va lo zucchero"
+     },
+     {
+      "en": "Liver and kidneys",
+      "it": "Fegato e reni"
+     }
+    ]
+   },
+   {
+    "id": "brain-and-senses",
+    "title": {
+     "en": "Brain and senses",
+     "it": "Cervello e sensi"
+    },
+    "about": {
+     "it": "Come senti e decidi"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Neurons",
+      "it": "I neuroni"
+     },
+     {
+      "en": "Sight and hearing",
+      "it": "Vista e udito"
+     },
+     {
+      "en": "Taste and smell",
+      "it": "Gusto e olfatto"
+     },
+     {
+      "en": "Pain",
+      "it": "Il dolore"
+     }
+    ]
+   },
+   {
+    "id": "your-defences",
+    "title": {
+     "en": "Your defences",
+     "it": "Le tue difese"
+    },
+    "about": {
+     "it": "Febbre, ferite, immunità"
+    },
+    "have": 0,
+    "parts": [
+     {
+      "en": "The first barrier",
+      "it": "La prima barriera"
+     },
+     {
+      "en": "The cells that defend",
+      "it": "Le cellule che difendono"
+     },
+     {
+      "en": "Fever",
+      "it": "La febbre"
+     },
+     {
+      "en": "When defences get it wrong",
+      "it": "Quando le difese sbagliano"
+     }
+    ]
+   },
+   {
+    "id": "growing-and-ageing",
+    "title": {
+     "en": "Growing and ageing",
+     "it": "Crescere e invecchiare"
+    },
+    "about": {
+     "it": "Sonno, ormoni, età"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Sleep",
+      "it": "Il sonno"
+     },
+     {
+      "en": "Hormones",
+      "it": "Gli ormoni"
+     },
+     {
+      "en": "Growing up",
+      "it": "Crescere"
+     },
+     {
+      "en": "Growing old",
+      "it": "Invecchiare"
+     }
+    ]
+   }
+  ],
+  "philosophy": [
+   {
+    "id": "reason-well",
+    "title": {
+     "en": "Reason well",
+     "it": "Ragionare bene"
+    },
+    "about": {
+     "it": "Domande, argomenti, paradossi"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "What an argument is",
+      "it": "Cos’è un argomento"
+     },
+     {
+      "en": "Socrates’ question",
+      "it": "La domanda di Socrate"
+     },
+     {
+      "en": "The commonest errors",
+      "it": "Gli errori più comuni"
+     },
+     {
+      "en": "Paradoxes",
+      "it": "I paradossi"
+     }
+    ]
+   },
+   {
+    "id": "what-we-can-know",
+    "title": {
+     "en": "What we can know",
+     "it": "Cosa possiamo sapere"
+    },
+    "about": {
+     "it": "Dubbio, verità, prove"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Believing and knowing",
+      "it": "Credere e sapere"
+     },
+     {
+      "en": "Doubt",
+      "it": "Il dubbio"
+     },
+     {
+      "en": "Senses or reason",
+      "it": "Sensi o ragione"
+     },
+     {
+      "en": "Is there a truth",
+      "it": "Esiste la verità"
+     }
+    ]
+   },
+   {
+    "id": "what-is-real",
+    "title": {
+     "en": "What is real",
+     "it": "Cos’è reale"
+    },
+    "about": {
+     "it": "Mente, tempo, identità"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "Mind and body",
+      "it": "Mente e corpo"
+     },
+     {
+      "en": "Are you still you",
+      "it": "Sei sempre tu"
+     },
+     {
+      "en": "Time",
+      "it": "Il tempo"
+     },
+     {
+      "en": "What if it’s all a dream",
+      "it": "E se fosse tutto un sogno"
+     }
+    ]
+   },
+   {
+    "id": "are-we-free",
+    "title": {
+     "en": "Are we free?",
+     "it": "Siamo liberi?"
+    },
+    "about": {
+     "it": "Scelta, caso, responsabilità"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Everything has a cause",
+      "it": "Tutto ha una causa"
+     },
+     {
+      "en": "Really choosing",
+      "it": "Scegliere davvero"
+     },
+     {
+      "en": "Blame and credit",
+      "it": "Colpa e merito"
+     }
+    ]
+   },
+   {
+    "id": "right-and-wrong",
+    "title": {
+     "en": "Right and wrong",
+     "it": "Giusto e sbagliato"
+    },
+    "about": {
+     "it": "Regole, conseguenze, carattere"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Consequences count",
+      "it": "Contano le conseguenze"
+     },
+     {
+      "en": "Rules count",
+      "it": "Contano le regole"
+     },
+     {
+      "en": "Who you are counts",
+      "it": "Conta chi sei"
+     },
+     {
+      "en": "Hard cases",
+      "it": "Casi difficili"
+     }
+    ]
+   },
+   {
+    "id": "living-together",
+    "title": {
+     "en": "Living together",
+     "it": "Vivere insieme"
+    },
+    "about": {
+     "it": "Giustizia, potere, diritti"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Why obey",
+      "it": "Perché obbedire"
+     },
+     {
+      "en": "What a fair share is",
+      "it": "Cos’è giusto dividere"
+     },
+     {
+      "en": "Freedom and its limits",
+      "it": "La libertà e i suoi limiti"
+     },
+     {
+      "en": "Who should decide",
+      "it": "Chi deve decidere"
+     }
+    ]
+   },
+   {
+    "id": "a-good-life",
+    "title": {
+     "en": "A good life",
+     "it": "Una buona vita"
+    },
+    "about": {
+     "it": "Felicità, senso, morte"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Pleasure and measure",
+      "it": "Il piacere e la misura"
+     },
+     {
+      "en": "The Stoics",
+      "it": "Gli stoici"
+     },
+     {
+      "en": "Making meaning",
+      "it": "Dare un senso"
+     },
+     {
+      "en": "Thinking about the end",
+      "it": "Pensare alla fine"
+     }
+    ]
+   }
+  ],
+  "pop_culture": [
+   {
+    "id": "what-pop-culture-is",
+    "title": {
+     "en": "What pop culture is",
+     "it": "Cos’è la cultura di massa"
+    },
+    "about": {
+     "it": "Dai giornali alla radio"
+    },
+    "have": 0,
+    "parts": [
+     {
+      "en": "High and low",
+      "it": "Alto e basso"
+     },
+     {
+      "en": "When everyone watches the same thing",
+      "it": "Quando tutti guardano la stessa cosa"
+     },
+     {
+      "en": "Who decides what you see",
+      "it": "Chi decide cosa vedi"
+     },
+     {
+      "en": "Teenagers become an audience",
+      "it": "I giovani diventano un pubblico"
+     }
+    ]
+   },
+   {
+    "id": "stories-that-grip-us",
+    "title": {
+     "en": "Stories that grip us",
+     "it": "Le storie che prendono"
+    },
+    "about": {
+     "it": "Eroi, attesa, serie"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "The hero",
+      "it": "L’eroe"
+     },
+     {
+      "en": "The cliffhanger",
+      "it": "Il finale sospeso"
+     },
+     {
+      "en": "Villains",
+      "it": "I cattivi"
+     },
+     {
+      "en": "Why everything gets remade",
+      "it": "Perché rifanno tutto"
+     }
+    ]
+   },
+   {
+    "id": "how-a-trend-is-born",
+    "title": {
+     "en": "How a trend is born",
+     "it": "Come nasce una moda"
+    },
+    "about": {
+     "it": "Chi comincia, chi copia"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Who starts it",
+      "it": "Chi comincia"
+     },
+     {
+      "en": "Copying and standing out",
+      "it": "Copiare e distinguersi"
+     },
+     {
+      "en": "Trends that come back",
+      "it": "Le mode che tornano"
+     },
+     {
+      "en": "Why they fade",
+      "it": "Perché passano"
+     }
+    ]
+   },
+   {
+    "id": "brands-and-wanting",
+    "title": {
+     "en": "Brands and wanting",
+     "it": "Marchi e desideri"
+    },
+    "about": {
+     "it": "Loghi, pubblicità"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "What a logo sells",
+      "it": "Cosa vende un logo"
+     },
+     {
+      "en": "Making you want it",
+      "it": "Creare un desiderio"
+     },
+     {
+      "en": "Queues and exclusives",
+      "it": "Le file e l’esclusiva"
+     },
+     {
+      "en": "Buying an identity",
+      "it": "Comprare un’identità"
+     }
+    ]
+   },
+   {
+    "id": "how-fame-works",
+    "title": {
+     "en": "How fame works",
+     "it": "Come funziona la fama"
+    },
+    "about": {
+     "it": "Divi, fan, scandali"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "How a star is made",
+      "it": "Come nasce una stella"
+     },
+     {
+      "en": "Fans",
+      "it": "I fan"
+     },
+     {
+      "en": "The scandal",
+      "it": "Lo scandalo"
+     },
+     {
+      "en": "Famous for being famous",
+      "it": "Famosi per essere famosi"
+     }
+    ]
+   },
+   {
+    "id": "the-internet-decides",
+    "title": {
+     "en": "The internet decides",
+     "it": "Internet decide"
+    },
+    "about": {
+     "it": "Meme, social, algoritmi"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "How a meme travels",
+      "it": "Come viaggia un meme"
+     },
+     {
+      "en": "What your feed shows you",
+      "it": "Cosa ti mostra il feed"
+     },
+     {
+      "en": "Going viral",
+      "it": "Diventare virali"
+     },
+     {
+      "en": "Living in public",
+      "it": "Vivere davanti a tutti"
+     }
+    ]
+   }
+  ],
+  "nature": [
+   {
+    "id": "what-being-alive-means",
+    "title": {
+     "en": "What being alive means",
+     "it": "Cosa vuol dire essere vivi"
+    },
+    "about": {
+     "it": "Cellule, specie, famiglie"
+    },
+    "have": 0,
+    "parts": [
+     {
+      "en": "Alive or not",
+      "it": "Vivo o no"
+     },
+     {
+      "en": "The cell",
+      "it": "La cellula"
+     },
+     {
+      "en": "Naming species",
+      "it": "Dare un nome alle specie"
+     },
+     {
+      "en": "The tree of life",
+      "it": "L’albero della vita"
+     }
+    ]
+   },
+   {
+    "id": "how-evolution-works",
+    "title": {
+     "en": "How evolution works",
+     "it": "Come funziona l’evoluzione"
+    },
+    "about": {
+     "it": "Caso, selezione, tempo"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Born a little different",
+      "it": "Nascere un po’ diversi"
+     },
+     {
+      "en": "Who remains",
+      "it": "Chi resta"
+     },
+     {
+      "en": "New species",
+      "it": "Nuove specie"
+     },
+     {
+      "en": "What evolution isn’t",
+      "it": "Cosa non è l’evoluzione"
+     }
+    ]
+   },
+   {
+    "id": "plants",
+    "title": {
+     "en": "Plants",
+     "it": "Le piante"
+    },
+    "about": {
+     "it": "Luce, radici, foreste"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Eating light",
+      "it": "Mangiare luce"
+     },
+     {
+      "en": "Roots and fungi",
+      "it": "Radici e funghi"
+     },
+     {
+      "en": "Flowers and insects",
+      "it": "Fiori e insetti"
+     },
+     {
+      "en": "The forest",
+      "it": "La foresta"
+     }
+    ]
+   },
+   {
+    "id": "animals",
+    "title": {
+     "en": "Animals",
+     "it": "Gli animali"
+    },
+    "about": {
+     "it": "Sensi, insetti, comportamento"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Sensing another world",
+      "it": "Sentire un altro mondo"
+     },
+     {
+      "en": "Insects",
+      "it": "Gli insetti"
+     },
+     {
+      "en": "Living in groups",
+      "it": "Vivere in gruppo"
+     },
+     {
+      "en": "What animals understand",
+      "it": "Cosa capiscono gli animali"
+     }
+    ]
+   },
+   {
+    "id": "its-all-connected",
+    "title": {
+     "en": "It’s all connected",
+     "it": "Tutto è collegato"
+    },
+    "about": {
+     "it": "Chi mangia chi, equilibri"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Who eats whom",
+      "it": "Chi mangia chi"
+     },
+     {
+      "en": "Taking out one piece",
+      "it": "Togliere un pezzo"
+     },
+     {
+      "en": "Recycling everything",
+      "it": "Riciclare tutto"
+     },
+     {
+      "en": "Balance keeps moving",
+      "it": "L’equilibrio si muove"
+     }
+    ]
+   },
+   {
+    "id": "seas-weather-climate",
+    "title": {
+     "en": "Seas, weather, climate",
+     "it": "Mari, meteo e clima"
+    },
+    "about": {
+     "it": "Le grandi macchine della Terra"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Oceans",
+      "it": "Gli oceani"
+     },
+     {
+      "en": "How weather forms",
+      "it": "Come si forma il tempo"
+     },
+     {
+      "en": "Weather and climate",
+      "it": "Tempo e clima"
+     },
+     {
+      "en": "Why it is warming",
+      "it": "Perché si scalda"
+     }
+    ]
+   },
+   {
+    "id": "nature-and-us",
+    "title": {
+     "en": "Nature and us",
+     "it": "Noi e la natura"
+    },
+    "about": {
+     "it": "Estinzioni, scelte, rimedi"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "The great extinctions",
+      "it": "Le grandi estinzioni"
+     },
+     {
+      "en": "What we are changing",
+      "it": "Cosa stiamo cambiando"
+     },
+     {
+      "en": "Species saved",
+      "it": "Specie salvate"
+     },
+     {
+      "en": "What works",
+      "it": "Cosa funziona"
+     }
+    ]
+   }
+  ],
+  "language": [
+   {
+    "id": "what-a-language-is",
+    "title": {
+     "en": "What a language is",
+     "it": "Cos’è una lingua"
+    },
+    "about": {
+     "it": "Segni, regole, istinto"
+    },
+    "have": 0,
+    "parts": [
+     {
+      "en": "Do animals talk?",
+      "it": "Gli animali parlano?"
+     },
+     {
+      "en": "A word is an agreement",
+      "it": "Una parola è un accordo"
+     },
+     {
+      "en": "How a child learns",
+      "it": "Come impara un bambino"
+     },
+     {
+      "en": "Language or dialect",
+      "it": "Lingua o dialetto"
+     }
+    ]
+   },
+   {
+    "id": "sounds",
+    "title": {
+     "en": "Sounds",
+     "it": "I suoni"
+    },
+    "about": {
+     "it": "Voce, accenti"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "How voice is made",
+      "it": "Come nasce la voce"
+     },
+     {
+      "en": "The world’s sounds",
+      "it": "I suoni del mondo"
+     },
+     {
+      "en": "Where an accent comes from",
+      "it": "Da dove viene un accento"
+     },
+     {
+      "en": "Why sounds change",
+      "it": "Perché i suoni cambiano"
+     }
+    ]
+   },
+   {
+    "id": "words",
+    "title": {
+     "en": "Words",
+     "it": "Le parole"
+    },
+    "about": {
+     "it": "Da dove vengono, come si fanno"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Words of one family",
+      "it": "Parole di famiglia"
+     },
+     {
+      "en": "Borrowed words",
+      "it": "Parole prese in prestito"
+     },
+     {
+      "en": "How a word is born",
+      "it": "Come nasce una parola"
+     },
+     {
+      "en": "Slang",
+      "it": "Lo slang"
+     }
+    ]
+   },
+   {
+    "id": "grammar",
+    "title": {
+     "en": "Grammar",
+     "it": "La grammatica"
+    },
+    "about": {
+     "it": "Regole che usi senza saperle"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Rules you know unknowingly",
+      "it": "Regole che sai senza saperlo"
+     },
+     {
+      "en": "Word order",
+      "it": "L’ordine delle parole"
+     },
+     {
+      "en": "Genders, cases, tenses",
+      "it": "Generi, casi, tempi"
+     },
+     {
+      "en": "Who decides what’s right",
+      "it": "Chi decide cosa è giusto"
+     }
+    ]
+   },
+   {
+    "id": "what-you-mean",
+    "title": {
+     "en": "What you mean",
+     "it": "Quello che vuoi dire"
+    },
+    "about": {
+     "it": "Contesto, ironia, traduzione"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "Saying one thing, meaning another",
+      "it": "Dire una cosa per un’altra"
+     },
+     {
+      "en": "Irony",
+      "it": "L’ironia"
+     },
+     {
+      "en": "Politeness",
+      "it": "La cortesia"
+     },
+     {
+      "en": "Words that won’t translate",
+      "it": "Parole che non si traducono"
+     }
+    ]
+   },
+   {
+    "id": "writing",
+    "title": {
+     "en": "Writing",
+     "it": "La scrittura"
+    },
+    "about": {
+     "it": "Alfabeti e segni"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "The first signs",
+      "it": "I primi segni"
+     },
+     {
+      "en": "The alphabet",
+      "it": "L’alfabeto"
+     },
+     {
+      "en": "Writing without letters",
+      "it": "Scrivere senza lettere"
+     },
+     {
+      "en": "From pen to emoji",
+      "it": "Dalla penna agli emoji"
+     }
+    ]
+   },
+   {
+    "id": "words-that-win-people",
+    "title": {
+     "en": "Words that win people",
+     "it": "Convincere con le parole"
+    },
+    "about": {
+     "it": "Retorica, slogan"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "Three ways to persuade",
+      "it": "I tre modi di convincere"
+     },
+     {
+      "en": "Repetition",
+      "it": "Ripetere"
+     },
+     {
+      "en": "Metaphors",
+      "it": "Le metafore"
+     },
+     {
+      "en": "Words that hide",
+      "it": "Parole che nascondono"
+     }
+    ]
+   }
+  ],
+  "weird_facts": [
+   {
+    "id": "true-or-not",
+    "title": {
+     "en": "True or not?",
+     "it": "È vero o no?"
+    },
+    "about": {
+     "it": "Come si controlla"
+    },
+    "have": 0,
+    "parts": [
+     {
+      "en": "Where a story comes from",
+      "it": "Da dove viene una storia"
+     },
+     {
+      "en": "Myths that go round",
+      "it": "Le leggende che girano"
+     },
+     {
+      "en": "Unbelievable and true",
+      "it": "Incredibile e vero"
+     },
+     {
+      "en": "How to check",
+      "it": "Come si controlla"
+     }
+    ]
+   },
+   {
+    "id": "coincidences",
+    "title": {
+     "en": "Coincidences",
+     "it": "Coincidenze"
+    },
+    "about": {
+     "it": "Perché l’improbabile capita"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "The same birthday",
+      "it": "Lo stesso compleanno"
+     },
+     {
+      "en": "Many tries",
+      "it": "Tanti tentativi"
+     },
+     {
+      "en": "Seeing faces everywhere",
+      "it": "Vedere volti ovunque"
+     },
+     {
+      "en": "Lucky numbers",
+      "it": "I numeri fortunati"
+     }
+    ]
+   },
+   {
+    "id": "impossible-animals",
+    "title": {
+     "en": "Impossible animals",
+     "it": "Animali impossibili"
+    },
+    "about": {
+     "it": "La natura agli estremi"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Living where you can’t",
+      "it": "Vivere dove non si può"
+     },
+     {
+      "en": "Real superpowers",
+      "it": "Superpoteri veri"
+     },
+     {
+      "en": "Tricks",
+      "it": "Inganni"
+     },
+     {
+      "en": "Creatures without a brain",
+      "it": "Creature senza cervello"
+     }
+    ]
+   },
+   {
+    "id": "your-odd-body",
+    "title": {
+     "en": "Your odd body",
+     "it": "Il corpo, che strano"
+    },
+    "about": {
+     "it": "Cose che fa da solo"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Hiccups and yawns",
+      "it": "Singhiozzo e sbadigli"
+     },
+     {
+      "en": "Reflexes",
+      "it": "I riflessi"
+     },
+     {
+      "en": "Leftovers from long ago",
+      "it": "Cose che ti porti dietro"
+     },
+     {
+      "en": "Who lives on you",
+      "it": "Chi vive su di te"
+     }
+    ]
+   },
+   {
+    "id": "odd-places-and-laws",
+    "title": {
+     "en": "Odd places and laws",
+     "it": "Posti e leggi assurde"
+    },
+    "about": {
+     "it": "Chi le ha decise e perché"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Absurd borders",
+      "it": "Confini assurdi"
+     },
+     {
+      "en": "Strange laws",
+      "it": "Leggi strane"
+     },
+     {
+      "en": "Nearly empty places",
+      "it": "Posti quasi vuoti"
+     },
+     {
+      "en": "Impossible towns",
+      "it": "Città impossibili"
+     }
+    ]
+   },
+   {
+    "id": "records",
+    "title": {
+     "en": "Records",
+     "it": "Record"
+    },
+    "about": {
+     "it": "Fin dove si arriva"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "The smallest and the largest",
+      "it": "Il più piccolo e il più grande"
+     },
+     {
+      "en": "The oldest",
+      "it": "Il più vecchio"
+     },
+     {
+      "en": "The body’s limits",
+      "it": "I limiti del corpo"
+     },
+     {
+      "en": "Why we count records",
+      "it": "Perché contiamo i record"
+     }
+    ]
+   }
+  ],
+  "sport": [
+   {
+    "id": "a-body-in-training",
+    "title": {
+     "en": "A body in training",
+     "it": "Il corpo che si allena"
+    },
+    "about": {
+     "it": "Fatica, riposo, progressi"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "What happens under effort",
+      "it": "Cosa succede sotto sforzo"
+     },
+     {
+      "en": "Fatigue",
+      "it": "La fatica"
+     },
+     {
+      "en": "Rest is training",
+      "it": "Il riposo allena"
+     },
+     {
+      "en": "Different bodies, different sports",
+      "it": "Corpi diversi, sport diversi"
+     }
+    ]
+   },
+   {
+    "id": "why-rules-exist",
+    "title": {
+     "en": "Why rules exist",
+     "it": "Perché esistono le regole"
+    },
+    "about": {
+     "it": "Cosa cambiano nel gioco"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "What a game is",
+      "it": "Cos’è un gioco"
+     },
+     {
+      "en": "One rule changes everything",
+      "it": "Una regola cambia tutto"
+     },
+     {
+      "en": "The referee",
+      "it": "L’arbitro"
+     },
+     {
+      "en": "Cheating",
+      "it": "Barare"
+     }
+    ]
+   },
+   {
+    "id": "technique-and-kit",
+    "title": {
+     "en": "Technique and kit",
+     "it": "Tecnica e attrezzi"
+    },
+    "about": {
+     "it": "La fisica del gesto"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "The movement",
+      "it": "Il gesto"
+     },
+     {
+      "en": "The ball that bends",
+      "it": "La palla che curva"
+     },
+     {
+      "en": "Shoes, rackets, bikes",
+      "it": "Scarpe, racchette, biciclette"
+     },
+     {
+      "en": "When the kit is too good",
+      "it": "Quando l’attrezzo è troppo"
+     }
+    ]
+   },
+   {
+    "id": "tactics",
+    "title": {
+     "en": "Tactics",
+     "it": "La tattica"
+    },
+    "about": {
+     "it": "Spazio, tempo, ruoli"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Space",
+      "it": "Lo spazio"
+     },
+     {
+      "en": "Attack and defence",
+      "it": "Attaccare e difendere"
+     },
+     {
+      "en": "Roles",
+      "it": "I ruoli"
+     },
+     {
+      "en": "Reading the opponent",
+      "it": "Leggere l’avversario"
+     }
+    ]
+   },
+   {
+    "id": "the-mind",
+    "title": {
+     "en": "The mind",
+     "it": "La testa"
+    },
+    "about": {
+     "it": "Pressione, fiducia"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Pressure",
+      "it": "La pressione"
+     },
+     {
+      "en": "Concentration",
+      "it": "La concentrazione"
+     },
+     {
+      "en": "Confidence",
+      "it": "La fiducia"
+     },
+     {
+      "en": "Losing",
+      "it": "Perdere"
+     }
+    ]
+   },
+   {
+    "id": "luck-or-skill",
+    "title": {
+     "en": "Luck or skill",
+     "it": "Fortuna o bravura"
+    },
+    "about": {
+     "it": "Cosa dicono i numeri"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "How much chance counts",
+      "it": "Quanto conta il caso"
+     },
+     {
+      "en": "The hot hand",
+      "it": "La mano calda"
+     },
+     {
+      "en": "What to measure",
+      "it": "Cosa misurare"
+     },
+     {
+      "en": "Predictions and bets",
+      "it": "Previsioni e scommesse"
+     }
+    ]
+   },
+   {
+    "id": "sport-and-the-world",
+    "title": {
+     "en": "Sport and the world",
+     "it": "Lo sport e il mondo"
+    },
+    "about": {
+     "it": "Soldi, Olimpiadi, politica"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Who pays",
+      "it": "Chi paga"
+     },
+     {
+      "en": "The Olympics",
+      "it": "Le Olimpiadi"
+     },
+     {
+      "en": "Sport and politics",
+      "it": "Sport e politica"
+     },
+     {
+      "en": "Who was left out",
+      "it": "Chi è rimasto fuori"
+     }
+    ]
+   }
+  ],
+  "cinema": [
+   {
+    "id": "the-frame",
+    "title": {
+     "en": "The frame",
+     "it": "L’inquadratura"
+    },
+    "about": {
+     "it": "Cosa vedi e cosa no"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "What’s in the frame",
+      "it": "Cosa c’è nel quadro"
+     },
+     {
+      "en": "Close and far",
+      "it": "Vicino e lontano"
+     },
+     {
+      "en": "The camera moves",
+      "it": "La macchina si muove"
+     },
+     {
+      "en": "Looking down, looking up",
+      "it": "Guardare dall’alto o dal basso"
+     }
+    ]
+   },
+   {
+    "id": "light-and-colour",
+    "title": {
+     "en": "Light and colour",
+     "it": "Luce e colore"
+    },
+    "about": {
+     "it": "Come nasce un’atmosfera"
+    },
+    "have": 0,
+    "parts": [
+     {
+      "en": "Light tells you who",
+      "it": "La luce dice chi è"
+     },
+     {
+      "en": "A film’s colours",
+      "it": "I colori di un film"
+     },
+     {
+      "en": "Fake daylight",
+      "it": "Giorno finto"
+     },
+     {
+      "en": "Black and white",
+      "it": "Bianco e nero"
+     }
+    ]
+   },
+   {
+    "id": "the-cut",
+    "title": {
+     "en": "The cut",
+     "it": "Il montaggio"
+    },
+    "about": {
+     "it": "Dove il film diventa film"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "Two shots, one idea",
+      "it": "Due immagini, un’idea"
+     },
+     {
+      "en": "Rhythm",
+      "it": "Il ritmo"
+     },
+     {
+      "en": "Jumping through time",
+      "it": "Saltare nel tempo"
+     },
+     {
+      "en": "The cut you don’t see",
+      "it": "Il taglio che non vedi"
+     }
+    ]
+   },
+   {
+    "id": "sound",
+    "title": {
+     "en": "Sound",
+     "it": "Il suono"
+    },
+    "about": {
+     "it": "Voci, rumori, silenzio"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "The noises are fake",
+      "it": "I rumori sono finti"
+     },
+     {
+      "en": "Music leads you",
+      "it": "La musica ti guida"
+     },
+     {
+      "en": "The voice",
+      "it": "La voce"
+     },
+     {
+      "en": "Silence",
+      "it": "Il silenzio"
+     }
+    ]
+   },
+   {
+    "id": "the-story",
+    "title": {
+     "en": "The story",
+     "it": "La storia"
+    },
+    "about": {
+     "it": "Personaggi, tensione, finale"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "What the character wants",
+      "it": "Cosa vuole il personaggio"
+     },
+     {
+      "en": "Suspense and surprise",
+      "it": "Tensione e sorpresa"
+     },
+     {
+      "en": "Three acts",
+      "it": "I tre atti"
+     },
+     {
+      "en": "The ending",
+      "it": "Il finale"
+     }
+    ]
+   },
+   {
+    "id": "directors-and-genres",
+    "title": {
+     "en": "Directors and genres",
+     "it": "Registi e generi"
+    },
+    "about": {
+     "it": "Riconoscere una mano"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "What a director does",
+      "it": "Cosa fa un regista"
+     },
+     {
+      "en": "Recognising a style",
+      "it": "Riconoscere uno stile"
+     },
+     {
+      "en": "Genres",
+      "it": "I generi"
+     },
+     {
+      "en": "Special effects",
+      "it": "Gli effetti speciali"
+     }
+    ]
+   },
+   {
+    "id": "the-business-of-film",
+    "title": {
+     "en": "The business of film",
+     "it": "Il film come affare"
+    },
+    "about": {
+     "it": "Chi paga, chi guadagna"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Where the money goes",
+      "it": "Dove vanno i soldi"
+     },
+     {
+      "en": "Looking like a hit",
+      "it": "Far sembrare un successo"
+     },
+     {
+      "en": "Sequels and sagas",
+      "it": "Seguiti e saghe"
+     },
+     {
+      "en": "Lost films",
+      "it": "I film perduti"
+     }
+    ]
+   }
+  ],
+  "music": [
+   {
+    "id": "sound",
+    "title": {
+     "en": "Sound",
+     "it": "Il suono"
+    },
+    "about": {
+     "it": "Cos’è una nota"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Air that shakes",
+      "it": "Aria che vibra"
+     },
+     {
+      "en": "High and low",
+      "it": "Acuto e grave"
+     },
+     {
+      "en": "Loud and soft",
+      "it": "Forte e piano"
+     },
+     {
+      "en": "Noise or music",
+      "it": "Rumore o musica"
+     }
+    ]
+   },
+   {
+    "id": "rhythm",
+    "title": {
+     "en": "Rhythm",
+     "it": "Il ritmo"
+    },
+    "about": {
+     "it": "Battito, tempo, groove"
+    },
+    "have": 0,
+    "parts": [
+     {
+      "en": "The beat",
+      "it": "Il battito"
+     },
+     {
+      "en": "Counting to four",
+      "it": "Contare fino a quattro"
+     },
+     {
+      "en": "Off the beat",
+      "it": "Fuori dal battito"
+     },
+     {
+      "en": "Why you move",
+      "it": "Perché ti muovi"
+     }
+    ]
+   },
+   {
+    "id": "melody",
+    "title": {
+     "en": "Melody",
+     "it": "La melodia"
+    },
+    "about": {
+     "it": "Perché la canti"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "Up and down",
+      "it": "Salire e scendere"
+     },
+     {
+      "en": "Scales",
+      "it": "Le scale"
+     },
+     {
+      "en": "Repeat and change",
+      "it": "Ripetere e cambiare"
+     },
+     {
+      "en": "Why it gets stuck",
+      "it": "Perché ti resta in testa"
+     }
+    ]
+   },
+   {
+    "id": "harmony",
+    "title": {
+     "en": "Harmony",
+     "it": "L’armonia"
+    },
+    "about": {
+     "it": "Accordi, allegro e triste"
+    },
+    "have": 0,
+    "parts": [
+     {
+      "en": "Notes together",
+      "it": "Note insieme"
+     },
+     {
+      "en": "Major and minor",
+      "it": "Maggiore e minore"
+     },
+     {
+      "en": "Tension and rest",
+      "it": "Tensione e riposo"
+     },
+     {
+      "en": "Four chords, a thousand songs",
+      "it": "Quattro accordi, mille canzoni"
+     }
+    ]
+   },
+   {
+    "id": "voices-and-instruments",
+    "title": {
+     "en": "Voices and instruments",
+     "it": "Le voci e gli strumenti"
+    },
+    "about": {
+     "it": "Il timbro"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Why one note has many voices",
+      "it": "Perché una nota cambia voce"
+     },
+     {
+      "en": "Strings, winds, drums",
+      "it": "Corde, fiati, tamburi"
+     },
+     {
+      "en": "The human voice",
+      "it": "La voce umana"
+     },
+     {
+      "en": "Electric sounds",
+      "it": "Suoni elettrici"
+     }
+    ]
+   },
+   {
+    "id": "how-a-song-is-built",
+    "title": {
+     "en": "How a song is built",
+     "it": "Com’è fatta una canzone"
+    },
+    "about": {
+     "it": "Strofa, ritornello, studio"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Verse and chorus",
+      "it": "Strofa e ritornello"
+     },
+     {
+      "en": "The build-up",
+      "it": "L’attesa"
+     },
+     {
+      "en": "Inside the studio",
+      "it": "Dentro lo studio"
+     },
+     {
+      "en": "The lyrics",
+      "it": "Le parole"
+     }
+    ]
+   },
+   {
+    "id": "genres-and-eras",
+    "title": {
+     "en": "Genres and eras",
+     "it": "Generi ed epoche"
+    },
+    "about": {
+     "it": "Da Bach all’hip hop"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "From Bach to Beethoven",
+      "it": "Da Bach a Beethoven"
+     },
+     {
+      "en": "Blues and jazz",
+      "it": "Blues e jazz"
+     },
+     {
+      "en": "Rock and pop",
+      "it": "Rock e pop"
+     },
+     {
+      "en": "Hip hop and electronic",
+      "it": "Hip hop ed elettronica"
+     }
+    ]
+   }
+  ],
+  "art": [
+   {
+    "id": "learn-to-look",
+    "title": {
+     "en": "Learn to look",
+     "it": "Imparare a guardare"
+    },
+    "about": {
+     "it": "Prima gli occhi, poi il nome"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Looking slowly",
+      "it": "Guardare piano"
+     },
+     {
+      "en": "What you see, what you know",
+      "it": "Cosa vedi, cosa sai"
+     },
+     {
+      "en": "Symbols",
+      "it": "I simboli"
+     },
+     {
+      "en": "Who wanted it",
+      "it": "Chi l’ha voluto"
+     }
+    ]
+   },
+   {
+    "id": "line-and-composition",
+    "title": {
+     "en": "Line and composition",
+     "it": "Linea e composizione"
+    },
+    "about": {
+     "it": "Dove va lo sguardo"
+    },
+    "have": 0,
+    "parts": [
+     {
+      "en": "Line",
+      "it": "La linea"
+     },
+     {
+      "en": "Where the eye goes",
+      "it": "Dove va l’occhio"
+     },
+     {
+      "en": "Balance and imbalance",
+      "it": "Equilibrio e squilibrio"
+     },
+     {
+      "en": "Empty space",
+      "it": "Il vuoto"
+     }
+    ]
+   },
+   {
+    "id": "light-and-colour",
+    "title": {
+     "en": "Light and colour",
+     "it": "Luce e colore"
+    },
+    "about": {
+     "it": "Pigmenti, ombre, emozioni"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Light and shadow",
+      "it": "Luce e ombra"
+     },
+     {
+      "en": "Where colours come from",
+      "it": "Da dove vengono i colori"
+     },
+     {
+      "en": "Colours side by side",
+      "it": "Colori vicini"
+     },
+     {
+      "en": "Colour as feeling",
+      "it": "Il colore come emozione"
+     }
+    ]
+   },
+   {
+    "id": "space",
+    "title": {
+     "en": "Space",
+     "it": "Lo spazio"
+    },
+    "about": {
+     "it": "La prospettiva e chi la rompe"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "Before perspective",
+      "it": "Prima della prospettiva"
+     },
+     {
+      "en": "The vanishing point",
+      "it": "Il punto di fuga"
+     },
+     {
+      "en": "Impossible spaces",
+      "it": "Spazi impossibili"
+     },
+     {
+      "en": "Breaking space",
+      "it": "Rompere lo spazio"
+     }
+    ]
+   },
+   {
+    "id": "materials",
+    "title": {
+     "en": "Materials",
+     "it": "La materia"
+    },
+    "about": {
+     "it": "Scultura, fotografia"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Marble",
+      "it": "Il marmo"
+     },
+     {
+      "en": "Bronze and hollow",
+      "it": "Il bronzo e il vuoto"
+     },
+     {
+      "en": "Photography",
+      "it": "La fotografia"
+     },
+     {
+      "en": "Anything can be art",
+      "it": "Qualsiasi cosa può essere arte"
+     }
+    ]
+   },
+   {
+    "id": "why-art-changed",
+    "title": {
+     "en": "Why art changed",
+     "it": "Perché l’arte è cambiata"
+    },
+    "about": {
+     "it": "Dal sacro al moderno"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Painting for faith",
+      "it": "Dipingere per la fede"
+     },
+     {
+      "en": "The Renaissance",
+      "it": "Il Rinascimento"
+     },
+     {
+      "en": "The Impressionists",
+      "it": "Gli impressionisti"
+     },
+     {
+      "en": "Why it stopped looking like things",
+      "it": "Perché non somiglia più a niente"
+     }
+    ]
+   },
+   {
+    "id": "what-its-worth",
+    "title": {
+     "en": "What it’s worth",
+     "it": "Quanto vale"
+    },
+    "about": {
+     "it": "Potere, mercato, falsi"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Who sets the price",
+      "it": "Chi fa il prezzo"
+     },
+     {
+      "en": "The museum",
+      "it": "Il museo"
+     },
+     {
+      "en": "Art and power",
+      "it": "Arte e potere"
+     },
+     {
+      "en": "Fakes",
+      "it": "I falsi"
+     }
+    ]
+   }
+  ],
+  "medicine": [
+   {
+    "id": "what-an-illness-is",
+    "title": {
+     "en": "What an illness is",
+     "it": "Che cos’è una malattia"
+    },
+    "about": {
+     "it": "Germi, geni, usura"
+    },
+    "have": 0,
+    "parts": [
+     {
+      "en": "Well and ill",
+      "it": "Sano e malato"
+     },
+     {
+      "en": "Germs",
+      "it": "I germi"
+     },
+     {
+      "en": "Genes",
+      "it": "I geni"
+     },
+     {
+      "en": "When the body wears out",
+      "it": "Quando il corpo si consuma"
+     }
+    ]
+   },
+   {
+    "id": "from-symptom-to-diagnosis",
+    "title": {
+     "en": "From symptom to diagnosis",
+     "it": "Dal sintomo alla diagnosi"
+    },
+    "about": {
+     "it": "Come ragiona un medico"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Listening to the patient",
+      "it": "Ascoltare il paziente"
+     },
+     {
+      "en": "Tests",
+      "it": "Gli esami"
+     },
+     {
+      "en": "A test can be wrong",
+      "it": "Un test può sbagliare"
+     },
+     {
+      "en": "Talking to your doctor",
+      "it": "Parlare col medico"
+     }
+    ]
+   },
+   {
+    "id": "prevention",
+    "title": {
+     "en": "Prevention",
+     "it": "Prevenire"
+    },
+    "about": {
+     "it": "Igiene, vaccini"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Washing hands",
+      "it": "Lavarsi le mani"
+     },
+     {
+      "en": "How a vaccine works",
+      "it": "Come funziona un vaccino"
+     },
+     {
+      "en": "Screening",
+      "it": "I controlli"
+     },
+     {
+      "en": "Real risk, felt risk",
+      "it": "Rischio vero e percepito"
+     }
+    ]
+   },
+   {
+    "id": "how-a-drug-works",
+    "title": {
+     "en": "How a drug works",
+     "it": "Come agisce un farmaco"
+    },
+    "about": {
+     "it": "Dose, effetti, antibiotici"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "From drug to body",
+      "it": "Dal farmaco al corpo"
+     },
+     {
+      "en": "The dose",
+      "it": "La dose"
+     },
+     {
+      "en": "Antibiotics",
+      "it": "Gli antibiotici"
+     },
+     {
+      "en": "Side effects",
+      "it": "Effetti indesiderati"
+     }
+    ]
+   },
+   {
+    "id": "pain-and-surgery",
+    "title": {
+     "en": "Pain and surgery",
+     "it": "Dolore e chirurgia"
+    },
+    "about": {
+     "it": "Spegnere, tagliare, riparare"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "What pain is",
+      "it": "Cos’è il dolore"
+     },
+     {
+      "en": "Anaesthesia",
+      "it": "L’anestesia"
+     },
+     {
+      "en": "Surgery",
+      "it": "La chirurgia"
+     },
+     {
+      "en": "Transplants",
+      "it": "Trapianti"
+     }
+    ]
+   },
+   {
+    "id": "does-it-really-work",
+    "title": {
+     "en": "Does it really work?",
+     "it": "Funziona davvero?"
+    },
+    "about": {
+     "it": "Prove, placebo, miti"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Placebo",
+      "it": "Il placebo"
+     },
+     {
+      "en": "How a cure is tested",
+      "it": "Come si prova una cura"
+     },
+     {
+      "en": "Getting better anyway",
+      "it": "Guarire da soli"
+     },
+     {
+      "en": "Myths",
+      "it": "I miti"
+     }
+    ]
+   },
+   {
+    "id": "everyones-health",
+    "title": {
+     "en": "Everyone’s health",
+     "it": "La salute di tutti"
+    },
+    "about": {
+     "it": "Acqua, epidemie, sistemi"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Clean water",
+      "it": "Acqua pulita"
+     },
+     {
+      "en": "How an epidemic is stopped",
+      "it": "Come si ferma un’epidemia"
+     },
+     {
+      "en": "Who pays for care",
+      "it": "Chi paga le cure"
+     },
+     {
+      "en": "Living longer",
+      "it": "Vivere più a lungo"
+     }
+    ]
+   }
+  ],
+  "food": [
+   {
+    "id": "what-food-is-made-of",
+    "title": {
+     "en": "What food is made of",
+     "it": "Cosa c’è nel cibo"
+    },
+    "about": {
+     "it": "Zuccheri, grassi, proteine"
+    },
+    "have": 0,
+    "parts": [
+     {
+      "en": "Sugars",
+      "it": "Gli zuccheri"
+     },
+     {
+      "en": "Fats",
+      "it": "I grassi"
+     },
+     {
+      "en": "Proteins",
+      "it": "Le proteine"
+     },
+     {
+      "en": "Water and salt",
+      "it": "Acqua e sale"
+     }
+    ]
+   },
+   {
+    "id": "how-taste-works",
+    "title": {
+     "en": "How taste works",
+     "it": "Come nasce il gusto"
+    },
+    "about": {
+     "it": "Naso, sale, spezie"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "Tongue and nose",
+      "it": "La lingua e il naso"
+     },
+     {
+      "en": "The five tastes",
+      "it": "I cinque gusti"
+     },
+     {
+      "en": "Hot isn’t a taste",
+      "it": "Il piccante non è un gusto"
+     },
+     {
+      "en": "Pairing",
+      "it": "Abbinare"
+     }
+    ]
+   },
+   {
+    "id": "what-heat-does",
+    "title": {
+     "en": "What heat does",
+     "it": "Cosa fa il calore"
+    },
+    "about": {
+     "it": "Crosta, uova, carne"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "The crust",
+      "it": "La crosta"
+     },
+     {
+      "en": "The egg",
+      "it": "L’uovo"
+     },
+     {
+      "en": "Meat",
+      "it": "La carne"
+     },
+     {
+      "en": "Boil, fry, roast",
+      "it": "Bollire, friggere, arrostire"
+     }
+    ]
+   },
+   {
+    "id": "doughs-and-ferments",
+    "title": {
+     "en": "Doughs and ferments",
+     "it": "Impasti e fermenti"
+    },
+    "about": {
+     "it": "Pane, yogurt, vino"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Bread that rises",
+      "it": "Il pane che cresce"
+     },
+     {
+      "en": "Butter, eggs, sugar",
+      "it": "Burro, uova, zucchero"
+     },
+     {
+      "en": "Yogurt and cheese",
+      "it": "Yogurt e formaggio"
+     },
+     {
+      "en": "Wine and beer",
+      "it": "Vino e birra"
+     }
+    ]
+   },
+   {
+    "id": "eating-well",
+    "title": {
+     "en": "Eating well",
+     "it": "Mangiare bene"
+    },
+    "about": {
+     "it": "Cosa si sa, cosa è moda"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Reading a label",
+      "it": "Leggere un’etichetta"
+     },
+     {
+      "en": "Diets",
+      "it": "Le diete"
+     },
+     {
+      "en": "Superfoods",
+      "it": "I superfood"
+     },
+     {
+      "en": "How much is enough",
+      "it": "Quanto basta"
+     }
+    ]
+   },
+   {
+    "id": "from-field-to-plate",
+    "title": {
+     "en": "From field to plate",
+     "it": "Dal campo al piatto"
+    },
+    "about": {
+     "it": "Storia, viaggi, pianeta"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Food that travelled",
+      "it": "Il cibo che ha viaggiato"
+     },
+     {
+      "en": "Spices",
+      "it": "Le spezie"
+     },
+     {
+      "en": "What weighs on the planet",
+      "it": "Cosa pesa sul pianeta"
+     },
+     {
+      "en": "Waste",
+      "it": "Lo spreco"
+     }
+    ]
+   }
+  ],
+  "life": [
+   {
+    "id": "know-yourself",
+    "title": {
+     "en": "Know yourself",
+     "it": "Conoscersi"
+    },
+    "about": {
+     "it": "Valori, forze, punti ciechi"
+    },
+    "have": 1,
+    "parts": [
+     {
+      "en": "What matters to you",
+      "it": "Cosa conta per te"
+     },
+     {
+      "en": "What you’re good at",
+      "it": "In cosa sei bravo"
+     },
+     {
+      "en": "What you don’t see in yourself",
+      "it": "Cosa non vedi di te"
+     },
+     {
+      "en": "Who you want to be",
+      "it": "Chi vuoi diventare"
+     }
+    ]
+   },
+   {
+    "id": "time-and-attention",
+    "title": {
+     "en": "Time and attention",
+     "it": "Tempo e attenzione"
+    },
+    "about": {
+     "it": "Dove vanno le tue ore"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Where your day goes",
+      "it": "Dove va la tua giornata"
+     },
+     {
+      "en": "One thing at a time",
+      "it": "Una cosa alla volta"
+     },
+     {
+      "en": "The phone",
+      "it": "Il telefono"
+     },
+     {
+      "en": "Saying no",
+      "it": "Dire di no"
+     }
+    ]
+   },
+   {
+    "id": "habits",
+    "title": {
+     "en": "Habits",
+     "it": "Abitudini"
+    },
+    "about": {
+     "it": "Piccole cose che restano"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Starting small",
+      "it": "Cominciare piccolo"
+     },
+     {
+      "en": "The right place",
+      "it": "Il posto giusto"
+     },
+     {
+      "en": "Missing a day",
+      "it": "Saltare un giorno"
+     },
+     {
+      "en": "Stopping",
+      "it": "Smettere"
+     }
+    ]
+   },
+   {
+    "id": "decide",
+    "title": {
+     "en": "Decide",
+     "it": "Decidere"
+    },
+    "about": {
+     "it": "Pensare prima di scegliere"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "What’s the real question",
+      "it": "Qual è la vera domanda"
+     },
+     {
+      "en": "Choices you can undo",
+      "it": "Scelte che si possono rifare"
+     },
+     {
+      "en": "Thinking of the worst",
+      "it": "Pensare al peggio"
+     },
+     {
+      "en": "Deciding together",
+      "it": "Decidere in due"
+     }
+    ]
+   },
+   {
+    "id": "talk-and-listen",
+    "title": {
+     "en": "Talk and listen",
+     "it": "Parlare e ascoltare"
+    },
+    "about": {
+     "it": "Relazioni, domande, litigi"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Really listening",
+      "it": "Ascoltare davvero"
+     },
+     {
+      "en": "The right question",
+      "it": "La domanda giusta"
+     },
+     {
+      "en": "Arguing well",
+      "it": "Litigare bene"
+     },
+     {
+      "en": "Saying sorry",
+      "it": "Chiedere scusa"
+     }
+    ]
+   },
+   {
+    "id": "work-and-money",
+    "title": {
+     "en": "Work and money",
+     "it": "Lavoro e soldi"
+    },
+    "about": {
+     "it": "Crescere, guadagnare, bastare"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Choosing a job",
+      "it": "Scegliere un lavoro"
+     },
+     {
+      "en": "Learning anything",
+      "it": "Imparare qualsiasi cosa"
+     },
+     {
+      "en": "Spending and saving",
+      "it": "Spendere e mettere da parte"
+     },
+     {
+      "en": "How much is enough",
+      "it": "Quanto è abbastanza"
+     }
+    ]
+   },
+   {
+    "id": "when-its-hard",
+    "title": {
+     "en": "When it’s hard",
+     "it": "Quando è dura"
+    },
+    "about": {
+     "it": "Cadute, senso, ripartire"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "When it goes wrong",
+      "it": "Quando va storto"
+     },
+     {
+      "en": "Asking for a hand",
+      "it": "Chiedere una mano"
+     },
+     {
+      "en": "Losing someone",
+      "it": "Perdere qualcuno"
+     },
+     {
+      "en": "Starting again",
+      "it": "Ricominciare"
+     }
+    ]
+   }
+  ],
+  "thinking": [
+   {
+    "id": "facts-opinions-arguments",
+    "title": {
+     "en": "Facts, opinions, arguments",
+     "it": "Fatti, opinioni, argomenti"
+    },
+    "about": {
+     "it": "Di cosa stiamo parlando"
+    },
+    "have": 0,
+    "parts": [
+     {
+      "en": "A fact can be checked",
+      "it": "Un fatto si può controllare"
+     },
+     {
+      "en": "What an opinion is",
+      "it": "Cos’è un’opinione"
+     },
+     {
+      "en": "The reasons behind",
+      "it": "Le ragioni dietro"
+     },
+     {
+      "en": "Disagreeing without fighting",
+      "it": "Discutere senza litigare"
+     }
+    ]
+   },
+   {
+    "id": "tricks-of-the-mind",
+    "title": {
+     "en": "Tricks of the mind",
+     "it": "Gli scherzi della mente"
+    },
+    "about": {
+     "it": "La prima idea che viene"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "The first answer",
+      "it": "La prima risposta"
+     },
+     {
+      "en": "Seeing what you believe",
+      "it": "Vedere quello che credi"
+     },
+     {
+      "en": "What you don’t see",
+      "it": "Quello che non vedi"
+     },
+     {
+      "en": "Good money after bad",
+      "it": "Buttare altri soldi"
+     }
+    ]
+   },
+   {
+    "id": "cause-or-coincidence",
+    "title": {
+     "en": "Cause or coincidence",
+     "it": "Causa o coincidenza"
+    },
+    "about": {
+     "it": "Cosa produce cosa"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Two things together",
+      "it": "Due cose insieme"
+     },
+     {
+      "en": "A third thing",
+      "it": "Una terza cosa"
+     },
+     {
+      "en": "It would have passed anyway",
+      "it": "Sarebbe passato comunque"
+     },
+     {
+      "en": "Running the test",
+      "it": "Fare la prova"
+     }
+    ]
+   },
+   {
+    "id": "chance-and-numbers",
+    "title": {
+     "en": "Chance and numbers",
+     "it": "Il caso e i numeri"
+    },
+    "about": {
+     "it": "Probabilità, medie"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "How often it happens",
+      "it": "Quanto spesso succede"
+     },
+     {
+      "en": "Averages hide",
+      "it": "La media nasconde"
+     },
+     {
+      "en": "After a record",
+      "it": "Dopo un record"
+     },
+     {
+      "en": "Tests and rare cases",
+      "it": "I test e i casi rari"
+     }
+    ]
+   },
+   {
+    "id": "read-the-evidence",
+    "title": {
+     "en": "Read the evidence",
+     "it": "Leggere le prove"
+    },
+    "about": {
+     "it": "Quanto vale una prova"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "A story isn’t proof",
+      "it": "Una storia non è una prova"
+     },
+     {
+      "en": "Who was missing",
+      "it": "Chi mancava"
+     },
+     {
+      "en": "Many studies together",
+      "it": "Più studi insieme"
+     },
+     {
+      "en": "How sure to be",
+      "it": "Quanto essere sicuri"
+     }
+    ]
+   },
+   {
+    "id": "who-to-trust",
+    "title": {
+     "en": "Who to trust",
+     "it": "Di chi fidarsi"
+    },
+    "about": {
+     "it": "Esperti, notizie, bugie"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "Who is an expert",
+      "it": "Chi è un esperto"
+     },
+     {
+      "en": "Who gains",
+      "it": "Chi ci guadagna"
+     },
+     {
+      "en": "Reading the news",
+      "it": "Leggere una notizia"
+     },
+     {
+      "en": "Fake photos and videos",
+      "it": "Foto e video falsi"
+     }
+    ]
+   },
+   {
+    "id": "change-your-mind",
+    "title": {
+     "en": "Change your mind",
+     "it": "Cambiare idea"
+    },
+    "about": {
+     "it": "Il pensiero di uno scienziato"
+    },
+    "have": 2,
+    "parts": [
+     {
+      "en": "What would change your mind",
+      "it": "Cosa ti farebbe cambiare idea"
+     },
+     {
+      "en": "The other side at its best",
+      "it": "L’idea opposta, al meglio"
+     },
+     {
+      "en": "Saying “I don’t know”",
+      "it": "Dire «non lo so»"
+     },
+     {
+      "en": "Staying curious",
+      "it": "Restare curiosi"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -41,6 +41,9 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   // The first run is walked as it was, its questions first, unless a test
   // is about the one that opens on a card.
   AppState.contactForced = false;
+  // And it is that first run, not the start that took its place
+  // (lib/start/start_flow.dart), which has tests of its own.
+  AppState.startForced = false;
   // The evening's retention screens (day's end, level, week) stay on: they
   // give way to every other evening moment (RetentionEvening.yields).
   RetentionEvening.enabled = true;

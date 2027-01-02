@@ -10623,4 +10623,538 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get pathNextStep => 'Prossima tappa';
+
+  @override
+  String get startPartTastes => 'I tuoi gusti';
+
+  @override
+  String get startPartTaste => 'Un assaggio';
+
+  @override
+  String get startPartRhythm => 'Il tuo ritmo';
+
+  @override
+  String get startPartBegin => 'Il tuo inizio';
+
+  @override
+  String get startGoOn => 'Continua';
+
+  @override
+  String get startLater => 'Più tardi';
+
+  @override
+  String get startOpenTitle => 'Due minuti,\ne ne sai più di ieri.';
+
+  @override
+  String get startOpenLine => 'Cinque carte al giorno, scelte per te.';
+
+  @override
+  String get startWhyCuriosityLine => 'Sapere come funzionano le cose';
+
+  @override
+  String get startWhyWorkLine => 'Ragionare e decidere meglio';
+
+  @override
+  String get startWhySocial => 'Al posto dei social';
+
+  @override
+  String get startWhySocialLine => 'Due minuti spesi meglio';
+
+  @override
+  String get startWhyCuriosityEcho =>
+      'Prima le domande che *restano in testa*.';
+
+  @override
+  String get startWhyWorkEcho => 'Prima economia, decisioni e *persone*.';
+
+  @override
+  String get startWhyImpressEcho => 'Prima le storie *da raccontare*.';
+
+  @override
+  String get startWhySocialEcho =>
+      'Cinque carte, e poi basta. *Qui non si scorre all’infinito.*';
+
+  @override
+  String startThreeTitle(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Scegli le tre che ami',
+      two: 'Scegli le due che ami',
+      one: 'Scegli quella che ami',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String startThreeLeft(String n) {
+    String _temp0 = intl.Intl.selectLogic(n, {
+      '1': 'Ancora una',
+      '2': 'Ancora due',
+      '3': 'Scegline tre',
+      'other': 'Scegline $n',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get startLevelTitle => 'Quanto ne sai già?';
+
+  @override
+  String get startLevelLine => 'Tocca il livello: la domanda cambia.';
+
+  @override
+  String get startLevelZero => 'Da zero';
+
+  @override
+  String get startLevelSome => 'Qualcosa';
+
+  @override
+  String get startLevelLots => 'Parecchio';
+
+  @override
+  String get startPlayTitle => 'Tocca a te';
+
+  @override
+  String get startTurnTitle => 'Toccala per girarla';
+
+  @override
+  String get startPlayTooTitle => 'Prova anche questa';
+
+  @override
+  String startForLoved(String subject) {
+    return 'Scelta per te: $subject';
+  }
+
+  @override
+  String get startForSurprise => 'Scelta per sorprenderti';
+
+  @override
+  String get startLikeTitle => 'Ti piace? Tieni premuto';
+
+  @override
+  String get startLikeLine => 'E ne arriveranno altre così.';
+
+  @override
+  String get startSwipeTitle => 'Ora scorri a sinistra';
+
+  @override
+  String get startSwipeLine => 'Arriva la prossima.';
+
+  @override
+  String get startDownTitle => 'Non fa per te? Giù';
+
+  @override
+  String get startDownLine => 'Lanciala in basso: ne vedrai meno così.';
+
+  @override
+  String get startLastTitle => 'L’ultima è tutta tua';
+
+  @override
+  String get startFreeTitle => 'Quando vuoi, avanti';
+
+  @override
+  String get startFreeLine => 'Scorri, tieni o lancia giù: fai tu.';
+
+  @override
+  String get startMoreTitle => 'Ne arriveranno altre';
+
+  @override
+  String startMoreLine(String subject) {
+    return 'Più $subject tra le tue cinque.';
+  }
+
+  @override
+  String get startLessToast => 'Ne vedrai meno così';
+
+  @override
+  String startKeptTitle(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Tre cose nuove, già tue',
+      two: 'Due cose nuove, già tue',
+      one: 'Una cosa nuova, già tua',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String startKeptSeconds(int s) {
+    return 'Ci hai messo $s secondi.';
+  }
+
+  @override
+  String startKeptMinutes(int m, int s) {
+    return 'Ci hai messo $m min $s s.';
+  }
+
+  @override
+  String get startKeptLine => 'Tre carte, tre cose che restano.';
+
+  @override
+  String get startKeptYear =>
+      'cose nuove in un anno,\ncon cinque carte al giorno';
+
+  @override
+  String get startBookTitle => 'Quale apriresti stasera?';
+
+  @override
+  String get startBookLine => 'Il succo di un libro vero, in pochi minuti.';
+
+  @override
+  String get startBookNone => 'Scegline uno';
+
+  @override
+  String get startBookKeep => 'Mettilo da parte';
+
+  @override
+  String startBookMeta(String title, int n) {
+    return '$title · $n min';
+  }
+
+  @override
+  String get startSkillsTitle => 'Cosa vuoi allenare?';
+
+  @override
+  String get startSkillsLine => 'Fino a tre. Le cambi quando vuoi.';
+
+  @override
+  String get startSkillsNone => 'Scegline almeno una';
+
+  @override
+  String startSkillsEcho(String skill) {
+    return '*$skill*: carte e libri in Esplora.';
+  }
+
+  @override
+  String get startBrakeTitle => 'Cosa ti frena di solito?';
+
+  @override
+  String get startBrakeLine => 'Toccane uno: la risposta è già qui.';
+
+  @override
+  String get startBrakeTime => 'Ho poco tempo';
+
+  @override
+  String get startBrakeTimeLine => 'Le giornate sono già piene';
+
+  @override
+  String get startBrakeTimeSaid => 'Bastano due minuti.';
+
+  @override
+  String get startBrakeTimeWhy => 'Cinque carte, e per oggi hai finito.';
+
+  @override
+  String get startBrakeWhere => 'Non so da dove partire';
+
+  @override
+  String get startBrakeWhereLine => 'Troppe cose, nessun ordine';
+
+  @override
+  String get startBrakeWhereSaid => 'Parti da qui.';
+
+  @override
+  String get startBrakeWhereWhy => 'Una tappa alla volta, nell’ordine giusto.';
+
+  @override
+  String get startBrakeStop => 'Comincio, poi smetto';
+
+  @override
+  String get startBrakeStopLine => 'Dura una settimana';
+
+  @override
+  String get startBrakeStopSaid => 'Salti un giorno? La serie regge.';
+
+  @override
+  String get startBrakeStopWhy => 'Un jolly copre il buco al posto tuo.';
+
+  @override
+  String get startBrakeForget => 'Poi dimentico tutto';
+
+  @override
+  String get startBrakeForgetLine => 'Il giorno dopo non c’è più';
+
+  @override
+  String get startBrakeForgetSaid => 'Quello che sbagli torna.';
+
+  @override
+  String startBrakeForgetWhy(int a, int b, int c) {
+    return 'Dopo $a, $b e $c giorni, finché lo sai.';
+  }
+
+  @override
+  String startSteps(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n tappe di $subject, in ordine',
+      one: '1 tappa di $subject, in ordine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String startDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n giorni',
+      one: '1 giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get startWhenTitle => 'Quando leggi di solito?';
+
+  @override
+  String get startWhenLine => 'Una sola notifica al giorno, a quell’ora.';
+
+  @override
+  String get startWhenBreak => 'Pausa';
+
+  @override
+  String startWhenRemind(String time) {
+    return 'Ricordamelo alle $time';
+  }
+
+  @override
+  String get startGoalLine => 'Due minuti al giorno. Per quanti di fila?';
+
+  @override
+  String get startGoalEasy => 'Facile';
+
+  @override
+  String get startGoalSerious => 'Serio';
+
+  @override
+  String get startGoalIntense => 'Intenso';
+
+  @override
+  String startGoalEcho(int n, int m) {
+    return '*$n cose nuove*, in $m minuti in tutto.';
+  }
+
+  @override
+  String startGoalEchoHour(int n) {
+    return '*$n cose nuove*, in un’ora in tutto.';
+  }
+
+  @override
+  String get startGoalHold => 'Tieni premuto: lo prometto';
+
+  @override
+  String get startGoalHolding => 'Continua a tenere…';
+
+  @override
+  String get startGoalAlmost => 'Ancora un attimo…';
+
+  @override
+  String get startPromisedTitle => 'Promesso.';
+
+  @override
+  String startPromisedLine(String n) {
+    String _temp0 = intl.Intl.selectLogic(n, {
+      '3': 'Tre giorni, due minuti al giorno.',
+      '7': 'Sette giorni, due minuti al giorno.',
+      '14': 'Quattordici giorni, due minuti al giorno.',
+      '30': 'Trenta giorni, due minuti al giorno.',
+      'other': '$n giorni, due minuti al giorno.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get startMakingTitle => 'Sto scegliendo per te…';
+
+  @override
+  String get startMakingLine => 'Con quello che mi hai detto.';
+
+  @override
+  String get startReadyTitle => 'Il tuo inizio è pronto';
+
+  @override
+  String get startReadyCuriosity =>
+      'Domande che restano in testa, ogni giorno.';
+
+  @override
+  String get startReadyWork => 'Cose che usi già domani, ogni giorno.';
+
+  @override
+  String get startReadyImpress => 'Storie da raccontare a cena, ogni giorno.';
+
+  @override
+  String get startReadySocial => 'Cinque carte al giorno, e poi basta.';
+
+  @override
+  String get startReadyPlain => 'Un inizio per tutti i gusti.';
+
+  @override
+  String get startReadyFive => 'Le tue cinque di oggi';
+
+  @override
+  String startReadyRead(String n) {
+    String _temp0 = intl.Intl.selectLogic(n, {
+      '0': 'Le prime',
+      '1': 'Una già letta',
+      '2': 'Due già lette',
+      '3': 'Tre già lette',
+      'other': '$n già lette',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String startReadyStep(String subject) {
+    return '$subject, tappa 1';
+  }
+
+  @override
+  String get startReadySilent => 'Senza promemoria';
+
+  @override
+  String get startSaveTitle => 'Salva il tuo inizio';
+
+  @override
+  String get startSaveLine => 'Cambi telefono, e ritrovi tutto.';
+
+  @override
+  String get startPassSince => 'Dal';
+
+  @override
+  String get startPassGoal => 'Obiettivo';
+
+  @override
+  String get startBackTitle => 'Riprendi da dove eri';
+
+  @override
+  String get startBackLine => 'Niente domande: è tutto come l’hai lasciato.';
+
+  @override
+  String get startOfferTitle => 'Prova tutto *Astute+*';
+
+  @override
+  String startOfferLine(String n) {
+    String _temp0 = intl.Intl.selectLogic(n, {
+      '7': 'Sette giorni gratis.',
+      '14': 'Quattordici giorni gratis.',
+      'other': '$n giorni gratis.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get startOfferCards => 'Tutte e cinque scelte per te';
+
+  @override
+  String get startOfferCardsLine => 'Ogni giorno, sulle materie che ami';
+
+  @override
+  String startOfferBooks(int n) {
+    return '$n libri in pochi minuti';
+  }
+
+  @override
+  String startOfferBooksLine(String title) {
+    return 'Comincia da $title';
+  }
+
+  @override
+  String get startOfferPaths => 'Ogni percorso, fino in fondo';
+
+  @override
+  String startOfferPathsLine(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n tappe solo di $subject',
+      one: '1 tappa solo di $subject',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get startOfferAsk => 'Un assistente su ogni carta';
+
+  @override
+  String get startOfferAskLine => 'Chiedi, e te la spiega meglio';
+
+  @override
+  String get startOfferFreezes => 'Più jolly per la tua serie';
+
+  @override
+  String get startOfferFreezesLine => 'Salti un giorno, e non riparti da zero';
+
+  @override
+  String get startOfferMisses => 'Quello che sbagli torna';
+
+  @override
+  String get startOfferMissesLine => 'Tra le tue cinque, finché lo sai';
+
+  @override
+  String get startOfferTodayLine => 'Si apre tutto';
+
+  @override
+  String get startOfferWarn => 'Ti avvisiamo';
+
+  @override
+  String get startOfferPay => 'Primo pagamento';
+
+  @override
+  String startOfferPrice(String price, String month) {
+    return 'Poi *$price l’anno*, cioè $month al mese.\nDisdici quando vuoi.';
+  }
+
+  @override
+  String startOfferPriceOnly(String price) {
+    return 'Poi *$price l’anno*.\nDisdici quando vuoi.';
+  }
+
+  @override
+  String startOfferStart(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Inizia i $n giorni gratis',
+      one: 'Inizia il giorno gratis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String startGiftTitle(String n) {
+    String _temp0 = intl.Intl.selectLogic(n, {
+      '1': 'Un giorno in regalo',
+      '7': 'Una settimana in regalo',
+      'other': '$n giorni in regalo',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get startGiftLine => 'Tutto Astute+. Niente carta, niente rinnovo.';
+
+  @override
+  String startGiftUntil(String date) {
+    return 'Fino a *$date*.\nPoi le tue cinque restano gratis.';
+  }
+
+  @override
+  String get startGiftGo => 'Comincia';
+
+  @override
+  String get startBackStreak => 'La tua serie';
+
+  @override
+  String get startBackStreakSafe => 'Al sicuro';
+
+  @override
+  String get startBackBooks => 'I tuoi libri';
+
+  @override
+  String get startBackBooksHere => 'Tutti qui';
+
+  @override
+  String get startInEnglish => 'Per ora le carte sono in inglese.';
 }

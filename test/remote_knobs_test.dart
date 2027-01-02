@@ -173,6 +173,7 @@ import 'package:astuto/screens/reader_library_screen.dart'
     show ReaderLibraryScreen;
 import 'package:astuto/screens/skills_hub_screen.dart' show SkillScreen;
 import 'package:astuto/screens/paywall_screen.dart';
+import 'package:astuto/start/start_remote.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/state/gift.dart' show kTrialEndPage;
 import 'package:astuto/state/sixth_line.dart' show kSixthSellNights;
@@ -668,6 +669,26 @@ final List<Object> _declared = [
   AppState.kSuggestMinFinished,
   AppState.kSuggestLeanKnob,
   AppState.kLovesSeedPct,
+  // The start.
+  AppState.kStartFlag,
+  kStartPages,
+  kStartReasons,
+  kStartSkills,
+  kStartBrakes,
+  kStartPerks,
+  kStartPerksMost,
+  kStartSkillsMost,
+  kStartCards,
+  kStartBooks,
+  kStartHold,
+  kStartMaking,
+  kStartShade,
+  kStartColour,
+  kStartLight,
+  kStartWall,
+  ...kStartWhyCards.values,
+  kStartLevelCards,
+  kStartBookIds,
 ];
 
 Map<String, Object?> _asListed(List<Object> knobs) {

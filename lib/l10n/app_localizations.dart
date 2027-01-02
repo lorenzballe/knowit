@@ -14780,6 +14780,822 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next step'**
   String get pathNextStep;
+
+  /// The first part of the first run, over its pages
+  ///
+  /// In en, this message translates to:
+  /// **'Your tastes'**
+  String get startPartTastes;
+
+  /// The second part of the first run, over its pages: three real cards and a book
+  ///
+  /// In en, this message translates to:
+  /// **'A first taste'**
+  String get startPartTaste;
+
+  /// The third part of the first run, over its pages
+  ///
+  /// In en, this message translates to:
+  /// **'Your rhythm'**
+  String get startPartRhythm;
+
+  /// The last part of the first run, over its pages
+  ///
+  /// In en, this message translates to:
+  /// **'Your start'**
+  String get startPartBegin;
+
+  /// The one button of the first run, on to the next page
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get startGoOn;
+
+  /// Passes over saving the start to an account
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get startLater;
+
+  /// The welcome’s title, on two lines
+  ///
+  /// In en, this message translates to:
+  /// **'Two minutes, and you know\nmore than yesterday.'**
+  String get startOpenTitle;
+
+  /// Under the welcome’s title
+  ///
+  /// In en, this message translates to:
+  /// **'Five cards a day, chosen for you.'**
+  String get startOpenLine;
+
+  /// Under Out of curiosity
+  ///
+  /// In en, this message translates to:
+  /// **'Know how things work'**
+  String get startWhyCuriosityLine;
+
+  /// Under For work
+  ///
+  /// In en, this message translates to:
+  /// **'Think and decide better'**
+  String get startWhyWorkLine;
+
+  /// The fourth reason to learn
+  ///
+  /// In en, this message translates to:
+  /// **'Instead of scrolling'**
+  String get startWhySocial;
+
+  /// Under Instead of scrolling
+  ///
+  /// In en, this message translates to:
+  /// **'Two minutes better spent'**
+  String get startWhySocialLine;
+
+  /// What the app does with the answer Out of curiosity; the words between the stars are set strong
+  ///
+  /// In en, this message translates to:
+  /// **'First, the questions that *stay with you*.'**
+  String get startWhyCuriosityEcho;
+
+  /// What the app does with the answer For work; the words between the stars are set strong
+  ///
+  /// In en, this message translates to:
+  /// **'First, economics, decisions and *people*.'**
+  String get startWhyWorkEcho;
+
+  /// What the app does with the answer To impress; the words between the stars are set strong
+  ///
+  /// In en, this message translates to:
+  /// **'First, the stories *worth telling*.'**
+  String get startWhyImpressEcho;
+
+  /// What the app does with the answer Instead of scrolling; the words between the stars are set strong
+  ///
+  /// In en, this message translates to:
+  /// **'Five cards, and that’s it. *No endless feed.*'**
+  String get startWhySocialEcho;
+
+  /// The page that asks which subjects the reader loves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Pick the one you love} =2{Pick the two you love} other{Pick the three you love}}'**
+  String startThreeTitle(int n);
+
+  /// On the button: how many subjects are left to pick
+  ///
+  /// In en, this message translates to:
+  /// **'{n, select, 1{One more} 2{Two more} 3{Pick three} other{Pick {n}}}'**
+  String startThreeLeft(String n);
+
+  /// The page that asks the level in each loved subject
+  ///
+  /// In en, this message translates to:
+  /// **'How much do you know?'**
+  String get startLevelTitle;
+
+  /// Under it: each level shows a real question of it
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a level: the question changes.'**
+  String get startLevelLine;
+
+  /// The lowest level, on a switch of three
+  ///
+  /// In en, this message translates to:
+  /// **'From zero'**
+  String get startLevelZero;
+
+  /// The middle level, on a switch of three
+  ///
+  /// In en, this message translates to:
+  /// **'A little'**
+  String get startLevelSome;
+
+  /// The highest level, on a switch of three
+  ///
+  /// In en, this message translates to:
+  /// **'A lot'**
+  String get startLevelLots;
+
+  /// Over the first real card, which asks something: the reader plays it
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn'**
+  String get startPlayTitle;
+
+  /// Over the first real card, which only turns
+  ///
+  /// In en, this message translates to:
+  /// **'Tap it to turn it'**
+  String get startTurnTitle;
+
+  /// Over the second real card
+  ///
+  /// In en, this message translates to:
+  /// **'Try this one too'**
+  String get startPlayTooTitle;
+
+  /// Why this card: one of the subjects just picked
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen for you: {subject}'**
+  String startForLoved(String subject);
+
+  /// Why this card: one from another subject
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen to surprise you'**
+  String get startForSurprise;
+
+  /// Teaches the like: the card is held
+  ///
+  /// In en, this message translates to:
+  /// **'Like it? Press and hold'**
+  String get startLikeTitle;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'More like it will come.'**
+  String get startLikeLine;
+
+  /// Teaches how a card is sent on
+  ///
+  /// In en, this message translates to:
+  /// **'Now swipe left'**
+  String get startSwipeTitle;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'The next one comes up.'**
+  String get startSwipeLine;
+
+  /// Teaches less like this: the card is thrown down
+  ///
+  /// In en, this message translates to:
+  /// **'Not for you? Throw it down'**
+  String get startDownTitle;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'You’ll see fewer like it.'**
+  String get startDownLine;
+
+  /// Over the third real card
+  ///
+  /// In en, this message translates to:
+  /// **'The last one is all yours'**
+  String get startLastTitle;
+
+  /// Over the third real card, once it has been played
+  ///
+  /// In en, this message translates to:
+  /// **'Whenever you like, go on'**
+  String get startFreeTitle;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe, hold or throw it down: up to you.'**
+  String get startFreeLine;
+
+  /// A card was just liked
+  ///
+  /// In en, this message translates to:
+  /// **'More like it will come'**
+  String get startMoreTitle;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'More {subject} among your five.'**
+  String startMoreLine(String subject);
+
+  /// A card was just thrown down
+  ///
+  /// In en, this message translates to:
+  /// **'You’ll see fewer like it'**
+  String get startLessToast;
+
+  /// After the three real cards
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{One new thing, already yours} =2{Two new things, already yours} other{Three new things, already yours}}'**
+  String startKeptTitle(int n);
+
+  /// How long the three cards took, under a minute
+  ///
+  /// In en, this message translates to:
+  /// **'It took you {s} seconds.'**
+  String startKeptSeconds(int s);
+
+  /// How long the three cards took
+  ///
+  /// In en, this message translates to:
+  /// **'It took you {m} min {s} s.'**
+  String startKeptMinutes(int m, int s);
+
+  /// The same line where the time was long
+  ///
+  /// In en, this message translates to:
+  /// **'Three cards, three things that stay.'**
+  String get startKeptLine;
+
+  /// Beside the number of new things in a year, on two lines
+  ///
+  /// In en, this message translates to:
+  /// **'new things in a year,\nwith five cards a day'**
+  String get startKeptYear;
+
+  /// Six covers: which one would the reader open
+  ///
+  /// In en, this message translates to:
+  /// **'Which would you open tonight?'**
+  String get startBookTitle;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'The heart of a real book, in a few minutes.'**
+  String get startBookLine;
+
+  /// On the button until a cover is picked
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one'**
+  String get startBookNone;
+
+  /// Keeps the picked book on the reader’s list
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it for later'**
+  String get startBookKeep;
+
+  /// The picked book: its title and its minutes
+  ///
+  /// In en, this message translates to:
+  /// **'{title} · {n} min'**
+  String startBookMeta(String title, int n);
+
+  /// What the reader wants to train
+  ///
+  /// In en, this message translates to:
+  /// **'What do you want to train?'**
+  String get startSkillsTitle;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'Up to three. Change them whenever you like.'**
+  String get startSkillsLine;
+
+  /// On the button until a skill is picked
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one'**
+  String get startSkillsNone;
+
+  /// What the app does with the skill just picked; the words between the stars are set strong
+  ///
+  /// In en, this message translates to:
+  /// **'*{skill}*: cards and books in Explore.'**
+  String startSkillsEcho(String skill);
+
+  /// What usually stops the reader from learning
+  ///
+  /// In en, this message translates to:
+  /// **'What usually stops you?'**
+  String get startBrakeTitle;
+
+  /// Under it: each row opens on its answer
+  ///
+  /// In en, this message translates to:
+  /// **'Tap one: the answer is right here.'**
+  String get startBrakeLine;
+
+  /// A brake
+  ///
+  /// In en, this message translates to:
+  /// **'I’m short on time'**
+  String get startBrakeTime;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'My days are already full'**
+  String get startBrakeTimeLine;
+
+  /// The app’s answer to it
+  ///
+  /// In en, this message translates to:
+  /// **'Two minutes is enough.'**
+  String get startBrakeTimeSaid;
+
+  /// Under the answer
+  ///
+  /// In en, this message translates to:
+  /// **'Five cards, and you’re done for the day.'**
+  String get startBrakeTimeWhy;
+
+  /// A brake
+  ///
+  /// In en, this message translates to:
+  /// **'I don’t know where to start'**
+  String get startBrakeWhere;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'Too many things, no order'**
+  String get startBrakeWhereLine;
+
+  /// The app’s answer to it, under the first steps of a path
+  ///
+  /// In en, this message translates to:
+  /// **'Start here.'**
+  String get startBrakeWhereSaid;
+
+  /// Under the answer
+  ///
+  /// In en, this message translates to:
+  /// **'One step at a time, in the right order.'**
+  String get startBrakeWhereWhy;
+
+  /// A brake
+  ///
+  /// In en, this message translates to:
+  /// **'I start, then I stop'**
+  String get startBrakeStop;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'It lasts a week'**
+  String get startBrakeStopLine;
+
+  /// The app’s answer to it, under a week with one day covered
+  ///
+  /// In en, this message translates to:
+  /// **'Miss a day? Your streak holds.'**
+  String get startBrakeStopSaid;
+
+  /// Under the answer
+  ///
+  /// In en, this message translates to:
+  /// **'A freeze covers the gap for you.'**
+  String get startBrakeStopWhy;
+
+  /// A brake
+  ///
+  /// In en, this message translates to:
+  /// **'Then I forget it all'**
+  String get startBrakeForget;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'The next day it’s gone'**
+  String get startBrakeForgetLine;
+
+  /// The app’s answer to it, under a curve of memory
+  ///
+  /// In en, this message translates to:
+  /// **'What you miss comes back.'**
+  String get startBrakeForgetSaid;
+
+  /// Under the answer: the days after which a missed card comes back
+  ///
+  /// In en, this message translates to:
+  /// **'After {a}, {b} and {c} days, until you know it.'**
+  String startBrakeForgetWhy(int a, int b, int c);
+
+  /// How many steps a subject’s path has
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 step of {subject}, in order} other{{n} steps of {subject}, in order}}'**
+  String startSteps(int n, String subject);
+
+  /// A number of days
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day} other{{n} days}}'**
+  String startDays(int n);
+
+  /// When the reader usually reads
+  ///
+  /// In en, this message translates to:
+  /// **'When do you usually read?'**
+  String get startWhenTitle;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'One notification a day, at that time.'**
+  String get startWhenLine;
+
+  /// The middle of the day, on a switch of three
+  ///
+  /// In en, this message translates to:
+  /// **'Break'**
+  String get startWhenBreak;
+
+  /// On the button: turns the reminder on
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me at {time}'**
+  String startWhenRemind(String time);
+
+  /// Under Set a goal
+  ///
+  /// In en, this message translates to:
+  /// **'Two minutes a day. For how many in a row?'**
+  String get startGoalLine;
+
+  /// Under the smallest goal
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get startGoalEasy;
+
+  /// Under the third goal
+  ///
+  /// In en, this message translates to:
+  /// **'Serious'**
+  String get startGoalSerious;
+
+  /// Under the largest goal
+  ///
+  /// In en, this message translates to:
+  /// **'Intense'**
+  String get startGoalIntense;
+
+  /// What the goal comes to; the words between the stars are set strong
+  ///
+  /// In en, this message translates to:
+  /// **'*{n} new things*, in {m} minutes all told.'**
+  String startGoalEcho(int n, int m);
+
+  /// The same, where it comes to an hour
+  ///
+  /// In en, this message translates to:
+  /// **'*{n} new things*, in an hour all told.'**
+  String startGoalEchoHour(int n);
+
+  /// On the button, which is held
+  ///
+  /// In en, this message translates to:
+  /// **'Press and hold: I promise'**
+  String get startGoalHold;
+
+  /// On the button while it is held
+  ///
+  /// In en, this message translates to:
+  /// **'Keep holding…'**
+  String get startGoalHolding;
+
+  /// On the button near the end of the hold
+  ///
+  /// In en, this message translates to:
+  /// **'Almost there…'**
+  String get startGoalAlmost;
+
+  /// The goal promised
+  ///
+  /// In en, this message translates to:
+  /// **'Promised.'**
+  String get startPromisedTitle;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'{n, select, 3{Three days, two minutes a day.} 7{Seven days, two minutes a day.} 14{Fourteen days, two minutes a day.} 30{Thirty days, two minutes a day.} other{{n} days, two minutes a day.}}'**
+  String startPromisedLine(String n);
+
+  /// While the reader’s start is put together
+  ///
+  /// In en, this message translates to:
+  /// **'Choosing for you…'**
+  String get startMakingTitle;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'From what you told me.'**
+  String get startMakingLine;
+
+  /// The reader’s start, put together
+  ///
+  /// In en, this message translates to:
+  /// **'Your start is ready'**
+  String get startReadyTitle;
+
+  /// Under it, for who learns out of curiosity
+  ///
+  /// In en, this message translates to:
+  /// **'Questions that stay with you, every day.'**
+  String get startReadyCuriosity;
+
+  /// Under it, for who learns for work
+  ///
+  /// In en, this message translates to:
+  /// **'Things you can use tomorrow, every day.'**
+  String get startReadyWork;
+
+  /// Under it, for who learns to impress
+  ///
+  /// In en, this message translates to:
+  /// **'Stories for the dinner table, every day.'**
+  String get startReadyImpress;
+
+  /// Under it, for who learns instead of scrolling
+  ///
+  /// In en, this message translates to:
+  /// **'Five cards a day, and that’s it.'**
+  String get startReadySocial;
+
+  /// Under it, for who gave no reason
+  ///
+  /// In en, this message translates to:
+  /// **'A start with a bit of everything.'**
+  String get startReadyPlain;
+
+  /// The tile of the day’s five cards
+  ///
+  /// In en, this message translates to:
+  /// **'Your five for today'**
+  String get startReadyFive;
+
+  /// Beside it: how many of them are read
+  ///
+  /// In en, this message translates to:
+  /// **'{n, select, 0{The first ones} 1{One already read} 2{Two already read} 3{Three already read} other{{n} already read}}'**
+  String startReadyRead(String n);
+
+  /// Under the name of a path’s first step
+  ///
+  /// In en, this message translates to:
+  /// **'{subject}, step 1'**
+  String startReadyStep(String subject);
+
+  /// Where the reader wanted no reminder
+  ///
+  /// In en, this message translates to:
+  /// **'No reminder'**
+  String get startReadySilent;
+
+  /// Saves the start to an account
+  ///
+  /// In en, this message translates to:
+  /// **'Save your start'**
+  String get startSaveTitle;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'Change phone, and it’s all still here.'**
+  String get startSaveLine;
+
+  /// On the pass, over the day the reader started
+  ///
+  /// In en, this message translates to:
+  /// **'Since'**
+  String get startPassSince;
+
+  /// On the pass, over the goal
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get startPassGoal;
+
+  /// A reader who already has an account
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up where you left off'**
+  String get startBackTitle;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'No questions: it’s all as you left it.'**
+  String get startBackLine;
+
+  /// The offer of the free trial; the words between the stars are painted
+  ///
+  /// In en, this message translates to:
+  /// **'Try all of *Astute+*'**
+  String get startOfferTitle;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'{n, select, 7{Seven days free.} 14{Fourteen days free.} other{{n} days free.}}'**
+  String startOfferLine(String n);
+
+  /// What Astute+ opens: the cards
+  ///
+  /// In en, this message translates to:
+  /// **'All five chosen for you'**
+  String get startOfferCards;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'Every day, from the subjects you love'**
+  String get startOfferCardsLine;
+
+  /// What Astute+ opens: the books
+  ///
+  /// In en, this message translates to:
+  /// **'{n} books in a few minutes'**
+  String startOfferBooks(int n);
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'Start with {title}'**
+  String startOfferBooksLine(String title);
+
+  /// What Astute+ opens: the paths
+  ///
+  /// In en, this message translates to:
+  /// **'Every path, to the end'**
+  String get startOfferPaths;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 step of {subject} alone} other{{n} steps of {subject} alone}}'**
+  String startOfferPathsLine(int n, String subject);
+
+  /// What Astute+ opens: the assistant
+  ///
+  /// In en, this message translates to:
+  /// **'An assistant on every card'**
+  String get startOfferAsk;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'Ask, and it explains it better'**
+  String get startOfferAskLine;
+
+  /// What Astute+ opens: more freezes
+  ///
+  /// In en, this message translates to:
+  /// **'More freezes for your streak'**
+  String get startOfferFreezes;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'Miss a day, and you don’t start over'**
+  String get startOfferFreezesLine;
+
+  /// What Astute+ opens: missed cards back in the day
+  ///
+  /// In en, this message translates to:
+  /// **'What you miss comes back'**
+  String get startOfferMisses;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'Among your five, until you know it'**
+  String get startOfferMissesLine;
+
+  /// Under Today, on the line of the free days
+  ///
+  /// In en, this message translates to:
+  /// **'Everything opens'**
+  String get startOfferTodayLine;
+
+  /// Under the day of the reminder, on the line of the free days
+  ///
+  /// In en, this message translates to:
+  /// **'We let you know'**
+  String get startOfferWarn;
+
+  /// Under the day of the first charge, on the line of the free days
+  ///
+  /// In en, this message translates to:
+  /// **'First payment'**
+  String get startOfferPay;
+
+  /// The price after the free days; the words between the stars are set strong
+  ///
+  /// In en, this message translates to:
+  /// **'Then *{price} a year*, {month} a month.\nCancel any time.'**
+  String startOfferPrice(String price, String month);
+
+  /// The same, where the store gives no price a month
+  ///
+  /// In en, this message translates to:
+  /// **'Then *{price} a year*.\nCancel any time.'**
+  String startOfferPriceOnly(String price);
+
+  /// On the button: starts the free trial
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Start the free day} other{Start the {n} free days}}'**
+  String startOfferStart(int n);
+
+  /// The new reader’s gift
+  ///
+  /// In en, this message translates to:
+  /// **'{n, select, 1{A day, on us} 7{A week, on us} other{{n} days, on us}}'**
+  String startGiftTitle(String n);
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'All of Astute+. No card, no renewal.'**
+  String get startGiftLine;
+
+  /// When the gift ends; the words between the stars are set strong
+  ///
+  /// In en, this message translates to:
+  /// **'Until *{date}*.\nThen your five stay free.'**
+  String startGiftUntil(String date);
+
+  /// On the button: on to the day’s cards
+  ///
+  /// In en, this message translates to:
+  /// **'Let’s begin'**
+  String get startGiftGo;
+
+  /// On the pass of a reader coming back, over what follows
+  ///
+  /// In en, this message translates to:
+  /// **'Your streak'**
+  String get startBackStreak;
+
+  /// Under "Your streak"
+  ///
+  /// In en, this message translates to:
+  /// **'Safe'**
+  String get startBackStreakSafe;
+
+  /// On the same pass, over what follows
+  ///
+  /// In en, this message translates to:
+  /// **'Your books'**
+  String get startBackBooks;
+
+  /// Under "Your books"
+  ///
+  /// In en, this message translates to:
+  /// **'All here'**
+  String get startBackBooksHere;
+
+  /// Said once to a reader whose app is not in English, before the first card they see
+  ///
+  /// In en, this message translates to:
+  /// **'For now, the cards are in English.'**
+  String get startInEnglish;
 }
 
 class _AppLocalizationsDelegate

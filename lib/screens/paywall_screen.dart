@@ -282,7 +282,7 @@ enum PaywallVariant {
       mark: l.paywallWhyImpressMark,
       line: l.paywallOutcomeLine,
     ),
-    null => (
+    LearnWhy.social || null => (
       title: l.paywallOutcomeTitle,
       mark: l.paywallOutcomeMark,
       line: l.paywallOutcomeLine,

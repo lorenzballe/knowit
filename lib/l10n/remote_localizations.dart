@@ -10706,4 +10706,608 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get pathNextStep => _words.text('pathNextStep') ?? _base.pathNextStep;
+
+  @override
+  String get startPartTastes =>
+      _words.text('startPartTastes') ?? _base.startPartTastes;
+
+  @override
+  String get startPartTaste =>
+      _words.text('startPartTaste') ?? _base.startPartTaste;
+
+  @override
+  String get startPartRhythm =>
+      _words.text('startPartRhythm') ?? _base.startPartRhythm;
+
+  @override
+  String get startPartBegin =>
+      _words.text('startPartBegin') ?? _base.startPartBegin;
+
+  @override
+  String get startGoOn => _words.text('startGoOn') ?? _base.startGoOn;
+
+  @override
+  String get startLater => _words.text('startLater') ?? _base.startLater;
+
+  @override
+  String get startOpenTitle =>
+      _words.text('startOpenTitle') ?? _base.startOpenTitle;
+
+  @override
+  String get startOpenLine =>
+      _words.text('startOpenLine') ?? _base.startOpenLine;
+
+  @override
+  String get startWhyCuriosityLine =>
+      _words.text('startWhyCuriosityLine') ?? _base.startWhyCuriosityLine;
+
+  @override
+  String get startWhyWorkLine =>
+      _words.text('startWhyWorkLine') ?? _base.startWhyWorkLine;
+
+  @override
+  String get startWhySocial =>
+      _words.text('startWhySocial') ?? _base.startWhySocial;
+
+  @override
+  String get startWhySocialLine =>
+      _words.text('startWhySocialLine') ?? _base.startWhySocialLine;
+
+  @override
+  String get startWhyCuriosityEcho =>
+      _words.text('startWhyCuriosityEcho') ?? _base.startWhyCuriosityEcho;
+
+  @override
+  String get startWhyWorkEcho =>
+      _words.text('startWhyWorkEcho') ?? _base.startWhyWorkEcho;
+
+  @override
+  String get startWhyImpressEcho =>
+      _words.text('startWhyImpressEcho') ?? _base.startWhyImpressEcho;
+
+  @override
+  String get startWhySocialEcho =>
+      _words.text('startWhySocialEcho') ?? _base.startWhySocialEcho;
+
+  @override
+  String startThreeTitle(int n) => elided(
+    _words.format('startThreeTitle', localeName, {'n': n}) ??
+        _base.startThreeTitle(n),
+  );
+
+  @override
+  String startThreeLeft(String n) => elided(
+    _words.format('startThreeLeft', localeName, {'n': n}) ??
+        _base.startThreeLeft(n),
+  );
+
+  @override
+  String get startLevelTitle =>
+      _words.text('startLevelTitle') ?? _base.startLevelTitle;
+
+  @override
+  String get startLevelLine =>
+      _words.text('startLevelLine') ?? _base.startLevelLine;
+
+  @override
+  String get startLevelZero =>
+      _words.text('startLevelZero') ?? _base.startLevelZero;
+
+  @override
+  String get startLevelSome =>
+      _words.text('startLevelSome') ?? _base.startLevelSome;
+
+  @override
+  String get startLevelLots =>
+      _words.text('startLevelLots') ?? _base.startLevelLots;
+
+  @override
+  String get startPlayTitle =>
+      _words.text('startPlayTitle') ?? _base.startPlayTitle;
+
+  @override
+  String get startTurnTitle =>
+      _words.text('startTurnTitle') ?? _base.startTurnTitle;
+
+  @override
+  String get startPlayTooTitle =>
+      _words.text('startPlayTooTitle') ?? _base.startPlayTooTitle;
+
+  @override
+  String startForLoved(String subject) => elided(
+    _words.format('startForLoved', localeName, {'subject': subject}) ??
+        _base.startForLoved(subject),
+  );
+
+  @override
+  String get startForSurprise =>
+      _words.text('startForSurprise') ?? _base.startForSurprise;
+
+  @override
+  String get startLikeTitle =>
+      _words.text('startLikeTitle') ?? _base.startLikeTitle;
+
+  @override
+  String get startLikeLine =>
+      _words.text('startLikeLine') ?? _base.startLikeLine;
+
+  @override
+  String get startSwipeTitle =>
+      _words.text('startSwipeTitle') ?? _base.startSwipeTitle;
+
+  @override
+  String get startSwipeLine =>
+      _words.text('startSwipeLine') ?? _base.startSwipeLine;
+
+  @override
+  String get startDownTitle =>
+      _words.text('startDownTitle') ?? _base.startDownTitle;
+
+  @override
+  String get startDownLine =>
+      _words.text('startDownLine') ?? _base.startDownLine;
+
+  @override
+  String get startLastTitle =>
+      _words.text('startLastTitle') ?? _base.startLastTitle;
+
+  @override
+  String get startFreeTitle =>
+      _words.text('startFreeTitle') ?? _base.startFreeTitle;
+
+  @override
+  String get startFreeLine =>
+      _words.text('startFreeLine') ?? _base.startFreeLine;
+
+  @override
+  String get startMoreTitle =>
+      _words.text('startMoreTitle') ?? _base.startMoreTitle;
+
+  @override
+  String startMoreLine(String subject) => elided(
+    _words.format('startMoreLine', localeName, {'subject': subject}) ??
+        _base.startMoreLine(subject),
+  );
+
+  @override
+  String get startLessToast =>
+      _words.text('startLessToast') ?? _base.startLessToast;
+
+  @override
+  String startKeptTitle(int n) => elided(
+    _words.format('startKeptTitle', localeName, {'n': n}) ??
+        _base.startKeptTitle(n),
+  );
+
+  @override
+  String startKeptSeconds(int s) => elided(
+    _words.format('startKeptSeconds', localeName, {'s': s}) ??
+        _base.startKeptSeconds(s),
+  );
+
+  @override
+  String startKeptMinutes(int m, int s) => elided(
+    _words.format('startKeptMinutes', localeName, {'m': m, 's': s}) ??
+        _base.startKeptMinutes(m, s),
+  );
+
+  @override
+  String get startKeptLine =>
+      _words.text('startKeptLine') ?? _base.startKeptLine;
+
+  @override
+  String get startKeptYear =>
+      _words.text('startKeptYear') ?? _base.startKeptYear;
+
+  @override
+  String get startBookTitle =>
+      _words.text('startBookTitle') ?? _base.startBookTitle;
+
+  @override
+  String get startBookLine =>
+      _words.text('startBookLine') ?? _base.startBookLine;
+
+  @override
+  String get startBookNone =>
+      _words.text('startBookNone') ?? _base.startBookNone;
+
+  @override
+  String get startBookKeep =>
+      _words.text('startBookKeep') ?? _base.startBookKeep;
+
+  @override
+  String startBookMeta(String title, int n) => elided(
+    _words.format('startBookMeta', localeName, {'title': title, 'n': n}) ??
+        _base.startBookMeta(title, n),
+  );
+
+  @override
+  String get startSkillsTitle =>
+      _words.text('startSkillsTitle') ?? _base.startSkillsTitle;
+
+  @override
+  String get startSkillsLine =>
+      _words.text('startSkillsLine') ?? _base.startSkillsLine;
+
+  @override
+  String get startSkillsNone =>
+      _words.text('startSkillsNone') ?? _base.startSkillsNone;
+
+  @override
+  String startSkillsEcho(String skill) => elided(
+    _words.format('startSkillsEcho', localeName, {'skill': skill}) ??
+        _base.startSkillsEcho(skill),
+  );
+
+  @override
+  String get startBrakeTitle =>
+      _words.text('startBrakeTitle') ?? _base.startBrakeTitle;
+
+  @override
+  String get startBrakeLine =>
+      _words.text('startBrakeLine') ?? _base.startBrakeLine;
+
+  @override
+  String get startBrakeTime =>
+      _words.text('startBrakeTime') ?? _base.startBrakeTime;
+
+  @override
+  String get startBrakeTimeLine =>
+      _words.text('startBrakeTimeLine') ?? _base.startBrakeTimeLine;
+
+  @override
+  String get startBrakeTimeSaid =>
+      _words.text('startBrakeTimeSaid') ?? _base.startBrakeTimeSaid;
+
+  @override
+  String get startBrakeTimeWhy =>
+      _words.text('startBrakeTimeWhy') ?? _base.startBrakeTimeWhy;
+
+  @override
+  String get startBrakeWhere =>
+      _words.text('startBrakeWhere') ?? _base.startBrakeWhere;
+
+  @override
+  String get startBrakeWhereLine =>
+      _words.text('startBrakeWhereLine') ?? _base.startBrakeWhereLine;
+
+  @override
+  String get startBrakeWhereSaid =>
+      _words.text('startBrakeWhereSaid') ?? _base.startBrakeWhereSaid;
+
+  @override
+  String get startBrakeWhereWhy =>
+      _words.text('startBrakeWhereWhy') ?? _base.startBrakeWhereWhy;
+
+  @override
+  String get startBrakeStop =>
+      _words.text('startBrakeStop') ?? _base.startBrakeStop;
+
+  @override
+  String get startBrakeStopLine =>
+      _words.text('startBrakeStopLine') ?? _base.startBrakeStopLine;
+
+  @override
+  String get startBrakeStopSaid =>
+      _words.text('startBrakeStopSaid') ?? _base.startBrakeStopSaid;
+
+  @override
+  String get startBrakeStopWhy =>
+      _words.text('startBrakeStopWhy') ?? _base.startBrakeStopWhy;
+
+  @override
+  String get startBrakeForget =>
+      _words.text('startBrakeForget') ?? _base.startBrakeForget;
+
+  @override
+  String get startBrakeForgetLine =>
+      _words.text('startBrakeForgetLine') ?? _base.startBrakeForgetLine;
+
+  @override
+  String get startBrakeForgetSaid =>
+      _words.text('startBrakeForgetSaid') ?? _base.startBrakeForgetSaid;
+
+  @override
+  String startBrakeForgetWhy(int a, int b, int c) => elided(
+    _words.format('startBrakeForgetWhy', localeName, {
+          'a': a,
+          'b': b,
+          'c': c,
+        }) ??
+        _base.startBrakeForgetWhy(a, b, c),
+  );
+
+  @override
+  String startSteps(int n, String subject) => elided(
+    _words.format('startSteps', localeName, {'n': n, 'subject': subject}) ??
+        _base.startSteps(n, subject),
+  );
+
+  @override
+  String startDays(int n) => elided(
+    _words.format('startDays', localeName, {'n': n}) ?? _base.startDays(n),
+  );
+
+  @override
+  String get startWhenTitle =>
+      _words.text('startWhenTitle') ?? _base.startWhenTitle;
+
+  @override
+  String get startWhenLine =>
+      _words.text('startWhenLine') ?? _base.startWhenLine;
+
+  @override
+  String get startWhenBreak =>
+      _words.text('startWhenBreak') ?? _base.startWhenBreak;
+
+  @override
+  String startWhenRemind(String time) => elided(
+    _words.format('startWhenRemind', localeName, {'time': time}) ??
+        _base.startWhenRemind(time),
+  );
+
+  @override
+  String get startGoalLine =>
+      _words.text('startGoalLine') ?? _base.startGoalLine;
+
+  @override
+  String get startGoalEasy =>
+      _words.text('startGoalEasy') ?? _base.startGoalEasy;
+
+  @override
+  String get startGoalSerious =>
+      _words.text('startGoalSerious') ?? _base.startGoalSerious;
+
+  @override
+  String get startGoalIntense =>
+      _words.text('startGoalIntense') ?? _base.startGoalIntense;
+
+  @override
+  String startGoalEcho(int n, int m) => elided(
+    _words.format('startGoalEcho', localeName, {'n': n, 'm': m}) ??
+        _base.startGoalEcho(n, m),
+  );
+
+  @override
+  String startGoalEchoHour(int n) => elided(
+    _words.format('startGoalEchoHour', localeName, {'n': n}) ??
+        _base.startGoalEchoHour(n),
+  );
+
+  @override
+  String get startGoalHold =>
+      _words.text('startGoalHold') ?? _base.startGoalHold;
+
+  @override
+  String get startGoalHolding =>
+      _words.text('startGoalHolding') ?? _base.startGoalHolding;
+
+  @override
+  String get startGoalAlmost =>
+      _words.text('startGoalAlmost') ?? _base.startGoalAlmost;
+
+  @override
+  String get startPromisedTitle =>
+      _words.text('startPromisedTitle') ?? _base.startPromisedTitle;
+
+  @override
+  String startPromisedLine(String n) => elided(
+    _words.format('startPromisedLine', localeName, {'n': n}) ??
+        _base.startPromisedLine(n),
+  );
+
+  @override
+  String get startMakingTitle =>
+      _words.text('startMakingTitle') ?? _base.startMakingTitle;
+
+  @override
+  String get startMakingLine =>
+      _words.text('startMakingLine') ?? _base.startMakingLine;
+
+  @override
+  String get startReadyTitle =>
+      _words.text('startReadyTitle') ?? _base.startReadyTitle;
+
+  @override
+  String get startReadyCuriosity =>
+      _words.text('startReadyCuriosity') ?? _base.startReadyCuriosity;
+
+  @override
+  String get startReadyWork =>
+      _words.text('startReadyWork') ?? _base.startReadyWork;
+
+  @override
+  String get startReadyImpress =>
+      _words.text('startReadyImpress') ?? _base.startReadyImpress;
+
+  @override
+  String get startReadySocial =>
+      _words.text('startReadySocial') ?? _base.startReadySocial;
+
+  @override
+  String get startReadyPlain =>
+      _words.text('startReadyPlain') ?? _base.startReadyPlain;
+
+  @override
+  String get startReadyFive =>
+      _words.text('startReadyFive') ?? _base.startReadyFive;
+
+  @override
+  String startReadyRead(String n) => elided(
+    _words.format('startReadyRead', localeName, {'n': n}) ??
+        _base.startReadyRead(n),
+  );
+
+  @override
+  String startReadyStep(String subject) => elided(
+    _words.format('startReadyStep', localeName, {'subject': subject}) ??
+        _base.startReadyStep(subject),
+  );
+
+  @override
+  String get startReadySilent =>
+      _words.text('startReadySilent') ?? _base.startReadySilent;
+
+  @override
+  String get startSaveTitle =>
+      _words.text('startSaveTitle') ?? _base.startSaveTitle;
+
+  @override
+  String get startSaveLine =>
+      _words.text('startSaveLine') ?? _base.startSaveLine;
+
+  @override
+  String get startPassSince =>
+      _words.text('startPassSince') ?? _base.startPassSince;
+
+  @override
+  String get startPassGoal =>
+      _words.text('startPassGoal') ?? _base.startPassGoal;
+
+  @override
+  String get startBackTitle =>
+      _words.text('startBackTitle') ?? _base.startBackTitle;
+
+  @override
+  String get startBackLine =>
+      _words.text('startBackLine') ?? _base.startBackLine;
+
+  @override
+  String get startOfferTitle =>
+      _words.text('startOfferTitle') ?? _base.startOfferTitle;
+
+  @override
+  String startOfferLine(String n) => elided(
+    _words.format('startOfferLine', localeName, {'n': n}) ??
+        _base.startOfferLine(n),
+  );
+
+  @override
+  String get startOfferCards =>
+      _words.text('startOfferCards') ?? _base.startOfferCards;
+
+  @override
+  String get startOfferCardsLine =>
+      _words.text('startOfferCardsLine') ?? _base.startOfferCardsLine;
+
+  @override
+  String startOfferBooks(int n) => elided(
+    _words.format('startOfferBooks', localeName, {'n': n}) ??
+        _base.startOfferBooks(n),
+  );
+
+  @override
+  String startOfferBooksLine(String title) => elided(
+    _words.format('startOfferBooksLine', localeName, {'title': title}) ??
+        _base.startOfferBooksLine(title),
+  );
+
+  @override
+  String get startOfferPaths =>
+      _words.text('startOfferPaths') ?? _base.startOfferPaths;
+
+  @override
+  String startOfferPathsLine(int n, String subject) => elided(
+    _words.format('startOfferPathsLine', localeName, {
+          'n': n,
+          'subject': subject,
+        }) ??
+        _base.startOfferPathsLine(n, subject),
+  );
+
+  @override
+  String get startOfferAsk =>
+      _words.text('startOfferAsk') ?? _base.startOfferAsk;
+
+  @override
+  String get startOfferAskLine =>
+      _words.text('startOfferAskLine') ?? _base.startOfferAskLine;
+
+  @override
+  String get startOfferFreezes =>
+      _words.text('startOfferFreezes') ?? _base.startOfferFreezes;
+
+  @override
+  String get startOfferFreezesLine =>
+      _words.text('startOfferFreezesLine') ?? _base.startOfferFreezesLine;
+
+  @override
+  String get startOfferMisses =>
+      _words.text('startOfferMisses') ?? _base.startOfferMisses;
+
+  @override
+  String get startOfferMissesLine =>
+      _words.text('startOfferMissesLine') ?? _base.startOfferMissesLine;
+
+  @override
+  String get startOfferTodayLine =>
+      _words.text('startOfferTodayLine') ?? _base.startOfferTodayLine;
+
+  @override
+  String get startOfferWarn =>
+      _words.text('startOfferWarn') ?? _base.startOfferWarn;
+
+  @override
+  String get startOfferPay =>
+      _words.text('startOfferPay') ?? _base.startOfferPay;
+
+  @override
+  String startOfferPrice(String price, String month) => elided(
+    _words.format('startOfferPrice', localeName, {
+          'price': price,
+          'month': month,
+        }) ??
+        _base.startOfferPrice(price, month),
+  );
+
+  @override
+  String startOfferPriceOnly(String price) => elided(
+    _words.format('startOfferPriceOnly', localeName, {'price': price}) ??
+        _base.startOfferPriceOnly(price),
+  );
+
+  @override
+  String startOfferStart(int n) => elided(
+    _words.format('startOfferStart', localeName, {'n': n}) ??
+        _base.startOfferStart(n),
+  );
+
+  @override
+  String startGiftTitle(String n) => elided(
+    _words.format('startGiftTitle', localeName, {'n': n}) ??
+        _base.startGiftTitle(n),
+  );
+
+  @override
+  String get startGiftLine =>
+      _words.text('startGiftLine') ?? _base.startGiftLine;
+
+  @override
+  String startGiftUntil(String date) => elided(
+    _words.format('startGiftUntil', localeName, {'date': date}) ??
+        _base.startGiftUntil(date),
+  );
+
+  @override
+  String get startGiftGo => _words.text('startGiftGo') ?? _base.startGiftGo;
+
+  @override
+  String get startBackStreak =>
+      _words.text('startBackStreak') ?? _base.startBackStreak;
+
+  @override
+  String get startBackStreakSafe =>
+      _words.text('startBackStreakSafe') ?? _base.startBackStreakSafe;
+
+  @override
+  String get startBackBooks =>
+      _words.text('startBackBooks') ?? _base.startBackBooks;
+
+  @override
+  String get startBackBooksHere =>
+      _words.text('startBackBooksHere') ?? _base.startBackBooksHere;
+
+  @override
+  String get startInEnglish =>
+      _words.text('startInEnglish') ?? _base.startInEnglish;
 }
