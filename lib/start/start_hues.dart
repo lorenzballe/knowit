@@ -10,6 +10,7 @@ library;
 
 import 'package:flutter/painting.dart';
 
+import '../screens/mix_screen.dart' show kMixSubjects;
 import '../state/personal_answers.dart';
 
 typedef StartHue = (Color heart, Color edge);
@@ -56,6 +57,15 @@ const Map<LearnWhy, StartHue> kReasonLight = {
   LearnWhy.social: (Color(0xFF22DDB4), Color(0xFF00807E)),
 };
 
+/// The whole colour of a reason once it is picked, flat as the subjects'
+/// tiles are.
+const Map<LearnWhy, Color> kReasonColour = {
+  LearnWhy.curiosity: Color(0xFF6E3AFF),
+  LearnWhy.work: Color(0xFF2B5CFF),
+  LearnWhy.impress: Color(0xFFFF2D5F),
+  LearnWhy.social: Color(0xFF0E9A70),
+};
+
 /// The goal's and the promise's: the flame's own.
 const List<StartHue> kFireLight = [
   (Color(0xFFFF7A2A), Color(0xFFF0301C)),
@@ -97,3 +107,15 @@ final List<StartHue> kGiftLight = startFar(const [
   'psychology',
   'art',
 ]);
+
+/// The whole colour of the [i]th subject loved, flat as its tile is; of the
+/// plain three where none is.
+Color startFlat(List<String> loved, int i) {
+  final List<String> of = [
+    for (final String k in loved)
+      if (kSubjectLight.containsKey(k)) k,
+  ];
+  final List<String> from = of.isEmpty ? kStartPlainThree : of;
+  final String key = from[i % from.length];
+  return kMixSubjects.firstWhere((s) => s.key == key).color;
+}

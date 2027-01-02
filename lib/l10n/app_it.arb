@@ -2452,7 +2452,7 @@
   "startGoOn": "Continua",
   "startLater": "Più tardi",
   "startOpenTitle": "Due minuti,\ne ne sai più di ieri.",
-  "startOpenLine": "Cinque carte al giorno, scelte per te.",
+  "startOpenLine": "Carte scelte per te, ogni giorno.",
   "startWhyCuriosityLine": "Sapere come funzionano le cose",
   "startWhyWorkLine": "Ragionare e decidere meglio",
   "startWhySocial": "Al posto dei social",
@@ -2464,7 +2464,7 @@
   "startThreeTitle": "{n, plural, =1{Scegli quella che ami} =2{Scegli le due che ami} other{Scegli le tre che ami}}",
   "startThreeLeft": "{n, select, 1{Ancora una} 2{Ancora due} 3{Scegline tre} other{Scegline {n}}}",
   "startLevelTitle": "Quanto ne sai già?",
-  "startLevelLine": "Tocca il livello: la domanda cambia.",
+  "startLevelLine": "Partiamo da lì.",
   "startLevelZero": "Da zero",
   "startLevelSome": "Qualcosa",
   "startLevelLots": "Parecchio",
@@ -2580,5 +2580,6 @@
   "startBackStreakSafe": "Al sicuro",
   "startBackBooks": "I tuoi libri",
   "startBackBooksHere": "Tutti qui",
-  "startInEnglish": "Per ora le carte sono in inglese."
+  "startInEnglish": "Per ora le carte sono in inglese.",
+  "startOpenTwentyLine": "Tu scegli quelle che ami."
 }

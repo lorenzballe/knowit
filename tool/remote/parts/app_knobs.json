@@ -520,7 +520,7 @@
   },
   "start.wall": {
    "type": "cards",
-   "default": ["history-caesar-cipher-wheel", "maths-stack-the-books", "thinking-eyes-dont-tell", "technology-induction-magnetic-field", "philosophy-erase-the-dream", "food-cut-the-farmland", "music-piano-1", "economics-home-or-office", "space-gravity-delay", "art-turn-the-ambassadors", "medicine-headline-18-percent", "science-knotted-molecule", "human_body-dream-switch", "sport-ancient-2", "psychology-e-on-forehead", "nature-longest-straw"]
+   "default": ["economics-home-or-office", "sport-ancient-2", "nature-longest-straw", "science-knotted-molecule", "maths-stack-the-books", "technology-louvre-blind-spots", "technology-induction-magnetic-field", "space-gravity-delay", "philosophy-erase-the-dream", "psychology-e-on-forehead", "psychology-midas-touch", "music-piano-1", "weird_facts-marble-football-fields", "art-turn-the-ambassadors", "human_body-dream-switch", "human_body-egg-breaks-spell", "medicine-eclipse-blind-spot", "food-cut-the-farmland", "history-caesar-cipher-wheel", "life-jerks-dont-climb"]
   },
   "start.cards.curiosity": {
    "type": "cards",
@@ -538,10 +538,6 @@
    "type": "cards",
    "default": ["human_body-dream-switch", "music-piano-1", "maths-stack-the-books"]
   },
-  "start.levelCards": {
-   "type": "cards",
-   "default": ["economics-home-or-office", "economics-4", "economics-aid-3", "sport-scoring-4", "sport-marathon-3", "sport-book-moneyball-2", "nature-longest-straw", "nature-coral-4", "nature-clouds-3", "science-6", "science-gravity-4", "science-quasi-crystal-icosahedrons", "maths-sandpile-any-size", "maths-knot-tricolorability", "maths-two-tiles-never", "language-irregular-verbs-8", "language-4", "language-book-the-language-instinct-5", "technology-2", "technology-induction-magnetic-field", "technology-3", "space-3", "space-distances-2", "space-before-the-big-bang-2", "philosophy-2", "philosophy-3", "philosophy-4", "pop_culture-3", "cinema-foley-6", "cinema-new-wave-5", "psychology-midas-touch", "psychology-seven-percent", "psychology-self-deception-3", "music-techno-1", "music-book-this-is-your-brain-on-music-3", "music-piano-1", "weird_facts-air-holds-you-up", "weird_facts-tallest-1", "weird_facts-twins-10", "technology-4", "art-marble-6", "art-what-artists-hide-3", "pop_culture-1", "pop_culture-swooshes-1", "pop_culture-book-amusing-ourselves-to-death-4", "human_body-smell-1", "human_body-dream-switch", "human_body-circulation-7", "medicine-book-the-immortal-life-of-henrietta-lacks-1", "science-3", "medicine-book-bad-science-4", "food-chilli-5", "food-yeast-2", "food-meat-3", "history-book-guns-germs-and-steel-4", "history-daily-rome-2", "history-the-fall-1", "life-rest-1", "life-family-3", "life-kindness-2"]
-  },
   "start.bookIds": {
    "type": "parts",
    "default": ["the-psychology-of-money", "rich-dad-poor-dad", "moneyball", "the-sports-gene", "the-selfish-gene", "silent-spring", "the-double-helix", "the-structure-of-scientific-revolutions", "how-not-to-be-wrong", "humble-pi", "because-internet", "the-language-instinct", "zero-to-one", "weapons-of-math-destruction", "cosmos", "a-brief-history-of-time", "mans-search-for-meaning", "justice", "in-the-blink-of-an-eye", "adventures-in-the-screen-trade", "atomic-habits", "thinking-fast-and-slow", "musicophilia", "this-is-your-brain-on-music", "a-short-history-of-nearly-everything", "the-disappearing-spoon", "the-story-of-art", "ways-of-seeing", "hit-makers", "amusing-ourselves-to-death", "gut", "the-man-who-mistook-his-wife-for-a-hat", "the-immortal-life-of-henrietta-lacks", "bad-science", "salt-fat-acid-heat", "the-omnivores-dilemma", "sapiens", "guns-germs-and-steel", "deep-work", "quiet", "factfulness", "thinking-in-bets"]
@@ -550,6 +546,7 @@
   "start.skillsMost": {"type": "count", "default": 3, "min": 1, "max": 6},
   "start.cards": {"type": "count", "default": 3, "min": 1, "max": 4},
   "start.books": {"type": "count", "default": 6, "min": 3, "max": 6},
+  "start.openMs": {"type": "count", "default": 1500, "min": 0, "max": 8000},
   "start.holdMs": {"type": "count", "default": 1350, "min": 400, "max": 4000},
   "start.makingMs": {"type": "count", "default": 3300, "min": 0, "max": 9000},
   "start.shade": {"type": "count", "default": 62, "min": 40, "max": 80},

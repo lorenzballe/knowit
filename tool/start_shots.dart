@@ -23,6 +23,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/remote/remote.dart';
+import 'package:astuto/start/start_open.dart';
 import 'package:astuto/start/start_flow.dart';
 import 'package:astuto/start/start_model.dart';
 import 'package:astuto/state/app_state.dart';
@@ -30,6 +31,7 @@ import 'package:astuto/state/personal_answers.dart';
 import 'package:astuto/sync/account.dart';
 import 'package:astuto/sync/subscription.dart';
 import 'package:astuto/theme.dart';
+import 'package:astuto/widgets/launch_intro.dart';
 import 'package:astuto/widgets/web/card_thumb.dart';
 
 final Map<String, String> _env = Platform.environment;
@@ -117,7 +119,9 @@ Future<void> _fonts() async {
       final File f = File(path);
       if (!f.existsSync()) continue;
       face.addFont(
-        Future.value(ByteData.view(Uint8List.fromList(f.readAsBytesSync()).buffer)),
+        Future.value(
+          ByteData.view(Uint8List.fromList(f.readAsBytesSync()).buffer),
+        ),
       );
     }
     await face.load();
@@ -127,7 +131,15 @@ Future<void> _fonts() async {
 /// What a picture is of: the page, what was said before it, and how long it
 /// is given.
 class _Shot {
-  const _Shot(this.name, this.page, {this.say, this.wait = 30, this.read = 0});
+  const _Shot(
+    this.name,
+    this.page, {
+    this.say,
+    this.wait = 30,
+    this.read = 0,
+    this.at,
+    this.film = 0,
+  });
 
   final String name;
 
@@ -140,6 +152,14 @@ class _Shot {
 
   /// The cards of today already read.
   final int read;
+
+  /// The welcome's picture: 0 the ring, 1 the ribbon, 2 the wall, and
+  /// between.
+  final double? at;
+
+  /// How many frames of it to keep, a twentieth of a second apart, as the
+  /// phone goes by itself: FILM=1 makes them, for a video.
+  final int film;
 }
 
 void _all(StartModel m) {
@@ -154,7 +174,14 @@ void _all(StartModel m) {
 }
 
 final List<_Shot> _shots = [
-  const _Shot('01-welcome', null, wait: 46),
+  if (Platform.environment['FILM'] != null)
+    const _Shot('00-film', null, film: 224),
+  const _Shot('01-welcome-0-ring', null, wait: 24, at: 0),
+  const _Shot('01-welcome-1-half', null, wait: 24, at: 0.42),
+  const _Shot('01-welcome-2-ribbon', null, wait: 24, at: 1),
+  const _Shot('01-welcome-3-fly', null, wait: 24, at: 1.42),
+  const _Shot('01-welcome-4-turn', null, wait: 24, at: 1.8),
+  const _Shot('01-welcome-5-wall', null, wait: 24, at: 2),
   const _Shot('02-back', null, wait: 46),
   _Shot('03-why', StartPage.why, say: (m) => m.sayWhy(LearnWhy.curiosity)),
   const _Shot('04-three', StartPage.three, say: _all),
@@ -272,6 +299,7 @@ void main() {
           ..holdForTest(null),
       );
       SharedPreferences.setMockInitialValues({});
+      LaunchIntro.played = false;
       final AppState app = AppState(
         hasPermission: () async => true,
         askPermission: () async => true,
@@ -280,7 +308,9 @@ void main() {
         pushWidget: (_) async {},
       );
       await tester.runAsync(app.init);
-      await tester.runAsync(() => app.setLoved(['history', 'space', 'psychology']));
+      await tester.runAsync(
+        () => app.setLoved(['history', 'space', 'psychology']),
+      );
       await tester.runAsync(app.openFirstMorning);
       for (int i = 0; i < shot.read; i++) {
         await tester.runAsync(() => app.advance());
@@ -322,17 +352,36 @@ void main() {
         final BuildContext context = tester.element(find.byType(StartFlow));
         await tester.runAsync(() async {
           for (final ImageProvider p in shown) {
-            await precacheImage(p, context, onError: (_, _) {}).timeout(
-              const Duration(seconds: 6),
-              onTimeout: () {},
-            );
+            await precacheImage(
+              p,
+              context,
+              onError: (_, _) {},
+            ).timeout(const Duration(seconds: 6), onTimeout: () {});
           }
         });
       }
 
+      for (int f = 0; f < shot.film; f++) {
+        if (f == 0) await decode();
+        await tester.pump(const Duration(milliseconds: 50));
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('$out/film/${'$f'.padLeft(3, '0')}.png'),
+        );
+      }
       for (int f = 0; f < shot.wait; f++) {
         await tester.pump(const Duration(milliseconds: 100));
         if (f == 2 || f == 12 || f == shot.wait - 3) await decode();
+      }
+      if (shot.at case final double at) {
+        final StartWelcomeState w = tester.state(find.byType(StartWelcome));
+        // By way of every moment before it, as the phone goes.
+        for (double k = 0; k < at; k += 0.05) {
+          w.at.value = k;
+          await tester.pump(const Duration(milliseconds: 60));
+        }
+        w.at.value = at;
+        await tester.pump(const Duration(milliseconds: 16));
       }
       // Said, or a page out of its room would pass for a page.
       final Object? wrong = tester.takeException();

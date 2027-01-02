@@ -3,7 +3,6 @@
 library;
 
 import 'dart:math' as math;
-import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -44,7 +43,10 @@ class StartCardFace extends StatelessWidget {
     'food-cut-the-farmland',
     'history-caesar-cipher-wheel',
     'human_body-dream-switch',
+    'human_body-egg-breaks-spell',
+    'life-jerks-dont-climb',
     'maths-stack-the-books',
+    'medicine-eclipse-blind-spot',
     'medicine-headline-18-percent',
     'music-piano-1',
     'nature-longest-straw',
@@ -55,7 +57,9 @@ class StartCardFace extends StatelessWidget {
     'space-gravity-delay',
     'sport-ancient-2',
     'technology-induction-magnetic-field',
+    'technology-louvre-blind-spots',
     'thinking-eyes-dont-tell',
+    'weird_facts-marble-football-fields',
   };
 
   /// The subject's name and its colour: the card's, or, for a card the bank
@@ -153,6 +157,7 @@ class StartWhy extends StatelessWidget {
                 line: words(w).$2,
                 picked: model.why == w,
                 hue: kReasonLight[w],
+                colour: kReasonColour[w],
                 dim: model.why != null && model.why != w,
                 onTap: () => model.sayWhy(w),
               ),
@@ -358,12 +363,15 @@ class _TileState extends State<_Tile> with SingleTickerProviderStateMixin {
     final MixSubject s = widget.subject;
     final int at = m.loved.indexOf(s.key);
     final bool on = at >= 0;
-    final bool off = !on && m.loved.length >= m.lovesMost;
-    final Color edge = kSubjectLight[s.key]?.$2 ?? s.color;
-    final Color top = Color.lerp(s.color, Colors.white, 0.1)!;
-    final Color foot = Color.lerp(s.color, edge, 0.46)!;
-    final Color ring = Color.lerp(s.color, Colors.white, 0.26)!;
-    final Color ink = inkOn(s.color);
+    // Every tile in its whole colour, flat as the cards are; once one is
+    // picked the others step back into the dark.
+    final bool off = !on && m.loved.isNotEmpty;
+    final Color ground = off
+        ? Color.lerp(s.color, Colors.black, 0.56)!
+        : s.color;
+    final Color ink = off
+        ? Colors.white.withValues(alpha: 0.8)
+        : inkOn(s.color);
     final bool small = StartGeo.of(context).small;
     final String name = context.l10n.subjectOf(s.name);
     return StartTap(
@@ -380,55 +388,22 @@ class _TileState extends State<_Tile> with SingleTickerProviderStateMixin {
           child: child,
         ),
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 320),
-          curve: Curves.easeOut,
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOutCubic,
           padding: const EdgeInsetsDirectional.only(start: 14, end: 10),
-          foregroundDecoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: GradientEdge.top(
-              off ? const Color(0x17FFFFFF) : Colors.white,
-              off
-                  ? 1
-                  : on
-                  ? 0.55
-                  : 0.35,
-            ),
-          ),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: off
-                  ? const [Color(0xFF0D0D11), Color(0xFF0D0D11)]
-                  : [top, foot],
-            ),
-            boxShadow: on
-                ? [
-                    BoxShadow(
-                      color: s.color.withValues(alpha: 0.5),
-                      blurRadius: 24,
-                      offset: const Offset(0, 9),
-                      spreadRadius: -8,
-                    ),
-                    BoxShadow(color: ring, spreadRadius: 3.5),
-                    const BoxShadow(color: Colors.black, spreadRadius: 2),
-                  ]
-                : const [
-                    BoxShadow(color: Color(0x00000000)),
-                    BoxShadow(color: Color(0x00000000)),
-                    BoxShadow(color: Color(0x00000000)),
-                  ],
+            color: ground,
+            borderRadius: BorderRadius.circular(17),
+            boxShadow: [
+              BoxShadow(
+                color: s.color.withValues(alpha: on ? 0.35 : 0),
+                blurRadius: on ? 22 : 0,
+              ),
+            ],
           ),
           child: Row(
             children: [
-              SubjectIcon(
-                subject: s.name,
-                size: 20,
-                ink: off
-                    ? Color.lerp(s.color, const Color(0xFF55555C), 0.26)!
-                    : ink,
-              ),
+              SubjectIcon(subject: s.name, size: 20, ink: ink),
               const SizedBox(width: 10),
               Expanded(
                 child: FitText(
@@ -439,8 +414,8 @@ class _TileState extends State<_Tile> with SingleTickerProviderStateMixin {
                   style: AppText.body(
                     size: small ? 15 : 16,
                     height: 1.2,
-                    weight: off ? FontWeight.w500 : FontWeight.w600,
-                    color: off ? const Color(0xFF8E8E96) : ink,
+                    weight: FontWeight.w600,
+                    color: ink,
                   ),
                 ),
               ),
@@ -461,71 +436,6 @@ class _TileState extends State<_Tile> with SingleTickerProviderStateMixin {
   }
 }
 
-/// An edge lit from above: strong at the top, nothing at the foot.
-abstract final class GradientEdge {
-  static BoxBorder top(Color white, double alpha) =>
-      _LitBorder(white.withValues(alpha: white.a * alpha));
-}
-
-class _LitBorder extends BoxBorder {
-  const _LitBorder(this.light);
-
-  final Color light;
-
-  @override
-  BorderSide get top => BorderSide(color: light);
-  @override
-  BorderSide get bottom => BorderSide.none;
-  @override
-  bool get isUniform => false;
-  @override
-  EdgeInsetsGeometry get dimensions => EdgeInsets.zero;
-
-  @override
-  ShapeBorder scale(double t) => this;
-
-  @override
-  ShapeBorder? lerpFrom(ShapeBorder? a, double t) => a is _LitBorder
-      ? _LitBorder(Color.lerp(a.light, light, t)!)
-      : super.lerpFrom(a, t);
-
-  @override
-  ShapeBorder? lerpTo(ShapeBorder? b, double t) => b is _LitBorder
-      ? _LitBorder(Color.lerp(light, b.light, t)!)
-      : super.lerpTo(b, t);
-
-  @override
-  void paint(
-    Canvas canvas,
-    Rect rect, {
-    TextDirection? textDirection,
-    BoxShape shape = BoxShape.rectangle,
-    BorderRadius? borderRadius,
-  }) {
-    canvas.drawRRect(
-      (borderRadius ?? BorderRadius.zero).toRRect(rect).deflate(0.5),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            light,
-            light.withValues(alpha: light.a * 0.12),
-          ],
-          stops: const [0, 0.5],
-        ).createShader(rect),
-    );
-  }
-
-  @override
-  bool operator ==(Object other) => other is _LitBorder && other.light == light;
-
-  @override
-  int get hashCode => light.hashCode;
-}
-
 /// How much do you know? A real question of each loved subject, which
 /// changes with the level.
 class StartLevel extends StatelessWidget {
@@ -539,15 +449,13 @@ class StartLevel extends StatelessWidget {
     final StartGeo geo = StartGeo.of(context);
     return StartPageFrame(
       title: StartTitle(l.startLevelTitle),
-      // The first page with a card's own words on it, and those are in
-      // English for everybody: said before the reader wonders.
-      sub: StartSub(model.inEnglish ? l.startInEnglish : l.startLevelLine),
-      needs: 26 + model.loved.length * geo.pick(160.0, middle: 142, small: 122),
+      sub: StartSub(l.startLevelLine),
+      needs: 26 + model.loved.length * geo.pick(152.0, middle: 130, small: 108),
       child: Column(
         children: [
-          SizedBox(height: geo.pick(22, middle: 16, small: 12)),
+          SizedBox(height: geo.pick(26, middle: 18, small: 12)),
           for (final (int i, String key) in model.loved.indexed) ...[
-            if (i > 0) SizedBox(height: geo.pick(10, middle: 7, small: 7)),
+            if (i > 0) SizedBox(height: geo.pick(14, middle: 10, small: 7)),
             Rise(
               1,
               after: i * 60,
@@ -572,150 +480,60 @@ class _LevelCard extends StatelessWidget {
     final StartGeo geo = StartGeo.of(context);
     final MixSubject? s = model.subject(subject);
     if (s == null) return const SizedBox.shrink();
-    final int level = model.levelOf(subject);
-    final String question = startLevelCard(s.name, level)?.question ?? '';
-    final double radius = geo.pick(22, middle: 20, small: 18);
-    return _LevelGlass(
-      radius: radius,
-      hue: kSubjectLight[subject],
+    final double side = geo.pick(40, middle: 36, small: 30);
+    return StartGlass(
+      radius: geo.pick(22, middle: 20, small: 18),
       child: Padding(
-        padding: EdgeInsets.all(geo.pick(14, middle: 11, small: 11)),
+        padding: EdgeInsets.all(geo.pick(16, middle: 13, small: 9)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: Row(
-                children: [
-                  SubjectIcon(subject: s.name, size: 18, ink: s.color),
-                  const SizedBox(width: 9),
-                  Expanded(
-                    child: Text(
-                      l.subjectOf(s.name),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppText.body(
-                        size: 15,
-                        height: 20 / 15,
-                        weight: FontWeight.w600,
-                        color: kStartInk,
-                      ),
-                    ),
+            Row(
+              children: [
+                // The subject's own tile, as it was picked a page ago.
+                Container(
+                  width: side,
+                  height: side,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: s.color,
+                    borderRadius: BorderRadius.circular(side * 0.31),
                   ),
-                ],
-              ),
-            ),
-            SizedBox(height: geo.pick(6, small: 4)),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: SizedBox(
-                height:
-                    geo.pick(44.0, middle: 41, small: 40) *
-                    (MediaQuery.textScalerOf(context).scale(16) / 16),
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 220),
-                  layoutBuilder: (now, before) =>
-                      Stack(fit: StackFit.expand, children: [...before, ?now]),
+                  child: SubjectIcon(
+                    subject: s.name,
+                    size: side * 0.56,
+                    ink: inkOn(s.color),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
                   child: FitText(
-                    question,
-                    key: ValueKey(question),
-                    maxLines: 2,
-                    minSize: 13,
-                    balanced: true,
+                    l.subjectOf(s.name),
+                    maxLines: 1,
+                    minSize: 15,
                     style: AppText.display(
-                      size: geo.pick(17, middle: 16.5, small: 16),
-                      height: 22 / 17,
-                      spacing: -0.14,
+                      size: geo.pick(22, middle: 20, small: 18),
+                      height: 1.2,
+                      spacing: -0.2,
                       color: kStartInk,
                     ),
                   ),
                 ),
-              ),
+              ],
             ),
-            SizedBox(height: geo.pick(12, middle: 8, small: 8)),
+            SizedBox(height: geo.pick(16, middle: 11, small: 7)),
             StartScale(
               key: ValueKey('start-level-$subject'),
               names: [l.startLevelZero, l.startLevelSome, l.startLevelLots],
-              at: level,
+              at: model.levelOf(subject),
               onPick: (i) => model.sayLevel(subject, i),
-              height: geo.pick(44, middle: 41, small: 40),
+              height: geo.pick(50, middle: 44, small: 40),
               radius: 14,
-              ground: const Color(0x3D000000),
+              ground: const Color(0x12FFFFFF),
             ),
           ],
         ),
       ),
     );
   }
-}
-
-/// The glass a subject's question stands on, lit from above in the subject's
-/// own colour.
-class _LevelGlass extends StatelessWidget {
-  const _LevelGlass({
-    required this.radius,
-    required this.hue,
-    required this.child,
-  });
-
-  final double radius;
-  final StartHue? hue;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => hue == null || kStartColour.value <= 0
-      ? StartGlass(radius: radius, lit: 0.42, child: child)
-      : CustomPaint(painter: _LevelPainter(radius, hue!), child: child);
-}
-
-class _LevelPainter extends CustomPainter {
-  const _LevelPainter(this.radius, this.hue);
-
-  final double radius;
-  final StartHue hue;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final Rect box = Offset.zero & size;
-    final RRect shape = RRect.fromRectAndRadius(box, Radius.circular(radius));
-    final double rx = size.width * 1.35, ry = size.height * 1.18;
-    canvas
-      ..drawRRect(shape, Paint()..color = const Color(0xFF0E0E11))
-      ..save()
-      ..clipRRect(shape)
-      ..translate(size.width / 2, -size.height * 0.46)
-      ..scale(rx / ry, 1)
-      ..drawCircle(
-        Offset.zero,
-        ry,
-        Paint()
-          ..shader = ui.Gradient.radial(
-            Offset.zero,
-            ry,
-            [
-              hue.$1.withValues(alpha: 0.96),
-              hue.$2.withValues(alpha: 0.58),
-              hue.$2.withValues(alpha: 0.15),
-              hue.$2.withValues(alpha: 0),
-            ],
-            const [0, 0.44, 0.76, 1],
-          ),
-      )
-      ..restore()
-      ..drawRRect(
-        shape.deflate(0.5),
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1
-          ..shader = ui.Gradient.linear(
-            box.topCenter,
-            Offset(box.center.dx, box.top + 30),
-            const [Color(0x47FFFFFF), Color(0x1AFFFFFF)],
-          ),
-      );
-  }
-
-  @override
-  bool shouldRepaint(_LevelPainter old) =>
-      old.hue != hue || old.radius != radius;
 }

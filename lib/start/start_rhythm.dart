@@ -12,7 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
 import '../data/skills.dart' show Skill;
-import '../data/topics.dart' show kTopics;
+import '../data/topics.dart' show inkOn, kTopics;
 import '../l10n/dates.dart';
 import '../l10n/l10n.dart';
 import '../models/pill.dart' show Pill, kReviewLadder;
@@ -161,10 +161,13 @@ class _StartSkillsState extends State<StartSkills>
     final StartGeo geo = StartGeo.of(context);
     final bool on = widget.model.skills.contains(key);
     final String name = context.l10n.skillName(key);
-    // Three skills, the reader's own three colours.
-    final StartHue hue = startThree(
+    // Picked, it takes the colour of a subject the reader loves, the first
+    // of the first: three skills, their own three colours.
+    final Color colour = startFlat(
       widget.model.loved,
-    )[math.max(0, widget.model.skills.indexOf(key)) % 3];
+      math.max(0, widget.model.skills.indexOf(key)),
+    );
+    final Color ink = on ? inkOn(colour) : kStartInk;
     return StartTap(
       key: ValueKey('start-skill-$key'),
       label: name,
@@ -181,7 +184,7 @@ class _StartSkillsState extends State<StartSkills>
             lit: lit,
             radius: 18,
             strong: 1.3,
-            hue: hue,
+            colour: colour,
             child: child!,
           ),
           child: Padding(
@@ -202,7 +205,12 @@ class _StartSkillsState extends State<StartSkills>
                           ink: kStartInk.withValues(alpha: 0.88),
                         ),
                       ),
-                      StartTick(on: on, size: 23),
+                      StartTick(
+                        on: on,
+                        size: 23,
+                        disc: ink,
+                        ink: on ? colour : kStartOnInk,
+                      ),
                     ],
                   ),
                 ),
@@ -212,7 +220,7 @@ class _StartSkillsState extends State<StartSkills>
                     name,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: _nameStyle(geo).copyWith(fontSize: size),
+                    style: _nameStyle(geo).copyWith(fontSize: size, color: ink),
                   ),
                 ),
               ],
@@ -354,7 +362,6 @@ class _BrakeRow extends StatelessWidget {
             curve: const Cubic(0.2, 0.86, 0.25, 1),
             builder: (context, open, _) => StartGlass(
               lit: open.clamp(0, 1),
-              three: startThree(model.loved),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(20),
                 child: Column(
