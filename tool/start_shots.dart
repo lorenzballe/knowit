@@ -377,6 +377,8 @@ class _Walk {
     await tap('start-brake-time');
     await on(looked: 66);
 
+    await on(looked: 138);
+
     await wait(44);
     await tap('start-minutes', x: 0.5, then: 40);
     await tap('start-minutes', x: 0.84, then: 40);
@@ -385,6 +387,7 @@ class _Walk {
     await wait(40);
     await tap('start-when-evening');
     await on(looked: 84);
+
 
     await wait(44);
     await tap('start-goal', x: 0.625, then: 34);
@@ -490,6 +493,8 @@ final List<_Shot> _shots = [
         m.sayBrake(b);
       },
     ),
+  const _Shot('10-proof', StartPage.proof, say: _all, wait: 50),
+  const _Shot('10-proof-mid', StartPage.proof, say: _all, wait: 19),
   for (final int m in const [2, 5, 10])
     _Shot(
       '10-minutes-$m',
@@ -507,6 +512,15 @@ final List<_Shot> _shots = [
       say: _all,
       tap: 'start-when-${w.name}',
     ),
+  const _Shot('11-found-none', StartPage.found, say: _all),
+  _Shot(
+    '11-found-friend',
+    StartPage.found,
+    say: (m) {
+      _all(m);
+      m.sayFound(FoundBy.friend);
+    },
+  ),
   const _Shot('12-goal', StartPage.goal, say: _all),
   _Shot(
     '12-goal-30',

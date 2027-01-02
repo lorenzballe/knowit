@@ -11404,4 +11404,48 @@ class RemoteLocalizations extends AppLocalizations {
     _words.format('startPromisedMinutes', localeName, {'n': n, 'm': m}) ??
         _base.startPromisedMinutes(n, m),
   );
+
+  @override
+  String startSkillCard(String key) => elided(
+    _words.format('startSkillCard', localeName, {'key': key}) ??
+        _base.startSkillCard(key),
+  );
+
+  @override
+  String get startProofTitle =>
+      _words.text('startProofTitle') ?? _base.startProofTitle;
+
+  @override
+  String get startProofLine =>
+      _words.text('startProofLine') ?? _base.startProofLine;
+
+  @override
+  String get startProofRead =>
+      _words.text('startProofRead') ?? _base.startProofRead;
+
+  @override
+  String get startProofTested =>
+      _words.text('startProofTested') ?? _base.startProofTested;
+
+  @override
+  String get startProofSaid =>
+      _words.text('startProofSaid') ?? _base.startProofSaid;
+
+  @override
+  String get startProofSource =>
+      _words.text('startProofSource') ?? _base.startProofSource;
+
+  @override
+  String get startFoundTitle =>
+      _words.text('startFoundTitle') ?? _base.startFoundTitle;
+
+  @override
+  String get startFoundLine =>
+      _words.text('startFoundLine') ?? _base.startFoundLine;
+
+  @override
+  String startFoundBy(String key) => elided(
+    _words.format('startFoundBy', localeName, {'key': key}) ??
+        _base.startFoundBy(key),
+  );
 }

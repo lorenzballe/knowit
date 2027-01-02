@@ -307,6 +307,26 @@ void main() {
     }
   }
 
+  // The covers that are ours (tool/books/covers/drawn.cjs), on their page.
+  for (final String id in const [
+    'sapiens',
+    'thinking-fast-and-slow',
+    'atomic-habits',
+  ]) {
+    testWidgets('drawn: $id', (tester) async {
+      _phone(tester, _phones.first);
+      addTearDown(tester.view.reset);
+      final AppState app = await readyApp({});
+      _document(books: true);
+      final CardBook book = booksOf(PillBank.live, today: app.today).firstWhere((b) => b.id == id);
+      await tester.pumpWidget(
+        frame(app, BookScreen(app: app, book: book), Brightness.dark),
+      );
+      await _settle(tester);
+      await take(tester, 'drawn-$id');
+    });
+  }
+
   for (final Brightness b in Brightness.values) {
     final String look = b == Brightness.dark ? 'dark' : 'light';
     testWidgets('the example book from the server, $look', (tester) async {

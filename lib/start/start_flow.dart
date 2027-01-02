@@ -30,6 +30,7 @@ import '../widgets/ui.dart' show clockTime;
 import 'start_air.dart';
 import 'start_begin.dart';
 import 'start_flame.dart';
+import 'start_found.dart';
 import 'start_icons.dart';
 import 'start_hues.dart';
 import 'start_levels.dart';
@@ -38,6 +39,7 @@ import 'start_minutes.dart';
 import 'start_model.dart';
 import 'start_open.dart';
 import 'start_phone.dart';
+import 'start_proof.dart';
 import 'start_remote.dart';
 import 'start_rhythm.dart';
 import 'start_taste.dart';
@@ -369,11 +371,7 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
                 builder: (context) => Stack(
                   fit: StackFit.expand,
                   children: [
-                    StartAir(
-                      colours: _lights,
-                      strength: _light,
-                      asks: pages,
-                    ),
+                    StartAir(colours: _lights, strength: _light, asks: pages),
                     for (final _Shown s in _shown)
                       _Moving(
                         key: ValueKey('start-page-${s.id}'),
@@ -422,9 +420,10 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
     );
   }
 
-  /// Whether [p] has a way out at its top right: not the two that only show
-  /// what was said.
+  /// Whether [p] has a way out at its top right: not those that only show
+  /// something.
   bool _skips(StartPage p) => switch (p) {
+    StartPage.proof ||
     StartPage.promised ||
     StartPage.making ||
     StartPage.ready ||
@@ -459,8 +458,10 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
       StartPage.book => StartBook(model: model),
       StartPage.skills => StartSkills(model: model),
       StartPage.brake => StartBrake(model: model),
+      StartPage.proof => StartProof(model: model),
       StartPage.minutes => StartMinutes(model: model),
       StartPage.when => StartWhen(model: model),
+      StartPage.found => StartFound(model: model),
       StartPage.goal => StartGoal(model: model, hold: _hold),
       StartPage.promised => StartPromised(model: model),
       StartPage.making => _Whole(
@@ -514,6 +515,7 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
         model.skills.isEmpty ? null : next,
       ),
       StartPage.brake => (l.startGoOn, model.brake == null ? null : next),
+      StartPage.found => (l.startGoOn, model.found == null ? null : next),
       StartPage.when =>
         widget.askToNotify == null
             ? (l.startGoOn, next)
@@ -529,13 +531,14 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
         LearnWhy.social => l.startWhySocialEcho,
         null => null,
       },
-      StartPage.goal =>
-        switch ((model.goal * model.things, model.goal * model.daily)) {
-          (final int n, final int m) when m < 60 => l.startGoalEcho(n, m),
-          (final int n, final int m) when m < 90 => l.startGoalEchoHour(n),
-          (final int n, final int m) =>
-            l.startGoalEchoHours(n, (m / 60).round()),
-        },
+      StartPage.goal => switch ((
+        model.goal * model.things,
+        model.goal * model.daily,
+      )) {
+        (final int n, final int m) when m < 60 => l.startGoalEcho(n, m),
+        (final int n, final int m) when m < 90 => l.startGoalEchoHour(n),
+        (final int n, final int m) => l.startGoalEchoHours(n, (m / 60).round()),
+      },
       StartPage.gift => giftEcho(context, model),
       _ => null,
     };

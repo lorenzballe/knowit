@@ -286,12 +286,18 @@ void main() {
     test('a site that is down: the cover the book has without the server, '
         'and asked again only after a minute', () async {
       site.down = true;
-      _serve([_cover(site, id: 'sapiens')]);
-      expect(RemoteBooks.coverOf('sapiens'), isNull);
+      // Whichever book the build carries no cover of ours for, today.
+      final String bare = _shelf()
+          .map((b) => b.id)
+          .firstWhere(
+            (id) => !File('assets/books/covers/$id.jpg').existsSync(),
+          );
+      _serve([_cover(site, id: bare)]);
+      expect(RemoteBooks.coverOf(bare), isNull);
       await _arrive();
-      expect(RemoteBooks.coverOf('sapiens'), isNull);
+      expect(RemoteBooks.coverOf(bare), isNull);
       await _arrive();
-      expect(site.asked, ['sapiens-cover.jpg']);
+      expect(site.asked, ['$bare-cover.jpg']);
     });
 
     testWidgets('a book\'s cover shows the server\'s picture wherever a cover '

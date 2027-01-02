@@ -184,23 +184,18 @@ class _Cloud {
 }
 
 class _Ember {
-  _Ember(
-    math.Random r,
-    this.at,
-    this.size,
-    this.colour,
-    Offset? source,
-  ) : phase = r.nextDouble() * 6.28,
-       speed = 0.3 + r.nextDouble() * 0.5,
-       wait = r.nextDouble() * 0.42,
-       time = 0.62 + r.nextDouble() * 0.5,
-       sway = (r.nextDouble() - 0.5) * 190,
-       from = source == null
-           ? at
-           : Offset(
-               source.dx + (r.nextDouble() - 0.5) * 220,
-               source.dy + (r.nextDouble() - 0.5) * 26,
-             );
+  _Ember(math.Random r, this.at, this.size, this.colour, Offset? source)
+    : phase = r.nextDouble() * 6.28,
+      speed = 0.3 + r.nextDouble() * 0.5,
+      wait = r.nextDouble() * 0.42,
+      time = 0.62 + r.nextDouble() * 0.5,
+      sway = (r.nextDouble() - 0.5) * 190,
+      from = source == null
+          ? at
+          : Offset(
+              source.dx + (r.nextDouble() - 0.5) * 220,
+              source.dy + (r.nextDouble() - 0.5) * 26,
+            );
 
   final Offset at, from;
   final double size, phase, speed, wait, time, sway;

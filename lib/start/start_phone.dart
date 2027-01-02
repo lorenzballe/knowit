@@ -66,7 +66,8 @@ class StartWhen extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  for (final (int i, ReadWhen w) in ReadWhen.values.indexed) ...[
+                  for (final (int i, ReadWhen w)
+                      in ReadWhen.values.indexed) ...[
                     if (i > 0) const SizedBox(width: 10),
                     Expanded(
                       child: _Hour(
@@ -142,18 +143,19 @@ class _Hour extends StatelessWidget {
                 child: Text(
                   time,
                   maxLines: 1,
-                  style: AppText.display(
-                    size: geo.pick(21, small: 19),
-                    weight: FontWeight.w600,
-                    height: 1,
-                    spacing: -0.4,
-                    color: ink,
-                  ).copyWith(
-                    fontFeatures: const [
-                      ui.FontFeature.liningFigures(),
-                      ui.FontFeature.tabularFigures(),
-                    ],
-                  ),
+                  style:
+                      AppText.display(
+                        size: geo.pick(21, small: 19),
+                        weight: FontWeight.w600,
+                        height: 1,
+                        spacing: -0.4,
+                        color: ink,
+                      ).copyWith(
+                        fontFeatures: const [
+                          ui.FontFeature.liningFigures(),
+                          ui.FontFeature.tabularFigures(),
+                        ],
+                      ),
                 ),
               ),
             ),
@@ -374,8 +376,10 @@ class _PhoneState extends State<_Phone> with TickerProviderStateMixin {
                                       // A lock screen says the hour and its
                                       // minutes alone, whichever way it
                                       // counts.
-                                      clockTime(context, at)
-                                          .replaceAll(RegExp(r'[^0-9:.]'), ''),
+                                      clockTime(
+                                        context,
+                                        at,
+                                      ).replaceAll(RegExp(r'[^0-9:.]'), ''),
                                       style:
                                           _system(
                                             tight ? 74 : 92,

@@ -146,9 +146,8 @@ class _Tile extends StatelessWidget {
                     const SizedBox(height: 4),
                     AnimatedSwitcher(
                       duration: const Duration(milliseconds: 220),
-                      layoutBuilder: (now, before) => Stack(
-                        children: [...before, ?now],
-                      ),
+                      layoutBuilder: (now, before) =>
+                          Stack(children: [...before, ?now]),
                       child: FitText(
                         does,
                         key: ValueKey(level),
@@ -347,9 +346,7 @@ class _Land extends StatelessWidget {
 void startLands(BuildContext context, List<String> subjects) {
   for (final String s in subjects) {
     if (subjectPath(s)?.art case final String art) {
-      unawaited(
-        precacheImage(coursePicture(art), context, onError: (_, _) {}),
-      );
+      unawaited(precacheImage(coursePicture(art), context, onError: (_, _) {}));
     }
   }
 }

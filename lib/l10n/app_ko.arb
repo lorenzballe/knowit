@@ -2602,5 +2602,15 @@
   "startMinutesCourse": "Five cards, an idea, a lesson",
   "startMinutesCourseLine": "Ten minutes, and a subject takes shape.",
   "startGoalEchoHours": "*{n} new things*, in {h} hours all told.",
-  "startPromisedMinutes": "{n} days, {m} minutes a day."
+  "startPromisedMinutes": "{n} days, {m} minutes a day.",
+  "startSkillCard": "{key, select, decisions{Decide\nbetter} money{Handle\nmoney} people{Read\npeople} talk{Speak\nwell} fakes{Spot\nfakes} focus{Stay\nfocused} other{{key}}}",
+  "startProofTitle": "Why it works",
+  "startProofLine": "What you still know after a week.",
+  "startProofRead": "if you read it again",
+  "startProofTested": "if you test yourself",
+  "startProofSaid": "Here the cards ask you first.",
+  "startProofSource": "Roediger and Karpicke, Psychological Science, 2006",
+  "startFoundTitle": "How did you find us?",
+  "startFoundLine": "One tap, and it helps us a lot.",
+  "startFoundBy": "{key, select, friend{From a\nfriend} video{In a\nvideo} store{In the\napp store} search{By\nsearching} press{Article\nor podcast} elsewhere{Somewhere\nelse} other{{key}}}"
 }

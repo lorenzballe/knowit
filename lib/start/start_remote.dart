@@ -6,10 +6,12 @@ library;
 
 import '../data/skills.dart';
 import '../remote/knobs.dart';
+import '../remote/remote.dart' show RemoteContext;
 import '../state/personal_answers.dart';
 
-/// The pages, in order; `cards`, `kept` and `book` are built too, and left
-/// out (the owner, 2 January 2027). `promised` always follows the goal held,
+/// The pages, in order; `cards`, `kept`, `book` and `found` are built too,
+/// and left out (the owner, 2 January 2027; the last until there are readers
+/// to count). `promised` always follows the goal held,
 /// `making` comes before `ready` and `gift` after the offer declined, so none
 /// of them is a name of the list. A page that has
 /// nothing to show this reader is passed over whatever the list says: the
@@ -22,6 +24,7 @@ const RemoteParts kStartPages = RemoteParts(
     'level',
     'skills',
     'brake',
+    'proof',
     'minutes',
     'when',
     'goal',
@@ -38,8 +41,10 @@ const RemoteParts kStartPages = RemoteParts(
     'book',
     'skills',
     'brake',
+    'proof',
     'minutes',
     'when',
+    'found',
     'goal',
     'ready',
     'save',
@@ -53,7 +58,42 @@ const RemoteParts kStartReasons = RemoteParts(
   fallback: ['curiosity', 'work', 'impress', 'social'],
 );
 
-/// The skills offered, in order (lib/data/skills.dart).
+/// Whether what to train is six posters with their drawings, or the twelve
+/// skills as tiles of their colour.
+const RemoteFlag kStartSkillsDrawn = RemoteFlag(
+  'start.skillsDrawn',
+  fallback: true,
+);
+
+/// The posters, in order, two a row: the six skills that have a drawing.
+const RemoteParts kStartSkillCards = RemoteParts(
+  'start.skillCards',
+  fallback: ['decisions', 'money', 'people', 'talk', 'fakes', 'focus'],
+);
+
+/// How many of a hundred are still known after a week, having read a thing
+/// again, and having tested oneself on it: Roediger and Karpicke, 2006.
+/// Another study's numbers go with its own words (`startProof…`).
+const RemoteNumber kStartProofRead = RemoteNumber(
+  'start.proofRead',
+  fallback: 40,
+  min: 0,
+  max: 100,
+);
+const RemoteNumber kStartProofTested = RemoteNumber(
+  'start.proofTested',
+  fallback: 61,
+  min: 0,
+  max: 100,
+);
+
+/// The ways a reader may have found the app, in order.
+const RemoteParts kStartFinders = RemoteParts(
+  'start.finders',
+  fallback: ['friend', 'video', 'store', 'search', 'press', 'elsewhere'],
+);
+
+/// The skills offered as tiles, in order (lib/data/skills.dart).
 const RemoteParts kStartSkills = RemoteParts(
   'start.skills',
   fallback: [
@@ -332,7 +372,11 @@ const RemoteParts kStartBookIds = RemoteParts(
   ],
 );
 
-/// The skills the page offers, those this build knows.
-List<Skill> startSkills() => [
-  for (final String name in kStartSkills.value) ?Skill.of(name),
+/// The skills the page offers to this reader, those this build knows.
+List<Skill> startSkills(RemoteContext here) => [
+  for (final String name
+      in kStartSkillsDrawn.on(here)
+          ? kStartSkillCards.value
+          : kStartSkills.value)
+    ?Skill.of(name),
 ];

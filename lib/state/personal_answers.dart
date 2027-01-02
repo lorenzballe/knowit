@@ -20,6 +20,10 @@ enum Brake { time, where, stop, forget }
 /// When the reader usually reads: the reminder's default time.
 enum ReadWhen { morning, lunch, evening }
 
+/// How the reader found the app: asked by the new start, for the owner to
+/// know where readers come from. Nothing in the app changes with it.
+enum FoundBy { friend, video, store, search, press, elsewhere }
+
 /// The streak goals offered, seven picked to begin with.
 const List<int> kStreakGoals = [3, 7, 14, 30];
 const int kDefaultStreakGoal = 7;
@@ -38,6 +42,7 @@ class PersonalAnswers {
     this.when,
     this.goal,
     this.brake,
+    this.found,
   });
 
   final LearnWhy? why;
@@ -45,12 +50,14 @@ class PersonalAnswers {
   final ReadWhen? when;
   final int? goal;
   final Brake? brake;
+  final FoundBy? found;
 
   static const _kWhy = 'knowit.personal.why';
   static const _kMinutes = 'knowit.personal.minutes';
   static const _kWhen = 'knowit.personal.when';
   static const _kGoal = 'knowit.personal.goal';
   static const _kBrake = 'knowit.personal.brake';
+  static const _kFound = 'knowit.personal.found';
 
   /// The answers as last read or kept: what the paywall and the streak
   /// read, synchronously.
@@ -113,12 +120,14 @@ class PersonalAnswers {
       final String? why = prefs.getString(_kWhy);
       final String? when = prefs.getString(_kWhen);
       final String? brake = prefs.getString(_kBrake);
+      final String? found = prefs.getString(_kFound);
       current = PersonalAnswers(
         why: LearnWhy.values.where((w) => w.name == why).firstOrNull,
         minutes: prefs.getInt(_kMinutes),
         when: ReadWhen.values.where((w) => w.name == when).firstOrNull,
         goal: prefs.getInt(_kGoal),
         brake: Brake.values.where((b) => b.name == brake).firstOrNull,
+        found: FoundBy.values.where((f) => f.name == found).firstOrNull,
       );
     } catch (_) {}
     return current;
@@ -138,6 +147,7 @@ class PersonalAnswers {
     int? goal,
     Brake? brake,
     int? minutes,
+    FoundBy? found,
   }) async {
     final LearnWhy? before = current.why;
     current = PersonalAnswers(
@@ -146,6 +156,7 @@ class PersonalAnswers {
       when: when ?? current.when,
       goal: goal ?? current.goal,
       brake: brake ?? current.brake,
+      found: found ?? current.found,
     );
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -154,6 +165,7 @@ class PersonalAnswers {
       if (goal != null) await prefs.setInt(_kGoal, goal);
       if (brake != null) await prefs.setString(_kBrake, brake.name);
       if (minutes != null) await prefs.setInt(_kMinutes, minutes);
+      if (found != null) await prefs.setString(_kFound, found.name);
     } catch (_) {}
     Analytics.capture('onboarding answered', {
       'why': ?why?.name,
@@ -161,6 +173,7 @@ class PersonalAnswers {
       'goal': ?goal,
       'brake': ?brake?.name,
       'minutes': ?minutes,
+      'found': ?found?.name,
     });
     if (why != null && why != before) {
       final Map<String, double> weights = _base(app);
@@ -196,6 +209,7 @@ class PersonalAnswers {
       when: when,
       goal: goal,
       brake: current.brake,
+      found: current.found,
     );
     try {
       final prefs = await SharedPreferences.getInstance();

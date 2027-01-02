@@ -28,15 +28,18 @@ import 'start_lines.dart';
 import 'start_icons.dart';
 import 'start_look.dart';
 import 'start_model.dart';
+import 'start_posters.dart';
 import 'start_remote.dart';
 import 'start_scenes.dart';
 import 'start_tastes.dart';
 
 // ── What to train ───────────────────────────────────────────────────────
 
-/// What do you want to train? The twelve on one page, two by two as the
-/// subjects are: each in its whole colour, its sign over its name; picked, a
-/// tick comes at its right, and the others step back into the dark.
+/// What do you want to train? Six posters that fill the page, each with the
+/// one thing it is known by (owner, 2 January 2027: the twelve tiles were the
+/// page of the subjects over again); picked, a tick comes at its corner, and
+/// the others step back into the dark. The server can bring the twelve back
+/// ([kStartSkillsDrawn]).
 class StartSkills extends StatefulWidget {
   const StartSkills({super.key, required this.model});
 
@@ -73,93 +76,125 @@ class _StartSkillsState extends State<StartSkills>
   Widget build(BuildContext context) {
     final l = context.l10n;
     final StartGeo geo = StartGeo.of(context);
-    final List<Skill> all = startSkills();
-    final int rows = (all.length + 1) ~/ 2;
-    final double gap = geo.pick(10, middle: 9, small: 7);
+    final bool drawn = kStartSkillsDrawn.on(widget.model.app.remoteHere);
     return StartPageFrame(
       title: StartTitle(l.startSkillsTitle),
       sub: StartSub(l.startSkillsLine),
-      needs: geo.pick(440, middle: 400, small: 330),
+      needs: geo.pick(440, middle: 400, small: 340),
       child: AnimatedBuilder(
         animation: _no,
         builder: (context, child) => Transform.translate(
           offset: Offset(math.sin(_no.value * math.pi * 3) * 5, 0),
           child: child,
         ),
-        child: Padding(
-          padding: EdgeInsets.only(top: geo.pick(22, middle: 16, small: 10)),
-          child: LayoutBuilder(
-            builder: (context, box) {
-              final double w = (box.maxWidth - gap) / 2;
-              final double h = math.min(
-                (box.maxHeight - gap * (rows - 1)) / rows,
-                96,
-              );
-              // Its sign stands over its name, or beside it where there is no
-              // room for two lines of it: a small phone, or larger letters.
-              final bool over =
-                  h >= 44 + 2.2 * MediaQuery.textScalerOf(context).scale(15.5);
-              final TextStyle style = AppText.display(
-                size: over ? 15.5 : 14.5,
-                weight: FontWeight.w600,
-                height: 1.1,
-                spacing: -0.3,
-              );
-              // One size for the twelve: the longest word decides it.
-              final TextStyle names = style.copyWith(
-                fontSize: startOneSize(
-                  context,
-                  [for (final Skill s in all) l.skillName(s.name)],
-                  style,
-                  width: w - (over ? 22 : 56),
-                  lines: 2,
-                  least: 11.5,
-                ),
-              );
-              return Column(
-                key: const ValueKey('start-skills'),
-                children: [
-                  for (int r = 0; r < rows; r++) ...[
-                    if (r > 0) SizedBox(height: gap),
-                    SizedBox(
-                      height: h,
-                      child: Rise(
-                        1,
-                        after: r * 46,
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            for (int c = 0; c < 2; c++) ...[
-                              if (c > 0) SizedBox(width: gap),
-                              SizedBox(
-                                width: w,
-                                child: r * 2 + c < all.length
-                                    ? _SkillTile(
-                                        key: ValueKey(
-                                          'start-skill-${all[r * 2 + c].name}',
-                                        ),
-                                        skill: all[r * 2 + c],
-                                        on: widget.model.skills.contains(
-                                          all[r * 2 + c].name,
-                                        ),
-                                        any: widget.model.skills.isNotEmpty,
-                                        over: over,
-                                        style: names,
-                                        onTap: () => _pick(all[r * 2 + c].name),
-                                      )
-                                    : null,
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ],
-              );
-            },
+        child: drawn ? _posters(context) : _tiles(context),
+      ),
+    );
+  }
+
+  /// The six with a drawing of their own (lib/start/start_posters.dart).
+  Widget _posters(BuildContext context) {
+    final l = context.l10n;
+    final StartModel model = widget.model;
+    return StartPosters(
+      key: const ValueKey('start-skills'),
+      all: [
+        for (final Skill s in startSkills(model.app.remoteHere))
+          StartPoster(
+            id: ValueKey('start-skill-${s.name}'),
+            name: l.startSkillCard(s.name),
+            says:
+                '${l.startSkillCard(s.name).replaceAll('\n', ' ')}. '
+                '${l.skillLine(s.name)}',
+            ground: SkillPoster.grounds[s] ?? s.colour,
+            dark: s == Skill.money,
+            art: (shown) => SkillPoster(s, shown),
+            on: model.skills.contains(s.name),
+            onTap: () => _pick(s.name),
           ),
-        ),
+      ],
+    );
+  }
+
+  /// The twelve, each a tile of its own colour with its sign.
+  Widget _tiles(BuildContext context) {
+    final l = context.l10n;
+    final StartGeo geo = StartGeo.of(context);
+    final List<Skill> all = startSkills(widget.model.app.remoteHere);
+    final int rows = (all.length + 1) ~/ 2;
+    final double gap = geo.pick(10, middle: 9, small: 7);
+    return Padding(
+      padding: EdgeInsets.only(top: geo.pick(22, middle: 16, small: 10)),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final double w = (box.maxWidth - gap) / 2;
+          final double h = math.min(
+            (box.maxHeight - gap * (rows - 1)) / rows,
+            96,
+          );
+          // Its sign stands over its name, or beside it where there is no
+          // room for two lines of it: a small phone, or larger letters.
+          final bool over =
+              h >= 44 + 2.2 * MediaQuery.textScalerOf(context).scale(15.5);
+          final TextStyle style = AppText.display(
+            size: over ? 15.5 : 14.5,
+            weight: FontWeight.w600,
+            height: 1.1,
+            spacing: -0.3,
+          );
+          // One size for the twelve: the longest word decides it.
+          final TextStyle names = style.copyWith(
+            fontSize: startOneSize(
+              context,
+              [for (final Skill s in all) l.skillName(s.name)],
+              style,
+              width: w - (over ? 22 : 56),
+              lines: 2,
+              least: 11.5,
+            ),
+          );
+          return Column(
+            key: const ValueKey('start-skills'),
+            children: [
+              for (int r = 0; r < rows; r++) ...[
+                if (r > 0) SizedBox(height: gap),
+                SizedBox(
+                  height: h,
+                  child: Rise(
+                    1,
+                    after: r * 46,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (int c = 0; c < 2; c++) ...[
+                          if (c > 0) SizedBox(width: gap),
+                          SizedBox(
+                            width: w,
+                            child: r * 2 + c < all.length
+                                ? _SkillTile(
+                                    key: ValueKey(
+                                      'start-skill-${all[r * 2 + c].name}',
+                                    ),
+                                    skill: all[r * 2 + c],
+                                    on: widget.model.skills.contains(
+                                      all[r * 2 + c].name,
+                                    ),
+                                    any: widget.model.skills.isNotEmpty,
+                                    over: over,
+                                    style: names,
+                                    onTap: () => _pick(all[r * 2 + c].name),
+                                  )
+                                : null,
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          );
+        },
       ),
     );
   }

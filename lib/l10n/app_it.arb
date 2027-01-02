@@ -2602,5 +2602,15 @@
   "startMinutesCourse": "Cinque carte, un’idea, una lezione",
   "startMinutesCourseLine": "Dieci minuti e una materia prende forma.",
   "startGoalEchoHours": "*{n} cose nuove*, in {h} ore in tutto.",
-  "startPromisedMinutes": "{n} giorni, {m} minuti al giorno."
+  "startPromisedMinutes": "{n} giorni, {m} minuti al giorno.",
+  "startSkillCard": "{key, select, decisions{Decidere\nmeglio} money{Gestire\ni soldi} people{Capire\nle persone} talk{Parlare\nbene} fakes{Scoprire\ni falsi} focus{Restare\nattenti} other{{key}}}",
+  "startProofTitle": "Perché funziona",
+  "startProofLine": "Cosa sai ancora dopo una settimana.",
+  "startProofRead": "se lo rileggi",
+  "startProofTested": "se ti interroghi",
+  "startProofSaid": "Qui le carte ti fanno prima la domanda.",
+  "startProofSource": "Roediger e Karpicke, Psychological Science, 2006",
+  "startFoundTitle": "Come ci hai trovato?",
+  "startFoundLine": "Un tocco, e ci aiuti tanto.",
+  "startFoundBy": "{key, select, friend{Da un\namico} video{In un\nvideo} store{Nello\nstore} search{Con una\nricerca} press{Articolo\no podcast} elsewhere{Da un’altra\nparte} other{{key}}}"
 }

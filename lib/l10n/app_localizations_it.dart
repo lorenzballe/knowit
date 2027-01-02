@@ -11238,4 +11238,57 @@ class AppLocalizationsIt extends AppLocalizations {
   String startPromisedMinutes(int n, int m) {
     return '$n giorni, $m minuti al giorno.';
   }
+
+  @override
+  String startSkillCard(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'decisions': 'Decidere\nmeglio',
+      'money': 'Gestire\ni soldi',
+      'people': 'Capire\nle persone',
+      'talk': 'Parlare\nbene',
+      'fakes': 'Scoprire\ni falsi',
+      'focus': 'Restare\nattenti',
+      'other': '$key',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get startProofTitle => 'Perché funziona';
+
+  @override
+  String get startProofLine => 'Cosa sai ancora dopo una settimana.';
+
+  @override
+  String get startProofRead => 'se lo rileggi';
+
+  @override
+  String get startProofTested => 'se ti interroghi';
+
+  @override
+  String get startProofSaid => 'Qui le carte ti fanno prima la domanda.';
+
+  @override
+  String get startProofSource =>
+      'Roediger e Karpicke, Psychological Science, 2006';
+
+  @override
+  String get startFoundTitle => 'Come ci hai trovato?';
+
+  @override
+  String get startFoundLine => 'Un tocco, e ci aiuti tanto.';
+
+  @override
+  String startFoundBy(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'friend': 'Da un\namico',
+      'video': 'In un\nvideo',
+      'store': 'Nello\nstore',
+      'search': 'Con una\nricerca',
+      'press': 'Articolo\no podcast',
+      'elsewhere': 'Da un’altra\nparte',
+      'other': '$key',
+    });
+    return '$_temp0';
+  }
 }

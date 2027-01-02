@@ -15728,6 +15728,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n} days, {m} minutes a day.'**
   String startPromisedMinutes(int n, int m);
+
+  /// What to train, on its poster: two short lines
+  ///
+  /// In en, this message translates to:
+  /// **'{key, select, decisions{Decide\nbetter} money{Handle\nmoney} people{Read\npeople} talk{Speak\nwell} fakes{Spot\nfakes} focus{Stay\nfocused} other{{key}}}'**
+  String startSkillCard(String key);
+
+  /// Title of the page that says why the app works
+  ///
+  /// In en, this message translates to:
+  /// **'Why it works'**
+  String get startProofTitle;
+
+  /// Under it: what the two numbers measure
+  ///
+  /// In en, this message translates to:
+  /// **'What you still know after a week.'**
+  String get startProofLine;
+
+  /// After the first number, 40%
+  ///
+  /// In en, this message translates to:
+  /// **'if you read it again'**
+  String get startProofRead;
+
+  /// After the second number, 61%
+  ///
+  /// In en, this message translates to:
+  /// **'if you test yourself'**
+  String get startProofTested;
+
+  /// What the app does about it
+  ///
+  /// In en, this message translates to:
+  /// **'Here the cards ask you first.'**
+  String get startProofSaid;
+
+  /// The study the numbers come from
+  ///
+  /// In en, this message translates to:
+  /// **'Roediger and Karpicke, Psychological Science, 2006'**
+  String get startProofSource;
+
+  /// Title of the page that asks how the reader found the app
+  ///
+  /// In en, this message translates to:
+  /// **'How did you find us?'**
+  String get startFoundTitle;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'One tap, and it helps us a lot.'**
+  String get startFoundLine;
+
+  /// The ways a reader may have found the app, each on its poster: two short lines
+  ///
+  /// In en, this message translates to:
+  /// **'{key, select, friend{From a\nfriend} video{In a\nvideo} store{In the\napp store} search{By\nsearching} press{Article\nor podcast} elsewhere{Somewhere\nelse} other{{key}}}'**
+  String startFoundBy(String key);
 }
 
 class _AppLocalizationsDelegate

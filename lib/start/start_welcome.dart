@@ -103,12 +103,13 @@ class StartWelcomeState extends State<StartWelcome>
   );
 
   /// The page, and every moment between one and the next.
-  late final AnimationController at = AnimationController(
-    vsync: this,
-    upperBound: math.max(1, scenes.length - 1).toDouble(),
-  )
-    ..addListener(_clock)
-    ..addListener(_tell);
+  late final AnimationController at =
+      AnimationController(
+          vsync: this,
+          upperBound: math.max(1, scenes.length - 1).toDouble(),
+        )
+        ..addListener(_clock)
+        ..addListener(_tell);
 
   /// The time everything that flows goes by.
   late final AnimationController _time = AnimationController(
