@@ -10582,4 +10582,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get startReadyDaily => '5 cards, 2 minutes';
+
+  @override
+  String get pathWhole => '完整路径';
+
+  @override
+  String get pathWhereYouAre => '回到你所在的位置';
+
+  @override
+  String get pathNextTopic => '下一个主题';
+
+  @override
+  String pathTopicOf(int n, int total) {
+    return '主题 $n/$total';
+  }
+
+  @override
+  String get lessonDraft => '这一课还在撰写中。';
 }

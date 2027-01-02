@@ -11868,4 +11868,21 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get startReadyDaily => '5 cards, 2 minutes';
+
+  @override
+  String get pathWhole => 'Cała ścieżka';
+
+  @override
+  String get pathWhereYouAre => 'Wróć tam, gdzie jesteś';
+
+  @override
+  String get pathNextTopic => 'Następny temat';
+
+  @override
+  String pathTopicOf(int n, int total) {
+    return 'Temat $n z $total';
+  }
+
+  @override
+  String get lessonDraft => 'Ta lekcja jeszcze powstaje.';
 }

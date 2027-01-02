@@ -968,10 +968,18 @@ class CourseScreen extends StatelessWidget implements NamedScreen {
       of: all.length,
       rows: [
         for (int i = 0; i < all.length; i++)
-          LessonRow(
+          CourseStep(
             key: ValueKey('lesson-${all[i].id}'),
-            course: course,
-            at: i,
+            title: all[i].title,
+            line: l.minutesLabel(all[i].minutes),
+            number: i + 1,
+            color: course.color,
+            ink: courseInk(course),
+            now: i == at && lessonOpen(course, i),
+            done: CourseProgress.instance.isDone(all[i].id),
+            locked: !lessonOpen(course, i),
+            first: i == 0,
+            last: i == all.length - 1,
             onTap: () => openLesson(context, course, i),
           ),
       ],

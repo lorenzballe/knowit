@@ -24,6 +24,7 @@ import '../data/topics.dart';
 import '../explore/blocks/core/books_block.dart'
     show BookCover, openBookPage, weekBooks;
 import '../l10n/l10n.dart';
+import '../paths/path_chapter.dart' show chapterPlace;
 import '../paths/act_icon.dart';
 import '../paths/path_rows.dart' show subjectsWanted;
 import '../paths/path_steps.dart';
@@ -115,7 +116,7 @@ class SixthInviteCard extends StatelessWidget {
       key: const ValueKey('sixth-path'),
       eyebrow: [
         pathName(context, path),
-        if (at >= 0) context.l10n.pathChapterOf(at + 1, path.chapters.length),
+        if (at >= 0) chapterPlace(context, path, chapter),
       ].join(' · '),
       eyebrowShort: pathName(context, path),
       rim: MagicCard.kRim.on(app.remoteHere),

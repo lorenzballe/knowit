@@ -52,6 +52,7 @@ String stepSign(PathStep step) => switch (step) {
   CardsStep() => 'cards',
   LessonsStep() => 'course',
   ActStep(:final act) => act.sign,
+  ReadStep() => 'read',
   CheckStep() => 'check',
 };
 

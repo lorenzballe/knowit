@@ -12,6 +12,8 @@ import '../analytics.dart';
 import '../data/topics.dart';
 import '../l10n/l10n.dart';
 import '../legal.dart' show openLink;
+import '../paths/whole.dart' show PathTopic;
+import '../paths/whole_page.dart' show TopicScene;
 import '../remote/knobs.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
@@ -21,7 +23,7 @@ import '../widgets/hand_glass.dart' show LiquidGlass;
 import '../widgets/premium.dart' show requirePlus;
 import '../widgets/press_scale.dart';
 import '../widgets/quick_return.dart' show BackHeaderPage;
-import '../widgets/ui.dart' show BackCircle, QuietButton, ScreenView;
+import '../widgets/ui.dart' show QuietButton, ScreenView;
 import 'course_progress.dart';
 import 'courses.dart';
 import 'courses_screen.dart' show openCourse;
@@ -55,7 +57,7 @@ const RemoteFlag kLessonAudio = RemoteFlag('lessonAudio', fallback: true);
 /// (`courses.scene`), the status bar's room included.
 const RemoteNumber kLessonScene = RemoteNumber(
   'courses.scene',
-  fallback: 430,
+  fallback: 400,
   min: 240,
   max: 560,
 );
@@ -65,33 +67,33 @@ const RemoteNumber kLessonScene = RemoteNumber(
 /// (`courses.fog`): none, the drawing is seen whole.
 const RemoteNumber kLessonRound = RemoteNumber(
   'courses.round',
-  fallback: 26,
+  fallback: 0,
   min: 0,
   max: 60,
 );
 const RemoteNumber kLessonFog = RemoteNumber(
   'courses.fog',
-  fallback: 0,
+  fallback: 100,
   min: 0,
   max: 100,
 );
 
 /// How tall the next lesson's scene stands at a lesson's foot
-/// (`courses.next`).
+/// (`courses.next`); at 0 there is none, only its name.
 const RemoteNumber kLessonNext = RemoteNumber(
   'courses.next',
-  fallback: 340,
-  min: 160,
+  fallback: 0,
+  min: 0,
   max: 440,
 );
 
 /// Whether a lesson is set in the serif, as a book is (`courses.serif`).
-const RemoteFlag kLessonSerif = RemoteFlag('courses.serif', fallback: true);
+const RemoteFlag kLessonSerif = RemoteFlag('courses.serif', fallback: false);
 
 /// The size a lesson is set in (`courses.text`).
 const RemoteNumber kLessonText = RemoteNumber(
   'courses.text',
-  fallback: 19,
+  fallback: 17,
   min: 16,
   max: 24,
 );
@@ -107,7 +109,7 @@ const RemoteNumber kLessonTitle = RemoteNumber(
 );
 const RemoteNumber kLessonHeading = RemoteNumber(
   'courses.heading',
-  fallback: 27,
+  fallback: 30,
   min: 20,
   max: 36,
 );
@@ -123,6 +125,29 @@ const RemoteNumber kLessonRow = RemoteNumber(
   min: 72,
   max: 140,
 );
+
+/// How far up on its scene a lesson's name begins (`courses.over`), and how
+/// few characters its first paragraph has to be told large (`courses.lead`).
+const RemoteNumber kLessonOver = RemoteNumber(
+  'courses.over',
+  fallback: 74,
+  min: 0,
+  max: 160,
+);
+const RemoteNumber kLessonLead = RemoteNumber(
+  'courses.lead',
+  fallback: 220,
+  min: 0,
+  max: 600,
+);
+
+/// What stands at the foot of the last lesson in place of the course's end:
+/// what it is, its name, and where it leads.
+typedef LessonEnd = ({
+  String line,
+  String title,
+  void Function(BuildContext context) go,
+});
 
 /// Who is reading, for the courses' pages, which are opened from places that
 /// have no reader to hand. Set as the app starts.
@@ -146,11 +171,14 @@ bool courseFree(Course course) {
       begun.take(kCoursesFree.value).contains(course);
 }
 
-/// Whether lesson [at] of [course] opens for this reader.
+/// Whether lesson [at] of [course] opens for this reader: a path's first ones,
+/// and any that is not written yet, which is not sold.
 bool lessonOpen(Course course, int at) =>
     (courseReader?.isPlus ?? true) ||
-    at < kCoursesTaste.value ||
-    courseFree(course);
+    switch (course.topic) {
+      final PathTopic topic => at < topic.free || topic.written(at) == null,
+      null => at < kCoursesTaste.value || courseFree(course),
+    };
 
 /// Opens lesson [at] of [course], through the plans where it is locked, over
 /// the page, or in place of the lesson before it with [instead].
@@ -159,12 +187,13 @@ void openLesson(
   Course course,
   int at, {
   bool instead = false,
+  LessonEnd? end,
 }) {
   void go() {
     if (!context.mounted) return;
     Analytics.capture('lesson opened', {'course': course.id, 'lesson': at + 1});
     final AstuteRoute<void> page = AstuteRoute<void>(
-      builder: (_) => ReadingPage(course: course, at: at),
+      builder: (_) => ReadingPage(course: course, at: at, end: end),
     );
     instead
         ? Navigator.of(context).pushReplacement(page)
@@ -203,7 +232,14 @@ class LessonArt extends StatelessWidget {
       child: const SizedBox.expand(),
     );
     final String? art = lesson.art;
-    if (art == null) return plain;
+    if (art == null) {
+      // A topic's lesson without a picture of its own opens on its piece of
+      // the world.
+      return switch (course.topic) {
+        final PathTopic topic => ExcludeSemantics(child: TopicScene(topic)),
+        null => plain,
+      };
+    }
     return ExcludeSemantics(
       child: CourseArt(
         art,
@@ -325,10 +361,18 @@ class LessonRow extends StatelessWidget {
 
 /// A lesson, on one long page.
 class ReadingPage extends StatefulWidget implements NamedScreen {
-  const ReadingPage({super.key, required this.course, required this.at});
+  const ReadingPage({
+    super.key,
+    required this.course,
+    required this.at,
+    this.end,
+  });
 
   final Course course;
   final int at;
+
+  /// What its last lesson leads to; null, the course's own end.
+  final LessonEnd? end;
 
   @override
   String get screenName => 'lesson';
@@ -361,14 +405,15 @@ class _ReadingPageState extends State<ReadingPage> {
   void _moved() {
     final ScrollPosition s = _scroll.position;
     // Read to its last lines, it is read.
-    if (s.pixels > s.maxScrollExtent - 160) _read();
+    if (lesson.isWritten && s.pixels > s.maxScrollExtent - 160) _read();
     final bool past = s.pixels > kLessonScene.value - 80;
     if (past != _past) setState(() => _past = past);
   }
 
   void _read() {
-    if (CourseProgress.instance.isDone(lesson.id)) return;
-    CourseProgress.instance.finish(lesson.id);
+    final String read = course.topic?.readKey(widget.at) ?? lesson.id;
+    if (CourseProgress.instance.isDone(read)) return;
+    CourseProgress.instance.finish(read);
     Analytics.capture('lesson read', {
       'course': course.id,
       'lesson': widget.at + 1,
@@ -379,7 +424,15 @@ class _ReadingPageState extends State<ReadingPage> {
     HapticFeedback.mediumImpact();
     _read();
     if (widget.at + 1 < course.lessons.length) {
-      openLesson(context, course, widget.at + 1, instead: true);
+      openLesson(
+        context,
+        course,
+        widget.at + 1,
+        instead: true,
+        end: widget.end,
+      );
+    } else if (widget.end case final LessonEnd end) {
+      end.go(context);
     } else {
       Navigator.of(context).pushReplacement(
         AstuteRoute<void>(builder: (_) => CourseEndPage(course: course)),
@@ -442,37 +495,52 @@ class _ReadingPageState extends State<ReadingPage> {
           backgroundColor: p.surface,
           body: BackHeaderPage(
             edgeAtRest: false,
-            header: Row(
-              children: [
-                BackCircle(
-                  floating: true,
-                  onPressed: () => Navigator.of(context).maybePop(),
-                ),
-                const Spacer(),
-                if (!lesson.check && heard)
-                  _Listen(course: course, lesson: lesson),
-              ],
+            header: _LessonBar(
+              course: course,
+              at: widget.at,
+              past: _past,
+              hear: lesson.isWritten && !lesson.check && heard,
             ),
             builder: (context, _) => SingleChildScrollView(
               key: const ValueKey('lesson-body'),
               controller: _scroll,
               dragStartBehavior: DragStartBehavior.down,
-              child: Column(
+              child: Stack(
+                children: [
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    top: 0,
+                    child: _Scene(
+                      height: scene,
+                      scroll: _scroll,
+                      course: course,
+                      lesson: lesson,
+                    ),
+                  ),
+                  Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _Scene(
-                    height: scene,
-                    scroll: _scroll,
-                    course: course,
-                    lesson: lesson,
+                  // Its name begins on the foot of its scene, which goes into
+                  // the page under it.
+                  SizedBox(
+                    height: kLessonFog.value < 60
+                        ? scene + 26
+                        : scene - kLessonOver.value,
                   ),
                   Pad(
-                    padding: const EdgeInsets.fromLTRB(24, 26, 24, 0),
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Text(
-                          l.lessonOfTotal(widget.at + 1, course.lessons.length),
+                          [
+                            l.lessonOfTotal(
+                              widget.at + 1,
+                              course.lessons.length,
+                            ),
+                            l.minutesLabel(lesson.minutes),
+                          ].join(' · '),
                           style: AppText.body(
                             size: 15,
                             weight: FontWeight.w600,
@@ -493,7 +561,13 @@ class _ReadingPageState extends State<ReadingPage> {
                             ),
                           ),
                         ),
-                        const Gap(22),
+                        const Gap(20),
+                        if (!lesson.isWritten)
+                          Text(
+                            l.lessonDraft,
+                            key: const ValueKey('lesson-draft'),
+                            style: _lead(p.inkMuted),
+                          ),
                         ..._stops(0),
                         for (final (int i, String said)
                             in lesson.paragraphs.indexed) ...[
@@ -517,7 +591,9 @@ class _ReadingPageState extends State<ReadingPage> {
                           Text(
                             said,
                             // It opens in the voice of its title.
-                            style: i == 0 && !serif
+                            style: i == 0 && said.length <= kLessonLead.value
+                                ? _lead(p.ink)
+                                : i == 0 && !serif
                                 ? AppText.display(
                                     size: size + 3,
                                     weight: FontWeight.w400,
@@ -534,10 +610,9 @@ class _ReadingPageState extends State<ReadingPage> {
                     ),
                   ),
                   if (lesson.rule case final String rule) ...[
-                    const Gap(26),
                     _Rule(course: course, rule: rule),
-                  ],
-                  const Gap(30),
+                  ] else
+                    const Gap(38),
                   Pad(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: _next(context),
@@ -566,6 +641,8 @@ class _ReadingPageState extends State<ReadingPage> {
                   SizedBox(height: media.padding.bottom + 30),
                 ],
               ),
+                ],
+              ),
             ),
           ),
         ),
@@ -573,11 +650,27 @@ class _ReadingPageState extends State<ReadingPage> {
     );
   }
 
+  static TextStyle _lead(Color colour) => AppText.display(
+    size: 22,
+    weight: FontWeight.w600,
+    height: 1.35,
+    spacing: -0.3,
+    color: colour,
+  );
+
   /// The way on: the next lesson's scene with its name, or the course's end.
   Widget _next(BuildContext context) {
     final l = context.l10n;
     final int at = widget.at + 1;
     if (at >= course.lessons.length) {
+      if (widget.end case final LessonEnd end) {
+        return _OnRow(
+          key: const ValueKey('lesson-done'),
+          line: end.line,
+          title: end.title,
+          onTap: _on,
+        );
+      }
       return ChunkyButton(
         key: const ValueKey('lesson-done'),
         label: l.lessonFinishCourse,
@@ -589,6 +682,16 @@ class _ReadingPageState extends State<ReadingPage> {
     }
     final Palette p = context.p;
     final Lesson next = course.lessons[at];
+    if (kLessonNext.value < 100) {
+      return _OnRow(
+        key: const ValueKey('lesson-done'),
+        line: l.lessonUpNext(at + 1, course.lessons.length),
+        title: next.title,
+        hook: next.hook,
+        locked: !lessonOpen(course, at),
+        onTap: _on,
+      );
+    }
     return Semantics(
       button: true,
       child: GestureDetector(
@@ -673,6 +776,182 @@ class _ReadingPageState extends State<ReadingPage> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The way on at a lesson's foot, plain on the page: what comes next.
+class _OnRow extends StatelessWidget {
+  const _OnRow({
+    super.key,
+    required this.line,
+    required this.title,
+    this.hook,
+    this.locked = false,
+    required this.onTap,
+  });
+
+  final String line, title;
+  final String? hook;
+  final bool locked;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: PressScale(
+          live: true,
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(4, 22, 4, 8),
+            decoration: BoxDecoration(
+              border: Border(top: BorderSide(color: p.line)),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        line,
+                        style: AppText.body(
+                          size: 15,
+                          weight: FontWeight.w600,
+                          color: p.inkMuted,
+                        ),
+                      ),
+                      const Gap(5),
+                      BalancedText(
+                        title,
+                        style: AppText.display(
+                          size: 25,
+                          weight: FontWeight.w600,
+                          height: 1.1,
+                          spacing: -0.6,
+                          color: p.ink,
+                        ),
+                      ),
+                      if (hook case final String hook) ...[
+                        const Gap(7),
+                        Text(
+                          hook,
+                          key: const ValueKey('lesson-hook'),
+                          style: AppText.body(
+                            size: 16,
+                            height: 1.4,
+                            color: p.inkMuted,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                const Gap.across(16),
+                Container(
+                  width: 52,
+                  height: 52,
+                  decoration: BoxDecoration(
+                    color: p.inverse,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    locked ? Icons.lock_rounded : Icons.arrow_forward_rounded,
+                    size: locked ? 21 : 24,
+                    color: p.onInverse,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The bar over a lesson: the way out, and a thin line for each lesson, as
+/// many of them lit as the reader has come to. [past] its scene it is on the
+/// page's own ground.
+class _LessonBar extends StatelessWidget {
+  const _LessonBar({
+    required this.course,
+    required this.at,
+    required this.past,
+    required this.hear,
+  });
+
+  final Course course;
+  final int at;
+  final bool past, hear;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    final Color on = past ? p.ink : Colors.white;
+    final int of = course.lessons.length;
+    return Row(
+      children: [
+        Semantics(
+          button: true,
+          label: MaterialLocalizations.of(context).closeButtonTooltip,
+          child: GestureDetector(
+            key: const ValueKey('lesson-close'),
+            behavior: HitTestBehavior.opaque,
+            onTap: () => Navigator.of(context).maybePop(),
+            child: SizedBox.square(
+              dimension: 44,
+              child: LiquidGlass(
+                circle: true,
+                tint: past ? null : const Color(0xFF101013),
+                strength: past ? 1 : 2,
+                solid: BoxDecoration(
+                  color: past ? p.surfaceRaised : const Color(0xB3000000),
+                  shape: BoxShape.circle,
+                ),
+                child: Center(
+                  child: Icon(Icons.close_rounded, size: 21, color: on),
+                ),
+              ),
+            ),
+          ),
+        ),
+        const Gap.across(14),
+        Expanded(
+          child: Semantics(
+            label: context.l10n.lessonOfTotal(at + 1, of),
+            child: Row(
+              key: const ValueKey('lesson-bars'),
+              children: [
+                for (int i = 0; i < of; i++) ...[
+                  if (i > 0) const Gap.across(5),
+                  Expanded(
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      height: 3.5,
+                      decoration: BoxDecoration(
+                        color: on.withValues(alpha: i <= at ? 0.95 : 0.32),
+                        borderRadius: rounded(2),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+        const Gap.across(14),
+        SizedBox(
+          width: 44,
+          child: hear
+              ? _Listen(course: course, lesson: course.lessons[at], on: on)
+              : null,
+        ),
+      ],
     );
   }
 }
@@ -804,15 +1083,22 @@ class _Scene extends StatelessWidget {
 
 /// Hears the lesson read, and goes on to the next.
 class _Listen extends StatelessWidget {
-  const _Listen({required this.course, required this.lesson});
+  const _Listen({
+    required this.course,
+    required this.lesson,
+    required this.on,
+  });
 
   final Course course;
   final Lesson lesson;
 
+  /// The ink that reads on what is under it.
+  final Color on;
+
   @override
   Widget build(BuildContext context) {
     final VoicePlayer v = VoicePlayer.instance;
-    final Color ink = context.p.ink;
+    final Color ink = on;
     return ListenableBuilder(
       listenable: v,
       builder: (context, _) {
@@ -828,9 +1114,17 @@ class _Listen extends StatelessWidget {
               dimension: 44,
               child: Center(
                 child: SizedBox.square(
-                  dimension: 40,
+                  dimension: 44,
                   child: LiquidGlass(
                     circle: true,
+                    tint: ink == Colors.white ? const Color(0xFF101013) : null,
+                    strength: ink == Colors.white ? 2 : 1,
+                    solid: BoxDecoration(
+                      color: ink == Colors.white
+                          ? const Color(0xB3000000)
+                          : context.p.surfaceRaised,
+                      shape: BoxShape.circle,
+                    ),
                     child: Center(
                       child: mine && v.loading
                           ? SizedBox.square(
@@ -867,34 +1161,37 @@ class _Rule extends StatelessWidget {
   final String rule;
 
   @override
-  Widget build(BuildContext context) => Pad(
-    padding: const EdgeInsets.symmetric(horizontal: 24),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          width: 44,
-          height: 5,
-          decoration: BoxDecoration(
-            color: course.color,
-            borderRadius: rounded(3),
-          ),
+  Widget build(BuildContext context) {
+    final bool dark = context.p.isDark;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: RadialGradient(
+          center: const Alignment(-0.3, 0.1),
+          radius: 0.95,
+          colors: [
+            course.color.withValues(alpha: dark ? 0.3 : 0.24),
+            course.color.withValues(alpha: dark ? 0.1 : 0.09),
+            course.color.withValues(alpha: 0),
+          ],
+          stops: const [0, 0.5, 1],
         ),
-        const Gap(18),
-        Text(
+      ),
+      child: Pad(
+        padding: const EdgeInsets.fromLTRB(24, 62, 24, 66),
+        child: Text(
           rule,
           key: const ValueKey('lesson-rule'),
           style: AppText.display(
             size: kLessonRule.value.toDouble(),
             weight: FontWeight.w600,
-            height: 1.08,
-            spacing: -1.1,
+            height: 1.1,
+            spacing: -1,
             color: context.p.ink,
           ),
         ),
-      ],
-    ),
-  );
+      ),
+    );
+  }
 }
 
 /// The end of a course: what the reader can do now, and the rules it left.

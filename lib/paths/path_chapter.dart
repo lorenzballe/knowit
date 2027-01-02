@@ -32,6 +32,7 @@ import 'path_order.dart';
 import 'path_road.dart' show PathCrop;
 import 'path_steps.dart';
 import 'paths.dart';
+import 'whole_page.dart' show lessonWhere, openWholePath;
 import 'sign.dart';
 
 /// Whether a step of a chapter has what it is drawn on its mark: cards, a
@@ -104,9 +105,17 @@ String wayTitle(
   PathReader reader,
   LearnPath path,
   PathStep next,
-) => kPathByChapter.on(reader.app.remoteHere)
+) => path.whole == null && kPathByChapter.on(reader.app.remoteHere)
     ? chapterTitle(context, reader.chapterOf(path, next))
     : stepTitle(context, next);
+
+/// Where [chapter] is on [path]: "Chapter 1 of 4", "Topic 1 of 7".
+String chapterPlace(BuildContext context, LearnPath path, PathChapter chapter) {
+  final int at = path.chapters.indexOf(chapter) + 1, of = path.chapters.length;
+  return chapter.topic == null
+      ? context.l10n.pathChapterOf(at, of)
+      : context.l10n.pathTopicOf(at, of);
+}
 
 /// Where the chapter of [next] is on the path and how far the reader is in
 /// it: "Chapter 1 of 4 · 1 of 5 done".
@@ -117,14 +126,18 @@ String chapterWhere(
   PathStep next,
 ) {
   final PathChapter chapter = reader.chapterOf(path, next);
+  // The lesson is what is next: the topic says where it is.
+  if (chapter.topic != null) {
+    return [
+      chapterTitle(context, chapter),
+      lessonWhere(context, reader, next),
+    ].join(' · ');
+  }
   return [
     if (chapter.isDeeper)
       context.l10n.deeperTitle
     else
-      context.l10n.pathChapterOf(
-        path.chapters.indexOf(chapter) + 1,
-        path.chapters.length,
-      ),
+      chapterPlace(context, path, chapter),
     chapterLine(context, reader, chapter, steps: false),
   ].join(' · ');
 }
@@ -137,7 +150,7 @@ Future<void> goOnPath(
   PathStep next, {
   bool note = true,
   String from = 'path',
-}) => kPathByChapter.on(app.remoteHere)
+}) => path.whole == null && kPathByChapter.on(app.remoteHere)
     ? openChapter(
         context,
         app,
@@ -160,6 +173,10 @@ Future<void> openChapter(
   bool note = true,
   String from = 'path',
 }) {
+  // A topic is a piece of the whole road, and is seen on it.
+  if (chapter.topic != null) {
+    return openWholePath(context, app, path, chapter: chapter.id, from: from);
+  }
   Analytics.capture('path chapter opened', {
     'from': from,
     'path': path.id,

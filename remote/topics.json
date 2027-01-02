@@ -1,0 +1,1379 @@
+{
+ "_": "The whole path of every subject: its topics on a long landscape, and the lessons of each. tool/remote/parts/topics.py says what each thing is; tool/paths/whole.py writes it.",
+ "subjects": {
+  "economics": {
+   "whole": {
+    "tall": 6690, "from": 560, "foot": "#47557f",
+    "tones": ["#6f6b36", "#466354", "#497369", "#457172", "#436e7b", "#4d6983", "#485882"],
+    "pictures": ["paths/whole/economics-1-d0d3f3b8.webp", "paths/whole/economics-2-ced744b2.webp", "paths/whole/economics-3-9e7e051d.webp", "paths/whole/economics-4-b77a01ea.webp", "paths/whole/economics-5-50d1fe28.webp", "paths/whole/economics-6-e6a8e292.webp", "paths/whole/economics-7-da0bb841.webp"],
+    "left": [365,375,317,285,279,279,284,299,328,365,409,456,505,547,581,603,609,603,592,574,552,524,493,457,419,381,341,301,263,224,189,157,129,103,83,65,52,42,36,34,33,34,36,42,52,65,82,103,128,157,188,223,260,300,338,380,418,456,491,522,549,572,589,600,606,606,600,589,572,549,520,490,453,417,377,337,297,259,220,186,154,125,100,79,62,49,40,34,31,31,31,34,39,49,62,79,99,124,153,184,219,256,296,334,376,414,452,487,519,546,569,586,598,604,604,597,585,568,545,518,486,450,413,373,333,293,255,218,183,150,121,97,77,59,46,37,31,28,28,28,31,37,48,61,80,102,128,157,188,224,258,294,330,362,392],
+    "right": [456,464,452,409,397,417,449,493,547,603,658,701,732,751,762,765,765,764,760,752,741,726,706,684,657,627,593,557,519,479,439,400,361,324,292,262,237,217,203,194,191,195,203,218,238,263,293,327,363,401,442,482,520,560,596,628,660,687,709,728,743,755,762,767,768,768,767,762,755,744,729,710,687,661,631,597,561,523,483,443,404,365,328,295,266,241,221,206,197,194,198,206,221,241,267,296,331,367,405,446,486,524,562,598,632,662,689,713,732,746,758,765,769,771,771,769,765,758,746,732,713,690,663,633,601,565,527,487,447,408,368,332,299,269,243,223,209,200,197,201,211,227,249,276,307,341,377,413,447,481,514,542,568,589,596]
+   },
+   "topics": [
+    {"id": "every-choice-costs", "title": {"en": "Every choice costs", "it": "Scegliere è rinunciare"}, "at": [112, 6090],
+     "light": {"lit": "#2bdcf7", "mid": "#2e51a2", "deep": "#171c47", "dark": "#0d0f1c", "glow": "#8af7b0"},
+     "lessons": [
+      {"id": "what-scarce-means", "title": {"en": "What scarce means", "it": "Cosa vuol dire scarso"}},
+      {"id": "the-cost-of-what-you-give-up", "title": {"en": "The cost of what you give up", "it": "Il costo di ciò che lasci"}},
+      {"id": "incentives-move-everyone", "title": {"en": "Incentives move everyone", "it": "Gli incentivi muovono tutti"}},
+      {"id": "when-incentives-backfire", "title": {"en": "When incentives backfire", "it": "Quando l’incentivo sbaglia"}}
+     ]},
+    {"id": "where-prices-come-from", "title": {"en": "Where prices come from", "it": "Come nasce un prezzo"}, "at": [688, 5110],
+     "light": {"lit": "#22e0e0", "mid": "#035485", "deep": "#022144", "dark": "#08101c", "glow": "#a6f399"},
+     "lessons": [
+      {"id": "who-buys-who-sells", "title": {"en": "Who buys, who sells", "it": "Chi compra e chi vende"}},
+      {"id": "why-a-price-goes-up", "title": {"en": "Why a price goes up", "it": "Perché un prezzo sale"}},
+      {"id": "tricks-of-the-shop", "title": {"en": "Tricks of the shop", "it": "I trucchi del negozio"}},
+      {"id": "the-first-number-wins", "title": {"en": "The first number wins", "it": "Il primo numero vince"}}
+     ]},
+    {"id": "what-money-is", "title": {"en": "What money is", "it": "Che cos’è il denaro"}, "at": [112, 4130],
+     "light": {"lit": "#2ae3c5", "mid": "#036078", "deep": "#012535", "dark": "#04121b", "glow": "#c0ed84"},
+     "lessons": [
+      {"id": "why-we-trust-a-piece-of-paper", "title": {"en": "Why we trust a piece of paper", "it": "Perché ci fidiamo di un foglio"}},
+      {"id": "what-a-bank-does", "title": {"en": "What a bank does", "it": "Cosa fa una banca"}},
+      {"id": "interest-for-you-and-against-you", "title": {"en": "Interest, for you and against you", "it": "Gli interessi, a favore e contro"}},
+      {"id": "inflation", "title": {"en": "Inflation", "it": "L’inflazione"}}
+     ]},
+    {"id": "work-and-business", "title": {"en": "Work and business", "it": "Lavoro e imprese"}, "at": [688, 3150],
+     "light": {"lit": "#42e5a2", "mid": "#045b61", "deep": "#01272d", "dark": "#011318", "glow": "#d8e773"},
+     "lessons": [
+      {"id": "what-sets-a-salary", "title": {"en": "What sets a salary", "it": "Da cosa dipende uno stipendio"}},
+      {"id": "where-a-price-goes", "title": {"en": "Where a price goes", "it": "Dove finisce un prezzo"}},
+      {"id": "competition-and-monopoly", "title": {"en": "Competition and monopoly", "it": "Concorrenza e monopolio"}},
+      {"id": "machines-and-jobs", "title": {"en": "Machines and jobs", "it": "Macchine e lavoro"}}
+     ]},
+    {"id": "how-a-country-grows", "title": {"en": "How a country grows", "it": "Come cresce un Paese"}, "at": [112, 2170],
+     "light": {"lit": "#7be07f", "mid": "#036559", "deep": "#002826", "dark": "#001414", "glow": "#eedf67"},
+     "lessons": [
+      {"id": "what-gdp-measures", "title": {"en": "What GDP measures", "it": "Cosa misura il PIL"}},
+      {"id": "why-some-countries-are-rich", "title": {"en": "Why some countries are rich", "it": "Perché alcuni Paesi sono ricchi"}},
+      {"id": "what-taxes-are-for", "title": {"en": "What taxes are for", "it": "A cosa servono le tasse"}},
+      {"id": "who-has-what", "title": {"en": "Who has what", "it": "Chi ha quanto"}}
+     ]},
+    {"id": "markets-bubbles-and-crashes", "title": {"en": "Markets, bubbles and crashes", "it": "Mercati, bolle e crisi"}, "at": [688, 1190],
+     "light": {"lit": "#E3E545", "mid": "#0F7A4C", "deep": "#04402E", "dark": "#02140F", "glow": "#FFD76A"},
+     "lessons": [
+      {"id": "why-countries-trade", "title": {"en": "Why countries trade", "it": "Perché i Paesi commerciano"}},
+      {"id": "what-a-share-is", "title": {"en": "What a share is", "it": "Cos’è un’azione"}},
+      {"id": "how-a-bubble-grows", "title": {"en": "How a bubble grows", "it": "Come si gonfia una bolla"}},
+      {"id": "how-a-crisis-arrives", "title": {"en": "How a crisis arrives", "it": "Come arriva una crisi"}}
+     ]}
+   ]
+  },
+  "maths": {
+   "whole": {
+    "tall": 7670, "from": 560, "foot": "#2f5663",
+    "tones": ["#517a56", "#3e5a33", "#3e6f4a", "#417151", "#3e6e57", "#3e695d", "#3e6363", "#2f5764"],
+    "pictures": ["paths/whole/maths-1-8c6cf11d.webp", "paths/whole/maths-2-eb6eadf9.webp", "paths/whole/maths-3-ceb59264.webp", "paths/whole/maths-4-03c9b34e.webp", "paths/whole/maths-5-5c1c6a87.webp", "paths/whole/maths-6-b9d229c8.webp", "paths/whole/maths-7-86c69f56.webp", "paths/whole/maths-8-81128bdd.webp"],
+    "left": [365,375,318,286,280,280,286,303,331,368,414,461,510,550,584,607,613,607,595,579,556,530,498,464,426,386,346,305,267,231,195,162,134,108,86,69,56,47,41,38,37,38,41,47,56,69,86,108,133,162,193,228,267,305,345,385,423,461,495,527,554,577,594,605,611,611,605,593,577,553,527,495,460,422,384,344,304,264,227,192,159,130,105,84,67,54,44,38,36,35,36,38,44,53,67,84,105,130,158,191,226,263,301,341,381,421,457,494,524,552,574,591,602,609,608,602,591,574,552,524,492,457,419,380,341,300,260,223,188,157,129,103,82,65,52,42,36,33,33,33,36,42,51,65,82,103,128,156,188,223,260,300,338,378,418,456,490,522,549,572,589,600,606,606,599,586,567,543,514,482,447,412,376,340,306,277,250,227,208],
+    "right": [456,464,451,408,396,415,447,490,542,597,653,698,727,747,758,761,761,760,756,748,737,722,703,679,652,622,588,552,513,474,434,393,356,320,286,257,233,213,199,190,187,191,199,213,233,258,288,320,357,396,435,475,515,553,589,623,653,682,704,723,739,750,758,762,764,764,762,758,750,739,724,705,682,655,624,592,554,516,476,436,397,359,323,289,260,235,216,201,193,189,193,202,216,235,260,290,324,360,399,439,479,519,557,593,627,657,684,707,726,741,752,760,764,766,766,765,760,753,742,727,708,684,657,627,593,557,520,480,439,400,361,325,292,263,238,218,203,195,191,195,204,218,238,263,293,327,364,401,442,482,521,560,596,629,660,687,709,728,744,755,762,767,768,768,767,762,754,742,726,706,681,653,623,589,553,517,482,448,417]
+   },
+   "topics": [
+    {"id": "a-feel-for-numbers", "title": {"en": "A feel for numbers", "it": "Il senso dei numeri"}, "at": [688, 7070],
+     "light": {"lit": "#8de8fd", "mid": "#026ab1", "deep": "#002b56", "dark": "#0b1524", "glow": "#bdffef"},
+     "lessons": [
+      {"id": "a-million-and-a-billion", "title": {"en": "A million and a billion", "it": "Un milione e un miliardo"}},
+      {"id": "good-guesses", "title": {"en": "Good guesses", "it": "Stimare a occhio"}},
+      {"id": "counting-with-ten-digits", "title": {"en": "Counting with ten digits", "it": "Contare con dieci cifre"}},
+      {"id": "zero", "title": {"en": "Zero", "it": "Lo zero"}}
+     ]},
+    {"id": "parts-and-proportions", "title": {"en": "Parts and proportions", "it": "Parti e proporzioni"}, "at": [112, 6090],
+     "light": {"lit": "#4cf1ff", "mid": "#0d7aa7", "deep": "#002f48", "dark": "#071723", "glow": "#c2ffe7"},
+     "lessons": [
+      {"id": "fractions", "title": {"en": "Fractions", "it": "Le frazioni"}},
+      {"id": "percentages", "title": {"en": "Percentages", "it": "Le percentuali"}},
+      {"id": "percentages-that-mislead", "title": {"en": "Percentages that mislead", "it": "Percentuali che ingannano"}},
+      {"id": "ratios", "title": {"en": "Ratios", "it": "Le proporzioni"}}
+     ]},
+    {"id": "find-whats-missing", "title": {"en": "Find what’s missing", "it": "Trovare ciò che manca"}, "at": [688, 5110],
+     "light": {"lit": "#4ff3ee", "mid": "#09728b", "deep": "#00303f", "dark": "#031821", "glow": "#c4ffdf"},
+     "lessons": [
+      {"id": "a-letter-for-a-number", "title": {"en": "A letter for a number", "it": "Una lettera al posto del numero"}},
+      {"id": "an-equation-is-a-scale", "title": {"en": "An equation is a scale", "it": "L’equazione è una bilancia"}},
+      {"id": "reading-a-formula", "title": {"en": "Reading a formula", "it": "Leggere una formula"}}
+     ]},
+    {"id": "shapes-and-space", "title": {"en": "Shapes and space", "it": "Forme e spazio"}, "at": [112, 4130],
+     "light": {"lit": "#5bf4dc", "mid": "#02808b", "deep": "#003139", "dark": "#01191f", "glow": "#c9ffd6"},
+     "lessons": [
+      {"id": "angles-and-triangles", "title": {"en": "Angles and triangles", "it": "Angoli e triangoli"}},
+      {"id": "pythagoras", "title": {"en": "Pythagoras", "it": "Pitagora"}},
+      {"id": "the-circle-and-pi", "title": {"en": "The circle and pi", "it": "Il cerchio e pi greco"}},
+      {"id": "areas-and-volumes", "title": {"en": "Areas and volumes", "it": "Aree e volumi"}}
+     ]},
+    {"id": "how-things-grow", "title": {"en": "How things grow", "it": "Come crescono le cose"}, "at": [688, 3150],
+     "light": {"lit": "#6ef4ca", "mid": "#087674", "deep": "#003233", "dark": "#00191c", "glow": "#ccffca"},
+     "lessons": [
+      {"id": "growing-in-equal-steps", "title": {"en": "Growing in equal steps", "it": "Crescere a passi uguali"}},
+      {"id": "doubling", "title": {"en": "Doubling", "it": "Raddoppiare"}},
+      {"id": "compound-interest", "title": {"en": "Compound interest", "it": "L’interesse composto"}},
+      {"id": "reading-a-curve", "title": {"en": "Reading a curve", "it": "Leggere una curva"}}
+     ]},
+    {"id": "chance-and-data", "title": {"en": "Chance and data", "it": "Caso e dati"}, "at": [112, 2170],
+     "light": {"lit": "#84f2b7", "mid": "#0c8371", "deep": "#01332d", "dark": "#001a18", "glow": "#d3ffbb"},
+     "lessons": [
+      {"id": "how-likely-is-it", "title": {"en": "How likely is it", "it": "Quanto è probabile"}},
+      {"id": "averages-that-hide", "title": {"en": "Averages that hide", "it": "Medie che nascondono"}},
+      {"id": "charts-that-mislead", "title": {"en": "Charts that mislead", "it": "Grafici che ingannano"}},
+      {"id": "samples-and-polls", "title": {"en": "Samples and polls", "it": "Campioni e sondaggi"}}
+     ]},
+    {"id": "how-to-prove-it", "title": {"en": "How to prove it", "it": "Come si dimostra"}, "at": [688, 1190],
+     "light": {"lit": "#D9FF9E", "mid": "#12A273", "deep": "#06503A", "dark": "#021A14", "glow": "#D9FF9E"},
+     "lessons": [
+      {"id": "an-example-isnt-enough", "title": {"en": "An example isn’t enough", "it": "Un esempio non basta"}},
+      {"id": "your-first-proof", "title": {"en": "Your first proof", "it": "La prima dimostrazione"}},
+      {"id": "prime-numbers", "title": {"en": "Prime numbers", "it": "I numeri primi"}},
+      {"id": "different-infinities", "title": {"en": "Different infinities", "it": "Infiniti diversi"}}
+     ]}
+   ]
+  },
+  "science": {
+   "whole": {
+    "tall": 7670, "from": 560, "foot": "#4f3b6d",
+    "tones": ["#48786a", "#355754", "#376a6c", "#366675", "#3f617f", "#4d5882", "#594f7d", "#513d6e"],
+    "pictures": ["paths/whole/science-1-4b4cad86.webp", "paths/whole/science-2-95305e35.webp", "paths/whole/science-3-29d40587.webp", "paths/whole/science-4-6f4a1b82.webp", "paths/whole/science-5-c9bf4f3d.webp", "paths/whole/science-6-30367278.webp", "paths/whole/science-7-17dc0d18.webp", "paths/whole/science-8-c895fb9a.webp"],
+    "left": [363,373,316,283,278,278,283,300,329,367,410,460,506,549,583,606,612,606,594,577,555,527,496,461,423,385,345,305,265,228,192,161,131,107,85,68,55,45,39,37,36,36,39,45,54,68,85,107,131,159,192,227,264,304,342,384,422,460,494,526,553,575,592,603,609,609,603,592,575,552,524,494,457,421,381,341,301,263,224,191,158,129,104,83,66,53,43,37,34,34,34,37,43,52,66,83,103,129,157,188,223,260,300,340,380,419,456,491,523,550,573,590,601,607,607,601,589,572,549,522,490,456,418,377,338,297,259,222,187,154,126,102,80,63,50,41,35,32,32,32,35,40,50,63,80,101,125,154,187,220,259,297,337,377,415,453,488,520,548,570,588,599,605,605,598,585,566,542,511,480,444,409,373,338,305,276,249,225,207],
+    "right": [457,466,453,411,398,417,448,491,543,601,653,699,730,749,759,763,763,761,757,749,738,723,704,680,653,623,589,553,515,475,435,396,357,321,288,259,234,214,200,192,188,192,201,214,234,259,289,323,359,397,438,478,516,556,592,624,656,683,705,725,741,751,759,764,765,765,764,759,752,740,726,706,683,656,627,593,557,519,479,439,400,360,324,291,262,237,217,203,194,190,194,203,217,237,263,292,325,361,400,440,480,520,558,594,628,658,685,708,727,743,754,761,766,767,767,766,762,754,743,728,709,685,660,628,596,560,521,483,442,403,364,327,293,264,239,219,205,196,193,197,205,219,239,264,295,328,365,404,443,483,524,561,597,631,661,688,711,730,745,756,764,768,770,770,768,764,755,743,727,707,683,656,624,591,556,520,485,451,418]
+   },
+   "topics": [
+    {"id": "how-we-know", "title": {"en": "How we know", "it": "Come sappiamo una cosa"}, "at": [688, 7070],
+     "light": {"lit": "#caddff", "mid": "#714ea3", "deep": "#311845", "dark": "#150d1a", "glow": "#d8eafe"},
+     "lessons": [
+      {"id": "a-hypothesis-can-be-wrong", "title": {"en": "A hypothesis can be wrong", "it": "Un’ipotesi si può smentire"}},
+      {"id": "the-experiment", "title": {"en": "The experiment", "it": "L’esperimento"}},
+      {"id": "measuring-and-error", "title": {"en": "Measuring and error", "it": "Misurare e sbagliare"}},
+      {"id": "when-science-changes-its-mind", "title": {"en": "When science changes its mind", "it": "Quando la scienza cambia idea"}}
+     ]},
+    {"id": "what-its-all-made-of", "title": {"en": "What it’s all made of", "it": "Di cosa è fatto tutto"}, "at": [112, 6090],
+     "light": {"lit": "#c0e1fe", "mid": "#5f62bb", "deep": "#231e4a", "dark": "#110e1d", "glow": "#d2ecff"},
+     "lessons": [
+      {"id": "atoms", "title": {"en": "Atoms", "it": "Gli atomi"}},
+      {"id": "the-periodic-table", "title": {"en": "The periodic table", "it": "La tavola periodica"}},
+      {"id": "how-they-bond", "title": {"en": "How they bond", "it": "Come si legano"}},
+      {"id": "solid-liquid-gas", "title": {"en": "Solid, liquid, gas", "it": "Solido, liquido, gas"}}
+     ]},
+    {"id": "forces-and-motion", "title": {"en": "Forces and motion", "it": "Forze e movimento"}, "at": [688, 5110],
+     "light": {"lit": "#b0e6fe", "mid": "#3563a7", "deep": "#132449", "dark": "#0b101e", "glow": "#caeffe"},
+     "lessons": [
+      {"id": "why-things-stop", "title": {"en": "Why things stop", "it": "Perché le cose si fermano"}},
+      {"id": "push-and-weight", "title": {"en": "Push and weight", "it": "Spinta e peso"}},
+      {"id": "gravity", "title": {"en": "Gravity", "it": "La gravità"}},
+      {"id": "floating-and-flying", "title": {"en": "Floating and flying", "it": "Galleggiare e volare"}}
+     ]},
+    {"id": "energy-and-heat", "title": {"en": "Energy and heat", "it": "Energia e calore"}, "at": [112, 4130],
+     "light": {"lit": "#94edfe", "mid": "#0b77a7", "deep": "#012942", "dark": "#06121d", "glow": "#bbf3ff"},
+     "lessons": [
+      {"id": "energy-doesnt-vanish", "title": {"en": "Energy doesn’t vanish", "it": "L’energia non sparisce"}},
+      {"id": "what-heat-is", "title": {"en": "What heat is", "it": "Cos’è il calore"}},
+      {"id": "cold-to-the-touch", "title": {"en": "Cold to the touch", "it": "Cose fredde al tatto"}},
+      {"id": "why-no-machine-is-perfect", "title": {"en": "Why no machine is perfect", "it": "Perché nessuna macchina è perfetta"}}
+     ]},
+    {"id": "light-waves-electricity", "title": {"en": "Light, waves, electricity", "it": "Luce, onde, elettricità"}, "at": [688, 3150],
+     "light": {"lit": "#75f4f2", "mid": "#047083", "deep": "#012b37", "dark": "#02131b", "glow": "#9cfbfe"},
+     "lessons": [
+      {"id": "what-a-wave-is", "title": {"en": "What a wave is", "it": "Cos’è un’onda"}},
+      {"id": "colours", "title": {"en": "Colours", "it": "I colori"}},
+      {"id": "electricity-and-magnets", "title": {"en": "Electricity and magnets", "it": "Elettricità e magneti"}},
+      {"id": "light-you-cant-see", "title": {"en": "Light you can’t see", "it": "La luce che non vedi"}}
+     ]},
+    {"id": "when-matter-changes", "title": {"en": "When matter changes", "it": "Quando la materia cambia"}, "at": [112, 2170],
+     "light": {"lit": "#81f5db", "mid": "#117e7d", "deep": "#022c2e", "dark": "#001417", "glow": "#93fff1"},
+     "lessons": [
+      {"id": "what-a-reaction-is", "title": {"en": "What a reaction is", "it": "Cos’è una reazione"}},
+      {"id": "fire", "title": {"en": "Fire", "it": "Il fuoco"}},
+      {"id": "acids-and-bases", "title": {"en": "Acids and bases", "it": "Acidi e basi"}},
+      {"id": "chemistry-at-home", "title": {"en": "Chemistry at home", "it": "La chimica in casa"}}
+     ]},
+    {"id": "good-science-bad-science", "title": {"en": "Good science, bad science", "it": "Scienza buona e cattiva"}, "at": [688, 1190],
+     "light": {"lit": "#D6FFD6", "mid": "#0BA07F", "deep": "#04493D", "dark": "#011512", "glow": "#9CFFE0"},
+     "lessons": [
+      {"id": "how-a-study-works", "title": {"en": "How a study works", "it": "Come è fatto uno studio"}},
+      {"id": "cause-or-coincidence", "title": {"en": "Cause or coincidence", "it": "Causa o coincidenza"}},
+      {"id": "small-numbers-big-headlines", "title": {"en": "Small numbers, big headlines", "it": "Numeri piccoli, titoli grandi"}},
+      {"id": "spotting-fake-science", "title": {"en": "Spotting fake science", "it": "Riconoscere la falsa scienza"}}
+     ]}
+   ]
+  },
+  "space": {
+   "whole": {
+    "tall": 7670, "from": 560, "foot": "#631b4d",
+    "tones": ["#3d4d7a", "#3c3e68", "#534880", "#5a407f", "#623979", "#693470", "#6e2e60", "#651e4f"],
+    "pictures": ["paths/whole/space-1-d7d3fa90.webp", "paths/whole/space-2-980dd739.webp", "paths/whole/space-3-e370e1d4.webp", "paths/whole/space-4-b010ec86.webp", "paths/whole/space-5-8fc4c953.webp", "paths/whole/space-6-9e52cc08.webp", "paths/whole/space-7-04236ea3.webp", "paths/whole/space-8-aca7b476.webp"],
+    "left": [368,381,325,292,288,288,294,311,340,380,424,473,519,560,594,616,621,615,604,587,565,539,509,473,437,397,357,317,277,240,205,172,143,118,96,77,64,54,48,45,45,45,48,54,64,77,95,117,143,171,204,239,276,316,356,396,434,472,506,538,564,586,602,613,619,618,613,601,585,563,536,505,471,434,393,354,314,276,237,201,170,140,115,93,75,62,52,46,43,43,43,46,52,62,75,92,114,139,168,201,236,273,313,353,393,431,469,503,535,561,583,600,611,617,616,610,599,583,561,534,502,468,430,392,352,312,272,235,200,167,138,113,91,74,60,50,44,41,41,41,44,50,60,73,90,112,138,166,199,235,271,309,350,389,429,467,501,532,559,581,598,609,615,614,608,595,577,553,525,492,459,422,385,351,318,287,260,236,217],
+    "right": [451,459,446,403,389,407,439,480,532,589,641,686,718,739,751,754,754,753,748,740,729,714,693,670,643,611,577,541,503,463,423,384,345,309,277,248,224,204,191,183,179,183,191,205,225,248,277,310,346,385,424,464,504,543,580,614,644,672,696,715,730,742,750,754,756,756,755,750,742,731,715,696,673,646,614,580,544,505,466,426,385,348,312,280,251,226,207,193,185,181,185,193,207,226,251,280,313,349,388,427,467,507,545,581,615,647,674,698,717,733,744,752,756,758,758,757,752,745,733,717,698,675,648,618,584,547,508,468,428,389,352,315,281,252,229,209,195,187,183,187,195,209,229,253,282,316,352,389,430,470,509,548,584,619,649,677,700,720,735,746,754,758,760,760,758,754,745,733,717,696,671,643,611,578,543,507,471,437,406]
+   },
+   "topics": [
+    {"id": "earth-moon-and-sun", "title": {"en": "Earth, Moon and Sun", "it": "Terra, Luna e Sole"}, "at": [688, 7070],
+     "light": {"lit": "#f4d2ec", "mid": "#972364", "deep": "#420026", "dark": "#1e030f", "glow": "#d4b1f3"},
+     "lessons": [
+      {"id": "day-and-night", "title": {"en": "Day and night", "it": "Giorno e notte"}},
+      {"id": "the-seasons", "title": {"en": "The seasons", "it": "Le stagioni"}},
+      {"id": "the-faces-of-the-moon", "title": {"en": "The faces of the Moon", "it": "Le facce della Luna"}},
+      {"id": "tides-and-eclipses", "title": {"en": "Tides and eclipses", "it": "Maree ed eclissi"}}
+     ]},
+    {"id": "gravity-and-orbits", "title": {"en": "Gravity and orbits", "it": "Gravità e orbite"}, "at": [112, 6090],
+     "light": {"lit": "#efd3f2", "mid": "#973681", "deep": "#3f0033", "dark": "#1c0415", "glow": "#ccb4f9"},
+     "lessons": [
+      {"id": "falling-without-landing", "title": {"en": "Falling without landing", "it": "Cadere senza arrivare"}},
+      {"id": "why-planets-go-round", "title": {"en": "Why planets go round", "it": "Perché i pianeti girano"}},
+      {"id": "weight-and-mass", "title": {"en": "Weight and mass", "it": "Peso e massa"}},
+      {"id": "satellites", "title": {"en": "Satellites", "it": "Satelliti"}}
+     ]},
+    {"id": "our-neighbours", "title": {"en": "Our neighbours", "it": "I nostri vicini"}, "at": [688, 5110],
+     "light": {"lit": "#e9d5f7", "mid": "#7f3687", "deep": "#3a013f", "dark": "#190519", "glow": "#c3b7fd"},
+     "lessons": [
+      {"id": "the-rocky-planets", "title": {"en": "The rocky planets", "it": "I pianeti di roccia"}},
+      {"id": "the-giants", "title": {"en": "The giants", "it": "I giganti"}},
+      {"id": "moons-comets-asteroids", "title": {"en": "Moons, comets, asteroids", "it": "Lune, comete, asteroidi"}},
+      {"id": "how-big-the-emptiness-is", "title": {"en": "How big the emptiness is", "it": "Quanto è grande il vuoto"}}
+     ]},
+    {"id": "the-light-of-stars", "title": {"en": "The light of stars", "it": "La luce delle stelle"}, "at": [112, 4130],
+     "light": {"lit": "#e3d7fb", "mid": "#7a479c", "deep": "#330748", "dark": "#16061e", "glow": "#b9bafd"},
+     "lessons": [
+      {"id": "looking-into-the-past", "title": {"en": "Looking into the past", "it": "Guardare nel passato"}},
+      {"id": "what-a-colour-tells", "title": {"en": "What a colour tells", "it": "Cosa dice un colore"}},
+      {"id": "how-a-star-is-born", "title": {"en": "How a star is born", "it": "Come nasce una stella"}},
+      {"id": "how-it-dies", "title": {"en": "How it dies", "it": "Come muore"}}
+     ]},
+    {"id": "galaxies-and-black-holes", "title": {"en": "Galaxies and black holes", "it": "Galassie e buchi neri"}, "at": [688, 3150],
+     "light": {"lit": "#ddd9fe", "mid": "#614698", "deep": "#29104c", "dark": "#120721", "glow": "#b0beff"},
+     "lessons": [
+      {"id": "the-milky-way", "title": {"en": "The Milky Way", "it": "La Via Lattea"}},
+      {"id": "other-galaxies", "title": {"en": "Other galaxies", "it": "Altre galassie"}},
+      {"id": "what-a-black-hole-is", "title": {"en": "What a black hole is", "it": "Cos’è un buco nero"}},
+      {"id": "the-matter-we-cant-see", "title": {"en": "The matter we can’t see", "it": "La materia che non si vede"}}
+     ]},
+    {"id": "how-it-began", "title": {"en": "How it began", "it": "Come è cominciato"}, "at": [112, 2170],
+     "light": {"lit": "#d7dbfe", "mid": "#5a57a5", "deep": "#1f174c", "dark": "#0d0923", "glow": "#a6c1ff"},
+     "lessons": [
+      {"id": "everything-is-moving-away", "title": {"en": "Everything is moving away", "it": "Tutto si allontana"}},
+      {"id": "the-big-bang", "title": {"en": "The Big Bang", "it": "Il Big Bang"}},
+      {"id": "the-first-light", "title": {"en": "The first light", "it": "La prima luce"}},
+      {"id": "how-it-might-end", "title": {"en": "How it might end", "it": "Come potrebbe finire"}}
+     ]},
+    {"id": "are-we-alone", "title": {"en": "Are we alone?", "it": "Siamo soli?"}, "at": [688, 1190],
+     "light": {"lit": "#F2F6FF", "mid": "#5C74BE", "deep": "#22336F", "dark": "#070B24", "glow": "#9CC4FF"},
+     "lessons": [
+      {"id": "leaving-the-earth", "title": {"en": "Leaving the Earth", "it": "Lasciare la Terra"}},
+      {"id": "mars", "title": {"en": "Mars", "it": "Marte"}},
+      {"id": "worlds-around-other-stars", "title": {"en": "Worlds around other stars", "it": "Mondi intorno ad altre stelle"}},
+      {"id": "the-great-silence", "title": {"en": "The great silence", "it": "Il grande silenzio"}}
+     ]}
+   ]
+  },
+  "psychology": {
+   "whole": {
+    "tall": 7670, "from": 560, "foot": "#651231",
+    "tones": ["#6e4580", "#532863", "#6a2779", "#6e2367", "#752660", "#75244d", "#73203f", "#651432"],
+    "pictures": ["paths/whole/psychology-1-2ed6126d.webp", "paths/whole/psychology-2-f8788fed.webp", "paths/whole/psychology-3-a33c8911.webp", "paths/whole/psychology-4-01182a22.webp", "paths/whole/psychology-5-a69b6b90.webp", "paths/whole/psychology-6-5ba1b332.webp", "paths/whole/psychology-7-245a8129.webp", "paths/whole/psychology-8-fe25c742.webp"],
+    "left": [364,375,318,287,282,282,288,306,336,374,421,468,517,559,590,613,618,612,601,585,563,535,505,469,433,393,353,313,275,236,201,168,139,114,92,75,62,52,46,43,43,43,46,52,61,75,92,114,139,167,200,236,272,312,353,392,430,468,503,534,561,582,599,610,616,616,610,599,582,560,534,502,468,430,392,350,310,272,235,199,166,136,112,90,73,60,50,44,41,41,41,44,50,59,73,90,112,136,166,197,232,271,309,349,389,429,465,499,531,558,581,597,608,614,614,608,596,580,557,531,499,464,426,388,348,308,268,231,196,163,135,109,88,70,57,48,42,39,38,39,42,48,57,70,88,109,134,162,195,231,268,305,346,385,426,463,498,528,556,578,595,606,612,612,605,592,574,550,521,488,455,418,383,347,314,283,256,233,213],
+    "right": [456,465,452,408,395,413,442,485,536,591,646,691,722,743,753,756,756,755,751,743,731,716,697,673,646,615,581,544,507,467,427,388,349,313,280,251,226,207,194,185,182,186,194,208,227,252,281,313,349,388,427,467,508,545,583,618,647,675,698,717,734,745,753,757,758,758,757,753,745,734,718,699,675,648,618,584,548,508,470,430,389,352,316,282,254,229,209,196,187,184,188,196,210,230,255,284,316,353,392,431,471,511,549,585,619,651,678,700,720,736,747,755,759,761,761,759,755,747,736,721,702,678,651,620,587,549,512,472,432,393,355,319,285,256,231,212,198,190,186,190,198,212,231,256,286,320,356,393,434,474,513,552,588,623,652,679,703,722,738,749,757,761,763,763,761,756,749,736,720,699,675,647,615,582,547,511,475,441,410]
+   },
+   "topics": [
+    {"id": "your-brain-makes-it-up", "title": {"en": "Your brain makes it up", "it": "Il cervello inventa"}, "at": [688, 7070],
+     "light": {"lit": "#fd8998", "mid": "#8c0132", "deep": "#3a0012", "dark": "#200004", "glow": "#e1b553"},
+     "lessons": [
+      {"id": "seeing-is-guessing", "title": {"en": "Seeing is guessing", "it": "Vedere è indovinare"}},
+      {"id": "illusions", "title": {"en": "Illusions", "it": "Le illusioni"}},
+      {"id": "what-you-dont-notice", "title": {"en": "What you don’t notice", "it": "Cosa non noti"}},
+      {"id": "everyones-own-world", "title": {"en": "Everyone’s own world", "it": "Il mondo di ognuno"}}
+     ]},
+    {"id": "attention-and-memory", "title": {"en": "Attention and memory", "it": "Attenzione e memoria"}, "at": [112, 6090],
+     "light": {"lit": "#fd86ab", "mid": "#95064f", "deep": "#39001d", "dark": "#1e000b", "glow": "#eab056"},
+     "lessons": [
+      {"id": "one-attention-only", "title": {"en": "One attention only", "it": "Un’attenzione sola"}},
+      {"id": "how-a-memory-forms", "title": {"en": "How a memory forms", "it": "Come nasce un ricordo"}},
+      {"id": "why-you-forget", "title": {"en": "Why you forget", "it": "Perché dimentichi"}},
+      {"id": "memories-change", "title": {"en": "Memories change", "it": "I ricordi cambiano"}}
+     ]},
+    {"id": "what-emotions-are-for", "title": {"en": "What emotions are for", "it": "A cosa servono le emozioni"}, "at": [688, 5110],
+     "light": {"lit": "#ff80c0", "mid": "#840061", "deep": "#370028", "dark": "#1d0012", "glow": "#f2ab5c"},
+     "lessons": [
+      {"id": "fear", "title": {"en": "Fear", "it": "La paura"}},
+      {"id": "anger", "title": {"en": "Anger", "it": "La rabbia"}},
+      {"id": "sadness-and-tears", "title": {"en": "Sadness and tears", "it": "La tristezza e il pianto"}},
+      {"id": "naming-what-you-feel", "title": {"en": "Naming what you feel", "it": "Dare un nome a ciò che senti"}}
+     ]},
+    {"id": "habits-and-motivation", "title": {"en": "Habits and motivation", "it": "Abitudini e motivazione"}, "at": [112, 4130],
+     "light": {"lit": "#f583d4", "mid": "#890082", "deep": "#330033", "dark": "#1a0018", "glow": "#f8a765"},
+     "lessons": [
+      {"id": "how-a-habit-forms", "title": {"en": "How a habit forms", "it": "Come si forma un’abitudine"}},
+      {"id": "changing-one", "title": {"en": "Changing one", "it": "Cambiarne una"}},
+      {"id": "rewards-and-wanting-to", "title": {"en": "Rewards and wanting to", "it": "Premi e voglia di fare"}},
+      {"id": "why-you-put-things-off", "title": {"en": "Why you put things off", "it": "Perché rimandi"}}
+     ]},
+    {"id": "how-thinking-goes-wrong", "title": {"en": "How thinking goes wrong", "it": "Gli errori del pensiero"}, "at": [688, 3150],
+     "light": {"lit": "#ea87e7", "mid": "#710290", "deep": "#2d013e", "dark": "#16001e", "glow": "#fda26f"},
+     "lessons": [
+      {"id": "thinking-fast-thinking-slow", "title": {"en": "Thinking fast, thinking slow", "it": "Pensare veloce, pensare piano"}},
+      {"id": "seeing-only-what-fits", "title": {"en": "Seeing only what fits", "it": "Vedere solo conferme"}},
+      {"id": "losses-weigh-more", "title": {"en": "Losses weigh more", "it": "Perdere pesa di più"}},
+      {"id": "sure-and-wrong", "title": {"en": "Sure and wrong", "it": "Sicuri e sbagliati"}}
+     ]},
+    {"id": "us-and-other-people", "title": {"en": "Us and other people", "it": "Noi e gli altri"}, "at": [112, 2170],
+     "light": {"lit": "#dc8cf8", "mid": "#6d0ab3", "deep": "#260049", "dark": "#120223", "glow": "#fca17f"},
+     "lessons": [
+      {"id": "first-impressions", "title": {"en": "First impressions", "it": "La prima impressione"}},
+      {"id": "the-pull-of-the-group", "title": {"en": "The pull of the group", "it": "La forza del gruppo"}},
+      {"id": "how-we-get-persuaded", "title": {"en": "How we get persuaded", "it": "Come ci convincono"}},
+      {"id": "why-we-help-or-dont", "title": {"en": "Why we help, or don’t", "it": "Perché aiutiamo, o no"}}
+     ]},
+    {"id": "living-well", "title": {"en": "Living well", "it": "Stare bene"}, "at": [688, 1190],
+     "light": {"lit": "#F0B0FF", "mid": "#6E30DE", "deep": "#2C0E78", "dark": "#0C0326", "glow": "#FF9E8A"},
+     "lessons": [
+      {"id": "sleep", "title": {"en": "Sleep", "it": "Il sonno"}},
+      {"id": "stress", "title": {"en": "Stress", "it": "Lo stress"}},
+      {"id": "what-makes-us-happy", "title": {"en": "What makes us happy", "it": "Cosa rende felici"}},
+      {"id": "when-to-ask-for-help", "title": {"en": "When to ask for help", "it": "Quando chiedere aiuto"}}
+     ]}
+   ]
+  },
+  "technology": {
+   "whole": {
+    "tall": 7670, "from": 560, "foot": "#093936",
+    "tones": ["#355e80", "#163955", "#164762", "#15485b", "#174a56", "#134950", "#184646", "#0a3a37"],
+    "pictures": ["paths/whole/technology-1-dfda83b5.webp", "paths/whole/technology-2-b1ac0262.webp", "paths/whole/technology-3-a2cef7fa.webp", "paths/whole/technology-4-899e5ae1.webp", "paths/whole/technology-5-0c4f680e.webp", "paths/whole/technology-6-a1f3f86f.webp", "paths/whole/technology-7-0e0ff3b5.webp", "paths/whole/technology-8-3a399b00.webp"],
+    "left": [364,375,317,285,279,279,285,301,329,367,411,460,506,549,583,606,612,606,594,577,555,527,496,461,423,385,345,305,265,228,192,161,131,107,85,68,55,45,39,37,36,36,39,45,54,68,85,107,131,159,192,227,264,304,342,384,422,460,494,526,553,575,592,603,609,609,603,592,575,552,524,494,457,421,381,341,301,263,224,191,158,129,104,83,66,53,43,37,34,34,34,37,43,52,66,83,103,129,157,188,223,260,300,340,380,419,456,491,523,550,573,590,601,607,607,601,589,572,549,522,490,456,418,377,338,297,259,222,187,154,126,102,80,63,50,41,35,32,32,32,35,40,50,63,80,101,125,154,187,220,259,297,337,377,415,453,488,520,548,570,588,599,605,605,598,585,566,542,511,480,444,409,373,338,305,276,249,225,207],
+    "right": [456,465,452,409,397,416,448,491,543,601,653,699,730,749,759,763,763,761,757,749,738,723,704,680,653,623,589,553,515,475,435,396,357,321,288,259,234,214,200,192,188,192,201,214,234,259,289,323,359,397,438,478,516,556,592,624,656,683,705,725,741,751,759,764,765,765,764,759,752,740,726,706,683,656,627,593,557,519,479,439,400,360,324,291,262,237,217,203,194,190,194,203,217,237,263,292,325,361,400,440,480,520,558,594,628,658,685,708,727,743,754,761,766,767,767,766,762,754,743,728,709,685,660,628,596,560,521,483,442,403,364,327,293,264,239,219,205,196,193,197,205,219,239,264,295,328,365,404,443,483,524,561,597,631,661,688,711,730,745,756,764,768,770,770,768,764,755,743,727,707,683,656,624,591,556,520,485,451,418]
+   },
+   "topics": [
+    {"id": "why-inventions-win", "title": {"en": "Why inventions win", "it": "Perché un’invenzione vince"}, "at": [688, 7070],
+     "light": {"lit": "#65dbb5", "mid": "#085947", "deep": "#00231a", "dark": "#00110b", "glow": "#aff2cc"},
+     "lessons": [
+      {"id": "a-need-isnt-enough", "title": {"en": "A need isn’t enough", "it": "Il bisogno non basta"}},
+      {"id": "price-decides", "title": {"en": "Price decides", "it": "Il prezzo decide"}},
+      {"id": "inventing-together", "title": {"en": "Inventing together", "it": "Inventare in tanti"}},
+      {"id": "standards", "title": {"en": "Standards", "it": "Gli standard"}}
+     ]},
+    {"id": "power-and-electricity", "title": {"en": "Power and electricity", "it": "Energia ed elettricità"}, "at": [112, 6090],
+     "light": {"lit": "#54dbc5", "mid": "#00625b", "deep": "#00221f", "dark": "#00110e", "glow": "#a7f3d5"},
+     "lessons": [
+      {"id": "what-a-current-is", "title": {"en": "What a current is", "it": "Cos’è la corrente"}},
+      {"id": "from-plant-to-socket", "title": {"en": "From plant to socket", "it": "Dalla centrale alla presa"}},
+      {"id": "batteries", "title": {"en": "Batteries", "it": "Le batterie"}},
+      {"id": "motors", "title": {"en": "Motors", "it": "I motori"}}
+     ]},
+    {"id": "zeros-and-ones", "title": {"en": "Zeros and ones", "it": "Zeri e uno"}, "at": [688, 5110],
+     "light": {"lit": "#49dad5", "mid": "#05575b", "deep": "#002124", "dark": "#001011", "glow": "#a1f3df"},
+     "lessons": [
+      {"id": "counting-with-two-digits", "title": {"en": "Counting with two digits", "it": "Contare con due cifre"}},
+      {"id": "inside-a-chip", "title": {"en": "Inside a chip", "it": "Dentro un chip"}},
+      {"id": "memory", "title": {"en": "Memory", "it": "La memoria"}},
+      {"id": "how-a-picture-is-made", "title": {"en": "How a picture is made", "it": "Come nasce un’immagine"}}
+     ]},
+    {"id": "programs-and-algorithms", "title": {"en": "Programs and algorithms", "it": "Programmi e algoritmi"}, "at": [112, 4130],
+     "light": {"lit": "#47d9e4", "mid": "#005f6f", "deep": "#002028", "dark": "#001014", "glow": "#9df3e8"},
+     "lessons": [
+      {"id": "what-a-program-is", "title": {"en": "What a program is", "it": "Cos’è un programma"}},
+      {"id": "what-an-algorithm-is", "title": {"en": "What an algorithm is", "it": "Cos’è un algoritmo"}},
+      {"id": "sorting", "title": {"en": "Sorting", "it": "Mettere in ordine"}},
+      {"id": "why-there-are-bugs", "title": {"en": "Why there are bugs", "it": "Perché ci sono i bug"}}
+     ]},
+    {"id": "how-the-internet-works", "title": {"en": "How the internet works", "it": "Come funziona internet"}, "at": [688, 3150],
+     "light": {"lit": "#4ed6f1", "mid": "#08536d", "deep": "#001f2d", "dark": "#000f18", "glow": "#9af2f1"},
+     "lessons": [
+      {"id": "a-message-in-pieces", "title": {"en": "A message in pieces", "it": "Un messaggio a pezzi"}},
+      {"id": "cables-under-the-sea", "title": {"en": "Cables under the sea", "it": "I cavi sotto il mare"}},
+      {"id": "what-happens-when-you-open-a-site", "title": {"en": "What happens when you open a site", "it": "Cosa succede quando apri un sito"}},
+      {"id": "how-search-finds", "title": {"en": "How search finds", "it": "Come trova la ricerca"}}
+     ]},
+    {"id": "how-ai-learns", "title": {"en": "How AI learns", "it": "Come impara un’IA"}, "at": [112, 2170],
+     "light": {"lit": "#5bd2fd", "mid": "#005989", "deep": "#001e34", "dark": "#000e1c", "glow": "#99f1f9"},
+     "lessons": [
+      {"id": "learning-from-examples", "title": {"en": "Learning from examples", "it": "Imparare dagli esempi"}},
+      {"id": "how-ai-writes", "title": {"en": "How AI writes", "it": "Come scrive un’IA"}},
+      {"id": "why-it-gets-things-wrong", "title": {"en": "Why it gets things wrong", "it": "Perché sbaglia"}},
+      {"id": "using-it-well", "title": {"en": "Using it well", "it": "Usarla bene"}}
+     ]},
+    {"id": "data-and-safety", "title": {"en": "Data and safety", "it": "Dati e sicurezza"}, "at": [688, 1190],
+     "light": {"lit": "#9FEFFF", "mid": "#0A66C4", "deep": "#042A63", "dark": "#010C20", "glow": "#9FEFFF"},
+     "lessons": [
+      {"id": "passwords", "title": {"en": "Passwords", "it": "Le password"}},
+      {"id": "scams", "title": {"en": "Scams", "it": "Le truffe"}},
+      {"id": "what-they-know-about-you", "title": {"en": "What they know about you", "it": "Cosa sanno di te"}},
+      {"id": "encrypted-messages", "title": {"en": "Encrypted messages", "it": "I messaggi cifrati"}}
+     ]}
+   ]
+  },
+  "history": {
+   "whole": {
+    "tall": 7670, "from": 560, "foot": "#613466",
+    "tones": ["#895b36", "#6c432f", "#874a3e", "#864447", "#864656", "#804462", "#754069", "#633568"],
+    "pictures": ["paths/whole/history-1-ebcfe97e.webp", "paths/whole/history-2-c14fdd52.webp", "paths/whole/history-3-d4e66eaf.webp", "paths/whole/history-4-72a59cc4.webp", "paths/whole/history-5-2a7df98a.webp", "paths/whole/history-6-fc278e38.webp", "paths/whole/history-7-2ef40eb7.webp", "paths/whole/history-8-44aa9c7d.webp"],
+    "left": [364,374,317,284,278,278,283,299,328,366,409,459,505,548,582,605,610,604,593,576,553,526,495,460,422,384,342,304,264,227,191,159,130,105,84,67,53,44,38,35,35,35,38,44,53,66,84,104,130,158,191,224,263,301,341,381,419,457,492,524,552,574,591,602,608,608,602,590,573,551,523,491,457,419,380,340,300,260,223,188,157,128,103,82,65,51,42,36,33,33,33,35,41,51,64,82,102,126,154,187,222,259,297,337,377,418,454,490,521,549,571,588,600,606,606,600,588,570,548,520,488,453,415,376,337,296,256,219,184,153,125,99,79,62,49,39,33,31,30,31,33,39,49,61,78,99,124,153,184,219,256,296,334,374,414,452,487,519,546,569,586,597,604,603,596,583,564,539,510,478,443,408,372,336,304,273,246,223,205],
+    "right": [457,465,453,410,398,417,449,492,546,602,657,700,731,750,761,764,764,763,758,751,739,724,705,683,656,624,592,556,516,478,438,397,360,323,289,260,235,216,202,193,190,193,202,216,235,261,291,324,360,400,439,479,519,557,593,627,657,684,708,727,742,753,761,765,766,766,765,761,753,742,727,708,685,658,628,594,557,520,480,440,401,363,327,292,263,238,218,204,196,192,195,204,219,238,264,293,327,364,403,442,483,521,560,597,631,660,687,710,729,744,755,763,767,769,769,767,763,756,744,729,710,688,661,631,597,561,524,483,443,404,365,328,296,266,241,221,206,198,194,198,207,221,241,267,296,331,367,405,446,486,525,564,600,632,662,689,713,732,746,758,765,769,771,771,769,765,757,745,729,709,685,657,627,593,557,521,486,452,421]
+   },
+   "topics": [
+    {"id": "traces-of-the-past", "title": {"en": "Traces of the past", "it": "Le tracce del passato"}, "at": [688, 7070],
+     "light": {"lit": "#fda2ca", "mid": "#6e319a", "deep": "#2d074b", "dark": "#120a1c", "glow": "#fecbc7"},
+     "lessons": [
+      {"id": "what-a-source-is", "title": {"en": "What a source is", "it": "Cos’è una fonte"}},
+      {"id": "who-is-telling", "title": {"en": "Who is telling", "it": "Chi racconta"}},
+      {"id": "objects-speak", "title": {"en": "Objects speak", "it": "Gli oggetti parlano"}},
+      {"id": "when-history-is-corrected", "title": {"en": "When history is corrected", "it": "Quando la storia si corregge"}}
+     ]},
+    {"id": "the-first-cities", "title": {"en": "The first cities", "it": "Le prime città"}, "at": [112, 6090],
+     "light": {"lit": "#ffa4b9", "mid": "#8a3290", "deep": "#35053f", "dark": "#160919", "glow": "#fdccc0"},
+     "lessons": [
+      {"id": "why-we-began-to-farm", "title": {"en": "Why we began to farm", "it": "Perché abbiamo cominciato a coltivare"}},
+      {"id": "living-in-a-city", "title": {"en": "Living in a city", "it": "Vivere in città"}},
+      {"id": "writing", "title": {"en": "Writing", "it": "La scrittura"}},
+      {"id": "the-first-laws", "title": {"en": "The first laws", "it": "Le prime leggi"}}
+     ]},
+    {"id": "ancient-empires", "title": {"en": "Ancient empires", "it": "Gli imperi antichi"}, "at": [688, 5110],
+     "light": {"lit": "#fea7aa", "mid": "#87296e", "deep": "#3a0432", "dark": "#190815", "glow": "#feccb8"},
+     "lessons": [
+      {"id": "persia-and-greece", "title": {"en": "Persia and Greece", "it": "Persia e Grecia"}},
+      {"id": "rome", "title": {"en": "Rome", "it": "Roma"}},
+      {"id": "china-united", "title": {"en": "China united", "it": "La Cina unita"}},
+      {"id": "why-an-empire-falls", "title": {"en": "Why an empire falls", "it": "Perché un impero cade"}}
+     ]},
+    {"id": "the-world-connects", "title": {"en": "The world connects", "it": "Il mondo si collega"}, "at": [112, 4130],
+     "light": {"lit": "#fea99a", "mid": "#9b305f", "deep": "#3e0525", "dark": "#1b0710", "glow": "#fdceb1"},
+     "lessons": [
+      {"id": "after-rome", "title": {"en": "After Rome", "it": "Dopo Roma"}},
+      {"id": "the-silk-roads", "title": {"en": "The silk roads", "it": "Le vie della seta"}},
+      {"id": "the-islamic-world", "title": {"en": "The Islamic world", "it": "Il mondo islamico"}},
+      {"id": "the-plague", "title": {"en": "The plague", "it": "La peste"}}
+     ]},
+    {"id": "print-and-discovery", "title": {"en": "Print and discovery", "it": "Stampa e scoperte"}, "at": [688, 3150],
+     "light": {"lit": "#ffab88", "mid": "#8e2d41", "deep": "#3f0718", "dark": "#1c070b", "glow": "#fecfa6"},
+     "lessons": [
+      {"id": "the-printing-press", "title": {"en": "The printing press", "it": "La stampa"}},
+      {"id": "oceans-and-conquest", "title": {"en": "Oceans and conquest", "it": "Oceani e conquiste"}},
+      {"id": "the-slave-trade", "title": {"en": "The slave trade", "it": "La tratta degli schiavi"}},
+      {"id": "the-scientific-revolution", "title": {"en": "The scientific revolution", "it": "La rivoluzione scientifica"}}
+     ]},
+    {"id": "revolutions-and-machines", "title": {"en": "Revolutions and machines", "it": "Rivoluzioni e macchine"}, "at": [112, 2170],
+     "light": {"lit": "#fcae76", "mid": "#9a3b30", "deep": "#3e0c0d", "dark": "#1c0707", "glow": "#fed096"},
+     "lessons": [
+      {"id": "america-and-france", "title": {"en": "America and France", "it": "America e Francia"}},
+      {"id": "the-factory", "title": {"en": "The factory", "it": "La fabbrica"}},
+      {"id": "colonial-empires", "title": {"en": "Colonial empires", "it": "Gli imperi coloniali"}},
+      {"id": "rights-that-were-won", "title": {"en": "Rights that were won", "it": "Diritti conquistati"}}
+     ]},
+    {"id": "the-1900s-up-to-us", "title": {"en": "The 1900s, up to us", "it": "Il Novecento, fino a noi"}, "at": [688, 1190],
+     "light": {"lit": "#FFD27A", "mid": "#B4551A", "deep": "#5A1F08", "dark": "#1C0803", "glow": "#FFD27A"},
+     "lessons": [
+      {"id": "the-great-war", "title": {"en": "The Great War", "it": "La Grande Guerra"}},
+      {"id": "the-second-world-war", "title": {"en": "The Second World War", "it": "La Seconda guerra mondiale"}},
+      {"id": "the-cold-war", "title": {"en": "The Cold War", "it": "La guerra fredda"}},
+      {"id": "the-end-of-the-colonies", "title": {"en": "The end of the colonies", "it": "La fine delle colonie"}},
+      {"id": "the-world-today", "title": {"en": "The world today", "it": "Il mondo di oggi"}}
+     ]}
+   ]
+  },
+  "human_body": {
+   "whole": {
+    "tall": 7670, "from": 560, "foot": "#5f0d56",
+    "tones": ["#8a3e47", "#6a182b", "#841a3c", "#801742", "#7e154b", "#761853", "#6c195a", "#5e0d55"],
+    "pictures": ["paths/whole/human_body-1-7ea66dc0.webp", "paths/whole/human_body-2-1ef7eb86.webp", "paths/whole/human_body-3-25884c5c.webp", "paths/whole/human_body-4-8407b8a3.webp", "paths/whole/human_body-5-1b6601b7.webp", "paths/whole/human_body-6-6a3c7fc6.webp", "paths/whole/human_body-7-7fda8fc5.webp", "paths/whole/human_body-8-d5035b7a.webp"],
+    "left": [364,374,317,284,279,279,284,301,330,368,414,461,510,550,584,607,613,607,595,579,556,530,498,464,426,386,346,305,267,231,195,162,134,108,86,69,56,47,41,38,37,38,41,47,56,69,86,108,133,162,193,228,267,305,345,385,423,461,495,527,554,577,594,605,611,611,605,593,577,553,527,495,460,422,384,344,304,264,227,192,159,130,105,84,67,54,44,38,36,35,36,38,44,53,67,84,105,130,158,191,226,263,301,341,381,421,457,494,524,552,574,591,602,609,608,602,591,574,552,524,492,457,419,380,341,300,260,223,188,157,129,103,82,65,52,42,36,33,33,33,36,42,51,65,82,103,128,156,188,223,260,300,338,378,418,456,490,522,549,572,589,600,606,606,599,586,567,543,514,482,447,412,376,340,306,277,250,227,208],
+    "right": [457,466,453,410,397,416,447,491,542,597,653,698,727,747,758,761,761,760,756,748,737,722,703,679,652,622,588,552,513,474,434,393,356,320,286,257,233,213,199,190,187,191,199,213,233,258,288,320,357,396,435,475,515,553,589,623,653,682,704,723,739,750,758,762,764,764,762,758,750,739,724,705,682,655,624,592,554,516,476,436,397,359,323,289,260,235,216,201,193,189,193,202,216,235,260,290,324,360,399,439,479,519,557,593,627,657,684,707,726,741,752,760,764,766,766,765,760,753,742,727,708,684,657,627,593,557,520,480,439,400,361,325,292,263,238,218,203,195,191,195,204,218,238,263,293,327,364,401,442,482,521,560,596,629,660,687,709,728,744,755,762,767,768,768,767,762,754,742,726,706,681,653,623,589,553,517,482,448,417]
+   },
+   "topics": [
+    {"id": "the-bricks-cells", "title": {"en": "The bricks: cells", "it": "I mattoni: le cellule"}, "at": [688, 7070],
+     "light": {"lit": "#e87dcf", "mid": "#6d0d8a", "deep": "#290045", "dark": "#0f0620", "glow": "#fd9abd"},
+     "lessons": [
+      {"id": "what-a-cell-is", "title": {"en": "What a cell is", "it": "Cos’è una cellula"}},
+      {"id": "dna", "title": {"en": "DNA", "it": "Il DNA"}},
+      {"id": "many-cells-one-body", "title": {"en": "Many cells, one body", "it": "Cellule diverse, un corpo solo"}},
+      {"id": "how-you-renew-yourself", "title": {"en": "How you renew yourself", "it": "Come ti rinnovi"}}
+     ]},
+    {"id": "bones-muscles-skin", "title": {"en": "Bones, muscles, skin", "it": "Ossa, muscoli, pelle"}, "at": [112, 6090],
+     "light": {"lit": "#ee7ac1", "mid": "#800e86", "deep": "#2e003d", "dark": "#12051e", "glow": "#fc9cb4"},
+     "lessons": [
+      {"id": "your-skeleton-is-alive", "title": {"en": "Your skeleton is alive", "it": "Lo scheletro è vivo"}},
+      {"id": "how-a-muscle-pulls", "title": {"en": "How a muscle pulls", "it": "Come tira un muscolo"}},
+      {"id": "skin", "title": {"en": "Skin", "it": "La pelle"}},
+      {"id": "what-movement-does", "title": {"en": "What movement does", "it": "Cosa fa il movimento"}}
+     ]},
+    {"id": "heart-and-breath", "title": {"en": "Heart and breath", "it": "Cuore e respiro"}, "at": [688, 5110],
+     "light": {"lit": "#f479b3", "mid": "#7d006d", "deep": "#310134", "dark": "#14041c", "glow": "#fd9cac"},
+     "lessons": [
+      {"id": "the-bloods-round-trip", "title": {"en": "The blood’s round trip", "it": "Il giro del sangue"}},
+      {"id": "breath", "title": {"en": "Breath", "it": "Il respiro"}},
+      {"id": "what-blood-carries", "title": {"en": "What blood carries", "it": "Cosa porta il sangue"}},
+      {"id": "blood-pressure", "title": {"en": "Blood pressure", "it": "La pressione"}}
+     ]},
+    {"id": "food-and-energy", "title": {"en": "Food and energy", "it": "Cibo ed energia"}, "at": [112, 4130],
+     "light": {"lit": "#f978a5", "mid": "#8d0365", "deep": "#34002d", "dark": "#170319", "glow": "#ff9da3"},
+     "lessons": [
+      {"id": "from-mouth-to-stomach", "title": {"en": "From mouth to stomach", "it": "Dalla bocca allo stomaco"}},
+      {"id": "the-gut", "title": {"en": "The gut", "it": "L’intestino"}},
+      {"id": "where-sugar-goes", "title": {"en": "Where sugar goes", "it": "Dove va lo zucchero"}},
+      {"id": "liver-and-kidneys", "title": {"en": "Liver and kidneys", "it": "Fegato e reni"}}
+     ]},
+    {"id": "brain-and-senses", "title": {"en": "Brain and senses", "it": "Cervello e sensi"}, "at": [688, 3150],
+     "light": {"lit": "#fc7796", "mid": "#830a4d", "deep": "#370026", "dark": "#190315", "glow": "#ff9e9b"},
+     "lessons": [
+      {"id": "neurons", "title": {"en": "Neurons", "it": "I neuroni"}},
+      {"id": "sight-and-hearing", "title": {"en": "Sight and hearing", "it": "Vista e udito"}},
+      {"id": "taste-and-smell", "title": {"en": "Taste and smell", "it": "Gusto e olfatto"}},
+      {"id": "pain", "title": {"en": "Pain", "it": "Il dolore"}}
+     ]},
+    {"id": "your-defences", "title": {"en": "Your defences", "it": "Le tue difese"}, "at": [112, 2170],
+     "light": {"lit": "#fe7887", "mid": "#940744", "deep": "#39001e", "dark": "#1b0212", "glow": "#ff9f93"},
+     "lessons": [
+      {"id": "the-first-barrier", "title": {"en": "The first barrier", "it": "La prima barriera"}},
+      {"id": "the-cells-that-defend", "title": {"en": "The cells that defend", "it": "Le cellule che difendono"}},
+      {"id": "fever", "title": {"en": "Fever", "it": "La febbre"}},
+      {"id": "when-defences-get-it-wrong", "title": {"en": "When defences get it wrong", "it": "Quando le difese sbagliano"}}
+     ]},
+    {"id": "growing-and-ageing", "title": {"en": "Growing and ageing", "it": "Crescere e invecchiare"}, "at": [688, 1190],
+     "light": {"lit": "#FFA08A", "mid": "#B4143C", "deep": "#56061F", "dark": "#1C020E", "glow": "#FFA08A"},
+     "lessons": [
+      {"id": "sleep", "title": {"en": "Sleep", "it": "Il sonno"}},
+      {"id": "hormones", "title": {"en": "Hormones", "it": "Gli ormoni"}},
+      {"id": "growing-up", "title": {"en": "Growing up", "it": "Crescere"}},
+      {"id": "growing-old", "title": {"en": "Growing old", "it": "Invecchiare"}}
+     ]}
+   ]
+  },
+  "philosophy": {
+   "whole": {
+    "tall": 7670, "from": 560, "foot": "#245057",
+    "tones": ["#555b87", "#425076", "#3e5f8a", "#3f627d", "#406579", "#3c6371", "#38606a", "#265158"],
+    "pictures": ["paths/whole/philosophy-1-9c5c06a6.webp", "paths/whole/philosophy-2-a616dadc.webp", "paths/whole/philosophy-3-2deb6649.webp", "paths/whole/philosophy-4-82cf0939.webp", "paths/whole/philosophy-5-efc994e8.webp", "paths/whole/philosophy-6-f1450d48.webp", "paths/whole/philosophy-7-1cae1353.webp", "paths/whole/philosophy-8-447efbf1.webp"],
+    "left": [364,373,316,283,277,277,282,298,325,365,408,456,505,547,581,603,609,603,592,574,552,524,494,457,421,381,341,301,263,224,189,158,129,104,83,66,52,43,37,34,34,34,36,42,52,65,82,103,128,157,188,223,260,300,340,380,418,456,491,523,550,573,589,601,607,607,601,589,572,549,522,490,456,418,377,337,297,259,222,187,154,126,102,80,63,50,40,34,32,31,32,34,40,50,62,79,100,125,153,186,220,256,296,337,376,415,453,488,520,548,570,587,599,605,604,598,587,569,546,519,487,452,414,374,334,293,255,218,183,152,124,98,78,60,47,38,32,29,29,29,32,38,47,60,77,98,123,150,183,218,255,293,333,373,411,449,484,516,545,567,584,596,602,602,595,582,562,538,509,476,441,405,369,335,301,272,245,222,204],
+    "right": [457,466,453,411,399,418,450,493,547,603,658,701,732,751,762,765,765,764,760,752,741,726,706,684,657,627,593,557,519,479,439,400,361,324,292,262,237,217,203,194,191,194,203,218,238,263,292,327,363,401,440,480,520,558,596,628,660,685,709,728,743,754,762,766,768,768,766,762,754,743,728,709,686,660,629,596,560,521,483,443,403,364,328,295,264,239,220,206,197,193,197,206,220,241,266,296,328,365,404,443,484,524,561,598,632,661,688,711,730,745,757,764,769,770,770,769,764,757,746,730,711,689,662,632,598,564,525,486,446,405,368,331,297,267,242,222,208,199,195,199,208,223,243,268,299,332,368,408,447,487,528,565,601,635,665,692,714,733,747,759,767,771,772,772,771,766,759,746,731,711,686,658,628,594,560,524,489,454,422]
+   },
+   "topics": [
+    {"id": "reason-well", "title": {"en": "Reason well", "it": "Ragionare bene"}, "at": [688, 7070],
+     "light": {"lit": "#a3e5f0", "mid": "#006863", "deep": "#002422", "dark": "#000e0d", "glow": "#fed4cf"},
+     "lessons": [
+      {"id": "what-an-argument-is", "title": {"en": "What an argument is", "it": "Cos’è un argomento"}},
+      {"id": "socrates-question", "title": {"en": "Socrates’ question", "it": "La domanda di Socrate"}},
+      {"id": "the-commonest-errors", "title": {"en": "The commonest errors", "it": "Gli errori più comuni"}},
+      {"id": "paradoxes", "title": {"en": "Paradoxes", "it": "I paradossi"}}
+     ]},
+    {"id": "what-we-can-know", "title": {"en": "What we can know", "it": "Cosa possiamo sapere"}, "at": [112, 6090],
+     "light": {"lit": "#a5e3f7", "mid": "#08737a", "deep": "#002427", "dark": "#000d10", "glow": "#ffd4c9"},
+     "lessons": [
+      {"id": "believing-and-knowing", "title": {"en": "Believing and knowing", "it": "Credere e sapere"}},
+      {"id": "doubt", "title": {"en": "Doubt", "it": "Il dubbio"}},
+      {"id": "senses-or-reason", "title": {"en": "Senses or reason", "it": "Sensi o ragione"}},
+      {"id": "is-there-a-truth", "title": {"en": "Is there a truth", "it": "Esiste la verità"}}
+     ]},
+    {"id": "what-is-real", "title": {"en": "What is real", "it": "Cos’è reale"}, "at": [688, 5110],
+     "light": {"lit": "#aae1fd", "mid": "#036577", "deep": "#01232a", "dark": "#000d12", "glow": "#fed5c5"},
+     "lessons": [
+      {"id": "mind-and-body", "title": {"en": "Mind and body", "it": "Mente e corpo"}},
+      {"id": "are-you-still-you", "title": {"en": "Are you still you", "it": "Sei sempre tu"}},
+      {"id": "time", "title": {"en": "Time", "it": "Il tempo"}},
+      {"id": "what-if-its-all-a-dream", "title": {"en": "What if it’s all a dream", "it": "E se fosse tutto un sogno"}}
+     ]},
+    {"id": "are-we-free", "title": {"en": "Are we free?", "it": "Siamo liberi?"}, "at": [112, 4130],
+     "light": {"lit": "#b3deff", "mid": "#106e91", "deep": "#002230", "dark": "#000c16", "glow": "#fed6bf"},
+     "lessons": [
+      {"id": "everything-has-a-cause", "title": {"en": "Everything has a cause", "it": "Tutto ha una causa"}},
+      {"id": "really-choosing", "title": {"en": "Really choosing", "it": "Scegliere davvero"}},
+      {"id": "blame-and-credit", "title": {"en": "Blame and credit", "it": "Colpa e merito"}}
+     ]},
+    {"id": "right-and-wrong", "title": {"en": "Right and wrong", "it": "Giusto e sbagliato"}, "at": [688, 3150],
+     "light": {"lit": "#bedbfd", "mid": "#065f93", "deep": "#002037", "dark": "#000b1b", "glow": "#fed7b7"},
+     "lessons": [
+      {"id": "consequences-count", "title": {"en": "Consequences count", "it": "Contano le conseguenze"}},
+      {"id": "rules-count", "title": {"en": "Rules count", "it": "Contano le regole"}},
+      {"id": "who-you-are-counts", "title": {"en": "Who you are counts", "it": "Conta chi sei"}},
+      {"id": "hard-cases", "title": {"en": "Hard cases", "it": "Casi difficili"}}
+     ]},
+    {"id": "living-together", "title": {"en": "Living together", "it": "Vivere insieme"}, "at": [112, 2170],
+     "light": {"lit": "#c5d9fe", "mid": "#0960c7", "deep": "#001c45", "dark": "#01091f", "glow": "#fed8ae"},
+     "lessons": [
+      {"id": "why-obey", "title": {"en": "Why obey", "it": "Perché obbedire"}},
+      {"id": "what-a-fair-share-is", "title": {"en": "What a fair share is", "it": "Cos’è giusto dividere"}},
+      {"id": "freedom-and-its-limits", "title": {"en": "Freedom and its limits", "it": "La libertà e i suoi limiti"}},
+      {"id": "who-should-decide", "title": {"en": "Who should decide", "it": "Chi deve decidere"}}
+     ]},
+    {"id": "a-good-life", "title": {"en": "A good life", "it": "Una buona vita"}, "at": [688, 1190],
+     "light": {"lit": "#F3F5FF", "mid": "#5A70F0", "deep": "#1B2680", "dark": "#05071F", "glow": "#FFD9A0"},
+     "lessons": [
+      {"id": "pleasure-and-measure", "title": {"en": "Pleasure and measure", "it": "Il piacere e la misura"}},
+      {"id": "the-stoics", "title": {"en": "The Stoics", "it": "Gli stoici"}},
+      {"id": "making-meaning", "title": {"en": "Making meaning", "it": "Dare un senso"}},
+      {"id": "thinking-about-the-end", "title": {"en": "Thinking about the end", "it": "Pensare alla fine"}}
+     ]}
+   ]
+  },
+  "pop_culture": {
+   "whole": {
+    "tall": 6690, "from": 560, "foot": "#2a2d4d",
+    "tones": ["#873d53", "#6f1c38", "#7e1f54", "#712165", "#5f266d", "#422f63", "#2d2f4f"],
+    "pictures": ["paths/whole/pop_culture-1-141b549d.webp", "paths/whole/pop_culture-2-ace3d684.webp", "paths/whole/pop_culture-3-77b6dd5b.webp", "paths/whole/pop_culture-4-a3568767.webp", "paths/whole/pop_culture-5-976ddf46.webp", "paths/whole/pop_culture-6-b2de9210.webp", "paths/whole/pop_culture-7-9943422a.webp"],
+    "left": [364,375,317,285,279,279,285,301,329,367,411,460,506,549,583,606,612,606,594,577,555,527,495,461,423,385,345,304,264,228,192,161,131,107,85,68,54,45,39,36,36,36,39,45,54,67,85,105,130,159,192,227,264,304,342,382,422,460,494,526,553,575,592,603,609,609,603,591,574,552,524,493,457,419,381,341,301,261,224,189,157,129,103,83,65,52,42,36,34,33,34,36,42,52,65,82,103,128,157,188,223,260,300,338,378,418,456,491,522,549,572,589,600,606,606,600,589,572,549,520,490,453,415,377,337,297,259,220,186,154,125,100,79,62,49,40,34,31,31,31,34,40,50,64,82,104,130,159,192,226,262,298,333,366,396],
+    "right": [456,465,452,409,397,416,448,491,543,601,653,699,730,749,759,763,763,761,757,750,738,723,704,680,653,623,589,553,516,475,435,396,357,321,288,259,234,214,201,192,188,192,201,215,235,260,289,323,360,397,438,478,517,556,592,626,656,683,706,726,741,752,760,764,765,765,764,760,752,741,726,707,684,657,627,593,557,519,479,439,400,361,324,292,262,237,217,203,195,191,195,203,218,238,263,293,327,363,401,442,482,520,560,596,628,660,687,709,728,743,755,762,767,768,768,767,762,755,744,729,710,687,661,631,597,561,523,483,443,404,365,328,295,266,241,221,206,197,194,198,208,224,246,273,303,337,373,409,444,479,510,538,564,585,593]
+   },
+   "topics": [
+    {"id": "what-pop-culture-is", "title": {"en": "What pop culture is", "it": "Cos’è la cultura di massa"}, "at": [112, 6090],
+     "light": {"lit": "#a2a0fc", "mid": "#08508f", "deep": "#001d31", "dark": "#000d19", "glow": "#dfa9f1"},
+     "lessons": [
+      {"id": "high-and-low", "title": {"en": "High and low", "it": "Alto e basso"}},
+      {"id": "when-everyone-watches-the-same-thing", "title": {"en": "When everyone watches the same thing", "it": "Quando tutti guardano la stessa cosa"}},
+      {"id": "who-decides-what-you-see", "title": {"en": "Who decides what you see", "it": "Chi decide cosa vedi"}},
+      {"id": "teenagers-become-an-audience", "title": {"en": "Teenagers become an audience", "it": "I giovani diventano un pubblico"}}
+     ]},
+    {"id": "stories-that-grip-us", "title": {"en": "Stories that grip us", "it": "Le storie che prendono"}, "at": [688, 5110],
+     "light": {"lit": "#bf91fe", "mid": "#2d2daf", "deep": "#000b57", "dark": "#000a21", "glow": "#eca5e2"},
+     "lessons": [
+      {"id": "the-hero", "title": {"en": "The hero", "it": "L’eroe"}},
+      {"id": "the-cliffhanger", "title": {"en": "The cliffhanger", "it": "Il finale sospeso"}},
+      {"id": "villains", "title": {"en": "Villains", "it": "I cattivi"}},
+      {"id": "why-everything-gets-remade", "title": {"en": "Why everything gets remade", "it": "Perché rifanno tutto"}}
+     ]},
+    {"id": "how-a-trend-is-born", "title": {"en": "How a trend is born", "it": "Come nasce una moda"}, "at": [112, 4130],
+     "light": {"lit": "#d788ea", "mid": "#5e23ac", "deep": "#1b044f", "dark": "#080721", "glow": "#f6a2d0"},
+     "lessons": [
+      {"id": "who-starts-it", "title": {"en": "Who starts it", "it": "Chi comincia"}},
+      {"id": "copying-and-standing-out", "title": {"en": "Copying and standing out", "it": "Copiare e distinguersi"}},
+      {"id": "trends-that-come-back", "title": {"en": "Trends that come back", "it": "Le mode che tornano"}},
+      {"id": "why-they-fade", "title": {"en": "Why they fade", "it": "Perché passano"}}
+     ]},
+    {"id": "brands-and-wanting", "title": {"en": "Brands and wanting", "it": "Marchi e desideri"}, "at": [688, 3150],
+     "light": {"lit": "#ea82cf", "mid": "#6b1882", "deep": "#290141", "dark": "#10051e", "glow": "#fda1be"},
+     "lessons": [
+      {"id": "what-a-logo-sells", "title": {"en": "What a logo sells", "it": "Cosa vende un logo"}},
+      {"id": "making-you-want-it", "title": {"en": "Making you want it", "it": "Creare un desiderio"}},
+      {"id": "queues-and-exclusives", "title": {"en": "Queues and exclusives", "it": "Le file e l’esclusiva"}},
+      {"id": "buying-an-identity", "title": {"en": "Buying an identity", "it": "Comprare un’identità"}}
+     ]},
+    {"id": "how-fame-works", "title": {"en": "How fame works", "it": "Come funziona la fama"}, "at": [112, 2170],
+     "light": {"lit": "#f87eb0", "mid": "#87146a", "deep": "#320130", "dark": "#160318", "glow": "#fea3ac"},
+     "lessons": [
+      {"id": "how-a-star-is-made", "title": {"en": "How a star is made", "it": "Come nasce una stella"}},
+      {"id": "fans", "title": {"en": "Fans", "it": "I fan"}},
+      {"id": "the-scandal", "title": {"en": "The scandal", "it": "Lo scandalo"}},
+      {"id": "famous-for-being-famous", "title": {"en": "Famous for being famous", "it": "Famosi per essere famosi"}}
+     ]},
+    {"id": "the-internet-decides", "title": {"en": "The internet decides", "it": "Internet decide"}, "at": [688, 1190],
+     "light": {"lit": "#FFA59A", "mid": "#B0164F", "deep": "#52062E", "dark": "#1A0210", "glow": "#FFA59A"},
+     "lessons": [
+      {"id": "how-a-meme-travels", "title": {"en": "How a meme travels", "it": "Come viaggia un meme"}},
+      {"id": "what-your-feed-shows-you", "title": {"en": "What your feed shows you", "it": "Cosa ti mostra il feed"}},
+      {"id": "going-viral", "title": {"en": "Going viral", "it": "Diventare virali"}},
+      {"id": "living-in-public", "title": {"en": "Living in public", "it": "Vivere davanti a tutti"}}
+     ]}
+   ]
+  },
+  "nature": {
+   "whole": {
+    "tall": 7670, "from": 560, "foot": "#095073",
+    "tones": ["#467555", "#336d5c", "#25786b", "#21716d", "#1d6d70", "#166877", "#176278", "#0a5174"],
+    "pictures": ["paths/whole/nature-1-782c2a25.webp", "paths/whole/nature-2-254e7b9a.webp", "paths/whole/nature-3-fde082bc.webp", "paths/whole/nature-4-99087dbe.webp", "paths/whole/nature-5-e532839f.webp", "paths/whole/nature-6-24898bfa.webp", "paths/whole/nature-7-9bb07738.webp", "paths/whole/nature-8-6cf1cd7f.webp"],
+    "left": [362,372,315,283,277,277,283,300,329,367,414,461,510,550,584,607,613,607,595,579,556,530,498,464,426,386,346,305,267,231,195,162,134,108,86,69,56,47,41,38,37,38,41,47,56,69,86,108,133,162,193,228,267,305,345,385,423,461,495,527,554,577,594,605,611,611,605,593,577,553,527,495,460,422,384,344,304,264,227,192,159,130,105,84,67,54,44,38,36,35,36,38,44,53,67,84,105,130,158,191,226,263,301,341,381,421,457,494,524,552,574,591,602,609,608,602,591,574,552,524,492,457,419,380,341,300,260,223,188,157,129,103,82,65,52,42,36,33,33,33,36,42,51,65,82,103,128,156,188,223,260,300,338,378,418,456,490,522,549,572,589,600,606,606,599,586,567,543,514,482,447,412,376,340,306,277,250,227,208],
+    "right": [458,467,454,411,399,417,448,491,542,597,653,698,727,747,758,761,761,760,756,748,737,722,703,679,652,622,588,552,513,474,434,393,356,320,286,257,233,213,199,190,187,191,199,213,233,258,288,320,357,396,435,475,515,553,589,623,653,682,704,723,739,750,758,762,764,764,762,758,750,739,724,705,682,655,624,592,554,516,476,436,397,359,323,289,260,235,216,201,193,189,193,202,216,235,260,290,324,360,399,439,479,519,557,593,627,657,684,707,726,741,752,760,764,766,766,765,760,753,742,727,708,684,657,627,593,557,520,480,439,400,361,325,292,263,238,218,203,195,191,195,204,218,238,263,293,327,364,401,442,482,521,560,596,629,660,687,709,728,744,755,762,767,768,768,767,762,754,742,726,706,681,653,623,589,553,517,482,448,417]
+   },
+   "topics": [
+    {"id": "what-being-alive-means", "title": {"en": "What being alive means", "it": "Cosa vuol dire essere vivi"}, "at": [688, 7070],
+     "light": {"lit": "#34ecfc", "mid": "#056691", "deep": "#012945", "dark": "#081624", "glow": "#7effdf"},
+     "lessons": [
+      {"id": "alive-or-not", "title": {"en": "Alive or not", "it": "Vivo o no"}},
+      {"id": "the-cell", "title": {"en": "The cell", "it": "La cellula"}},
+      {"id": "naming-species", "title": {"en": "Naming species", "it": "Dare un nome alle specie"}},
+      {"id": "the-tree-of-life", "title": {"en": "The tree of life", "it": "L’albero della vita"}}
+     ]},
+    {"id": "how-evolution-works", "title": {"en": "How evolution works", "it": "Come funziona l’evoluzione"}, "at": [112, 6090],
+     "light": {"lit": "#00f0ee", "mid": "#0a7490", "deep": "#002b3d", "dark": "#041723", "glow": "#8afed2"},
+     "lessons": [
+      {"id": "born-a-little-different", "title": {"en": "Born a little different", "it": "Nascere un po’ diversi"}},
+      {"id": "who-remains", "title": {"en": "Who remains", "it": "Chi resta"}},
+      {"id": "new-species", "title": {"en": "New species", "it": "Nuove specie"}},
+      {"id": "what-evolution-isnt", "title": {"en": "What evolution isn’t", "it": "Cosa non è l’evoluzione"}}
+     ]},
+    {"id": "plants", "title": {"en": "Plants", "it": "Le piante"}, "at": [688, 5110],
+     "light": {"lit": "#29f1dc", "mid": "#076a78", "deep": "#012c36", "dark": "#011820", "glow": "#90ffc3"},
+     "lessons": [
+      {"id": "eating-light", "title": {"en": "Eating light", "it": "Mangiare luce"}},
+      {"id": "roots-and-fungi", "title": {"en": "Roots and fungi", "it": "Radici e funghi"}},
+      {"id": "flowers-and-insects", "title": {"en": "Flowers and insects", "it": "Fiori e insetti"}},
+      {"id": "the-forest", "title": {"en": "The forest", "it": "La foresta"}}
+     ]},
+    {"id": "animals", "title": {"en": "Animals", "it": "Gli animali"}, "at": [112, 4130],
+     "light": {"lit": "#32f3c8", "mid": "#127779", "deep": "#022d31", "dark": "#00191e", "glow": "#9afeb2"},
+     "lessons": [
+      {"id": "sensing-another-world", "title": {"en": "Sensing another world", "it": "Sentire un altro mondo"}},
+      {"id": "insects", "title": {"en": "Insects", "it": "Gli insetti"}},
+      {"id": "living-in-groups", "title": {"en": "Living in groups", "it": "Vivere in gruppo"}},
+      {"id": "what-animals-understand", "title": {"en": "What animals understand", "it": "Cosa capiscono gli animali"}}
+     ]},
+    {"id": "its-all-connected", "title": {"en": "It’s all connected", "it": "Tutto è collegato"}, "at": [688, 3150],
+     "light": {"lit": "#59f2b3", "mid": "#0c6d64", "deep": "#002e2d", "dark": "#001a1a", "glow": "#a2ff9b"},
+     "lessons": [
+      {"id": "who-eats-whom", "title": {"en": "Who eats whom", "it": "Chi mangia chi"}},
+      {"id": "taking-out-one-piece", "title": {"en": "Taking out one piece", "it": "Togliere un pezzo"}},
+      {"id": "recycling-everything", "title": {"en": "Recycling everything", "it": "Riciclare tutto"}},
+      {"id": "balance-keeps-moving", "title": {"en": "Balance keeps moving", "it": "L’equilibrio si muove"}}
+     ]},
+    {"id": "seas-weather-climate", "title": {"en": "Seas, weather, climate", "it": "Mari, meteo e clima"}, "at": [112, 2170],
+     "light": {"lit": "#78ef9e", "mid": "#037b61", "deep": "#012e27", "dark": "#001a17", "glow": "#b3fc84"},
+     "lessons": [
+      {"id": "oceans", "title": {"en": "Oceans", "it": "Gli oceani"}},
+      {"id": "how-weather-forms", "title": {"en": "How weather forms", "it": "Come si forma il tempo"}},
+      {"id": "weather-and-climate", "title": {"en": "Weather and climate", "it": "Tempo e clima"}},
+      {"id": "why-it-is-warming", "title": {"en": "Why it is warming", "it": "Perché si scalda"}}
+     ]},
+    {"id": "nature-and-us", "title": {"en": "Nature and us", "it": "Noi e la natura"}, "at": [688, 1190],
+     "light": {"lit": "#C8F77A", "mid": "#159A5E", "deep": "#06452F", "dark": "#021A13", "glow": "#C8F77A"},
+     "lessons": [
+      {"id": "the-great-extinctions", "title": {"en": "The great extinctions", "it": "Le grandi estinzioni"}},
+      {"id": "what-we-are-changing", "title": {"en": "What we are changing", "it": "Cosa stiamo cambiando"}},
+      {"id": "species-saved", "title": {"en": "Species saved", "it": "Specie salvate"}},
+      {"id": "what-works", "title": {"en": "What works", "it": "Cosa funziona"}}
+     ]}
+   ]
+  },
+  "language": {
+   "whole": {
+    "tall": 7670, "from": 560, "foot": "#3b7758",
+    "tones": ["#577e78", "#4c6d6b", "#4e8581", "#518379", "#518375", "#4e836f", "#4d8268", "#397659"],
+    "pictures": ["paths/whole/language-1-af2226f5.webp", "paths/whole/language-2-ff724a47.webp", "paths/whole/language-3-839069df.webp", "paths/whole/language-4-267d4503.webp", "paths/whole/language-5-b466d0d5.webp", "paths/whole/language-6-18a16be5.webp", "paths/whole/language-7-55c692a1.webp", "paths/whole/language-8-6f1e6c96.webp"],
+    "left": [364,373,316,283,277,277,282,298,325,365,408,456,505,547,581,603,609,603,592,574,552,524,494,457,421,381,341,301,263,224,189,158,129,104,83,66,52,43,37,34,34,34,36,42,52,65,82,103,128,157,188,223,260,300,340,380,418,456,491,523,550,573,589,601,607,607,601,589,572,549,522,490,456,418,377,337,297,259,222,187,154,126,102,80,63,50,40,34,32,31,32,34,40,50,62,79,100,125,153,186,220,256,296,337,376,415,453,488,520,548,570,587,599,605,604,598,587,569,546,519,487,452,414,374,334,293,255,218,183,152,124,98,78,60,47,38,32,29,29,29,32,38,47,60,77,98,123,150,183,218,255,293,333,373,411,449,484,516,545,567,584,596,602,602,595,582,562,538,509,476,441,405,369,335,301,272,245,222,204],
+    "right": [457,466,453,411,399,418,450,493,547,603,658,701,732,751,762,765,765,764,760,752,741,726,706,684,657,627,593,557,519,479,439,400,361,324,292,262,237,217,203,194,191,194,203,218,238,263,292,327,363,401,440,480,520,558,596,628,660,685,709,728,743,754,762,766,768,768,766,762,754,743,728,709,686,660,629,596,560,521,483,443,403,364,328,295,264,239,220,206,197,193,197,206,220,241,266,296,328,365,404,443,484,524,561,598,632,661,688,711,730,745,757,764,769,770,770,769,764,757,746,730,711,689,662,632,598,564,525,486,446,405,368,331,297,267,242,222,208,199,195,199,208,223,243,268,299,332,368,408,447,487,528,565,601,635,665,692,714,733,747,759,767,771,772,772,771,766,759,746,731,711,686,658,628,594,560,524,489,454,422]
+   },
+   "topics": [
+    {"id": "what-a-language-is", "title": {"en": "What a language is", "it": "Cos’è una lingua"}, "at": [688, 7070],
+     "light": {"lit": "#c0efc1", "mid": "#0c834d", "deep": "#003821", "dark": "#061b12", "glow": "#fee2cd"},
+     "lessons": [
+      {"id": "do-animals-talk", "title": {"en": "Do animals talk?", "it": "Gli animali parlano?"}},
+      {"id": "a-word-is-an-agreement", "title": {"en": "A word is an agreement", "it": "Una parola è un accordo"}},
+      {"id": "how-a-child-learns", "title": {"en": "How a child learns", "it": "Come impara un bambino"}},
+      {"id": "language-or-dialect", "title": {"en": "Language or dialect", "it": "Lingua o dialetto"}}
+     ]},
+    {"id": "sounds", "title": {"en": "Sounds", "it": "I suoni"}, "at": [112, 6090],
+     "light": {"lit": "#baf1c6", "mid": "#138e62", "deep": "#013727", "dark": "#041b14", "glow": "#fee3ca"},
+     "lessons": [
+      {"id": "how-voice-is-made", "title": {"en": "How voice is made", "it": "Come nasce la voce"}},
+      {"id": "the-worlds-sounds", "title": {"en": "The world’s sounds", "it": "I suoni del mondo"}},
+      {"id": "where-an-accent-comes-from", "title": {"en": "Where an accent comes from", "it": "Da dove viene un accento"}},
+      {"id": "why-sounds-change", "title": {"en": "Why sounds change", "it": "Perché i suoni cambiano"}}
+     ]},
+    {"id": "words", "title": {"en": "Words", "it": "Le parole"}, "at": [688, 5110],
+     "light": {"lit": "#b4f1cc", "mid": "#128066", "deep": "#00362c", "dark": "#021b16", "glow": "#ffe3c5"},
+     "lessons": [
+      {"id": "words-of-one-family", "title": {"en": "Words of one family", "it": "Parole di famiglia"}},
+      {"id": "borrowed-words", "title": {"en": "Borrowed words", "it": "Parole prese in prestito"}},
+      {"id": "how-a-word-is-born", "title": {"en": "How a word is born", "it": "Come nasce una parola"}},
+      {"id": "slang", "title": {"en": "Slang", "it": "Lo slang"}}
+     ]},
+    {"id": "grammar", "title": {"en": "Grammar", "it": "La grammatica"}, "at": [112, 4130],
+     "light": {"lit": "#aff2d2", "mid": "#168c78", "deep": "#023630", "dark": "#011b18", "glow": "#fee4c2"},
+     "lessons": [
+      {"id": "rules-you-know-unknowingly", "title": {"en": "Rules you know unknowingly", "it": "Regole che sai senza saperlo"}},
+      {"id": "word-order", "title": {"en": "Word order", "it": "L’ordine delle parole"}},
+      {"id": "genders-cases-tenses", "title": {"en": "Genders, cases, tenses", "it": "Generi, casi, tempi"}},
+      {"id": "who-decides-whats-right", "title": {"en": "Who decides what’s right", "it": "Chi decide cosa è giusto"}}
+     ]},
+    {"id": "what-you-mean", "title": {"en": "What you mean", "it": "Quello che vuoi dire"}, "at": [688, 3150],
+     "light": {"lit": "#abf2d8", "mid": "#167e76", "deep": "#013533", "dark": "#011b1a", "glow": "#fee4bb"},
+     "lessons": [
+      {"id": "saying-one-thing-meaning-another", "title": {"en": "Saying one thing, meaning another", "it": "Dire una cosa per un’altra"}},
+      {"id": "irony", "title": {"en": "Irony", "it": "L’ironia"}},
+      {"id": "politeness", "title": {"en": "Politeness", "it": "La cortesia"}},
+      {"id": "words-that-wont-translate", "title": {"en": "Words that won’t translate", "it": "Parole che non si traducono"}}
+     ]},
+    {"id": "writing", "title": {"en": "Writing", "it": "La scrittura"}, "at": [112, 2170],
+     "light": {"lit": "#a7f3de", "mid": "#138a87", "deep": "#023536", "dark": "#011a1c", "glow": "#fee5b5"},
+     "lessons": [
+      {"id": "the-first-signs", "title": {"en": "The first signs", "it": "I primi segni"}},
+      {"id": "the-alphabet", "title": {"en": "The alphabet", "it": "L’alfabeto"}},
+      {"id": "writing-without-letters", "title": {"en": "Writing without letters", "it": "Scrivere senza lettere"}},
+      {"id": "from-pen-to-emoji", "title": {"en": "From pen to emoji", "it": "Dalla penna agli emoji"}}
+     ]},
+    {"id": "words-that-win-people", "title": {"en": "Words that win people", "it": "Convincere con le parole"}, "at": [688, 1190],
+     "light": {"lit": "#E8FFE4", "mid": "#0CA7AC", "deep": "#04525A", "dark": "#011A1E", "glow": "#FFE6A8"},
+     "lessons": [
+      {"id": "three-ways-to-persuade", "title": {"en": "Three ways to persuade", "it": "I tre modi di convincere"}},
+      {"id": "repetition", "title": {"en": "Repetition", "it": "Ripetere"}},
+      {"id": "metaphors", "title": {"en": "Metaphors", "it": "Le metafore"}},
+      {"id": "words-that-hide", "title": {"en": "Words that hide", "it": "Parole che nascondono"}}
+     ]}
+   ]
+  },
+  "weird_facts": {
+   "whole": {
+    "tall": 6690, "from": 560, "foot": "#304352",
+    "tones": ["#8d4989", "#63386c", "#623e91", "#474886", "#47516c", "#415162", "#324754"],
+    "pictures": ["paths/whole/weird_facts-1-fc7395e8.webp", "paths/whole/weird_facts-2-d781c980.webp", "paths/whole/weird_facts-3-13900084.webp", "paths/whole/weird_facts-4-371e77c1.webp", "paths/whole/weird_facts-5-4fd28270.webp", "paths/whole/weird_facts-6-e9bcee0a.webp", "paths/whole/weird_facts-7-95d8776a.webp"],
+    "left": [370,382,325,293,288,288,293,309,338,375,418,467,512,554,588,610,615,609,598,582,560,532,501,467,429,389,349,309,271,232,197,166,136,110,90,72,59,49,43,40,40,40,43,49,59,72,89,110,135,164,196,232,268,308,349,388,426,464,499,530,557,579,596,607,613,613,607,595,578,556,530,498,464,426,385,346,305,267,230,195,162,134,108,86,69,56,47,41,38,37,38,40,46,55,69,86,108,133,162,193,228,265,305,345,384,423,461,495,527,554,577,593,604,610,610,604,593,576,553,526,494,460,422,384,342,304,264,227,191,159,130,105,84,67,53,44,38,35,35,35,38,44,54,69,87,109,135,166,198,232,267,304,338,371,401],
+    "right": [450,458,444,402,389,408,440,485,537,596,648,693,725,745,756,759,759,758,753,746,734,719,699,676,648,619,584,548,509,471,431,392,352,316,284,255,230,211,196,188,185,188,197,211,230,255,285,317,353,392,431,472,512,549,587,620,651,678,702,721,736,748,756,760,761,761,760,756,748,737,722,703,679,652,622,588,552,513,474,434,393,356,320,287,258,233,213,199,191,187,191,200,213,233,259,288,321,357,396,435,475,516,553,589,624,655,682,704,723,739,750,758,763,764,764,763,758,751,739,724,705,683,656,624,592,556,516,478,438,397,360,323,289,260,235,216,202,193,190,194,203,219,241,267,299,332,366,402,439,472,505,533,559,580,589]
+   },
+   "topics": [
+    {"id": "true-or-not", "title": {"en": "True or not?", "it": "È vero o no?"}, "at": [112, 6090],
+     "light": {"lit": "#98cafd", "mid": "#106772", "deep": "#002527", "dark": "#000e10", "glow": "#d0dbff"},
+     "lessons": [
+      {"id": "where-a-story-comes-from", "title": {"en": "Where a story comes from", "it": "Da dove viene una storia"}},
+      {"id": "myths-that-go-round", "title": {"en": "Myths that go round", "it": "Le leggende che girano"}},
+      {"id": "unbelievable-and-true", "title": {"en": "Unbelievable and true", "it": "Incredibile e vero"}},
+      {"id": "how-to-check", "title": {"en": "How to check", "it": "Come si controlla"}}
+     ]},
+    {"id": "coincidences", "title": {"en": "Coincidences", "it": "Coincidenze"}, "at": [688, 5110],
+     "light": {"lit": "#abc5fc", "mid": "#0b5c77", "deep": "#01232d", "dark": "#000d15", "glow": "#d8d8fd"},
+     "lessons": [
+      {"id": "the-same-birthday", "title": {"en": "The same birthday", "it": "Lo stesso compleanno"}},
+      {"id": "many-tries", "title": {"en": "Many tries", "it": "Tanti tentativi"}},
+      {"id": "seeing-faces-everywhere", "title": {"en": "Seeing faces everywhere", "it": "Vedere volti ovunque"}},
+      {"id": "lucky-numbers", "title": {"en": "Lucky numbers", "it": "I numeri fortunati"}}
+     ]},
+    {"id": "impossible-animals", "title": {"en": "Impossible animals", "it": "Animali impossibili"}, "at": [112, 4130],
+     "light": {"lit": "#bbbefe", "mid": "#005da2", "deep": "#002137", "dark": "#000b1b", "glow": "#e0d5fe"},
+     "lessons": [
+      {"id": "living-where-you-cant", "title": {"en": "Living where you can’t", "it": "Vivere dove non si può"}},
+      {"id": "real-superpowers", "title": {"en": "Real superpowers", "it": "Superpoteri veri"}},
+      {"id": "tricks", "title": {"en": "Tricks", "it": "Inganni"}},
+      {"id": "creatures-without-a-brain", "title": {"en": "Creatures without a brain", "it": "Creature senza cervello"}}
+     ]},
+    {"id": "your-odd-body", "title": {"en": "Your odd body", "it": "Il corpo, che strano"}, "at": [688, 3150],
+     "light": {"lit": "#cdb7fe", "mid": "#2736d0", "deep": "#000e5f", "dark": "#020724", "glow": "#ebd0ff"},
+     "lessons": [
+      {"id": "hiccups-and-yawns", "title": {"en": "Hiccups and yawns", "it": "Singhiozzo e sbadigli"}},
+      {"id": "reflexes", "title": {"en": "Reflexes", "it": "I riflessi"}},
+      {"id": "leftovers-from-long-ago", "title": {"en": "Leftovers from long ago", "it": "Cose che ti porti dietro"}},
+      {"id": "who-lives-on-you", "title": {"en": "Who lives on you", "it": "Chi vive su di te"}}
+     ]},
+    {"id": "odd-places-and-laws", "title": {"en": "Odd places and laws", "it": "Posti e leggi assurde"}, "at": [112, 2170],
+     "light": {"lit": "#e5abfe", "mid": "#642bcc", "deep": "#1e035a", "dark": "#0b0423", "glow": "#f8cafc"},
+     "lessons": [
+      {"id": "absurd-borders", "title": {"en": "Absurd borders", "it": "Confini assurdi"}},
+      {"id": "strange-laws", "title": {"en": "Strange laws", "it": "Leggi strane"}},
+      {"id": "nearly-empty-places", "title": {"en": "Nearly empty places", "it": "Posti quasi vuoti"}},
+      {"id": "impossible-towns", "title": {"en": "Impossible towns", "it": "Città impossibili"}}
+     ]},
+    {"id": "records", "title": {"en": "Records", "it": "Record"}, "at": [688, 1190],
+     "light": {"lit": "#FFC6EE", "mid": "#A026C8", "deep": "#4A0C78", "dark": "#12021E", "glow": "#FFC9F0"},
+     "lessons": [
+      {"id": "the-smallest-and-the-largest", "title": {"en": "The smallest and the largest", "it": "Il più piccolo e il più grande"}},
+      {"id": "the-oldest", "title": {"en": "The oldest", "it": "Il più vecchio"}},
+      {"id": "the-bodys-limits", "title": {"en": "The body’s limits", "it": "I limiti del corpo"}},
+      {"id": "why-we-count-records", "title": {"en": "Why we count records", "it": "Perché contiamo i record"}}
+     ]}
+   ]
+  },
+  "sport": {
+   "whole": {
+    "tall": 7670, "from": 560, "foot": "#36464a",
+    "tones": ["#557033", "#44492b", "#445b3e", "#445645", "#43584c", "#48564e", "#435252", "#36484c"],
+    "pictures": ["paths/whole/sport-1-f5293b26.webp", "paths/whole/sport-2-5dfaf743.webp", "paths/whole/sport-3-b335468a.webp", "paths/whole/sport-4-541843ca.webp", "paths/whole/sport-5-648a1dae.webp", "paths/whole/sport-6-40e65803.webp", "paths/whole/sport-7-664f70c3.webp", "paths/whole/sport-8-732ffba4.webp"],
+    "left": [363,373,315,282,276,276,281,297,324,361,407,455,504,544,578,602,608,602,590,573,551,523,491,456,418,380,340,300,260,223,188,157,126,103,81,64,51,41,35,33,32,33,35,41,51,64,80,102,126,154,187,222,259,297,337,377,417,454,490,520,548,571,588,600,606,605,599,588,570,548,520,488,453,415,376,336,296,256,219,184,153,125,99,78,61,49,39,33,30,30,30,33,39,48,61,78,99,124,152,183,219,255,293,334,373,414,450,486,518,545,569,585,597,603,603,597,585,568,545,516,484,449,411,373,333,292,254,216,182,149,121,97,76,59,46,37,31,28,28,28,30,36,45,59,76,97,120,149,180,215,252,292,330,370,410,448,483,515,542,566,583,595,601,600,593,580,561,536,507,475,440,404,368,333,300,269,244,220,203],
+    "right": [458,466,454,411,400,419,451,496,548,607,659,704,733,752,764,766,766,765,761,753,742,727,708,685,658,628,594,558,520,480,440,401,363,327,293,263,238,218,204,196,192,196,205,219,239,264,293,328,364,403,443,483,523,561,597,631,661,688,710,729,744,756,763,767,769,769,768,763,756,745,729,710,688,661,631,597,561,524,484,444,404,367,330,296,266,241,221,207,198,194,198,207,222,242,267,297,331,368,405,446,487,525,564,600,633,663,690,713,732,747,758,765,770,771,771,770,766,758,747,733,714,690,665,633,601,565,528,487,447,408,369,332,299,270,244,223,209,201,197,201,209,224,245,270,300,334,371,409,450,490,529,566,602,636,666,693,715,734,750,760,768,772,774,774,772,768,760,747,732,712,688,661,629,597,561,525,490,455,424]
+   },
+   "topics": [
+    {"id": "a-body-in-training", "title": {"en": "A body in training", "it": "Il corpo che si allena"}, "at": [688, 7070],
+     "light": {"lit": "#07fee2", "mid": "#0b6c7c", "deep": "#012d39", "dark": "#001822", "glow": "#b3feda"},
+     "lessons": [
+      {"id": "what-happens-under-effort", "title": {"en": "What happens under effort", "it": "Cosa succede sotto sforzo"}},
+      {"id": "fatigue", "title": {"en": "Fatigue", "it": "La fatica"}},
+      {"id": "rest-is-training", "title": {"en": "Rest is training", "it": "Il riposo allena"}},
+      {"id": "different-bodies-different-sports", "title": {"en": "Different bodies, different sports", "it": "Corpi diversi, sport diversi"}}
+     ]},
+    {"id": "why-rules-exist", "title": {"en": "Why rules exist", "it": "Perché esistono le regole"}, "at": [112, 6090],
+     "light": {"lit": "#3efed1", "mid": "#0e787e", "deep": "#012e34", "dark": "#00191e", "glow": "#b6fed0"},
+     "lessons": [
+      {"id": "what-a-game-is", "title": {"en": "What a game is", "it": "Cos’è un gioco"}},
+      {"id": "one-rule-changes-everything", "title": {"en": "One rule changes everything", "it": "Una regola cambia tutto"}},
+      {"id": "the-referee", "title": {"en": "The referee", "it": "L’arbitro"}},
+      {"id": "cheating", "title": {"en": "Cheating", "it": "Barare"}}
+     ]},
+    {"id": "technique-and-kit", "title": {"en": "Technique and kit", "it": "Tecnica e attrezzi"}, "at": [688, 5110],
+     "light": {"lit": "#4dffbc", "mid": "#006f6b", "deep": "#012e30", "dark": "#00191c", "glow": "#bafec6"},
+     "lessons": [
+      {"id": "the-movement", "title": {"en": "The movement", "it": "Il gesto"}},
+      {"id": "the-ball-that-bends", "title": {"en": "The ball that bends", "it": "La palla che curva"}},
+      {"id": "shoes-rackets-bikes", "title": {"en": "Shoes, rackets, bikes", "it": "Scarpe, racchette, biciclette"}},
+      {"id": "when-the-kit-is-too-good", "title": {"en": "When the kit is too good", "it": "Quando l’attrezzo è troppo"}}
+     ]},
+    {"id": "tactics", "title": {"en": "Tactics", "it": "La tattica"}, "at": [112, 4130],
+     "light": {"lit": "#63ffa5", "mid": "#0f7a6a", "deep": "#002f2c", "dark": "#001a19", "glow": "#beffb8"},
+     "lessons": [
+      {"id": "space", "title": {"en": "Space", "it": "Lo spazio"}},
+      {"id": "attack-and-defence", "title": {"en": "Attack and defence", "it": "Attaccare e difendere"}},
+      {"id": "roles", "title": {"en": "Roles", "it": "I ruoli"}},
+      {"id": "reading-the-opponent", "title": {"en": "Reading the opponent", "it": "Leggere l’avversario"}}
+     ]},
+    {"id": "the-mind", "title": {"en": "The mind", "it": "La testa"}, "at": [688, 3150],
+     "light": {"lit": "#7cfd8a", "mid": "#0a7156", "deep": "#023027", "dark": "#001a16", "glow": "#c3ffa6"},
+     "lessons": [
+      {"id": "pressure", "title": {"en": "Pressure", "it": "La pressione"}},
+      {"id": "concentration", "title": {"en": "Concentration", "it": "La concentrazione"}},
+      {"id": "confidence", "title": {"en": "Confidence", "it": "La fiducia"}},
+      {"id": "losing", "title": {"en": "Losing", "it": "Perdere"}}
+     ]},
+    {"id": "luck-or-skill", "title": {"en": "Luck or skill", "it": "Fortuna o bravura"}, "at": [112, 2170],
+     "light": {"lit": "#96fa68", "mid": "#007e4b", "deep": "#003120", "dark": "#001a12", "glow": "#caff8a"},
+     "lessons": [
+      {"id": "how-much-chance-counts", "title": {"en": "How much chance counts", "it": "Quanto conta il caso"}},
+      {"id": "the-hot-hand", "title": {"en": "The hot hand", "it": "La mano calda"}},
+      {"id": "what-to-measure", "title": {"en": "What to measure", "it": "Cosa misurare"}},
+      {"id": "predictions-and-bets", "title": {"en": "Predictions and bets", "it": "Previsioni e scommesse"}}
+     ]},
+    {"id": "sport-and-the-world", "title": {"en": "Sport and the world", "it": "Lo sport e il mondo"}, "at": [688, 1190],
+     "light": {"lit": "#D4FF4A", "mid": "#2A9A32", "deep": "#0B4A24", "dark": "#031A0E", "glow": "#D4FF4A"},
+     "lessons": [
+      {"id": "who-pays", "title": {"en": "Who pays", "it": "Chi paga"}},
+      {"id": "the-olympics", "title": {"en": "The Olympics", "it": "Le Olimpiadi"}},
+      {"id": "sport-and-politics", "title": {"en": "Sport and politics", "it": "Sport e politica"}},
+      {"id": "who-was-left-out", "title": {"en": "Who was left out", "it": "Chi è rimasto fuori"}}
+     ]}
+   ]
+  },
+  "cinema": {
+   "whole": {
+    "tall": 7670, "from": 560, "foot": "#5d1130",
+    "tones": ["#654385", "#4e2663", "#632876", "#682567", "#6d235c", "#6f234d", "#6e2141", "#601531"],
+    "pictures": ["paths/whole/cinema-1-50aea5a5.webp", "paths/whole/cinema-2-5b6f561f.webp", "paths/whole/cinema-3-57ee076b.webp", "paths/whole/cinema-4-fabad3b9.webp", "paths/whole/cinema-5-d73874e3.webp", "paths/whole/cinema-6-8d47b233.webp", "paths/whole/cinema-7-993c974e.webp", "paths/whole/cinema-8-8cbbd2d3.webp"],
+    "left": [363,373,315,282,276,276,281,297,324,361,407,455,504,544,578,602,608,602,590,573,551,523,491,456,418,380,340,300,260,223,188,157,126,103,81,64,51,41,35,33,32,33,35,41,51,64,80,102,126,154,187,222,259,297,337,377,417,454,490,520,548,571,588,600,606,605,599,588,570,548,520,488,453,415,376,336,296,256,219,184,153,125,99,78,61,49,39,33,30,30,30,33,39,48,61,78,99,124,152,183,219,255,293,334,373,414,450,486,518,545,569,585,597,603,603,597,585,568,545,516,484,449,411,373,333,292,254,216,182,149,121,97,76,59,46,37,31,28,28,28,30,36,45,59,76,97,120,149,180,215,252,292,330,370,410,448,483,515,542,566,583,595,601,600,593,580,561,536,507,475,440,404,368,333,300,269,244,220,203],
+    "right": [458,466,454,411,400,419,451,496,548,607,659,704,733,752,764,766,766,765,761,753,742,727,708,685,658,628,594,558,520,480,440,401,363,327,293,263,238,218,204,196,192,196,205,219,239,264,293,328,364,403,443,483,523,561,597,631,661,688,710,729,744,756,763,767,769,769,768,763,756,745,729,710,688,661,631,597,561,524,484,444,404,367,330,296,266,241,221,207,198,194,198,207,222,242,267,297,331,368,405,446,487,525,564,600,633,663,690,713,732,747,758,765,770,771,771,770,766,758,747,733,714,690,665,633,601,565,528,487,447,408,369,332,299,270,244,223,209,201,197,201,209,224,245,270,300,334,371,409,450,490,529,566,602,636,666,693,715,734,750,760,768,772,774,774,772,768,760,747,732,712,688,661,629,597,561,525,490,455,424]
+   },
+   "topics": [
+    {"id": "the-frame", "title": {"en": "The frame", "it": "L’inquadratura"}, "at": [688, 7070],
+     "light": {"lit": "#fc7a92", "mid": "#810036", "deep": "#370015", "dark": "#1f0006", "glow": "#fda8b5"},
+     "lessons": [
+      {"id": "whats-in-the-frame", "title": {"en": "What’s in the frame", "it": "Cosa c’è nel quadro"}},
+      {"id": "close-and-far", "title": {"en": "Close and far", "it": "Vicino e lontano"}},
+      {"id": "the-camera-moves", "title": {"en": "The camera moves", "it": "La macchina si muove"}},
+      {"id": "looking-down-looking-up", "title": {"en": "Looking down, looking up", "it": "Guardare dall’alto o dal basso"}}
+     ]},
+    {"id": "light-and-colour", "title": {"en": "Light and colour", "it": "Luce e colore"}, "at": [112, 6090],
+     "light": {"lit": "#fc76a7", "mid": "#880852", "deep": "#36001f", "dark": "#1e000d", "glow": "#fda6c0"},
+     "lessons": [
+      {"id": "light-tells-you-who", "title": {"en": "Light tells you who", "it": "La luce dice chi è"}},
+      {"id": "a-films-colours", "title": {"en": "A film’s colours", "it": "I colori di un film"}},
+      {"id": "fake-daylight", "title": {"en": "Fake daylight", "it": "Giorno finto"}},
+      {"id": "black-and-white", "title": {"en": "Black and white", "it": "Bianco e nero"}}
+     ]},
+    {"id": "the-cut", "title": {"en": "The cut", "it": "Il montaggio"}, "at": [688, 5110],
+     "light": {"lit": "#f974be", "mid": "#780261", "deep": "#33002a", "dark": "#1d0014", "glow": "#fda4cb"},
+     "lessons": [
+      {"id": "two-shots-one-idea", "title": {"en": "Two shots, one idea", "it": "Due immagini, un’idea"}},
+      {"id": "rhythm", "title": {"en": "Rhythm", "it": "Il ritmo"}},
+      {"id": "jumping-through-time", "title": {"en": "Jumping through time", "it": "Saltare nel tempo"}},
+      {"id": "the-cut-you-dont-see", "title": {"en": "The cut you don’t see", "it": "Il taglio che non vedi"}}
+     ]},
+    {"id": "sound", "title": {"en": "Sound", "it": "Il suono"}, "at": [112, 4130],
+     "light": {"lit": "#ee78d3", "mid": "#7a0581", "deep": "#2e0134", "dark": "#19001b", "glow": "#fea1d9"},
+     "lessons": [
+      {"id": "the-noises-are-fake", "title": {"en": "The noises are fake", "it": "I rumori sono finti"}},
+      {"id": "music-leads-you", "title": {"en": "Music leads you", "it": "La musica ti guida"}},
+      {"id": "the-voice", "title": {"en": "The voice", "it": "La voce"}},
+      {"id": "silence", "title": {"en": "Silence", "it": "Il silenzio"}}
+     ]},
+    {"id": "the-story", "title": {"en": "The story", "it": "La storia"}, "at": [688, 3150],
+     "light": {"lit": "#e27de7", "mid": "#64078c", "deep": "#290040", "dark": "#150021", "glow": "#fd9eea"},
+     "lessons": [
+      {"id": "what-the-character-wants", "title": {"en": "What the character wants", "it": "Cosa vuole il personaggio"}},
+      {"id": "suspense-and-surprise", "title": {"en": "Suspense and surprise", "it": "Tensione e sorpresa"}},
+      {"id": "three-acts", "title": {"en": "Three acts", "it": "I tre atti"}},
+      {"id": "the-ending", "title": {"en": "The ending", "it": "Il finale"}}
+     ]},
+    {"id": "directors-and-genres", "title": {"en": "Directors and genres", "it": "Registi e generi"}, "at": [112, 2170],
+     "light": {"lit": "#d383f8", "mid": "#5e10ac", "deep": "#22004b", "dark": "#100125", "glow": "#f4a1f6"},
+     "lessons": [
+      {"id": "what-a-director-does", "title": {"en": "What a director does", "it": "Cosa fa un regista"}},
+      {"id": "recognising-a-style", "title": {"en": "Recognising a style", "it": "Riconoscere uno stile"}},
+      {"id": "genres", "title": {"en": "Genres", "it": "I generi"}},
+      {"id": "special-effects", "title": {"en": "Special effects", "it": "Gli effetti speciali"}}
+     ]},
+    {"id": "the-business-of-film", "title": {"en": "The business of film", "it": "Il film come affare"}, "at": [688, 1190],
+     "light": {"lit": "#E8A6FF", "mid": "#5B28D9", "deep": "#240A78", "dark": "#0A0328", "glow": "#E8A6FF"},
+     "lessons": [
+      {"id": "where-the-money-goes", "title": {"en": "Where the money goes", "it": "Dove vanno i soldi"}},
+      {"id": "looking-like-a-hit", "title": {"en": "Looking like a hit", "it": "Far sembrare un successo"}},
+      {"id": "sequels-and-sagas", "title": {"en": "Sequels and sagas", "it": "Seguiti e saghe"}},
+      {"id": "lost-films", "title": {"en": "Lost films", "it": "I film perduti"}}
+     ]}
+   ]
+  },
+  "music": {
+   "whole": {
+    "tall": 7670, "from": 560, "foot": "#2c4359",
+    "tones": ["#602e73", "#56386e", "#553f8c", "#454a88", "#3c5577", "#3b536b", "#385167", "#2a4459"],
+    "pictures": ["paths/whole/music-1-cdeecb25.webp", "paths/whole/music-2-0856dcdb.webp", "paths/whole/music-3-7e1d06cc.webp", "paths/whole/music-4-5e6bdde6.webp", "paths/whole/music-5-a29d252c.webp", "paths/whole/music-6-725e0462.webp", "paths/whole/music-7-bbcd6dfa.webp", "paths/whole/music-8-d5768466.webp"],
+    "left": [364,375,317,285,279,279,285,301,329,367,411,460,506,549,583,606,612,606,594,577,555,527,496,461,423,385,345,305,265,228,192,161,131,107,85,68,55,45,39,37,36,36,39,45,54,68,85,107,131,159,192,227,264,304,342,384,422,460,494,526,553,575,592,603,609,609,603,592,575,552,524,494,457,421,381,341,301,263,224,191,158,129,104,83,66,53,43,37,34,34,34,37,43,52,66,83,103,129,157,188,223,260,300,340,380,419,456,491,523,550,573,590,601,607,607,601,589,572,549,522,490,456,418,377,338,297,259,222,187,154,126,102,80,63,50,41,35,32,32,32,35,40,50,63,80,101,125,154,187,220,259,297,337,377,415,453,488,520,548,570,588,599,605,605,598,585,566,542,511,480,444,409,373,338,305,276,249,225,207],
+    "right": [456,465,452,409,397,416,448,491,543,601,653,699,730,749,759,763,763,761,757,749,738,723,704,680,653,623,589,553,515,475,435,396,357,321,288,259,234,214,200,192,188,192,201,214,234,259,289,323,359,397,438,478,516,556,592,624,656,683,705,725,741,751,759,764,765,765,764,759,752,740,726,706,683,656,627,593,557,519,479,439,400,360,324,291,262,237,217,203,194,190,194,203,217,237,263,292,325,361,400,440,480,520,558,594,628,658,685,708,727,743,754,761,766,767,767,766,762,754,743,728,709,685,660,628,596,560,521,483,442,403,364,327,293,264,239,219,205,196,193,197,205,219,239,264,295,328,365,404,443,483,524,561,597,631,661,688,711,730,745,756,764,768,770,770,768,764,755,743,727,707,683,656,624,591,556,520,485,451,418]
+   },
+   "topics": [
+    {"id": "sound", "title": {"en": "Sound", "it": "Il suono"}, "at": [688, 7070],
+     "light": {"lit": "#76b2fc", "mid": "#054e59", "deep": "#002227", "dark": "#001216", "glow": "#cac8fe"},
+     "lessons": [
+      {"id": "air-that-shakes", "title": {"en": "Air that shakes", "it": "Aria che vibra"}},
+      {"id": "high-and-low", "title": {"en": "High and low", "it": "Acuto e grave"}},
+      {"id": "loud-and-soft", "title": {"en": "Loud and soft", "it": "Forte e piano"}},
+      {"id": "noise-or-music", "title": {"en": "Noise or music", "it": "Rumore o musica"}}
+     ]},
+    {"id": "rhythm", "title": {"en": "Rhythm", "it": "Il ritmo"}, "at": [112, 6090],
+     "light": {"lit": "#8aacfe", "mid": "#02536d", "deep": "#00212c", "dark": "#00121a", "glow": "#d3c5fe"},
+     "lessons": [
+      {"id": "the-beat", "title": {"en": "The beat", "it": "Il battito"}},
+      {"id": "counting-to-four", "title": {"en": "Counting to four", "it": "Contare fino a quattro"}},
+      {"id": "off-the-beat", "title": {"en": "Off the beat", "it": "Fuori dal battito"}},
+      {"id": "why-you-move", "title": {"en": "Why you move", "it": "Perché ti muovi"}}
+     ]},
+    {"id": "melody", "title": {"en": "Melody", "it": "La melodia"}, "at": [688, 5110],
+     "light": {"lit": "#9ea6fc", "mid": "#034971", "deep": "#002033", "dark": "#00111f", "glow": "#ddc0fe"},
+     "lessons": [
+      {"id": "up-and-down", "title": {"en": "Up and down", "it": "Salire e scendere"}},
+      {"id": "scales", "title": {"en": "Scales", "it": "Le scale"}},
+      {"id": "repeat-and-change", "title": {"en": "Repeat and change", "it": "Ripetere e cambiare"}},
+      {"id": "why-it-gets-stuck", "title": {"en": "Why it gets stuck", "it": "Perché ti resta in testa"}}
+     ]},
+    {"id": "harmony", "title": {"en": "Harmony", "it": "L’armonia"}, "at": [112, 4130],
+     "light": {"lit": "#af9ffc", "mid": "#06479a", "deep": "#001c3f", "dark": "#000e29", "glow": "#e8bbfd"},
+     "lessons": [
+      {"id": "notes-together", "title": {"en": "Notes together", "it": "Note insieme"}},
+      {"id": "major-and-minor", "title": {"en": "Major and minor", "it": "Maggiore e minore"}},
+      {"id": "tension-and-rest", "title": {"en": "Tension and rest", "it": "Tensione e riposo"}},
+      {"id": "four-chords-a-thousand-songs", "title": {"en": "Four chords, a thousand songs", "it": "Quattro accordi, mille canzoni"}}
+     ]},
+    {"id": "voices-and-instruments", "title": {"en": "Voices and instruments", "it": "Le voci e gli strumenti"}, "at": [688, 3150],
+     "light": {"lit": "#c295fc", "mid": "#2a27af", "deep": "#0b075c", "dark": "#05092d", "glow": "#f3b7f6"},
+     "lessons": [
+      {"id": "why-one-note-has-many-voices", "title": {"en": "Why one note has many voices", "it": "Perché una nota cambia voce"}},
+      {"id": "strings-winds-drums", "title": {"en": "Strings, winds, drums", "it": "Corde, fiati, tamburi"}},
+      {"id": "the-human-voice", "title": {"en": "The human voice", "it": "La voce umana"}},
+      {"id": "electric-sounds", "title": {"en": "Electric sounds", "it": "Suoni elettrici"}}
+     ]},
+    {"id": "how-a-song-is-built", "title": {"en": "How a song is built", "it": "Com’è fatta una canzone"}, "at": [112, 2170],
+     "light": {"lit": "#da87fb", "mid": "#4f22ae", "deep": "#1d0453", "dark": "#0e062c", "glow": "#fbb4ec"},
+     "lessons": [
+      {"id": "verse-and-chorus", "title": {"en": "Verse and chorus", "it": "Strofa e ritornello"}},
+      {"id": "the-build-up", "title": {"en": "The build-up", "it": "L’attesa"}},
+      {"id": "inside-the-studio", "title": {"en": "Inside the studio", "it": "Dentro lo studio"}},
+      {"id": "the-lyrics", "title": {"en": "The lyrics", "it": "Le parole"}}
+     ]},
+    {"id": "genres-and-eras", "title": {"en": "Genres and eras", "it": "Generi ed epoche"}, "at": [688, 1190],
+     "light": {"lit": "#F08BD8", "mid": "#7A1FB8", "deep": "#3A0B66", "dark": "#150428", "glow": "#FFB4E0"},
+     "lessons": [
+      {"id": "from-bach-to-beethoven", "title": {"en": "From Bach to Beethoven", "it": "Da Bach a Beethoven"}},
+      {"id": "blues-and-jazz", "title": {"en": "Blues and jazz", "it": "Blues e jazz"}},
+      {"id": "rock-and-pop", "title": {"en": "Rock and pop", "it": "Rock e pop"}},
+      {"id": "hip-hop-and-electronic", "title": {"en": "Hip hop and electronic", "it": "Hip hop ed elettronica"}}
+     ]}
+   ]
+  },
+  "art": {
+   "whole": {
+    "tall": 7670, "from": 560, "foot": "#3c676a",
+    "tones": ["#95475b", "#82476f", "#94509b", "#7f57ab", "#6065a7", "#4b708d", "#4c727b", "#3d676b"],
+    "pictures": ["paths/whole/art-1-876d2c54.webp", "paths/whole/art-2-4d90add2.webp", "paths/whole/art-3-492d3ca6.webp", "paths/whole/art-4-5ad99857.webp", "paths/whole/art-5-485387e3.webp", "paths/whole/art-6-2e398ccd.webp", "paths/whole/art-7-14dcffe3.webp", "paths/whole/art-8-a36fb654.webp"],
+    "left": [364,375,317,285,279,279,285,301,329,367,411,460,506,549,583,606,612,606,594,577,555,527,496,461,423,385,345,305,265,228,192,161,131,107,85,68,55,45,39,37,36,36,39,45,54,68,85,107,131,159,192,227,264,304,342,384,422,460,494,526,553,575,592,603,609,609,603,592,575,552,524,494,457,421,381,341,301,263,224,191,158,129,104,83,66,53,43,37,34,34,34,37,43,52,66,83,103,129,157,188,223,260,300,340,380,419,456,491,523,550,573,590,601,607,607,601,589,572,549,522,490,456,418,377,338,297,259,222,187,154,126,102,80,63,50,41,35,32,32,32,35,40,50,63,80,101,125,154,187,220,259,297,337,377,415,453,488,520,548,570,588,599,605,605,598,585,566,542,511,480,444,409,373,338,305,276,249,225,207],
+    "right": [456,465,452,409,397,416,448,491,543,601,653,699,730,749,759,763,763,761,757,749,738,723,704,680,653,623,589,553,515,475,435,396,357,321,288,259,234,214,200,192,188,192,201,214,234,259,289,323,359,397,438,478,516,556,592,624,656,683,705,725,741,751,759,764,765,765,764,759,752,740,726,706,683,656,627,593,557,519,479,439,400,360,324,291,262,237,217,203,194,190,194,203,217,237,263,292,325,361,400,440,480,520,558,594,628,658,685,708,727,743,754,761,766,767,767,766,762,754,743,728,709,685,660,628,596,560,521,483,442,403,364,327,293,264,239,219,205,196,193,197,205,219,239,264,295,328,365,404,443,483,524,561,597,631,661,688,711,730,745,756,764,768,770,770,768,764,755,743,727,707,683,656,624,591,556,520,485,451,418]
+   },
+   "topics": [
+    {"id": "learn-to-look", "title": {"en": "Learn to look", "it": "Imparare a guardare"}, "at": [688, 7070],
+     "light": {"lit": "#89bdff", "mid": "#0e6c73", "deep": "#013333", "dark": "#001b1a", "glow": "#dfb0f9"},
+     "lessons": [
+      {"id": "looking-slowly", "title": {"en": "Looking slowly", "it": "Guardare piano"}},
+      {"id": "what-you-see-what-you-know", "title": {"en": "What you see, what you know", "it": "Cosa vedi, cosa sai"}},
+      {"id": "symbols", "title": {"en": "Symbols", "it": "I simboli"}},
+      {"id": "who-wanted-it", "title": {"en": "Who wanted it", "it": "Chi l’ha voluto"}}
+     ]},
+    {"id": "line-and-composition", "title": {"en": "Line and composition", "it": "Linea e composizione"}, "at": [112, 6090],
+     "light": {"lit": "#a6b5fc", "mid": "#017094", "deep": "#00313e", "dark": "#001a21", "glow": "#eeabe9"},
+     "lessons": [
+      {"id": "line", "title": {"en": "Line", "it": "La linea"}},
+      {"id": "where-the-eye-goes", "title": {"en": "Where the eye goes", "it": "Dove va l’occhio"}},
+      {"id": "balance-and-imbalance", "title": {"en": "Balance and imbalance", "it": "Equilibrio e squilibrio"}},
+      {"id": "empty-space", "title": {"en": "Empty space", "it": "Il vuoto"}}
+     ]},
+    {"id": "light-and-colour", "title": {"en": "Light and colour", "it": "Luce e colore"}, "at": [688, 5110],
+     "light": {"lit": "#bfabfc", "mid": "#085eb0", "deep": "#012d4d", "dark": "#001829", "glow": "#f9a8d7"},
+     "lessons": [
+      {"id": "light-and-shadow", "title": {"en": "Light and shadow", "it": "Luce e ombra"}},
+      {"id": "where-colours-come-from", "title": {"en": "Where colours come from", "it": "Da dove vengono i colori"}},
+      {"id": "colours-side-by-side", "title": {"en": "Colours side by side", "it": "Colori vicini"}},
+      {"id": "colour-as-feeling", "title": {"en": "Colour as feeling", "it": "Il colore come emozione"}}
+     ]},
+    {"id": "space", "title": {"en": "Space", "it": "Lo spazio"}, "at": [112, 4130],
+     "light": {"lit": "#db9df7", "mid": "#563eea", "deep": "#161379", "dark": "#061237", "glow": "#fea9c3"},
+     "lessons": [
+      {"id": "before-perspective", "title": {"en": "Before perspective", "it": "Prima della prospettiva"}},
+      {"id": "the-vanishing-point", "title": {"en": "The vanishing point", "it": "Il punto di fuga"}},
+      {"id": "impossible-spaces", "title": {"en": "Impossible spaces", "it": "Spazi impossibili"}},
+      {"id": "breaking-space", "title": {"en": "Breaking space", "it": "Rompere lo spazio"}}
+     ]},
+    {"id": "materials", "title": {"en": "Materials", "it": "La materia"}, "at": [688, 3150],
+     "light": {"lit": "#f096dd", "mid": "#7b29bf", "deep": "#36076a", "dark": "#170c34", "glow": "#ffabb0"},
+     "lessons": [
+      {"id": "marble", "title": {"en": "Marble", "it": "Il marmo"}},
+      {"id": "bronze-and-hollow", "title": {"en": "Bronze and hollow", "it": "Il bronzo e il vuoto"}},
+      {"id": "photography", "title": {"en": "Photography", "it": "La fotografia"}},
+      {"id": "anything-can-be-art", "title": {"en": "Anything can be art", "it": "Qualsiasi cosa può essere arte"}}
+     ]},
+    {"id": "why-art-changed", "title": {"en": "Why art changed", "it": "Perché l’arte è cambiata"}, "at": [112, 2170],
+     "light": {"lit": "#ff92be", "mid": "#a21e9e", "deep": "#470252", "dark": "#22072c", "glow": "#ffae9f"},
+     "lessons": [
+      {"id": "painting-for-faith", "title": {"en": "Painting for faith", "it": "Dipingere per la fede"}},
+      {"id": "the-renaissance", "title": {"en": "The Renaissance", "it": "Il Rinascimento"}},
+      {"id": "the-impressionists", "title": {"en": "The Impressionists", "it": "Gli impressionisti"}},
+      {"id": "why-it-stopped-looking-like-things", "title": {"en": "Why it stopped looking like things", "it": "Perché non somiglia più a niente"}}
+     ]},
+    {"id": "what-its-worth", "title": {"en": "What it’s worth", "it": "Quanto vale"}, "at": [688, 1190],
+     "light": {"lit": "#FFB08A", "mid": "#D30F78", "deep": "#7A0650", "dark": "#2A0420", "glow": "#FFB08A"},
+     "lessons": [
+      {"id": "who-sets-the-price", "title": {"en": "Who sets the price", "it": "Chi fa il prezzo"}},
+      {"id": "the-museum", "title": {"en": "The museum", "it": "Il museo"}},
+      {"id": "art-and-power", "title": {"en": "Art and power", "it": "Arte e potere"}},
+      {"id": "fakes", "title": {"en": "Fakes", "it": "I falsi"}}
+     ]}
+   ]
+  },
+  "medicine": {
+   "whole": {
+    "tall": 7670, "from": 560, "foot": "#6b2a6b",
+    "tones": ["#894e49", "#754146", "#8e4254", "#893c5b", "#873a64", "#81386b", "#7d3571", "#6c286a"],
+    "pictures": ["paths/whole/medicine-1-fc0ead3d.webp", "paths/whole/medicine-2-91ae3693.webp", "paths/whole/medicine-3-b2975179.webp", "paths/whole/medicine-4-6a9cf76e.webp", "paths/whole/medicine-5-76611dae.webp", "paths/whole/medicine-6-1ddf2829.webp", "paths/whole/medicine-7-2e9f2af1.webp", "paths/whole/medicine-8-e971d317.webp"],
+    "left": [364,375,317,285,279,279,285,301,329,367,411,460,506,549,583,606,612,606,594,577,555,527,496,461,423,385,345,305,265,228,192,161,131,107,85,68,55,45,39,37,36,36,39,45,54,68,85,107,131,159,192,227,264,304,342,384,422,460,494,526,553,575,592,603,609,609,603,592,575,552,524,494,457,421,381,341,301,263,224,191,158,129,104,83,66,53,43,37,34,34,34,37,43,52,66,83,103,129,157,188,223,260,300,340,380,419,456,491,523,550,573,590,601,607,607,601,589,572,549,522,490,456,418,377,338,297,259,222,187,154,126,102,80,63,50,41,35,32,32,32,35,40,50,63,80,101,125,154,187,220,259,297,337,377,415,453,488,520,548,570,588,599,605,605,598,585,566,542,511,480,444,409,373,338,305,276,249,225,207],
+    "right": [456,465,452,409,397,416,448,491,543,601,653,699,730,749,759,763,763,761,757,749,738,723,704,680,653,623,589,553,515,475,435,396,357,321,288,259,234,214,200,192,188,192,201,214,234,259,289,323,359,397,438,478,516,556,592,624,656,683,705,725,741,751,759,764,765,765,764,759,752,740,726,706,683,656,627,593,557,519,479,439,400,360,324,291,262,237,217,203,194,190,194,203,217,237,263,292,325,361,400,440,480,520,558,594,628,658,685,708,727,743,754,761,766,767,767,766,762,754,743,728,709,685,660,628,596,560,521,483,442,403,364,327,293,264,239,219,205,196,193,197,205,219,239,264,295,328,365,404,443,483,524,561,597,631,661,688,711,730,745,756,764,768,770,770,768,764,755,743,727,707,683,656,624,591,556,520,485,451,418]
+   },
+   "topics": [
+    {"id": "what-an-illness-is", "title": {"en": "What an illness is", "it": "Che cos’è una malattia"}, "at": [688, 7070],
+     "light": {"lit": "#f58dc8", "mid": "#810784", "deep": "#35003c", "dark": "#140619", "glow": "#feb2c3"},
+     "lessons": [
+      {"id": "well-and-ill", "title": {"en": "Well and ill", "it": "Sano e malato"}},
+      {"id": "germs", "title": {"en": "Germs", "it": "I germi"}},
+      {"id": "genes", "title": {"en": "Genes", "it": "I geni"}},
+      {"id": "when-the-body-wears-out", "title": {"en": "When the body wears out", "it": "Quando il corpo si consuma"}}
+     ]},
+    {"id": "from-symptom-to-diagnosis", "title": {"en": "From symptom to diagnosis", "it": "Dal sintomo alla diagnosi"}, "at": [112, 6090],
+     "light": {"lit": "#fa8cbb", "mid": "#96077e", "deep": "#380033", "dark": "#160516", "glow": "#fdb4bd"},
+     "lessons": [
+      {"id": "listening-to-the-patient", "title": {"en": "Listening to the patient", "it": "Ascoltare il paziente"}},
+      {"id": "tests", "title": {"en": "Tests", "it": "Gli esami"}},
+      {"id": "a-test-can-be-wrong", "title": {"en": "A test can be wrong", "it": "Un test può sbagliare"}},
+      {"id": "talking-to-your-doctor", "title": {"en": "Talking to your doctor", "it": "Parlare col medico"}}
+     ]},
+    {"id": "prevention", "title": {"en": "Prevention", "it": "Prevenire"}, "at": [688, 5110],
+     "light": {"lit": "#fe8bad", "mid": "#8b0b61", "deep": "#3a012a", "dark": "#180513", "glow": "#fdb4b7"},
+     "lessons": [
+      {"id": "washing-hands", "title": {"en": "Washing hands", "it": "Lavarsi le mani"}},
+      {"id": "how-a-vaccine-works", "title": {"en": "How a vaccine works", "it": "Come funziona un vaccino"}},
+      {"id": "screening", "title": {"en": "Screening", "it": "I controlli"}},
+      {"id": "real-risk-felt-risk", "title": {"en": "Real risk, felt risk", "it": "Rischio vero e percepito"}}
+     ]},
+    {"id": "how-a-drug-works", "title": {"en": "How a drug works", "it": "Come agisce un farmaco"}, "at": [112, 4130],
+     "light": {"lit": "#fd8ea1", "mid": "#a00059", "deep": "#3c0022", "dark": "#1a0410", "glow": "#feb5b1"},
+     "lessons": [
+      {"id": "from-drug-to-body", "title": {"en": "From drug to body", "it": "Dal farmaco al corpo"}},
+      {"id": "the-dose", "title": {"en": "The dose", "it": "La dose"}},
+      {"id": "antibiotics", "title": {"en": "Antibiotics", "it": "Gli antibiotici"}},
+      {"id": "side-effects", "title": {"en": "Side effects", "it": "Effetti indesiderati"}}
+     ]},
+    {"id": "pain-and-surgery", "title": {"en": "Pain and surgery", "it": "Dolore e chirurgia"}, "at": [688, 3150],
+     "light": {"lit": "#ff8f94", "mid": "#910e40", "deep": "#3e001a", "dark": "#1b040d", "glow": "#feb6ab"},
+     "lessons": [
+      {"id": "what-pain-is", "title": {"en": "What pain is", "it": "Cos’è il dolore"}},
+      {"id": "anaesthesia", "title": {"en": "Anaesthesia", "it": "L’anestesia"}},
+      {"id": "surgery", "title": {"en": "Surgery", "it": "La chirurgia"}},
+      {"id": "transplants", "title": {"en": "Transplants", "it": "Trapianti"}}
+     ]},
+    {"id": "does-it-really-work", "title": {"en": "Does it really work?", "it": "Funziona davvero?"}, "at": [112, 2170],
+     "light": {"lit": "#ff9187", "mid": "#a31032", "deep": "#3f0112", "dark": "#1c0409", "glow": "#fdb7a5"},
+     "lessons": [
+      {"id": "placebo", "title": {"en": "Placebo", "it": "Il placebo"}},
+      {"id": "how-a-cure-is-tested", "title": {"en": "How a cure is tested", "it": "Come si prova una cura"}},
+      {"id": "getting-better-anyway", "title": {"en": "Getting better anyway", "it": "Guarire da soli"}},
+      {"id": "myths", "title": {"en": "Myths", "it": "I miti"}}
+     ]},
+    {"id": "everyones-health", "title": {"en": "Everyone’s health", "it": "La salute di tutti"}, "at": [688, 1190],
+     "light": {"lit": "#FFB79C", "mid": "#C4241E", "deep": "#5E0C10", "dark": "#1C0406", "glow": "#FFB79C"},
+     "lessons": [
+      {"id": "clean-water", "title": {"en": "Clean water", "it": "Acqua pulita"}},
+      {"id": "how-an-epidemic-is-stopped", "title": {"en": "How an epidemic is stopped", "it": "Come si ferma un’epidemia"}},
+      {"id": "who-pays-for-care", "title": {"en": "Who pays for care", "it": "Chi paga le cure"}},
+      {"id": "living-longer", "title": {"en": "Living longer", "it": "Vivere più a lungo"}}
+     ]}
+   ]
+  },
+  "food": {
+   "whole": {
+    "tall": 6690, "from": 560, "foot": "#6f1d63",
+    "tones": ["#8d4634", "#763039", "#8f3349", "#8d3255", "#8a315c", "#802d63", "#701e64"],
+    "pictures": ["paths/whole/food-1-9d2ccc62.webp", "paths/whole/food-2-379a7e7d.webp", "paths/whole/food-3-ec1c6fc4.webp", "paths/whole/food-4-67426531.webp", "paths/whole/food-5-b4d5f11e.webp", "paths/whole/food-6-b314d398.webp", "paths/whole/food-7-4fd60ed9.webp"],
+    "left": [361,369,311,278,272,272,276,292,320,357,401,449,498,541,575,598,604,598,586,569,546,519,486,450,414,373,333,293,255,218,183,150,122,98,77,60,46,37,31,29,28,28,31,37,46,59,76,97,121,149,182,215,252,292,332,372,411,449,483,516,544,566,584,595,601,601,595,583,565,542,515,483,446,410,369,329,289,251,214,179,148,119,94,73,56,44,34,28,26,25,26,28,34,43,57,73,93,118,145,178,211,248,288,328,368,407,445,480,512,540,563,580,592,598,598,592,580,562,538,511,479,442,406,365,325,285,247,210,175,144,115,91,71,53,41,31,25,23,22,23,26,32,42,55,74,95,120,149,182,216,250,286,322,355,385],
+    "right": [461,470,457,416,404,424,456,499,553,609,665,707,739,757,767,770,770,769,765,757,746,731,713,689,663,633,600,564,525,487,447,407,368,332,299,268,243,223,208,200,196,200,209,223,243,270,300,332,371,408,448,488,528,566,602,636,666,693,715,734,749,760,768,772,773,773,772,768,760,750,734,716,693,666,637,605,569,529,491,451,411,372,335,302,271,246,226,212,203,199,203,212,227,247,273,303,336,375,412,452,492,532,570,606,640,670,695,719,737,752,763,771,775,776,776,775,771,763,752,737,719,696,670,641,607,573,533,495,455,415,376,339,306,275,250,230,214,206,202,206,217,233,255,283,314,348,385,421,455,489,521,548,574,595,601]
+   },
+   "topics": [
+    {"id": "what-food-is-made-of", "title": {"en": "What food is made of", "it": "Cosa c’è nel cibo"}, "at": [112, 6090],
+     "light": {"lit": "#f078ac", "mid": "#7a0b8f", "deep": "#300045", "dark": "#12081f", "glow": "#fdbca1"},
+     "lessons": [
+      {"id": "sugars", "title": {"en": "Sugars", "it": "Gli zuccheri"}},
+      {"id": "fats", "title": {"en": "Fats", "it": "I grassi"}},
+      {"id": "proteins", "title": {"en": "Proteins", "it": "Le proteine"}},
+      {"id": "water-and-salt", "title": {"en": "Water and salt", "it": "Acqua e sale"}}
+     ]},
+    {"id": "how-taste-works", "title": {"en": "How taste works", "it": "Come nasce il gusto"}, "at": [688, 5110],
+     "light": {"lit": "#f5779b", "mid": "#780a72", "deep": "#35003a", "dark": "#16061c", "glow": "#febd98"},
+     "lessons": [
+      {"id": "tongue-and-nose", "title": {"en": "Tongue and nose", "it": "La lingua e il naso"}},
+      {"id": "the-five-tastes", "title": {"en": "The five tastes", "it": "I cinque gusti"}},
+      {"id": "hot-isnt-a-taste", "title": {"en": "Hot isn’t a taste", "it": "Il piccante non è un gusto"}},
+      {"id": "pairing", "title": {"en": "Pairing", "it": "Abbinare"}}
+     ]},
+    {"id": "what-heat-does", "title": {"en": "What heat does", "it": "Cosa fa il calore"}, "at": [112, 4130],
+     "light": {"lit": "#f87789", "mid": "#890e66", "deep": "#390030", "dark": "#190619", "glow": "#fdbe8f"},
+     "lessons": [
+      {"id": "the-crust", "title": {"en": "The crust", "it": "La crosta"}},
+      {"id": "the-egg", "title": {"en": "The egg", "it": "L’uovo"}},
+      {"id": "meat", "title": {"en": "Meat", "it": "La carne"}},
+      {"id": "boil-fry-roast", "title": {"en": "Boil, fry, roast", "it": "Bollire, friggere, arrostire"}}
+     ]},
+    {"id": "doughs-and-ferments", "title": {"en": "Doughs and ferments", "it": "Impasti e fermenti"}, "at": [688, 3150],
+     "light": {"lit": "#f97976", "mid": "#84064c", "deep": "#3b0126", "dark": "#1b0515", "glow": "#febf80"},
+     "lessons": [
+      {"id": "bread-that-rises", "title": {"en": "Bread that rises", "it": "Il pane che cresce"}},
+      {"id": "butter-eggs-sugar", "title": {"en": "Butter, eggs, sugar", "it": "Burro, uova, zucchero"}},
+      {"id": "yogurt-and-cheese", "title": {"en": "Yogurt and cheese", "it": "Yogurt e formaggio"}},
+      {"id": "wine-and-beer", "title": {"en": "Wine and beer", "it": "Vino e birra"}}
+     ]},
+    {"id": "eating-well", "title": {"en": "Eating well", "it": "Mangiare bene"}, "at": [112, 2170],
+     "light": {"lit": "#f97c63", "mid": "#8f133e", "deep": "#3d011c", "dark": "#1d0411", "glow": "#fec16e"},
+     "lessons": [
+      {"id": "reading-a-label", "title": {"en": "Reading a label", "it": "Leggere un’etichetta"}},
+      {"id": "diets", "title": {"en": "Diets", "it": "Le diete"}},
+      {"id": "superfoods", "title": {"en": "Superfoods", "it": "I superfood"}},
+      {"id": "how-much-is-enough", "title": {"en": "How much is enough", "it": "Quanto basta"}}
+     ]},
+    {"id": "from-field-to-plate", "title": {"en": "From field to plate", "it": "Dal campo al piatto"}, "at": [688, 1190],
+     "light": {"lit": "#FFA85C", "mid": "#A82230", "deep": "#5A0C1C", "dark": "#1E040C", "glow": "#FFC24A"},
+     "lessons": [
+      {"id": "food-that-travelled", "title": {"en": "Food that travelled", "it": "Il cibo che ha viaggiato"}},
+      {"id": "spices", "title": {"en": "Spices", "it": "Le spezie"}},
+      {"id": "what-weighs-on-the-planet", "title": {"en": "What weighs on the planet", "it": "Cosa pesa sul pianeta"}},
+      {"id": "waste", "title": {"en": "Waste", "it": "Lo spreco"}}
+     ]}
+   ]
+  },
+  "life": {
+   "whole": {
+    "tall": 7670, "from": 560, "foot": "#57538e",
+    "tones": ["#8f665b", "#7a5052", "#925866", "#8e5772", "#8a5980", "#7f5a88", "#6f5c8e", "#55508b"],
+    "pictures": ["paths/whole/life-1-fdaac76a.webp", "paths/whole/life-2-21e8d095.webp", "paths/whole/life-3-f1ca9b32.webp", "paths/whole/life-4-6479a49d.webp", "paths/whole/life-5-7251d2d5.webp", "paths/whole/life-6-23cfafa8.webp", "paths/whole/life-7-8d997611.webp", "paths/whole/life-8-5d067ce1.webp"],
+    "left": [364,373,316,283,277,277,282,298,325,365,408,456,505,547,581,603,609,603,592,574,552,524,494,457,421,381,341,301,263,224,189,158,129,104,83,66,52,43,37,34,34,34,36,42,52,65,82,103,128,157,188,223,260,300,340,380,418,456,491,523,550,573,589,601,607,607,601,589,572,549,522,490,456,418,377,337,297,259,222,187,154,126,102,80,63,50,40,34,32,31,32,34,40,50,62,79,100,125,153,186,220,256,296,337,376,415,453,488,520,548,570,587,599,605,604,598,587,569,546,519,487,452,414,374,334,293,255,218,183,152,124,98,78,60,47,38,32,29,29,29,32,38,47,60,77,98,123,150,183,218,255,293,333,373,411,449,484,516,545,567,584,596,602,602,595,582,562,538,509,476,441,405,369,335,301,272,245,222,204],
+    "right": [457,466,453,411,399,418,450,493,547,603,658,701,732,751,762,765,765,764,760,752,741,726,706,684,657,627,593,557,519,479,439,400,361,324,292,262,237,217,203,194,191,194,203,218,238,263,292,327,363,401,440,480,520,558,596,628,660,685,709,728,743,754,762,766,768,768,766,762,754,743,728,709,686,660,629,596,560,521,483,443,403,364,328,295,264,239,220,206,197,193,197,206,220,241,266,296,328,365,404,443,484,524,561,598,632,661,688,711,730,745,757,764,769,770,770,769,764,757,746,730,711,689,662,632,598,564,525,486,446,405,368,331,297,267,242,222,208,199,195,199,208,223,243,268,299,332,368,408,447,487,528,565,601,635,665,692,714,733,747,759,767,771,772,772,771,766,759,746,731,711,686,658,628,594,560,524,489,454,422]
+   },
+   "topics": [
+    {"id": "know-yourself", "title": {"en": "Know yourself", "it": "Conoscersi"}, "at": [688, 7070],
+     "light": {"lit": "#f4bbee", "mid": "#5e55c2", "deep": "#0d2065", "dark": "#061325", "glow": "#fed0cf"},
+     "lessons": [
+      {"id": "what-matters-to-you", "title": {"en": "What matters to you", "it": "Cosa conta per te"}},
+      {"id": "what-youre-good-at", "title": {"en": "What you’re good at", "it": "In cosa sei bravo"}},
+      {"id": "what-you-dont-see-in-yourself", "title": {"en": "What you don’t see in yourself", "it": "Cosa non vedi di te"}},
+      {"id": "who-you-want-to-be", "title": {"en": "Who you want to be", "it": "Chi vuoi diventare"}}
+     ]},
+    {"id": "time-and-attention", "title": {"en": "Time and attention", "it": "Tempo e attenzione"}, "at": [112, 6090],
+     "light": {"lit": "#fdb9e0", "mid": "#8654c0", "deep": "#251a5f", "dark": "#0d1125", "glow": "#fed1c9"},
+     "lessons": [
+      {"id": "where-your-day-goes", "title": {"en": "Where your day goes", "it": "Dove va la tua giornata"}},
+      {"id": "one-thing-at-a-time", "title": {"en": "One thing at a time", "it": "Una cosa alla volta"}},
+      {"id": "the-phone", "title": {"en": "The phone", "it": "Il telefono"}},
+      {"id": "saying-no", "title": {"en": "Saying no", "it": "Dire di no"}}
+     ]},
+    {"id": "habits", "title": {"en": "Habits", "it": "Abitudini"}, "at": [688, 5110],
+     "light": {"lit": "#febbd1", "mid": "#89479f", "deep": "#331654", "dark": "#130f24", "glow": "#ffd1c1"},
+     "lessons": [
+      {"id": "starting-small", "title": {"en": "Starting small", "it": "Cominciare piccolo"}},
+      {"id": "the-right-place", "title": {"en": "The right place", "it": "Il posto giusto"}},
+      {"id": "missing-a-day", "title": {"en": "Missing a day", "it": "Saltare un giorno"}},
+      {"id": "stopping", "title": {"en": "Stopping", "it": "Smettere"}}
+     ]},
+    {"id": "decide", "title": {"en": "Decide", "it": "Decidere"}, "at": [112, 4130],
+     "light": {"lit": "#ffbcc4", "mid": "#a64b90", "deep": "#3c1448", "dark": "#180d21", "glow": "#fed2ba"},
+     "lessons": [
+      {"id": "whats-the-real-question", "title": {"en": "What’s the real question", "it": "Qual è la vera domanda"}},
+      {"id": "choices-you-can-undo", "title": {"en": "Choices you can undo", "it": "Scelte che si possono rifare"}},
+      {"id": "thinking-of-the-worst", "title": {"en": "Thinking of the worst", "it": "Pensare al peggio"}},
+      {"id": "deciding-together", "title": {"en": "Deciding together", "it": "Decidere in due"}}
+     ]},
+    {"id": "talk-and-listen", "title": {"en": "Talk and listen", "it": "Parlare e ascoltare"}, "at": [688, 3150],
+     "light": {"lit": "#fdbfb8", "mid": "#9e436f", "deep": "#43133a", "dark": "#1c0c1d", "glow": "#ffd4b0"},
+     "lessons": [
+      {"id": "really-listening", "title": {"en": "Really listening", "it": "Ascoltare davvero"}},
+      {"id": "the-right-question", "title": {"en": "The right question", "it": "La domanda giusta"}},
+      {"id": "arguing-well", "title": {"en": "Arguing well", "it": "Litigare bene"}},
+      {"id": "saying-sorry", "title": {"en": "Saying sorry", "it": "Chiedere scusa"}}
+     ]},
+    {"id": "work-and-money", "title": {"en": "Work and money", "it": "Lavoro e soldi"}, "at": [112, 2170],
+     "light": {"lit": "#fec0ab", "mid": "#b04d5e", "deep": "#46132d", "dark": "#1f0b18", "glow": "#ffd5a2"},
+     "lessons": [
+      {"id": "choosing-a-job", "title": {"en": "Choosing a job", "it": "Scegliere un lavoro"}},
+      {"id": "learning-anything", "title": {"en": "Learning anything", "it": "Imparare qualsiasi cosa"}},
+      {"id": "spending-and-saving", "title": {"en": "Spending and saving", "it": "Spendere e mettere da parte"}},
+      {"id": "how-much-is-enough", "title": {"en": "How much is enough", "it": "Quanto è abbastanza"}}
+     ]},
+    {"id": "when-its-hard", "title": {"en": "When it’s hard", "it": "Quando è dura"}, "at": [688, 1190],
+     "light": {"lit": "#FFE0B4", "mid": "#D06A50", "deep": "#6E2830", "dark": "#210A12", "glow": "#FFD78A"},
+     "lessons": [
+      {"id": "when-it-goes-wrong", "title": {"en": "When it goes wrong", "it": "Quando va storto"}},
+      {"id": "asking-for-a-hand", "title": {"en": "Asking for a hand", "it": "Chiedere una mano"}},
+      {"id": "losing-someone", "title": {"en": "Losing someone", "it": "Perdere qualcuno"}},
+      {"id": "starting-again", "title": {"en": "Starting again", "it": "Ricominciare"}}
+     ]}
+   ]
+  },
+  "thinking": {
+   "whole": {
+    "tall": 7670, "from": 560, "foot": "#294c60",
+    "tones": ["#67605b", "#47434a", "#545161", "#545365", "#4e5468", "#41526b", "#39556a", "#24475d"],
+    "pictures": ["paths/whole/thinking-1-5d692af9.webp", "paths/whole/thinking-2-a1c15630.webp", "paths/whole/thinking-3-3c30afcb.webp", "paths/whole/thinking-4-36a5a1b9.webp", "paths/whole/thinking-5-cd6b8e1f.webp", "paths/whole/thinking-6-e1fa90e1.webp", "paths/whole/thinking-7-ea80211a.webp", "paths/whole/thinking-8-10a46963.webp"],
+    "left": [363,372,314,281,275,275,280,296,323,360,406,454,500,543,577,601,607,600,589,572,549,522,490,454,417,377,337,297,259,222,187,154,125,100,79,62,50,40,34,31,31,31,34,40,49,62,79,100,125,153,184,219,256,296,336,376,415,453,487,519,547,570,586,598,604,604,598,586,569,546,519,487,452,414,373,333,293,255,218,183,152,123,98,77,60,47,38,32,29,29,29,32,37,46,60,77,97,121,150,182,216,254,292,333,372,411,449,484,516,544,567,584,596,602,602,595,584,566,544,515,483,448,410,370,330,291,251,215,179,148,120,95,74,58,44,35,29,27,26,26,29,35,44,57,73,94,119,148,179,214,251,289,329,369,407,446,480,513,541,564,581,593,599,599,592,579,559,535,506,472,437,401,365,331,298,268,241,218,202],
+    "right": [458,467,454,412,401,421,453,497,549,607,660,705,735,755,765,768,768,766,762,754,744,728,709,687,660,629,597,561,521,483,443,404,364,328,295,264,240,220,206,197,193,197,206,221,241,266,296,329,365,404,444,484,524,562,598,632,662,689,711,730,746,757,764,769,770,770,769,765,757,746,731,712,689,662,633,600,564,525,487,446,407,368,331,297,268,242,222,208,199,196,200,208,223,243,268,299,332,369,408,447,488,528,565,601,635,665,692,714,733,749,759,767,771,773,773,771,767,760,748,734,715,693,666,636,602,566,529,490,450,409,371,335,300,271,245,225,211,202,198,202,211,226,246,271,303,336,372,412,451,491,532,569,605,637,667,694,717,736,751,762,770,774,775,775,774,769,761,750,733,713,690,662,632,598,564,528,491,458,426]
+   },
+   "topics": [
+    {"id": "facts-opinions-arguments", "title": {"en": "Facts, opinions, arguments", "it": "Fatti, opinioni, argomenti"}, "at": [688, 7070],
+     "light": {"lit": "#bfdbfe", "mid": "#075885", "deep": "#001f35", "dark": "#000f1f", "glow": "#e0eaff"},
+     "lessons": [
+      {"id": "a-fact-can-be-checked", "title": {"en": "A fact can be checked", "it": "Un fatto si può controllare"}},
+      {"id": "what-an-opinion-is", "title": {"en": "What an opinion is", "it": "Cos’è un’opinione"}},
+      {"id": "the-reasons-behind", "title": {"en": "The reasons behind", "it": "Le ragioni dietro"}},
+      {"id": "disagreeing-without-fighting", "title": {"en": "Disagreeing without fighting", "it": "Discutere senza litigare"}}
+     ]},
+    {"id": "tricks-of-the-mind", "title": {"en": "Tricks of the mind", "it": "Gli scherzi della mente"}, "at": [112, 6090],
+     "light": {"lit": "#c6d9fa", "mid": "#2c5e93", "deep": "#001c3a", "dark": "#000d23", "glow": "#e1e9fe"},
+     "lessons": [
+      {"id": "the-first-answer", "title": {"en": "The first answer", "it": "La prima risposta"}},
+      {"id": "seeing-what-you-believe", "title": {"en": "Seeing what you believe", "it": "Vedere quello che credi"}},
+      {"id": "what-you-dont-see", "title": {"en": "What you don’t see", "it": "Quello che non vedi"}},
+      {"id": "good-money-after-bad", "title": {"en": "Good money after bad", "it": "Buttare altri soldi"}}
+     ]},
+    {"id": "cause-or-coincidence", "title": {"en": "Cause or coincidence", "it": "Causa o coincidenza"}, "at": [688, 5110],
+     "light": {"lit": "#cbd6f4", "mid": "#355080", "deep": "#091a39", "dark": "#030b20", "glow": "#e2e7fe"},
+     "lessons": [
+      {"id": "two-things-together", "title": {"en": "Two things together", "it": "Due cose insieme"}},
+      {"id": "a-third-thing", "title": {"en": "A third thing", "it": "Una terza cosa"}},
+      {"id": "it-would-have-passed-anyway", "title": {"en": "It would have passed anyway", "it": "Sarebbe passato comunque"}},
+      {"id": "running-the-test", "title": {"en": "Running the test", "it": "Fare la prova"}}
+     ]},
+    {"id": "chance-and-numbers", "title": {"en": "Chance and numbers", "it": "Il caso e i numeri"}, "at": [112, 4130],
+     "light": {"lit": "#cfd4ef", "mid": "#4b5883", "deep": "#111834", "dark": "#060a1c", "glow": "#e3e5fe"},
+     "lessons": [
+      {"id": "how-often-it-happens", "title": {"en": "How often it happens", "it": "Quanto spesso succede"}},
+      {"id": "averages-hide", "title": {"en": "Averages hide", "it": "La media nasconde"}},
+      {"id": "after-a-record", "title": {"en": "After a record", "it": "Dopo un record"}},
+      {"id": "tests-and-rare-cases", "title": {"en": "Tests and rare cases", "it": "I test e i casi rari"}}
+     ]},
+    {"id": "read-the-evidence", "title": {"en": "Read the evidence", "it": "Leggere le prove"}, "at": [688, 3150],
+     "light": {"lit": "#d2d3e9", "mid": "#494b6f", "deep": "#16172e", "dark": "#090918", "glow": "#e5e4fe"},
+     "lessons": [
+      {"id": "a-story-isnt-proof", "title": {"en": "A story isn’t proof", "it": "Una storia non è una prova"}},
+      {"id": "who-was-missing", "title": {"en": "Who was missing", "it": "Chi mancava"}},
+      {"id": "many-studies-together", "title": {"en": "Many studies together", "it": "Più studi insieme"}},
+      {"id": "how-sure-to-be", "title": {"en": "How sure to be", "it": "Quanto essere sicuri"}}
+     ]},
+    {"id": "who-to-trust", "title": {"en": "Who to trust", "it": "Di chi fidarsi"}, "at": [112, 2170],
+     "light": {"lit": "#d4d1e5", "mid": "#585470", "deep": "#191627", "dark": "#0a0914", "glow": "#e7e2fe"},
+     "lessons": [
+      {"id": "who-is-an-expert", "title": {"en": "Who is an expert", "it": "Chi è un esperto"}},
+      {"id": "who-gains", "title": {"en": "Who gains", "it": "Chi ci guadagna"}},
+      {"id": "reading-the-news", "title": {"en": "Reading the news", "it": "Leggere una notizia"}},
+      {"id": "fake-photos-and-videos", "title": {"en": "Fake photos and videos", "it": "Foto e video falsi"}}
+     ]},
+    {"id": "change-your-mind", "title": {"en": "Change your mind", "it": "Cambiare idea"}, "at": [688, 1190],
+     "light": {"lit": "#FFF4DA", "mid": "#7A706A", "deep": "#2B262E", "dark": "#0A090D", "glow": "#FFE2A8"},
+     "lessons": [
+      {"id": "what-would-change-your-mind", "title": {"en": "What would change your mind", "it": "Cosa ti farebbe cambiare idea"}},
+      {"id": "the-other-side-at-its-best", "title": {"en": "The other side at its best", "it": "L’idea opposta, al meglio"}},
+      {"id": "saying-i-dont-know", "title": {"en": "Saying “I don’t know”", "it": "Dire «non lo so»"}},
+      {"id": "staying-curious", "title": {"en": "Staying curious", "it": "Restare curiosi"}}
+     ]}
+   ]
+  }
+ }
+}

@@ -2584,5 +2584,10 @@
   "startOpenTwentyLine": "Tu scegli quelle che ami.",
   "startGoalSteady": "Costante",
   "startReadyEvery": "Ogni giorno",
-  "startReadyDaily": "5 carte, 2 minuti"
+  "startReadyDaily": "5 carte, 2 minuti",
+  "pathWhole": "Tutto il sentiero",
+  "pathWhereYouAre": "Torna a dove sei",
+  "pathNextTopic": "Prossimo argomento",
+  "pathTopicOf": "Argomento {n} di {total}",
+  "lessonDraft": "Questa lezione è ancora da scrivere."
 }

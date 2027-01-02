@@ -2584,5 +2584,10 @@
   "startOpenTwentyLine": "You pick the ones you love.",
   "startGoalSteady": "Steady",
   "startReadyEvery": "Every day",
-  "startReadyDaily": "5 cards, 2 minutes"
+  "startReadyDaily": "5 cards, 2 minutes",
+  "pathWhole": "Yolun tamamı",
+  "pathWhereYouAre": "Bulunduğun yere dön",
+  "pathNextTopic": "Sonraki konu",
+  "pathTopicOf": "Konu {n}/{total}",
+  "lessonDraft": "Bu ders hâlâ yazılıyor."
 }

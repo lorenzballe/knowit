@@ -2584,5 +2584,10 @@
   "startOpenTwentyLine": "You pick the ones you love.",
   "startGoalSteady": "Steady",
   "startReadyEvery": "Every day",
-  "startReadyDaily": "5 cards, 2 minutes"
+  "startReadyDaily": "5 cards, 2 minutes",
+  "pathWhole": "Der ganze Weg",
+  "pathWhereYouAre": "Zurück zu deiner Stelle",
+  "pathNextTopic": "Nächstes Thema",
+  "pathTopicOf": "Thema {n} von {total}",
+  "lessonDraft": "Diese Lektion wird noch geschrieben."
 }

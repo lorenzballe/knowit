@@ -15,6 +15,7 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../paths/whole.dart' show PathTopic;
 import '../screens/mix_screen.dart' show MixSubject, kMixSubjects;
 import 'course_catalog.dart';
 import 'course_progress.dart';
@@ -175,8 +176,28 @@ class Lesson {
   bool get check =>
       paragraphs.length < 2 && stops.whereType<LessonAsk>().length > 1;
 
+  /// Whether it has its words: a topic of a path names its lessons before
+  /// they are written (lib/paths/whole.dart).
+  bool get isWritten => paragraphs.isNotEmpty;
+
   /// Everything the voice reads.
   String get script => [title, ...paragraphs].join('\n\n');
+
+  /// The same words under another [id] and [title].
+  Lesson named(String id, String title, {String? art}) => Lesson(
+    id: id,
+    title: title,
+    kind: kind,
+    minutes: minutes,
+    paragraphs: paragraphs,
+    sources: sources,
+    heads: heads,
+    ask: ask,
+    stops: stops,
+    rule: rule,
+    art: art ?? this.art,
+    hook: hook,
+  );
 }
 
 /// One part of a course: a handful of lessons under a name.
@@ -203,7 +224,12 @@ class Course {
     this.cover,
     this.flat = false,
     this.colour,
+    this.topic,
   });
+
+  /// The topic of a path it is the lessons of; null, a course of its own, on
+  /// the courses' shelves.
+  final PathTopic? topic;
 
   final String id;
   final MixSubject subject;

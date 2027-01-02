@@ -39,6 +39,7 @@ import '../remote/remote_screens.dart' show remoteText;
 import '../state/app_state.dart';
 import 'acts.dart';
 import 'story.dart' show storyPictures;
+import 'whole.dart';
 
 /// How many steps of a path, from its first, the free plan reads whole
 /// (`path.freeSteps`). The others open on their first cards
@@ -180,6 +181,22 @@ class ActStep extends PathStep {
   int get minutes => act.minutes;
 }
 
+/// A lesson of a topic, read on a page of its own.
+class ReadStep extends PathStep {
+  ReadStep(this.topic, this.at)
+    : super('lesson:${topic.key}/${topic.lessons[at].id}');
+
+  final PathTopic topic;
+
+  /// Its place among the topic's, from 0.
+  final int at;
+
+  bool get isWritten => topic.written(at) != null;
+
+  @override
+  int get minutes => topic.minutesOf(at);
+}
+
 /// The questions a chapter ends on: its own, written for it, or asked from
 /// [cards].
 class CheckStep extends PathStep {
@@ -218,9 +235,14 @@ class PathChapter {
     this.beside = const [],
     this.shade,
     this.sign,
+    this.topic,
   });
 
   final String id;
+
+  /// What it is on a path of topics: its lessons, and its place on the
+  /// landscape; null on a chapter of `remote/paths.json`.
+  final PathTopic? topic;
 
   /// Its words, by language; null on [kDeeper], which has the app's own.
   final Object? title;
@@ -253,7 +275,11 @@ class LearnPath {
     this.sign,
     required this.chapters,
     this.deeper,
+    this.whole,
   });
+
+  /// The long landscape its topics stand on; null on a path of chapters.
+  final PathWhole? whole;
 
   /// "economics", or "skill.money".
   final String id;
@@ -300,6 +326,9 @@ class LearnPath {
     LessonsStep() => true,
     CardsStep() => _among<CardsStep>(step, kPathFreeSteps.value),
     ActStep() => _among<ActStep>(step, kPathFreeActs.value),
+    // What is not written is not sold.
+    ReadStep() =>
+      !step.isWritten || _among<ReadStep>(step, kPathFreeLessons.value),
     CheckStep() => false,
   };
 
@@ -403,6 +432,7 @@ List<Pill>? _madeOf;
 Object? _madeFrom;
 int? _madeAt;
 int? _madeAsking;
+bool? _madeTopics;
 
 LearnPath? _paths(String group, String name) {
   final List<Pill> bank = PillBank.live;
@@ -411,6 +441,7 @@ LearnPath? _paths(String group, String name) {
   if (!identical(bank, _madeOf) ||
       !identical(config, _madeFrom) ||
       courses != _madeAt ||
+      pathTopicsOn != _madeTopics ||
       kPathQuestions.value != _madeAsking) {
     _made.clear();
     _partsMade.clear();
@@ -419,8 +450,12 @@ LearnPath? _paths(String group, String name) {
     _madeFrom = config;
     _madeAt = courses;
     _madeAsking = kPathQuestions.value;
+    _madeTopics = pathTopicsOn;
   }
   return _made.putIfAbsent('$group/$name', () {
+    if (group == 'subjects' && pathTopicsOn) {
+      if (_topics(config, name) case final LearnPath path) return path;
+    }
     for (final RemoteConfig c in {config, Remote.embedded}) {
       final Object? all = c.part('paths')[group];
       final LearnPath? path = all is Map
@@ -435,6 +470,43 @@ LearnPath? _paths(String group, String name) {
     }
     return null;
   });
+}
+
+/// The path of the subject [name] as its topics, a chapter each, its lessons
+/// the steps and its questions after them where it has some; null where the
+/// document has no topics for it. What it promises and its picture on Explore
+/// are those of `remote/paths.json`.
+LearnPath? _topics(RemoteConfig config, String name) {
+  for (final RemoteConfig c in {config, Remote.embedded}) {
+    final ({List<PathTopic> topics, PathWhole whole})? found = wholeIn(c, name);
+    if (found == null) continue;
+    final Object? all = c.part('paths')['subjects'];
+    final Object? said = all is Map ? all[name] : null;
+    final _Picture? picture =
+        _pictureOf(said) ?? _pictureIn(Remote.embedded, 'subjects', name);
+    return LearnPath(
+      id: name,
+      name: name,
+      line: said is Map ? said['line'] : null,
+      art: picture?.art,
+      tone: picture?.tone,
+      sign: said is Map ? signRef(said['sign']) : null,
+      whole: found.whole,
+      chapters: [
+        for (final PathTopic t in found.topics)
+          PathChapter(
+            id: t.id,
+            title: t.title,
+            topic: t,
+            steps: [
+              for (int i = 0; i < t.lessons.length; i++) ReadStep(t, i),
+              ?_check('$name/${t.id}', const []),
+            ],
+          ),
+      ],
+    );
+  }
+  return null;
 }
 
 /// A path's picture and its colours.
@@ -745,6 +817,7 @@ class PathReader {
     // Nothing is kept halfway through one.
     ActStep(:final act) =>
       app.pathMarks.containsKey('done:${step.id}') ? act.count : 0,
+    ReadStep(:final topic, :final at) => topic.isDone(at) ? 1 : 0,
     CheckStep() => score(step)?.right ?? 0,
   };
 
@@ -752,6 +825,7 @@ class PathReader {
     CardsStep(:final cards) => cards.length,
     LessonsStep(:final course) => course.lessons.length,
     ActStep(:final act) => act.count,
+    ReadStep() => 1,
     CheckStep(:final int many) => math.min(many, kPathQuestions.value),
   };
 
@@ -841,6 +915,8 @@ class PathReader {
   /// the ones before it are done. What the reader has done stays open, and
   /// so does what they had begun.
   bool isWaiting(LearnPath path, PathStep step) {
+    // A topic's lessons are the plan's to open, each on its own.
+    if (step is ReadStep || path.whole != null) return false;
     if (!inOrder || isDone(step) || _begun(step)) return false;
     int before = 0;
     for (final PathChapter c in path.everyChapter) {
@@ -871,7 +947,7 @@ class PathReader {
             },
           ),
     LessonsStep() => read(step) > 0,
-    ActStep() || CheckStep() => false,
+    ActStep() || ReadStep() || CheckStep() => false,
   };
 
   /// What to do next: the step begun last and left halfway, or the first

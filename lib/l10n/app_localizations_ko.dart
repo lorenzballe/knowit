@@ -10635,4 +10635,21 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get startReadyDaily => '5 cards, 2 minutes';
+
+  @override
+  String get pathWhole => '길 전체 보기';
+
+  @override
+  String get pathWhereYouAre => '지금 있는 곳으로 돌아가기';
+
+  @override
+  String get pathNextTopic => '다음 주제';
+
+  @override
+  String pathTopicOf(int n, int total) {
+    return '주제 $n/$total';
+  }
+
+  @override
+  String get lessonDraft => '이 레슨은 아직 쓰는 중이에요.';
 }

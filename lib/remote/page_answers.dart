@@ -334,6 +334,7 @@ List<Map<String, Object?>> _paths(
                         CardsStep() => 'cards',
                         LessonsStep() => 'course',
                         ActStep(:final act) => act.kind,
+                        ReadStep() => 'lesson',
                         CheckStep() => 'questions',
                       },
                       'done': reader.isDone(s),
