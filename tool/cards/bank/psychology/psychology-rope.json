@@ -1,0 +1,41 @@
+{
+  "id": "psychology-rope",
+  "topic": "psychology",
+  "genre": "psychology.other_people",
+  "strand": "psychology.other_people.group_thinking",
+  "kind": "page",
+  "difficulty": "medium",
+  "principle": "none",
+  "question": "Alone, a man pulls a rope with a force of 85 kilos. How hard does each one pull in a team of fourteen?",
+  "answer": "Less: about 61 kilos each, against 85 alone. Max Ringelmann, a French engineer, measured it in the 1880s. Part of the loss is timing, since people never pull at quite the same instant. Later experiments found another part: in a group, people simply try a little less.",
+  "move": "Effort hides in a crowd. Give each person a piece that is theirs.",
+  "simply": "Ten children are asked to tidy a room together. Each one thinks the others will do it, and the toys stay on the floor. Give each child one shelf with their name on it, and the room is tidy soon.",
+  "why": "A task given to everybody is often done by nobody. In a shared kitchen or a project, the cure is rarely a speech about teamwork. Write one name beside each job, so that what is done and what is not can be seen.",
+  "keywords": [
+    "social loafing",
+    "max ringelmann",
+    "teamwork",
+    "rope pulling"
+  ],
+  "era": "nineteenth",
+  "region": "europe",
+  "hook": "number",
+  "mood": "practical",
+  "numeracy": 2,
+  "abstraction": "concrete",
+  "shelf_life": "evergreen",
+  "mature": false,
+  "language": "en",
+  "figure": "none",
+  "web": {
+    "kit": 2,
+    "touch": "drags",
+    "graded": false,
+    "label": "One man pulling a rope, with a big number over him. Drag to add people."
+  },
+  "source": "Kravitz & Martin, J. Pers. Soc. Psychol., 1986",
+  "source_kind": "paper",
+  "reference": "Kravitz & Martin, Ringelmann rediscovered: The original article, Journal of Personality and Social Psychology, 1986, doi:10.1037/0022-3514.50.5.936",
+  "written": "2026-12-29",
+  "pick": 2
+}

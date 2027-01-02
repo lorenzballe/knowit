@@ -1,0 +1,24 @@
+{
+ "genre": "technology.old_machines",
+ "strand": "technology.old_machines.why_some_tech_wins",
+ "difficulty": "easy",
+ "answer": "It drops a few inches and stops. The pull of the rope kept a cart spring bent. With the rope gone, the spring flattened out and caught in the notches of the side rails. Lifts already existed; what Elisha Otis showed was one that could fail without killing anybody.",
+ "move": "People trust a thing once they have seen it fail safely.",
+ "simply": "A friend has built a tree house and says it is strong. You are not sure. Then your friend cuts one of the ropes, and the floor does not fall. Now you climb up.",
+ "why": "Saying that something is safe convinces few people. Showing what happens when it breaks convinces many. Before you trust a backup, a contract or an alarm, ask to see it on the day things go wrong, not on a good day.",
+ "keywords": [
+  "elisha otis",
+  "lift",
+  "safety brake",
+  "skyscrapers"
+ ],
+ "era": "nineteenth",
+ "region": "americas",
+ "hook": "story",
+ "mood": "wonder",
+ "numeracy": 1,
+ "source": "A. Bernard, Lifted, 2014",
+ "source_kind": "book",
+ "reference": "Andreas Bernard, Lifted: A Cultural History of the Elevator, NYU Press, 2014, excerpt at https://www.salon.com/2014/02/23/the_most_important_invention_in_the_history_of_the_modern_city/",
+ "quote": "But instead of plunging fifty feet to the ground, the elevator stopped short after only a few inches of travel."
+}

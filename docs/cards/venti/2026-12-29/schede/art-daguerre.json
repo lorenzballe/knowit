@@ -1,0 +1,24 @@
+{
+ "genre": "art.photography",
+ "strand": "art.photography.first_photos",
+ "difficulty": "easy",
+ "answer": "He was the one who stood still. Daguerre's plate needed several minutes of light, so the carriages and walkers on the Boulevard du Temple moved on before they could leave a mark. One man had stopped to have his boots cleaned, and he stayed long enough to be recorded.",
+ "move": "A picture shows what stayed, not what was there.",
+ "simply": "Imagine painting a street very slowly. By the time you reach the running dog, it has gone. The man sitting on the bench is still there, so he is the only one who gets into your picture.",
+ "why": "Any record keeps what holds still for it. A survey catches people with time to answer, an archive keeps what somebody filed. When a street looks empty, ask how long the camera was open before deciding that nobody was there.",
+ "keywords": [
+  "daguerreotype",
+  "boulevard du temple",
+  "long exposure",
+  "paris"
+ ],
+ "era": "nineteenth",
+ "region": "europe",
+ "hook": "puzzle",
+ "mood": "wonder",
+ "numeracy": 0,
+ "source": "City of Paris, 2026",
+ "source_kind": "institution",
+ "reference": "https://www.paris.fr/pages/un-detail-imprevu-fait-revivre-un-cliche-historique-36437",
+ "quote": "Mais le temps de pose, long de plusieurs minutes, ne permet pas de capter l’agitation de la rue."
+}

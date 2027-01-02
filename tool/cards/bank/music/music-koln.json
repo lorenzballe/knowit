@@ -1,0 +1,42 @@
+{
+  "id": "music-koln",
+  "topic": "music",
+  "genre": "music.genres",
+  "strand": "music.genres.jazz",
+  "kind": "page",
+  "difficulty": "easy",
+  "principle": "none",
+  "question": "Köln, 1975. The piano on stage is the wrong one: weak low notes, thin high ones. What does Keith Jarrett do?",
+  "answer": "He plays the middle. The small grand had a dull, weak bass and a shrill top, so Keith Jarrett kept away from both ends and built the night on simple harmonies and repeated rhythms, all improvised. The recording, The Köln Concert, went on to sell millions of copies.",
+  "move": "A limit can do half the work.",
+  "simply": "You want to draw, but only three of your crayons work. So you stop hunting for the others and do all you can with those three. The picture comes out different from any you have made before.",
+  "why": "A blank page with every option open can freeze you. Take some options away and you start. If a piece of work is stuck, try a smaller budget, one colour or half the time, and see what you make with what is left.",
+  "keywords": [
+    "keith jarrett",
+    "köln concert",
+    "improvisation",
+    "constraints"
+  ],
+  "era": "twentieth",
+  "region": "europe",
+  "hook": "story",
+  "mood": "wonder",
+  "numeracy": 1,
+  "abstraction": "concrete",
+  "shelf_life": "evergreen",
+  "mature": false,
+  "language": "en",
+  "figure": "none",
+  "web": {
+    "kit": 2,
+    "touch": "drags",
+    "graded": false,
+    "label": "A pianist bent over a grand piano, and the keys to play. Slide along the keys. Find the ones that work."
+  },
+  "source": "Jack Kenny, All About Jazz",
+  "source_kind": "news_archive",
+  "reference": "Jack Kenny, The Köln Concert, All About Jazz, https://www.allaboutjazz.com/the-koln-concert-keith-jarrett-ecm-records",
+  "quote": "Because the bass was weak and the high end was harsh, Jarrett largely avoided the extremes of the keyboard.",
+  "written": "2026-12-29",
+  "pick": 2
+}

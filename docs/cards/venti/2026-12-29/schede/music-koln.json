@@ -1,0 +1,24 @@
+{
+ "genre": "music.genres",
+ "strand": "music.genres.jazz",
+ "difficulty": "easy",
+ "answer": "He plays the middle. The small grand had a dull, weak bass and a shrill top, so Keith Jarrett kept away from both ends and built the night on simple harmonies and repeated rhythms, all improvised. The recording, The Köln Concert, went on to sell millions of copies.",
+ "move": "A limit can do half the work.",
+ "simply": "You want to draw, but only three of your crayons work. So you stop hunting for the others and do all you can with those three. The picture comes out different from any you have made before.",
+ "why": "A blank page with every option open can freeze you. Take some options away and you start. If a piece of work is stuck, try a smaller budget, one colour or half the time, and see what you make with what is left.",
+ "keywords": [
+  "keith jarrett",
+  "köln concert",
+  "improvisation",
+  "constraints"
+ ],
+ "era": "twentieth",
+ "region": "europe",
+ "hook": "story",
+ "mood": "wonder",
+ "numeracy": 1,
+ "source": "Jack Kenny, All About Jazz",
+ "source_kind": "news_archive",
+ "reference": "Jack Kenny, The Köln Concert, All About Jazz, https://www.allaboutjazz.com/the-koln-concert-keith-jarrett-ecm-records",
+ "quote": "Because the bass was weak and the high end was harsh, Jarrett largely avoided the extremes of the keyboard."
+}

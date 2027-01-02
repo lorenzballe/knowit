@@ -7,7 +7,7 @@
 //@ hintclass: on-dark
 //@ sum: While he was up there, for 311 days, the Soviet Union ended. He landed in Kazakhstan, by then a country of its own.
 //@ keep: A country is an agreement. It can end while you are away.
-//@ src: UPI, 25 March 1992
+//@ src: Spacefacts, Soyuz TM-12 and TM-13
 //@ aria: A space station over a huge black Earth with the letters USSR standing on it
 const T = [['U', -23.5], ['S', -8], ['S', 7], ['R', 22]];
 Due({

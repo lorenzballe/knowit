@@ -6,7 +6,7 @@
 //@ hint: Drag the train.
 //@ sum: Three days after the first, as he told it, he was describing it to his boss when a second flash filled the room. He lived to 93.
 //@ keep: Chance keeps no count.
-//@ src: ABC News Australia, 2009
+//@ src: The Independent, 2009
 //@ aria: A steam train in front of a pale disc of light, leaving a town
 const R = 2.1;
 Due({

@@ -1,0 +1,42 @@
+{
+  "id": "maths-hilbert",
+  "topic": "maths",
+  "genre": "maths.puzzles",
+  "strand": "maths.puzzles.paradoxes",
+  "kind": "page",
+  "difficulty": "medium",
+  "principle": "none",
+  "question": "A hotel has endless rooms, and every one is taken. A guest walks in. Is there a room for him?",
+  "answer": "Always. Ask every guest to move to the next room: 1 to 2, 2 to 3, and so on without end. Nobody is left in the corridor, because there is no last room, and room 1 is now empty. David Hilbert told the story in his lectures in the 1920s.",
+  "move": "Endless plus one is still endless.",
+  "simply": "Picture children on a row of chairs that never ends. A new child arrives. Everybody shuffles one chair along. In a short row the last child would fall off, but here there is no last child, so the first chair is free.",
+  "why": "Rules learned on small things can fail on endless ones. With real rooms, full means no space. With infinitely many, full and able to take one more are both true. Check that a rule still holds before you carry it somewhere new.",
+  "keywords": [
+    "infinity",
+    "david hilbert",
+    "infinite hotel",
+    "paradox"
+  ],
+  "era": "twentieth",
+  "region": "europe",
+  "hook": "paradox",
+  "mood": "playful",
+  "numeracy": 1,
+  "abstraction": "mixed",
+  "shelf_life": "evergreen",
+  "mature": false,
+  "language": "en",
+  "figure": "none",
+  "web": {
+    "kit": 2,
+    "touch": "drags",
+    "graded": false,
+    "label": "A row of lit doors with a guest in each, getting smaller towards the horizon without ever ending. Push the first guest."
+  },
+  "source": "Helge Kragh, Hilbert’s Infinite Hotel, 2014",
+  "source_kind": "paper",
+  "reference": "Kragh, The True (?) Story of Hilbert’s Infinite Hotel, 2014, https://arxiv.org/abs/1403.0059",
+  "quote": "All that the manager has to do in order to accommodate a new guest is to make sure that each of the old guests moves to a new room with the number one unit larger.",
+  "written": "2026-12-29",
+  "pick": 2
+}
