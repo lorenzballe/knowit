@@ -11346,4 +11346,106 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get lessonDraft => _words.text('lessonDraft') ?? _base.lessonDraft;
+
+  @override
+  String startTopics(int n, String subject) => elided(
+    _words.format('startTopics', localeName, {'n': n, 'subject': subject}) ??
+        _base.startTopics(n, subject),
+  );
+
+  @override
+  String get startLevelZeroDoes =>
+      _words.text('startLevelZeroDoes') ?? _base.startLevelZeroDoes;
+
+  @override
+  String get startLevelSomeDoes =>
+      _words.text('startLevelSomeDoes') ?? _base.startLevelSomeDoes;
+
+  @override
+  String get startLevelLotsDoes =>
+      _words.text('startLevelLotsDoes') ?? _base.startLevelLotsDoes;
+
+  @override
+  String get startMinutesTitle =>
+      _words.text('startMinutesTitle') ?? _base.startMinutesTitle;
+
+  @override
+  String get startMinutesCards =>
+      _words.text('startMinutesCards') ?? _base.startMinutesCards;
+
+  @override
+  String get startMinutesCardsLine =>
+      _words.text('startMinutesCardsLine') ?? _base.startMinutesCardsLine;
+
+  @override
+  String get startMinutesBook =>
+      _words.text('startMinutesBook') ?? _base.startMinutesBook;
+
+  @override
+  String get startMinutesBookLine =>
+      _words.text('startMinutesBookLine') ?? _base.startMinutesBookLine;
+
+  @override
+  String get startMinutesCourse =>
+      _words.text('startMinutesCourse') ?? _base.startMinutesCourse;
+
+  @override
+  String get startMinutesCourseLine =>
+      _words.text('startMinutesCourseLine') ?? _base.startMinutesCourseLine;
+
+  @override
+  String startGoalEchoHours(int n, int h) => elided(
+    _words.format('startGoalEchoHours', localeName, {'n': n, 'h': h}) ??
+        _base.startGoalEchoHours(n, h),
+  );
+
+  @override
+  String startPromisedMinutes(int n, int m) => elided(
+    _words.format('startPromisedMinutes', localeName, {'n': n, 'm': m}) ??
+        _base.startPromisedMinutes(n, m),
+  );
+
+  @override
+  String startSkillCard(String key) => elided(
+    _words.format('startSkillCard', localeName, {'key': key}) ??
+        _base.startSkillCard(key),
+  );
+
+  @override
+  String get startProofTitle =>
+      _words.text('startProofTitle') ?? _base.startProofTitle;
+
+  @override
+  String get startProofLine =>
+      _words.text('startProofLine') ?? _base.startProofLine;
+
+  @override
+  String get startProofRead =>
+      _words.text('startProofRead') ?? _base.startProofRead;
+
+  @override
+  String get startProofTested =>
+      _words.text('startProofTested') ?? _base.startProofTested;
+
+  @override
+  String get startProofSaid =>
+      _words.text('startProofSaid') ?? _base.startProofSaid;
+
+  @override
+  String get startProofSource =>
+      _words.text('startProofSource') ?? _base.startProofSource;
+
+  @override
+  String get startFoundTitle =>
+      _words.text('startFoundTitle') ?? _base.startFoundTitle;
+
+  @override
+  String get startFoundLine =>
+      _words.text('startFoundLine') ?? _base.startFoundLine;
+
+  @override
+  String startFoundBy(String key) => elided(
+    _words.format('startFoundBy', localeName, {'key': key}) ??
+        _base.startFoundBy(key),
+  );
 }

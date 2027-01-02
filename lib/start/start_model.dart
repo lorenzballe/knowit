@@ -10,6 +10,7 @@ import '../analytics.dart';
 import '../data/books.dart';
 import '../data/pill_bank.dart';
 import '../data/reader_profile.dart' show kLovesMost;
+import '../data/skills.dart' show Skill;
 import '../data/topics.dart';
 import '../models/pill.dart';
 import '../screens/crafting_screen.dart' show CraftingScreen;
@@ -31,7 +32,15 @@ enum StartPage {
   book(asks: true),
   skills(asks: true),
   brake(asks: true),
+
+  /// Why it works: it asks nothing, and is counted with the questions it
+  /// stands among.
+  proof(asks: true),
+  minutes(asks: true),
   when(asks: true),
+
+  /// How the reader found the app.
+  found(asks: true),
   goal(asks: true),
 
   /// The goal held to its end: only ever come to from there.
@@ -58,13 +67,19 @@ enum StartPage {
 class StartModel extends ChangeNotifier {
   StartModel(this.app, {this.account}) {
     loved = [...app.lovedTopics];
-    skills = [...app.skills];
+    final Set<String> offered = {
+      for (final Skill s in startSkills(app.remoteHere)) s.name,
+    };
+    skills = [...app.skills.where(offered.contains)];
+    _otherSkills = [...app.skills.where((k) => !offered.contains(k))];
     for (final MapEntry(:key, :value) in app.topicLevels.entries) {
       if (loved.contains(key)) levels[key] = value;
     }
     final PersonalAnswers said = PersonalAnswers.current;
     why = said.why;
     brake = said.brake;
+    _minutes = said.minutes;
+    found = said.found;
     when = said.when ?? ReadWhen.evening;
     goal = said.goal ?? kDefaultStreakGoal;
     pages = _pages();
@@ -85,10 +100,32 @@ class StartModel extends ChangeNotifier {
   String? book;
   List<String> skills = [];
 
+  /// Skills the reader has already that this page does not offer: kept.
+  List<String> _otherSkills = const [];
+
   /// The skill picked last, for what is said of it.
   String? lastSkill;
   Brake? brake;
   ReadWhen when = ReadWhen.evening;
+
+  /// How long a day they have: two minutes for who said they are short on
+  /// time, and five until they say otherwise.
+  int get minutes => _minutes ?? (brake == Brake.time ? 2 : 5);
+  int? _minutes;
+
+  /// The minutes a day the later pages speak of: two where it was not asked.
+  int get daily => pages.contains(StartPage.minutes) ? minutes : 2;
+
+  /// The new things of one day in them: the five, an idea from a book, a
+  /// lesson.
+  int get things => daily >= 10
+      ? 7
+      : daily >= 5
+      ? 6
+      : 5;
+
+  /// How they found the app.
+  FoundBy? found;
 
   /// Whether the reminder was turned on; null while it was not asked.
   bool? reminded;
@@ -264,6 +301,16 @@ class StartModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  void sayMinutes(int m) {
+    _minutes = m;
+    notifyListeners();
+  }
+
+  void sayFound(FoundBy f) {
+    found = f;
+    notifyListeners();
+  }
+
   void sayGoal(int g) {
     goal = g;
     notifyListeners();
@@ -289,11 +336,17 @@ class StartModel extends ChangeNotifier {
           await app.toggleBookList(id);
         }
       case StartPage.skills:
-        await app.setSkills(skills);
+        await app.setSkills([...skills, ..._otherSkills]);
       case StartPage.brake:
         if (brake case final Brake b) await PersonalAnswers.say(app, brake: b);
+      case StartPage.minutes:
+        await PersonalAnswers.say(app, minutes: minutes);
       case StartPage.when:
         await PersonalAnswers.say(app, when: when);
+      case StartPage.found:
+        if (found case final FoundBy f) {
+          await PersonalAnswers.say(app, found: f);
+        }
       case StartPage.goal:
         await PersonalAnswers.say(app, goal: goal);
       default:

@@ -810,7 +810,7 @@ class _DayTile extends StatelessWidget {
     final bool marked = day == 7 || day == 14;
     final Color ink = lit
         ? Colors.white
-        : Colors.white.withValues(alpha: marked ? 0.55 : 0.28);
+        : Colors.white.withValues(alpha: marked ? 0.72 : 0.5);
     final Widget tile = Container(
       height: height,
       padding: margins(context, const EdgeInsets.fromLTRB(4.3, 3.4, 4.3, 3.4)),
@@ -822,7 +822,7 @@ class _DayTile extends StatelessWidget {
                 Colors.white.withValues(alpha: 0.1),
                 const Color(0xFF09090C),
               )
-            : Colors.white.withValues(alpha: 0.035),
+            : Colors.white.withValues(alpha: 0.075),
         borderRadius: rounded(7.7),
         border: lit ? Border.all(color: Colors.white, width: 1.3) : null,
         boxShadow: lit
@@ -856,7 +856,7 @@ class _DayTile extends StatelessWidget {
                   width: 3.85,
                   height: 3.85,
                   decoration: BoxDecoration(
-                    color: lit ? five[k] : Colors.white.withValues(alpha: 0.08),
+                    color: lit ? five[k] : Colors.white.withValues(alpha: 0.17),
                     borderRadius: rounded(1.3),
                   ),
                 ),

@@ -24,15 +24,22 @@ import '../state/app_state.dart';
 import '../state/personal_answers.dart';
 import '../sync/account.dart';
 import '../theme.dart';
+import '../widgets/ambient.dart' show kSceneBlooms;
 import '../widgets/fit_text.dart';
 import '../widgets/ui.dart' show clockTime;
+import 'start_air.dart';
 import 'start_begin.dart';
 import 'start_flame.dart';
+import 'start_found.dart';
 import 'start_icons.dart';
 import 'start_hues.dart';
+import 'start_levels.dart';
 import 'start_look.dart';
+import 'start_minutes.dart';
 import 'start_model.dart';
 import 'start_open.dart';
+import 'start_phone.dart';
+import 'start_proof.dart';
 import 'start_remote.dart';
 import 'start_rhythm.dart';
 import 'start_taste.dart';
@@ -97,6 +104,9 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
   );
   final ValueNotifier<double> _hold = ValueNotifier(0);
 
+  /// The scene the welcome is on, whose colours are behind it.
+  int _scene = 0;
+
   bool _busy = false;
   final Stopwatch _clock = Stopwatch()..start();
 
@@ -132,6 +142,8 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
 
   void _heard() {
     if (mounted) setState(() {});
+    // The three are in: the landscapes of the next page are asked for now.
+    if (mounted && model.loved.length == 3) startLands(context, model.loved);
   }
 
   // ── Going from page to page ──────────────────────────────────────────
@@ -152,6 +164,7 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
           ..forward = forward;
       }
       place = to;
+      if (to == StartPlace.welcome) _scene = 0;
       _shown.add(_Shown(_made++, to, page, forward));
       if (page != null) model.go(page);
     });
@@ -289,26 +302,43 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
 
   // ── The screen ───────────────────────────────────────────────────────
 
-  /// The colours the page is lit by: on the page of the subjects each one's
-  /// as it is picked, from there on the three of them, the flame's where the
-  /// goal is. The pages are black until the server says otherwise
-  /// (`start.colour`): what they hold is their colour.
-  List<StartHue?> get _hues {
-    if (place == StartPlace.back) return startFar(const []);
-    if (place == StartPlace.welcome) return const [];
+  /// The three lights behind the page. The welcome's are the opening's own,
+  /// three a scene; then the reader's: those of the reason picked, one more
+  /// of each subject's as it is picked, and from there on the three of them,
+  /// the fire's where the goal is.
+  List<Color> get _lights {
+    if (place == StartPlace.welcome) {
+      return kSceneBlooms[_scene % kSceneBlooms.length];
+    }
+    if (place == StartPlace.back) return kSceneBlooms.first;
+    List<Color> hearts(List<StartHue> hues) => [for (final h in hues) h.$1];
+    final List<Color> reason = switch (kReasonLight[model.why]) {
+      final StartHue h => [h.$1, h.$2, h.$1],
+      null => kSceneBlooms.first,
+    };
     return switch (model.page) {
-      StartPage.goal || StartPage.promised => kFireLight,
-      StartPage.gift => kGiftLight,
-      StartPage.three when model.loved.length < 3 => [
-        for (int i = 0; i < model.loved.length; i++) startFar(model.loved)[i],
+      StartPage.why => reason,
+      StartPage.three => [
+        for (int i = 0; i < 3; i++)
+          i < model.loved.length ? startFar(model.loved)[i].$1 : reason[i],
       ],
-      StartPage.why => switch (kReasonLight[model.why]) {
-        final StartHue h => [h, h, h],
-        null => const [],
-      },
-      _ => startFar(model.loved),
+      StartPage.goal || StartPage.promised => hearts(kFireLight),
+      StartPage.gift => hearts(kGiftLight),
+      _ => hearts(startFar(model.loved)),
     };
   }
+
+  /// How strong they are: what the server says, and softer where the page has
+  /// a light of its own in the middle of it.
+  double get _light => switch (place) {
+    StartPlace.welcome || StartPlace.back => kStartAir.value / 100,
+    StartPlace.pages => switch (model.page) {
+      StartPage.making => 0,
+      StartPage.three => kStartThreeLight.value / 100,
+      StartPage.goal || StartPage.promised => kStartColour.value / 100 * 0.8,
+      _ => kStartColour.value / 100,
+    },
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -341,23 +371,7 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
                 builder: (context) => Stack(
                   fit: StackFit.expand,
                   children: [
-                    StartLight(
-                      strength: switch (place) {
-                        StartPlace.welcome => 0,
-                        StartPlace.back => 1,
-                        StartPlace.pages => switch (page) {
-                          StartPage.goal => 0.8,
-                          StartPage.promised => 0.5,
-                          StartPage.making => 0,
-                          StartPage.gift => 0.9,
-                          _ => 1,
-                        },
-                      },
-                      hues: _hues,
-                      colour: pages && page == StartPage.three
-                          ? kStartThreeLight.value
-                          : kStartColour.value,
-                    ),
+                    StartAir(colours: _lights, strength: _light, asks: pages),
                     for (final _Shown s in _shown)
                       _Moving(
                         key: ValueKey('start-page-${s.id}'),
@@ -396,10 +410,6 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
                       },
                     ),
                     Positioned.fill(child: _Burst(_burst, from: geo)),
-                    StartNudge(
-                      model: model,
-                      here: place == StartPlace.pages && page == StartPage.when,
-                    ),
                   ],
                 ),
               ),
@@ -410,9 +420,10 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
     );
   }
 
-  /// Whether [p] has a way out at its top right: not the two that only show
-  /// what was said.
+  /// Whether [p] has a way out at its top right: not those that only show
+  /// something.
   bool _skips(StartPage p) => switch (p) {
+    StartPage.proof ||
     StartPage.promised ||
     StartPage.making ||
     StartPage.ready ||
@@ -428,6 +439,9 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
           ? () => _show(StartPlace.back, null)
           : null,
       leaving: s.leaving,
+      onScene: (scene) {
+        if (mounted && !s.leaving) setState(() => _scene = scene);
+      },
     ),
     StartPlace.back => StartBack(
       app: widget.app,
@@ -444,7 +458,10 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
       StartPage.book => StartBook(model: model),
       StartPage.skills => StartSkills(model: model),
       StartPage.brake => StartBrake(model: model),
+      StartPage.proof => StartProof(model: model),
+      StartPage.minutes => StartMinutes(model: model),
       StartPage.when => StartWhen(model: model),
+      StartPage.found => StartFound(model: model),
       StartPage.goal => StartGoal(model: model, hold: _hold),
       StartPage.promised => StartPromised(model: model),
       StartPage.making => _Whole(
@@ -498,7 +515,7 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
         model.skills.isEmpty ? null : next,
       ),
       StartPage.brake => (l.startGoOn, model.brake == null ? null : next),
-      StartPage.when when model.whenSaid == 0 => (l.startGoOn, null),
+      StartPage.found => (l.startGoOn, model.found == null ? null : next),
       StartPage.when =>
         widget.askToNotify == null
             ? (l.startGoOn, next)
@@ -507,7 +524,6 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
       _ => (l.startGoOn, next),
     };
     final String? echo = switch (page) {
-      StartPage.why when StartWhy.drawnFor(model) => null,
       StartPage.why => switch (model.why) {
         LearnWhy.curiosity => l.startWhyCuriosityEcho,
         LearnWhy.work => l.startWhyWorkEcho,
@@ -515,14 +531,14 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
         LearnWhy.social => l.startWhySocialEcho,
         null => null,
       },
-      StartPage.skills =>
-        model.lastSkill == null
-            ? null
-            : l.startSkillsEcho(l.skillName(model.lastSkill!)),
-      StartPage.goal =>
-        model.goal >= 30
-            ? l.startGoalEchoHour(model.goal * 5)
-            : l.startGoalEcho(model.goal * 5, model.goal * 2),
+      StartPage.goal => switch ((
+        model.goal * model.things,
+        model.goal * model.daily,
+      )) {
+        (final int n, final int m) when m < 60 => l.startGoalEcho(n, m),
+        (final int n, final int m) when m < 90 => l.startGoalEchoHour(n),
+        (final int n, final int m) => l.startGoalEchoHours(n, (m / 60).round()),
+      },
       StartPage.gift => giftEcho(context, model),
       _ => null,
     };
@@ -597,7 +613,11 @@ class _MovingState extends State<_Moving> with TickerProviderStateMixin {
   );
   late final AnimationController _leave = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 260),
+    duration: const Duration(milliseconds: 170),
+  );
+  late final Animation<double> _seen = CurvedAnimation(
+    parent: ReverseAnimation(_leave),
+    curve: Curves.easeIn,
   );
   late final Offset _from = widget.rises
       ? const Offset(0, 16)
@@ -637,7 +657,9 @@ class _MovingState extends State<_Moving> with TickerProviderStateMixin {
           leave: _leave,
           from: _from,
           to: Offset(widget.forward ? -22 : 22, 0),
-          child: widget.child,
+          // Whole, and before the next one is there: two pages are never
+          // read at once.
+          child: FadeTransition(opacity: _seen, child: widget.child),
         ),
       ),
     ),

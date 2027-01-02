@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "7dad161ed0c6f549",
+ "hash": "40574af4adf55347",
  "app": {
   "gate": null,
   "flags": {
@@ -4310,6 +4310,18 @@ const String kEmbeddedRemote = r'''
   },
   "books": [
    {
+    "id": "atomic-habits",
+    "override": true,
+    "cover": {
+     "source": "Drawn for Astute (tool/books/covers/drawn.cjs), in place of the publisher's: take this folder away and the publisher's is back",
+     "credit": "Cover drawn for Astute",
+     "file": "remote/books/atomic-habits-cover.jpg?v=7465e098632a",
+     "bytes": 106316,
+     "width": 800,
+     "height": 1200
+    }
+   },
+   {
     "id": "rich-dad-poor-dad",
     "override": true,
     "cover": {
@@ -4322,6 +4334,18 @@ const String kEmbeddedRemote = r'''
     }
    },
    {
+    "id": "sapiens",
+    "override": true,
+    "cover": {
+     "source": "Drawn for Astute (tool/books/covers/drawn.cjs), in place of the publisher's: take this folder away and the publisher's is back",
+     "credit": "Cover drawn for Astute",
+     "file": "remote/books/sapiens-cover.jpg?v=2e9b5af0fa64",
+     "bytes": 132357,
+     "width": 800,
+     "height": 1200
+    }
+   },
+   {
     "id": "the-little-book-of-common-sense-investing",
     "override": true,
     "cover": {
@@ -4331,6 +4355,18 @@ const String kEmbeddedRemote = r'''
      "bytes": 40674,
      "width": 360,
      "height": 540
+    }
+   },
+   {
+    "id": "thinking-fast-and-slow",
+    "override": true,
+    "cover": {
+     "source": "Drawn for Astute (tool/books/covers/drawn.cjs), in place of the publisher's: take this folder away and the publisher's is back",
+     "credit": "Cover drawn for Astute",
+     "file": "remote/books/thinking-fast-and-slow-cover.jpg?v=971b1d1e2b02",
+     "bytes": 144134,
+     "width": 800,
+     "height": 1200
     }
    }
   ]

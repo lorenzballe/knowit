@@ -10646,7 +10646,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get startLevelTitle => 'How much do you know?';
 
   @override
-  String get startLevelLine => 'Slide up or down. We’ll start from there.';
+  String get startLevelLine => 'We’ll start from where you are.';
 
   @override
   String get startLevelZero => 'From zero';
@@ -11129,4 +11129,109 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lessonDraft => 'This lesson is still being written.';
+
+  @override
+  String startTopics(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n topics of $subject, in order',
+      one: '1 topic of $subject, in order',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get startLevelZeroDoes => 'We start from the basics.';
+
+  @override
+  String get startLevelSomeDoes => 'A bit of everything.';
+
+  @override
+  String get startLevelLotsDoes => 'The less obvious first.';
+
+  @override
+  String get startMinutesTitle => 'How much time a day?';
+
+  @override
+  String get startMinutesCards => 'Your five cards';
+
+  @override
+  String get startMinutesCardsLine => 'Two minutes, and you’re done.';
+
+  @override
+  String get startMinutesBook => 'Five cards and a book’s idea';
+
+  @override
+  String get startMinutesBookLine => 'One idea a day, a book a week.';
+
+  @override
+  String get startMinutesCourse => 'Five cards, an idea, a lesson';
+
+  @override
+  String get startMinutesCourseLine =>
+      'Ten minutes, and a subject takes shape.';
+
+  @override
+  String startGoalEchoHours(int n, int h) {
+    return '*$n new things*, in $h hours all told.';
+  }
+
+  @override
+  String startPromisedMinutes(int n, int m) {
+    return '$n days, $m minutes a day.';
+  }
+
+  @override
+  String startSkillCard(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'decisions': 'Decide\nbetter',
+      'money': 'Handle\nmoney',
+      'people': 'Read\npeople',
+      'talk': 'Speak\nwell',
+      'fakes': 'Spot\nfakes',
+      'focus': 'Stay\nfocused',
+      'other': '$key',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get startProofTitle => 'Why it works';
+
+  @override
+  String get startProofLine => 'What you still know after a week.';
+
+  @override
+  String get startProofRead => 'if you read it again';
+
+  @override
+  String get startProofTested => 'if you test yourself';
+
+  @override
+  String get startProofSaid => 'Here the cards ask you first.';
+
+  @override
+  String get startProofSource =>
+      'Roediger and Karpicke, Psychological Science, 2006';
+
+  @override
+  String get startFoundTitle => 'How did you find us?';
+
+  @override
+  String get startFoundLine => 'One tap, and it helps us a lot.';
+
+  @override
+  String startFoundBy(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'friend': 'From a\nfriend',
+      'video': 'In a\nvideo',
+      'store': 'In the\napp store',
+      'search': 'By\nsearching',
+      'press': 'Article\nor podcast',
+      'elsewhere': 'Somewhere\nelse',
+      'other': '$key',
+    });
+    return '$_temp0';
+  }
 }

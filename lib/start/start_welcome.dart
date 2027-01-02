@@ -27,7 +27,6 @@ import '../screens/mix_screen.dart' show MixSubject, kMixSubjects;
 import '../state/app_state.dart';
 import '../state/debug_looks.dart';
 import '../theme.dart';
-import '../widgets/ambient.dart';
 import '../widgets/dress.dart' show AstuteRoute;
 import '../widgets/launch_intro.dart'
     show LaunchIntro, kLaunchSquare, kWheelGap, kWheelRadius, paintWheelArc;
@@ -54,6 +53,7 @@ class StartWelcome extends StatefulWidget {
     required this.onStart,
     required this.onSignIn,
     required this.leaving,
+    this.onScene,
   });
 
   final AppState app;
@@ -62,6 +62,10 @@ class StartWelcome extends StatefulWidget {
   /// Null on a build no account can be made on.
   final VoidCallback? onSignIn;
   final bool leaving;
+
+  /// The scene its page shows, as one gives way to another: what is behind
+  /// all of them takes its colours (lib/start/start_air.dart).
+  final ValueChanged<int>? onScene;
 
   @override
   State<StartWelcome> createState() => StartWelcomeState();
@@ -99,10 +103,13 @@ class StartWelcomeState extends State<StartWelcome>
   );
 
   /// The page, and every moment between one and the next.
-  late final AnimationController at = AnimationController(
-    vsync: this,
-    upperBound: math.max(1, scenes.length - 1).toDouble(),
-  )..addListener(_clock);
+  late final AnimationController at =
+      AnimationController(
+          vsync: this,
+          upperBound: math.max(1, scenes.length - 1).toDouble(),
+        )
+        ..addListener(_clock)
+        ..addListener(_tell);
 
   /// The time everything that flows goes by.
   late final AnimationController _time = AnimationController(
@@ -172,6 +179,16 @@ class StartWelcomeState extends State<StartWelcome>
           null,
     ];
   }();
+
+  /// The scene last told ([StartWelcome.onScene]).
+  late int _told = scenes.first;
+
+  void _tell() {
+    final int scene = scenes[at.value.round().clamp(0, scenes.length - 1)];
+    if (scene == _told) return;
+    _told = scene;
+    widget.onScene?.call(scene);
+  }
 
   /// The time runs while the wall or the ribbon is up, and stops past them.
   void _clock() {
@@ -779,13 +796,6 @@ class _Picture extends StatelessWidget {
       clipBehavior: Clip.none,
       fit: StackFit.expand,
       children: [
-        Positioned(
-          left: 0,
-          top: 0,
-          width: size.width,
-          height: size.height,
-          child: _Air(at: at, scenes: scenes),
-        ),
         IgnorePointer(
           child: RepaintBoundary(
             child: CustomPaint(
@@ -935,51 +945,6 @@ class _Picture extends StatelessWidget {
       ],
     );
   }
-}
-
-/// The colour in the air of the pages after the first, as the opening always
-/// had it, dark by the row the words start on.
-class _Air extends StatelessWidget {
-  const _Air({required this.at, required this.scenes});
-
-  final Animation<double> at;
-  final List<int> scenes;
-
-  @override
-  Widget build(BuildContext context) => IgnorePointer(
-    child: AnimatedBuilder(
-      animation: at,
-      builder: (context, _) {
-        final double k = ((at.value - 0.5) / 0.5).clamp(0, 1);
-        if (k <= 0) return const SizedBox.shrink();
-        final int scene = scenes[at.value.round().clamp(0, scenes.length - 1)];
-        return Opacity(
-          opacity: k * 0.7,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              AmbientBlooms(colors: kSceneBlooms[scene % kSceneBlooms.length]),
-              const DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Color(0x00000000),
-                      Color(0x00000000),
-                      Color(0xE6000000),
-                      Color(0xFF000000),
-                    ],
-                    stops: [0, 0.28, 0.44, 0.58],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    ),
-  );
 }
 
 /// The pages after the subjects: the opening's own scenes, each playing from

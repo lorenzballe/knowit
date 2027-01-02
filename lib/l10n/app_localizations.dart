@@ -14895,10 +14895,10 @@ abstract class AppLocalizations {
   /// **'How much do you know?'**
   String get startLevelTitle;
 
-  /// The start, under How much do you know?: each subject is a column the finger fills.
+  /// Under the title of the page where the reader says how much they know of each subject
   ///
   /// In en, this message translates to:
-  /// **'Slide up or down. We’ll start from there.'**
+  /// **'We’ll start from where you are.'**
   String get startLevelLine;
 
   /// The lowest level, on a switch of three
@@ -15650,6 +15650,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This lesson is still being written.'**
   String get lessonDraft;
+
+  /// Under the first parts of a subject's path, on the page of what stops the reader
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 topic of {subject}, in order} other{{n} topics of {subject}, in order}}'**
+  String startTopics(int n, String subject);
+
+  /// What the app does for a reader who knows nothing of a subject
+  ///
+  /// In en, this message translates to:
+  /// **'We start from the basics.'**
+  String get startLevelZeroDoes;
+
+  /// What the app does for a reader who knows a little of a subject
+  ///
+  /// In en, this message translates to:
+  /// **'A bit of everything.'**
+  String get startLevelSomeDoes;
+
+  /// What the app does for a reader who knows a lot of a subject
+  ///
+  /// In en, this message translates to:
+  /// **'The less obvious first.'**
+  String get startLevelLotsDoes;
+
+  /// Title of the page that asks how long the reader has each day
+  ///
+  /// In en, this message translates to:
+  /// **'How much time a day?'**
+  String get startMinutesTitle;
+
+  /// What two minutes a day hold
+  ///
+  /// In en, this message translates to:
+  /// **'Your five cards'**
+  String get startMinutesCards;
+
+  /// Under what two minutes a day hold
+  ///
+  /// In en, this message translates to:
+  /// **'Two minutes, and you’re done.'**
+  String get startMinutesCardsLine;
+
+  /// What five minutes a day hold
+  ///
+  /// In en, this message translates to:
+  /// **'Five cards and a book’s idea'**
+  String get startMinutesBook;
+
+  /// Under what five minutes a day hold
+  ///
+  /// In en, this message translates to:
+  /// **'One idea a day, a book a week.'**
+  String get startMinutesBookLine;
+
+  /// What ten minutes a day hold
+  ///
+  /// In en, this message translates to:
+  /// **'Five cards, an idea, a lesson'**
+  String get startMinutesCourse;
+
+  /// Under what ten minutes a day hold
+  ///
+  /// In en, this message translates to:
+  /// **'Ten minutes, and a subject takes shape.'**
+  String get startMinutesCourseLine;
+
+  /// What a goal of several days comes to, several hours in all
+  ///
+  /// In en, this message translates to:
+  /// **'*{n} new things*, in {h} hours all told.'**
+  String startGoalEchoHours(int n, int h);
+
+  /// Under the goal promised, where the minutes a day were said
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days, {m} minutes a day.'**
+  String startPromisedMinutes(int n, int m);
+
+  /// What to train, on its poster: two short lines
+  ///
+  /// In en, this message translates to:
+  /// **'{key, select, decisions{Decide\nbetter} money{Handle\nmoney} people{Read\npeople} talk{Speak\nwell} fakes{Spot\nfakes} focus{Stay\nfocused} other{{key}}}'**
+  String startSkillCard(String key);
+
+  /// Title of the page that says why the app works
+  ///
+  /// In en, this message translates to:
+  /// **'Why it works'**
+  String get startProofTitle;
+
+  /// Under it: what the two numbers measure
+  ///
+  /// In en, this message translates to:
+  /// **'What you still know after a week.'**
+  String get startProofLine;
+
+  /// After the first number, 40%
+  ///
+  /// In en, this message translates to:
+  /// **'if you read it again'**
+  String get startProofRead;
+
+  /// After the second number, 61%
+  ///
+  /// In en, this message translates to:
+  /// **'if you test yourself'**
+  String get startProofTested;
+
+  /// What the app does about it
+  ///
+  /// In en, this message translates to:
+  /// **'Here the cards ask you first.'**
+  String get startProofSaid;
+
+  /// The study the numbers come from
+  ///
+  /// In en, this message translates to:
+  /// **'Roediger and Karpicke, Psychological Science, 2006'**
+  String get startProofSource;
+
+  /// Title of the page that asks how the reader found the app
+  ///
+  /// In en, this message translates to:
+  /// **'How did you find us?'**
+  String get startFoundTitle;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'One tap, and it helps us a lot.'**
+  String get startFoundLine;
+
+  /// The ways a reader may have found the app, each on its poster: two short lines
+  ///
+  /// In en, this message translates to:
+  /// **'{key, select, friend{From a\nfriend} video{In a\nvideo} store{In the\napp store} search{By\nsearching} press{Article\nor podcast} elsewhere{Somewhere\nelse} other{{key}}}'**
+  String startFoundBy(String key);
 }
 
 class _AppLocalizationsDelegate

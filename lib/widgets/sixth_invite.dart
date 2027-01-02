@@ -32,6 +32,7 @@ import '../paths/paths.dart';
 import '../remote/knobs.dart';
 import '../screens/today_done_view.dart' show weekNoteOf;
 import '../state/app_state.dart';
+import '../state/personal_answers.dart';
 import '../state/sixth_line.dart';
 import '../theme.dart';
 import 'magic_card.dart';
@@ -68,7 +69,17 @@ class SixthInviteCard extends StatelessWidget {
         );
         // One of the courses not begun, another each time it is their turn.
         final int at = before ~/ 2;
-        return switch (turn) {
+        // What the minutes they said they have hold (the start's own page):
+        // five, an idea from a book; ten, a lesson.
+        final int said = PersonalAnswers.current.minutes ?? 0;
+        final SixthInvite now = turn == SixthInvite.explore
+            ? turn
+            : said >= 10
+            ? SixthInvite.course
+            : said >= 5
+            ? SixthInvite.book
+            : turn;
+        return switch (now) {
               SixthInvite.course => _course(context, at) ?? _book(context),
               SixthInvite.book => _book(context) ?? _course(context, at),
               SixthInvite.explore => _path(context),
