@@ -12,6 +12,7 @@ import '../data/topics.dart' show inkOn;
 import '../l10n/l10n.dart';
 import '../models/pill.dart';
 import '../screens/mix_screen.dart' show MixSubject, kMixSubjects;
+import '../screens/personalize_screen.dart' show ReasonCard;
 import '../state/personal_answers.dart';
 import '../theme.dart';
 import '../widgets/fit_text.dart';
@@ -110,8 +111,9 @@ class StartCardFace extends StatelessWidget {
   }
 }
 
-/// Why do you want to learn? Four answers, and under them three real cards
-/// the answer brings up.
+/// Why do you want to learn? Four answers, a line each, with three real cards
+/// under them for the one picked; or, where the server says so, four cards
+/// each with its drawing ([kStartWhyDrawn]).
 class StartWhy extends StatelessWidget {
   const StartWhy({super.key, required this.model});
 
@@ -123,6 +125,10 @@ class StartWhy extends StatelessWidget {
     LearnWhy.impress: 'wine',
     LearnWhy.social: 'smartphone',
   };
+
+  /// Whether the page is the drawn one.
+  static bool drawnFor(StartModel model) =>
+      kStartWhyDrawn.on(model.app.remoteHere);
 
   @override
   Widget build(BuildContext context) {
@@ -138,6 +144,55 @@ class StartWhy extends StatelessWidget {
       LearnWhy.impress => (l.personalWhyImpress, l.personalWhyImpressLine),
       LearnWhy.social => (l.startWhySocial, l.startWhySocialLine),
     };
+    if (drawnFor(model)) {
+      return StartPageFrame(
+        title: StartTitle(l.personalWhyTitle),
+        needs: reasons.length * 108,
+        bottom: geo.bottom + geo.pick(8, small: 2),
+        child: Padding(
+          padding: EdgeInsets.only(top: geo.pick(20, small: 12)),
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final double gap = geo.pick(10, small: 8);
+              final double tall = math.min(
+                172,
+                (box.maxHeight - gap * (reasons.length - 1)) /
+                    math.max(1, reasons.length),
+              );
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final (int i, LearnWhy w) in reasons.indexed) ...[
+                    if (i > 0) SizedBox(height: gap),
+                    SizedBox(
+                      height: tall,
+                      child: Rise(
+                        1,
+                        after: i * 50,
+                        child: ReasonCard(
+                          key: ValueKey('start-why-${w.name}'),
+                          why: w,
+                          title: words(w).$1,
+                          line: words(w).$2,
+                          order: i,
+                          size: geo.pick(27, small: 24),
+                          picked: model.why == w,
+                          dimmed: model.why != null && model.why != w,
+                          onTap: () {
+                            HapticFeedback.selectionClick();
+                            model.sayWhy(w);
+                          },
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              );
+            },
+          ),
+        ),
+      );
+    }
     return StartPageFrame(
       title: StartTitle(l.personalWhyTitle),
       needs: 360,
@@ -281,14 +336,20 @@ class StartThree extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final StartGeo geo = StartGeo.of(context);
-    final double gap = geo.pick(7, small: 6);
+    final double gap = geo.pick(8, small: 6);
     final int rows = (kMixSubjects.length / 2).ceil();
     return StartPageFrame(
-      title: StartTitle(l.startThreeTitle(model.lovesMost)),
+      title: StartTitle(
+        l.startThreeTitle(model.lovesMost),
+        size: geo.pick(33, small: 29),
+      ),
+      // Said where the cards are first spoken of, to who reads the app in
+      // another language.
+      sub: model.inEnglish ? StartSub(l.startInEnglish) : null,
       needs: 440,
-      bottom: geo.bottom + 4,
+      bottom: geo.bottom + geo.pick(8, small: 4),
       child: Padding(
-        padding: EdgeInsets.only(top: geo.pick(20, small: 12)),
+        padding: EdgeInsets.only(top: geo.pick(18, small: 12)),
         child: Rise(
           1,
           child: Align(
@@ -372,7 +433,6 @@ class _TileState extends State<_Tile> with SingleTickerProviderStateMixin {
     final Color ink = off
         ? Colors.white.withValues(alpha: 0.8)
         : inkOn(s.color);
-    final bool small = StartGeo.of(context).small;
     final String name = context.l10n.subjectOf(s.name);
     return StartTap(
       key: ValueKey('start-loves-${s.key}'),
@@ -390,10 +450,10 @@ class _TileState extends State<_Tile> with SingleTickerProviderStateMixin {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           curve: Curves.easeOutCubic,
-          padding: const EdgeInsetsDirectional.only(start: 14, end: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 13),
           decoration: BoxDecoration(
             color: ground,
-            borderRadius: BorderRadius.circular(17),
+            borderRadius: BorderRadius.circular(18),
             boxShadow: [
               BoxShadow(
                 color: s.color.withValues(alpha: on ? 0.35 : 0),
@@ -403,31 +463,30 @@ class _TileState extends State<_Tile> with SingleTickerProviderStateMixin {
           ),
           child: Row(
             children: [
-              SubjectIcon(subject: s.name, size: 20, ink: ink),
-              const SizedBox(width: 10),
+              SubjectIcon(subject: s.name, size: 17, ink: ink),
+              const SizedBox(width: 9),
               Expanded(
                 child: FitText(
                   name,
                   maxLines: 1,
-                  minSize: 11,
+                  minSize: 10,
                   wholeWords: true,
                   style: AppText.body(
-                    size: small ? 15 : 16,
-                    height: 1.2,
-                    weight: FontWeight.w600,
+                    size: 13.5,
+                    height: 1.1,
+                    weight: FontWeight.w700,
+                    spacing: -0.3,
                     color: ink,
                   ),
                 ),
               ),
-              if (on) ...[
-                const SizedBox(width: 4),
-                StartTick(
-                  on: true,
-                  number: at + 1,
-                  disc: kStartOnInk,
-                  ink: Colors.white,
-                ),
-              ],
+              StartTick(
+                on: on,
+                size: 22,
+                number: math.max(at, 0) + 1,
+                disc: const Color(0xD1000000),
+                ink: Colors.white,
+              ),
             ],
           ),
         ),
@@ -436,8 +495,8 @@ class _TileState extends State<_Tile> with SingleTickerProviderStateMixin {
   }
 }
 
-/// How much do you know? A real question of each loved subject, which
-/// changes with the level.
+/// How much do you know? The three subjects, each a column of its own colour
+/// that the finger fills: empty for who begins, to the brim for who knows.
 class StartLevel extends StatelessWidget {
   const StartLevel({super.key, required this.model});
 
@@ -450,89 +509,253 @@ class StartLevel extends StatelessWidget {
     return StartPageFrame(
       title: StartTitle(l.startLevelTitle),
       sub: StartSub(l.startLevelLine),
-      needs: 26 + model.loved.length * geo.pick(152.0, middle: 130, small: 108),
-      child: Column(
-        children: [
-          SizedBox(height: geo.pick(26, middle: 18, small: 12)),
-          for (final (int i, String key) in model.loved.indexed) ...[
-            if (i > 0) SizedBox(height: geo.pick(14, middle: 10, small: 7)),
-            Rise(
-              1,
-              after: i * 60,
-              child: _LevelCard(subject: key, model: model),
-            ),
+      needs: 300,
+      child: Padding(
+        padding: EdgeInsets.only(
+          top: geo.pick(26, middle: 20, small: 16),
+          bottom: geo.pick(20, small: 12),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (int i, String key) in model.loved.indexed) ...[
+              if (i > 0) const SizedBox(width: 10),
+              Flexible(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 166),
+                  child: Rise(
+                    1,
+                    after: i * 70,
+                    child: _Column(
+                      key: ValueKey('start-level-$key'),
+                      subject: key,
+                      model: model,
+                      order: i,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
 }
 
-class _LevelCard extends StatelessWidget {
-  const _LevelCard({required this.subject, required this.model});
+class _Column extends StatefulWidget {
+  const _Column({
+    super.key,
+    required this.subject,
+    required this.model,
+    required this.order,
+  });
 
   final String subject;
   final StartModel model;
+  final int order;
+
+  @override
+  State<_Column> createState() => _ColumnState();
+}
+
+class _ColumnState extends State<_Column> with SingleTickerProviderStateMixin {
+  /// How full each level stands, and where one turns into the next.
+  static const List<double> _full = [0.34, 0.67, 1];
+  static const List<double> _turns = [0.505, 0.835];
+
+  late final AnimationController _at = AnimationController(vsync: this);
+  bool _poured = false;
+  bool _held = false;
+
+  int get _level => widget.model.levelOf(widget.subject);
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_poured) return;
+    _poured = true;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _at.value = _full[_level];
+      return;
+    }
+    Future<void>.delayed(Duration(milliseconds: 260 + widget.order * 110), () {
+      if (mounted && !_held) _settle(900);
+    });
+  }
+
+  @override
+  void dispose() {
+    _at.dispose();
+    super.dispose();
+  }
+
+  void _settle([int ms = 420]) => _at.animateTo(
+    _full[_level],
+    duration: Duration(milliseconds: ms),
+    curve: kStartEase,
+  );
+
+  static int _levelAt(double k) => k < _turns[0]
+      ? 0
+      : k < _turns[1]
+      ? 1
+      : 2;
+
+  void _say(int level) {
+    if (level == _level) return;
+    HapticFeedback.selectionClick();
+    widget.model.sayLevel(widget.subject, level);
+  }
+
+  void _drag(DragUpdateDetails d, double tall) {
+    _at.value = (_at.value - d.delta.dy / tall).clamp(0.26, 1);
+    _say(_levelAt(_at.value));
+  }
+
+  void _tap(TapUpDetails d, double tall) {
+    _say(_levelAt(1 - d.localPosition.dy / tall));
+    _settle();
+  }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final StartGeo geo = StartGeo.of(context);
-    final MixSubject? s = model.subject(subject);
+    final MixSubject? s = widget.model.subject(widget.subject);
     if (s == null) return const SizedBox.shrink();
-    final double side = geo.pick(40, middle: 36, small: 30);
-    return StartGlass(
-      radius: geo.pick(22, middle: 20, small: 18),
-      child: Padding(
-        padding: EdgeInsets.all(geo.pick(16, middle: 13, small: 9)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                // The subject's own tile, as it was picked a page ago.
-                Container(
-                  width: side,
-                  height: side,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: s.color,
-                    borderRadius: BorderRadius.circular(side * 0.31),
-                  ),
-                  child: SubjectIcon(
-                    subject: s.name,
-                    size: side * 0.56,
-                    ink: inkOn(s.color),
+    final Color ink = inkOn(s.color);
+    final List<String> names = [
+      l.startLevelZero,
+      l.startLevelSome,
+      l.startLevelLots,
+    ];
+    final String name = l.subjectOf(s.name);
+    void step(int by) {
+      final int to = (_level + by).clamp(0, 2);
+      _say(to);
+      _settle();
+    }
+
+    return Semantics(
+      slider: true,
+      label: name,
+      value: names[_level],
+      increasedValue: names[math.min(_level + 1, 2)],
+      decreasedValue: names[math.max(_level - 1, 0)],
+      onIncrease: () => step(1),
+      onDecrease: () => step(-1),
+      excludeSemantics: true,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final double tall = box.maxHeight;
+          return GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTapUp: (d) => _tap(d, tall),
+            onVerticalDragStart: (_) {
+              _held = true;
+              _at.stop();
+            },
+            onVerticalDragUpdate: (d) => _drag(d, tall),
+            onVerticalDragEnd: (_) => _settle(),
+            onVerticalDragCancel: _settle,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(28),
+              child: ColoredBox(
+                color: Color.lerp(s.color, Colors.black, 0.8)!,
+                child: AnimatedBuilder(
+                  animation: _at,
+                  builder: (context, _) => Stack(
+                    children: [
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        height: tall * _at.value,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: s.color,
+                            borderRadius: const BorderRadius.vertical(
+                              top: Radius.circular(28),
+                            ),
+                          ),
+                          child: Stack(
+                            children: [
+                              // What the finger takes hold of.
+                              Positioned(
+                                top: 11,
+                                left: 0,
+                                right: 0,
+                                child: Center(
+                                  child: Container(
+                                    width: 34,
+                                    height: 4,
+                                    decoration: BoxDecoration(
+                                      color: ink.withValues(alpha: 0.32),
+                                      borderRadius: BorderRadius.circular(2),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              Positioned(
+                                top: 27,
+                                left: 8,
+                                right: 8,
+                                child: FitText(
+                                  names[_level],
+                                  maxLines: 1,
+                                  minSize: 14,
+                                  textAlign: TextAlign.center,
+                                  style: AppText.display(
+                                    size: geo.pick(20, small: 18),
+                                    height: 1.2,
+                                    spacing: -0.3,
+                                    color: ink,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      Positioned(
+                        left: 8,
+                        right: 8,
+                        bottom: geo.pick(18, small: 14),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            SubjectIcon(
+                              subject: s.name,
+                              size: geo.pick(28, small: 24),
+                              ink: ink,
+                            ),
+                            SizedBox(height: geo.pick(9, small: 6)),
+                            FitText(
+                              name,
+                              maxLines: 1,
+                              minSize: 11,
+                              wholeWords: true,
+                              textAlign: TextAlign.center,
+                              style: AppText.body(
+                                size: 15,
+                                height: 1.25,
+                                weight: FontWeight.w700,
+                                spacing: -0.2,
+                                color: ink,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: FitText(
-                    l.subjectOf(s.name),
-                    maxLines: 1,
-                    minSize: 15,
-                    style: AppText.display(
-                      size: geo.pick(22, middle: 20, small: 18),
-                      height: 1.2,
-                      spacing: -0.2,
-                      color: kStartInk,
-                    ),
-                  ),
-                ),
-              ],
+              ),
             ),
-            SizedBox(height: geo.pick(16, middle: 11, small: 7)),
-            StartScale(
-              key: ValueKey('start-level-$subject'),
-              names: [l.startLevelZero, l.startLevelSome, l.startLevelLots],
-              at: model.levelOf(subject),
-              onPick: (i) => model.sayLevel(subject, i),
-              height: geo.pick(50, middle: 44, small: 40),
-              radius: 14,
-              ground: const Color(0x12FFFFFF),
-            ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }

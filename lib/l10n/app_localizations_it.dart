@@ -10701,7 +10701,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get startLevelTitle => 'Quanto ne sai già?';
 
   @override
-  String get startLevelLine => 'Partiamo da lì.';
+  String get startLevelLine => 'Fai scorrere su o giù. Partiamo da lì.';
 
   @override
   String get startLevelZero => 'Da zero';
@@ -11011,7 +11011,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get startReadySilent => 'Senza promemoria';
+  String get startReadySilent => 'Nessuno';
 
   @override
   String get startSaveTitle => 'Salva il tuo inizio';
@@ -11160,4 +11160,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get startOpenTwentyLine => 'Tu scegli quelle che ami.';
+
+  @override
+  String get startGoalSteady => 'Costante';
+
+  @override
+  String get startReadyEvery => 'Ogni giorno';
+
+  @override
+  String get startReadyDaily => '5 carte, 2 minuti';
 }

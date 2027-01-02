@@ -24,7 +24,6 @@ import '../widgets/subject_icon.dart';
 import 'start_flame.dart';
 import 'start_hues.dart';
 import 'start_look.dart';
-import 'start_remote.dart';
 
 class StartPass extends StatefulWidget {
   const StartPass({
@@ -114,7 +113,7 @@ class _StartPassState extends State<StartPass>
                 subjects: widget.subjects,
                 greeting: widget.greeting,
                 days: widget.days,
-                hues: kStartColour.value > 0 ? widget.hues : const [],
+                hues: widget.hues,
                 foot: widget.foot,
               ),
             ),
@@ -150,52 +149,9 @@ class _StartPassState extends State<StartPass>
           ),
         ),
       );
-      if (widget.hues.length < 3 || kStartColour.value <= 0) return card;
-      // Its middle colour on the black under it.
-      return Stack(
-        clipBehavior: Clip.none,
-        fit: StackFit.expand,
-        children: [
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: -46,
-            height: 170,
-            child: IgnorePointer(
-              child: CustomPaint(painter: _UnderPainter(widget.hues[1].$1)),
-            ),
-          ),
-          card,
-        ],
-      );
+      return card;
     },
   );
-}
-
-class _UnderPainter extends CustomPainter {
-  const _UnderPainter(this.colour);
-
-  final Color colour;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final double ry = size.height / 2;
-    canvas
-      ..translate(size.width / 2, ry)
-      ..scale(size.width / size.height, 1)
-      ..drawCircle(
-        Offset.zero,
-        ry,
-        Paint()
-          ..shader = ui.Gradient.radial(Offset.zero, ry, [
-            colour.withValues(alpha: 0.46),
-            colour.withValues(alpha: 0),
-          ]),
-      );
-  }
-
-  @override
-  bool shouldRepaint(_UnderPainter old) => old.colour != colour;
 }
 
 /// The light that crosses the glass as it turns.
@@ -267,8 +223,8 @@ class _Face extends StatelessWidget {
               children: [
                 const StartMark(size: 42, radius: 11),
                 const Spacer(),
-                const StartFlame(width: 32, halo: 0.7),
                 if (days != null) ...[
+                  const StartFlame(width: 32),
                   const SizedBox(width: 3),
                   Text(
                     '$days',
@@ -315,7 +271,7 @@ class _Face extends StatelessWidget {
                                 SubjectIcon(
                                   subject: s.name,
                                   size: 23,
-                                  ink: kStartInk,
+                                  ink: s.color,
                                 ),
                                 const SizedBox(width: 13),
                                 Expanded(
@@ -389,8 +345,8 @@ class _Face extends StatelessWidget {
   );
 }
 
-/// The pass's glass: dark, lit from above like the logo, in the reader's
-/// three colours, with a bright edge at its top.
+/// The pass itself: dark, with the reader's three colours at its corner and a
+/// bright edge at its top.
 class _GlassCard extends CustomPainter {
   const _GlassCard(this.hues);
 
@@ -429,47 +385,29 @@ class _GlassCard extends CustomPainter {
       )
       ..save()
       ..clipRRect(shape);
-    void glow(double x, double y, double rx, double ry, List<Color> c) => canvas
-      ..save()
-      ..translate(x, y)
-      ..scale(rx / ry, 1)
-      ..drawCircle(
-        Offset.zero,
-        ry,
-        Paint()
-          ..shader = ui.Gradient.radial(Offset.zero, ry, c, const [0, 0.47, 1]),
-      )
-      ..restore();
     if (hues.length < 3) {
-      glow(size.width / 2, -30, 345, 230, const [
-        Color(0x40FFFFFF),
-        Color(0x14FFFFFF),
-        Color(0x00FFFFFF),
-      ]);
-    } else {
-      List<Color> of(StartHue h) => [
-        h.$1.withValues(alpha: 0.92),
-        h.$2.withValues(alpha: 0.64),
-        h.$2.withValues(alpha: 0),
-      ];
-      final double w = size.width, h = size.height;
-      canvas.drawRect(
-        box,
+      canvas.drawCircle(
+        Offset(size.width / 2, -30),
+        300,
         Paint()
-          ..shader = ui.Gradient.linear(
-            box.topCenter,
-            box.bottomCenter,
-            [
-              hues[1].$2.withValues(alpha: 0),
-              hues[1].$2.withValues(alpha: 0),
-              hues[1].$2.withValues(alpha: 0.24),
-            ],
-            const [0, 0.54, 1],
+          ..shader = ui.Gradient.radial(
+            Offset(size.width / 2, -30),
+            300,
+            const [Color(0x40FFFFFF), Color(0x14FFFFFF), Color(0x00FFFFFF)],
+            const [0, 0.47, 1],
           ),
       );
-      glow(w * 0.5, -h * 0.14, w * 0.74, h * 0.58, of(hues[1]));
-      glow(w * 0.94, -h * 0.04, w * 0.64, h * 0.5, of(hues[2]));
-      glow(w * 0.08, -h * 0.06, w * 0.64, h * 0.5, of(hues[0]));
+    } else {
+      // A sun at its corner, in rings of their three colours, each flat and
+      // with a clean edge: the hand the start's own cards are drawn in.
+      final Offset sun = Offset(size.width * 0.9, size.height * 0.05);
+      for (final (double r, Color c) in [
+        (132, hues[2].$1),
+        (97, hues[1].$1),
+        (62, hues[0].$1),
+      ]) {
+        canvas.drawCircle(sun, r, Paint()..color = c);
+      }
     }
     canvas
       ..restore()

@@ -9,28 +9,51 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
-/// The flame's outline, on the 24-unit grid its parts are all drawn on.
+import '../theme.dart';
+import 'start_digits.dart';
+
+/// The flame's outline, on the 24-unit grid its parts are all drawn on: two
+/// tongues, a round foot, one clean line.
 Path flamePath() => Path()
-  ..moveTo(12, 0.5)
-  ..cubicTo(13.2, 5.5, 20.5, 8.5, 20.5, 15)
-  ..cubicTo(20.5, 20, 16.6, 23.5, 12, 23.5)
-  ..cubicTo(7.4, 23.5, 3.5, 20, 3.5, 15)
-  ..cubicTo(3.5, 11, 5.8, 8.6, 7, 7)
-  ..cubicTo(7.6, 9.2, 8.7, 10.6, 9.8, 11)
-  ..cubicTo(9.3, 7.2, 10.4, 3.4, 12, 0.5)
+  ..moveTo(13.5, 0.3)
+  ..cubicTo(14.3, 5.2, 21, 8.1, 21, 14.9)
+  ..arcToPoint(const Offset(3, 14.9), radius: const Radius.circular(9))
+  ..cubicTo(3, 11.3, 4.7, 8.9, 6.4, 6.7)
+  ..cubicTo(7, 8.9, 8, 10.1, 9.5, 10.7)
+  ..cubicTo(9.3, 6.8, 10.9, 3, 13.5, 0.3)
   ..close();
 
-/// The flame, one shape made of light: a body from gold to deep red, a bright
-/// heart low in it, and a thread of light down its left edge. [width] takes
-/// its halo in, which is a good part of it: the flame itself is a shade over
+/// The same gesture, smaller, inside it: as much of the outer one shows at
+/// its sides as at its foot.
+Path middlePath() => Path()
+  ..moveTo(12.9, 5.9)
+  ..cubicTo(13.5, 9.6, 19.3, 11.1, 19.3, 15.7)
+  ..arcToPoint(const Offset(4.7, 15.7), radius: const Radius.circular(7.3))
+  ..cubicTo(4.7, 13.3, 5.9, 11.7, 7, 10.4)
+  ..cubicTo(7.5, 11.7, 8.4, 12.5, 9.6, 12.9)
+  ..cubicTo(9.5, 10.2, 10.9, 7.7, 12.9, 5.9)
+  ..close();
+
+/// Its heart: a wide drop, where the number stands.
+Path heartPath() => Path()
+  ..moveTo(12.3, 10.6)
+  ..cubicTo(12.9, 12.9, 17.6, 13.4, 17.6, 16.9)
+  ..arcToPoint(const Offset(6.4, 16.9), radius: const Radius.circular(5.6))
+  ..cubicTo(6.4, 13.8, 11.5, 13.7, 12.3, 10.6)
+  ..close();
+
+/// The flame's three colours, flat as everything drawn in the start is.
+const Color kFlame = Color(0xFFF5332B);
+const Color kFlameMiddle = Color(0xFFFF7A1F);
+const Color kFlameHeart = Color(0xFFFFCF3A);
+
+/// The streak's flame: three flat shapes one in the other, each with a clean
+/// edge. [width] takes the air round it in: the flame itself is a shade over
 /// half as wide.
 class StartFlame extends StatelessWidget {
-  const StartFlame({super.key, required this.width, this.halo = 1});
+  const StartFlame({super.key, required this.width});
 
   final double width;
-
-  /// How strong the glow round it is; 0 for a flame too small for one.
-  final double halo;
 
   static const double ratio = 32 / 34;
 
@@ -38,214 +61,164 @@ class StartFlame extends StatelessWidget {
   Widget build(BuildContext context) => SizedBox(
     width: width,
     height: width * ratio,
-    child: CustomPaint(painter: _FlamePainter(halo)),
+    child: const CustomPaint(painter: _FlamePainter()),
   );
 }
 
-class _FlamePainter extends CustomPainter {
-  const _FlamePainter(this.halo);
+/// The flame with the days in its heart.
+class FlameNumber extends StatelessWidget {
+  const FlameNumber(this.days, {super.key, required this.width});
 
-  final double halo;
+  final int days;
+  final double width;
+
+  @override
+  Widget build(BuildContext context) {
+    final double u = width / 34;
+    final double size = u * (days > 9 ? 7 : 7.8);
+    return SizedBox(
+      width: width,
+      height: width * StartFlame.ratio,
+      child: Stack(
+        children: [
+          StartFlame(width: width),
+          Positioned(
+            left: 0,
+            right: 0,
+            // The middle of the heart, a hair low as the eye wants it.
+            top: 21 * u - size / 2,
+            child: Text(
+              '$days',
+              textAlign: TextAlign.center,
+              textScaler: TextScaler.noScaling,
+              style:
+                  AppText.display(
+                    size: size,
+                    height: 1,
+                    spacing: -0.035 * size,
+                    color: const Color(0xFF2B0906),
+                  ).copyWith(
+                    fontFeatures: const [
+                      ui.FontFeature.liningFigures(),
+                      ui.FontFeature.tabularFigures(),
+                    ],
+                  ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FlamePainter extends CustomPainter {
+  const _FlamePainter();
 
   @override
   void paint(Canvas canvas, Size size) {
-    final double u = size.width / 34;
-    final Path shape = flamePath();
     canvas
       ..save()
-      ..scale(u)
-      ..translate(5, 4);
-    if (halo > 0) {
-      canvas.drawPath(
-        shape,
-        Paint()
-          ..color = Color.fromRGBO(255, 90, 31, 0.5 * halo)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.1),
-      );
-    }
-    final Rect box = shape.getBounds();
-    Offset at(Rect r, double x, double y) =>
-        Offset(r.left + r.width * x, r.top + r.height * y);
-    canvas.drawPath(
-      shape,
-      Paint()
-        ..shader = ui.Gradient.linear(
-          at(box, 0.3, 0),
-          at(box, 0.62, 1),
-          const [
-            Color(0xFFFFC246),
-            Color(0xFFFF7A1F),
-            Color(0xFFF4381F),
-            Color(0xFFC4123A),
-          ],
-          const [0, 0.36, 0.78, 1],
-        ),
-    );
-    canvas
-      ..save()
-      ..clipPath(shape);
-    // The heart: the same flame, smaller and lower, fading at its edge.
-    canvas
-      ..save()
-      ..translate(3.2, 7.3)
-      ..scale(0.735);
-    final double r = 0.62 * box.longestSide;
-    canvas.drawPath(
-      shape,
-      Paint()
-        ..shader = ui.Gradient.radial(
-          at(box, 0.5, 0.82),
-          r,
-          const [
-            Color(0xFFFFF6CF),
-            Color(0xFFFFD957),
-            Color(0xD9FF9A2B),
-            Color(0x00FF7A1F),
-          ],
-          const [0, 0.3, 0.66, 1],
-        )
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.42),
-    );
-    canvas.restore();
-    canvas.drawPath(
-      shape,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.1
-        ..shader = ui.Gradient.linear(
-          at(box, 0, 0),
-          at(box, 0.7, 0.8),
-          const [Color(0xF2FFFFFF), Color(0x2EFFFFFF), Color(0x00FFFFFF)],
-          const [0, 0.5, 1],
-        )
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.42),
-    );
-    canvas
-      ..restore()
+      ..scale(size.width / 34)
+      ..translate(5, 4)
+      ..drawPath(flamePath(), Paint()..color = kFlame)
+      ..drawPath(middlePath(), Paint()..color = kFlameMiddle)
+      ..drawPath(heartPath(), Paint()..color = kFlameHeart)
       ..restore();
   }
 
   @override
-  bool shouldRepaint(_FlamePainter old) => old.halo != halo;
+  bool shouldRepaint(_FlamePainter old) => false;
 }
 
-/// The sparks' pictures: one soft dot in each of the fire's colours, side by
-/// side in one image, made once.
-abstract final class _Sparks {
-  static const List<Color> colours = [
-    Color(0xFFFF2E4C),
-    Color(0xFFFF4B2A),
-    Color(0xFFFF7A1A),
-    Color(0xFFFFA62B),
-    Color(0xFFFFC21F),
-    Color(0xFFFFD84A),
-    Color(0xFFFFF0B0),
-  ];
-  static const double side = 32;
-  static ui.Image? _image;
+/// The sparks' colours, from the flame's edge to its heart.
+const List<Color> _inks = [
+  Color(0xFFF5332B),
+  Color(0xFFFF5526),
+  Color(0xFFFF7A1F),
+  Color(0xFFFFA22B),
+  Color(0xFFFFCF3A),
+  Color(0xFFFFE27A),
+  Color(0xFFFFF6DF),
+];
 
-  static ui.Image get image {
-    if (_image case final ui.Image made) return made;
-    final ui.PictureRecorder rec = ui.PictureRecorder();
-    final Canvas canvas = Canvas(rec);
-    for (int i = 0; i < colours.length; i++) {
-      final Offset c = Offset(side * i + side / 2, side / 2);
-      canvas.drawRect(
-        Rect.fromLTWH(side * i, 0, side, side),
-        Paint()
-          ..shader = ui.Gradient.radial(
-            c,
-            side / 2,
-            [
-              Colors.white,
-              colours[i],
-              colours[i].withValues(alpha: 0.53),
-              colours[i].withValues(alpha: 0),
-            ],
-            const [0, 0.18, 0.42, 1],
-          ),
-      );
-    }
-    final ui.Picture picture = rec.endRecording();
-    final ui.Image made = picture.toImageSync(
-      (side * colours.length).round(),
-      side.round(),
-    );
-    picture.dispose();
-    return _image = made;
-  }
-}
-
-/// A great many soft dots of fire drawn in one go.
+/// A great many round sparks drawn in one go: whole discs with a clean edge,
+/// at every size, never a soft one. A spark that comes or goes grows and
+/// shrinks rather than fade.
 class _Cloud {
-  _Cloud(int most)
-    : _at = Float32List(most * 4),
-      _from = Float32List(most * 4),
-      _ink = Int32List(most);
+  /// Radii are drawn to the nearest eighth of a point.
+  static const int _sizes = 40;
+  final List<List<double>> _at = [
+    for (int i = 0; i < _inks.length * _sizes; i++) <double>[],
+  ];
 
-  final Float32List _at;
-  final Float32List _from;
-  final Int32List _ink;
-  int _n = 0;
+  void clear() {
+    for (final List<double> l in _at) {
+      l.clear();
+    }
+  }
 
-  void clear() => _n = 0;
-
-  void add(double x, double y, double r, int colour, double alpha) {
-    if (alpha <= 0.004 || _n >= _ink.length) return;
-    final int i = _n * 4;
-    final double scale = r * 2 / _Sparks.side;
-    _at[i] = scale;
-    _at[i + 1] = 0;
-    _at[i + 2] = x - r;
-    _at[i + 3] = y - r;
-    _from[i] = _Sparks.side * colour;
-    _from[i + 1] = 0;
-    _from[i + 2] = _Sparks.side * (colour + 1);
-    _from[i + 3] = _Sparks.side;
-    _ink[_n] = ((alpha.clamp(0, 1) * 255).round() << 24) | 0x00FFFFFF;
-    _n++;
+  void add(double x, double y, double r, int ink) {
+    final int size = (r * 8).round();
+    if (size < 1) return;
+    _at[ink * _sizes + math.min<int>(size, _sizes) - 1]
+      ..add(x)
+      ..add(y);
   }
 
   void paint(Canvas canvas) {
-    if (_n == 0) return;
-    canvas.drawRawAtlas(
-      _Sparks.image,
-      Float32List.sublistView(_at, 0, _n * 4),
-      Float32List.sublistView(_from, 0, _n * 4),
-      Int32List.sublistView(_ink, 0, _n),
-      BlendMode.modulate,
-      null,
-      Paint()..blendMode = BlendMode.plus,
-    );
+    for (final (int i, List<double> l) in _at.indexed) {
+      if (l.isEmpty) continue;
+      canvas.drawRawPoints(
+        ui.PointMode.points,
+        Float32List.fromList(l),
+        Paint()
+          ..color = _inks[i ~/ _sizes]
+          ..strokeCap = StrokeCap.round
+          ..strokeWidth = (i % _sizes + 1) / 4,
+      );
+    }
   }
 }
 
-class _Ember {
-  _Ember(math.Random r, this.x, this.y, this.colour, Offset source)
-    : size = 1.6 + r.nextDouble() * r.nextDouble() * 5.2,
-      phase = r.nextDouble() * 6.28,
-      speed = 0.25 + r.nextDouble() * 0.55,
-      wait = r.nextDouble() * 0.55,
-      time = 0.75 + r.nextDouble() * 0.8,
-      sway = (r.nextDouble() - 0.5) * 190,
-      fromX = source.dx + (r.nextDouble() - 0.5) * 220,
-      fromY = source.dy + (r.nextDouble() - 0.5) * 26;
+/// What a spark does once it is in its place: one of an edge holds it, one
+/// inside the flame climbs a little and is lit again, one of the number only
+/// shimmers.
+enum _Of { edge, fire, number }
 
-  final double x, y, size, phase, speed, wait, time, sway, fromX, fromY;
+class _Ember {
+  _Ember(math.Random r, this.at, this.size, this.colour, this.of, Offset source)
+    : phase = r.nextDouble() * 6.28,
+      speed = 0.3 + r.nextDouble() * 0.5,
+      wait = switch (of) {
+        _Of.number => 0.5 + r.nextDouble() * 0.5,
+        _ => r.nextDouble() * 0.55,
+      },
+      time = 0.75 + r.nextDouble() * 0.7,
+      sway = (r.nextDouble() - 0.5) * 190,
+      from = Offset(
+        source.dx + (r.nextDouble() - 0.5) * 220,
+        source.dy + (r.nextDouble() - 0.5) * 26,
+      );
+
+  final Offset at, from;
+  final double size, phase, speed, wait, time, sway;
   final int colour;
+  final _Of of;
 }
 
-/// The flame made of sparks: they rise from where the finger held and come
-/// together into it, then live: each breathes up and is lit again, and a few
-/// break away.
+/// The promise, made of sparks: they rise from where the finger held and come
+/// together into the flame's three shapes, each in its colour, and into the
+/// number of days at its heart; then they live, and a few break away.
 class EmberFlame extends StatefulWidget {
   const EmberFlame({
     super.key,
+    required this.days,
     required this.centre,
     required this.size,
     required this.from,
-    this.count = 1700,
   });
+
+  final int days;
 
   /// Where the flame stands, as a share of the room it is given.
   final Alignment centre;
@@ -255,7 +228,6 @@ class EmberFlame extends StatefulWidget {
 
   /// Where the sparks come from, in the same measure as [centre].
   final Alignment from;
-  final int count;
 
   @override
   State<EmberFlame> createState() => _EmberFlameState();
@@ -288,67 +260,109 @@ class _EmberFlameState extends State<EmberFlame>
   }
 
   List<_Ember>? _embers;
-  Size? _for;
+  Object? _for;
 
   List<_Ember> _made(Size size) {
-    if (_embers != null && _for == size) return _embers!;
-    _for = size;
+    final Object now = (size, widget.days, widget.size, widget.centre);
+    if (_embers != null && _for == now) return _embers!;
+    _for = now;
     final math.Random r = math.Random(11);
-    final Path shape = flamePath();
-    final ui.PathMetric edge = shape.computeMetrics().first;
     final double u = widget.size / 24;
     final Offset c = widget.centre.alongSize(size);
     final Offset source = widget.from.alongSize(size);
-    // Three flames one in the other, hotter towards the heart.
-    const List<(double, double, double, List<int>)> layers = [
-      (0, 0, 1, [0, 1, 2]),
-      (2.4, 4.7, 0.8, [2, 3]),
-      (4.8, 9.4, 0.6, [4, 5, 6]),
-    ];
+    Offset at(Offset o) => c + Offset(o.dx - 12, o.dy - 12.5) * u;
+    final List<Path> shapes = [flamePath(), middlePath(), heartPath()];
+    // A point is a point whatever the phone: on a small one there are fewer.
+    final double k = (widget.size / 328).clamp(0.72, 1.15);
     final List<_Ember> made = [];
-    for (int i = 0; i < widget.count; i++) {
-      final int z = i % 10;
-      final int k = z < 5
-          ? 0
-          : z < 8
-          ? 1
-          : 2;
-      final (double a, double b, double q, List<int> inks) = layers[k];
-      double x, y;
-      if (r.nextDouble() < (k == 0 ? 0.66 : 0.5)) {
-        final Offset o = edge
-            .getTangentForOffset(r.nextDouble() * edge.length)!
-            .position;
-        x = o.dx + (r.nextDouble() - 0.5) * 0.5;
-        y = o.dy + (r.nextDouble() - 0.5) * 0.5;
-      } else {
-        do {
-          x = 3 + r.nextDouble() * 18;
-          y = r.nextDouble() * 24;
-        } while (!shape.contains(Offset(x, y)));
+    for (final (int part, List<int> inks) in const [
+      [0, 0, 1],
+      [2, 2, 3],
+      [4, 4, 5],
+    ].indexed) {
+      // Its edge: sparks of one size at one distance, so that it is a line.
+      final ui.PathMetric edge = shapes[part].computeMetrics().first;
+      final int round = (edge.length * u / (4.9 * k)).round();
+      final List<Offset> line = [
+        for (int i = 0; i < round; i++)
+          edge.getTangentForOffset(edge.length * i / round)!.position,
+      ];
+      for (final Offset o in line) {
+        made.add(_Ember(r, at(o), 1.9 * k, inks.first, _Of.edge, source));
       }
-      made.add(
-        _Ember(
-          r,
-          c.dx + (a + x * q - 12) * u,
-          c.dy + (b + y * q - 12.5) * u,
-          inks[r.nextInt(inks.length)],
-          source,
-        ),
-      );
+      // And its fire, as far as the shape inside it: every size, never two
+      // one on the other. The heart is left to the number.
+      if (part == 2) continue;
+      final Path inner = shapes[part + 1];
+      final double apart = 5.9 * k / u;
+      final Map<(int, int), List<Offset>> near = {};
+      bool free(Offset p) {
+        final int cx = p.dx ~/ apart, cy = p.dy ~/ apart;
+        for (int i = cx - 1; i <= cx + 1; i++) {
+          for (int j = cy - 1; j <= cy + 1; j++) {
+            for (final Offset o in near[(i, j)] ?? const <Offset>[]) {
+              if ((o - p).distanceSquared < apart * apart) return false;
+            }
+          }
+        }
+        return true;
+      }
+
+      void keep(Offset p) =>
+          (near[(p.dx ~/ apart, p.dy ~/ apart)] ??= []).add(p);
+      line.forEach(keep);
+      final ui.PathMetric inside = inner.computeMetrics().first;
+      for (double l = 0; l < inside.length; l += apart * 0.8) {
+        keep(inside.getTangentForOffset(l)!.position);
+      }
+      for (int i = 0; i < 9000; i++) {
+        final Offset p = Offset(3 + r.nextDouble() * 18, r.nextDouble() * 24);
+        if (!shapes[part].contains(p) || inner.contains(p) || !free(p)) {
+          continue;
+        }
+        keep(p);
+        made.add(
+          _Ember(
+            r,
+            at(p),
+            (1.2 + r.nextDouble() * 1.6) * k,
+            inks[r.nextInt(3)],
+            _Of.fire,
+            source,
+          ),
+        );
+      }
+    }
+    // The number, in the middle of the heart and as large as it holds.
+    final List<DotFigure> figures = [
+      for (final String d in '${widget.days}'.split(''))
+        dotFigure(int.parse(d)),
+    ];
+    final double set = u * (figures.length > 1 ? 8.1 : 10.2);
+    final double wide = figures.fold<double>(0, (w, f) => w + f.wide) * set;
+    Offset pen =
+        at(const Offset(12, 17.1)) - Offset(wide / 2, kDotsTall * set / 2);
+    for (final DotFigure f in figures) {
+      for (final Offset o in f.dots) {
+        made.add(_Ember(r, pen + o * set, 0.0127 * set, 6, _Of.number, source));
+      }
+      pen += Offset(f.wide * set, 0);
     }
     return _embers = made;
   }
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) => CustomPaint(
-      size: box.biggest,
-      painter: _EmberPainter(
-        _made(box.biggest),
-        time: _time,
-        centre: widget.centre.alongSize(box.biggest),
-        size: widget.size,
+  Widget build(BuildContext context) => Semantics(
+    label: '${widget.days}',
+    child: LayoutBuilder(
+      builder: (context, box) => CustomPaint(
+        size: box.biggest,
+        painter: _EmberPainter(
+          _made(box.biggest),
+          time: _time,
+          centre: widget.centre.alongSize(box.biggest),
+          size: widget.size,
+        ),
       ),
     ),
   );
@@ -367,7 +381,7 @@ class _EmberPainter extends CustomPainter {
   final Offset centre;
   final double size;
 
-  late final _Cloud _cloud = _Cloud(embers.length + _loose.length);
+  final _Cloud _cloud = _Cloud();
 
   /// The ones that break away.
   static final List<(double, double, double, double, double, int)> _loose = () {
@@ -379,8 +393,8 @@ class _EmberPainter extends CustomPainter {
           0.16 + r.nextDouble() * 0.2,
           (r.nextDouble() - 0.5) * 0.62,
           r.nextDouble() * 6.28,
-          1.4 + r.nextDouble() * 3.4,
-          const [4, 2, 0][r.nextInt(3)],
+          0.9 + r.nextDouble() * 1.9,
+          const [4, 2, 1][r.nextInt(3)],
         ),
     ];
   }();
@@ -389,35 +403,51 @@ class _EmberPainter extends CustomPainter {
   void paint(Canvas canvas, Size box) {
     final double t = time.value;
     _cloud.clear();
+    if (t > 1.1) {
+      for (final (double f, double v, double x, double w, double r, int ink)
+          in _loose) {
+        final double k = (t * v + f) % 1;
+        // They leave from the flame's head, never across its heart.
+        _cloud.add(
+          centre.dx + x * size * (0.42 + 0.3 * k) + math.sin(t * 1.7 + w) * 9,
+          centre.dy - size * (0.24 + 0.5 * k),
+          r * math.sin(k * math.pi) * ((t - 1.1) * 1.2).clamp(0, 1),
+          ink,
+        );
+      }
+    }
     for (final _Ember o in embers) {
       final double k = ((t - o.wait) / o.time).clamp(0, 1);
       if (k <= 0) continue;
       final double e = 1 - math.pow(1 - k, 3.2).toDouble();
       final double live = ((t - o.wait - o.time) * 1.4).clamp(0, 1);
       final double f = (t * o.speed + o.phase) % 1;
-      final double x =
-          o.fromX +
-          (o.x - o.fromX) * e +
-          math.sin(o.phase + t * 3.2) * (1 - e) * 0.5 * o.sway +
-          math.sin(t * 2.1 + o.phase) * 1.1 * live;
-      final double y = o.fromY + (o.y - o.fromY) * e - f * 9 * live;
-      final double a =
-          (k < 0.12 ? k / 0.12 : 1) *
-          (1 - live + live * (0.34 + 0.66 * math.sin(f * math.pi)));
-      _cloud.add(x, y, o.size * (1 + (1 - e) * 0.7), o.colour, a);
-    }
-    if (t > 1.1) {
-      for (final (double f, double v, double x, double w, double r, int ink)
-          in _loose) {
-        final double k = (t * v + f) % 1;
-        _cloud.add(
-          centre.dx + x * size * (0.5 + 0.5 * k) + math.sin(t * 1.7 + w) * 9,
-          centre.dy + size * 0.2 - k * size * 1.02,
-          r,
-          ink,
-          math.sin(k * math.pi) * 0.85 * ((t - 1.1) * 1.2).clamp(0, 1),
-        );
-      }
+      // How it lives in its place: where to, and how large.
+      final (double dx, double dy, double grown) = switch (o.of) {
+        _Of.edge => (
+          math.sin(t * 2.3 + o.phase) * 0.35,
+          math.cos(t * 1.9 + o.phase) * 0.35,
+          0.94 + 0.1 * math.sin(t * 3 + o.phase),
+        ),
+        _Of.fire => (
+          math.sin(t * 2.1 + o.phase) * 0.9,
+          3 - f * 6,
+          0.42 + 0.72 * math.sin(f * math.pi),
+        ),
+        _Of.number => (0, 0, 0.97 + 0.06 * math.sin(t * 4 + o.phase)),
+      };
+      _cloud.add(
+        o.from.dx +
+            (o.at.dx - o.from.dx) * e +
+            math.sin(o.phase + t * 3.2) * (1 - e) * 0.5 * o.sway +
+            dx * live,
+        o.from.dy + (o.at.dy - o.from.dy) * e + dy * live,
+        o.size *
+            (1 + (1 - e) * 0.3) *
+            (k < 0.12 ? k / 0.12 : 1) *
+            (1 - live + live * grown),
+        o.colour,
+      );
     }
     _cloud.paint(canvas);
   }
@@ -454,7 +484,7 @@ class _RisingSparksState extends State<RisingSparks>
   final List<_Spark> _sparks = [];
   final math.Random _r = math.Random();
   final ValueNotifier<int> _frame = ValueNotifier(0);
-  final _Cloud _cloud = _Cloud(700);
+  final _Cloud _cloud = _Cloud();
   Duration _last = Duration.zero;
   Size _size = Size.zero;
 
@@ -488,8 +518,8 @@ class _RisingSparksState extends State<RisingSparks>
             (_r.nextDouble() - 0.5) * 46,
             -(90 + _r.nextDouble() * 330 * (0.4 + k)),
             0.7 + _r.nextDouble() * 0.9,
-            1.5 + _r.nextDouble() * 4.5,
-            const [4, 5, 2, 1][_r.nextInt(4)],
+            1.1 + _r.nextDouble() * _r.nextDouble() * 3,
+            const [4, 3, 2, 1][_r.nextInt(4)],
           ),
         );
       }
@@ -503,7 +533,7 @@ class _RisingSparksState extends State<RisingSparks>
     });
     _cloud.clear();
     for (final _Spark s in _sparks) {
-      _cloud.add(s.x, s.y, s.r, s.ink, math.min(1, s.left * 1.5));
+      _cloud.add(s.x, s.y, s.r * math.min(1, s.left * 1.6), s.ink);
     }
     _frame.value++;
     if (_sparks.isEmpty && k <= 0.02) _ticker.stop();

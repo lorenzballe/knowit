@@ -127,7 +127,7 @@ class _StartCardsState extends State<StartCards> {
     _enter(_index);
     if (mounted) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) setState(_bar);
+        if (mounted) setState(() {});
       });
     }
   }
@@ -221,13 +221,6 @@ class _StartCardsState extends State<StartCards> {
     if (!_played) _still = Timer(const Duration(milliseconds: 6500), _gave);
   }
 
-  void _bar() {
-    if (_deck.isEmpty) return;
-    widget.model
-      ..within = ((_index + 0.35) / _deck.length).clamp(0, 1)
-      ..touch();
-  }
-
   Future<void> _advance() async {
     final int at = _index;
     if (at >= _deck.length) return;
@@ -244,7 +237,6 @@ class _StartCardsState extends State<StartCards> {
       if (_index < _deck.length) _enter(_index);
     });
     widget.model.seconds = _before + _clock.elapsed.inSeconds;
-    _bar();
     if (_index >= _deck.length) {
       // A breath on the empty table; longer where the note is still up.
       _after(down ? 1000 : 380, widget.onDone);

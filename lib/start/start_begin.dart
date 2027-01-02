@@ -15,6 +15,7 @@ import 'package:purchases_flutter/purchases_flutter.dart' show Package;
 
 import '../data/books.dart';
 import '../data/pill_bank.dart';
+import '../data/topics.dart' show inkOn, topicKeyForName;
 import '../explore/blocks/core/books_block.dart' show BookCover;
 import '../l10n/dates.dart';
 import '../l10n/l10n.dart';
@@ -33,6 +34,7 @@ import '../theme.dart';
 import '../utils/reminders.dart' show remindersSupported;
 import '../widgets/deeper_sheet.dart' show cardAiOn;
 import '../widgets/fit_text.dart';
+import '../widgets/subject_icon.dart';
 import '../widgets/ui.dart' show clockTime;
 import 'start_flame.dart';
 import 'start_icons.dart';
@@ -48,77 +50,15 @@ import 'start_tastes.dart';
 // ── Put together ────────────────────────────────────────────────────────
 
 /// Every answer, come back as the thing it made: today's five, the book, the
-/// path's first step, the goal and its hour. They light one by one as they
-/// are made, once.
-class StartReady extends StatefulWidget {
+/// path's first step, the goal and its hour.
+class StartReady extends StatelessWidget {
   const StartReady({super.key, required this.model});
 
   final StartModel model;
 
-  @override
-  State<StartReady> createState() => _StartReadyState();
-}
-
-class _StartReadyState extends State<StartReady>
-    with SingleTickerProviderStateMixin {
-  /// What the four take as built, in milliseconds; the server's number
-  /// stretches or shortens it whole.
-  static const double _span = 3320;
-
-  late final AnimationController _make = AnimationController(
-    vsync: this,
-    duration: Duration(milliseconds: math.max(1, kStartMaking.value)),
-  );
-  int _lit = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    _make.addListener(_feel);
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_make.status != AnimationStatus.dismissed) return;
-    if (widget.model.made ||
-        kStartMaking.value <= 0 ||
-        MediaQuery.disableAnimationsOf(context)) {
-      _make.value = 1;
-      if (!widget.model.made) {
-        widget.model.made = true;
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) widget.model.touch();
-        });
-      }
-      return;
-    }
-    _make.forward().whenComplete(() {
-      if (!mounted) return;
-      HapticFeedback.mediumImpact();
-      widget.model.made = true;
-      widget.model.touch();
-    });
-  }
-
-  void _feel() {
-    final int lit = [
-      for (int i = 0; i < 4; i++)
-        if (_make.value * _span >= 350 + i * 640 + 760) i,
-    ].length;
-    if (lit > _lit && !widget.model.made) HapticFeedback.selectionClick();
-    _lit = lit;
-  }
-
-  @override
-  void dispose() {
-    _make.dispose();
-    super.dispose();
-  }
-
   String _line(BuildContext context) {
     final l = context.l10n;
-    return switch (widget.model.why) {
+    return switch (model.why) {
       LearnWhy.curiosity => l.startReadyCuriosity,
       LearnWhy.work => l.startReadyWork,
       LearnWhy.impress => l.startReadyImpress,
@@ -131,139 +71,294 @@ class _StartReadyState extends State<StartReady>
   Widget build(BuildContext context) {
     final l = context.l10n;
     final StartGeo geo = StartGeo.of(context);
-    final bool made = widget.model.made;
-    Widget turn(Widget child) => AnimatedSwitcher(
-      duration: const Duration(milliseconds: 420),
-      reverseDuration: const Duration(milliseconds: 160),
-      switchInCurve: kStartEase,
-      layoutBuilder: (now, before) =>
-          Stack(alignment: Alignment.topCenter, children: [...before, ?now]),
-      child: child,
-    );
     final double gap = geo.pick(10, small: 8);
-    final double tile = geo.pick(204, middle: 186, small: 150);
-    final CardBook? book = widget.model.startBook;
-    final LearnPath? path = startPath(widget.model);
+    final double tile = geo.pick(252, middle: 204, small: 162);
+    final CardBook? book = model.startBook;
+    final LearnPath? path = startPath(model);
+    final List<String> parts = kStartReady.value;
+    Widget glass(Widget child) => StartGlass(
+      radius: 22,
+      child: ClipRRect(borderRadius: BorderRadius.circular(22), child: child),
+    );
+    Widget? of(String part) => switch (part) {
+      'hand' => Expanded(child: _Hand(model: model)),
+      'five' => glass(_Five(model: model)),
+      'picks' when book != null || path != null => SizedBox(
+        height: tile,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (book != null) Expanded(child: glass(_BookTile(book: book))),
+            if (book != null && path != null) SizedBox(width: gap),
+            if (path != null) Expanded(child: glass(_PathTile(path: path))),
+          ],
+        ),
+      ),
+      'plan' => Rise(3, after: 260, child: _Plan(model: model)),
+      _ => null,
+    };
     return StartPageFrame(
-      title: turn(
-        StartTitle(
-          made ? l.startReadyTitle : l.startMakingTitle,
-          key: ValueKey('title-$made'),
-        ),
-      ),
-      sub: turn(
-        StartSub(
-          made ? _line(context) : l.startMakingLine,
-          key: ValueKey('line-$made'),
-        ),
-      ),
-      needs: geo.pick(500, middle: 470, small: 385),
+      title: StartTitle(l.startReadyTitle),
+      sub: StartSub(_line(context)),
+      needs: geo.pick(480, middle: 440, small: 360),
       child: Padding(
-        padding: EdgeInsets.only(top: geo.pick(24, middle: 18, small: 12)),
-        child: Rise(
-          2,
-          child: AnimatedBuilder(
-            animation: _make,
-            builder: (context, _) => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _tile(0, child: _Five(model: widget.model)),
-                SizedBox(height: gap),
-                if (book != null || path != null) ...[
-                  SizedBox(
-                    height: tile,
-                    child: Row(
-                      children: [
-                        if (book != null)
-                          Expanded(
-                            child: _tile(1, child: _BookTile(book: book)),
-                          ),
-                        if (book != null && path != null) SizedBox(width: gap),
-                        if (path != null)
-                          Expanded(
-                            child: _tile(2, child: _PathTile(path: path)),
-                          ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(height: gap),
-                ],
-                _tile(3, child: _Promise(model: widget.model)),
-              ],
-            ),
-          ),
+        padding: EdgeInsets.only(
+          top: geo.pick(24, middle: 18, small: 10),
+          bottom: geo.pick(6, small: 0),
         ),
-      ),
-    );
-  }
-
-  Widget _tile(int i, {required Widget child}) {
-    final double ms = _make.value * _span;
-    final double from = 350 + i * 640;
-    // Its edge lights while it is being made, and what is in it comes up as
-    // the light goes.
-    final double edge = widget.model.made && _make.value >= 1
-        ? 0
-        : ((ms - from) / 250).clamp(0.0, 1.0) *
-              (1 - ((ms - from - 760) / 700).clamp(0.0, 1.0));
-    final double k = kStartEase.transform(
-      ((ms - from - 700) / 620).clamp(0, 1),
-    );
-    return CustomPaint(
-      foregroundPainter: _EdgePainter(edge),
-      child: StartGlass(
-        radius: 22,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(22),
-          child: Opacity(
-            opacity: k.clamp(0, 1),
-            child: Transform.translate(
-              offset: Offset(0, 12 * (1 - k)),
-              child: child,
-            ),
-          ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (int i, String part) in parts.indexed)
+              if (of(part) case final Widget w) ...[
+                if (i > 0) SizedBox(height: gap),
+                w,
+              ],
+          ],
         ),
       ),
     );
   }
 }
 
-/// The light running round a tile while it is being made.
-class _EdgePainter extends CustomPainter {
-  const _EdgePainter(this.k);
+/// Today's five, closed: a hand of cards, each in its subject's colour with
+/// its sign at the corner. What they ask is for Today to say.
+class _Hand extends StatefulWidget {
+  const _Hand({required this.model});
 
-  final double k;
+  final StartModel model;
 
   @override
-  void paint(Canvas canvas, Size size) {
-    if (k <= 0) return;
-    final RRect r = RRect.fromRectAndRadius(
-      Offset.zero & size,
-      const Radius.circular(22),
-    );
-    canvas
-      ..drawRRect(
-        r.deflate(0.8),
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.6
-          ..color = Colors.white.withValues(alpha: 0.86 * k),
-      )
-      ..save()
-      ..clipRRect(r)
-      ..drawRRect(
-        r.deflate(-3),
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 12
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 11)
-          ..color = Colors.white.withValues(alpha: 0.34 * k),
-      )
-      ..restore();
+  State<_Hand> createState() => _HandState();
+}
+
+class _HandState extends State<_Hand> with SingleTickerProviderStateMixin {
+  late final AnimationController _open = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1150),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_open.value > 0 || _open.isAnimating) return;
+    MediaQuery.disableAnimationsOf(context) ? _open.value = 1 : _open.forward();
   }
 
   @override
-  bool shouldRepaint(_EdgePainter old) => old.k != k;
+  void dispose() {
+    _open.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final StartGeo geo = StartGeo.of(context);
+    final List<Pill> five = widget.model.app.todaysDeck.take(5).toList();
+    return Semantics(
+      label: [for (final Pill p in five) context.l10n.subjectOf(p.topic)]
+          .join(', '),
+      child: ExcludeSemantics(
+        child: LayoutBuilder(
+          builder: (context, box) {
+            // How far apart two cards are, and how far below its foot a card
+            // turns: what makes five of them as wide as the page.
+            const double apart = 8.6 * math.pi / 180, below = 0.45;
+            final double half = (five.length - 1) / 2;
+            final double h = math.min(
+              300,
+              math.min(
+                box.maxHeight / 1.16,
+                (box.maxWidth + geo.side * 1.5) /
+                    (2 * (0.5 + below) * math.sin(apart * half) +
+                        StartCardFace.ratio * math.cos(apart * half) +
+                        math.sin(apart * half)),
+              ),
+            );
+            final double w = h * StartCardFace.ratio;
+            return AnimatedBuilder(
+              animation: _open,
+              builder: (context, _) {
+                final double k = const Interval(
+                  0.18,
+                  1,
+                  curve: Cubic(0.2, 1.22, 0.36, 1),
+                ).transform(_open.value);
+                final double seen = (_open.value * 5).clamp(0, 1);
+                return Opacity(
+                  opacity: seen,
+                  child: Stack(
+                    alignment: const Alignment(0, -0.35),
+                    clipBehavior: Clip.none,
+                    children: [
+                      for (final (int i, Pill p) in five.indexed)
+                        Transform.rotate(
+                          angle: apart * (i - half) * k,
+                          alignment: const Alignment(0, 1 + 2 * below),
+                          child: Transform.scale(
+                            scale: 0.86 + 0.14 * k,
+                            child: SizedBox(
+                              width: w,
+                              height: h,
+                              child: _Closed(card: p, model: widget.model),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                );
+              },
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+/// A card from behind: its subject's colour, its sign, the app's letter.
+class _Closed extends StatelessWidget {
+  const _Closed({required this.card, required this.model});
+
+  final Pill card;
+  final StartModel model;
+
+  @override
+  Widget build(BuildContext context) {
+    final String? key = topicKeyForName(card.topic);
+    final Color colour = key == null
+        ? card.color
+        : model.subject(key)?.color ?? card.color;
+    final Color ink = inkOn(colour);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final double w = box.maxWidth;
+        return DecoratedBox(
+          decoration: BoxDecoration(
+            color: colour,
+            borderRadius: BorderRadius.circular(w * 0.12),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x80000000),
+                blurRadius: 16,
+                offset: Offset(-3, 4),
+              ),
+            ],
+          ),
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: Padding(
+                  padding: EdgeInsets.all(w * 0.045),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(w * 0.08),
+                      border: Border.all(
+                        color: ink.withValues(alpha: 0.26),
+                        width: 1.2,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                left: w * 0.105,
+                top: w * 0.11,
+                child: SubjectIcon(
+                  subject: card.topic,
+                  size: w * 0.15,
+                  ink: ink,
+                  stroke: 2.1,
+                ),
+              ),
+              Center(
+                child: Text(
+                  'A',
+                  textScaler: TextScaler.noScaling,
+                  style: AppText.display(
+                    size: w * 0.62,
+                    height: 1,
+                    weight: FontWeight.w700,
+                    color: ink.withValues(alpha: 0.9),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// What was chosen, in three lines: how much a day, when the app calls, how
+/// far the promise goes.
+class _Plan extends StatelessWidget {
+  const _Plan({required this.model});
+
+  final StartModel model;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final StartGeo geo = StartGeo.of(context);
+    final bool calls =
+        remindersSupported &&
+        (model.reminded ?? model.app.notificationsAllowed) &&
+        model.app.notificationsOn;
+    final List<(String, String)> said = [
+      (l.startReadyEvery, l.startReadyDaily),
+      (
+        l.profileTipReminder,
+        calls ? clockTime(context, model.at) : l.startReadySilent,
+      ),
+      (l.startPassGoal, l.mathsDailyStreak(model.goal)),
+    ];
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final (int i, (String what, String how)) in said.indexed)
+          Container(
+            constraints: BoxConstraints(
+              minHeight: geo.pick(52, middle: 46, small: 40),
+            ),
+            decoration: BoxDecoration(
+              border: i == 0
+                  ? null
+                  : const Border(top: BorderSide(color: kStartLine)),
+            ),
+            child: Row(
+              children: [
+                Text(
+                  what,
+                  maxLines: 1,
+                  style: AppText.body(
+                    size: 16,
+                    height: 22 / 16,
+                    color: kStartMuted,
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: FitText(
+                    how,
+                    maxLines: 1,
+                    minSize: 12,
+                    textAlign: TextAlign.end,
+                    style: AppText.body(
+                      size: 16,
+                      height: 22 / 16,
+                      weight: FontWeight.w600,
+                      color: kStartInk,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
 }
 
 /// Today's five, the ones already read ticked.
@@ -385,10 +480,11 @@ class _Under extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
+        FitText(
           name,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+          maxLines: name.length > 20 ? 2 : 1,
+          minSize: 14,
+          ellipsis: true,
           style: AppText.display(
             size: StartGeo.of(context).pick(17, small: 15),
             height: 21 / 17,
@@ -415,7 +511,7 @@ class _BookTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final StartGeo geo = StartGeo.of(context);
-    final double h = geo.pick(123, middle: 110, small: 84);
+    final double h = geo.pick(165, middle: 126, small: 94);
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -473,69 +569,6 @@ class _PathTile extends StatelessWidget {
       ),
     ],
   );
-}
-
-/// The goal, and the hour the app will call at.
-class _Promise extends StatelessWidget {
-  const _Promise({required this.model});
-
-  final StartModel model;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final bool calls =
-        remindersSupported &&
-        (model.reminded ?? model.app.notificationsAllowed) &&
-        model.app.notificationsOn;
-    return SizedBox(
-      height: StartGeo.of(context).pick(60, small: 50),
-      child: Padding(
-        padding: const EdgeInsetsDirectional.only(start: 13, end: 18),
-        child: Row(
-          children: [
-            const SizedBox(
-              width: 34,
-              child: OverflowBox(
-                maxWidth: 60,
-                maxHeight: 60,
-                child: StartFlame(width: 44, halo: 0.6),
-              ),
-            ),
-            const SizedBox(width: 11),
-            Expanded(
-              child: FitText(
-                l.mathsDailyStreak(model.goal),
-                maxLines: 1,
-                minSize: 12,
-                style: AppText.body(
-                  size: 16,
-                  height: 21 / 16,
-                  weight: FontWeight.w600,
-                  color: kStartInk,
-                ),
-              ),
-            ),
-            const SizedBox(width: 10),
-            if (calls) ...[
-              const StartSign('bell', size: 17, ink: kStartMuted, weight: 1.9),
-              const SizedBox(width: 7),
-            ],
-            Text(
-              calls ? clockTime(context, model.at) : l.startReadySilent,
-              maxLines: 1,
-              style: AppText.body(
-                size: 15,
-                height: 20 / 15,
-                weight: FontWeight.w500,
-                color: kStartMuted,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }
 
 // ── Kept ────────────────────────────────────────────────────────────────
@@ -805,7 +838,7 @@ class _StartOfferState extends State<StartOffer> {
             child: OverflowBox(
               maxWidth: size * 1.4,
               maxHeight: size * 1.4,
-              child: StartFlame(width: size * 1.2, halo: 0.6),
+              child: StartFlame(width: size * 1.2),
             ),
           ),
           title: l.startOfferFreezes,

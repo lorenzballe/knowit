@@ -14895,10 +14895,10 @@ abstract class AppLocalizations {
   /// **'How much do you know?'**
   String get startLevelTitle;
 
-  /// Under it: the cards start at the level the reader says
+  /// The start, under How much do you know?: each subject is a column the finger fills.
   ///
   /// In en, this message translates to:
-  /// **'We’ll start from there.'**
+  /// **'Slide up or down. We’ll start from there.'**
   String get startLevelLine;
 
   /// The lowest level, on a switch of three
@@ -15381,10 +15381,10 @@ abstract class AppLocalizations {
   /// **'{subject}, step 1'**
   String startReadyStep(String subject);
 
-  /// Where the reader wanted no reminder
+  /// The start made ready: beside Reminder, when there is none
   ///
   /// In en, this message translates to:
-  /// **'No reminder'**
+  /// **'Off'**
   String get startReadySilent;
 
   /// Saves the start to an account
@@ -15602,6 +15602,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You pick the ones you love.'**
   String get startOpenTwentyLine;
+
+  /// The start: under 7 days, how hard that promise is: between Easy and Serious.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady'**
+  String get startGoalSteady;
+
+  /// The start made ready: the label of how much a day
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get startReadyEvery;
+
+  /// The start made ready: how much a day, beside its label
+  ///
+  /// In en, this message translates to:
+  /// **'5 cards, 2 minutes'**
+  String get startReadyDaily;
 }
 
 class _AppLocalizationsDelegate

@@ -8,6 +8,8 @@
 //         built), tall, small, android, text (the reader's letters at 1.4);
 //         more than one and each has its own folder
 // DPR     pixels a point (3)
+// OFF     switches the server turns off, by name, separated by commas
+// SET     numbers the server sets, name:value, separated by commas
 //
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:async';
@@ -141,6 +143,8 @@ class _Shot {
     this.at,
     this.lay,
     this.film = 0,
+    this.hold = false,
+    this.tap,
   });
 
   final String name;
@@ -159,6 +163,12 @@ class _Shot {
   /// become the wall.
   final double? at;
   final double? lay;
+
+  /// Taken with a finger on the button that is held.
+  final bool hold;
+
+  /// Touched once the page stands, and taken a moment after.
+  final String? tap;
 
   /// How many frames of it to keep, a twentieth of a second apart, as the
   /// phone goes by itself: FILM=1 makes them, for a video.
@@ -179,6 +189,8 @@ void _all(StartModel m) {
 final List<_Shot> _shots = [
   if (Platform.environment['FILM'] != null)
     const _Shot('00-film', null, film: 350),
+  if (Platform.environment['FILM'] != null)
+    const _Shot('12-film', StartPage.goal, say: _all, film: 212),
   const _Shot('01-welcome-0-ring', null, wait: 24, lay: 0),
   const _Shot('01-welcome-1-open', null, wait: 24, lay: 0.42),
   const _Shot('01-welcome-2-land', null, wait: 24, lay: 0.78),
@@ -191,8 +203,19 @@ final List<_Shot> _shots = [
   const _Shot('01-welcome-9-source', null, wait: 24, at: 3),
   const _Shot('01-welcome-9-tomorrow', null, wait: 24, at: 4),
   const _Shot('02-back', null, wait: 46),
-  _Shot('03-why', StartPage.why, say: (m) => m.sayWhy(LearnWhy.curiosity)),
+  const _Shot('03-why-none', StartPage.why),
+  for (final LearnWhy w in LearnWhy.values)
+    _Shot('03-why-${w.name}', StartPage.why, say: (m) => m.sayWhy(w)),
   const _Shot('04-three', StartPage.three, say: _all),
+  _Shot(
+    '04-three-none',
+    StartPage.three,
+    say: (m) {
+      for (final String k in [...m.loved]) {
+        m.toggleLoved(k);
+      }
+    },
+  ),
   _Shot(
     '05-level',
     StartPage.level,
@@ -215,54 +238,50 @@ final List<_Shot> _shots = [
       m.touch();
     },
   ),
-  const _Shot('09-skills', StartPage.skills, read: 3, say: _all),
-  const _Shot('10-brake', StartPage.brake, read: 3, say: _all),
+  const _Shot('09-skills', StartPage.skills, say: _all),
+  const _Shot('10-brake', StartPage.brake, say: _all),
   for (final Brake b in Brake.values)
     _Shot(
       '10-brake-${b.name}',
       StartPage.brake,
-      read: 3,
       wait: 44,
       say: (m) {
         _all(m);
         m.sayBrake(b);
       },
     ),
+  const _Shot('11-when', StartPage.when, say: _all),
   for (final ReadWhen w in ReadWhen.values)
     _Shot(
       '11-when-${w.name}',
       StartPage.when,
-      read: 3,
-      say: (m) {
-        _all(m);
-        m.sayWhen(w);
-      },
+      say: _all,
+      tap: 'start-when-${w.name}',
     ),
-  const _Shot('12-goal', StartPage.goal, read: 3, say: _all),
+  const _Shot('12-goal', StartPage.goal, say: _all),
   _Shot(
     '12-goal-30',
     StartPage.goal,
-    read: 3,
     say: (m) {
       _all(m);
       m.sayGoal(30);
     },
   ),
-  const _Shot('13-promised', StartPage.promised, read: 3, say: _all, wait: 50),
-  const _Shot('14-making', StartPage.ready, read: 3, say: _all, wait: 16),
-  const _Shot('14-ready', StartPage.ready, read: 3, say: _all, wait: 60),
-  const _Shot('15-save', StartPage.save, read: 3, say: _all),
+  const _Shot('13-promised', StartPage.promised, say: _all, wait: 50),
+  const _Shot('12-goal-hold', StartPage.goal, say: _all, hold: true),
+  const _Shot('14-making', StartPage.making, say: _all, wait: 20),
+  const _Shot('14-ready', StartPage.ready, say: _all, wait: 60),
+  const _Shot('15-save', StartPage.save, say: _all),
   for (final Brake? b in [null, ...Brake.values])
     _Shot(
       '16-offer${b == null ? '' : '-${b.name}'}',
       StartPage.offer,
-      read: 3,
       say: (m) {
         _all(m);
         if (b != null) m.sayBrake(b);
       },
     ),
-  const _Shot('17-gift', StartPage.gift, read: 3, say: _all, wait: 40),
+  const _Shot('17-gift', StartPage.gift, say: _all, wait: 40),
 ];
 
 void main() {
@@ -316,6 +335,35 @@ void main() {
         pushWidget: (_) async {},
       );
       await tester.runAsync(app.init);
+      if (_env['OFF'] != null || _env['SET'] != null) {
+        final RemoteConfig now = Remote.config;
+        final Map<String, Object?> said = {
+          ...?now['app'] as Map<String, Object?>?,
+        };
+        Remote.adopt(
+          RemoteConfig(
+            hash: 'off',
+            schema: kRemoteSchema,
+            parts: {
+              ...now.parts,
+              'app': {
+                ...said,
+                'flags': {
+                  ...?said['flags'] as Map<String, Object?>?,
+                  for (final String name in (_env['OFF'] ?? '').split(','))
+                    if (name.isNotEmpty) name: false,
+                },
+                'tunables': {
+                  ...?said['tunables'] as Map<String, Object?>?,
+                  for (final String one in (_env['SET'] ?? '').split(','))
+                    if (one.isNotEmpty)
+                      one.split(':').first: int.parse(one.split(':').last),
+                },
+              },
+            },
+          ),
+        );
+      }
       await tester.runAsync(
         () => app.setLoved(['history', 'space', 'psychology']),
       );
@@ -369,11 +417,24 @@ void main() {
         });
       }
 
+      TestGesture? held;
       for (int f = 0; f < shot.film; f++) {
         if (f % 40 == 0) await decode();
+        if (shot.page != null) {
+          // The goal held to its end, and on from there.
+          if (f == 12) {
+            held = await tester.startGesture(
+              tester.getCenter(find.byKey(const ValueKey('start-hold'))),
+            );
+          }
+          if (f == 44) await held?.up();
+          if (f == 100)
+            await tester.tap(find.byKey(const ValueKey('start-go')));
+        }
         // The finger, page after page.
         const Map<int, int> turns = {126: 1, 214: 2, 262: 3, 300: 4};
-        if (turns[f] case final int page) {
+        if (shot.page == null && turns[f] != null) {
+          final int page = turns[f]!;
           final StartWelcomeState w = tester.state(find.byType(StartWelcome));
           unawaited(w.go(page));
         }
@@ -406,6 +467,21 @@ void main() {
           for (int f = 0; f < 50; f++) {
             await tester.pump(const Duration(milliseconds: 100));
           }
+        }
+      }
+      if (shot.hold) {
+        final TestGesture finger = await tester.startGesture(
+          tester.getCenter(find.byKey(const ValueKey('start-hold'))),
+        );
+        for (int f = 0; f < 70; f++) {
+          await tester.pump(const Duration(milliseconds: 16));
+        }
+        addTearDown(finger.removePointer);
+      }
+      if (shot.tap case final String key) {
+        await tester.tap(find.byKey(ValueKey(key)));
+        for (int f = 0; f < 16; f++) {
+          await tester.pump(const Duration(milliseconds: 100));
         }
       }
       // Said, or a page out of its room would pass for a page.

@@ -12,6 +12,7 @@ import '../data/pill_bank.dart';
 import '../data/reader_profile.dart' show kLovesMost;
 import '../data/topics.dart';
 import '../models/pill.dart';
+import '../screens/crafting_screen.dart' show CraftingScreen;
 import '../screens/mix_screen.dart' show MixSubject, kMixSubjects;
 import '../screens/paywall_screen.dart' show trialOfferDue;
 import '../state/app_state.dart';
@@ -20,35 +21,38 @@ import '../state/personal_answers.dart';
 import '../sync/account.dart';
 import 'start_remote.dart';
 
-/// The four parts the bars at the top count.
-enum StartPart { tastes, taste, rhythm, begin }
-
 /// The pages, by the names the server knows them by ([kStartPages]).
 enum StartPage {
-  why(StartPart.tastes),
-  three(StartPart.tastes),
-  level(StartPart.tastes),
-  cards(StartPart.taste),
-  kept(StartPart.taste),
-  book(StartPart.taste),
-  skills(StartPart.rhythm),
-  brake(StartPart.rhythm),
-  when(StartPart.rhythm),
-  goal(StartPart.rhythm),
+  why(asks: true),
+  three(asks: true),
+  level(asks: true),
+  cards(asks: true),
+  kept(asks: true),
+  book(asks: true),
+  skills(asks: true),
+  brake(asks: true),
+  when(asks: true),
+  goal(asks: true),
 
   /// The goal held to its end: only ever come to from there.
-  promised(StartPart.rhythm),
-  ready(StartPart.begin),
-  save(StartPart.begin),
-  offer(StartPart.begin),
+  promised,
+
+  /// The first five being chosen, a light round the whole screen: only ever
+  /// come to on the way to what they make.
+  making,
+  ready,
+  save,
+  offer,
 
   /// The new reader's gift: only ever come to from the offer declined, or in
   /// its place.
-  gift(StartPart.begin);
+  gift;
 
-  const StartPage(this.part);
+  const StartPage({this.asks = false});
 
-  final StartPart part;
+  /// Whether it asks something of the reader: the ones the dots at the top
+  /// count.
+  final bool asks;
 }
 
 class StartModel extends ChangeNotifier {
@@ -96,8 +100,7 @@ class StartModel extends ChangeNotifier {
   /// How long the real cards took, in seconds.
   int seconds = 0;
 
-  /// Whether the reader's start has been put together on the page that
-  /// shows it: it is not made twice.
+  /// Whether the reader's start has been put together: it is not made twice.
   bool made = false;
 
   /// How many are loved: three, or as many as the server lets.
@@ -122,9 +125,6 @@ class StartModel extends ChangeNotifier {
   /// are in English for now: [StartFlow] says so as it starts.
   bool inEnglish = false;
 
-  /// How far into the page, 0 to 1, for the bar at the top.
-  double within = 0.6;
-
   /// The reason a page is passed over: nothing to show this reader.
   bool stands(StartPage p) => switch (p) {
     StartPage.level => loved.isNotEmpty,
@@ -134,6 +134,7 @@ class StartModel extends ChangeNotifier {
     StartPage.kept => read.isNotEmpty,
     StartPage.book => books.length >= 3,
     StartPage.promised => promised,
+    StartPage.making => !made && CraftingScreen.on,
     StartPage.save => canSave,
     StartPage.offer => trialOfferDue(app),
     StartPage.gift => giftDue(app),
@@ -151,6 +152,7 @@ class StartModel extends ChangeNotifier {
           .where((p) => p.name == name)
           .firstOrNull;
       if (p == null) continue;
+      if (p == StartPage.ready) out.add(StartPage.making);
       out.add(p);
       if (p == StartPage.goal) out.add(StartPage.promised);
       if (p == StartPage.offer) out.add(StartPage.gift);
@@ -161,60 +163,37 @@ class StartModel extends ChangeNotifier {
     return out;
   }
 
-  /// The parts in the order their first pages come.
-  List<StartPart> get parts =>
-      <StartPart>{for (final StartPage p in pages) p.part}.toList();
+  /// The pages that ask something, in order: a dot each.
+  late final List<StartPage> asking = [
+    for (final StartPage p in pages)
+      if (p.asks) p,
+  ];
 
   /// The first page there is to show, or null for none at all.
   StartPage? get first => pages.where(stands).firstOrNull;
 
-  /// The page after [p], or after the whole of its part.
-  StartPage? after(StartPage p, {bool part = false}) {
-    final int at = pages.indexOf(p);
-    for (int i = at + 1; i < pages.length; i++) {
-      if (part && pages[i].part == p.part) continue;
+  /// The page after [p].
+  StartPage? after(StartPage p) {
+    for (int i = pages.indexOf(p) + 1; i < pages.length; i++) {
       if (stands(pages[i])) return pages[i];
     }
     return null;
   }
 
   /// The page to go back to: never the promise, which is only ever the end
-  /// of the one before, nor cards already played.
+  /// of the one before, nor the five being chosen, nor cards already played.
   StartPage? before(StartPage p) {
     for (int i = pages.indexOf(p) - 1; i >= 0; i--) {
-      if (pages[i] == StartPage.promised) continue;
+      if (pages[i] == StartPage.promised || pages[i] == StartPage.making) {
+        continue;
+      }
       if (stands(pages[i])) return pages[i];
     }
     return null;
   }
 
-  /// How full each part's bar is.
-  double fill(StartPart part) {
-    final int now = parts.indexOf(page.part), at = parts.indexOf(part);
-    if (at < now) return 1;
-    if (at > now) return 0;
-    final List<StartPage> of = [
-      for (final StartPage p in pages)
-        if (p.part == part &&
-            p != StartPage.promised &&
-            p != StartPage.gift &&
-            (p == page || pages.indexOf(p) < pages.indexOf(page) || stands(p)))
-          p,
-    ];
-    final StartPage here = switch (page) {
-      StartPage.promised => StartPage.goal,
-      StartPage.gift => of.lastOrNull ?? StartPage.gift,
-      _ => page,
-    };
-    final int i = of.indexOf(here);
-    if (i < 0) return 0.9;
-    final bool end = page == StartPage.promised || page == StartPage.gift;
-    return ((i + (end ? 1 : within)) / of.length).clamp(0.06, 1);
-  }
-
   void go(StartPage to) {
     page = to;
-    within = 0.6;
     notifyListeners();
   }
 
@@ -275,8 +254,13 @@ class StartModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// How many times an hour was touched: each brings its notification down
+  /// (start_rhythm.dart), and until one is, none is picked.
+  int whenSaid = 0;
+
   void sayWhen(ReadWhen w) {
     when = w;
+    whenSaid++;
     notifyListeners();
   }
 
@@ -317,7 +301,7 @@ class StartModel extends ChangeNotifier {
     }
   }
 
-  /// [p] passed over, and the rest of its part with it.
+  /// [p] passed over.
   void skipped(StartPage p) =>
       Analytics.capture('onboarding skipped', {'page': p.name});
 

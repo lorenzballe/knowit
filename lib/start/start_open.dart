@@ -57,7 +57,7 @@ class StartBack extends StatelessWidget {
                   children: [
                     Expanded(
                       child: _Safe(
-                        picture: const StartFlame(width: 24, halo: 0),
+                        picture: const StartFlame(width: 24),
                         name: l.startBackStreak,
                         line: l.startBackStreakSafe,
                       ),
