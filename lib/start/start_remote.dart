@@ -134,6 +134,15 @@ const RemoteNumber kStartHold = RemoteNumber(
   max: 4000,
 );
 
+/// How large the goal's flame stands in its ring of days, in points: its
+/// height.
+const RemoteNumber kStartGoalFlame = RemoteNumber(
+  'start.goalFlame',
+  fallback: 236,
+  min: 150,
+  max: 250,
+);
+
 /// Whether why the reader wants to learn is four cards with their drawings,
 /// or four lines with three real cards under them.
 const RemoteFlag kStartWhyDrawn = RemoteFlag('start.whyDrawn', fallback: true);

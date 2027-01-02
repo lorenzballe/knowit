@@ -377,6 +377,11 @@ class _Walk {
     await tap('start-brake-time');
     await on(looked: 66);
 
+    await wait(44);
+    await tap('start-minutes', x: 0.5, then: 40);
+    await tap('start-minutes', x: 0.84, then: 40);
+    await on(looked: 30);
+
     await wait(40);
     await tap('start-when-evening');
     await on(looked: 84);

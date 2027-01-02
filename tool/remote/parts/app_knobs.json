@@ -103,7 +103,7 @@
   "books.takeaway": {"default": true},
   "lessonAudio": {"default": true},
   "start.new": {"default": true},
-  "start.whyDrawn": {"default": false}
+  "start.whyDrawn": {"default": true}
  },
  "tunables": {
   "deal.best": {"type": "count", "default": 12, "min": 1, "max": 60},
@@ -509,8 +509,8 @@
   },
   "start.pages": {
    "type": "parts",
-   "default": ["why", "three", "level", "skills", "brake", "when", "goal", "ready", "save", "offer"],
-   "of": ["why", "three", "level", "cards", "kept", "book", "skills", "brake", "when", "goal", "ready", "save", "offer"]
+   "default": ["why", "three", "level", "skills", "brake", "minutes", "when", "goal", "ready", "save", "offer"],
+   "of": ["why", "three", "level", "cards", "kept", "book", "skills", "brake", "minutes", "when", "goal", "ready", "save", "offer"]
   },
   "start.reasons": {
    "type": "parts",
@@ -518,7 +518,7 @@
   },
   "start.skills": {
    "type": "parts",
-   "default": ["decisions", "critical", "people", "talk", "money", "focus", "fakes", "persuade", "numbers", "science", "lead", "culture"]
+   "default": ["decisions", "focus", "money", "numbers", "science", "talk", "culture", "critical", "people", "lead", "persuade", "fakes"]
   },
   "start.brakes": {
    "type": "parts",
@@ -526,12 +526,12 @@
   },
   "start.perks": {
    "type": "parts",
-   "default": ["cards", "books", "paths", "ask", "freezes", "misses"]
+   "default": ["cards", "books", "ask", "freezes", "misses"]
   },
   "start.ready": {
    "type": "parts",
-   "default": ["hand", "plan"],
-   "of": ["hand", "five", "picks", "plan"]
+   "default": ["cards", "plan"],
+   "of": ["cards", "hand", "five", "picks", "plan"]
   },
   "start.wall": {
    "type": "cards",
@@ -566,11 +566,14 @@
   "start.holdMs": {"type": "count", "default": 1350, "min": 400, "max": 4000},
   "start.logo": {"type": "count", "default": 74, "min": 40, "max": 110},
   "start.shade": {"type": "count", "default": 62, "min": 40, "max": 80},
-  "start.nudgeMs": {"type": "count", "default": 4200, "min": 1500, "max": 9000},
-  "start.colour": {"type": "count", "default": 0, "min": 0, "max": 260},
+  "start.nudgeMs": {"type": "count", "default": 4200, "min": 1500, "max": 9000, "retired": true},
+  "start.air": {"type": "count", "default": 100, "min": 0, "max": 220},
+  "start.airTall": {"type": "count", "default": 78, "min": 30, "max": 98},
+  "start.goalFlame": {"type": "count", "default": 236, "min": 150, "max": 250},
+  "start.colour": {"type": "count", "default": 100, "min": 0, "max": 260},
   "start.threeLight": {"type": "count", "default": 100, "min": 0, "max": 260},
-  "start.lightTall": {"type": "count", "default": 310, "min": 40, "max": 420},
-  "start.light": {"type": "count", "default": 0, "min": 0, "max": 60}
+  "start.lightTall": {"type": "count", "default": 310, "min": 40, "max": 420, "retired": true},
+  "start.light": {"type": "count", "default": 0, "min": 0, "max": 60, "retired": true}
  },
  "experiments": {
   "push.firstAsk": {"variants": ["cameBack", "firstDay"], "default": "cameBack"},

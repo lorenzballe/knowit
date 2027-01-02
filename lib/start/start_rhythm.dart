@@ -91,14 +91,38 @@ class _StartSkillsState extends State<StartSkills>
           child: LayoutBuilder(
             builder: (context, box) {
               final double w = (box.maxWidth - gap) / 2;
-              final double h = (box.maxHeight - gap * (rows - 1)) / rows;
+              final double h = math.min(
+                (box.maxHeight - gap * (rows - 1)) / rows,
+                96,
+              );
+              // Its sign stands over its name, or beside it where there is no
+              // room for two lines of it: a small phone, or larger letters.
+              final bool over =
+                  h >= 44 + 2.2 * MediaQuery.textScalerOf(context).scale(15.5);
+              final TextStyle style = AppText.display(
+                size: over ? 15.5 : 14.5,
+                weight: FontWeight.w600,
+                height: 1.1,
+                spacing: -0.3,
+              );
+              // One size for the twelve: the longest word decides it.
+              final TextStyle names = style.copyWith(
+                fontSize: startOneSize(
+                  context,
+                  [for (final Skill s in all) l.skillName(s.name)],
+                  style,
+                  width: w - (over ? 22 : 56),
+                  lines: 2,
+                  least: 11.5,
+                ),
+              );
               return Column(
                 key: const ValueKey('start-skills'),
                 children: [
                   for (int r = 0; r < rows; r++) ...[
                     if (r > 0) SizedBox(height: gap),
                     SizedBox(
-                      height: math.min(h, 96),
+                      height: h,
                       child: Rise(
                         1,
                         after: r * 46,
@@ -119,6 +143,8 @@ class _StartSkillsState extends State<StartSkills>
                                           all[r * 2 + c].name,
                                         ),
                                         any: widget.model.skills.isNotEmpty,
+                                        over: over,
+                                        style: names,
                                         onTap: () => _pick(all[r * 2 + c].name),
                                       )
                                     : null,
@@ -145,6 +171,8 @@ class _SkillTile extends StatelessWidget {
     required this.skill,
     required this.on,
     required this.any,
+    required this.over,
+    required this.style,
     required this.onTap,
   });
 
@@ -153,6 +181,10 @@ class _SkillTile extends StatelessWidget {
 
   /// Whether one is picked, this or another.
   final bool any;
+
+  /// Whether its sign stands over its name rather than beside it.
+  final bool over;
+  final TextStyle style;
   final VoidCallback onTap;
 
   @override
@@ -174,55 +206,57 @@ class _SkillTile extends StatelessWidget {
           color: off ? Color.lerp(full, Colors.black, 0.56) : full,
           borderRadius: BorderRadius.circular(geo.pick(20, small: 16)),
         ),
-        child: LayoutBuilder(
-          builder: (context, box) {
-            // Its sign over its name, or beside it where there is no room.
-            final bool tall = box.maxHeight >= 72;
-            final Widget sign = CustomPaint(
-              size: Size.square(tall ? 22 : 21),
-              painter: SkillGlyph(skill, ink),
-            );
-            final Widget words = FitText(
-              name,
-              maxLines: 2,
-              minSize: 12,
-              wholeWords: true,
-              style: AppText.display(
-                size: tall ? 15.5 : 14.5,
-                weight: FontWeight.w600,
-                height: 1.1,
-                spacing: -0.3,
-                color: ink,
-              ),
-            );
-            return Stack(
-              children: [
-                if (tall) ...[
-                  Positioned(left: 13, top: 9, child: sign),
-                  Positioned(left: 14, right: 8, bottom: 9, child: words),
-                ] else
-                  Positioned.fill(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(13, 0, 12, 0),
-                      child: Row(
-                        children: [
-                          sign,
-                          const SizedBox(width: 10),
-                          Expanded(child: words),
-                          if (on) const SizedBox(width: 24),
-                        ],
-                      ),
+        child: over
+            ? Stack(
+                children: [
+                  Positioned(
+                    left: 13,
+                    top: 9,
+                    child: CustomPaint(
+                      size: const Size.square(22),
+                      painter: SkillGlyph(skill, ink),
                     ),
                   ),
-                Positioned(
-                  right: 11,
-                  top: tall ? 10 : (box.maxHeight - 22) / 2,
-                  child: StartTick(on: on, size: 22, disc: ink, ink: full),
+                  Positioned(
+                    left: 14,
+                    right: 8,
+                    bottom: 9,
+                    child: Text(
+                      name,
+                      maxLines: 2,
+                      style: style.copyWith(color: ink),
+                    ),
+                  ),
+                  Positioned(
+                    right: 11,
+                    top: 10,
+                    child: StartTick(on: on, size: 22, disc: ink, ink: full),
+                  ),
+                ],
+              )
+            : Padding(
+                padding: const EdgeInsets.fromLTRB(13, 0, 12, 0),
+                child: Row(
+                  children: [
+                    SizedBox.square(
+                      dimension: 21,
+                      // Here the tick takes the sign's place: beside a name
+                      // this close to the edge it would break the name.
+                      child: on
+                          ? StartTick(on: on, size: 21, disc: ink, ink: full)
+                          : CustomPaint(painter: SkillGlyph(skill, ink)),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        name,
+                        maxLines: 2,
+                        style: style.copyWith(color: ink),
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            );
-          },
-        ),
+              ),
       ),
     );
   }
@@ -350,8 +384,9 @@ class _BrakeAnswer extends StatelessWidget {
           const SizedBox(height: 2),
           FitText(
             why,
-            maxLines: 2,
-            minSize: 13,
+            maxLines: 1,
+            minSize: geo.pick(14, small: 13),
+            balanced: true,
             style: AppText.body(
               size: geo.pick(16, small: 14),
               height: 1.35,
@@ -940,7 +975,11 @@ class StartGoal extends StatelessWidget {
               child: Transform.scale(
                 scale: 1 + 0.16 * k,
                 alignment: _foot,
-                child: LineFlame(days: model.goal, size: 236, held: k),
+                child: LineFlame(
+                  days: model.goal,
+                  size: kStartGoalFlame.value.toDouble(),
+                  held: k,
+                ),
               ),
             ),
           ),
