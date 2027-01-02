@@ -1,0 +1,24 @@
+{
+ "genre": "nature.nature_myths",
+ "strand": "nature.nature_myths.animal_myths",
+ "difficulty": "easy",
+ "answer": "The film crew threw them. The scene in White Wilderness, from 1958, was staged with a few dozen lemmings, a turntable and tight camera angles. Real lemmings spread out when food runs short. They swim across water to find more, and sometimes they drown, but not on purpose.",
+ "move": "Ask what is just outside the frame.",
+ "simply": "Somebody shows you a photo of a boy jumping into a lake, and says he loves it. They do not show you the friend behind him, who pushed. The photo is real. The story is not.",
+ "why": "A camera can only lie by what it leaves out, and it always leaves something out. Before you believe a clip, ask who was standing behind the camera, what came ten seconds earlier, and who gains if you believe it.",
+ "keywords": [
+  "lemmings",
+  "white wilderness",
+  "staged film",
+  "animal myths"
+ ],
+ "era": "twentieth",
+ "region": "americas",
+ "hook": "misconception",
+ "mood": "dark",
+ "numeracy": 0,
+ "source": "Alaska Department of Fish and Game, 2003",
+ "source_kind": "institution",
+ "reference": "https://www.adfg.alaska.gov/index.cfm?adfg=wildlifenews.view_article&articles_id=56",
+ "quote": "The lemmings supposedly committing mass suicide by leaping into the ocean were actually thrown off a cliff by the Disney filmmakers."
+}

@@ -6,8 +6,8 @@
 const String kEmbeddedBank = r'''
 {
  "format": 2,
- "version": 202612301221,
- "built": "2026-12-30T12:21:07Z",
+ "version": 202701021058,
+ "built": "2027-01-02T10:58:59Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -65947,6 +65947,54 @@ const String kEmbeddedBank = r'''
    "disabled": true
   },
   {
+   "id": "history-yamaguchi",
+   "topic": "history",
+   "genre": "history.ordinary_people",
+   "strand": "history.ordinary_people.forgotten_heroes",
+   "kind": "page",
+   "difficulty": "easy",
+   "principle": "none",
+   "question": "Hiroshima, 6 August 1945. Tsutomu Yamaguchi survives the bomb, and gets on a train home. Where is home?",
+   "answer": "Nagasaki. Tsutomu Yamaguchi was in Hiroshima for work, about three kilometres from the first bomb. Burned, he took a train home the next day. On 9 August he was telling his boss what he had seen when the same white light filled the room. He survived that too, and lived to 93.",
+   "move": "Chance keeps no count.",
+   "simply": "Lightning strikes near you, so you run home, thinking it is over. But the sky does not know it has already frightened you. It can flash again over your own house.",
+   "why": "After one disaster it feels as if your share of bad luck is used up. It is not: the next risk starts from zero. That is a reason to keep the seat belt on, and the savings aside, after a narrow escape as much as before it.",
+   "keywords": [
+    "tsutomu yamaguchi",
+    "hiroshima",
+    "nagasaki",
+    "atomic bomb"
+   ],
+   "era": "twentieth",
+   "region": "asia",
+   "hook": "story",
+   "mood": "dark",
+   "numeracy": 1,
+   "abstraction": "concrete",
+   "shelf_life": "evergreen",
+   "mature": false,
+   "language": "en",
+   "figure": "none",
+   "web": {
+    "kit": 2,
+    "touch": "drags",
+    "graded": false,
+    "label": "A steam train in front of a pale disc of light, leaving a town. Drag the train.",
+    "page": "pages/history-yamaguchi.html?v=4b13d95ca1ca",
+    "bytes": 39876,
+    "thumbs": {
+     "front": "thumbs/history-yamaguchi-front.webp?v=a6d8fe42b0d3",
+     "back": "thumbs/history-yamaguchi-back.webp?v=a6d8fe42b0d3"
+    }
+   },
+   "source": "The Independent, 2009",
+   "source_kind": "news_archive",
+   "reference": "https://www.independent.co.uk/news/world/asia/how-i-survived-hiroshima-ndash-and-then-nagasaki-1654294.html",
+   "quote": "he was in the office explaining to his boss how he had almost been killed days before, when suddenly the same white light filled the room.",
+   "written": "2026-12-29",
+   "pick": 2
+  },
+  {
    "id": "human_body-1",
    "topic": "human_body",
    "genre": "human_body.the_brain",
@@ -100333,6 +100381,54 @@ const String kEmbeddedBank = r'''
    "written": "2026-10-03"
   },
   {
+   "id": "life-tail-end",
+   "topic": "life",
+   "genre": "life.relationships",
+   "strand": "life.relationships.family",
+   "kind": "page",
+   "difficulty": "easy",
+   "principle": "none",
+   "question": "You turn 18 and leave home. How much of your time with your parents is already behind you?",
+   "answer": "About 90%, if from then on you see them around ten days a year. Tim Urban did the sum for himself: with his parents nearly every day until he left home, then a few visits a year. When he finished school, 93% of their days together had already gone.",
+   "move": "Count the visits left, and the next one changes.",
+   "simply": "You have a big jar of sweets, and you eat one every day until you are 18. Then you look inside and there are only a few at the bottom. Now each one is special, so you eat it slowly.",
+   "why": "Time with someone is counted in visits, not in years. Thirty more years sounds like plenty; three hundred days does not. Living closer, or going once more a month, changes the sum more than any promise does.",
+   "keywords": [
+    "parents",
+    "time together",
+    "leaving home",
+    "family visits"
+   ],
+   "era": "timeless",
+   "region": "none",
+   "hook": "number",
+   "mood": "sober",
+   "numeracy": 2,
+   "abstraction": "concrete",
+   "shelf_life": "evergreen",
+   "mature": false,
+   "language": "en",
+   "figure": "none",
+   "web": {
+    "kit": 2,
+    "touch": "drags",
+    "graded": false,
+    "label": "Two parents swinging a child by the hands in front of a big pale sun. Pull the sun down.",
+    "page": "pages/life-tail-end.html?v=2cc95f873a7d",
+    "bytes": 31626,
+    "thumbs": {
+     "front": "thumbs/life-tail-end-front.webp?v=632ff8ebd432",
+     "back": "thumbs/life-tail-end-back.webp?v=632ff8ebd432"
+    }
+   },
+   "source": "Tim Urban, Wait But Why, 2015",
+   "source_kind": "arithmetic",
+   "reference": "https://waitbutwhy.com/2015/12/the-tail-end.html",
+   "quote": "It turns out that when I graduated from high school, I had already used up 93% of my in-person parent time.",
+   "written": "2026-12-29",
+   "pick": 2
+  },
+  {
    "id": "life-teaching-it-back-1",
    "topic": "life",
    "genre": "life.learn_anything",
@@ -104630,6 +104726,54 @@ const String kEmbeddedBank = r'''
    "reference": "https://www.youtube.com/watch?v=tRaq4aYPzCc&t=853s",
    "written": "2026-11-03",
    "disabled": true
+  },
+  {
+   "id": "maths-hilbert",
+   "topic": "maths",
+   "genre": "maths.puzzles",
+   "strand": "maths.puzzles.paradoxes",
+   "kind": "page",
+   "difficulty": "medium",
+   "principle": "none",
+   "question": "A hotel has endless rooms, and every one is taken. A guest walks in. Is there a room for him?",
+   "answer": "Always. Ask every guest to move to the next room: 1 to 2, 2 to 3, and so on without end. Nobody is left in the corridor, because there is no last room, and room 1 is now empty. David Hilbert told the story in his lectures in the 1920s.",
+   "move": "Endless plus one is still endless.",
+   "simply": "Picture children on a row of chairs that never ends. A new child arrives. Everybody shuffles one chair along. In a short row the last child would fall off, but here there is no last child, so the first chair is free.",
+   "why": "Rules learned on small things can fail on endless ones. With real rooms, full means no space. With infinitely many, full and able to take one more are both true. Check that a rule still holds before you carry it somewhere new.",
+   "keywords": [
+    "infinity",
+    "david hilbert",
+    "infinite hotel",
+    "paradox"
+   ],
+   "era": "twentieth",
+   "region": "europe",
+   "hook": "paradox",
+   "mood": "playful",
+   "numeracy": 1,
+   "abstraction": "mixed",
+   "shelf_life": "evergreen",
+   "mature": false,
+   "language": "en",
+   "figure": "none",
+   "web": {
+    "kit": 2,
+    "touch": "drags",
+    "graded": false,
+    "label": "A row of lit doors with a guest in each, getting smaller towards the horizon without ever ending. Push the first guest.",
+    "page": "pages/maths-hilbert.html?v=978707fa534e",
+    "bytes": 33212,
+    "thumbs": {
+     "front": "thumbs/maths-hilbert-front.webp?v=f5bf7f3ec3b3",
+     "back": "thumbs/maths-hilbert-back.webp?v=f5bf7f3ec3b3"
+    }
+   },
+   "source": "Helge Kragh, Hilbert’s Infinite Hotel, 2014",
+   "source_kind": "paper",
+   "reference": "Kragh, The True (?) Story of Hilbert’s Infinite Hotel, 2014, https://arxiv.org/abs/1403.0059",
+   "quote": "All that the manager has to do in order to accommodate a new guest is to make sure that each of the old guests moves to a new room with the number one unit larger.",
+   "written": "2026-12-29",
+   "pick": 2
   },
   {
    "id": "maths-hundred-bets-safety",
@@ -130190,6 +130334,54 @@ const String kEmbeddedBank = r'''
    "reference": "Day, A Century of Recorded Music: Listening to Musical History, Yale University Press, 2000",
    "written": "2026-09-27",
    "disabled": true
+  },
+  {
+   "id": "music-koln",
+   "topic": "music",
+   "genre": "music.genres",
+   "strand": "music.genres.jazz",
+   "kind": "page",
+   "difficulty": "easy",
+   "principle": "none",
+   "question": "Köln, 1975. The piano on stage is the wrong one: weak low notes, thin high ones. What does Keith Jarrett do?",
+   "answer": "He plays the middle. The small grand had a dull, weak bass and a shrill top, so Keith Jarrett kept away from both ends and built the night on simple harmonies and repeated rhythms, all improvised. The recording, The Köln Concert, went on to sell millions of copies.",
+   "move": "A limit can do half the work.",
+   "simply": "You want to draw, but only three of your crayons work. So you stop hunting for the others and do all you can with those three. The picture comes out different from any you have made before.",
+   "why": "A blank page with every option open can freeze you. Take some options away and you start. If a piece of work is stuck, try a smaller budget, one colour or half the time, and see what you make with what is left.",
+   "keywords": [
+    "keith jarrett",
+    "köln concert",
+    "improvisation",
+    "constraints"
+   ],
+   "era": "twentieth",
+   "region": "europe",
+   "hook": "story",
+   "mood": "wonder",
+   "numeracy": 1,
+   "abstraction": "concrete",
+   "shelf_life": "evergreen",
+   "mature": false,
+   "language": "en",
+   "figure": "none",
+   "web": {
+    "kit": 2,
+    "touch": "drags",
+    "graded": false,
+    "label": "A pianist bent over a grand piano, and the keys to play. Slide along the keys. Find the ones that work.",
+    "page": "pages/music-koln.html?v=65800e08fc16",
+    "bytes": 31626,
+    "thumbs": {
+     "front": "thumbs/music-koln-front.webp?v=8474ad692938",
+     "back": "thumbs/music-koln-back.webp?v=8474ad692938"
+    }
+   },
+   "source": "Jack Kenny, All About Jazz",
+   "source_kind": "news_archive",
+   "reference": "Jack Kenny, The Köln Concert, All About Jazz, https://www.allaboutjazz.com/the-koln-concert-keith-jarrett-ecm-records",
+   "quote": "Because the bass was weak and the high end was harsh, Jarrett largely avoided the extremes of the keyboard.",
+   "written": "2026-12-29",
+   "pick": 2
   },
   {
    "id": "music-labels-1",
@@ -156534,6 +156726,54 @@ const String kEmbeddedBank = r'''
    "source_kind": "primary_document",
    "reference": "Spinoza, The Letters, trans. Shirley, Hackett, 1995",
    "written": "2026-09-27"
+  },
+  {
+   "id": "philosophy-diogenes",
+   "topic": "philosophy",
+   "genre": "philosophy.living_well",
+   "strand": "philosophy.living_well.enough",
+   "kind": "page",
+   "difficulty": "easy",
+   "principle": "none",
+   "question": "Alexander the Great finds Diogenes lying in the sun, and offers him anything he wants. What does he ask for?",
+   "answer": "That he move. As Plutarch tells it, Alexander asked if he wanted anything, and Diogenes said: “Yes, stand a little out of my sun.” Alexander’s followers laughed. Alexander is said to have told them that, if he were not Alexander, he would be Diogenes.",
+   "move": "Someone who wants nothing cannot be bought.",
+   "simply": "A rich boy says to another: I will give you any toy in the world. The other is lying on warm grass, quite happy. He says: thank you, but you are standing in my light.",
+   "why": "An offer only has power over you if you want what it holds. Knowing what is already enough makes a pushy salesman, a flattering boss or a tempting deal much easier to answer, because you can say no without losing anything.",
+   "keywords": [
+    "diogenes",
+    "alexander the great",
+    "plutarch",
+    "enough"
+   ],
+   "era": "ancient",
+   "region": "europe",
+   "hook": "story",
+   "mood": "playful",
+   "numeracy": 0,
+   "abstraction": "concrete",
+   "shelf_life": "evergreen",
+   "mature": false,
+   "language": "en",
+   "figure": "none",
+   "web": {
+    "kit": 2,
+    "touch": "drags",
+    "graded": false,
+    "label": "Alexander stands in front of a low sun, his shadow over a man lying on the ground. Drag Alexander aside.",
+    "page": "pages/philosophy-diogenes.html?v=483e902702ba",
+    "bytes": 32503,
+    "thumbs": {
+     "front": "thumbs/philosophy-diogenes-front.webp?v=bf7bf2d9b0b2",
+     "back": "thumbs/philosophy-diogenes-back.webp?v=bf7bf2d9b0b2"
+    }
+   },
+   "source": "Plutarch, Life of Alexander, 14",
+   "source_kind": "primary_document",
+   "reference": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0243%3Achapter%3D14",
+   "quote": "‘Yes,’ said Diogenes, ‘stand a little out of my sun.’",
+   "written": "2026-12-29",
+   "pick": 2
   },
   {
    "id": "philosophy-doubt-1",
@@ -188541,6 +188781,53 @@ const String kEmbeddedBank = r'''
    "reference": "https://www.youtube.com/watch?v=mXVGIb3bzHI",
    "written": "2026-11-03",
    "disabled": true
+  },
+  {
+   "id": "psychology-rope",
+   "topic": "psychology",
+   "genre": "psychology.other_people",
+   "strand": "psychology.other_people.group_thinking",
+   "kind": "page",
+   "difficulty": "medium",
+   "principle": "none",
+   "question": "Alone, a man pulls a rope with a force of 85 kilos. How hard does each one pull in a team of fourteen?",
+   "answer": "Less: about 61 kilos each, against 85 alone. Max Ringelmann, a French engineer, measured it in the 1880s. Part of the loss is timing, since people never pull at quite the same instant. Later experiments found another part: in a group, people simply try a little less.",
+   "move": "Effort hides in a crowd. Give each person a piece that is theirs.",
+   "simply": "Ten children are asked to tidy a room together. Each one thinks the others will do it, and the toys stay on the floor. Give each child one shelf with their name on it, and the room is tidy soon.",
+   "why": "A task given to everybody is often done by nobody. In a shared kitchen or a project, the cure is rarely a speech about teamwork. Write one name beside each job, so that what is done and what is not can be seen.",
+   "keywords": [
+    "social loafing",
+    "max ringelmann",
+    "teamwork",
+    "rope pulling"
+   ],
+   "era": "nineteenth",
+   "region": "europe",
+   "hook": "number",
+   "mood": "practical",
+   "numeracy": 2,
+   "abstraction": "concrete",
+   "shelf_life": "evergreen",
+   "mature": false,
+   "language": "en",
+   "figure": "none",
+   "web": {
+    "kit": 2,
+    "touch": "drags",
+    "graded": false,
+    "label": "One man pulling a rope, with a big number over him. Drag to add people.",
+    "page": "pages/psychology-rope.html?v=46402ae29f30",
+    "bytes": 28287,
+    "thumbs": {
+     "front": "thumbs/psychology-rope-front.webp?v=49fe0710dc9b",
+     "back": "thumbs/psychology-rope-back.webp?v=49fe0710dc9b"
+    }
+   },
+   "source": "Kravitz & Martin, J. Pers. Soc. Psychol., 1986",
+   "source_kind": "paper",
+   "reference": "Kravitz & Martin, Ringelmann rediscovered: The original article, Journal of Personality and Social Psychology, 1986, doi:10.1037/0022-3514.50.5.936",
+   "written": "2026-12-29",
+   "pick": 2
   },
   {
    "id": "psychology-rumor-communicating-vessels",
@@ -255545,6 +255832,54 @@ const String kEmbeddedBank = r'''
    "disabled": true
   },
   {
+   "id": "technology-otis",
+   "topic": "technology",
+   "genre": "technology.old_machines",
+   "strand": "technology.old_machines.why_some_tech_wins",
+   "kind": "page",
+   "difficulty": "easy",
+   "principle": "none",
+   "question": "New York, 1854. Elisha Otis stands high on a lift, in front of a crowd, and has its only rope cut. What happens?",
+   "answer": "It drops a few inches and stops. The pull of the rope kept a cart spring bent. With the rope gone, the spring flattened out and caught in the notches of the side rails. Lifts already existed; what Elisha Otis showed was one that could fail without killing anybody.",
+   "move": "People trust a thing once they have seen it fail safely.",
+   "simply": "A friend has built a tree house and says it is strong. You are not sure. Then your friend cuts one of the ropes, and the floor does not fall. Now you climb up.",
+   "why": "Saying that something is safe convinces few people. Showing what happens when it breaks convinces many. Before you trust a backup, a contract or an alarm, ask to see it on the day things go wrong, not on a good day.",
+   "keywords": [
+    "elisha otis",
+    "lift",
+    "safety brake",
+    "skyscrapers"
+   ],
+   "era": "nineteenth",
+   "region": "americas",
+   "hook": "story",
+   "mood": "wonder",
+   "numeracy": 1,
+   "abstraction": "concrete",
+   "shelf_life": "evergreen",
+   "mature": false,
+   "language": "en",
+   "figure": "none",
+   "web": {
+    "kit": 2,
+    "touch": "drags",
+    "graded": false,
+    "label": "A man in a top hat on a platform hung from one rope, a crowd below. Swipe across the rope.",
+    "page": "pages/technology-otis.html?v=8543613076a0",
+    "bytes": 30525,
+    "thumbs": {
+     "front": "thumbs/technology-otis-front.webp?v=445f222b0759",
+     "back": "thumbs/technology-otis-back.webp?v=445f222b0759"
+    }
+   },
+   "source": "A. Bernard, Lifted, 2014",
+   "source_kind": "book",
+   "reference": "Andreas Bernard, Lifted: A Cultural History of the Elevator, NYU Press, 2014, excerpt at https://www.salon.com/2014/02/23/the_most_important_invention_in_the_history_of_the_modern_city/",
+   "quote": "But instead of plunging fifty feet to the ground, the elevator stopped short after only a few inches of travel.",
+   "written": "2026-12-29",
+   "pick": 2
+  },
+  {
    "id": "technology-parbuckling-winch-cables",
    "topic": "technology",
    "genre": "technology.old_machines",
@@ -264005,6 +264340,51 @@ const String kEmbeddedBank = r'''
    "source": "Confirmation bias in everyday judgement",
    "source_kind": "paper",
    "reference": "Nickerson, Confirmation Bias: A Ubiquitous Phenomenon in Many Guises, Review of General Psychology, 1998, doi:10.1037/1089-2680.2.2.175"
+  },
+  {
+   "id": "thinking-chandeliers",
+   "topic": "thinking",
+   "kind": "page",
+   "difficulty": "easy",
+   "principle": "none",
+   "question": "A Soviet factory is paid by the tonne of chandeliers it makes. What does it make?",
+   "answer": "Heavier and heavier ones. The plan counted tonnes, so the more a chandelier weighed, the better the factory did, whether or not anybody could hang it at home. In June 1959 Nikita Khrushchev complained of it himself: “But who needs such a plan?”",
+   "move": "When a number becomes the goal, people feed the number.",
+   "simply": "Your teacher gives a star for every page you write. Soon you write in huge letters, three words to a page. You get many stars, and the story is no better.",
+   "why": "Targets at work and at school are often met in the cheapest way that counts. Before you set one, for yourself or for others, imagine someone who wants only the number, and see what they would do to get it.",
+   "keywords": [
+    "targets",
+    "soviet planning",
+    "nikita khrushchev",
+    "incentives"
+   ],
+   "era": "twentieth",
+   "region": "europe",
+   "hook": "story",
+   "mood": "playful",
+   "numeracy": 1,
+   "abstraction": "mixed",
+   "shelf_life": "evergreen",
+   "mature": false,
+   "language": "en",
+   "figure": "none",
+   "web": {
+    "kit": 2,
+    "touch": "drags",
+    "graded": false,
+    "label": "A small chandelier hanging from a ceiling, and a family under it. Pull it down to earn more.",
+    "page": "pages/thinking-chandeliers.html?v=78388417e55b",
+    "bytes": 59324,
+    "thumbs": {
+     "front": "thumbs/thinking-chandeliers-front.webp?v=b6ae3e4ff61d",
+     "back": "thumbs/thinking-chandeliers-back.webp?v=b6ae3e4ff61d"
+    }
+   },
+   "source": "US Congress, 1960",
+   "source_kind": "primary_document",
+   "reference": "https://www.jec.senate.gov/wp-content/uploads/2026/10/reports-86th-congress-reports-and-other-comparisons-of-the-united-states-and-soviet-economies-part-3-160.pdf",
+   "written": "2026-12-29",
+   "pick": 2
   },
   {
    "id": "thinking-confusion-helps-memory",
@@ -277999,7 +278379,10 @@ const String kEmbeddedBank = r'''
   "518": "thinking-z10",
   "519": "thinking-z34",
   "520": "thinking-h11",
-  "521": "thinking-z27"
+  "521": "thinking-z27",
+  "522": "thinking-book-the-signal-and-the-noise-3",
+  "523": "thinking-f3",
+  "524": "thinking-z25"
  },
  "commons": {
   "1": [
@@ -283211,6 +283594,36 @@ const String kEmbeddedBank = r'''
    "pop_culture-gadgets-2",
    "weird_facts-fastest-1",
    "human_body-studies-on-mice-1"
+  ],
+  "522": [
+   "philosophy-science-6",
+   "nature-magnetic-sense-5",
+   "cinema-unfinished-1",
+   "art-fakes-today-1",
+   "sport-sprint-9",
+   "food-eating-together-2",
+   "maths-book-humble-pi-5",
+   "space-launch-windows-7"
+  ],
+  "523": [
+   "nature-root-networks-4",
+   "life-routines-1",
+   "science-rainbows-4",
+   "music-techno-6",
+   "human_body-balance-9",
+   "thinking-book-the-black-swan-1",
+   "economics-container-ships-3",
+   "technology-telephones-1"
+  ],
+  "524": [
+   "art-marble-1",
+   "philosophy-newcomb-1",
+   "science-plastics-1",
+   "pop_culture-sneakers-7",
+   "history-france-4",
+   "weird_facts-sneezes-3",
+   "cinema-spot-the-trick-2",
+   "food-pepper-9"
   ]
  },
  "summaries": {

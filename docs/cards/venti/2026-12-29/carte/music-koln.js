@@ -7,7 +7,7 @@
 //@ hintclass: on-dark
 //@ sum: Low in the middle of the keyboard, the same rhythms again and again, all made up on the spot. The record has sold over 3.5 million copies.
 //@ keep: A limit can do half the work.
-//@ src: Library of Congress, Peter Elsdon, 2025
+//@ src: Jack Kenny, All About Jazz
 //@ aria: A pianist bent over a grand piano, and the keys to play
 Due({
   s: {up: 0, loud: 0, ring: 1, key: -1, last: 0, n: 0, amb: 0}, over: 'KÖLN, 1975', choice: 'middle', floor: 158,

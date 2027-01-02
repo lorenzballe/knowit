@@ -67,7 +67,7 @@ def words(text: str) -> str:
 def card_json(day: str, card: str, form: dict) -> dict:
     said = head(DAYS / day / "carte" / f"{card}.js")
     return {
-        "id": card, "topic": said["topic"], "genre": form.get("genre"), "strand": form.get("strand"), "kind": "page",
+        "id": card, "topic": said["topic"], **{k: form[k] for k in ("genre", "strand") if k in form}, "kind": "page",
         "difficulty": form.get("difficulty"), "principle": "none", "question": words(said["q"]), "answer": form.get("answer"),
         "move": form.get("move") or words(said["keep"]), "simply": form.get("simply"), "why": form.get("why"),
         "keywords": form.get("keywords"), "era": form.get("era"), "region": form.get("region"), "hook": form.get("hook"),
@@ -89,7 +89,8 @@ def main(argv: list[str]) -> None:
     for card in ids:
         form = DAYS / day / "schede" / f"{card}.json"
         fields = json.loads(form.read_text(encoding="utf-8")) if form.exists() else {}
-        missing = [k for k in WANTED if not fields.get(k)]
+        # Thinking has no genres (tool/cards/genres.py).
+        missing = [k for k in WANTED if not fields.get(k) and not (card.startswith("thinking-") and k in ("genre", "strand"))]
         if missing and not trial:
             print(f"{card}: schede/{card}.json has no {', '.join(missing)}")
             bad += 1

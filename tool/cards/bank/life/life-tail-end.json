@@ -1,0 +1,42 @@
+{
+  "id": "life-tail-end",
+  "topic": "life",
+  "genre": "life.relationships",
+  "strand": "life.relationships.family",
+  "kind": "page",
+  "difficulty": "easy",
+  "principle": "none",
+  "question": "You turn 18 and leave home. How much of your time with your parents is already behind you?",
+  "answer": "About 90%, if from then on you see them around ten days a year. Tim Urban did the sum for himself: with his parents nearly every day until he left home, then a few visits a year. When he finished school, 93% of their days together had already gone.",
+  "move": "Count the visits left, and the next one changes.",
+  "simply": "You have a big jar of sweets, and you eat one every day until you are 18. Then you look inside and there are only a few at the bottom. Now each one is special, so you eat it slowly.",
+  "why": "Time with someone is counted in visits, not in years. Thirty more years sounds like plenty; three hundred days does not. Living closer, or going once more a month, changes the sum more than any promise does.",
+  "keywords": [
+    "parents",
+    "time together",
+    "leaving home",
+    "family visits"
+  ],
+  "era": "timeless",
+  "region": "none",
+  "hook": "number",
+  "mood": "sober",
+  "numeracy": 2,
+  "abstraction": "concrete",
+  "shelf_life": "evergreen",
+  "mature": false,
+  "language": "en",
+  "figure": "none",
+  "web": {
+    "kit": 2,
+    "touch": "drags",
+    "graded": false,
+    "label": "Two parents swinging a child by the hands in front of a big pale sun. Pull the sun down."
+  },
+  "source": "Tim Urban, Wait But Why, 2015",
+  "source_kind": "arithmetic",
+  "reference": "https://waitbutwhy.com/2015/12/the-tail-end.html",
+  "quote": "It turns out that when I graduated from high school, I had already used up 93% of my in-person parent time.",
+  "written": "2026-12-29",
+  "pick": 2
+}
