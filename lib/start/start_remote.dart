@@ -173,11 +173,20 @@ const RemoteCardList kStartWall = RemoteCardList(
   ],
 );
 
-/// How long each of the welcome's pictures is looked at before the next comes
-/// by itself, in milliseconds; 0, and only a swipe brings it.
+/// How long the welcome's ring is looked at before it lets go and becomes the
+/// wall, in milliseconds.
 const RemoteNumber kStartOpenMs = RemoteNumber(
   'start.openMs',
-  fallback: 1500,
+  fallback: 600,
+  min: 0,
+  max: 8000,
+);
+
+/// How long the ribbon flows before it settles into the twenty names, in
+/// milliseconds.
+const RemoteNumber kStartRibbonMs = RemoteNumber(
+  'start.ribbonMs',
+  fallback: 700,
   min: 0,
   max: 8000,
 );
