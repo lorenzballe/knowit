@@ -11314,4 +11314,16 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get startOpenTwentyLine =>
       _words.text('startOpenTwentyLine') ?? _base.startOpenTwentyLine;
+
+  @override
+  String get startGoalSteady =>
+      _words.text('startGoalSteady') ?? _base.startGoalSteady;
+
+  @override
+  String get startReadyEvery =>
+      _words.text('startReadyEvery') ?? _base.startReadyEvery;
+
+  @override
+  String get startReadyDaily =>
+      _words.text('startReadyDaily') ?? _base.startReadyDaily;
 }

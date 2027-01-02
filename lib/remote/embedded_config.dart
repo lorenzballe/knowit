@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "479955eed8a95ece",
+ "hash": "112371091d967f7e",
  "app": {
   "gate": null,
   "flags": {
@@ -4240,7 +4240,7 @@ const String kEmbeddedRemote = r'''
  "today": null,
  "cards": null,
  "books": {
-  "coversVersion": "870ee133796a",
+  "coversVersion": "ae81d161819d",
   "skills": {
    "critical": [
     "the-demon-haunted-world",

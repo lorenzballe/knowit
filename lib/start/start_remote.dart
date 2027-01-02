@@ -8,13 +8,27 @@ import '../data/skills.dart';
 import '../remote/knobs.dart';
 import '../state/personal_answers.dart';
 
-/// The pages, in order. `promised` always follows the goal held, and `gift`
-/// the offer declined, so neither is a name of the list. A page that has
+/// The pages, in order; `cards`, `kept` and `book` are built too, and left
+/// out (the owner, 2 January 2027). `promised` always follows the goal held,
+/// `making` comes before `ready` and `gift` after the offer declined, so none
+/// of them is a name of the list. A page that has
 /// nothing to show this reader is passed over whatever the list says: the
 /// level with nothing loved, the offer with no free days at the store.
 const RemoteParts kStartPages = RemoteParts(
   'start.pages',
   fallback: [
+    'why',
+    'three',
+    'level',
+    'skills',
+    'brake',
+    'when',
+    'goal',
+    'ready',
+    'save',
+    'offer',
+  ],
+  of: [
     'why',
     'three',
     'level',
@@ -69,6 +83,14 @@ const RemoteParts kStartPerks = RemoteParts(
   fallback: ['cards', 'books', 'paths', 'ask', 'freezes', 'misses'],
 );
 
+/// What the page of the start made ready holds, in order: the day's five,
+/// closed, or open and small; a book and a path to begin with; the plan.
+const RemoteParts kStartReady = RemoteParts(
+  'start.ready',
+  fallback: ['hand', 'plan'],
+  of: ['hand', 'five', 'picks', 'plan'],
+);
+
 /// How many of them it says.
 const RemoteNumber kStartPerksMost = RemoteNumber(
   'start.perksMost',
@@ -109,13 +131,16 @@ const RemoteNumber kStartHold = RemoteNumber(
   max: 4000,
 );
 
-/// How long the reader's start takes to be put together, in milliseconds:
-/// each of its four pieces lights in its turn. 0 shows it done at once.
-const RemoteNumber kStartMaking = RemoteNumber(
-  'start.makingMs',
-  fallback: 3300,
-  min: 0,
-  max: 9000,
+/// Whether why the reader wants to learn is four cards with their drawings,
+/// or four lines with three real cards under them.
+const RemoteFlag kStartWhyDrawn = RemoteFlag('start.whyDrawn', fallback: false);
+
+/// How large the A over the welcome's words is, in points.
+const RemoteNumber kStartLogo = RemoteNumber(
+  'start.logo',
+  fallback: 74,
+  min: 40,
+  max: 110,
 );
 
 /// The welcome's height of cards, as a share of the screen in hundredths.
@@ -126,20 +151,43 @@ const RemoteNumber kStartShade = RemoteNumber(
   max: 80,
 );
 
-/// How strongly the pages are lit by the reader's own colours, in
-/// hundredths: at 0 the light, the glass and the pass are white, as before
-/// anything is said.
+/// How long the notification stays in sight once an hour is picked.
+const RemoteNumber kStartNudge = RemoteNumber(
+  'start.nudgeMs',
+  fallback: 4200,
+  min: 1500,
+  max: 9000,
+);
+
+/// How strongly the pages are lit from above by the reader's own colours, in
+/// hundredths: at 0 they are black, and the colour is in what they hold.
 const RemoteNumber kStartColour = RemoteNumber(
   'start.colour',
+  fallback: 0,
+  min: 0,
+  max: 260,
+);
+
+/// The same on the page of the three subjects, lit by each as it is picked.
+const RemoteNumber kStartThreeLight = RemoteNumber(
+  'start.threeLight',
   fallback: 100,
   min: 0,
-  max: 130,
+  max: 260,
+);
+
+/// How far down the coloured light reaches, in points.
+const RemoteNumber kStartLightTall = RemoteNumber(
+  'start.lightTall',
+  fallback: 310,
+  min: 40,
+  max: 420,
 );
 
 /// The light from above while it is white, in hundredths.
 const RemoteNumber kStartLight = RemoteNumber(
   'start.light',
-  fallback: 26,
+  fallback: 0,
   min: 0,
   max: 60,
 );

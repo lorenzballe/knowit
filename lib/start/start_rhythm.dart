@@ -13,19 +13,19 @@ import 'package:intl/intl.dart';
 
 import '../data/skills.dart' show Skill;
 import '../data/topics.dart' show inkOn, kTopics;
-import '../l10n/dates.dart';
 import '../l10n/l10n.dart';
 import '../models/pill.dart' show Pill, kReviewLadder;
 import '../paths/path_road.dart' show PathCrop;
 import '../paths/path_steps.dart' show pathName, stepTitle;
 import '../paths/paths.dart';
+import '../screens/personalize_screen.dart'
+    show ColourCard, ColourTick, HourSky;
 import '../state/personal_answers.dart';
 import '../theme.dart';
 import '../widgets/fit_text.dart';
 import '../widgets/ui.dart' show clockTime;
 import 'start_flame.dart';
 import 'start_icons.dart';
-import 'start_hues.dart';
 import 'start_look.dart';
 import 'start_model.dart';
 import 'start_remote.dart';
@@ -113,7 +113,7 @@ class _StartSkillsState extends State<StartSkills>
                 final double tall =
                     ((box.maxHeight - 40 - gap * (rows - 1)) / rows).clamp(
                       geo.pick(54, small: 46),
-                      64,
+                      74,
                     );
                 return Column(
                   children: [
@@ -148,12 +148,13 @@ class _StartSkillsState extends State<StartSkills>
 
   /// What stands beside a tile's name: its margins, its sign and the air
   /// between them.
-  static const double _beside = 14 + 23 + 10 + 8;
+  static const double _beside = 13 + 23 + 9 + 6;
 
   static TextStyle _nameStyle(StartGeo geo) => AppText.body(
     size: geo.pick(15, small: 14),
     height: 1.2,
-    weight: FontWeight.w500,
+    weight: FontWeight.w600,
+    spacing: -0.2,
     color: kStartInk,
   );
 
@@ -161,12 +162,9 @@ class _StartSkillsState extends State<StartSkills>
     final StartGeo geo = StartGeo.of(context);
     final bool on = widget.model.skills.contains(key);
     final String name = context.l10n.skillName(key);
-    // Picked, it takes the colour of a subject the reader loves, the first
-    // of the first: three skills, their own three colours.
-    final Color colour = startFlat(
-      widget.model.loved,
-      math.max(0, widget.model.skills.indexOf(key)),
-    );
+    // Each skill has its colour: its sign wears it, and picked the whole tile
+    // does, as a subject's.
+    final Color colour = Skill.of(key)?.colour ?? kStartInk;
     final Color ink = on ? inkOn(colour) : kStartInk;
     return StartTap(
       key: ValueKey('start-skill-$key'),
@@ -188,7 +186,7 @@ class _StartSkillsState extends State<StartSkills>
             child: child!,
           ),
           child: Padding(
-            padding: const EdgeInsetsDirectional.only(start: 14, end: 8),
+            padding: const EdgeInsetsDirectional.only(start: 13, end: 6),
             child: Row(
               children: [
                 SizedBox.square(
@@ -202,7 +200,8 @@ class _StartSkillsState extends State<StartSkills>
                         child: StartSign(
                           _skillSigns[key] ?? 'compass',
                           size: 21,
-                          ink: kStartInk.withValues(alpha: 0.88),
+                          ink: colour,
+                          weight: 2,
                         ),
                       ),
                       StartTick(
@@ -214,7 +213,7 @@ class _StartSkillsState extends State<StartSkills>
                     ],
                   ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: 9),
                 Expanded(
                   child: Text(
                     name,
@@ -282,6 +281,22 @@ class _BrakeRow extends StatelessWidget {
   final Brake brake;
   final StartModel model;
 
+  /// Each line's colour, deep enough for white to be read on it.
+  static const Map<Brake, Color> _colours = {
+    Brake.time: Color(0xFF2B5CFF),
+    Brake.where: Color(0xFF0B8560),
+    Brake.stop: Color(0xFF6E3AFF),
+    Brake.forget: Color(0xFFE0245E),
+  };
+
+  /// The same, lighter, for its sign on black.
+  static const Map<Brake, Color> _signs = {
+    Brake.time: Color(0xFF5B8CFF),
+    Brake.where: Color(0xFF00D99A),
+    Brake.stop: Color(0xFFA46BFF),
+    Brake.forget: Color(0xFFFF4F86),
+  };
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -329,7 +344,8 @@ class _BrakeRow extends StatelessWidget {
       ),
     };
     final double letters = MediaQuery.textScalerOf(context).scale(16) / 16;
-    final double rest = geo.pick<double>(88, small: 72) * (0.6 + 0.4 * letters);
+    final double rest =
+        geo.pick<double>(104, middle: 88, small: 72) * (0.6 + 0.4 * letters);
     final double shut =
         geo.pick<double>(60, middle: 52, small: 50) * (0.6 + 0.4 * letters);
     return StartTap(
@@ -362,8 +378,10 @@ class _BrakeRow extends StatelessWidget {
             curve: const Cubic(0.2, 0.86, 0.25, 1),
             builder: (context, open, _) => StartGlass(
               lit: open.clamp(0, 1),
+              radius: 22,
+              colour: _colours[brake],
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(22),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -379,8 +397,13 @@ class _BrakeRow extends StatelessWidget {
                           children: [
                             StartSign(
                               sign,
-                              size: 23,
-                              ink: kStartInk.withValues(alpha: 0.88),
+                              size: 24,
+                              weight: 2,
+                              ink: Color.lerp(
+                                _signs[brake],
+                                Colors.white,
+                                open.clamp(0, 1),
+                              )!,
                             ),
                             const SizedBox(width: 16),
                             Expanded(
@@ -422,7 +445,11 @@ class _BrakeRow extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(width: 10),
-                            StartTick(on: on),
+                            StartTick(
+                              on: on,
+                              disc: Colors.white,
+                              ink: _colours[brake]!,
+                            ),
                           ],
                         ),
                       ),
@@ -465,7 +492,8 @@ class _BrakeRow extends StatelessWidget {
                                     style: AppText.body(
                                       size: geo.pick(15, small: 14),
                                       height: 1.4,
-                                      color: kStartMuted,
+                                      weight: FontWeight.w500,
+                                      color: _onColour,
                                     ),
                                   ),
                                 ],
@@ -484,6 +512,9 @@ class _BrakeRow extends StatelessWidget {
     );
   }
 }
+
+/// Words that come second on a line's own colour.
+const Color _onColour = Color(0xE0FFFFFF);
 
 /// The piece of the app inside an answer, playing once as it opens.
 class _BrakeScene extends StatefulWidget {
@@ -562,7 +593,7 @@ class _BrakeSceneState extends State<_BrakeScene>
                         size: geo.pick(50, small: 44),
                         height: 1.1,
                         spacing: -1.5,
-                        color: kStartInk,
+                        color: Colors.white,
                       ).copyWith(
                         fontFeatures: const [
                           ui.FontFeature.tabularFigures(),
@@ -656,7 +687,7 @@ class _BrakeSceneState extends State<_BrakeScene>
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: i == 0 ? kStartInk : null,
+                        color: i == 0 ? Colors.white : null,
                         border: i == 0
                             ? null
                             : Border.all(color: const Color(0x33FFFFFF)),
@@ -675,7 +706,7 @@ class _BrakeSceneState extends State<_BrakeScene>
                           size: 13,
                           height: 1,
                           weight: FontWeight.w600,
-                          color: i == 0 ? Colors.black : kStartMuted,
+                          color: i == 0 ? Colors.black : _onColour,
                         ),
                       ),
                     ),
@@ -690,7 +721,7 @@ class _BrakeSceneState extends State<_BrakeScene>
                           size: geo.pick(15, small: 14),
                           height: 19 / 15,
                           weight: i == 0 ? FontWeight.w600 : FontWeight.w500,
-                          color: i == 0 ? kStartInk : kStartMuted,
+                          color: i == 0 ? Colors.white : _onColour,
                         ),
                       ),
                     ),
@@ -705,7 +736,7 @@ class _BrakeSceneState extends State<_BrakeScene>
                 style: AppText.body(
                   size: 13,
                   height: 17 / 13,
-                  color: kStartMuted,
+                  color: _onColour,
                 ),
               ),
             ],
@@ -752,7 +783,7 @@ class _BrakeSceneState extends State<_BrakeScene>
                                           height: 36,
                                           alignment: Alignment.center,
                                           decoration: const BoxDecoration(
-                                            color: kStartInk,
+                                            color: Colors.white,
                                             shape: BoxShape.circle,
                                             boxShadow: [
                                               BoxShadow(
@@ -774,10 +805,7 @@ class _BrakeSceneState extends State<_BrakeScene>
                                         child: OverflowBox(
                                           maxWidth: 60,
                                           maxHeight: 60,
-                                          child: StartFlame(
-                                            width: 48,
-                                            halo: 0.7,
-                                          ),
+                                          child: StartFlame(width: 48),
                                         ),
                                       ),
                               ),
@@ -792,7 +820,7 @@ class _BrakeSceneState extends State<_BrakeScene>
                           size: 13,
                           height: 16 / 13,
                           weight: FontWeight.w500,
-                          color: i == 4 ? kStartInk : kStartMuted,
+                          color: i == 4 ? Colors.white : _onColour,
                         ),
                       ),
                     ],
@@ -847,7 +875,7 @@ class _BrakeSceneState extends State<_BrakeScene>
                       size: 13,
                       height: 16 / 13,
                       weight: FontWeight.w500,
-                      color: kStartMuted,
+                      color: _onColour,
                     ),
                   ),
                 ),
@@ -910,7 +938,7 @@ class _CurvePainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5
       ..strokeCap = StrokeCap.round
-      ..color = kStartMuted.withValues(alpha: 0.6);
+      ..color = _onColour;
     for (final ui.PathMetric m in lost.computeMetrics()) {
       for (double d = 0; d < m.length; d += 8) {
         canvas.drawPath(m.extractPath(d, math.min(d + 3, m.length)), dash);
@@ -924,8 +952,8 @@ class _CurvePainter extends CustomPainter {
             const Offset(0, 22),
             const Offset(0, 104),
             [
-              kStartInk.withValues(alpha: 0.26 * under),
-              kStartInk.withValues(alpha: 0),
+              Colors.white.withValues(alpha: 0.34 * under),
+              Colors.white.withValues(alpha: 0),
             ],
           ),
       );
@@ -935,7 +963,7 @@ class _CurvePainter extends CustomPainter {
       ..strokeWidth = 2.4
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
-      ..color = kStartInk;
+      ..color = Colors.white;
     for (final ui.PathMetric m in held.computeMetrics()) {
       canvas.drawPath(m.extractPath(0, m.length * line), ink);
     }
@@ -944,7 +972,7 @@ class _CurvePainter extends CustomPainter {
       canvas.drawCircle(
         Offset(x, 22),
         4.5 * dots[i],
-        Paint()..color = kStartInk,
+        Paint()..color = Colors.white,
       );
     }
     canvas.restore();
@@ -957,7 +985,7 @@ class _CurvePainter extends CustomPainter {
 
 // ── When ────────────────────────────────────────────────────────────────
 
-/// What a page with a line of values right above its button leaves free.
+/// What a page with its values right above its button leaves free.
 double _aboveScale(StartGeo geo) =>
     geo.foot +
     geo.button +
@@ -965,8 +993,8 @@ double _aboveScale(StartGeo geo) =>
     21 +
     geo.pick<double>(12, middle: 10, small: 8);
 
-/// When they read: the phone as it will be at that hour, with the one
-/// notification the app sends on it, its real words.
+/// When they read: three skies to pick from, and the one notification the app
+/// sends at that hour, in its real words, as the phone will show it.
 class StartWhen extends StatelessWidget {
   const StartWhen({super.key, required this.model});
 
@@ -982,33 +1010,152 @@ class StartWhen extends StatelessWidget {
       l.startWhenBreak,
       l.reminderAskEvening,
     ];
+    final bool said = model.whenSaid > 0;
     return StartPageFrame(
       title: StartTitle(l.startWhenTitle),
       sub: StartSub(l.startWhenLine),
-      needs: geo.pick(430, middle: 410, small: 376),
-      bottom: _aboveScale(geo),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SizedBox(height: geo.pick(22, middle: 16, small: 12)),
-          Expanded(
-            child: Rise(2, child: _Phone(model: model)),
-          ),
-          SizedBox(height: geo.pick(14, small: 8)),
-          Rise(
-            3,
-            child: StartScale(
-              key: const ValueKey('start-when'),
-              names: names,
-              under: [
-                for (final ReadWhen w in all)
-                  clockTime(context, PersonalAnswers.timeOf(w)),
+      needs: all.length * 122,
+      bottom: geo.bottom + geo.pick(8, small: 2),
+      child: Padding(
+        padding: EdgeInsets.only(top: geo.pick(22, small: 12)),
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final double gap = geo.pick(12, small: 8);
+            final double tall = math.min(
+              176,
+              (box.maxHeight - gap * (all.length - 1)) / all.length,
+            );
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (int i, ReadWhen w) in all.indexed) ...[
+                  if (i > 0) SizedBox(height: gap),
+                  SizedBox(
+                    height: tall,
+                    child: Rise(
+                      2,
+                      after: i * 60,
+                      child: _Hour(
+                        key: ValueKey('start-when-${w.name}'),
+                        at: i,
+                        name: names[i],
+                        time: clockTime(context, PersonalAnswers.timeOf(w)),
+                        picked: said && model.when == w,
+                        dimmed: said && model.when != w,
+                        onTap: () {
+                          HapticFeedback.selectionClick();
+                          model.sayWhen(w);
+                        },
+                      ),
+                    ),
+                  ),
+                ],
               ],
-              at: all.indexOf(model.when),
-              height: geo.pick(60, small: 52),
-              radius: 18,
-              onPick: (i) => model.sayWhen(all[i]),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+/// An hour to be told at: its own sky, drawn as the reasons are, its name and
+/// the time.
+class _Hour extends StatelessWidget {
+  const _Hour({
+    super.key,
+    required this.at,
+    required this.name,
+    required this.time,
+    required this.picked,
+    required this.dimmed,
+    required this.onTap,
+  });
+
+  /// Its place in the day: 0 in the morning, 1 at noon, 2 at night.
+  final int at;
+  final String name;
+  final String time;
+  final bool picked;
+  final bool dimmed;
+  final VoidCallback onTap;
+
+  static const List<Color> _airs = [
+    Color(0xFF5B1FD1),
+    Color(0xFF1478FF),
+    Color(0xFF1C1170),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final StartGeo geo = StartGeo.of(context);
+    const Color ink = Colors.white;
+    return ColourCard(
+      colour: _airs[at],
+      picked: picked,
+      dimmed: dimmed,
+      onTap: onTap,
+      child: Stack(
+        fit: StackFit.passthrough,
+        children: [
+          TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0, end: 1),
+            duration: MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero
+                : Duration(milliseconds: 1100 + 160 * at),
+            curve: Curves.easeOutCubic,
+            builder: (context, up, child) => CustomPaint(
+              painter: HourSky(at.toDouble(), wide: true, up: up),
+              child: child,
             ),
+            child: Padding(
+              padding: EdgeInsetsDirectional.only(
+                start: 22,
+                end: 16,
+                bottom: geo.pick(16, small: 10),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    flex: 58,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        FitText(
+                          name,
+                          maxLines: 1,
+                          minSize: 18,
+                          style: AppText.display(
+                            size: geo.pick(29, small: 25),
+                            height: 1.05,
+                            spacing: -0.9,
+                            color: ink,
+                          ),
+                        ),
+                        const SizedBox(height: 5),
+                        Text(
+                          time,
+                          maxLines: 1,
+                          style: AppText.body(
+                            size: 16,
+                            height: 1.3,
+                            weight: FontWeight.w500,
+                            color: ink.withValues(alpha: 0.8),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Spacer(flex: 42),
+                ],
+              ),
+            ),
+          ),
+          Positioned(
+            top: 14,
+            right: 14,
+            child: ColourTick(shown: picked, ink: ink, ground: _airs[at]),
           ),
         ],
       ),
@@ -1016,262 +1163,190 @@ class StartWhen extends StatelessWidget {
   }
 }
 
-class _Phone extends StatefulWidget {
-  const _Phone({required this.model});
+/// The notification itself, as the phone will show it: it comes down over the
+/// page when an hour is picked, stays long enough to be read and goes, or
+/// goes with a finger.
+class StartNudge extends StatefulWidget {
+  const StartNudge({super.key, required this.model, required this.here});
 
   final StartModel model;
 
+  /// Whether the page of the hours is the one in sight.
+  final bool here;
+
   @override
-  State<_Phone> createState() => _PhoneState();
+  State<StartNudge> createState() => _StartNudgeState();
 }
 
-class _PhoneState extends State<_Phone> with TickerProviderStateMixin {
-  /// The notification coming down.
-  late final AnimationController _drop = AnimationController(
+class _StartNudgeState extends State<StartNudge>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _down = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 620),
+    reverseDuration: const Duration(milliseconds: 300),
   );
-
-  /// The sky turning from one hour to another.
-  late final AnimationController _sky = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 700),
-    value: 1,
-  );
-  late int _from = _at, _to = _at;
+  late int _said = widget.model.whenSaid;
   Timer? _wait;
-  bool _first = true;
-
-  int get _at => ReadWhen.values.indexOf(widget.model.when);
+  double _pulled = 0;
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_first && _drop.value == 0 && _wait == null) _bring();
-  }
-
-  @override
-  void didUpdateWidget(_Phone old) {
+  void didUpdateWidget(StartNudge old) {
     super.didUpdateWidget(old);
-    if (_at != _to) {
-      _from = _to;
-      _to = _at;
-      _sky.forward(from: 0);
+    if (!widget.here) {
+      _wait?.cancel();
+      if (_down.value > 0) _down.reverse();
+      _said = widget.model.whenSaid;
+    } else if (widget.model.whenSaid != _said) {
+      _said = widget.model.whenSaid;
       _bring();
     }
   }
 
   void _bring() {
     _wait?.cancel();
-    if (MediaQuery.disableAnimationsOf(context)) {
-      _drop.value = 1;
-      _sky.value = 1;
-      return;
-    }
-    _drop.value = 0;
-    _wait = Timer(Duration(milliseconds: _first ? 760 : 240), () {
+    _wait = Timer(const Duration(milliseconds: 260), () {
       if (!mounted) return;
-      if (!_first) HapticFeedback.lightImpact();
-      _first = false;
-      _drop.forward(from: 0);
+      HapticFeedback.lightImpact();
+      setState(() => _pulled = 0);
+      _down.forward(from: 0);
+      _wait = Timer(Duration(milliseconds: kStartNudge.value), _away);
     });
+  }
+
+  void _away() {
+    _wait?.cancel();
+    if (mounted) _down.reverse();
   }
 
   @override
   void dispose() {
     _wait?.cancel();
-    _drop.dispose();
-    _sky.dispose();
+    _down.dispose();
     super.dispose();
   }
 
-  /// The phone's own letters, as its lock screen sets them.
+  /// The phone's own letters.
   static TextStyle _system(double size, double height, FontWeight weight) =>
       TextStyle(
         fontFamily: defaultTargetPlatform == TargetPlatform.iOS
-            ? (size >= 20 ? 'CupertinoSystemDisplay' : 'CupertinoSystemText')
+            ? 'CupertinoSystemText'
             : 'Roboto',
         fontSize: size,
         height: height / size,
         fontWeight: weight,
         color: Colors.white,
+        decoration: TextDecoration.none,
       );
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final StartGeo geo = StartGeo.of(context);
-    final String at = PersonalAnswers.timeOf(widget.model.when);
-    final DateTime day = widget.model.app.firstNudgeAt(at);
-    final String tag = Localizations.localeOf(context).toLanguageTag();
-    final String question = widget.model.app.nudgeOn(day).question;
-    final bool tight = geo.room != StartRoom.large;
-    return ExcludeSemantics(
-      child: MediaQuery.withNoTextScaling(
-        child: LayoutBuilder(
-          builder: (context, box) {
-            final double wide = math.min(360, box.maxWidth);
-            // The whole question is said, a hair smaller where the phone is
-            // narrow, and the phone stays in sight as far down as it goes.
-            double size = 15;
-            int lines = 1;
-            for (; ; size -= 0.5) {
-              final TextPainter words = TextPainter(
-                text: TextSpan(
-                  text: question,
-                  style: _system(size, size * 1.3, FontWeight.w400),
-                ),
-                textDirection: Directionality.of(context),
-                maxLines: _Nudge.lines,
-              )..layout(maxWidth: wide - 18 - 20 - 28 - 51);
-              final bool whole = !words.didExceedMaxLines;
-              lines = words.computeLineMetrics().length;
-              words.dispose();
-              if (whole || size <= 13) break;
-            }
-            final double end = tight ? 168.0 : 198.0;
-            final double low = 9 + end + 46 + size * 1.3 * lines + 8;
-            final double from = (low / box.maxHeight).clamp(0.7, 0.9);
-            return ShaderMask(
-              blendMode: BlendMode.dstIn,
-              shaderCallback: (r) => LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: const [Colors.black, Colors.black, Color(0x00000000)],
-                stops: [0, from, 1],
-              ).createShader(r),
-              child: ClipRect(
-                clipper: const _SidesOut(),
-                child: OverflowBox(
-                  alignment: Alignment.topCenter,
-                  minHeight: 640,
-                  maxHeight: 640,
-                  minWidth: wide,
-                  maxWidth: wide,
-                  child: CustomPaint(
-                    painter: const _FramePainter(),
-                    child: Padding(
-                      padding: const EdgeInsets.all(9),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(49),
-                        child: Stack(
+    final StartModel model = widget.model;
+    final String at = PersonalAnswers.timeOf(model.when);
+    final String question = model.app
+        .nudgeOn(model.app.firstNudgeAt(at))
+        .question;
+    return Positioned(
+      top: MediaQuery.paddingOf(context).top + 2,
+      left: 8,
+      right: 8,
+      child: AnimatedBuilder(
+        animation: _down,
+        builder: (context, child) {
+          if (_down.value == 0) return const SizedBox.shrink();
+          final double k = _down.status == AnimationStatus.reverse
+              ? Curves.easeInCubic.transform(_down.value)
+              : const Cubic(0.2, 1.18, 0.35, 1).transform(_down.value);
+          return Transform.translate(
+            offset: Offset(0, -170 * (1 - k) + _pulled),
+            child: child,
+          );
+        },
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 440),
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: _away,
+              onVerticalDragUpdate: (d) =>
+                  setState(() => _pulled = math.min(0, _pulled + d.delta.dy)),
+              onVerticalDragEnd: (_) =>
+                  _pulled < -14 ? _away() : setState(() => _pulled = 0),
+              child: MediaQuery.withClampedTextScaling(
+                maxScaleFactor: 1.2,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(26),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Color(0x99000000),
+                        blurRadius: 30,
+                        offset: Offset(0, 10),
+                      ),
+                    ],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(26),
+                    child: BackdropFilter(
+                      filter: ui.ImageFilter.blur(sigmaX: 26, sigmaY: 26),
+                      child: Container(
+                        padding: const EdgeInsets.fromLTRB(14, 13, 16, 14),
+                        decoration: BoxDecoration(
+                          color: const Color(0xE62B2B30),
+                          borderRadius: BorderRadius.circular(26),
+                          border: Border.all(
+                            color: const Color(0x1FFFFFFF),
+                            width: 0.7,
+                          ),
+                        ),
+                        child: Row(
                           children: [
-                            Positioned.fill(
-                              child: AnimatedBuilder(
-                                animation: _sky,
-                                builder: (context, _) => CustomPaint(
-                                  painter: _SkyPainter(_from, _to, _sky.value),
-                                ),
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(10),
+                              child: Image.asset(
+                                'assets/brand/mark-light.png',
+                                width: 40,
+                                height: 40,
+                                filterQuality: FilterQuality.medium,
                               ),
                             ),
-                            Positioned(
-                              top: 13,
-                              left: 0,
-                              right: 0,
-                              child: Center(
-                                child: Container(
-                                  width: 100,
-                                  height: 29,
-                                  decoration: BoxDecoration(
-                                    color: Colors.black,
-                                    borderRadius: BorderRadius.circular(15),
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Positioned(
-                              top: tight ? 54 : 64,
-                              left: 20,
-                              right: 20,
-                              child: FitText(
-                                formatDay(DateFormat.MMMMEEEEd(tag), day),
-                                maxLines: 1,
-                                minSize: 13,
-                                textAlign: TextAlign.center,
-                                style: _system(
-                                  18,
-                                  23,
-                                  FontWeight.w600,
-                                ).copyWith(color: const Color(0xF0FFFFFF)),
-                              ),
-                            ),
-                            Positioned(
-                              top: tight ? 72 : 84,
-                              left: 16,
-                              right: 16,
-                              child: ShaderMask(
-                                blendMode: BlendMode.srcIn,
-                                shaderCallback: (r) => const LinearGradient(
-                                  begin: Alignment.topCenter,
-                                  end: Alignment.bottomCenter,
-                                  colors: [
-                                    Color(0xF5FFFFFF),
-                                    Color(0xB3FFFFFF),
-                                  ],
-                                ).createShader(r),
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(
-                                    // A lock screen says the hour and its
-                                    // minutes alone, whichever way it counts.
-                                    clockTime(
-                                      context,
-                                      at,
-                                    ).replaceAll(RegExp(r'[^0-9:.]'), ''),
-                                    style:
-                                        _system(
-                                          tight ? 76 : 88,
-                                          tight ? 84 : 96,
-                                          FontWeight.w600,
-                                        ).copyWith(
-                                          letterSpacing: -3,
-                                          fontFeatures: const [
-                                            ui.FontFeature.tabularFigures(),
-                                          ],
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Text(
+                                          l.nudgeTitle,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: _system(
+                                            15.5,
+                                            20,
+                                            FontWeight.w600,
+                                          ),
                                         ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Positioned(
-                              top: end,
-                              left: 10,
-                              right: 10,
-                              child: AnimatedBuilder(
-                                animation: _drop,
-                                builder: (context, child) {
-                                  final double k = const Cubic(
-                                    0.2,
-                                    1.25,
-                                    0.35,
-                                    1,
-                                  ).transform(_drop.value);
-                                  return Opacity(
-                                    opacity: (_drop.value * 2).clamp(0, 1),
-                                    child: Transform.translate(
-                                      offset: Offset(0, -34 * (1 - k)),
-                                      child: Transform.scale(
-                                        scale: 0.92 + 0.08 * k,
-                                        child: child,
                                       ),
-                                    ),
-                                  );
-                                },
-                                child: AnimatedBuilder(
-                                  animation: _sky,
-                                  builder: (context, _) => _Nudge(
-                                    glass: Color.lerp(
-                                      _glassOf(_from),
-                                      _glassOf(_to),
-                                      _sky.value,
-                                    )!,
-                                    title: l.nudgeTitle,
-                                    question: question,
-                                    size: size,
-                                    now: l.notifPreNow,
-                                    style: _system,
+                                      const SizedBox(width: 8),
+                                      Text(
+                                        l.notifPreNow,
+                                        style: _system(13, 18, FontWeight.w400)
+                                            .copyWith(
+                                              color: const Color(0x99FFFFFF),
+                                            ),
+                                      ),
+                                    ],
                                   ),
-                                ),
+                                  Text(
+                                    question,
+                                    maxLines: 4,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: _system(15.5, 20, FontWeight.w400),
+                                  ),
+                                ],
                               ),
                             ),
                           ],
@@ -1281,260 +1356,12 @@ class _PhoneState extends State<_Phone> with TickerProviderStateMixin {
                   ),
                 ),
               ),
-            );
-          },
-        ),
-      ),
-    );
-  }
-
-  /// Darker where the sky behind it is bright, so its words are read.
-  static Color _glassOf(int i) => const [
-    Color(0x742F274F),
-    Color(0x730A3A94),
-    Color(0x38FFFFFF),
-  ][i.clamp(0, 2)];
-}
-
-/// Cuts what is under the phone's page, not the keys at its sides.
-class _SidesOut extends CustomClipper<Rect> {
-  const _SidesOut();
-
-  @override
-  Rect getClip(Size size) => Rect.fromLTRB(-4, -1, size.width + 4, size.height);
-
-  @override
-  bool shouldReclip(_SidesOut old) => false;
-}
-
-class _Nudge extends StatelessWidget {
-  const _Nudge({
-    required this.glass,
-    required this.title,
-    required this.question,
-    required this.size,
-    required this.now,
-    required this.style,
-  });
-
-  final Color glass;
-  final String title;
-  final String question;
-
-  /// The size the question is set in.
-  final double size;
-  final String now;
-  final TextStyle Function(double, double, FontWeight) style;
-
-  /// How many lines of a notification a lock screen shows.
-  static const int lines = 4;
-
-  /// The glass of a lock screen: what is behind it blurred, and its colours
-  /// woken a little.
-  static final ui.ImageFilter _frost = ui.ImageFilter.compose(
-    outer: const ColorFilter.matrix([
-      1.5512, -0.5006, -0.0505, 0, 0, //
-      -0.1488, 1.1994, -0.0505, 0, 0, //
-      -0.1488, -0.5006, 1.6495, 0, 0, //
-      0, 0, 0, 1, 0, //
-    ]),
-    inner: ui.ImageFilter.blur(sigmaX: 24, sigmaY: 24),
-  );
-
-  @override
-  Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(26),
-    child: BackdropFilter(
-      filter: _frost,
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(13, 13, 15, 13),
-        decoration: BoxDecoration(
-          color: glass,
-          borderRadius: BorderRadius.circular(26),
-          border: Border.all(color: const Color(0x66FFFFFF), width: 0.7),
-        ),
-        child: Row(
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: Image.asset(
-                'assets/brand/mark-light.png',
-                width: 40,
-                height: 40,
-                filterQuality: FilterQuality.medium,
-              ),
             ),
-            const SizedBox(width: 11),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: FitText(
-                          title,
-                          maxLines: 1,
-                          minSize: 12,
-                          style: style(15, 20, FontWeight.w600),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        now,
-                        style: style(
-                          13,
-                          18,
-                          FontWeight.w400,
-                        ).copyWith(color: const Color(0xB8FFFFFF)),
-                      ),
-                    ],
-                  ),
-                  Text(
-                    question,
-                    maxLines: lines,
-                    overflow: TextOverflow.ellipsis,
-                    style: style(size, size * 1.3, FontWeight.w400),
-                  ),
-                ],
-              ),
-            ),
-          ],
+          ),
         ),
       ),
-    ),
-  );
-}
-
-/// The phone's edge: dark metal, with a hair of light round it.
-class _FramePainter extends CustomPainter {
-  const _FramePainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final RRect body = RRect.fromRectAndRadius(
-      Offset.zero & size,
-      const Radius.circular(58),
     );
-    final Paint key = Paint()..color = const Color(0xFF3A3A3F);
-    for (final Rect r in [
-      const Rect.fromLTWH(-3, 112, 3, 58),
-      const Rect.fromLTWH(-3, 186, 3, 58),
-      Rect.fromLTWH(size.width, 138, 3, 86),
-    ]) {
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(r, const Radius.circular(2)),
-        key,
-      );
-    }
-    canvas.drawRRect(body, Paint()..color = const Color(0xFF050506));
-    void ring(double inset, double width, Color c) => canvas.drawRRect(
-      body.deflate(inset + width / 2),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = width
-        ..color = c,
-    );
-    ring(3, 1, const Color(0xFF55555B));
-    ring(1, 2, const Color(0xFF2B2B2F));
-    ring(0, 1, const Color(0xFF8B8B92));
   }
-
-  @override
-  bool shouldRepaint(_FramePainter old) => false;
-}
-
-/// The three skies of a day, one turning into the next.
-class _SkyPainter extends CustomPainter {
-  const _SkyPainter(this.from, this.to, this.k);
-
-  final int from;
-  final int to;
-  final double k;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (k < 1) _sky(canvas, size, from, 1);
-    _sky(canvas, size, to, Curves.easeInOut.transform(k.clamp(0, 1)));
-  }
-
-  static void _sky(Canvas canvas, Size size, int which, double a) {
-    if (a <= 0) return;
-    Color on(int argb) {
-      final Color c = Color(argb);
-      return c.withValues(alpha: c.a * a);
-    }
-
-    final (List<int> air, List<double> at) = switch (which) {
-      0 => (
-        const [0xFF1F3F8A, 0xFF6F7EC9, 0xFFE39AA6, 0xFFFFB98A, 0xFFFFD9A0],
-        const [0.0, 0.20, 0.40, 0.54, 0.70],
-      ),
-      1 => (
-        const [0xFF0B57DD, 0xFF2F8BFF, 0xFF7FC0FF, 0xFFCFE9FF],
-        const [0.0, 0.24, 0.48, 0.72],
-      ),
-      _ => (
-        const [0xFF090A2C, 0xFF1B1864, 0xFF4A2CA6, 0xFF9A46B8, 0xFFEE7F93],
-        const [0.0, 0.22, 0.44, 0.60, 0.78],
-      ),
-    };
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()
-        ..shader = ui.Gradient.linear(Offset.zero, Offset(0, size.height), [
-          for (final int c in air) on(c),
-        ], at),
-    );
-    // The light in it: a sun coming up, one high, a moon.
-    final (
-      Offset c,
-      double rx,
-      double ry,
-      List<int> glow,
-      List<double> gs,
-    ) = switch (which) {
-      0 => (
-        const Offset(0.50, 0.66),
-        0.70,
-        0.34,
-        const [0xFFFFF3D0, 0x66FFD99A, 0x00FFD99A],
-        const [0.0, 0.46, 1.0],
-      ),
-      1 => (
-        const Offset(0.82, 0.04),
-        0.60,
-        0.30,
-        const [0xB8FFFFFF, 0x2EFFFFFF, 0x00FFFFFF],
-        const [0.0, 0.52, 1.0],
-      ),
-      _ => (
-        const Offset(0.78, 0.12),
-        0.46,
-        0.24,
-        const [0x6BFFFFFF, 0x26B9A8FF, 0x00B9A8FF],
-        const [0.0, 0.54, 1.0],
-      ),
-    };
-    final double w = size.width * rx, h = size.height * ry;
-    canvas
-      ..save()
-      ..translate(size.width * c.dx, size.height * c.dy)
-      ..scale(w / h, 1)
-      ..drawCircle(
-        Offset.zero,
-        h,
-        Paint()
-          ..shader = ui.Gradient.radial(Offset.zero, h, [
-            for (final int g in glow) on(g),
-          ], gs),
-      )
-      ..restore();
-  }
-
-  @override
-  bool shouldRepaint(_SkyPainter old) =>
-      old.k != k || old.from != from || old.to != to;
 }
 
 // ── The promise ─────────────────────────────────────────────────────────
@@ -1567,9 +1394,8 @@ class StartGoal extends StatelessWidget {
           Expanded(
             child: Rise(
               2,
-              child: Center(
+              child: SizedBox.expand(
                 child: FittedBox(
-                  fit: BoxFit.scaleDown,
                   child: SizedBox.square(
                     dimension: 300,
                     child: TweenAnimationBuilder<double>(
@@ -1595,7 +1421,7 @@ class StartGoal extends StatelessWidget {
               names: [for (final int g in kStartGoals) '$g'],
               under: [
                 l.startGoalEasy,
-                l.personalGoalPopular,
+                l.startGoalSteady,
                 l.startGoalSerious,
                 l.startGoalIntense,
               ],
@@ -1617,7 +1443,7 @@ class StartGoal extends StatelessWidget {
     final Offset shake = k > 0
         ? Offset((r.nextDouble() - 0.5) * k * 2, (r.nextDouble() - 0.5) * k * 2)
         : Offset.zero;
-    final double grown = 0.84 + 0.16 * ((model.goal - 3) / 27).clamp(0, 1);
+    final double grown = 0.86 + 0.14 * ((model.goal - 3) / 27).clamp(0, 1);
     return Semantics(
       label: '${model.goal}',
       excludeSemantics: true,
@@ -1627,44 +1453,18 @@ class StartGoal extends StatelessWidget {
           child: Transform.translate(
             offset: const Offset(0, -5) + shake,
             child: SizedBox(
-              width: 226,
-              height: 213,
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  AnimatedScale(
-                    scale: grown,
-                    alignment: const Alignment(0, 0.76),
-                    duration: const Duration(milliseconds: 500),
-                    curve: const Cubic(0.2, 1.4, 0.4, 1),
-                    child: Transform.scale(
-                      scale: 1 + 0.3 * k,
-                      alignment: const Alignment(0, 0.76),
-                      child: const StartFlame(width: 226),
-                    ),
-                  ),
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    top: 213 * 0.61 - 27,
-                    child: Text(
-                      '${model.goal}',
-                      textAlign: TextAlign.center,
-                      textScaler: TextScaler.noScaling,
-                      style:
-                          AppText.display(
-                            size: 74,
-                            height: 1,
-                            spacing: -2.6,
-                            color: const Color(0xFF2B0906),
-                          ).copyWith(
-                            fontFeatures: const [
-                              ui.FontFeature.liningFigures(),
-                            ],
-                          ),
-                    ),
-                  ),
-                ],
+              width: _flame,
+              height: _flame * StartFlame.ratio,
+              child: AnimatedScale(
+                scale: grown,
+                alignment: _foot,
+                duration: const Duration(milliseconds: 500),
+                curve: const Cubic(0.2, 1.4, 0.4, 1),
+                child: Transform.scale(
+                  scale: 1 + 0.2 * k,
+                  alignment: _foot,
+                  child: FlameNumber(model.goal, width: _flame),
+                ),
               ),
             ),
           ),
@@ -1672,6 +1472,11 @@ class StartGoal extends StatelessWidget {
       ),
     );
   }
+
+  /// How wide the flame is drawn in the ring, the air round it included, and
+  /// the foot it grows from.
+  static const double _flame = 288;
+  static const Alignment _foot = Alignment(0, 0.72);
 }
 
 /// The ring of thirty days, lit up to [lit].
@@ -1711,8 +1516,8 @@ class _DaysPainter extends CustomPainter {
   bool shouldRepaint(_DaysPainter old) => old.lit != lit;
 }
 
-/// The promise kept: the flame made of its own sparks, the number in it, and
-/// nothing else on the page.
+/// The promise kept: the sparks come together and are the flame, whole, the
+/// number in its heart, and nothing else on the page.
 class StartPromised extends StatelessWidget {
   const StartPromised({super.key, required this.model});
 
@@ -1729,41 +1534,12 @@ class StartPromised extends StatelessWidget {
       fit: StackFit.expand,
       children: [
         EmberFlame(
+          days: model.goal,
           centre: Alignment(0, cy / size.height * 2 - 1),
           size: s,
           from: Alignment(
             0,
             (size.height - geo.foot - geo.button / 2) / size.height * 2 - 1,
-          ),
-        ),
-        Positioned(
-          left: 0,
-          right: 0,
-          top: cy + s * 0.13 - s * 0.15,
-          child: Rise(
-            0,
-            after: 420,
-            child: Text(
-              '${model.goal}',
-              textAlign: TextAlign.center,
-              textScaler: TextScaler.noScaling,
-              style:
-                  AppText.display(
-                    size: s * 0.3,
-                    height: 1,
-                    spacing: -s * 0.009,
-                    color: Colors.white,
-                  ).copyWith(
-                    fontFeatures: const [ui.FontFeature.liningFigures()],
-                    shadows: const [
-                      Shadow(
-                        color: Color(0xFFC4123A),
-                        blurRadius: 22,
-                        offset: Offset(0, 2),
-                      ),
-                    ],
-                  ),
-            ),
           ),
         ),
         Positioned(

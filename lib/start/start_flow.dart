@@ -1,5 +1,5 @@
-/// The first run, whole: the welcome, then fourteen pages in four parts, and
-/// the day at the end of it (owner, 2 January 2027). It stands where the old
+/// The first run, whole: the welcome, then one question a page, and the day
+/// at the end of it (owner, 2 January 2027). It stands where the old
 /// welcome and its questions stood (lib/screens/intro_screen.dart,
 /// lib/screens/personalize_screen.dart), which are still there behind
 /// `start.new` (AppState.kStartFlag): one word on the server brings them
@@ -19,6 +19,7 @@ import 'package:flutter/services.dart';
 import '../analytics.dart';
 import '../l10n/l10n.dart';
 import '../measure/screens.dart';
+import '../screens/crafting_screen.dart' show CraftingScreen;
 import '../state/app_state.dart';
 import '../state/personal_answers.dart';
 import '../sync/account.dart';
@@ -32,6 +33,7 @@ import 'start_hues.dart';
 import 'start_look.dart';
 import 'start_model.dart';
 import 'start_open.dart';
+import 'start_remote.dart';
 import 'start_rhythm.dart';
 import 'start_taste.dart';
 import 'start_tastes.dart';
@@ -165,9 +167,14 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
   /// What has to be ready as [p] comes up.
   Future<void> _entering(StartPage p) async {
     unawaited(widget.app.sawFirstRunPage(p.name));
-    if (p == StartPage.cards && widget.app.todayIndex == 0) {
-      // The cards played here are the day's own first ones, dealt again by
-      // what was just said.
+    final bool deals =
+        p == StartPage.cards ||
+        p == StartPage.making ||
+        (p == StartPage.ready && !model.made);
+    if (p == StartPage.ready) model.made = true;
+    if (deals && widget.app.todayIndex == 0) {
+      // The day's own five, dealt by what was just said: played here, or
+      // shown to have been chosen.
       await widget.app.openFirstMorning();
       if (mounted) setState(() {});
     }
@@ -192,20 +199,21 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
     _show(StartPlace.pages, page);
   }
 
-  /// The way out at the top right: the rest of this part passed over.
+  /// The way out at the top right: this page passed over, and no more than
+  /// this one.
   void skip() {
     final StartPage from = model.page;
     model.skipped(from);
-    switch (from) {
-      // No reminder, and the goal all the same.
-      case StartPage.when:
-        model.reminded = false;
-        _to(model.after(from));
-      case StartPage.save || StartPage.offer:
-        _to(model.after(from));
-      default:
-        _to(model.after(from, part: true));
-    }
+    if (from == StartPage.when) model.reminded = false;
+    _to(model.after(from));
+  }
+
+  /// The first five are chosen: what they make comes up, and is never made
+  /// again.
+  void _chosen() {
+    if (!mounted || model.page != StartPage.making) return;
+    model.made = true;
+    _to(model.after(StartPage.making));
   }
 
   void back() {
@@ -227,8 +235,10 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
   bool get _mayGoBack => switch (place) {
     StartPlace.welcome => false,
     StartPlace.back => true,
-    StartPlace.pages =>
-      model.page != StartPage.promised && model.page != StartPage.gift,
+    StartPlace.pages => switch (model.page) {
+      StartPage.promised || StartPage.making || StartPage.gift => false,
+      _ => true,
+    },
   };
 
   Future<void> _start() async {
@@ -279,19 +289,23 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
 
   // ── The screen ───────────────────────────────────────────────────────
 
-  /// The colours the page is lit by: the reason's as soon as there is one,
-  /// the three subjects' once they are three, the flame's where the goal is.
-  List<StartHue> get _hues {
+  /// The colours the page is lit by: on the page of the subjects each one's
+  /// as it is picked, from there on the three of them, the flame's where the
+  /// goal is. The pages are black until the server says otherwise
+  /// (`start.colour`): what they hold is their colour.
+  List<StartHue?> get _hues {
     if (place == StartPlace.back) return startFar(const []);
     if (place == StartPlace.welcome) return const [];
     return switch (model.page) {
       StartPage.goal || StartPage.promised => kFireLight,
       StartPage.gift => kGiftLight,
-      StartPage.why || StartPage.three when model.loved.length < 3 =>
-        switch (kReasonLight[model.why]) {
-          final StartHue h => [h, h, h],
-          null => const [],
-        },
+      StartPage.three when model.loved.length < 3 => [
+        for (int i = 0; i < model.loved.length; i++) startFar(model.loved)[i],
+      ],
+      StartPage.why => switch (kReasonLight[model.why]) {
+        final StartHue h => [h, h, h],
+        null => const [],
+      },
       _ => startFar(model.loved),
     };
   }
@@ -301,7 +315,8 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
     final StartGeo geo = StartGeo.of(context);
     final bool pages = place == StartPlace.pages;
     final StartPage page = model.page;
-    final bool bare = pages && page == StartPage.promised;
+    final bool bare =
+        pages && (page == StartPage.promised || page == StartPage.making);
     return Theme(
       data: buildAstutoTheme(Brightness.dark),
       // Pages that hold one thing each, set to the size of the phone: larger
@@ -333,11 +348,15 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
                         StartPlace.pages => switch (page) {
                           StartPage.goal => 0.8,
                           StartPage.promised => 0.5,
+                          StartPage.making => 0,
                           StartPage.gift => 0.9,
                           _ => 1,
                         },
                       },
                       hues: _hues,
+                      colour: pages && page == StartPage.three
+                          ? kStartThreeLight.value
+                          : kStartColour.value,
                     ),
                     for (final _Shown s in _shown)
                       _Moving(
@@ -377,6 +396,10 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
                       },
                     ),
                     Positioned.fill(child: _Burst(_burst, from: geo)),
+                    StartNudge(
+                      model: model,
+                      here: place == StartPlace.pages && page == StartPage.when,
+                    ),
                   ],
                 ),
               ),
@@ -390,7 +413,10 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
   /// Whether [p] has a way out at its top right: not the two that only show
   /// what was said.
   bool _skips(StartPage p) => switch (p) {
-    StartPage.ready || StartPage.promised || StartPage.gift => false,
+    StartPage.promised ||
+    StartPage.making ||
+    StartPage.ready ||
+    StartPage.gift => false,
     _ => true,
   };
 
@@ -421,6 +447,14 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
       StartPage.when => StartWhen(model: model),
       StartPage.goal => StartGoal(model: model, hold: _hold),
       StartPage.promised => StartPromised(model: model),
+      StartPage.making => _Whole(
+        child: CraftingScreen(
+          subjects: model.loved.isNotEmpty
+              ? model.loved
+              : widget.app.pickedTopics.toList(),
+          onDone: _chosen,
+        ),
+      ),
       StartPage.ready => StartReady(model: model),
       StartPage.save => StartSave(model: model, onIn: next),
       StartPage.offer => StartOffer(
@@ -439,9 +473,12 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
     final bool stands =
         place == StartPlace.pages &&
         switch (page) {
-          // These keep buttons of their own: the cards none, the account
-          // two, the offer the store's.
-          StartPage.cards || StartPage.save || StartPage.offer => false,
+          // These keep buttons of their own: the cards and the five being
+          // chosen none, the account two, the offer the store's.
+          StartPage.cards ||
+          StartPage.making ||
+          StartPage.save ||
+          StartPage.offer => false,
           _ => true,
         };
     final (String label, VoidCallback? tap) = switch (page) {
@@ -461,15 +498,16 @@ class StartFlowState extends State<StartFlow> with TickerProviderStateMixin {
         model.skills.isEmpty ? null : next,
       ),
       StartPage.brake => (l.startGoOn, model.brake == null ? null : next),
+      StartPage.when when model.whenSaid == 0 => (l.startGoOn, null),
       StartPage.when =>
         widget.askToNotify == null
             ? (l.startGoOn, next)
             : (l.startWhenRemind(clockTime(context, model.at)), _remind),
-      StartPage.ready => (l.startGoOn, model.made ? next : null),
       StartPage.gift => (l.startGiftGo, next),
       _ => (l.startGoOn, next),
     };
     final String? echo = switch (page) {
+      StartPage.why when StartWhy.drawnFor(model) => null,
       StartPage.why => switch (model.why) {
         LearnWhy.curiosity => l.startWhyCuriosityEcho,
         LearnWhy.work => l.startWhyWorkEcho,
@@ -606,8 +644,28 @@ class _MovingState extends State<_Moving> with TickerProviderStateMixin {
   );
 }
 
-/// The top of every page: a bar for each part, the way back, the part's name
-/// and the way out.
+/// A page that is the whole screen: it comes up and goes where it is.
+class _Whole extends StatelessWidget {
+  const _Whole({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final StartMotion? m = StartMotion.maybeOf(context);
+    if (m == null) return child;
+    return FadeTransition(
+      opacity: CurvedAnimation(
+        parent: m.enter,
+        curve: const Interval(0, 0.5, curve: Curves.easeOut),
+      ),
+      child: FadeTransition(opacity: ReverseAnimation(m.leave), child: child),
+    );
+  }
+}
+
+/// The top of every page, on one line: the way back, a dot for each
+/// question, and the way out.
 class _Head extends StatelessWidget {
   const _Head({
     required this.shown,
@@ -627,17 +685,13 @@ class _Head extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final StartGeo geo = StartGeo.of(context);
-    final List<StartPart> parts = model.parts;
-    final String name = switch (model.page.part) {
-      StartPart.tastes => l.startPartTastes,
-      StartPart.taste => l.startPartTaste,
-      StartPart.rhythm => l.startPartRhythm,
-      StartPart.begin => l.startPartBegin,
-    };
+    final List<StartPage> asking = model.asking;
+    final int at = asking.indexOf(model.page);
     return Positioned(
-      top: geo.inset.top + 12,
+      top: geo.inset.top + 4,
       left: 0,
       right: 0,
+      height: 44,
       child: IgnorePointer(
         ignoring: !shown,
         child: AnimatedOpacity(
@@ -645,110 +699,77 @@ class _Head extends StatelessWidget {
           duration: const Duration(milliseconds: 300),
           child: MediaQuery.withClampedTextScaling(
             maxScaleFactor: 1.25,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
+            child: Stack(
               children: [
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: geo.side),
+                PositionedDirectional(
+                  start: geo.side - 14,
+                  top: 0,
                   child: Semantics(
-                    label: l.stepOf(
-                      parts.indexOf(model.page.part) + 1,
-                      parts.length,
-                    ),
-                    child: Row(
-                      children: [
-                        for (final (int i, StartPart p) in parts.indexed) ...[
-                          if (i > 0) const SizedBox(width: 6),
-                          Expanded(child: _Bar(model.fill(p))),
-                        ],
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 6),
-                SizedBox(
-                  height: 44,
-                  child: Stack(
-                    children: [
-                      PositionedDirectional(
-                        start: geo.side - 14,
-                        top: 0,
-                        child: Semantics(
-                          button: true,
-                          label: MaterialLocalizations.of(context)
-                              .backButtonTooltip,
-                          child: GestureDetector(
-                            key: const ValueKey('start-back'),
-                            behavior: HitTestBehavior.opaque,
-                            onTap: onBack,
-                            child: const SizedBox.square(
-                              dimension: 44,
-                              child: Center(
-                                child: StartSign(
-                                  'chevron-left',
-                                  size: 24,
-                                  ink: kStartInk,
-                                  weight: 2,
-                                ),
-                              ),
-                            ),
+                    button: true,
+                    label: MaterialLocalizations.of(context).backButtonTooltip,
+                    child: GestureDetector(
+                      key: const ValueKey('start-back'),
+                      behavior: HitTestBehavior.opaque,
+                      onTap: onBack,
+                      child: const SizedBox.square(
+                        dimension: 44,
+                        child: Center(
+                          child: StartSign(
+                            'chevron-left',
+                            size: 24,
+                            ink: kStartInk,
+                            weight: 2,
                           ),
                         ),
                       ),
-                      Center(
-                        child: AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 220),
-                          child: Text(
-                            name,
-                            key: ValueKey(name),
+                    ),
+                  ),
+                ),
+                // After the last question there is nothing left to count.
+                Center(
+                  child: AnimatedOpacity(
+                    opacity: at < 0 ? 0 : 1,
+                    duration: const Duration(milliseconds: 220),
+                    child: Semantics(
+                      label: at < 0 ? null : l.stepOf(at + 1, asking.length),
+                      child: _Dots(count: asking.length, at: at),
+                    ),
+                  ),
+                ),
+                PositionedDirectional(
+                  end: geo.side - 10,
+                  top: 0,
+                  bottom: 0,
+                  child: AnimatedOpacity(
+                    opacity: onSkip == null ? 0 : 1,
+                    duration: const Duration(milliseconds: 220),
+                    child: Semantics(
+                      button: true,
+                      child: GestureDetector(
+                        key: const ValueKey('start-skip'),
+                        behavior: HitTestBehavior.opaque,
+                        onTap: onSkip,
+                        child: Container(
+                          alignment: AlignmentDirectional.centerEnd,
+                          constraints: BoxConstraints(
+                            maxWidth: geo.size.width * (at < 0 ? 0.6 : 0.34),
+                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: FitText(
+                            skip,
+                            maxLines: 1,
+                            minSize: 12,
+                            textAlign: TextAlign.end,
                             style: AppText.body(
-                              size: 14,
-                              height: 20 / 14,
-                              weight: FontWeight.w600,
+                              size: 15,
+                              height: 20 / 15,
+                              weight: FontWeight.w500,
                               color: kStartMuted,
                             ),
                           ),
                         ),
                       ),
-                      PositionedDirectional(
-                        end: geo.side - 10,
-                        top: 0,
-                        bottom: 0,
-                        child: AnimatedOpacity(
-                          opacity: onSkip == null ? 0 : 1,
-                          duration: const Duration(milliseconds: 220),
-                          child: Semantics(
-                            button: true,
-                            child: GestureDetector(
-                              key: const ValueKey('start-skip'),
-                              behavior: HitTestBehavior.opaque,
-                              onTap: onSkip,
-                              child: Container(
-                                alignment: AlignmentDirectional.centerEnd,
-                                constraints: BoxConstraints(
-                                  maxWidth: geo.size.width * 0.34,
-                                ),
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                ),
-                                child: FitText(
-                                  skip,
-                                  maxLines: 1,
-                                  minSize: 12,
-                                  textAlign: TextAlign.end,
-                                  style: AppText.body(
-                                    size: 15,
-                                    height: 20 / 15,
-                                    weight: FontWeight.w500,
-                                    color: kStartMuted,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
               ],
@@ -760,33 +781,37 @@ class _Head extends StatelessWidget {
   }
 }
 
-class _Bar extends StatelessWidget {
-  const _Bar(this.full);
+/// The dots: the one here long and white, those behind it half lit, the rest
+/// faint.
+class _Dots extends StatelessWidget {
+  const _Dots({required this.count, required this.at});
 
-  final double full;
+  final int count;
+  final int at;
 
   @override
-  Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(2),
-    child: SizedBox(
-      height: 3,
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(end: full),
-        duration: const Duration(milliseconds: 600),
-        curve: kStartEase,
-        builder: (context, k, _) => Stack(
-          fit: StackFit.expand,
-          children: [
-            const ColoredBox(color: Color(0x24FFFFFF)),
-            FractionallySizedBox(
-              alignment: AlignmentDirectional.centerStart,
-              widthFactor: k,
-              child: const ColoredBox(color: kStartInk),
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      for (int i = 0; i < count; i++)
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 350),
+          curve: kStartEase,
+          margin: const EdgeInsets.symmetric(horizontal: 4),
+          width: i == at ? 18 : 7,
+          height: 7,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(4),
+            color: kStartInk.withValues(
+              alpha: i == at
+                  ? 1
+                  : i < at
+                  ? 0.55
+                  : 0.2,
             ),
-          ],
+          ),
         ),
-      ),
-    ),
+    ],
   );
 }
 

@@ -2464,7 +2464,7 @@
   "startThreeTitle": "{n, plural, =1{Scegli quella che ami} =2{Scegli le due che ami} other{Scegli le tre che ami}}",
   "startThreeLeft": "{n, select, 1{Ancora una} 2{Ancora due} 3{Scegline tre} other{Scegline {n}}}",
   "startLevelTitle": "Quanto ne sai già?",
-  "startLevelLine": "Partiamo da lì.",
+  "startLevelLine": "Fai scorrere su o giù. Partiamo da lì.",
   "startLevelZero": "Da zero",
   "startLevelSome": "Qualcosa",
   "startLevelLots": "Parecchio",
@@ -2545,7 +2545,7 @@
   "startReadyFive": "Le tue cinque di oggi",
   "startReadyRead": "{n, select, 0{Le prime} 1{Una già letta} 2{Due già lette} 3{Tre già lette} other{{n} già lette}}",
   "startReadyStep": "{subject}, tappa 1",
-  "startReadySilent": "Senza promemoria",
+  "startReadySilent": "Nessuno",
   "startSaveTitle": "Salva il tuo inizio",
   "startSaveLine": "Cambi telefono, e ritrovi tutto.",
   "startPassSince": "Dal",
@@ -2581,5 +2581,8 @@
   "startBackBooks": "I tuoi libri",
   "startBackBooksHere": "Tutti qui",
   "startInEnglish": "Per ora le carte sono in inglese.",
-  "startOpenTwentyLine": "Tu scegli quelle che ami."
+  "startOpenTwentyLine": "Tu scegli quelle che ami.",
+  "startGoalSteady": "Costante",
+  "startReadyEvery": "Ogni giorno",
+  "startReadyDaily": "5 carte, 2 minuti"
 }

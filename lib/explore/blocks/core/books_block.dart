@@ -729,7 +729,7 @@ String bookLength(AppLocalizations l, CardBook book) =>
 /// cover changed on the site reaches phones with the next document, no
 /// release needed (the document the build carries has it too); this is
 /// only for a phone with no document at all.
-const String kBookCoversVersion = '870ee133796a';
+const String kBookCoversVersion = 'ae81d161819d';
 
 /// Where a book's cover is published: beside the cards, by the book's id
 /// (`web/cards/covers/<id>.jpg`, the publisher's cover of the edition its

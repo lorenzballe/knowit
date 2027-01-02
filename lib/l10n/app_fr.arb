@@ -2464,7 +2464,7 @@
   "startThreeTitle": "{n, plural, =1{Pick the one you love} =2{Pick the two you love} other{Pick the three you love}}",
   "startThreeLeft": "{n, select, 1{One more} 2{Two more} 3{Pick three} other{Pick {n}}}",
   "startLevelTitle": "How much do you know?",
-  "startLevelLine": "We’ll start from there.",
+  "startLevelLine": "Slide up or down. We’ll start from there.",
   "startLevelZero": "From zero",
   "startLevelSome": "A little",
   "startLevelLots": "A lot",
@@ -2545,7 +2545,7 @@
   "startReadyFive": "Your five for today",
   "startReadyRead": "{n, select, 0{The first ones} 1{One already read} 2{Two already read} 3{Three already read} other{{n} already read}}",
   "startReadyStep": "{subject}, step 1",
-  "startReadySilent": "No reminder",
+  "startReadySilent": "Désactivé",
   "startSaveTitle": "Save your start",
   "startSaveLine": "Change phone, and it’s all still here.",
   "startPassSince": "Since",
@@ -2581,5 +2581,8 @@
   "startBackBooks": "Your books",
   "startBackBooksHere": "All here",
   "startInEnglish": "For now, the cards are in English.",
-  "startOpenTwentyLine": "You pick the ones you love."
+  "startOpenTwentyLine": "You pick the ones you love.",
+  "startGoalSteady": "Steady",
+  "startReadyEvery": "Every day",
+  "startReadyDaily": "5 cards, 2 minutes"
 }

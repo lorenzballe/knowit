@@ -102,7 +102,8 @@
   "books.exercise": {"default": true},
   "books.takeaway": {"default": true},
   "lessonAudio": {"default": true},
-  "start.new": {"default": true}
+  "start.new": {"default": true},
+  "start.whyDrawn": {"default": false}
  },
  "tunables": {
   "deal.best": {"type": "count", "default": 12, "min": 1, "max": 60},
@@ -500,7 +501,8 @@
   },
   "start.pages": {
    "type": "parts",
-   "default": ["why", "three", "level", "cards", "kept", "book", "skills", "brake", "when", "goal", "ready", "save", "offer"]
+   "default": ["why", "three", "level", "skills", "brake", "when", "goal", "ready", "save", "offer"],
+   "of": ["why", "three", "level", "cards", "kept", "book", "skills", "brake", "when", "goal", "ready", "save", "offer"]
   },
   "start.reasons": {
    "type": "parts",
@@ -517,6 +519,11 @@
   "start.perks": {
    "type": "parts",
    "default": ["cards", "books", "paths", "ask", "freezes", "misses"]
+  },
+  "start.ready": {
+   "type": "parts",
+   "default": ["hand", "plan"],
+   "of": ["hand", "five", "picks", "plan"]
   },
   "start.wall": {
    "type": "cards",
@@ -549,10 +556,13 @@
   "start.openMs": {"type": "count", "default": 600, "min": 0, "max": 8000},
   "start.ribbonMs": {"type": "count", "default": 700, "min": 0, "max": 8000},
   "start.holdMs": {"type": "count", "default": 1350, "min": 400, "max": 4000},
-  "start.makingMs": {"type": "count", "default": 3300, "min": 0, "max": 9000},
+  "start.logo": {"type": "count", "default": 74, "min": 40, "max": 110},
   "start.shade": {"type": "count", "default": 62, "min": 40, "max": 80},
-  "start.colour": {"type": "count", "default": 100, "min": 0, "max": 130},
-  "start.light": {"type": "count", "default": 26, "min": 0, "max": 60}
+  "start.nudgeMs": {"type": "count", "default": 4200, "min": 1500, "max": 9000},
+  "start.colour": {"type": "count", "default": 0, "min": 0, "max": 260},
+  "start.threeLight": {"type": "count", "default": 100, "min": 0, "max": 260},
+  "start.lightTall": {"type": "count", "default": 310, "min": 40, "max": 420},
+  "start.light": {"type": "count", "default": 0, "min": 0, "max": 60}
  },
  "experiments": {
   "push.firstAsk": {"variants": ["cameBack", "firstDay"], "default": "cameBack"},

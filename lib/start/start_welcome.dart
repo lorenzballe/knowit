@@ -753,7 +753,7 @@ class _Picture extends StatelessWidget {
     final StartGeo geo = StartGeo.of(context);
     final Size size = geo.size;
     final double head = geo.inset.top;
-    final double mark = geo.pick(58, small: 48);
+    final double mark = kStartLogo.value * geo.pick<double>(1, small: 0.8);
     final Offset rests = Offset(size.width / 2, room - mark / 2);
     final double tall = room - mark - 18 - head;
     final Offset middle = Offset(size.width / 2, head + tall / 2 + 4);

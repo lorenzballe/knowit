@@ -77,7 +77,7 @@ class StartGeo {
   }
 
   /// Where the pages' titles begin.
-  double get top => inset.top + (small ? 68 : 80);
+  double get top => inset.top + (small ? 50 : 59);
 
   /// Above the phone's own bar at the foot, or its edge where it has none.
   double get low => math.max(inset.bottom, 4);
@@ -93,13 +93,22 @@ class StartGeo {
 /// The one light of every page, from above as on the logo's A: white, and
 /// once the reader has said something, the three colours of what they said.
 class StartLight extends StatefulWidget {
-  const StartLight({super.key, this.strength = 1, this.hues = const []});
+  const StartLight({
+    super.key,
+    this.strength = 1,
+    this.hues = const [],
+    this.colour = 0,
+  });
 
   /// Dimmed where a page brings light of its own.
   final double strength;
 
-  /// Its three colours, left to right; none, and it is white.
-  final List<StartHue> hues;
+  /// Its three colours, left to right, a null for one not there yet; none,
+  /// and it is white.
+  final List<StartHue?> hues;
+
+  /// How strong they are, in hundredths.
+  final int colour;
 
   @override
   State<StartLight> createState() => _StartLightState();
@@ -116,20 +125,24 @@ class _StartLightState extends State<StartLight>
 
   /// The light asked for now.
   _Lit _aim() {
-    final double colour = kStartColour.value / 100;
-    final bool lit = widget.hues.length >= 3 && colour > 0;
+    final double colour = widget.colour / 100;
+    final bool lit = colour > 0 && widget.hues.any((h) => h != null);
     return _Lit(kStartLight.value / 100 * widget.strength * (lit ? 0.45 : 1), [
       for (int i = 0; i < 3; i++)
-        lit
-            ? (
-                widget.hues[i].$1.withValues(
-                  alpha: (0.34 * colour * widget.strength).clamp(0, 1),
-                ),
-                widget.hues[i].$2.withValues(
-                  alpha: (0.16 * colour * widget.strength).clamp(0, 1),
-                ),
-              )
-            : null,
+        if (lit && i < widget.hues.length)
+          if (widget.hues[i] case final StartHue h)
+            (
+              h.$1.withValues(
+                alpha: (0.34 * colour * widget.strength).clamp(0, 1),
+              ),
+              h.$2.withValues(
+                alpha: (0.16 * colour * widget.strength).clamp(0, 1),
+              ),
+            )
+          else
+            null
+        else
+          null,
     ]);
   }
 
@@ -242,11 +255,12 @@ class _LightPainter extends CustomPainter {
         0.48,
       );
     }
+    final double tall = kStartLightTall.value.toDouble();
     final double rx = math.max(280, size.width * 0.72);
     final List<Offset> at = [
-      const Offset(-50, 60),
+      Offset(-50, 60 * tall / 310),
       Offset(size.width / 2, 0),
-      Offset(size.width + 50, 60),
+      Offset(size.width + 50, 60 * tall / 310),
     ];
     for (int i = 0; i < 3; i++) {
       final StartHue? h = lit.hues[i];
@@ -255,7 +269,7 @@ class _LightPainter extends CustomPainter {
         canvas,
         at[i],
         rx,
-        310,
+        tall,
         [h.$1, h.$2, h.$2.withValues(alpha: 0)],
         0.46,
         blend: BlendMode.screen,
@@ -486,7 +500,7 @@ class StartGlass extends StatelessWidget {
       lit: lit,
       radius: radius,
       strong: strong,
-      colour: kStartColour.value > 0 ? colour : null,
+      colour: colour,
     ),
     child: child,
   );
@@ -714,7 +728,7 @@ class StartRow extends StatelessWidget {
                     size: 23,
                     ink: picked
                         ? Colors.white
-                        : kStartColour.value > 0 && hue != null
+                        : hue != null
                         ? hue!.$1
                         : kStartInk.withValues(alpha: 0.88),
                   ),

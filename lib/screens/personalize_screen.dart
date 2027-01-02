@@ -19,6 +19,7 @@ import '../theme.dart';
 import 'intro_scenes.dart' show kIntroTomorrowQuestion;
 import '../widgets/balanced_text.dart';
 import '../widgets/ambient.dart';
+import '../widgets/fit_text.dart';
 import '../widgets/reminder_ask.dart' show ReminderMoment;
 import '../widgets/ui.dart' show SkipCorner, clockTime;
 
@@ -308,7 +309,7 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
           options: [
             for (final (int i, (LearnWhy w, String t, String s))
                 in whys.indexed)
-              _WhyCard(
+              ReasonCard(
                 key: ValueKey('personal-why-${w.name}'),
                 why: w,
                 title: t,
@@ -397,10 +398,10 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (final (int i, (ReadWhen w, _Mark mark, String t)) in [
-                (ReadWhen.morning, _Mark.sunrise, l.personalWhenMorning),
-                (ReadWhen.lunch, _Mark.coffee, l.personalWhenLunch),
-                (ReadWhen.evening, _Mark.moon, l.personalWhenEvening),
+              for (final (int i, (ReadWhen w, HourMark mark, String t)) in [
+                (ReadWhen.morning, HourMark.sunrise, l.personalWhenMorning),
+                (ReadWhen.lunch, HourMark.coffee, l.personalWhenLunch),
+                (ReadWhen.evening, HourMark.moon, l.personalWhenEvening),
               ].indexed) ...[
                 if (i > 0) const Gap.across(10),
                 Expanded(
@@ -956,8 +957,9 @@ class _LiftState extends State<_Lift> {
 
 /// A choice of the first run as a panel of colour: straight, whole, lit
 /// softly from its top corner, with nothing round it.
-class _ColourCard extends StatelessWidget {
-  const _ColourCard({
+class ColourCard extends StatelessWidget {
+  const ColourCard({
+    super.key,
     required this.colour,
     required this.picked,
     required this.dimmed,
@@ -988,8 +990,8 @@ class _ColourCard extends StatelessWidget {
 
 /// A reason to learn: the reason large in the display face, a line under it,
 /// and its drawing at the card's end, large enough to run off its edge.
-class _WhyCard extends StatefulWidget {
-  const _WhyCard({
+class ReasonCard extends StatefulWidget {
+  const ReasonCard({
     super.key,
     required this.why,
     required this.title,
@@ -998,7 +1000,12 @@ class _WhyCard extends StatefulWidget {
     required this.picked,
     required this.dimmed,
     required this.onTap,
+    this.size = 32,
   });
+
+  /// The size the reason is set in: three to a page, or smaller for four
+  /// (lib/start/start_tastes.dart).
+  final double size;
 
   final LearnWhy why;
   final String title;
@@ -1012,10 +1019,10 @@ class _WhyCard extends StatefulWidget {
   final VoidCallback onTap;
 
   @override
-  State<_WhyCard> createState() => _WhyCardState();
+  State<ReasonCard> createState() => _ReasonCardState();
 }
 
-class _WhyCardState extends State<_WhyCard>
+class _ReasonCardState extends State<ReasonCard>
     with SingleTickerProviderStateMixin {
   late final AnimationController _drawn = AnimationController(
     vsync: this,
@@ -1041,10 +1048,10 @@ class _WhyCardState extends State<_WhyCard>
 
   @override
   Widget build(BuildContext context) {
-    final Color ground = _WhyPainter.grounds[widget.why]!;
+    final Color ground = ReasonPainter.grounds[widget.why]!;
     const Color ink = Colors.white;
     final double wait = 0.2 + 0.12 * widget.order;
-    return _ColourCard(
+    return ColourCard(
       colour: ground,
       picked: widget.picked,
       dimmed: widget.dimmed,
@@ -1053,7 +1060,7 @@ class _WhyCardState extends State<_WhyCard>
         fit: StackFit.passthrough,
         children: [
           CustomPaint(
-            painter: _WhyPainter(
+            painter: ReasonPainter(
               widget.why,
               CurvedAnimation(
                 parent: _drawn,
@@ -1061,37 +1068,27 @@ class _WhyCardState extends State<_WhyCard>
               ),
             ),
             child: Pad(
-              padding: const EdgeInsets.fromLTRB(24, 20, 20, 22),
+              padding: widget.size < 32
+                  ? const EdgeInsets.fromLTRB(22, 12, 16, 13)
+                  : const EdgeInsets.fromLTRB(24, 20, 20, 22),
               child: Row(
                 children: [
                   Expanded(
                     flex: 58,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          widget.title,
-                          maxLines: 2,
-                          style: AppText.display(
-                            size: 32,
-                            weight: FontWeight.w600,
-                            height: 1.02,
-                            spacing: -1.1,
-                            color: ink,
-                          ),
-                        ),
-                        const Gap(8),
-                        BalancedText(
-                          widget.line,
-                          style: AppText.body(
-                            size: 15,
-                            height: 1.35,
-                            color: ink.withValues(alpha: 0.76),
-                          ),
-                        ),
-                      ],
-                    ),
+                    // Four to a low page, the words come down together
+                    // before they are cut.
+                    child: widget.size < 32
+                        ? LayoutBuilder(
+                            builder: (context, box) => FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: SizedBox(
+                                width: box.maxWidth,
+                                child: _words(ink),
+                              ),
+                            ),
+                          )
+                        : _words(ink),
                   ),
                   const Spacer(flex: 42),
                 ],
@@ -1102,17 +1099,52 @@ class _WhyCardState extends State<_WhyCard>
           Positioned(
             top: 14,
             right: 14,
-            child: _Tick(shown: widget.picked, ink: ink, ground: ground),
+            child: ColourTick(shown: widget.picked, ink: ink, ground: ground),
           ),
         ],
       ),
     );
   }
+
+  Widget _words(Color ink) => Column(
+    mainAxisSize: widget.size < 32 ? MainAxisSize.min : MainAxisSize.max,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: [
+      FitText(
+        widget.title,
+        maxLines: 2,
+        minSize: widget.size * 0.66,
+        wholeWords: true,
+        style: AppText.display(
+          size: widget.size,
+          weight: FontWeight.w600,
+          height: 1.02,
+          spacing: -0.034 * widget.size,
+          color: ink,
+        ),
+      ),
+      Gap(widget.size < 32 ? 5 : 8),
+      BalancedText(
+        widget.line,
+        style: AppText.body(
+          size: widget.size < 32 ? 14 : 15,
+          height: widget.size < 32 ? 1.3 : 1.35,
+          color: ink.withValues(alpha: 0.76),
+        ),
+      ),
+    ],
+  );
 }
 
 /// The tick a picked card takes.
-class _Tick extends StatelessWidget {
-  const _Tick({required this.shown, required this.ink, required this.ground});
+class ColourTick extends StatelessWidget {
+  const ColourTick({
+    super.key,
+    required this.shown,
+    required this.ink,
+    required this.ground,
+  });
 
   final bool shown;
   final Color ink;
@@ -1138,11 +1170,11 @@ class _Tick extends StatelessWidget {
 }
 
 /// The three reasons as three small scenes at the card's end, in the hand of
-/// the hours' skies (_SkyPainter): flat shapes, clean edges, a light in each.
+/// the hours' skies (HourSky): flat shapes, clean edges, a light in each.
 /// Work, a city at first light with one tower over the others; curiosity, a
 /// keyhole with a whole sky behind it; to impress, two glasses meeting.
-class _WhyPainter extends CustomPainter {
-  _WhyPainter(this.why, this.shown) : super(repaint: shown);
+class ReasonPainter extends CustomPainter {
+  ReasonPainter(this.why, this.shown) : super(repaint: shown);
 
   final LearnWhy why;
   final Animation<double> shown;
@@ -1152,7 +1184,7 @@ class _WhyPainter extends CustomPainter {
     LearnWhy.work: Color(0xFF2563FF),
     LearnWhy.curiosity: Color(0xFF7A3DFF),
     LearnWhy.impress: Color(0xFFFF2E6E),
-    LearnWhy.social: Color(0xFF9B5CFF),
+    LearnWhy.social: Color(0xFF079A6B),
   };
 
   @override
@@ -1164,7 +1196,96 @@ class _WhyPainter extends CustomPainter {
     Paint fill(int c) => Paint()..color = Color(c);
     switch (why) {
       case LearnWhy.social:
-        break;
+        // A balloon leaving the phone it was in, a clear sky behind it.
+        final double u = h / 130;
+        final double up = part(1, 3);
+        final Offset air = Offset(w * 0.795, h * 0.4 + 46 * u * (1 - up));
+        canvas.drawCircle(air, h * 0.62 * part(0, 3), fill(0xFF12AE7B));
+        canvas.drawCircle(air, h * 0.45 * part(0, 3), fill(0xFF35C894));
+        // The phone, standing out of the card's foot, its screen a sky.
+        canvas.save();
+        canvas.translate(w * 0.795, h * 0.62);
+        final RRect body = RRect.fromRectAndRadius(
+          Rect.fromLTWH(-34 * u, 0, 68 * u, 120 * u),
+          Radius.circular(12 * u),
+        );
+        canvas.drawRRect(body, fill(0xFF04352B));
+        final RRect screen = body.deflate(4.5 * u);
+        canvas.drawRRect(screen, fill(0xFF0B5A48));
+        canvas.save();
+        canvas.clipRRect(screen);
+        // What is left on it: the feed, grey and alike.
+        for (int i = 0; i < 3; i++) {
+          canvas.drawRRect(
+            RRect.fromRectAndRadius(
+              Rect.fromLTWH(-24 * u, (16 + i * 17) * u, 48 * u, 12 * u),
+              Radius.circular(3.5 * u),
+            ),
+            fill(0xFF107660),
+          );
+        }
+        canvas.restore();
+        canvas.restore();
+        // The balloon: three stripes on a globe, its ropes and its basket.
+        final double r = 31 * u;
+        final Path globe = Path()
+          ..moveTo(air.dx - r, air.dy - 2 * u)
+          ..arcToPoint(
+            Offset(air.dx + r, air.dy - 2 * u),
+            radius: Radius.circular(r),
+          )
+          ..cubicTo(
+            air.dx + r,
+            air.dy + 15 * u,
+            air.dx + 13 * u,
+            air.dy + 25 * u,
+            air.dx + 7 * u,
+            air.dy + 36 * u,
+          )
+          ..lineTo(air.dx - 7 * u, air.dy + 36 * u)
+          ..cubicTo(
+            air.dx - 13 * u,
+            air.dy + 25 * u,
+            air.dx - r,
+            air.dy + 15 * u,
+            air.dx - r,
+            air.dy - 2 * u,
+          )
+          ..close();
+        canvas.drawPath(globe, fill(0xFFFFC93C));
+        canvas.save();
+        canvas.clipPath(globe);
+        Path stripe(double k) => Path()
+          ..addOval(
+            Rect.fromCenter(
+              center: air + Offset(0, 1.5 * u),
+              width: 2 * r * k,
+              height: 74 * u,
+            ),
+          );
+        canvas.drawPath(stripe(0.72), fill(0xFFFF7A2E));
+        canvas.drawPath(stripe(0.34), fill(0xFFFFF1C9));
+        canvas.restore();
+        final Paint rope = Paint()
+          ..color = const Color(0xFF04352B)
+          ..strokeWidth = 1.6 * u;
+        canvas.drawLine(
+          air + Offset(-6 * u, 36 * u),
+          air + Offset(-5 * u, 44 * u),
+          rope,
+        );
+        canvas.drawLine(
+          air + Offset(6 * u, 36 * u),
+          air + Offset(5 * u, 44 * u),
+          rope,
+        );
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTWH(air.dx - 7 * u, air.dy + 43 * u, 14 * u, 11 * u),
+            Radius.circular(2.5 * u),
+          ),
+          fill(0xFFFFF1C9),
+        );
       case LearnWhy.work:
         // The sun behind the towers, in two clean discs.
         final Offset sun = Offset(w * 0.75, h * (0.72 - 0.3 * part(0, 3)));
@@ -1372,7 +1493,7 @@ class _WhyPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _WhyPainter old) => old.why != why;
+  bool shouldRepaint(covariant ReasonPainter old) => old.why != why;
 }
 
 class _CheckPainter extends CustomPainter {
@@ -1679,7 +1800,7 @@ class _NudgeScene extends StatelessWidget {
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
               borderRadius: rounded(30),
-              color: _skies[moment] ?? _skies[ReminderMoment.evening]!,
+              color: kHourSkies[moment] ?? kHourSkies[ReminderMoment.evening]!,
             ),
             child: Stack(
               children: [
@@ -1691,7 +1812,7 @@ class _NudgeScene extends StatelessWidget {
                     duration: _ms(context, 700),
                     curve: Curves.easeInOutCubic,
                     builder: (context, at, _) =>
-                        CustomPaint(painter: _SkyPainter(at)),
+                        CustomPaint(painter: HourSky(at)),
                   ),
                 ),
                 Pad(
@@ -1759,7 +1880,7 @@ class _NudgeScene extends StatelessWidget {
 }
 
 /// The sky at each hour, one flat colour.
-const Map<ReminderMoment, Color> _skies = {
+const Map<ReminderMoment, Color> kHourSkies = {
   ReminderMoment.morning: Color(0xFF5B1FD1),
   ReminderMoment.lunch: Color(0xFF1478FF),
   ReminderMoment.evening: Color(0xFF160C5C),
@@ -1776,13 +1897,13 @@ class MorningScene extends StatelessWidget {
   Widget build(BuildContext context) => ClipRRect(
     borderRadius: rounded(30),
     child: ColoredBox(
-      color: _skies[ReminderMoment.morning]!,
+      color: kHourSkies[ReminderMoment.morning]!,
       child: TweenAnimationBuilder<double>(
         tween: Tween(begin: 0, end: 1),
         duration: _ms(context, 1500),
         curve: Curves.easeOutCubic,
         builder: (context, up, child) => CustomPaint(
-          painter: _SkyPainter(0, up: up),
+          painter: HourSky(0, up: up),
           child: child,
         ),
         child: child,
@@ -1794,10 +1915,18 @@ class MorningScene extends StatelessWidget {
 /// What stands in the sky, [at] 0 in the morning, 1 at noon, 2 at night, all
 /// in flat shapes with clean edges: the sun coming up behind the hills in
 /// rings of light, then high among clouds, then a moon and its stars.
-class _SkyPainter extends CustomPainter {
-  const _SkyPainter(this.at, {this.up = 1});
+class HourSky extends CustomPainter {
+  const HourSky(this.at, {this.up = 1, this.lock = false, this.wide = false});
 
   final double at;
+
+  /// As the wallpaper of a lock screen: what stands in the sky keeps under
+  /// the hour, and the hills lie low, where a notification comes.
+  final bool lock;
+
+  /// Across a card wider than it is tall, with words on its left: what stands
+  /// in the sky is on its right.
+  final bool wide;
 
   /// How far the sun has come up from behind the hills, 0 to 1.
   final double up;
@@ -1827,6 +1956,8 @@ class _SkyPainter extends CustomPainter {
             alpha: night * (0.45 + rnd.nextDouble() * 0.55),
           );
         final double s = 0.6 + rnd.nextDouble() * 0.9;
+        // The words keep the left of a wide card to themselves.
+        if (wide && p.dx < w * 0.56 && p.dy > h * 0.16) continue;
         if (i % 11 == 0) {
           _star(canvas, p, s * 4.2, light);
         } else {
@@ -1836,11 +1967,23 @@ class _SkyPainter extends CustomPainter {
     }
     // The sun of the morning stands clear over the hour; at noon it is high, and at
     // night the moon stands where it went.
-    final Offset c = Offset(
-      w * (0.5 + 0.0 * dawn + 0.27 * night),
-      h * (0.27 * dawn + 0.19 * noon + 0.22 * night + .5 * (1 - up)),
-    );
-    final double r = w * (0.15 * dawn + 0.105 * noon + 0.1 * night);
+    final Offset c = wide
+        ? Offset(
+            w * 0.79,
+            h * (0.64 * dawn + 0.4 * noon + 0.44 * night + 0.6 * (1 - up)),
+          )
+        : lock
+        ? Offset(
+            w * (0.5 + 0.22 * night),
+            h * (0.625 * dawn + 0.555 * noon + 0.545 * night),
+          )
+        : Offset(
+            w * (0.5 + 0.0 * dawn + 0.27 * night),
+            h * (0.27 * dawn + 0.19 * noon + 0.22 * night + .5 * (1 - up)),
+          );
+    final double r = wide
+        ? h * (0.27 * dawn + 0.2 * noon + 0.2 * night)
+        : w * (0.15 * dawn + 0.105 * noon + 0.1 * night);
     // Rings of light, each a flat colour of its own.
     for (final (double k, Color tone) in [
       (2.5, three(0xFF9A2BC9, 0xFF3A92FF, 0xFF23157A)),
@@ -1868,9 +2011,17 @@ class _SkyPainter extends CustomPainter {
     // Clouds, white and whole, at noon.
     if (noon > 0) {
       final double drift = (1 - noon) * w * 0.3;
-      _cloud(canvas, Offset(w * 0.2 - drift, h * 0.2), w * 0.26, noon);
-      _cloud(canvas, Offset(w * 0.82 + drift, h * 0.12), w * 0.2, noon);
-      _cloud(canvas, Offset(w * 0.86 + drift, h * 0.36), w * 0.24, noon);
+      if (wide) {
+        _cloud(canvas, Offset(w * 0.68 - drift, h * 0.56), h * 0.46, noon);
+        _cloud(canvas, Offset(w * 0.95 + drift, h * 0.3), h * 0.36, noon);
+      } else if (lock) {
+        _cloud(canvas, Offset(w * 0.17 - drift, h * 0.6), w * 0.24, noon);
+        _cloud(canvas, Offset(w * 0.84 + drift, h * 0.53), w * 0.22, noon);
+      } else {
+        _cloud(canvas, Offset(w * 0.2 - drift, h * 0.2), w * 0.26, noon);
+        _cloud(canvas, Offset(w * 0.82 + drift, h * 0.12), w * 0.2, noon);
+        _cloud(canvas, Offset(w * 0.86 + drift, h * 0.36), w * 0.24, noon);
+      }
     }
     // Three rows of hills, solid, the nearer the darker.
     Path hill(double y, double lift, double phase) {
@@ -1889,15 +2040,42 @@ class _SkyPainter extends CustomPainter {
     }
 
     canvas.drawPath(
-      hill(h * 0.64, h * 0.045, 0.6),
+      hill(
+        h *
+            (wide
+                ? 0.8
+                : lock
+                ? 0.71
+                : 0.64),
+        h * (wide ? 0.06 : 0.045),
+        0.6,
+      ),
       Paint()..color = three(0xFFC42A6E, 0xFF35C98B, 0xFF4A25C4),
     );
     canvas.drawPath(
-      hill(h * 0.72, h * 0.04, 2.6),
+      hill(
+        h *
+            (wide
+                ? 0.87
+                : lock
+                ? 0.78
+                : 0.72),
+        h * (wide ? 0.06 : 0.04),
+        2.6,
+      ),
       Paint()..color = three(0xFF8E1F6B, 0xFF17A673, 0xFF321796),
     );
     canvas.drawPath(
-      hill(h * 0.8, h * 0.035, 4.4),
+      hill(
+        h *
+            (wide
+                ? 0.95
+                : lock
+                ? 0.86
+                : 0.8),
+        h * (wide ? 0.06 : 0.035),
+        4.4,
+      ),
       Paint()..color = three(0xFF5A1658, 0xFF0B7F5C, 0xFF1E0D66),
     );
   }
@@ -1937,7 +2115,8 @@ class _SkyPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _SkyPainter old) => old.at != at || old.up != up;
+  bool shouldRepaint(covariant HourSky old) =>
+      old.at != at || old.up != up || old.lock != lock;
 }
 
 /// The notification on the scene, measured off the owner's own iPhone (iOS 26,
@@ -2078,7 +2257,7 @@ class _WhenChoice extends StatelessWidget {
     required this.onTap,
   });
 
-  final _Mark mark;
+  final HourMark mark;
   final Color colour;
   final String title;
   final String time;
@@ -2110,7 +2289,7 @@ class _WhenChoice extends StatelessWidget {
               width: 28,
               height: 28,
               child: CustomPaint(
-                painter: _MarkPainter(mark, picked ? ink : colour),
+                painter: HourMarkPainter(mark, picked ? ink : colour),
               ),
             ),
             const Gap(10),
@@ -2194,7 +2373,9 @@ class _Goal extends StatelessWidget {
             leading: const SizedBox(
               width: 18,
               height: 18,
-              child: CustomPaint(painter: _MarkPainter(_Mark.flame, _flame)),
+              child: CustomPaint(
+                painter: HourMarkPainter(HourMark.flame, _flame),
+              ),
             ),
             onTap: onCommit,
           ),
@@ -2834,12 +3015,12 @@ class _WhiteButtonState extends State<_WhiteButton> {
 
 /// The marks for the times of day and the streak, drawn on a 24-unit grid
 /// the way the subjects' are: round caps, one weight.
-enum _Mark { sunrise, coffee, moon, flame, star }
+enum HourMark { sunrise, coffee, moon, flame, star }
 
-class _MarkPainter extends CustomPainter {
-  const _MarkPainter(this.mark, this.colour);
+class HourMarkPainter extends CustomPainter {
+  const HourMarkPainter(this.mark, this.colour);
 
-  final _Mark mark;
+  final HourMark mark;
   final Color colour;
 
   @override
@@ -2855,7 +3036,7 @@ class _MarkPainter extends CustomPainter {
       ..strokeJoin = StrokeJoin.round;
     final Paint fill = Paint()..color = colour;
     switch (mark) {
-      case _Mark.sunrise:
+      case HourMark.sunrise:
         canvas.drawPath(
           Path()..addArc(
             Rect.fromCircle(center: const Offset(12, 17), radius: 5.5),
@@ -2874,7 +3055,7 @@ class _MarkPainter extends CustomPainter {
         }
         canvas.drawLine(const Offset(2.5, 17), const Offset(21.5, 17), stroke);
         canvas.drawLine(const Offset(7, 20.8), const Offset(17, 20.8), stroke);
-      case _Mark.coffee:
+      case HourMark.coffee:
         canvas.drawPath(
           Path()
             ..moveTo(4.5, 10)
@@ -2901,7 +3082,7 @@ class _MarkPainter extends CustomPainter {
             stroke,
           );
         }
-      case _Mark.moon:
+      case HourMark.moon:
         canvas.drawPath(
           Path.combine(
             PathOperation.difference,
@@ -2915,9 +3096,9 @@ class _MarkPainter extends CustomPainter {
           fill,
         );
         canvas.drawPath(_star(const Offset(18.5, 4.5), 2.6), fill);
-      case _Mark.star:
+      case HourMark.star:
         canvas.drawPath(_star(const Offset(12, 12), 10), fill);
-      case _Mark.flame:
+      case HourMark.flame:
         canvas.drawPath(
           Path()
             ..moveTo(12, 1.5)
@@ -2943,7 +3124,7 @@ class _MarkPainter extends CustomPainter {
     ..close();
 
   @override
-  bool shouldRepaint(covariant _MarkPainter old) =>
+  bool shouldRepaint(covariant HourMarkPainter old) =>
       old.mark != mark || old.colour != colour;
 }
 
