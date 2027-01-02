@@ -1,5 +1,5 @@
 import subprocess,numpy as np
-import sys;F=sys.argv[1] if len(sys.argv)>1 else 'astute-E.mp4'
+import sys;F=sys.argv[1] if len(sys.argv)>1 else 'prevG.mp4'
 v=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',F,'-vf','scale=96:54,format=gray','-f','rawvideo','-'],capture_output=True).stdout,np.uint8).reshape(-1,54*96).astype(float)
 d=np.abs(np.diff(v,axis=0)).mean(1);print('frames',len(v))
 bad=[]
@@ -24,6 +24,6 @@ for i,x in enumerate(d):
 print('still for more than 1.5 s from:',fr or 'nowhere')
 a=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',F,'-f','f32le','-ac','1','-ar','48000','-'],capture_output=True).stdout,np.float32)
 e=np.sqrt(np.convolve(a**2,np.ones(480)/480,'same'))[::480]
-for t in(1.,3.5,15,24.5,31,33,35.02,37,39,39.98,41,42.5,43,44,45,45.5,46,47.5,48.86,51,51.5,53,57,62,63,65,65.5,66.5,67,73):
+for t in(1.,3.5,15,24.5,31,33,35.02,37,39,39.98,41,42.5,43,44,44.5,45,46,46.2,46.7,47,48,49,49.5,50,51.5,52.86,55,55.5,57,61,66,67,69,69.5,70.5,71,77):
     w=e[int((t-.12)*100):int((t+.14)*100)];g=np.diff(w);print(t,'strongest rise at',round(t-.12+np.argmax(g)*.01,2),end=' | ')
 print()

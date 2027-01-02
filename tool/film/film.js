@@ -1,6 +1,6 @@
 gsap.registerPlugin(CustomEase,DrawSVGPlugin,MotionPathPlugin);
 CustomEase.create('snap','M0,0 C0.16,1 0.3,1 1,1');CustomEase.create('glide','M0,0 C0.2,0 0,1 1,1');
-const DUR=78,film=document.getElementById('film'),tl=gsap.timeline({paused:true});
+const DUR=82,film=document.getElementById('film'),tl=gsap.timeline({paused:true});
 const SUB=[['economics','Economics','#FFE600',1],['sport','Sport','#A6FF00',1],['nature','Nature','#00D451',1],['science','Science','#00E5A0',1],['maths','Maths','#0E9A70',0],['language','Language','#00D9D9',1],['technology','Technology','#00A6FF',1],['space','Space','#2B5CFF',0],['philosophy','Philosophy','#4C6FFF',0],['cinema','Cinema','#6E3AFF',0],['psychology','Psychology','#9B5CFF',0],['music','Music','#C13AFF',0],['weird_facts','Weird facts','#E040FB',0],['art','Art','#FF00A8',0],['pop_culture','Pop culture','#FF3D7F',0],['human_body','Human body','#FF2D5F',0],['medicine','Medicine','#FF3B30',0],['food','Food','#FF7A1A',1],['history','History','#FFB000',1],['life','Life','#FFC49B',1]];
 const INK='#10100c',CREAM='#F2F1EC';
 const icon=(name,size,col,sw=1.9,css='')=>`<svg class="ic" viewBox="0 0 24 24" width="${size}" height="${size}" style="${css}"><path d="${ICONS[name]}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -110,7 +110,8 @@ const rc=new Map();async function rframe(id,n){const u=`r/${id}/${String(n+1).pa
  tick(0,8,t=>show(wall,t>=3.5?1:0));
  const l=H(s1,'You opened',0,470,112,'left:auto;right:1258px;z-index:4'),r=H(s1,'your phone.',1258,470,112,'z-index:4');inn(l,.95,{s:.09});inn(r,1.2,{s:.09});tl.to([l,r],{opacity:0,duration:.18},3.3);
  const shd=el(s1,'','position:absolute;inset:0;z-index:4;background:radial-gradient(760px 330px at 960px 540px,rgba(0,0,0,.80),rgba(0,0,0,.5) 48%,rgba(0,0,0,0) 100%)');tick(0,8,t=>show(shd,part(t,3.62,4.1)));
- const ck=el(s1,'9:04','left:0;width:1920px;text-align:center;top:385px;font-size:270px;font-variant-numeric:tabular-nums;color:#fff;z-index:5','h');
+ const low=el(s1,'','position:absolute;inset:0;z-index:4;background:#000');tick(0,8,t=>show(low,.55*E.sine(part(t,5.95,6.4))));
+ const ck=el(s1,'9:04','left:0;width:1920px;text-align:center;top:385px;font-size:270px;letter-spacing:.012em;font-variant-numeric:tabular-nums;color:#fff;z-index:5','h');
  tick(0,8,t=>{const m=Math.round(60*Math.pow(part(t,4,5.85),1.25)),h=9+Math.floor((4+m)/60),mm=(4+m)%60;ck.textContent=`${h}:${String(mm).padStart(2,'0')}`;show(ck,t<6?E.o3(part(t,3.62,3.95)):0);tr(ck,`scale(${lerp(.8,1,E.out(part(t,3.62,4.3)))+.1*part(t,4,6)})`)});
  // the hour is over: the films go out one by one, like windows at night, the farthest first
  const L2=H(s1,'An hour *went* *by.*',null,455,160,'color:#fff;z-index:5');inn(L2,6.05,{s:.08,d:.5});tl.to(L2,{opacity:0,duration:.25},7.72);
@@ -495,10 +496,11 @@ void main(){vec3 N=normalize(vN);bool fr=dot(N,eyeR-vP)>0.;vec2 u=vU;if(!fr)u.x=
     if(!leaves.length)return;const l=use(LEAF,mr);tex(LEAF,'tx',0,g.TEXTURE_2D_ARRAY,PAP.t);g.bindVertexArray(leafM.v);for(const[x,z,yw,a,k,off,l1,l2,in2]of leaves){g.uniform4f(l.h,x,.05,z,yw);g.uniform4f(l.l,a,k,off,0);g.uniform4f(l.w,BW-.06,BH-.10,in2,0);g.uniform4f(l.f,l1,l2,1,0);g.drawArrays(g.TRIANGLE_STRIP,0,leafM.n)}};
    if(t<69.2)plank(0);if(t<TW)return;const all=false;
    if(m){books(1);dots(1);if(all)signs(1)}books(0);dots(0);if(all)signs(0)}}})();
-/* ═══ one road. it builds itself, hill after hill, up to its sun; then the world around it changes and the road stays: the hour
-   that comes back, the thing to aim at, the piece that was missing. the last stretch is made of books ═══
+/* ═══ one road. it builds itself, hill after hill, up to its sun: first what one can know, and above it what one can do. then the
+   world around it changes and the road stays: the hour that comes back, the thing to aim at, the vault, two people who talk,
+   a heart, a spiral, the piece that was missing. the last stretch is made of books ═══
    the numbers here are the film's own seconds. roads.cjs takes the app's own pictures of the paths apart (a/rd) */
-const RD=(()=>{const I={},KL=1.1,KS=1.4,FAR=['skill.focus','life','music','cinema','skill.culture','sport'],HY=[482,548,628,722,832,960],HC=[];
+const RD=(()=>{const I={},KL=1.1,KS=1.4,FAR=['skill.persuade','skill.people','skill.talk','skill.money','skill.focus','life','music','cinema','sport'],HY=[468,506,548,595,648,709,780,862,956],HC=[];
  const pic=u=>new Promise((r,x)=>{const i=new Image();i.onload=()=>i.decode().then(()=>r(i),x);i.onerror=()=>x(Error(u));i.src='a/rd/'+u});
  const sheet=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));return c};
  // the line of a hill that stands at y
@@ -511,58 +513,77 @@ const RD=(()=>{const I={},KL=1.1,KS=1.4,FAR=['skill.focus','life','music','cinem
  let O=null;const roll=(g,y,k,f)=>{O??=sheet(1920,1080,()=>{}).getContext('2d');const p=wave(y,k),q=Math.max(.5,y/700);O.setTransform(1,0,0,1,0,0);O.globalCompositeOperation='source-over';O.clearRect(0,0,1920,1080);f(O);O.globalCompositeOperation='destination-in';O.fillStyle='#000';O.fill(p);O.globalCompositeOperation='source-atop';
   const e=O.createLinearGradient(0,0,1920,0);e.addColorStop(.1,'rgba(255,246,225,0)');e.addColorStop(.5,'rgba(255,246,225,.6)');e.addColorStop(.9,'rgba(255,246,225,0)');O.strokeStyle=e;O.lineWidth=5*q;O.stroke(p);g.save();g.shadowColor='rgba(0,0,0,.75)';g.shadowBlur=34*q;g.shadowOffsetY=-10*q;g.drawImage(O.canvas,0,0);g.restore()};
  // the frames of the running road: the second of the first one, and how many there are
- const RUN={life:[40.6,64],focus:[42.1,64],critical:[43.6,70]},got=new Map(),road=(w,t)=>{const[a,n]=RUN[w],u=`${w}/r${String(Math.round(cl((t-a)*30,0,n-1))).padStart(3,'0')}.webp`;if(!got.has(u)){got.set(u,pic(u));if(got.size>40)got.delete(got.keys().next().value)}return got.get(u)};
- const SV={life:460,focus:446,critical:468};
- return{async load(){await Promise.all([...['life','focus','critical'].flatMap(w=>['sky.jpg','land.webp','sun.webp'].map(f=>[w,f])),['culture','land.webp'],['culture','road.webp'],['culture','near.webp'],['focus','arrow.webp'],['critical','piece.webp'],...FAR.map(i=>['hero',i+'.jpg'])].map(async([w,f])=>{(I[w]??={})[f.replace(/\.\w+$/,'')]=await pic(w+'/'+f)}));
+ const RUN={life:[40.6,64],focus:[42.1,64],money:[43.6,46],talk:[44.6,46],people:[45.6,46],persuade:[46.6,46],critical:[47.6,70]},got=new Map(),road=(w,t)=>{const[a,n]=RUN[w],u=`${w}/r${String(Math.round(cl((t-a)*30,0,n-1))).padStart(3,'0')}.webp`;if(!got.has(u)){got.set(u,pic(u));if(got.size>40)got.delete(got.keys().next().value)}return got.get(u)};
+ const SV={life:460,focus:446,money:462,talk:442,people:402,persuade:454,critical:468},SKY=['life','focus','money','talk','people','persuade','critical'];
+ return{async load(){await Promise.all([...SKY.flatMap(w=>['sky.jpg','land.webp','sun.webp'].map(f=>[w,f])),['money','spin.webp'],['talk','him.webp'],['talk','her.webp'],['persuade','spiral.webp'],['persuade','gloss.webp'],['culture','land.webp'],['culture','road.webp'],['culture','near.webp'],['focus','arrow.webp'],['critical','piece.webp'],...FAR.map(i=>['hero',i+'.jpg'])].map(async([w,f])=>{(I[w]??={})[f.replace(/\.\w+$/,'')]=await pic(w+'/'+f)}));
    FAR.forEach((n,k)=>HC[k]=sheet(1920,1080,g=>hill(g,HY[k],k+1,()=>{const im=I.hero[n];g.drawImage(im,(1920-im.naturalWidth)/2,0);const l=g.createLinearGradient(0,HY[k]-20,0,HY[k]+150);l.addColorStop(0,'rgba(0,0,0,0)');l.addColorStop(1,'rgba(0,0,0,.34)');g.fillStyle=l;g.fillRect(0,0,1920,1080)})));
    const vig=(f)=>sheet(960,540,g=>{g.scale(.5,.5);f(g);g.fillRect(0,0,1920,1080)});
    I.v0=vig(g=>{const v=g.createRadialGradient(960,470,160,960,470,1060);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(.42,'rgba(0,0,0,.18)');v.addColorStop(.75,'rgba(0,0,0,.72)');v.addColorStop(1,'#000');g.fillStyle=v});
    I.v1=vig(g=>{g.save();g.translate(960,454);g.scale(1,929/1152);const v=g.createRadialGradient(0,0,0,0,0,1152);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(.16,'rgba(0,0,0,0)');v.addColorStop(.58,'rgba(0,0,0,.50)');v.addColorStop(.98,'#000');g.fillStyle=v;g.fillRect(-960,-700,1920,1700);g.restore();g.fillStyle='rgba(0,0,0,0)'})},
-  I,HC,HY,roll,road,SV,KL,KS}})();
+  I,HC,HY,roll,road,SV,SKY,KL,KS}})();
 ((tick,scene,inn,out,tl,clip,small)=>{
-const A=38.8,Z=46.35,s=scene(A,Z,'none'),cv=el(s,'<canvas width="1920" height="1080" style="display:block"></canvas>','position:absolute;inset:0').firstChild,g=cv.getContext('2d'),{I,HC,HY,roll,road,SV,KL,KS}=RD;
-const LAND=['life','focus','critical'],AT=[41,42.5,44],BOOK=45.5;                                    // the beat on which each world is there
+const A=38.8,Z=50.35,s=scene(A,Z,'none'),cv=el(s,'<canvas width="1920" height="1080" style="display:block"></canvas>','position:absolute;inset:0').firstChild,g=cv.getContext('2d'),{I,HC,HY,roll,road,SV,SKY:W,KL,KS}=RD;
+const AT=[41,42.5,44,45,46,47,48],BOOK=49.5,LAST=W.length-1,LIFE=5;                                // the beat on which each world is there
+// the small marks, as the app draws them: two hues, the ink, the lines, the dots, the turn
+const MARK={Focus:['#FFD500','#FF9F0A',1,'M'+[0,1,2,3].map(i=>{const q=a=>[11+8.2*Math.cos(a),11+8.2*Math.sin(a)].map(v=>v.toFixed(2)).join(' ');return q(i*Math.PI/2+.3)+'A8.2 8.2 0 0 1 '+q((i+1)*Math.PI/2-.3)}).join('M'),[[11,11,2.4]]],'Money and saving':['#FFD000','#FF9F0A',1,'M4.3 6H17.7A1.8 1.8 0 0 1 19.5 7.8V14.2A1.8 1.8 0 0 1 17.7 16H4.3A1.8 1.8 0 0 1 2.5 14.2V7.8A1.8 1.8 0 0 1 4.3 6ZM13.4 11A2.4 2.4 0 1 1 8.6 11A2.4 2.4 0 1 1 13.4 11Z',[[5.8,11,.75],[16.2,11,.75]]],Communication:['#00C2E0','#2F7BFF',0,'M3 19.2L4.3 14.9A8.2 8.2 0 1 1 7.6 18.1Z'],'Understanding people':['#8E5CFF','#FF5CB8',0,'M11.7 7.4A3.3 3.3 0 1 1 5.1 7.4A3.3 3.3 0 1 1 11.7 7.4ZM2.2 18.4C2.2 11.8 14.6 11.8 14.6 18.4M14.4 4.12A3.3 3.3 0 0 1 14.4 10.68M16.4 13.9C18.6 14.5 19.8 16 19.8 18.4'],Persuasion:['#FF4F9A','#B14DFF',0,'M3 9L18.6 4.2V16.4L3 12.6ZM6.2 13.6C6.2 18.6 12 18.8 12.4 15.1',[],-13.75],'Critical thinking':['#3A5BFF','#7A4DFF',0,'M16.4 9.6A6.8 6.8 0 1 1 2.8 9.6A6.8 6.8 0 1 1 16.4 9.6ZM14.6 14.6L19.6 19.6'],Life:['#FFC29C','#FFC29C',1],Music:['#BE35FF','#BE35FF',0],Cinema:['#6C35FF','#6C35FF',0],Sport:['#AAFF00','#AAFF00',1]};
+// beside the road, each on its hill: from the farthest to the nearest, where it stands and how large
+const SIGN=[['Persuasion',1066,479,24],['Understanding people',880,523,26],['Communication',1034,567,28],['Money and saving',795,618,30],['Focus',1120,670,33],['Life',870,730,35],['Music',1220,798,38],['Cinema',1232,922,41],['Sport',746,999,44]];
+const sign=([n,x,y,r],u)=>{if(u<=0)return;const m=MARK[n],q=m[3]?22:24;g.save();g.translate(x,y+r);g.fillStyle='rgba(0,0,0,.38)';g.beginPath();g.ellipse(0,r*.10,r*.95*u,r*.2*u,0,0,7);g.fill();g.translate(0,-r*u);g.scale(u,u);
+ const l=g.createLinearGradient(-r,-r,r,r);l.addColorStop(0,m[0]);l.addColorStop(1,m[1]);g.fillStyle=l;g.beginPath();g.arc(0,0,r,0,7);g.fill();const k=r*1.21/q;g.scale(k,k);if(m[5])g.rotate(m[5]*Math.PI/180);g.translate(-q/2,-q/2);g.strokeStyle=g.fillStyle=m[2]?'#15130F':'#fff';g.lineWidth=m[3]?1.6:2;g.lineCap=m[3]?'butt':'round';g.lineJoin=m[3]?'miter':'round';g.stroke(new Path2D(m[3]||ICONS[n]));for(const[a,b,c]of m[4]||[]){g.beginPath();g.arc(a,b,c,0,7);g.fill()}g.restore()};
 // the lens: u,v of the picture stand at x,y; s pixels a unit. it goes on along the road, and at the end dives on to it
-const cs=smooth([39,.83],[40.55,.855],[41.12,1.07],[42.3,1.10],[42.62,1.13],[43.85,1.16],[44.15,1.19],[45.4,1.23]),cy=smooth([39,431],[40.55,431],[41.12,415],[45.4,418]);
+const cs=smooth([39,.83],[40.55,.855],[41.12,1.05],[49.4,1.21]),cy=smooth([39,431],[40.55,431],[41.12,415],[49.4,418]);
 const kick=t=>AT.reduce((v,a)=>v+(t>a?.022*Math.exp(-7*(t-a)):0),0);
-const cam=t=>{const e=E.io(part(t,BOOK,46.2)),q=e*e*.35+e*.65;return{u:lerp(400,412,q),v:lerp(520,1090,q),x:960,y:lerp(cy(t),600,q),s:cs(t)*(1+kick(t))*Math.pow(2.55,e)}};
+const cam=t=>{const e=E.io(part(t,BOOK,50.2)),q=e*e*.35+e*.65;return{u:lerp(400,412,q),v:lerp(520,1090,q),x:960,y:lerp(cy(t),600,q),s:cs(t)*(1+kick(t))*Math.pow(2.55,e)}};
 const put=(im,c,x0,y0,k,G=g)=>G.drawImage(im,c.x+(x0-c.u)*c.s,c.y+(y0-c.v)*c.s,im.naturalWidth/k*c.s,im.naturalHeight/k*c.s);
 // the hour that went by on the phone goes back: one minute to ten, and then nine again
-const MIN=t=>lerp(59,0,E.io(part(t,41.2,42.2))),HIT=43,CLICK=45;
-const sun=(w,c,t,fx,dy=0)=>{const V=SV[w],hit={life:0,focus:HIT,critical:CLICK}[w],b=hit&&t>hit?1+.055*Math.exp(-9*(t-hit))*Math.cos(26*(t-hit)):1;g.save();g.translate(c.x+(400-c.u)*c.s,c.y+(V-c.v)*c.s+dy);const z={life:1,focus:.92,critical:.96}[w];g.scale(c.s*fx*b*z,c.s*b*z);const sp=(im,x0,y0)=>g.drawImage(im,x0-400,y0-V,im.naturalWidth/KS,im.naturalHeight/KS);
+const MIN=t=>lerp(59,0,E.io(part(t,41.2,42.2))),HIT=43,LOCK=44.5,BEAT=[46.2,46.38,46.7,46.88],CLICK=49,hitAt={focus:HIT,money:LOCK,critical:CLICK},size={life:1,focus:.92,money:.92,talk:.92,people:.80,persuade:.88,critical:.94};
+const sun=(w,c,t,fx,dy=0)=>{const V=SV[w],hit=hitAt[w],b=(hit&&t>hit?1+.055*Math.exp(-9*(t-hit))*Math.cos(26*(t-hit)):1)+(w==='people'?BEAT.reduce((v,a,i)=>v+(t>a?(i%2?.11:.075)*Math.sin(Math.PI*Math.min(1,(t-a)/.17)):0),0):0);
+ g.save();g.translate(c.x+(400-c.u)*c.s,c.y+(V-c.v)*c.s+dy);g.scale(c.s*fx*b*size[w],c.s*b*size[w]);const sp=(im,x0,y0,k=KS)=>g.drawImage(im,x0-400,y0-V,im.naturalWidth/k,im.naturalHeight/k);
  sp(I[w].sun,180,230);
  if(w==='life'){const m=MIN(t),hand=(a,l,wd)=>{g.beginPath();g.moveTo(0,0);g.lineTo(Math.sin(a)*l,-Math.cos(a)*l);g.lineWidth=wd;g.lineCap='round';g.strokeStyle='#3A1018';g.stroke()};hand((9+m/60)/12*2*Math.PI,70,12);hand(m/60*2*Math.PI,106,8);g.fillStyle='#FF5B3A';g.beginPath();g.arc(0,0,13,0,7);g.fill()}
  if(w==='focus'&&t>HIT-.22){const d=1150*(1-part(t,HIT-.22,HIT)),q=t>HIT?.085*Math.exp(-7*(t-HIT))*Math.sin(44*(t-HIT)):0,a=-38*Math.PI/180;g.translate(Math.cos(a)*d,Math.sin(a)*d);g.rotate(q);sp(I.focus.arrow,360,230)}
+ if(w==='money'){const q=t>LOCK?.05*Math.exp(-8*(t-LOCK))*Math.sin(40*(t-LOCK)):0;g.rotate(-4.19*(1-E.io(part(t,44.02,LOCK)))+q);sp(I.money.spin,280,340)}
+ if(w==='persuade'){g.save();g.rotate(-3.4*(t-46.8)-2.2*(1-Math.exp(-5*Math.max(0,t-46.9))));sp(I.persuade.spiral,210,264);g.restore();sp(I.persuade.gloss,210,264)}
  if(w==='critical'){const e=E.in(part(t,CLICK-.34,CLICK)),f=1-e,bob=7*Math.sin(t*3.1)*f;g.save();g.translate(lerp(196,41.6,e),lerp(-128,-41.6,e)+bob);g.rotate((24+3*Math.sin(t*2.3))*f*Math.PI/180);g.translate(-41.6,41.6);sp(I.critical.piece,360,350);g.restore();
   const l=t>CLICK?Math.exp(-7*(t-CLICK)):0;if(l>.02){const r=g.createRadialGradient(41.6,-41.6,10,41.6,-41.6,250);r.addColorStop(0,`rgba(255,250,232,${.9*l})`);r.addColorStop(1,'rgba(255,250,232,0)');g.fillStyle=r;g.fillRect(-220,-300,520,520)}}
- g.restore()};
+ g.restore();
+ // two people come up from behind the hills, one after the other, and look at each other
+ if(w==='talk')[['him',20,178,-122,44.96,1],['her',400,604,118,45.2,-1]].forEach(([n,x0,ax,dx,a,d])=>{const u=E.back(part(t,a,a+.34))*(1-E.in(part(t,45.8,45.98))),im=I.talk[n],k=.7*c.s/1.2,nod=.02*Math.sin((t-a)*7)*d;if(u<=0)return;g.save();g.translate(c.x+(400+dx-c.u)*c.s,c.y+(572-c.v)*c.s+(1-u)*330);g.rotate(nod);g.scale(k,k);g.drawImage(im,(x0-ax)*1.2,(180-572)*1.2);g.restore()})};
 const sky=(w,c,al=1)=>{if(al<=0)return;g.globalAlpha=al;put(I[w].sky,c,-780,0,KL);g.globalAlpha=1};
 // the sun turns over on the beat, as a card does: on its back there is the sun of the next world
 const turn=(p,w,c,t,a,dy=0)=>{const b=E.io(part(t,a-.16,a+.20)),f=Math.cos(Math.PI*b);sun(b<.5?p:w,c,t,Math.abs(f),dy)};
-tick(A,Z,async t=>{const c=cam(t),first=t<41.3,n=first?0:t<AT[1]-.45?0:t<AT[2]-.45?1:2,use=first?['critical','life']:n?[LAND[n-1],LAND[n]]:['life'],R=Object.fromEntries(await Promise.all(use.map(async w=>[w,await road(w,t)])));
+tick(A,Z,async t=>{const c=cam(t),first=t<41.3,n=first?0:Math.max(0,AT.findLastIndex(a=>t>=a-.45)),use=first?['critical','life']:n?[W[n-1],W[n]]:['life'],R=Object.fromEntries(await Promise.all(use.map(async w=>[w,await road(w,t)])));
  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,1920,1080);
  const ground=(w,G=g)=>{put(I[w].land,c,-780,0,KL,G);put(R[w],c,60,500,KL,G)};
- if(first){ // it builds itself: one hill every quarter of a beat, from the nearest to the farthest, and then the sun. then we go: the near ones run under us
+ if(first){ // it builds itself: six hills a beat, from the nearest to the farthest, and then the sun. then we go: the near ones run under us
   sky('critical',c,E.sine(part(t,39.62,40.1)));sky('life',c,part(t,40.90,41.14));const r=part(t,39.66,40.16);if(r>0)turn('critical','life',c,t,41,340*(1-E.back(r)));
-  const f=part(t,39.60,39.95);if(f>0){g.save();g.translate(0,150*(1-E.back(f)));ground('critical');g.restore()}
-  for(let k=0;k<6;k++){const a=part(t,38.86+.125*(5-k),39.24+.125*(5-k));if(a<=0)continue;if(k===1&&t>40.66){const y=lerp(HY[1],300,E.io(part(t,40.66,41.08)));y<=300?ground('life'):roll(g,y,2,G=>ground('life',G));continue}if(k===0&&t>40.95)continue;
-   const v=k>1?part(t,40.62+.035*(5-k),40.96+.035*(5-k))**2.2:0;if(v>=1)continue;const z=c.s/.83*(1+1.5*v),dy=((HY[k+1]??1100)-HY[k]+70)*(1-(k===5?E.out(a):E.back(a)))+760*v;
-   g.save();g.translate(960,cy(t)+dy);g.scale(z,z);g.translate(-960,-431);g.drawImage(HC[k],0,0);g.restore()}}
- else{const w=LAND[n],p=LAND[n-1],a=AT[n],y=n?lerp(1180,300,E.io(part(t,a-.40,a+.02))):300;
+  const f=part(t,39.60,39.95);if(f>0){g.save();g.translate(0,110*(1-E.back(f)));ground('critical');g.restore()}
+  const N=HY.length-1;for(let k=0;k<=N;k++){const a0=38.86+(N-k)/12,a=part(t,a0,a0+.38);if(a<=0||k<LIFE&&t>41.06)continue;if(k===LIFE&&t>40.66){const y=lerp(HY[k],300,E.io(part(t,40.66,41.08)));y<=300?ground('life'):roll(g,y,2,G=>ground('life',G));continue}
+   const v=k>LIFE?part(t,40.62+.035*(N-k),40.96+.035*(N-k))**2.2:0;if(v>=1)continue;const z=c.s/.83*(1+1.5*v),dy=((HY[k+1]??1100)-HY[k]+70)*(1-(k===N?E.out(a):E.back(a)))+760*v;
+   g.save();g.translate(960,cy(t)+dy);g.scale(z,z);g.translate(-960,-431);g.drawImage(HC[k],0,0);if(k!==LIFE||t<40.64)sign(SIGN[k],E.back(part(t,a0+.15,a0+.43)));g.restore()}}
+ else{const w=W[n],p=W[n-1],a=AT[n],y=n?lerp(1180,300,E.io(part(t,a-.40,a+.02))):300;
   // the new ground has run from our feet to the horizon by the time the sky and the sun change
   if(n){sky(p,c);sky(w,c,part(t,a-.10,a+.14));turn(p,w,c,t,a)}else{sky(w,c);sun(w,c,t,1)}
   if(y>300)ground(p);y<=300?ground(w):y<1170&&roll(g,y,n+2,G=>ground(w,G))}
  if(t>BOOK-.1){const y=lerp(1180,240,E.io(part(t,BOOK-.1,BOOK+.34))),f=G=>{put(I.culture.land,c,-780,0,KL,G);put(I.culture.road,c,60,500,KL,G);if(c.s>1.5)put(I.culture.near,c,60,760,2.4,G)};y<=240?f(g):roll(g,y,5,f)}
- const v=part(t,40.7,41.1);g.globalAlpha=1-v;if(v<1)g.drawImage(I.v0,0,0,1920,1080);g.globalAlpha=v;if(v)g.drawImage(I.v1,0,0,1920,1080);g.globalAlpha=1;show(cv,1-E.sine(part(t,45.96,46.3)))});
+ const v=part(t,40.7,41.1);g.globalAlpha=1-v;if(v<1)g.drawImage(I.v0,0,0,1920,1080);g.globalAlpha=v;if(v)g.drawImage(I.v1,0,0,1920,1080);g.globalAlpha=1;show(cv,1-E.sine(part(t,49.96,50.3)))});
 // what is said on its two sides. only what changes changes
-const L=(x,a,b)=>{const e=H(s,x,0,262,112,'left:auto;right:1182px');inn(e,a,{s:.07,d:.5,y:54});tl.to(e,{opacity:0,duration:.12},b)},Q=(x,a,b)=>{const e=H(s,x,1182,262,112);inn(e,a,{s:.07,d:.5,y:54});tl.to(e,{opacity:0,duration:.12},b)};
-{const a=H(s,'Pick',0,262,112,'left:auto;right:1222px'),b=H(s,'a path.',1222,262,112);inn(a,39.55,{d:.5});inn(b,39.80,{d:.5,s:.07});tl.to([a,b],{opacity:0,duration:.14},40.84)}
-L('Take back',40.98,43.84);Q('your time.',41.10,42.36);Q('your attention.',42.50,43.84);L('Make up',43.98,45.52);Q('your own mind.',44.10,45.52);
-[['Life',40.98,42.40],['Focus',42.48,43.90],['Critical thinking',43.98,45.5]].forEach(([n,a,b])=>{const e=el(s,n,'position:absolute;left:0;width:1920px;top:44px;text-align:center;font:600 42px Figtree;letter-spacing:-.01em;color:#F2F1EC');tl.fromTo(e,{y:18,opacity:0},{y:0,opacity:1,duration:.3,ease:'snap'},a);tl.to(e,{opacity:0,duration:.1},b)});
+const L=(x,a,b,q=222,d=.5)=>{const e=H(s,x,0,262,112,`left:auto;right:${960+q}px`);inn(e,a,{s:.06,d,y:54});tl.to(e,{opacity:0,duration:.1},b)},Q=(x,a,b,q=222,d=.5)=>{const e=H(s,x,960+q,262,112);inn(e,a,{s:.06,d,y:54});tl.to(e,{opacity:0,duration:.1},b)};
+L('Pick',39.55,40.84,262);Q('a path.',39.80,40.84,262);
+L('Take back',40.98,44.86);Q('your time.',41.08,42.36);Q('your attention.',42.48,43.86);Q('your money.',43.96,44.86,222,.36);
+L('Choose',44.94,45.86,262,.36);Q('your words.',45.02,45.86,262,.36);L('Read',45.94,46.86,222,.36);Q('the room.',46.02,46.86,222,.36);L('Change',46.94,47.86,222,.36);Q('their mind.',47.02,47.86,222,.36);
+L('Make up',47.96,49.52);Q('your own mind.',48.06,49.52);
+// its name at the top, with its mark
+const FLY=[-44.8,674.4];   // from its hill to the top
+const mark=n=>{const m=MARK[n];if(!m[3])return`<svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="#15130F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[n]}"/></svg>`;const k=m[2]?'#15130F':'#fff';return`<svg viewBox="0 0 22 22" width="46" height="46" fill="none" stroke="${k}" stroke-width="1.5"><g transform="rotate(${m[5]||0} 11 11)"><path d="${m[3]}"/>${(m[4]||[]).map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${k}" stroke="none"/>`).join('')}</g></svg>`};
+['Life','Focus','Money and saving','Communication','Understanding people','Persuasion','Critical thinking'].forEach((n,i)=>{const a=AT[i]-.02,b=(AT[i+1]??BOOK)-.1,m=MARK[n],e=el(s,`<span style="display:inline-flex;align-items:center;gap:20px"><i style="width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,${m[0]},${m[1]})">${mark(n)}</i><b style="font-weight:600">${n}</b></span>`,'position:absolute;left:0;width:1920px;top:28px;text-align:center;font:600 46px Figtree;letter-spacing:-.01em;color:#F2F1EC');
+ const[d,nm]=e.firstChild.children;tl.to(e,{opacity:0,duration:.08},b);if(i){tl.fromTo(e,{y:18,opacity:0},{y:0,opacity:1,duration:.24,ease:'snap'},a);tl.fromTo(d,{scale:.4},{scale:1,duration:.4,ease:'back.out(2.2)'},a);return}
+ // the first one comes from its hill
+ tl.fromTo(e,{opacity:0},{opacity:1,duration:.001},40.64);tl.fromTo(d,{x:FLY[0],y:FLY[1],scale:.953},{x:0,y:0,scale:1,duration:.38,ease:'power2.inOut'},40.64);tl.fromTo(nm,{opacity:0,x:-14},{opacity:1,x:0,duration:.24,ease:'snap'},a)});
 })(...moved(6));
 
 ((tick,scene,inn,out,tl,clip,small)=>{
-/* ═══ the books, and the hour again. the numbers here are twenty-eight seconds more than the film's ═══ */
+/* ═══ the books, and the hour again. the numbers here are twenty-four seconds more than the film's ═══ */
 {const s=scene(73.9,79.3,'none'),out2=(e,a)=>tl.to(e,{opacity:0,duration:.16},a);
  // the books
  const w2=H(s,'Big books.',null,96,152);inn(w2,74.0,{s:.10,d:.5});out2(w2,75.26);
@@ -570,18 +591,18 @@ L('Take back',40.98,43.84);Q('your time.',41.10,42.36);Q('your attention.',42.50
  tick(75.6,77.4,t=>pl.forEach((e,k)=>{const a=75.86+.12*k,u=E.back(part(t,a,a+.42)),d=k?0:.07*Math.sin(Math.PI*part(t,76.86,77.10));tr(e,`translateY(${(1-u)*60}px) scale(${1-d})`);show(e,part(t,a,a+.12)*(1-part(t,77.02,77.18)))}));
  FINGER(s,75.6,77.4,[[()=>[1180,1240],()=>[760,985],76.24,76.78,76.96,77.06]],tick);
  // the clock of the first scene, from the same minute
- const ck=el(s,'9:04','left:0;width:1920px;text-align:center;top:48px;font-size:196px;font-variant-numeric:tabular-nums;color:#fff','h');
+ const ck=el(s,'9:04','left:0;width:1920px;text-align:center;top:48px;font-size:196px;letter-spacing:.012em;font-variant-numeric:tabular-nums;color:#fff','h');
  tick(76,79.2,t=>{const m=Math.round(15*part(t,REST.TO+.16,REST.TC+.04)),e=E.out(part(t,77.05,77.6));ck.textContent=`9:${String(4+m).padStart(2,'0')}`;show(ck,part(t,77.05,77.25)*(1-part(t,79,79.12)));tr(ck,`translateY(${(1-e)*-40}px)`)});
  }
 
-})(...moved(-22));
+})(...moved(-18));
 /* ═══ your journey: the app's own sun, a ring for every level. it comes out of the book that has just shut, and at the end takes its place on the page.
-   the numbers here are twenty-four seconds less than the film's ═══ */
+   the numbers here are twenty-eight seconds less than the film's ═══ */
 const SUNF=[.1759,.0019,.0002,.0476,0,0];   // the score in the sun: size, spacing and place of its digits and of its two words, for a sun one wide
 ((tick,scene,inn,out,tl,clip,small)=>{
-const JRN=via([[34.55,.95,474,E.glide],[36.5,.95,1319,E.glide],[40.5,.95,2190,E.glide]]),OFF=42.5;
+const JRN=via([[34.55,.95,494,E.glide],[36.5,.95,1336,E.glide],[40.5,.95,2216,E.glide]]),OFF=42.5;
 {const s=scene(32.9,43.02,'none'),D=device(s);D.ov.style.zIndex=2;D.ov.querySelector('.tm').textContent='9:19';
- const J=el(D.sn,'<img src="a/pg/journey.jpg" style="position:absolute;left:0;top:0;width:440px;height:2940px">','position:absolute;left:0;top:0;width:440px;height:2940px'),hole=el(J,'','position:absolute;left:74px;top:113px;width:292px;height:292px;border-radius:50%;background:#000'),well=el(J,'','position:absolute;left:60px;top:1452px;width:320px;height:308px;background:#000'),AWAY=t=>E.sine(part(t,37.42,37.72))*(1-E.sine(part(t,40.02,40.34)));
+ const J=el(D.sn,'<img src="a/pg/journey.jpg" style="position:absolute;left:0;top:0;width:440px;height:2940px">','position:absolute;left:0;top:0;width:440px;height:2940px'),next=el(J,'','position:absolute;left:0;top:2702px;width:440px;height:238px;background:#000'),hole=el(J,'','position:absolute;left:74px;top:113px;width:292px;height:292px;border-radius:50%;background:#000'),well=el(J,'','position:absolute;left:60px;top:1452px;width:320px;height:308px;background:#000'),AWAY=t=>E.sine(part(t,37.42,37.72))*(1-E.sine(part(t,40.02,40.34)));
  el(D.sn,'','position:absolute;left:0;top:0;width:440px;height:74px;background:linear-gradient(180deg,rgba(0,0,0,.94) 46%,rgba(0,0,0,0))');
  // it is put to sleep, as one does with a phone: the picture goes first, then the metal
  tick(32.9,43.02,t=>{D.at(1400,84+1130*(1-E.out(part(t,33.0,33.75))),800/440);show(hole,t<33.76?1:0);tr(J,`translateY(${-JRN(t)}px)`);const on=1-AWAY(t);show(well,t>37.38&&t<40.36?1:0);show(D.sn,1-part(t,OFF,OFF+.07));show(D.ov,on*part(t,33.42,33.7)*(1-part(t,OFF,OFF+.07)));show(D.o,on*(1-E.sine(part(t,OFF+.12,OFF+.44))))});
@@ -593,7 +614,7 @@ const JRN=via([[34.55,.95,474,E.glide],[36.5,.95,1319,E.glide],[40.5,.95,2190,E.
  // the app's own wheel of the twenty-one subjects comes out of the page, empties, and fills again one subject after the other
  const cv=el(s,'<canvas width="1920" height="1080"></canvas>','position:absolute;inset:0;z-index:4').firstChild,g=cv.getContext('2d'),N=21,F0=38.0,ST=.05,
   WH=[['Economics','#FFE600',.82,1],['Sport','#AAFF00',.31,1],['Nature','#00D84A',.74,1],['Science','#00E8A0',.45,1],['Maths','#0F9D6E',0,0],['Language','#00DEDE',.39,1],['Technology','#00A6FF',.69,1],['Space','#2B5CFF',1,0],['Philosophy','#4B6BFF',.5,0],['Cinema','#6C35FF',.53,0],['Psychology','#9B5CFF',.9,0],['Music','#BE35FF',.36,0],['Weird facts','#E43CFF',.36,0],['Art','#FF00A8',.42,0],['Pop culture','#FF3C82',.59,0],['Human body','#FF2C60',.78,0],['Medicine','#FF3530',.55,0],['Food','#FF7A1A',.47,0],['History','#FFB000',.95,1],['Life','#FFC29C',.27,1],['Thinking','#F2F1EC',.67,1]],IP=WH.map(w=>new Path2D(ICONS[w[0]]));
- tick(37.36,40.4,t=>{g.clearRect(0,0,1920,1080);if(t<37.38||t>=40.36)return;const e=E.io(part(t,37.4,37.95))*(1-E.io(part(t,39.85,40.36))),X=lerp(1400,1294,e),Y=lerp(84+(1606-1319)*800/440,544,e),R=lerp(206.4,312,e),big=part(e,.8,1);
+ tick(37.36,40.4,t=>{g.clearRect(0,0,1920,1080);if(t<37.38||t>=40.36)return;const e=E.io(part(t,37.4,37.95))*(1-E.io(part(t,39.85,40.36))),X=lerp(1400,1294,e),Y=lerp(84+(1606-1336)*800/440,544,e),R=lerp(206.4,312,e),big=part(e,.8,1);
   const P=(i,r)=>[X+Math.sin(i/N*2*Math.PI)*r,Y-Math.cos(i/N*2*Math.PI)*r],at=i=>F0+ST*i,val=i=>{const b=WH[i][2];return t<F0-.05?b*(1-E.io(part(t,37.42,37.80))):b*E.back(part(t,at(i)-.03,at(i)+.30))},path=f=>{g.beginPath();for(let i=0;i<N;i++){const q=P(i,f(i));i?g.lineTo(...q):g.moveTo(...q)}g.closePath()};
   g.lineWidth=R*.0052;g.strokeStyle='#2b2b28';for(const q of[.25,.5,.75,1]){path(()=>R*q);g.stroke()}for(let i=0;i<N;i++){g.beginPath();g.moveTo(X,Y);g.lineTo(...P(i,R));g.stroke()}
   const c=g.createConicGradient(-Math.PI/2,X,Y);WH.forEach((w,i)=>c.addColorStop(i/N,w[1]));c.addColorStop(1,WH[0][1]);path(i=>Math.max(0,val(i))*R);g.globalAlpha=.72;g.fillStyle=c;g.fill();g.globalAlpha=1;g.strokeStyle='#fff';g.lineWidth=R*.0168;g.lineJoin='round';g.stroke();
@@ -606,35 +627,35 @@ const JRN=via([[34.55,.95,474,E.glide],[36.5,.95,1319,E.glide],[40.5,.95,2190,E.
  const LV=[['Curiosity',0],['Observation',25],['Method',75],['Judgement',150],['Insight',250],['Discernment',375],['Acumen',536]],C=['#FFA62B','#FF6A3D','#F0347F','#B02BD0','#6E3AFF','#2456F5'],TL=i=>29+.5*i;
  const dk=(h,k)=>'rgb('+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*(1-k)))+')';
  // the two dots of the clock over the book (where they stand on the stage, and their radius): the minutes that have gone by are what the score is made of
- const DOTS=[927.75,151.25,206.4,14.75],fill=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()};
+ const DOTS=[920.5,151.75,206.86,14.72],fill=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()};
  tick(27.0,33.9,t=>{show(dark,t<27.5?E.sine(part(t,27.04,27.46)):0);g.clearRect(0,0,1920,1080);if(t>=33.76)return;
   // they stay lit when its figures go, run into one, and fall to the middle on the beat. there they open
   if(t<27.5){const m=E.in(part(t,27.05,27.21)),f=part(t,27.19,27.5)**2,w=part(t,27.1,27.42),c=`rgb(255,${lerp(255,224,w)},${lerp(255,122,w)})`,[x,y0,y1,r]=DOTS,y=(y0+y1)/2;for(const q of[-1,1])fill(lerp(x,960,f),lerp(y,540,f)+q*(y1-y0)/2*(1-m),lerp(r,r*Math.SQRT2,m),c);return}
   const z=lerp(DOTS[3]*Math.SQRT2/120,1,E.back(part(t,27.5,28.08))),a=E.io(part(t,28.2,28.95)),b=E.io(part(t,33.0,33.7)),X=lerp(960,1400,a),Y=lerp(540,SY,b),W=lerp(lerp(600,910,a),SW,b)*z,rad=i=>W*(.2+.3*i/6),disc=(r,c)=>fill(X,Y,r,c);
   for(let i=6;i>=1;i--){const wait=E.sine(part(t,27.72+.06*i,28.12+.06*i));if(wait>0){g.globalAlpha=wait;disc(rad(i),dk(C[i-1],i%2?.84:.87));g.globalAlpha=1}}
   for(let i=6;i>=1;i--){const u=t-TL(i);if(u<=0)continue;disc(lerp(rad(i-1),rad(i),E.back(part(u,0,.42))),C[i-1])}
-  for(let i=1;i<7;i++){const l=part(t,TL(i)+.06,TL(i)+.78);if(l<=0||l>=1)continue;const e=E.o3(l);g.globalAlpha=.5*(1-e);g.strokeStyle=C[i-1];g.lineWidth=W*.09*(1-e);g.beginPath();g.arc(X,Y,rad(i)+W*.5*e,0,7);g.stroke();g.globalAlpha=1}
+  for(let i=1;i<7;i++){const l=part(t,TL(i)+.06,TL(i)+.78);if(l<=0||l>=1)continue;const e=E.o3(l);g.globalAlpha=.5*(1-e);g.strokeStyle=C[i-1];g.lineWidth=W*.09*(1-e);g.beginPath();g.arc(X,Y,rad(i)+W*.22*e,0,7);g.stroke();g.globalAlpha=1}
   disc(rad(0),'#FFE07A');let sc=0;LV.forEach(([,p],i)=>{if(i)sc=lerp(sc,p,E.o3(part(t,TL(i),TL(i)+.42)))});
   // set as the page sets it, so that nothing moves when one takes the place of the other
   g.globalAlpha=part(t,27.62,27.8);g.fillStyle='#3A0E2E';g.textAlign='center';g.textBaseline='alphabetic';g.font=`600 ${W*SUNF[0]}px Fraunces`;g.letterSpacing=W*SUNF[1]+'px';g.fillText(Math.round(sc),X+W*SUNF[2],Y+W*.0297);g.font=`600 ${W*SUNF[3]}px Figtree`;g.letterSpacing=W*SUNF[4]+'px';g.fillText('Astute score',X+W*SUNF[5],Y+W*.1014);g.globalAlpha=1});
  const a=H(s,'Your journey.',130,318,72,'color:#a9a79f');inn(a,28.3,{s:.08,d:.5});const gone=(e,t,d=.2)=>tl.to(e,{opacity:0,duration:d},t);
- LV.forEach(([n],i)=>{const e=H(s,n+'.',130,418,140);inn(e,TL(i)-.02,{d:.42,y:64});gone(e,i<6?TL(i+1)-.10:33.0,i<6?.09:.22)});gone(a,33.0,.22)}
-})(...moved(30));
+ LV.forEach(([n],i)=>{const e=H(s,n+'.',130,426,122);inn(e,TL(i)-.02,{d:.42,y:64});gone(e,i<6?TL(i+1)-.10:33.0,i<6?.09:.22)});gone(a,33.0,.22)}
+})(...moved(34));
 ((tick,scene,inn,out,tl,clip,small)=>{
 /* ═══ the picture in depth: from the moment the glass is about to open, to the last book ═══ */
-window.GLS=async(t,k,n,M,shut)=>{const on=t>=36&&t<39.72||t>=45.9&&t<51.5;GL.cv.style.display=on?'block':'none';if(on)return GL.frame(t,k,n,M,shut,ts=>REST.draw(ts+28))};
-/* ═══ the hour of the start, and what became of a quarter of it. the numbers here are the film's own seconds ═══ */
+window.GLS=async(t,k,n,M,shut)=>{const on=t>=36&&t<39.72||t>=49.9&&t<55.5;GL.cv.style.display=on?'block':'none';if(on)return GL.frame(t,k,n,M,shut,ts=>REST.draw(ts+(ts<45?28:24)))};
+/* ═══ the hour of the start, and what became of a quarter of it. the numbers here are four seconds less than the film's ═══ */
 {const s=scene(66.98,69),w=H(s,'Fifteen minutes *went* *by.*',null,455,150,'color:#fff');inn(w,67.0,{s:.08,d:.5});tl.to(w,{opacity:0,duration:.22},68.66)}
 /* ═══ the same question as at the start, and another answer ═══ */
 {const s=scene(68.9,73.02),a=H(s,'Name one thing|you learned.',null,230,150);inn(a,69.1,{s:.08});tl.to(a,{opacity:0,y:-30,duration:.26,ease:'power2.in'},72.66);
- const say='Which subject?',at=typing(say,69.98,70.5,5);window.ONEK=at;answer(s,say,at,69.6,72.66,68.9,73.02,tick)}
+ const say='Which subject?',at=typing(say,69.98,70.5,5);window.ONEK=at.map(x=>x+4);answer(s,say,at,69.6,72.66,68.9,73.02,tick)}
 /* ═══ the letter, the name ═══ */
-{const s=scene(72.98,DUR+1),D1=DUR+1,m=el(s,'<i style="position:absolute;inset:0;border-radius:23%;background:linear-gradient(180deg,#2b2b2e,#151517 62%);box-shadow:inset 0 3px 1px -1px rgba(255,255,255,.30),inset 0 0 0 2px rgba(255,255,255,.10)"></i><img src="a/mark-a.png" style="position:absolute;left:50%;top:50%;height:64.6%;transform:translate(-50%,-50%)">','position:absolute;left:627px;top:207px;width:666px;height:666px');
+{const s=scene(72.98,DUR-3),D1=DUR-3,m=el(s,'<i style="position:absolute;inset:0;border-radius:23%;background:linear-gradient(180deg,#2b2b2e,#151517 62%);box-shadow:inset 0 3px 1px -1px rgba(255,255,255,.30),inset 0 0 0 2px rgba(255,255,255,.10)"></i><img src="a/mark-a.png" style="position:absolute;left:50%;top:50%;height:64.6%;transform:translate(-50%,-50%)">','position:absolute;left:627px;top:207px;width:666px;height:666px');
  tick(72.98,D1,t=>{const a=E.back(part(t,73.0,73.5)),e=E.io(part(t,73.62,74.32));show(m,part(t,73.0,73.12));tr(m,`translateY(${-250*e}px) scale(${lerp(.62,1,a)*lerp(.80,.45,e)})`)});
  const n=H(s,'Astute',null,475,190,'line-height:1.2');inn(n,74.0);const l=H(s,'Don’t just be sure. Be astute.',null,712,60,'color:#e6e2d8');inn(l,74.9,{s:.06});
  ['app-store','google-play'].forEach((b,i)=>{const d=el(s,`<svg width="100%" height="100%" style="position:static;display:block"><use href="#badge-${b}"/></svg>`,`position:absolute;left:${[624,978][i]}px;top:868px;width:318px;height:94px`);tl.fromTo(d,{y:50,opacity:0},{y:0,opacity:1,duration:.7,ease:'snap'},75.8+i*.12)});
- const z=el(s,'','position:absolute;inset:0;background:#000;z-index:99');tick(72.98,D1,t=>show(z,part(t,DUR-.6,DUR-.05)))}
-})(...moved(6));
+ const z=el(s,'','position:absolute;inset:0;background:#000;z-index:99');tick(72.98,D1,t=>show(z,part(t,DUR-4.6,DUR-4.05)))}
+})(...moved(10));
 
 /* ═══ grain, and the clock ═══ */
 {const c=document.createElement('canvas');c.id='grain';c.width=1200;c.height=750;const g=c.getContext('2d'),d=g.createImageData(1200,750),r=rnd(1);for(let i=0;i<d.data.length;i+=4){const v=r()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0);film.appendChild(c)}

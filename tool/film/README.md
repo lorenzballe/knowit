@@ -1,6 +1,6 @@
 # The launch film
 
-78 seconds, 1920x1080, 30 fps, 120 beats a minute. Every frame is a function of time, so a render is always the same.
+82 seconds, 1920x1080, 30 fps, 120 beats a minute. Every frame is a function of time, so a render is always the same.
 
 | File | What it makes |
 | --- | --- |
@@ -11,7 +11,7 @@
 | `pages.patch` | the cameras for Explore, the twenty pages, the paths and a book's page, and the deal without delicate cards. Never commit it applied: `git worktree add ../shots && cd ../shots && git apply tool/film/pages.patch`, then `SHOTS=<working folder>/pg MODE=all R=2 H=4000 flutter test --no-pub tool/film_pages.dart --update-goldens --dart-define=SEED=b` for Explore, `MODE=subjects SUBJ=space,art,... R=0.8 H=5120` and `SEED=film` for the pages, `MODE=paths` for `paths.json`; `tool/film_book.dart` with `SHOTS=<working folder>/pg/book` for the book |
 | `rows.py` | `python rows.py <folder of the photographs>`: the rows of Explore at their full length, cut into tiles, and the page they stand on (`a/pg/row_*.jpg`, `a/pg/explore_E.jpg`, `a/pg/all_E.jpg`, and `rows.js`: the line `ROWS` of `film.js`), from `MODE=rows H=5200 FOLLOW=<paths in order> LIMIT=27` of the patched `film_pages.dart`, with `KEPT=true`. It leaves out the coins, which the owner does not like |
 | `rest.py` | those photographs, the paths and the covers made ready for the film (`a/pg/`, `a/bk/`), and `rest_data.js`: the lines `ROADS`, `CHAPTERS`, `BOOKS`, `SWAN` of `film.js` |
-| `roads.cjs` | the app's own drawn roads taken apart in layers, so that they can move (`a/rd/`): `APP=<a checkout of main, where tool/paths/art is> node roads.cjs <working folder>/a/rd`, half a minute. It runs the app's drawing code and stops if that code has changed where it is cut |
+| `roads.cjs` | the app's own drawn roads taken apart in layers, so that they can move (`a/rd/`): `APP=<a checkout of main, where tool/paths/art is> node roads.cjs <working folder>/a/rd`, a few minutes; a last word such as `money` makes only the files that match it. It runs the app's drawing code and stops if that code has changed where it is cut |
 | `reels.py` | the real films of the opening, fetched and cut to the shape of a phone (`r/`) |
 | `film.js`, `film.css` | the film itself: scenes, words, the wall of cards, and the picture in depth (`GL`, WebGL2 in plain Chromium) |
 | `build.py` | puts icons, sprite and scripts into `film.html` |
@@ -23,9 +23,9 @@
 | `near.py` | the same for the bigger faces of the falling cards (`a/near/`) |
 | `dial.py` | Caesar's dial going dark, twenty frames after the card's own 130: the way into the Sun (`clips/h_film-caesar/`) |
 | `mark.py`, `icon.cjs` | the app's A cut out of its icon, and the tile behind the last card (`a/mark-a.png`, `a/icon.jpg`) |
-| `prev.sh`, `prev.cjs` | a quick look at the whole film in about seven minutes: `bash prev.sh 78` |
+| `prev.sh`, `prev.cjs` | a quick look at the whole film in about seven minutes: `bash prev.sh 82` |
 | `shot.cjs` | single stills, to look before rendering: `node shot.cjs 4.8,51 out` |
-| `render.cjs` | a piece of the film, with motion blur: `node render.cjs <from> <to> piece.mp4` |
+| `render.cjs` | a piece of the film, with motion blur: `node render.cjs <from> <to> piece.mp4`. Where the pages of the book run, 52 to 56, they want twice the looks: `M=6 node render.cjs 52 56 piece.mp4` |
 
 Work in a folder outside the project holding `clips/` (JPEG frames in `h_<id>`, and the same at 520x861 in `s_<id>` for the scenes with many cards), `r/` and `a/` (GSAP with
 its plugins, the fonts (Fraunces, Figtree, Homemade Apple, all open licence), the site's `sprite.svg`, the launch A, the store screenshots and
@@ -38,9 +38,30 @@ bank (`language-chinese-characters-9`), its characters are outlines of Noto Seri
 
 What the film says must stay true: every question comes from a card of the app.
 
+## The cut of 2 January 2027 (82 s): the skills on top, a world for each
+
+The owner kept the cut below and asked for the skills at the top of the road, each with a path of its own and its little
+sign, and for the whole film to be refined. To go back, take `film.js`, `score.py` and `check.py` from 8b1d3b361. What is
+different:
+
+| From | What happens |
+| --- | --- |
+| 38.9 | the road has nine hills: near, the subjects (sport, cinema, music, life); above them the skills (focus, money, communication, understanding people, persuasion); its sun is Critical thinking. On each hill stands the sign of its path (`SIGN`) |
+| 40.6 | the sign of Life leaves its hill for the top of the picture, and we are in the first world |
+| 41 | seven worlds instead of three, each with its sign and its name above (`MARK`): "Take back your time. Your attention. Your money." (the vault locks), "Choose your words." (two people talk), "Read the room." (the heart beats), "Change their mind." (the spiral turns), "Make up your own mind." |
+| 49.5 | the road of books, and the rest four seconds later than before |
+
+The signs are the app's own: glyphs and hues of `lib/data/skills.dart`, icons and colours of the subjects. "Take back your
+time" and "Choose your words" are chapters of the app; the other lines are written for the film.
+
+Refined: the wall of films goes dark under "An hour went by."; the figures of the two clocks have air between them (the two
+dots that fall were measured again, `DOTS`); "Your journey" stops where nothing is half out of the picture; its words keep
+clear of the sun and of its rings. The line of the page after "56% right." is covered: it speaks of other answers, and next
+to those numbers it reads as a contradiction.
+
 ## The cut of 1 January 2027 (78 s): one road, and every subject's score
 
-A trial the owner asked for after the cut below: he has not said yet whether it stays. To go back, take `film.js`,
+A trial the owner asked for after the cut below, and kept (8b1d3b361). To go back, take `film.js`,
 `score.py` and `check.py` from 39cb7f116. What is different:
 
 | From | What happens |
