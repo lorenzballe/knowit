@@ -250,6 +250,7 @@ class PillCardStack extends StatefulWidget {
     this.swipeHint = false,
     this.onSwipeHint,
     this.onReact,
+    this.onTurned,
     this.storyId,
     this.onPlayStory,
     this.covers = const {},
@@ -276,6 +277,10 @@ class PillCardStack extends StatefulWidget {
   /// The reader said what a card did for them, on a card that asks
   /// ([Pill.reacts]).
   final void Function(String id, Reaction reaction)? onReact;
+
+  /// The card on top was turned over, by the reader or by its own page: to
+  /// its back, or to its front again.
+  final ValueChanged<bool>? onTurned;
 
   @override
   State<PillCardStack> createState() => _PillCardStackState();
@@ -1051,6 +1056,7 @@ class _PillCardStackState extends State<PillCardStack>
     HapticFeedback.selectionClick();
     _pages[top.id]?.settle();
     setState(() => _flipped = !_flipped);
+    widget.onTurned?.call(_flipped);
     _read?.turned(toBack: _flipped);
     _hintIn(_flipped ? _hintAfterBack : _hintAfterFront);
     // The turn itself, for the reader's own trace: a card turned over is a

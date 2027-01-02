@@ -3609,6 +3609,18 @@ class AppState extends ChangeNotifier {
         questionOfTheDay(day);
   }
 
+  /// The card a reminder on [day] quotes: [leadOn], and on a day begun and
+  /// not finished the next card to read, never one already read — as on the
+  /// first evening, whose first cards are read in the start itself
+  /// (lib/start/start_taste.dart).
+  Pill nudgeOn(DateTime day) => dateKey(day) == dateKey(today)
+      ? todaysDeck
+                .skip(todayIndex)
+                .where((p) => !p.isAboutAPlace)
+                .firstOrNull ??
+            leadOn(day)
+      : leadOn(day);
+
   /// Another card teaching the same principle that the reader has not met,
   /// or the original when the principle has only the one instance.
   Pill _freshInstanceOf(Pill original, Set<String> claimed, DateTime on) {
@@ -4164,6 +4176,28 @@ class AppState extends ChangeNotifier {
     installedOn: installedOn,
     today: today,
   );
+
+  /// The first day's five, dealt from what the reader has said so far, for
+  /// the start that plays the first of them among its own pages
+  /// (lib/start/): three of the five are read there, and the day goes on
+  /// from the fourth when the reader gets to it ([completeOnboarding] never
+  /// deals again a day begun).
+  Future<void> openFirstMorning() async {
+    await _dealFirstMorningAgain();
+    if (_dayUnsaid) _sayDayStarted();
+    notifyListeners();
+  }
+
+  /// The start written as one piece, from the welcome to the first day
+  /// (lib/start/start_flow.dart), in place of the steps it took over from
+  /// (lib/screens/intro_screen.dart and those after it), which are all still
+  /// here: the server turns it off, and the first run is as it was.
+  static const RemoteFlag kStartFlag = RemoteFlag('start.new', fallback: true);
+
+  /// The developer tools' and the tests' own say on [kStartFlag].
+  static bool? startForced;
+
+  bool get startOn => startForced ?? kStartFlag.on(remoteHere);
 
   Future<void> completeOnboarding() async {
     onboarded = true;
@@ -5352,7 +5386,7 @@ class AppState extends ChangeNotifier {
         final at = DateTime(day.year, day.month, day.day, hour, minute);
         if (!at.isAfter(clock)) continue;
         if (i == 0 && todayCompleted) continue;
-        final Pill lead = leadOn(day);
+        final Pill lead = nudgeOn(day);
 
         // How long the reader will have been away when this one lands.
         final int gap = lastDone == null ? 0 : daysBetween(lastDone, day);
@@ -5473,12 +5507,7 @@ class AppState extends ChangeNotifier {
       );
       if (!at.isAfter(clock)) continue;
       if (week != null && dateKey(week.when) == dateKey(day)) continue;
-      // Today's own, with some of it read, by the next card to read.
-      final Pill lead = ahead == 0
-          ? todaysDeck.skip(todayIndex).where((p) => !p.isAboutAPlace)
-                    .firstOrNull ??
-                leadOn(day)
-          : leadOn(day);
+      final Pill lead = nudgeOn(day);
       out.add(
         Reminder(
           id: kEveningId + ahead,

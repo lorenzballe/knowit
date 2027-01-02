@@ -48,6 +48,7 @@ import 'screens/first_card_screen.dart';
 import 'screens/first_contact.dart';
 import 'screens/paywall_screen.dart';
 import 'screens/today_screen.dart';
+import 'start/start_flow.dart' show StartFlow;
 import 'state/app_state.dart';
 import 'state/gift.dart' show giftDue;
 import 'state/your_week.dart' show yourWeekDue;
@@ -473,7 +474,13 @@ class PhoneFrame extends StatelessWidget {
 /// Behind `trial.reverse`, off as built, the card is followed by the new
 /// reader's gift instead ([_Stage.gift]): Astute+ given for two weeks,
 /// nothing sold (lib/state/gift.dart).
+///
+/// Since 2 January 2027 the whole of it is one stage, [_Stage.start]
+/// (lib/start/start_flow.dart): the welcome, its pages, the account, the
+/// offer and the gift. The stages under it are the first run as it was,
+/// walked again where the server turns `start.new` off.
 enum _Stage {
+  start,
   intro,
   personalize,
   loves,
@@ -492,7 +499,13 @@ enum _Stage {
   /// reader's theme: from one of those the day comes in out of the night
   /// (`onboarding.handoverMs`). [crafting] ends on the app's own ground.
   bool get night => switch (this) {
-    personalize || loves || skips || skills || pairs || mirror => true,
+    start ||
+    personalize ||
+    loves ||
+    skips ||
+    skills ||
+    pairs ||
+    mirror => true,
     _ => false,
   };
 
@@ -500,6 +513,7 @@ enum _Stage {
   /// of the app worth watching screen by screen: it is the only place a
   /// reader can be lost before they have seen a single card.
   String get screen => switch (this) {
+    _Stage.start => 'start',
     _Stage.intro => 'intro',
     _Stage.personalize => 'onboarding personalize',
     _Stage.loves => 'onboarding loves',
@@ -1375,6 +1389,10 @@ class _AstutoRootState extends State<AstutoRoot> {
     _considerUpdateAsk();
   }
 
+  /// Where a reader who has not begun is met: the new start, or the welcome
+  /// it took the place of where the server says so.
+  _Stage get _firstStage => _app.startOn ? _Stage.start : _Stage.intro;
+
   void _onAppStateChanged() {
     if (!mounted) return;
     setState(() {
@@ -1383,7 +1401,7 @@ class _AstutoRootState extends State<AstutoRoot> {
       if (_app.ready && !_stageResolved) {
         _stageResolved = true;
         if (!_app.onboarded) {
-          _stage = _Stage.intro;
+          _stage = _firstStage;
           Analytics.capture('onboarding started');
         } else if (_app.shouldShowComeback) {
           _stage = _Stage.comeback;
@@ -1487,7 +1505,11 @@ class _AstutoRootState extends State<AstutoRoot> {
     // The first run, step by step: which step was left for which, and how
     // long it held the reader. Where a funnel drops, this says how long
     // people stood there first.
-    if (from != _Stage.shell && from != _Stage.comeback && from != stage) {
+    if (from != _Stage.shell &&
+        from != _Stage.comeback &&
+        // The start counts its own pages, one by one.
+        from != _Stage.start &&
+        from != stage) {
       Analytics.capture('onboarding step done', {
         'step': from.screen,
         'next': stage.screen,
@@ -2041,7 +2063,8 @@ class _AstutoRootState extends State<AstutoRoot> {
         key: ValueKey(_stage),
         // Each step of the first run is a screen of its own, named for the
         // funnel, and the tabs name their own three.
-        child: _stage == _Stage.shell
+        // The start names its pages one by one too.
+        child: _stage == _Stage.shell || _stage == _Stage.start
             ? _stageScreen()
             : ScreenView(name: _stage.screen, child: _stageScreen()),
       ),
@@ -2050,6 +2073,24 @@ class _AstutoRootState extends State<AstutoRoot> {
 
   Widget _stageScreen() {
     switch (_stage) {
+      // The first run, whole, and the day at the end of it.
+      case _Stage.start:
+        return StartFlow(
+          app: _app,
+          account: _account,
+          onLeftWelcome: _app.passedIntro,
+          onDone: _finishOnboarding,
+          // Put here only where the phone can still be asked: a phone that
+          // cannot hears nothing of it, and its button just goes on.
+          askToNotify: _canOfferReminder
+              ? () async {
+                  bool yes = false;
+                  await _askForPush(onAnswer: (granted) => yes = granted);
+                  return yes;
+                }
+              : null,
+        );
+
       // The welcome, in the look the server gives this reader or the
       // developer tools picked, read once as it opens.
       case _Stage.intro:
@@ -2249,7 +2290,7 @@ class _AstutoRootState extends State<AstutoRoot> {
             // says itself.
             setState(() {
               _stageResolved = true;
-              _stage = _Stage.intro;
+              _stage = _firstStage;
             });
           },
         );

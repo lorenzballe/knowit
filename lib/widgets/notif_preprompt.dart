@@ -93,7 +93,7 @@ class _NotifPrePromptState extends State<NotifPrePrompt> {
 
   String _questionAt(String at) =>
       widget.question ??
-      widget.app.leadOn(widget.app.firstNudgeAt(at)).question;
+      widget.app.nudgeOn(widget.app.firstNudgeAt(at)).question;
 
   late String _question = _questionAt(_at);
 

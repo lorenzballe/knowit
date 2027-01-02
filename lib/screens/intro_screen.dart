@@ -847,7 +847,7 @@ class _StartBlock extends StatelessWidget {
         // the way in.
         MediaQuery.withClampedTextScaling(
           maxScaleFactor: 1.5,
-          child: const _TermsLine(),
+          child: const TermsLine(),
         ),
       ],
     );
@@ -912,14 +912,14 @@ class _HowLink extends StatelessWidget {
 /// site's own terms everywhere else (termsUrlFor), and the site's policy.
 /// A line saying the reader agrees to pages they cannot open is a line
 /// nobody can hold them to.
-class _TermsLine extends StatefulWidget {
-  const _TermsLine();
+class TermsLine extends StatefulWidget {
+  const TermsLine({super.key});
 
   @override
-  State<_TermsLine> createState() => _TermsLineState();
+  State<TermsLine> createState() => _TermsLineState();
 }
 
-class _TermsLineState extends State<_TermsLine> {
+class _TermsLineState extends State<TermsLine> {
   late final TapGestureRecognizer _terms = TapGestureRecognizer()
     ..onTap = () => _open('terms', termsUrlFor(Theme.of(context).platform));
   late final TapGestureRecognizer _privacy = TapGestureRecognizer()

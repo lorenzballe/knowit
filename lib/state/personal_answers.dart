@@ -7,8 +7,15 @@ import '../screens/mix_screen.dart' show kMixSubjects;
 import 'app_state.dart';
 import 'reminder_times.dart';
 
-/// Why the reader wants to learn: the first run's first question.
-enum LearnWhy { work, curiosity, impress }
+/// Why the reader wants to learn: the first run's first question. Instead of
+/// scrolling ([social]) is asked by the new start only (lib/start/).
+enum LearnWhy { work, curiosity, impress, social }
+
+/// What usually stops the reader: asked by the new start, which answers each
+/// on the spot (lib/start/start_rhythm.dart), and kept for what is offered
+/// to them after it: the order of what Astute+ opens, and which of the first
+/// days' windows comes when.
+enum Brake { time, where, stop, forget }
 
 /// When the reader usually reads: the reminder's default time.
 enum ReadWhen { morning, lunch, evening }
@@ -25,17 +32,25 @@ const List<int> kDailyMinutes = [2, 5, 10];
 /// (said back in the copy: the deck stays five), when (the reminder's
 /// default time) and the days-in-a-row goal (the streak's moment).
 class PersonalAnswers {
-  const PersonalAnswers({this.why, this.minutes, this.when, this.goal});
+  const PersonalAnswers({
+    this.why,
+    this.minutes,
+    this.when,
+    this.goal,
+    this.brake,
+  });
 
   final LearnWhy? why;
   final int? minutes;
   final ReadWhen? when;
   final int? goal;
+  final Brake? brake;
 
   static const _kWhy = 'knowit.personal.why';
   static const _kMinutes = 'knowit.personal.minutes';
   static const _kWhen = 'knowit.personal.when';
   static const _kGoal = 'knowit.personal.goal';
+  static const _kBrake = 'knowit.personal.brake';
 
   /// The answers as last read or kept: what the paywall and the streak
   /// read, synchronously.
@@ -59,7 +74,8 @@ class PersonalAnswers {
   static List<Goal> goalsOf(LearnWhy? why) => switch (why) {
     LearnWhy.work => const [Goal.business, Goal.decide],
     LearnWhy.impress => const [Goal.people, Goal.news],
-    LearnWhy.curiosity || null => const [],
+    // Instead of scrolling: the five as they are, nothing more in particular.
+    LearnWhy.curiosity || LearnWhy.social || null => const [],
   };
 
   /// The subjects each reason leans to, and by how much.
@@ -88,6 +104,7 @@ class PersonalAnswers {
       'cinema': 1.3,
       'food': 1.2,
     },
+    LearnWhy.social: {},
   };
 
   static Future<PersonalAnswers> load() async {
@@ -95,14 +112,69 @@ class PersonalAnswers {
       final prefs = await SharedPreferences.getInstance();
       final String? why = prefs.getString(_kWhy);
       final String? when = prefs.getString(_kWhen);
+      final String? brake = prefs.getString(_kBrake);
       current = PersonalAnswers(
         why: LearnWhy.values.where((w) => w.name == why).firstOrNull,
         minutes: prefs.getInt(_kMinutes),
         when: ReadWhen.values.where((w) => w.name == when).firstOrNull,
         goal: prefs.getInt(_kGoal),
+        brake: Brake.values.where((b) => b.name == brake).firstOrNull,
       );
     } catch (_) {}
     return current;
+  }
+
+  /// Keeps one answer at a time, as the new start asks them, and does at once
+  /// what it says: the mix is leaned to [why] before the first cards are
+  /// dealt, and the reminder's hour and the goal come later. What is not said
+  /// stays as it was.
+  ///
+  /// A reason picked in another's place, going back, takes the first one's
+  /// lean away before it puts its own.
+  static Future<void> say(
+    AppState app, {
+    LearnWhy? why,
+    ReadWhen? when,
+    int? goal,
+    Brake? brake,
+  }) async {
+    final LearnWhy? before = current.why;
+    current = PersonalAnswers(
+      why: why ?? current.why,
+      minutes: current.minutes,
+      when: when ?? current.when,
+      goal: goal ?? current.goal,
+      brake: brake ?? current.brake,
+    );
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (why != null) await prefs.setString(_kWhy, why.name);
+      if (when != null) await prefs.setString(_kWhen, when.name);
+      if (goal != null) await prefs.setInt(_kGoal, goal);
+      if (brake != null) await prefs.setString(_kBrake, brake.name);
+    } catch (_) {}
+    Analytics.capture('onboarding answered', {
+      'why': ?why?.name,
+      'when': ?when?.name,
+      'goal': ?goal,
+      'brake': ?brake?.name,
+    });
+    if (why != null && why != before) {
+      final Map<String, double> weights = _base(app);
+      void lean(LearnWhy to, double Function(double w, double by) by) {
+        for (final MapEntry(:key, :value) in leanOf[to]!.entries) {
+          final double? w = weights[key];
+          if (w != null) weights[key] = by(w, value).clamp(0.05, 3.0);
+        }
+      }
+
+      if (before != null) lean(before, (w, by) => w / by);
+      lean(why, (w, by) => w * by);
+      await app.setTopicMix(weights);
+    }
+    if (when != null && !app.notifyTimeChosen) {
+      await app.setNotifyTime(timeOf(when), quietly: true);
+    }
   }
 
   /// Keeps the answers and does what each says: the mix leaned for [why],
@@ -120,6 +192,7 @@ class PersonalAnswers {
       minutes: minutes,
       when: when,
       goal: goal,
+      brake: current.brake,
     );
     try {
       final prefs = await SharedPreferences.getInstance();

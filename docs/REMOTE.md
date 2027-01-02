@@ -682,6 +682,25 @@ The knobs this build reads:
 | `act.talk` | number | 42 | 24 to 60 | how large what the other person says in a talk can be set | `kActTalk` (lib/paths/play/talk_play.dart) |
 | `push.firstAsk` | experiment | `cameBack` | `cameBack`, `firstDay` | whether the reminder sheet comes at the end of the very first finished day, or waits for a reader who came back | `AppState.shouldAskForPush` |
 | `intro.look` | experiment | `mix` | `orbits`, `deck`, `twenty`, `mix` | which of its four ways the welcome opens on, the first screen a new reader sees: the name over the mark in two orbits that carry the twenty subjects (`orbits`), over five real cards fanned (`deck`), over the twenty subjects fanned from the mark like a book of colour swatches, five standing out (`twenty`), or over the orbits gathering into the five cards (`mix`); the scenes after the first are the same in all four. Read once as the welcome opens; the developer tools' pick overrides it | `AppState.introLook` (lib/screens/intro_screen.dart) |
+| `start.new` | switch | on | — | the start a new reader goes through (1 January 2027): the welcome with the cards, then four parts, *Your tastes*, *A taste*, *Your rhythm*, *Your start*, with one thing a page; its account is asked once there is something to keep and the offer comes last. Off, the first run before it comes back whole, for who has not begun (`remote/onboarding.json` is that one's) | `AppState.kStartFlag`, `AppState.startOn` (lib/main.dart, lib/start/) |
+| `start.pages` | parts | `why`, `three`, `level`, `cards`, `kept`, `book`, `skills`, `brake`, `when`, `goal`, `ready`, `save`, `offer` | those | the start's pages and their order; one left out is not shown. A page with nothing for this reader is passed over whatever the list says (the level with no subject loved, the offer where the store has no free days). `promised` follows the goal when its button is held, and the gift the offer declined | `kStartPages` (lib/start/start_remote.dart) |
+| `start.reasons` | parts | `curiosity`, `work`, `impress`, `social` | those | the reasons to learn offered, in order | `kStartReasons` |
+| `start.cards.curiosity`, `start.cards.work`, `start.cards.impress`, `start.cards.social` | cards | three each | — | the three cards that come up with each reason | `kStartWhyCards` |
+| `start.wall` | cards | sixteen | — | the cards of the welcome's wall, four columns filled in turn from the left | `kStartWall` |
+| `start.levelCards` | cards | sixty | — | the questions of the level's page: three cards a subject, from zero to a lot, each with a question that stands without its picture | `kStartLevelCards` |
+| `start.bookIds` | parts | forty-two | those | the books the book's page chooses from, by the BOOK's id, two a subject: those of the subjects loved come first | `kStartBookIds` |
+| `start.books` | number | 6 | 3 to 6 | how many covers stand there | `kStartBooks` |
+| `start.skills` | parts | twelve of lib/data/skills.dart | those | the skills offered, in order | `kStartSkills` |
+| `start.skillsMost` | number | 3 | 1 to 6 | the most skills picked | `kStartSkillsMost` |
+| `start.brakes` | parts | `time`, `where`, `stop`, `forget` | those | what usually stops a reader, in order; the one picked puts its own answer at the head of the offer | `kStartBrakes` |
+| `start.cards` | number | 3 | 1 to 4 | how many real cards are played: the first of the day's five, so Today opens on the next | `kStartCards` |
+| `start.holdMs` | number | 1350 | 400 to 4000 | how long the goal's button is held, in milliseconds | `kStartHold` |
+| `start.makingMs` | number | 3300 | 0 to 9000 | how long the reader's start takes to be put together in front of them, in milliseconds; 0 shows it done | `kStartMaking` |
+| `start.perks` | parts | `cards`, `books`, `paths`, `ask`, `freezes`, `misses` | those | what the offer says Astute+ opens, in order | `kStartPerks` |
+| `start.perksMost` | number | 4 | 2 to 5 | how many of them it says | `kStartPerksMost` |
+| `start.colour` | number | 100 | 0 to 130 | how strongly the pages, the glass picked and the pass are lit by the reader's own three colours, in hundredths; 0 makes them white | `kStartColour` |
+| `start.light` | number | 26 | 0 to 60 | the light from above while it is white, in hundredths | `kStartLight` |
+| `start.shade` | number | 62 | 40 to 80 | how much of the welcome the wall of cards takes, in hundredths of its height | `kStartShade` |
 
 **What a screen holds, and in what order.** These are lists in `tunables`
 too: write the parts wanted, in the order wanted, and the parts left out are

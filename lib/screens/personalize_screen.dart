@@ -75,6 +75,8 @@ const Map<LearnWhy, String> _whySubject = {
   LearnWhy.work: 'economics',
   LearnWhy.curiosity: 'science',
   LearnWhy.impress: 'pop_culture',
+  // Asked by the new start only (lib/start/), never on this page.
+  LearnWhy.social: 'psychology',
 };
 
 Color _subject(String key) => kTopics[key]!.color;
@@ -1150,6 +1152,7 @@ class _WhyPainter extends CustomPainter {
     LearnWhy.work: Color(0xFF2563FF),
     LearnWhy.curiosity: Color(0xFF7A3DFF),
     LearnWhy.impress: Color(0xFFFF2E6E),
+    LearnWhy.social: Color(0xFF9B5CFF),
   };
 
   @override
@@ -1160,6 +1163,8 @@ class _WhyPainter extends CustomPainter {
     );
     Paint fill(int c) => Paint()..color = Color(c);
     switch (why) {
+      case LearnWhy.social:
+        break;
       case LearnWhy.work:
         // The sun behind the towers, in two clean discs.
         final Offset sun = Offset(w * 0.75, h * (0.72 - 0.3 * part(0, 3)));
