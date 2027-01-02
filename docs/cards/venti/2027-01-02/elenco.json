@@ -1,0 +1,27 @@
+{
+ "giorno": "2027-01-02",
+ "chiave": "astute-2027-01-02",
+ "carte": [
+  {"id": "history-bucephalus", "nome": "Il cavallo impossibile", "detto": "Nessuno riesce a montarlo. Un ragazzo capisce perché.", "gesto": "Gira il cavallo."},
+  {"id": "medicine-forssmann-2", "nome": "Il tubo nel cuore", "detto": "Sulla lastra c’è un tubo nel cuore. Chi l’ha messo?", "gesto": "Fai scendere la lastra."},
+  {"id": "philosophy-porcupines", "nome": "I due istrici", "detto": "Hanno freddo, ma si pungono.", "gesto": "Avvicinali, poi lascia."},
+  {"id": "cinema-nosferatu", "nome": "Nosferatu", "detto": "Ogni copia va distrutta. Perché lo vediamo ancora?", "gesto": "Trascina la fiamma in su."},
+  {"id": "food-dom-perignon-2", "nome": "La cantina che esplode", "detto": "Le bottiglie scoppiano al buio. Cosa c’è dentro?", "gesto": "Tocca le bottiglie."},
+  {"id": "life-company", "nome": "Chi sta bene a 80 anni", "detto": "A 50 anni, che cosa lo dice meglio?", "gesto": "Porta l’uomo dagli altri."},
+  {"id": "nature-orca", "nome": "L’orca e il suo piccolo", "detto": "Muore appena nato. Lei che cosa fa?", "gesto": "Accompagnala."},
+  {"id": "music-farewell", "nome": "La sinfonia degli addii", "detto": "Haydn dice al principe che vogliono andare a casa.", "gesto": "Spegni le candele."},
+  {"id": "thinking-sharpshooter", "nome": "Il tiratore infallibile", "detto": "Spara a caso e fa sempre centro. Come?", "gesto": "Sposta il bersaglio."},
+  {"id": "psychology-scar", "nome": "La cicatrice che non c’è", "detto": "Gliela tolgono di nascosto. Che cosa nota?", "gesto": "Strofina via la cicatrice."},
+  {"id": "pop_culture-spaghetti-2", "nome": "Coltivare gli spaghetti", "detto": "La BBC risponde a chi vuole l’albero in casa.", "gesto": "Tira su la piantina."},
+  {"id": "space-collins", "nome": "Il terzo uomo", "detto": "Due camminano sulla Luna. Il terzo dov’è?", "gesto": "Fai girare la navicella."},
+  {"id": "art-curtain", "nome": "La tenda", "detto": "Che cosa nasconde il pittore?", "gesto": "Tira la tenda."},
+  {"id": "weird_facts-wojtek-2", "nome": "L’appello", "detto": "Niente animali a bordo. Ma loro hanno un orso.", "gesto": "Scorri la fila dei soldati."},
+  {"id": "maths-galois", "nome": "L’ultima notte di Galois", "detto": "Ha vent’anni e un duello al mattino.", "gesto": "Tira su il sole."},
+  {"id": "language-boa-2", "nome": "L’ultima che parla bo", "detto": "Parla ogni giorno. Con chi?", "gesto": "Spargi i semi."},
+  {"id": "technology-pisa", "nome": "Salvare la torre di Pisa", "detto": "La salvano scavando. Da che parte?", "gesto": "Tocca dove scavare."},
+  {"id": "economics-urv-2", "nome": "Il pane che non sta fermo", "detto": "Il prezzo sale sempre. Che cosa lo ferma?", "gesto": "Metti il cartellino bianco."},
+  {"id": "human_body-knuckles-2", "nome": "Lo dice la mamma", "detto": "Scrocchiare fa male? Lui lo prova per 50 anni.", "gesto": "Fai passare gli anni."},
+  {"id": "science-cat-2", "nome": "Girarsi nel vuoto", "detto": "Chi può insegnarlo a un astronauta?", "gesto": "Prova a girarlo, due volte."},
+  {"id": "sport-kanakuri-2", "nome": "Il traguardo che aspetta", "detto": "Parte nel 1912. Quando arriva?", "gesto": "Tira il corridore."}
+ ]
+}

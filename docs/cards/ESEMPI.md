@@ -172,3 +172,13 @@ conta; fuori ordina, indizi, traduci, perché, storia, disegna, trucco, abbina.
 **Cosa ne viene**: le carte nuove nascono da uno stile, non da una lista di domande. I primi sei stili di
 prova sono in `docs/cards/prototipi/2026-12-28-stili-nuovi/`: ha detto **sì a Moltitudine e Sagoma**, così così
 agli altri quattro. Le prossime carte partono da quei due.
+
+## Lezione 11: i primi voti sulle venti carte (2 gennaio 2027)
+
+Ventuno carte votate: undici 8 o 9, nove 7, un 2 (`venti/2026-12-29/VOTI.md`).
+
+- **Una persona in una scena batte un oggetto.** I 9: i genitori con il bambino, il pianista, Diogene al sole.
+  I 7 "noiosi": un cartellino, una bottiglia, un cronometro. L'oggetto va bene se succede qualcosa a qualcuno.
+- **Il gesto fa accadere la storia, non la misura.** Spostare Alessandro dal sole sì; far scorrere i mesi no.
+- **Buttate.** *cinema-notorious* (2, il disegno): due teste enormi che si baciano. Invece: figure intere, in un
+  posto, con qualcosa da scoprire; mai due profili incollati come immagine della carta.
